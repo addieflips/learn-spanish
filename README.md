@@ -1,32 +1,32 @@
 # Learn Spanish
 
-A Spanish flashcard app with spaced-repetition review. Cards move through
+My Spanish flashcard app with spaced-repetition review. Cards move through
 the levels *Nuevo → Frágil → Asentado → Familiar → Sólido → Dominado*, with
 review gaps growing from 10 minutes up to 40 days. It has a deck study view
-(`/estudiar/$deckSlug`) and a progress page (`/progreso`).
+(`/estudiar/$deckSlug`) and a progress page (`/progreso`), and it tracks a
+daily study streak.
 
-Built with React, TanStack Start/Router, Vite and Tailwind, and deployed on Netlify.
+## Where the app lives
 
-## What's in this repo
+The app was built with **Netlify's AI agent builder** and runs on Netlify
+(project `comfy-taffy-91a5b3`). Netlify keeps the real project and the
+database. **To change the app, use the Netlify agent, not this repo.**
+
+This repo is a **backup** of the published site (the September 8
+"Spanish app development" deploy). It only has the built output, not the
+source code or the server code, so it can't be built or deployed on its own.
+
+> ⚠️ Keep Netlify's auto publishing locked, or keep this repo unlinked from
+> the Netlify project. Otherwise a commit here would replace the working site.
+
+## What's in here
 
 ```
-dist/client/            Compiled browser files from a production build
+dist/client/                 Built files sent to the browser
   favicon.ico
-  assets/               JavaScript and CSS bundles (generated: don't edit)
-docs/
-  netlify-build-config.toml   Netlify's build settings, kept for reference
+  assets/                    JavaScript and CSS bundles (generated: don't edit)
+db/migrations/               Database tables: learners, card_progress, review_events
+docs/netlify-build-config.toml   Netlify's build settings, for reference
 ```
 
-> **Note:** This repo holds only the **compiled output** of the app, not its
-> source code. The app is server-rendered: the server bundle (`dist/server`),
-> `package.json` and the `src/` files aren't here, so it can't be built or
-> run from this repo alone. To make changes, add the original project source
-> (the folder with `package.json` and `src/`).
-
-## Running it (once the source is added)
-
-```bash
-npm install
-npm run dev     # local dev server
-npm run build   # production build into dist/
-```
+Built with React, TanStack Start/Router, Vite, Tailwind and Netlify Database (Postgres).
