@@ -1,0 +1,63 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+
+function Mark({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect x="1" y="1" width="30" height="30" rx="4" fill="currentColor" opacity="0.12" />
+      <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M6 21a10 10 0 0 1 20 0Z" fill="currentColor" />
+      <path d="M4 25h24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="9" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+const NAV = [
+  { to: "/", label: "Mazos" },
+  { to: "/progreso", label: "Progreso" },
+] as const;
+
+export function SiteHeader() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const dark = pathname.startsWith("/estudiar");
+
+  return (
+    <header
+      className={
+        dark
+          ? "sticky top-0 z-50 border-b border-night-line bg-night/90 text-paper backdrop-blur"
+          : "sticky top-0 z-50 border-b border-rule bg-paper/85 text-ink backdrop-blur"
+      }
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
+        <Link to="/" className="group flex items-baseline gap-2.5">
+          <Mark className="h-[22px] w-[22px] translate-y-[3px] text-terracotta transition-transform duration-500 group-hover:rotate-[-6deg]" />
+          <span className="display text-[1.35rem] tracking-[-0.03em]">Sobremesa</span>
+          <span className="eyebrow hidden sm:inline text-ink-faint">español</span>
+        </Link>
+        <nav className="flex items-center gap-1">
+          {NAV.map((item) => {
+            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`rounded-full px-3.5 py-1.5 text-[0.9rem] transition-colors duration-200 ${
+                  active
+                    ? dark
+                      ? "bg-night-raised text-paper"
+                      : "bg-ink text-paper"
+                    : dark
+                      ? "text-paper/65 hover:text-paper"
+                      : "text-ink-soft hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}

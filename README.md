@@ -1,32 +1,61 @@
-# Learn Spanish
+# Sobremesa — learn Spanish
 
-My Spanish flashcard app with spaced-repetition review. Cards move through
-the levels *Nuevo → Frágil → Asentado → Familiar → Sólido → Dominado*, with
-review gaps growing from 10 minutes up to 40 days. It has a deck study view
-(`/estudiar/$deckSlug`) and a progress page (`/progreso`), and it tracks a
-daily study streak.
+A Spanish flashcard app with spaced repetition. 84 everyday words and phrases
+across seven decks, studied as flashcards or multiple choice. Each answer
+moves a card between six boxes (*Nuevo → Frágil → Asentado → Familiar →
+Sólido → Dominado*) that rest from 10 minutes up to 40 days, so the words you
+keep forgetting come back first. It also tracks a daily streak, accuracy and
+a four-week activity grid.
 
-## Where the app lives
+Live at https://comfy-taffy-91a5b3.netlify.app (Netlify project `comfy-taffy-91a5b3`).
 
-The app was built with **Netlify's AI agent builder** and runs on Netlify
-(project `comfy-taffy-91a5b3`). Netlify keeps the real project and the
-database. **To change the app, use the Netlify agent, not this repo.**
+Built with React, TanStack Start, Vite, Tailwind CSS and Netlify Database (Postgres).
 
-This repo is a **backup** of the published site (the September 8
-"Spanish app development" deploy). It only has the built output, not the
-source code or the server code, so it can't be built or deployed on its own.
-
-> ⚠️ Keep Netlify's auto publishing locked, or keep this repo unlinked from
-> the Netlify project. Otherwise a commit here would replace the working site.
-
-## What's in here
+## Project layout
 
 ```
-dist/client/                 Built files sent to the browser
-  favicon.ico
-  assets/                    JavaScript and CSS bundles (generated: don't edit)
-db/migrations/               Database tables: learners, card_progress, review_events
-docs/netlify-build-config.toml   Netlify's build settings, for reference
+src/
+  routes/
+    __root.tsx               Page shell: fonts, header, footer
+    index.tsx                Home: stats and the seven decks
+    estudiar.$deckSlug.tsx   Study session (flashcards / multiple choice)
+    progreso.tsx             Progress page
+  components/                Header, footer, tile pattern, progress pips
+  lib/
+    decks.ts                 All deck and card content
+    scheduling.ts            Box rules and rest intervals
+  server/
+    functions.ts             Server functions the pages call
+    progress.server.ts       Database queries (server only)
+  styles.css                 Theme colours, type and animations
+netlify/database/migrations/ Database tables (applied by Netlify on deploy)
 ```
 
-Built with React, TanStack Start/Router, Vite, Tailwind and Netlify Database (Postgres).
+## Running it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The Netlify Vite plugin runs a local database,
+but migrations aren't applied to it automatically. Apply them once with the
+Netlify CLI while `npm run dev` is running:
+
+```bash
+npx netlify-cli database migrations apply
+```
+
+## Editing content
+
+- **Add or change cards:** edit `src/lib/decks.ts`. Never rename an existing
+  card `id`: saved progress is stored by id.
+- **Change the database:** add a *new* migration folder under
+  `netlify/database/migrations/`. Never edit or delete an existing one;
+  Netlify refuses to deploy if an applied migration changes.
+
+## Deploying
+
+Netlify builds with `vite build` and publishes `dist/client` (see
+`netlify.toml`). Pushing to `main` deploys automatically, unless auto
+publishing is locked in Netlify.

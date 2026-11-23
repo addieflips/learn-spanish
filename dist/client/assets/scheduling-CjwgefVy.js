@@ -1,1 +1,0 @@
-const r=[10,1440,4320,10080,23040,57600],a=["Nuevo","Frágil","Asentado","Familiar","Sólido","Dominado"];function i(e){const n=r[Math.min(e,r.length-1)];if(n<60)return`${n} min`;const t=Math.round(n/1440);return t===1?"1 day":t===7?"1 week":`${t} days`}export{a as B,i as r};
