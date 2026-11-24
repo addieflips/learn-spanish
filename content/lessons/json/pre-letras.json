@@ -12,7 +12,9 @@
     "I can hear and say the difference between a tapped r and a trilled rr (pero / perro, caro / carro).",
     "I can spell a sound that has a fixed spelling, like rr between vowels or qu before e and i."
   ],
-  "prerequisites": ["pre-vocales"],
+  "prerequisites": [
+    "pre-vocales"
+  ],
   "newConcepts": [
     "Silent h",
     "j, and g before e or i: a breathy h",
@@ -39,13 +41,43 @@
           ],
           "table": {
             "caption": "Silent h and the breathy h sound",
-            "headers": ["Letter", "Sound", "Example", "Meaning"],
+            "headers": [
+              "Letter",
+              "Sound",
+              "Example",
+              "Meaning"
+            ],
             "rows": [
-              ["h", "silent", "hola", "hello"],
-              ["j", "breathy h", "jugo", "juice"],
-              ["g + e, i", "breathy h", "gente", "people"],
-              ["g + a, o, u", "g as in 'go'", "gato", "cat"],
-              ["x (in México)", "breathy h", "México", "Mexico"]
+              [
+                "h",
+                "silent",
+                "hola",
+                "hello"
+              ],
+              [
+                "j",
+                "breathy h",
+                "jugo",
+                "juice"
+              ],
+              [
+                "g + e, i",
+                "breathy h",
+                "gente",
+                "people"
+              ],
+              [
+                "g + a, o, u",
+                "g as in 'go'",
+                "gato",
+                "cat"
+              ],
+              [
+                "x (in México)",
+                "breathy h",
+                "México",
+                "Mexico"
+              ]
             ]
           },
           "tip": "Never pronounce the h of hola, and never turn the j of jugo into the English j of 'jungle'."
@@ -61,14 +93,49 @@
           ],
           "table": {
             "caption": "Letters with a Mexican sound",
-            "headers": ["Letter", "Sound", "Example", "Meaning"],
+            "headers": [
+              "Letter",
+              "Sound",
+              "Example",
+              "Meaning"
+            ],
             "rows": [
-              ["ll", "y in 'yes'", "llave", "key"],
-              ["y", "y in 'yes'", "yo", "I"],
-              ["ñ", "ny in 'canyon'", "niño", "boy"],
-              ["c + e, i", "s", "cena", "dinner"],
-              ["z", "s", "zapato", "shoe"],
-              ["qu + e, i", "k (u is silent)", "queso", "cheese"]
+              [
+                "ll",
+                "y in 'yes'",
+                "llave",
+                "key"
+              ],
+              [
+                "y",
+                "y in 'yes'",
+                "yo",
+                "I"
+              ],
+              [
+                "ñ",
+                "ny in 'canyon'",
+                "niño",
+                "boy"
+              ],
+              [
+                "c + e, i",
+                "s",
+                "cena",
+                "dinner"
+              ],
+              [
+                "z",
+                "s",
+                "zapato",
+                "shoe"
+              ],
+              [
+                "qu + e, i",
+                "k (u is silent)",
+                "queso",
+                "cheese"
+              ]
             ]
           }
         },
@@ -82,11 +149,31 @@
             "Keep these pairs apart: pero / perro, caro (expensive) / carro (car, the everyday word in Mexico)."
           ],
           "examples": [
-            { "es": "pero", "en": "but", "note": "One tap." },
-            { "es": "perro", "en": "dog", "note": "Trill." },
-            { "es": "caro", "en": "expensive", "note": "One tap." },
-            { "es": "carro", "en": "car", "note": "Trill." },
-            { "es": "rojo", "en": "red", "note": "r at the start of a word is trilled." }
+            {
+              "es": "pero",
+              "en": "but",
+              "note": "One tap."
+            },
+            {
+              "es": "perro",
+              "en": "dog",
+              "note": "Trill."
+            },
+            {
+              "es": "caro",
+              "en": "expensive",
+              "note": "One tap."
+            },
+            {
+              "es": "carro",
+              "en": "car",
+              "note": "Trill."
+            },
+            {
+              "es": "rojo",
+              "en": "red",
+              "note": "r at the start of a word is trilled."
+            }
           ],
           "tip": "Say 'butter, butter, butter' quickly to feel the tap. For the trill, put your tongue in that tap position and blow air past it until it flutters. It takes practice, and it's worth it."
         },
@@ -95,18 +182,72 @@
           "title": "Palabras para practicar",
           "intro": "Listen and repeat. Each word shows off one surprise letter.",
           "items": [
-            { "es": "hola", "en": "hello", "say": "OH-lah", "note": "Silent h." },
-            { "es": "jugo", "en": "juice", "say": "HOO-goh" },
-            { "es": "gente", "en": "people", "say": "HEHN-teh", "note": "g before e = breathy h." },
-            { "es": "llave", "en": "key", "say": "YAH-veh" },
-            { "es": "pollo", "en": "chicken", "say": "POH-yoh" },
-            { "es": "niño", "en": "boy", "say": "NEE-nyoh" },
-            { "es": "mañana", "en": "tomorrow", "say": "mah-NYAH-nah" },
-            { "es": "cena", "en": "dinner", "say": "SEH-nah" },
-            { "es": "queso", "en": "cheese", "say": "KEH-soh", "note": "The u is silent." },
-            { "es": "pero", "en": "but", "say": "PEH-roh", "note": "One tap." },
-            { "es": "perro", "en": "dog", "say": "PEH-rroh", "note": "Trill." },
-            { "es": "carro", "en": "car", "say": "KAH-rroh", "note": "Mexico says carro; coche is more common in Spain." }
+            {
+              "es": "hola",
+              "en": "hello",
+              "say": "OH-lah",
+              "note": "Silent h."
+            },
+            {
+              "es": "jugo",
+              "en": "juice",
+              "say": "HOO-goh"
+            },
+            {
+              "es": "gente",
+              "en": "people",
+              "say": "HEHN-teh",
+              "note": "g before e = breathy h."
+            },
+            {
+              "es": "llave",
+              "en": "key",
+              "say": "YAH-beh"
+            },
+            {
+              "es": "pollo",
+              "en": "chicken",
+              "say": "POH-yoh"
+            },
+            {
+              "es": "niño",
+              "en": "boy",
+              "say": "NEE-nyoh"
+            },
+            {
+              "es": "mañana",
+              "en": "tomorrow",
+              "say": "mah-NYAH-nah"
+            },
+            {
+              "es": "cena",
+              "en": "dinner",
+              "say": "SEH-nah"
+            },
+            {
+              "es": "queso",
+              "en": "cheese",
+              "say": "KEH-soh",
+              "note": "The u is silent."
+            },
+            {
+              "es": "pero",
+              "en": "but",
+              "say": "PEH-roh",
+              "note": "One tap."
+            },
+            {
+              "es": "perro",
+              "en": "dog",
+              "say": "PEH-rroh",
+              "note": "Trill."
+            },
+            {
+              "es": "carro",
+              "en": "car",
+              "say": "KAH-rroh",
+              "note": "Mexico says carro; coche is more common in Spain."
+            }
           ]
         }
       ]
@@ -119,7 +260,11 @@
           "type": "listen",
           "prompt": "Tap or trill? Which word do you hear?",
           "audio": "perro",
-          "options": ["pero (but)", "perro (dog)", "pelo (hair)"],
+          "options": [
+            "pero (but)",
+            "perro (dog)",
+            "pelo (hair)"
+          ],
           "answer": 1,
           "explanation": "You heard a long, fluttering trill between the vowels, so it's rr: perro, 'dog'. Pero has a single quick tap."
         },
@@ -127,14 +272,23 @@
           "type": "listen",
           "prompt": "Tap or trill? Which word do you hear?",
           "audio": "caro",
-          "options": ["caro (expensive)", "carro (car)", "claro (sure)"],
+          "options": [
+            "caro (expensive)",
+            "carro (car)",
+            "claro (sure)"
+          ],
           "answer": 0,
           "explanation": "There was just one quick tap between the vowels, so it's a single r: caro, 'expensive'. Carro would have a trill."
         },
         {
           "type": "choose",
           "prompt": "In Mexican Spanish, which word starts with an s sound?",
-          "options": ["cena", "casa", "queso", "gato"],
+          "options": [
+            "cena",
+            "casa",
+            "queso",
+            "gato"
+          ],
           "answer": 0,
           "explanation": "c before e sounds like s, so cena is SEH-nah. Casa starts with a k sound (c before a), queso with k (qu), and gato with g."
         },
@@ -142,7 +296,9 @@
           "type": "fill",
           "prompt": "Ice cream sounds like eh-LAH-doh, but it's written with a silent letter at the start. Type that letter.",
           "sentence": "___elado",
-          "answers": ["h"],
+          "answers": [
+            "h"
+          ],
           "hint": "It's the same silent letter that starts hola.",
           "translation": "ice cream",
           "explanation": "Helado starts with a silent h, just like hola. You write it but never say it."
@@ -151,7 +307,9 @@
           "type": "fill",
           "prompt": "Cheese sounds like KEH-soh. Type the letters that spell the k sound before e.",
           "sentence": "___eso",
-          "answers": ["qu"],
+          "answers": [
+            "qu"
+          ],
           "hint": "Two letters, and the second one is silent.",
           "translation": "cheese",
           "explanation": "Before e and i, the k sound is spelled qu, with a silent u: queso. Ce would sound like s."
@@ -160,7 +318,10 @@
           "type": "build",
           "prompt": "Order a drink: 'A pineapple juice.' Watch the spelling of each tile.",
           "answer": "Un jugo de piña.",
-          "distractors": ["hugo", "pina."],
+          "distractors": [
+            "hugo",
+            "pina."
+          ],
           "explanation": "The breathy h sound of 'juice' is spelled j: jugo (Hugo is a name, with a silent h). Piña needs ñ for the 'ny' sound: PEE-nyah."
         },
         {
@@ -180,12 +341,30 @@
           "type": "match",
           "prompt": "Sound detective: match each word to the sound of its surprise letter.",
           "pairs": [
-            { "left": "hola", "right": "a silent letter" },
-            { "left": "jugo", "right": "a breathy h" },
-            { "left": "llave", "right": "y as in 'yes'" },
-            { "left": "niño", "right": "ny as in 'canyon'" },
-            { "left": "zapato", "right": "s as in 'sun'" },
-            { "left": "queso", "right": "k as in 'kite'" }
+            {
+              "left": "hola",
+              "right": "a silent letter"
+            },
+            {
+              "left": "jugo",
+              "right": "a breathy h"
+            },
+            {
+              "left": "llave",
+              "right": "y as in 'yes'"
+            },
+            {
+              "left": "niño",
+              "right": "ny as in 'canyon'"
+            },
+            {
+              "left": "zapato",
+              "right": "s as in 'sun'"
+            },
+            {
+              "left": "queso",
+              "right": "k as in 'kite'"
+            }
           ],
           "explanation": "h is silent, j is a breathy h, ll sounds like y in Mexico, ñ is 'ny', z is always an s sound in Mexico, and qu before e or i is a k."
         },
@@ -193,7 +372,11 @@
           "type": "listen",
           "prompt": "Ear challenge: two tricky pairs in one sentence. What does it mean?",
           "audio": "El perro es caro.",
-          "options": ["The dog is expensive.", "But it's expensive.", "The car is expensive."],
+          "options": [
+            "The dog is expensive.",
+            "But it's expensive.",
+            "The car is expensive."
+          ],
           "answer": 0,
           "explanation": "The first word with r had a trill, perro (dog), and the second had a quick tap, caro (expensive). The car would be el carro, with a trill."
         },
@@ -221,7 +404,10 @@
           "type": "build",
           "prompt": "You can't find your car key. Shout to your friend: 'The car key!'",
           "answer": "¡La llave del carro!",
-          "distractors": ["yave", "caro!"],
+          "distractors": [
+            "yave",
+            "caro!"
+          ],
           "explanation": "Llave is spelled with ll even though it sounds like y, and car is carro with a trilled rr; caro means 'expensive'."
         },
         {
@@ -241,7 +427,11 @@
           "type": "listen",
           "prompt": "Which word do you hear?",
           "audio": "cerro",
-          "options": ["cero (zero)", "cerro (hill)", "sello (stamp)"],
+          "options": [
+            "cero (zero)",
+            "cerro (hill)",
+            "sello (stamp)"
+          ],
           "answer": 1,
           "explanation": "You heard a trill, so it's rr: cerro, 'hill'. Cero has a single tap, and sello has a y sound (ll) in the middle."
         },
@@ -249,7 +439,9 @@
           "type": "fill",
           "prompt": "Tower sounds like TOH-rreh, with a trill in the middle. Type the missing letters.",
           "sentence": "to___e",
-          "answers": ["rr"],
+          "answers": [
+            "rr"
+          ],
           "translation": "tower",
           "explanation": "A trill between two vowels is always written rr: torre. A single r there would be a tap."
         },
@@ -257,14 +449,21 @@
           "type": "fill",
           "prompt": "'A little bit' sounds like poh-KEE-toh. Type the letters that spell the k sound.",
           "sentence": "po___ito",
-          "answers": ["qu"],
+          "answers": [
+            "qu"
+          ],
           "translation": "a little bit",
           "explanation": "Before i, the k sound is spelled qu: poquito. Ci would sound like s."
         },
         {
           "type": "choose",
           "prompt": "In Mexican Spanish, which word has NO s sound at all?",
-          "options": ["cine", "zona", "cama", "taza"],
+          "options": [
+            "cine",
+            "zona",
+            "cama",
+            "taza"
+          ],
           "answer": 2,
           "explanation": "Cama starts with c before a, a k sound, and has no s. In cine (c + i), zona and taza (z), Mexicans say an s."
         },
@@ -272,7 +471,10 @@
           "type": "build",
           "prompt": "Tell someone: 'The girl has the key.' (has = tiene)",
           "answer": "La niña tiene la llave.",
-          "distractors": ["nina", "yave."],
+          "distractors": [
+            "nina",
+            "yave."
+          ],
           "explanation": "'Girl' needs ñ for the 'ny' sound: niña. 'Key' is spelled llave; in Mexico ll and y sound alike, but the spelling stays ll."
         },
         {

@@ -394,7 +394,7 @@ export const a2_planes: Lesson = {
           "type": "speak",
           "prompt": "Invite a friend out loud, with a friendly rising voice: Do you feel like going dancing on Saturday?",
           "text": "¿Te late ir a bailar el sábado?",
-          "say": "teh LAH-teh EER ah bye-LAHR ehl SAH-bah-doh",
+          "say": "teh LAH-teh EER ah beye-LAHR ehl SAH-bah-doh",
           "tip": "Let your voice rise at the end of the question, and tap the single r in bailar and ir: a quick flick of the tongue, never an English r."
         }
       ]

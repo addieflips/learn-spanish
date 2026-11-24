@@ -13,6 +13,18 @@ comes up:
 changes). The owner keeps a downloadable copy, so keep it readable for a
 person too.
 
+**This map does not override the project documents.** The governing hierarchy
+is set by `docs/TARJETA_00.md` §13 (see `docs/README.md`):
+
+1. Tarjeta 00, the permanent rules.
+2. The Master Product Blueprint, plus Tarjeta 02 (requirements and architecture).
+3. Specialised blueprints.
+4. Implementation.
+
+When this map or any brief disagrees with them, name the conflict and
+recommend a solution **before** making the change (Tarjeta 00, "Do not resolve
+major contradictions through silent assumptions").
+
 ---
 
 ## 1. What Sobremesa is (current direction)
@@ -89,7 +101,8 @@ Newest last. Keep adding to this.
 | 2026-11-24 | Accent checking | A missing accent earns 75% credit; in a fix step whose error **is** the accent, it earns 0. |
 | 2026-11-24 | "Build a map for Claude … make it downloadable" | This file. It is sent to the owner as a download, and must be kept updated. |
 | 2026-11-24 | **Tarjeta 04** (full CEFR curriculum map, Pre-A1 to C2) | **On hold: don't start it.** The owner is still working on it. When it arrives, it is documentation only (two files: `SOBREMESA_MAPA_CURRICULAR.md` and `SOBREMESA_DEPENDENCIAS_CURRICULARES.md`), with no code, database or screen changes. |
-| 2026-11-24 | "Merge once done" (Tarjeta 03 work) | Open the PR, wait for the Netlify preview to pass, then merge. |
+| 2026-11-24 | "Merge once done" (Tarjeta 03 work) | PR #12 opened. **Held before merging:** merging `main` brought in Tarjeta 00, the Blueprint and Tarjeta 02, which conflict with parts of the work (see Open questions). Waiting for the owner's decision. |
+| 2026-11-24 | Lesson pronunciation guides | Must follow `scripts/check-pronunciation.mjs` (b for v, no bare vowels, seseo, h for j). The check now also covers lesson vocabulary and speaking steps. |
 | 2026-11-24 | Header on small phones | With three menu items, the wordmark is hidden below 460px. The logo icon stays and is labelled "Sobremesa, inicio". |
 
 ## 4. Open questions (ask; don't guess)
@@ -113,9 +126,33 @@ Newest last. Keep adding to this.
   database, so lesson saves show "No se pudo guardar" and `/progreso` errors
   (its activity query always hits the database; same on `main`).
 - **Tarjeta 04** is on hold until the owner finishes it (see the decision log).
-- **Earlier briefs** (Tarjeta 00 to 02 and the Master Product Blueprint) are
-  referenced by Tarjeta 04 but haven't been shared in this repo. Ask for them
-  before work that depends on them.
+- **Tarjeta 03 implementation vs approved Tarjeta 02 and Blueprint decisions**
+  (found when `main` was merged in on 2026-11-24; PR #12 is on hold until
+  the owner decides). Conflicts:
+  1. Navigation is **Explore · Journal · Me** (PD4), with a bottom tab bar on
+     mobile. The branch uses Aprender · Repaso · Progreso.
+  2. **Review has no screen of its own** (Blueprint §12.1). The branch adds `/repaso`.
+  3. Routes: Explore → Inicio `/` (the next step), Tu camino `/camino`,
+     Vocabulario `/vocabulario`. The branch puts the path at `/` and the
+     decks at `/tarjetas`.
+  4. The lesson summary has **no numeric grade**. The branch shows percentages.
+  5. Mastery means **repeated success in spaced reviews**, receptive and
+     productive separately. The branch passes a lesson on a single 70%
+     evaluation.
+  6. **Evidence tables (R1, R7) need approval.** The branch adds a
+     `lesson_attempts` migration.
+  7. Audio: **browser speech synthesis was rejected** (Tarjeta 02 §audio; D1
+     calls for native recordings for Pre-A1 and pre-generated neural es-MX
+     voices). The branch uses browser speech.
+  8. **Build order** (Blueprint §14): tests and CI, then server-loaded content,
+     then audio, then the lesson engine. The branch builds the lesson engine first.
+  9. Interface language (D2): English, with fixed Spanish words for key ideas.
+     The branch uses Spanish stage labels.
+  10. Sign-in must **ask before merging** anonymous progress (R13). The current
+      code merges automatically.
+- **PR #11** (another session: honest progress, pausing racha, study screen,
+  tests) overlaps with PR #12 on `/progreso` and the study screen. Decide the
+  merge order.
 
 ## 5. How the app is built
 

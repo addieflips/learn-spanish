@@ -52,7 +52,7 @@ export const b1_medico: Lesson = {
             {
               "es": "Me duele el estómago.",
               "en": "I have a stomachache.",
-              "say": "meh DWEH-leh el ehs-TOH-mah-goh"
+              "say": "meh DWEH-leh ehl ehs-TOH-mah-goh"
             },
             {
               "es": "Me duele la espalda.",
@@ -68,23 +68,23 @@ export const b1_medico: Lesson = {
             {
               "es": "Tengo fiebre.",
               "en": "I have a fever.",
-              "say": "TEN-goh FYEH-breh"
+              "say": "TEHN-goh FYEH-breh"
             },
             {
               "es": "Tengo tos.",
               "en": "I have a cough.",
-              "say": "TEN-goh TOHS"
+              "say": "TEHN-goh TOHS"
             },
             {
               "es": "Tengo gripa.",
               "en": "I have a cold / the flu.",
-              "say": "TEN-goh GREE-pah",
+              "say": "TEHN-goh GREE-pah",
               "note": "Gripa is the Mexican word; in Spain it's gripe. 'Tengo un frío' does NOT mean 'I have a cold'."
             },
             {
               "es": "Tengo náuseas.",
               "en": "I feel nauseous.",
-              "say": "TEN-goh NOW-seh-ahs"
+              "say": "TEHN-goh NOW-seh-ahs"
             },
             {
               "es": "Estoy mareado / mareada.",
@@ -95,7 +95,7 @@ export const b1_medico: Lesson = {
             {
               "es": "Me siento mal.",
               "en": "I feel sick / I don't feel well.",
-              "say": "meh SYEN-toh MAHL"
+              "say": "meh SYEHN-toh MAHL"
             }
           ]
         },
@@ -273,7 +273,7 @@ export const b1_medico: Lesson = {
             {
               "es": "el consultorio",
               "en": "the doctor's office",
-              "say": "el kohn-sool-TOH-ryoh"
+              "say": "ehl kohn-sool-TOH-ryoh"
             },
             {
               "es": "la receta",
@@ -289,7 +289,7 @@ export const b1_medico: Lesson = {
             {
               "es": "el jarabe",
               "en": "cough syrup / liquid medicine",
-              "say": "el hah-RAH-beh"
+              "say": "ehl hah-RAH-beh"
             },
             {
               "es": "una cucharada",
@@ -304,7 +304,7 @@ export const b1_medico: Lesson = {
             {
               "es": "en ayunas",
               "en": "on an empty stomach",
-              "say": "en ah-YOO-nahs"
+              "say": "ehn ah-YOO-nahs"
             },
             {
               "es": "guardar reposo",
@@ -314,7 +314,7 @@ export const b1_medico: Lesson = {
             {
               "es": "el justificante (médico)",
               "en": "doctor's note for work or school",
-              "say": "el hoos-tee-fee-KAHN-teh"
+              "say": "ehl hoos-tee-fee-KAHN-teh"
             },
             {
               "es": "Que se mejore.",

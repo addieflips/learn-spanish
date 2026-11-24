@@ -99,7 +99,7 @@ export const c1_matices: Lesson = {
             {
               "es": "No hay mal que por bien no venga.",
               "en": "Every cloud has a silver lining.",
-              "say": "noh eye mahl keh pohr byehn noh VEHN-gah",
+              "say": "noh eye mahl keh pohr byehn noh BEHN-gah",
               "note": "Cuando algo malo termina trayendo algo bueno."
             },
             {
@@ -117,7 +117,7 @@ export const c1_matices: Lesson = {
             {
               "es": "Más vale pájaro en mano que cien volando.",
               "en": "A bird in the hand is worth two in the bush.",
-              "say": "mahs VAH-leh PAH-hah-roh ehn MAH-noh keh syehn voh-LAHN-doh",
+              "say": "mahs BAH-leh PAH-hah-roh ehn MAH-noh keh syehn boh-LAHN-doh",
               "note": "Mejor lo seguro que lo que quizá llegue."
             },
             {
@@ -464,7 +464,7 @@ export const c1_matices: Lesson = {
           "type": "speak",
           "prompt": "Di el refrán con su ritmo natural, como lo diría un mexicano en la sobremesa.",
           "text": "Camarón que se duerme, se lo lleva la corriente.",
-          "say": "kah-mah-ROHN keh seh DWEHR-meh seh loh YEH-vah lah koh-RRYEHN-teh",
+          "say": "kah-mah-ROHN keh seh DWEHR-meh seh loh YEH-bah lah koh-RRYEHN-teh",
           "tip": "Haz una pequeña pausa después de «duerme» con el tono un poco arriba, y baja el tono al final, como quien da una conclusión; la «rr» de «corriente» es vibrante múltiple."
         }
       ]

@@ -205,7 +205,7 @@ export const pre_letras: Lesson = {
             {
               "es": "llave",
               "en": "key",
-              "say": "YAH-veh"
+              "say": "YAH-beh"
             },
             {
               "es": "pollo",

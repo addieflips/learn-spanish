@@ -3,6 +3,8 @@
 // would teach English sounds instead of Mexican Spanish ones.
 //
 // Run:  node scripts/check-pronunciation.mjs
+// Covers every flashcard (src/lib/decks*.ts) and every lesson guide (the
+// `say` of vocabulary items and speaking steps in content/lessons/json).
 // Exits with code 1 and lists each problem (file, line, card text, guide)
 // when a rule is broken. No dependencies: it reads the content files as text.
 //
@@ -88,6 +90,24 @@ export function checkCard({ es = "", say }) {
   return problems;
 }
 
+const LESSONS = join(dirname(fileURLToPath(import.meta.url)), "..", "content", "lessons", "json");
+
+/** Pull every pronunciation guide out of the lesson sources. */
+export function readLessonGuides(dir = LESSONS) {
+  const guides = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const lesson = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    lesson.sections.forEach((section, si) =>
+      section.steps.forEach((step, i) => {
+        const where = `${file} ${section.stage}[${i}]`;
+        if (step.type === "vocab") for (const item of step.items) if (item.say) guides.push({ es: item.es, say: item.say, file: where, line: si });
+        if (step.type === "speak") guides.push({ es: step.text, say: step.say, file: where, line: si });
+      }),
+    );
+  }
+  return guides;
+}
+
 export function checkAll(dir = LIB) {
   const files = readdirSync(dir).filter((f) => /^decks.*\.ts$/.test(f));
   const failures = [];
@@ -98,6 +118,11 @@ export function checkAll(dir = LIB) {
       const problems = checkCard(card);
       if (problems.length) failures.push({ ...card, problems });
     }
+  }
+  for (const guide of readLessonGuides()) {
+    total++;
+    const problems = checkCard(guide);
+    if (problems.length) failures.push({ ...guide, problems });
   }
   return { total, failures };
 }

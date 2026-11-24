@@ -93,7 +93,7 @@ export const b1_opinion: Lesson = {
             {
               "es": "pienso que…",
               "en": "I think that…",
-              "say": "PYEN-soh keh"
+              "say": "PYEHN-soh keh"
             },
             {
               "es": "me parece que…",
@@ -142,13 +142,13 @@ export const b1_opinion: Lesson = {
             {
               "es": "a lo mejor",
               "en": "maybe",
-              "say": "ah loh meh-HOR",
+              "say": "ah loh meh-HOHR",
               "note": "Very common in Mexico. It takes the normal (indicative) verb: a lo mejor tienes razón."
             },
             {
               "es": "depende",
               "en": "it depends",
-              "say": "deh-PEN-deh"
+              "say": "deh-PEHN-deh"
             }
           ]
         },

@@ -13,7 +13,9 @@
     "Puedo proponer otro día y quedar en la hora y el lugar.",
     "Puedo escribir un mensaje para invitar a alguien."
   ],
-  "prerequisites": ["a2-mi-dia"],
+  "prerequisites": [
+    "a2-mi-dia"
+  ],
   "newConcepts": [
     "ir a + infinitivo",
     "¿Quieres…? / ¿Te late…? / ¿Vamos a…?",
@@ -40,20 +42,56 @@
           ],
           "table": {
             "caption": "ir a + infinitive",
-            "headers": ["Person", "ir + a + infinitive", "English"],
+            "headers": [
+              "Person",
+              "ir + a + infinitive",
+              "English"
+            ],
             "rows": [
-              ["yo", "voy a descansar", "I'm going to rest"],
-              ["tú", "vas a salir", "you're going to go out"],
-              ["él / ella / usted", "va a trabajar", "he / she is going to work, you're going to work"],
-              ["nosotros", "vamos a comer", "we're going to eat / let's eat"],
-              ["ellos / ellas / ustedes", "van a viajar", "they're / you all are going to travel"]
+              [
+                "yo",
+                "voy a descansar",
+                "I'm going to rest"
+              ],
+              [
+                "tú",
+                "vas a salir",
+                "you're going to go out"
+              ],
+              [
+                "él / ella / usted",
+                "va a trabajar",
+                "he / she is going to work, you're going to work"
+              ],
+              [
+                "nosotros",
+                "vamos a comer",
+                "we're going to eat / let's eat"
+              ],
+              [
+                "ellos / ellas / ustedes",
+                "van a viajar",
+                "they're / you all are going to travel"
+              ]
             ]
           },
           "examples": [
-            { "es": "¿Qué vas a hacer el sábado?", "en": "What are you going to do on Saturday?" },
-            { "es": "Mis papás van a venir a cenar.", "en": "My parents are going to come for dinner." },
-            { "es": "Este fin de semana voy a descansar.", "en": "This weekend I'm going to rest." },
-            { "es": "Mañana me voy a levantar a las cinco.", "en": "Tomorrow I'm going to get up at five." }
+            {
+              "es": "¿Qué vas a hacer el sábado?",
+              "en": "What are you going to do on Saturday?"
+            },
+            {
+              "es": "Mis papás van a venir a cenar.",
+              "en": "My parents are going to come for dinner."
+            },
+            {
+              "es": "Este fin de semana voy a descansar.",
+              "en": "This weekend I'm going to rest."
+            },
+            {
+              "es": "Mañana me voy a levantar a las cinco.",
+              "en": "Tomorrow I'm going to get up at five."
+            }
           ],
           "tip": "Don't drop the a: voy a ir, never «voy ir». Before el it combines into al: Vamos a ir al parque."
         },
@@ -62,18 +100,73 @@
           "title": "Invitar, aceptar y decir que no",
           "intro": "What friends in Mexico say to make plans. Several are informal: use them with friends, not with your boss.",
           "items": [
-            { "es": "¿Quieres ir…?", "en": "Do you want to go…?", "say": "KYEH-rehs EER", "note": "Neutral: works with anyone you call tú." },
-            { "es": "¿Te late…?", "en": "Do you feel like…? / How about…?", "say": "teh LAH-teh", "note": "Very Mexican and informal: friends only. Followed directly by a noun or an infinitive, with no a: ¿Te late ir al cine?" },
-            { "es": "¿Vamos a…?", "en": "Shall we go to…? / Shall we…?", "say": "BAH-mohs ah" },
-            { "es": "¡Claro!", "en": "Of course! / Sure!", "say": "KLAH-roh", "note": "Works with anyone, formal or informal." },
-            { "es": "¡Va!", "en": "OK! / I'm in!", "say": "BAH", "note": "Informal Mexican yes." },
-            { "es": "¡Sale!", "en": "Deal! / Sounds good!", "say": "SAH-leh", "note": "Informal Mexican agreement; also used to close a plan: ¡Sale, nos vemos!" },
-            { "es": "Uy, no puedo.", "en": "Oh, I can't.", "say": "OOY noh PWEH-doh", "note": "The uy softens the no." },
-            { "es": "Tengo que…", "en": "I have to…", "say": "TEHN-goh keh", "note": "Tengo que + infinitive gives your reason: tengo que trabajar." },
-            { "es": "¿Qué tal otro día?", "en": "How about another day?", "say": "keh TAHL OH-troh DEE-ah" },
-            { "es": "¿A qué hora?", "en": "What time?", "say": "ah keh OH-rah" },
-            { "es": "¿Dónde nos vemos?", "en": "Where shall we meet?", "say": "DOHN-deh nohs BEH-mohs" },
-            { "es": "Nos vemos a las…", "en": "Let's meet at… / See you at…", "say": "nohs BEH-mohs ah lahs" }
+            {
+              "es": "¿Quieres ir…?",
+              "en": "Do you want to go…?",
+              "say": "KYEH-rehs EER",
+              "note": "Neutral: works with anyone you call tú."
+            },
+            {
+              "es": "¿Te late…?",
+              "en": "Do you feel like…? / How about…?",
+              "say": "teh LAH-teh",
+              "note": "Very Mexican and informal: friends only. Followed directly by a noun or an infinitive, with no a: ¿Te late ir al cine?"
+            },
+            {
+              "es": "¿Vamos a…?",
+              "en": "Shall we go to…? / Shall we…?",
+              "say": "BAH-mohs ah"
+            },
+            {
+              "es": "¡Claro!",
+              "en": "Of course! / Sure!",
+              "say": "KLAH-roh",
+              "note": "Works with anyone, formal or informal."
+            },
+            {
+              "es": "¡Va!",
+              "en": "OK! / I'm in!",
+              "say": "BAH",
+              "note": "Informal Mexican yes."
+            },
+            {
+              "es": "¡Sale!",
+              "en": "Deal! / Sounds good!",
+              "say": "SAH-leh",
+              "note": "Informal Mexican agreement; also used to close a plan: ¡Sale, nos vemos!"
+            },
+            {
+              "es": "Uy, no puedo.",
+              "en": "Oh, I can't.",
+              "say": "OOY noh PWEH-doh",
+              "note": "The uy softens the no."
+            },
+            {
+              "es": "Tengo que…",
+              "en": "I have to…",
+              "say": "TEHN-goh keh",
+              "note": "Tengo que + infinitive gives your reason: tengo que trabajar."
+            },
+            {
+              "es": "¿Qué tal otro día?",
+              "en": "How about another day?",
+              "say": "keh TAHL OH-troh DEE-ah"
+            },
+            {
+              "es": "¿A qué hora?",
+              "en": "What time?",
+              "say": "ah keh OH-rah"
+            },
+            {
+              "es": "¿Dónde nos vemos?",
+              "en": "Where shall we meet?",
+              "say": "DOHN-deh nohs BEH-mohs"
+            },
+            {
+              "es": "Nos vemos a las…",
+              "en": "Let's meet at… / See you at…",
+              "say": "nohs BEH-mohs ah lahs"
+            }
           ]
         },
         {
@@ -81,15 +174,51 @@
           "title": "Un chat de WhatsApp",
           "context": "Friday afternoon. Mariana messages her friend Tomás to make a plan for the weekend.",
           "lines": [
-            { "speaker": "Mariana", "es": "¡Hola! ¿Qué vas a hacer el sábado?", "en": "Hi! What are you doing on Saturday?" },
-            { "speaker": "Tomás", "es": "Nada todavía. ¿Por qué?", "en": "Nothing yet. Why?" },
-            { "speaker": "Mariana", "es": "Van a pasar una película de terror en la Cineteca. ¿Te late?", "en": "They're showing a horror movie at the Cineteca. Are you up for it?" },
-            { "speaker": "Tomás", "es": "¡Va! ¿A qué hora es?", "en": "I'm in! What time is it?" },
-            { "speaker": "Mariana", "es": "A las cinco.", "en": "At five." },
-            { "speaker": "Tomás", "es": "Uy, a las cinco no puedo, tengo que llevar a mi abuelita al doctor. ¿Qué tal la función de las ocho?", "en": "Oh, I can't at five, I have to take my grandma to the doctor. How about the eight o'clock showing?" },
-            { "speaker": "Mariana", "es": "¡Sale! ¿Dónde nos vemos?", "en": "Deal! Where shall we meet?" },
-            { "speaker": "Tomás", "es": "Nos vemos a las siete y media en la entrada. Yo voy a comprar las palomitas.", "en": "Let's meet at seven thirty at the entrance. I'll buy the popcorn." },
-            { "speaker": "Mariana", "es": "¡Perfecto! Nos vemos.", "en": "Perfect! See you." }
+            {
+              "speaker": "Mariana",
+              "es": "¡Hola! ¿Qué vas a hacer el sábado?",
+              "en": "Hi! What are you doing on Saturday?"
+            },
+            {
+              "speaker": "Tomás",
+              "es": "Nada todavía. ¿Por qué?",
+              "en": "Nothing yet. Why?"
+            },
+            {
+              "speaker": "Mariana",
+              "es": "Van a pasar una película de terror en la Cineteca. ¿Te late?",
+              "en": "They're showing a horror movie at the Cineteca. Are you up for it?"
+            },
+            {
+              "speaker": "Tomás",
+              "es": "¡Va! ¿A qué hora es?",
+              "en": "I'm in! What time is it?"
+            },
+            {
+              "speaker": "Mariana",
+              "es": "A las cinco.",
+              "en": "At five."
+            },
+            {
+              "speaker": "Tomás",
+              "es": "Uy, a las cinco no puedo, tengo que llevar a mi abuelita al doctor. ¿Qué tal la función de las ocho?",
+              "en": "Oh, I can't at five, I have to take my grandma to the doctor. How about the eight o'clock showing?"
+            },
+            {
+              "speaker": "Mariana",
+              "es": "¡Sale! ¿Dónde nos vemos?",
+              "en": "Deal! Where shall we meet?"
+            },
+            {
+              "speaker": "Tomás",
+              "es": "Nos vemos a las siete y media en la entrada. Yo voy a comprar las palomitas.",
+              "en": "Let's meet at seven thirty at the entrance. I'll buy the popcorn."
+            },
+            {
+              "speaker": "Mariana",
+              "es": "¡Perfecto! Nos vemos.",
+              "en": "Perfect! See you."
+            }
           ]
         },
         {
@@ -101,9 +230,19 @@
             "¿Te late?, ¡Va! and ¡Sale! are friendly and informal. With someone you call usted (your boss, a client, an older neighbour), invite with ¿Le gustaría…? or ¿Quiere…? and accept with ¡Claro! or Con mucho gusto."
           ],
           "examples": [
-            { "es": "Uy, el viernes no puedo, tengo que estudiar. ¿Qué tal el sábado?", "en": "Oh, I can't on Friday, I have to study. How about Saturday?" },
-            { "es": "¡Sale! Nos vemos a las nueve en la estación.", "en": "Deal! See you at nine at the station." },
-            { "es": "¿Le gustaría venir a la comida del equipo, licenciada?", "en": "Would you like to come to the team lunch?", "note": "Licenciada / licenciado is a common respectful title in Mexico for someone with a university degree." }
+            {
+              "es": "Uy, el viernes no puedo, tengo que estudiar. ¿Qué tal el sábado?",
+              "en": "Oh, I can't on Friday, I have to study. How about Saturday?"
+            },
+            {
+              "es": "¡Sale! Nos vemos a las nueve en la estación.",
+              "en": "Deal! See you at nine at the station."
+            },
+            {
+              "es": "¿Le gustaría venir a la comida del equipo, licenciada?",
+              "en": "Would you like to come to the team lunch?",
+              "note": "Licenciada / licenciado is a common respectful title in Mexico for someone with a university degree."
+            }
           ],
           "tip": "A vague «sí, a ver» or «a ver si se puede» is often a polite no in Mexico. A real plan has a day, a time and a place."
         }
@@ -117,7 +256,9 @@
           "type": "fill",
           "prompt": "Complete with the right form of ir.",
           "sentence": "Este sábado mis primos ___ a ir a la playa.",
-          "answers": ["van"],
+          "answers": [
+            "van"
+          ],
           "hint": "mis primos = ellos",
           "translation": "This Saturday my cousins are going to go to the beach.",
           "explanation": "Mis primos is ellos, so ir becomes van; the main verb (ir) stays in the infinitive after a."
@@ -126,21 +267,28 @@
           "type": "transform",
           "prompt": "Turn this routine into a plan for tomorrow with ir a + infinitive, starting with Mañana.",
           "source": "Ceno con mi familia.",
-          "answers": ["Mañana voy a cenar con mi familia."],
+          "answers": [
+            "Mañana voy a cenar con mi familia."
+          ],
           "explanation": "Voy (ir, yo) + a + the infinitive cenar turns a routine into a plan."
         },
         {
           "type": "build",
           "prompt": "Message a friend: Do you want to go to the movies on Friday?",
           "answer": "¿Quieres ir al cine el viernes?",
-          "distractors": ["vas", "quiere"],
+          "distractors": [
+            "vas",
+            "quiere"
+          ],
           "explanation": "Quieres + infinitive (ir) invites someone you call tú; a + el combines into al before cine."
         },
         {
           "type": "fill",
           "prompt": "Decline politely: complete the reason.",
           "sentence": "Uy, no puedo, ___ que trabajar el domingo.",
-          "answers": ["tengo"],
+          "answers": [
+            "tengo"
+          ],
           "translation": "Oh, I can't, I have to work on Sunday.",
           "explanation": "Tengo que + infinitive gives your reason («I have to…»), which makes the no sound friendly instead of cold."
         },
@@ -160,7 +308,10 @@
           "type": "fix",
           "prompt": "Something is missing. Fix the sentence.",
           "sentence": "Voy ir al gimnasio mañana.",
-          "answers": ["Voy a ir al gimnasio mañana.", "Mañana voy a ir al gimnasio."],
+          "answers": [
+            "Voy a ir al gimnasio mañana.",
+            "Mañana voy a ir al gimnasio."
+          ],
           "explanation": "Ir a + infinitive always needs the a between ir and the infinitive: voy a ir."
         },
         {
@@ -199,12 +350,30 @@
           "type": "match",
           "prompt": "Every message has a job. Match each one with what it does.",
           "pairs": [
-            { "left": "¿Te late ir por unos elotes?", "right": "Invites a friend" },
-            { "left": "¡Sale!", "right": "Accepts" },
-            { "left": "Uy, no puedo, tengo que estudiar.", "right": "Declines with a reason" },
-            { "left": "¿Qué tal otro día?", "right": "Suggests a different day" },
-            { "left": "¿Dónde nos vemos?", "right": "Asks where to meet" },
-            { "left": "Nos vemos a las cuatro.", "right": "Sets the time" }
+            {
+              "left": "¿Te late ir por unos elotes?",
+              "right": "Invites a friend"
+            },
+            {
+              "left": "¡Sale!",
+              "right": "Accepts"
+            },
+            {
+              "left": "Uy, no puedo, tengo que estudiar.",
+              "right": "Declines with a reason"
+            },
+            {
+              "left": "¿Qué tal otro día?",
+              "right": "Suggests a different day"
+            },
+            {
+              "left": "¿Dónde nos vemos?",
+              "right": "Asks where to meet"
+            },
+            {
+              "left": "Nos vemos a las cuatro.",
+              "right": "Sets the time"
+            }
           ],
           "explanation": "Making a plan has steps: invite, accept or decline with a reason, propose an alternative, then fix the place and the time."
         },
@@ -212,14 +381,17 @@
           "type": "build",
           "prompt": "Close the plan: Deal! See you at six at the park.",
           "answer": "¡Sale! Nos vemos a las seis en el parque.",
-          "distractors": ["Se", "los"],
+          "distractors": [
+            "Se",
+            "los"
+          ],
           "explanation": "¡Sale! accepts; nos vemos (we'll see each other) + a las + hour gives the time, and en + place gives the meeting point."
         },
         {
           "type": "speak",
           "prompt": "Invite a friend out loud, with a friendly rising voice: Do you feel like going dancing on Saturday?",
           "text": "¿Te late ir a bailar el sábado?",
-          "say": "teh LAH-teh EER ah bye-LAHR ehl SAH-bah-doh",
+          "say": "teh LAH-teh EER ah beye-LAHR ehl SAH-bah-doh",
           "tip": "Let your voice rise at the end of the question, and tap the single r in bailar and ir: a quick flick of the tongue, never an English r."
         }
       ]
@@ -239,9 +411,21 @@
               "line": "¿Qué onda? ¿Qué vas a hacer el sábado?",
               "lineEn": "What's up? What are you doing on Saturday?",
               "options": [
-                { "text": "En la mañana voy a ir al dentista, pero en la tarde no tengo planes. ¿Te late ir al museo?", "verdict": "best", "feedback": "You explain your plan with ir a + infinitive and invite him in a friendly, informal way." },
-                { "text": "Voy ir al dentista. ¿Quieres museo?", "verdict": "ok", "feedback": "He'll get it, but it's missing the a (voy a ir) and the invitation needs a verb: ¿Quieres ir al museo?" },
-                { "text": "Fui al dentista el sábado.", "verdict": "wrong", "feedback": "Fui is past tense: you're talking about last Saturday, not this one." }
+                {
+                  "text": "En la mañana voy a ir al dentista, pero en la tarde no tengo planes. ¿Te late ir al museo?",
+                  "verdict": "best",
+                  "feedback": "You explain your plan with ir a + infinitive and invite him in a friendly, informal way."
+                },
+                {
+                  "text": "Voy ir al dentista. ¿Quieres museo?",
+                  "verdict": "ok",
+                  "feedback": "He'll get it, but it's missing the a (voy a ir) and the invitation needs a verb: ¿Quieres ir al museo?"
+                },
+                {
+                  "text": "Fui al dentista el sábado.",
+                  "verdict": "wrong",
+                  "feedback": "Fui is past tense: you're talking about last Saturday, not this one."
+                }
               ]
             },
             {
@@ -249,9 +433,21 @@
               "line": "¡Va! ¿Qué tal a las diez?",
               "lineEn": "I'm in! How about ten?",
               "options": [
-                { "text": "Uy, a las diez no puedo, tengo que ir al dentista. ¿Qué tal a las cuatro?", "verdict": "best", "feedback": "A soft no, a reason with tengo que, and a new time: the plan keeps moving." },
-                { "text": "No puedo a las diez. ¿A las cuatro?", "verdict": "ok", "feedback": "It works, but without uy or a reason it sounds a little abrupt." },
-                { "text": "No.", "verdict": "wrong", "feedback": "A flat no with no reason or alternative sounds cold, and the plan gets stuck." }
+                {
+                  "text": "Uy, a las diez no puedo, tengo que ir al dentista. ¿Qué tal a las cuatro?",
+                  "verdict": "best",
+                  "feedback": "A soft no, a reason with tengo que, and a new time: the plan keeps moving."
+                },
+                {
+                  "text": "No puedo a las diez. ¿A las cuatro?",
+                  "verdict": "ok",
+                  "feedback": "It works, but without uy or a reason it sounds a little abrupt."
+                },
+                {
+                  "text": "No.",
+                  "verdict": "wrong",
+                  "feedback": "A flat no with no reason or alternative sounds cold, and the plan gets stuck."
+                }
               ]
             },
             {
@@ -259,9 +455,21 @@
               "line": "Sale, a las cuatro. ¿Dónde nos vemos?",
               "lineEn": "OK, at four. Where shall we meet?",
               "options": [
-                { "text": "Nos vemos en la entrada del museo.", "verdict": "best", "feedback": "Nos vemos + en + place answers exactly what he asked." },
-                { "text": "Nos vemos a las cuatro.", "verdict": "ok", "feedback": "True, but he asked where, not when; you still haven't chosen a place." },
-                { "text": "Te veo el viernes.", "verdict": "wrong", "feedback": "That changes the day: you just agreed on Saturday." }
+                {
+                  "text": "Nos vemos en la entrada del museo.",
+                  "verdict": "best",
+                  "feedback": "Nos vemos + en + place answers exactly what he asked."
+                },
+                {
+                  "text": "Nos vemos a las cuatro.",
+                  "verdict": "ok",
+                  "feedback": "True, but he asked where, not when; you still haven't chosen a place."
+                },
+                {
+                  "text": "Te veo el viernes.",
+                  "verdict": "wrong",
+                  "feedback": "That changes the day: you just agreed on Saturday."
+                }
               ]
             },
             {
@@ -269,9 +477,21 @@
               "line": "Perfecto. Oye, ¿quieres ir a comer después?",
               "lineEn": "Perfect. Hey, do you want to go eat afterwards?",
               "options": [
-                { "text": "¡Claro! ¿Vamos a la taquería de enfrente?", "verdict": "best", "feedback": "You accept and suggest a place with ¿Vamos a…?" },
-                { "text": "¡Sí, va a comer!", "verdict": "ok", "feedback": "He'll understand the yes, but va is for él / ella; «let's eat» is vamos a comer." },
-                { "text": "¡Claro que no!", "verdict": "wrong", "feedback": "¡Claro que no! means «Of course not!»: a rude refusal, the opposite of what you want." }
+                {
+                  "text": "¡Claro! ¿Vamos a la taquería de enfrente?",
+                  "verdict": "best",
+                  "feedback": "You accept and suggest a place with ¿Vamos a…?"
+                },
+                {
+                  "text": "¡Sí, va a comer!",
+                  "verdict": "ok",
+                  "feedback": "He'll understand the yes, but va is for él / ella; «let's eat» is vamos a comer."
+                },
+                {
+                  "text": "¡Claro que no!",
+                  "verdict": "wrong",
+                  "feedback": "¡Claro que no! means «Of course not!»: a rude refusal, the opposite of what you want."
+                }
               ]
             }
           ]
@@ -302,7 +522,9 @@
           "type": "fill",
           "prompt": "Complete with the right form of ir.",
           "sentence": "¿Qué ___ a hacer ustedes en las vacaciones?",
-          "answers": ["van"],
+          "answers": [
+            "van"
+          ],
           "translation": "What are you all going to do on vacation?",
           "explanation": "Ustedes takes the same form as ellos, van, followed by a + infinitive."
         },
@@ -310,21 +532,28 @@
           "type": "transform",
           "prompt": "Turn this into a plan with ir a + infinitive.",
           "source": "El sábado comemos en casa de mi abuela.",
-          "answers": ["El sábado vamos a comer en casa de mi abuela."],
+          "answers": [
+            "El sábado vamos a comer en casa de mi abuela."
+          ],
           "explanation": "Comemos is nosotros, so ir becomes vamos, then a + the infinitive comer."
         },
         {
           "type": "fix",
           "prompt": "Find and fix the mistake.",
           "sentence": "¿Te late a ir al cine después de clase?",
-          "answers": ["¿Te late ir al cine después de clase?"],
+          "answers": [
+            "¿Te late ir al cine después de clase?"
+          ],
           "explanation": "¿Te late…? is followed directly by the infinitive, with no a: ¿Te late ir…?"
         },
         {
           "type": "build",
           "prompt": "Decline politely: Oh, I can't, I have to help my mom.",
           "answer": "Uy, no puedo, tengo que ayudar a mi mamá.",
-          "distractors": ["puedes", "ayudo"],
+          "distractors": [
+            "puedes",
+            "ayudo"
+          ],
           "explanation": "Uy softens the no, no puedo is yo, and tengo que is followed by the infinitive ayudar to give the reason."
         },
         {
@@ -344,7 +573,12 @@
           "type": "fill",
           "prompt": "Your friend writes: «¿Vamos al mercado mañana?» Accept informally, then ask the time.",
           "sentence": "¡___! ¿A qué hora?",
-          "answers": ["Sale", "Va", "Claro", "Claro que sí"],
+          "answers": [
+            "Sale",
+            "Va",
+            "Claro",
+            "Claro que sí"
+          ],
           "translation": "Sure! What time?",
           "explanation": "¡Sale!, ¡Va! and ¡Claro! all accept an invitation; ¿A qué hora? then moves on to setting the time."
         }
