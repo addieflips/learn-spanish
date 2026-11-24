@@ -32,9 +32,9 @@ export function SiteHeader() {
       }
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:gap-6 sm:px-8">
-        <Link to="/" className="group flex min-w-0 items-baseline gap-2 sm:gap-2.5">
+        <Link to="/" aria-label="Sobremesa, inicio" className="group flex min-w-0 items-baseline gap-2 sm:gap-2.5">
           <Mark className="h-[22px] w-[22px] shrink-0 translate-y-[3px] text-terracotta transition-transform duration-500 group-hover:rotate-[-6deg]" />
-          <span className="display text-[1.2rem] tracking-[-0.03em] sm:text-[1.35rem]">Sobremesa</span>
+          <span className="display hidden text-[1.2rem] tracking-[-0.03em] min-[460px]:inline sm:text-[1.35rem]">Sobremesa</span>
           <span className="eyebrow hidden sm:inline text-ink-faint">español</span>
         </Link>
         <nav className="flex shrink-0 items-center gap-0.5 sm:gap-1">

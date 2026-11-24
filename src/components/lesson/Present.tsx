@@ -7,14 +7,14 @@ export function ExplainView({ step }: { step: ExplainStep }) {
     <div>
       <h2 className="display text-[1.9rem] leading-tight sm:text-[2.2rem]">{step.title}</h2>
       <div className="mt-4 flex flex-col gap-3 text-[1.02rem] leading-relaxed text-ink-soft">
-        {step.body.map((p) => (
-          <p key={p}>{p}</p>
+        {step.body.map((p, i) => (
+          <p key={i}>{p}</p>
         ))}
       </div>
       {step.examples?.length ? (
         <ul className="mt-6 flex flex-col divide-y divide-rule rounded-[4px] border border-rule bg-card">
-          {step.examples.map((ex) => (
-            <li key={ex.es} className="flex items-start gap-3 px-4 py-3">
+          {step.examples.map((ex, i) => (
+            <li key={i} className="flex items-start gap-3 px-4 py-3">
               <AudioButton text={ex.es} size="sm" />
               <div className="min-w-0">
                 <p className="display text-[1.2rem] leading-snug">{ex.es}</p>
@@ -44,8 +44,8 @@ export function LessonTable({ table }: { table: NonNullable<ExplainStep["table"]
         <table className="w-full min-w-[300px] border-collapse text-left text-[0.95rem]">
           <thead>
             <tr>
-              {table.headers.map((h) => (
-                <th key={h} scope="col" className="border-b border-rule px-4 py-2.5 font-mono text-[0.7rem] font-normal uppercase tracking-[0.12em] text-ink-faint">
+              {table.headers.map((h, i) => (
+                <th key={i} scope="col" className="border-b border-rule px-4 py-2.5 font-mono text-[0.7rem] font-normal uppercase tracking-[0.12em] text-ink-faint">
                   {h}
                 </th>
               ))}
@@ -74,8 +74,8 @@ export function VocabView({ step }: { step: VocabStep }) {
       <h2 className="display text-[1.9rem] leading-tight sm:text-[2.2rem]">{step.title}</h2>
       {step.intro ? <p className="mt-3 text-[1.02rem] text-ink-soft">{step.intro}</p> : null}
       <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {step.items.map((item) => (
-          <li key={item.es} className="flex items-start gap-3 rounded-[4px] border border-rule bg-card px-4 py-3">
+        {step.items.map((item, i) => (
+          <li key={i} className="flex items-start gap-3 rounded-[4px] border border-rule bg-card px-4 py-3">
             <AudioButton text={item.es} size="sm" />
             <div className="min-w-0">
               <p className="display text-[1.25rem] leading-snug">{item.es}</p>

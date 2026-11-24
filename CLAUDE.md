@@ -1,0 +1,278 @@
+# Sobremesa — project map
+
+**Read this before every decision.** It records what has been decided, why,
+how the app is built, and every route a learner can take. When a question
+comes up:
+
+1. Look here first (decision log, rules, open questions).
+2. Then look in the code.
+3. If neither answers it, **ask the owner**. Don't guess, and don't reopen a
+   decision listed here unless the owner asks.
+
+**After every decision, update this file** (decision log, and any section it
+changes). The owner keeps a downloadable copy, so keep it readable for a
+person too.
+
+---
+
+## 1. What Sobremesa is (current direction)
+
+A **Mexican Spanish learning platform built around lessons, guided practice,
+educational games and real communication.** Direction set by the owner's
+brief "Tarjeta 03" (2026-11-24). The full methodology is in
+`docs/METODOLOGIA.md`.
+
+**Hierarchy of the learning experience** (most important first):
+
+1. **Lessons**: the core. They introduce and teach new content.
+2. **Guided practice**: practice with decreasing support.
+3. **Educational games**: reinforcement and application, each with a real
+   learning goal.
+4. **Communicative application**: use it in a new situation.
+5. **Evaluation**: evidence of what the learner can do.
+6. **Review**: consolidation that complements lessons.
+
+**Permanent restrictions (never break these):**
+
+- Sobremesa is **not** a flashcard app. Flashcards are an optional extra
+  (`/tarjetas`), never the core, never the default review.
+- Lessons are not sequences of cards.
+- Spaced repetition does not drive the daily experience.
+- Multiple choice is never the main practice and never counts as productive
+  mastery.
+- Every game has a stated learning objective (see `src/lib/lessons/activities.ts`).
+- A high game score is not the same as mastery. Passing a lesson means
+  passing its **final evaluation**.
+
+## 2. Language and content rules
+
+- **Mexican Spanish standard.** Use ustedes (never vosotros), carro,
+  celular, computadora, departamento, platicar, mesero, refri, "¿Bueno?" on
+  the phone, pesos.
+- **No vulgar words.** For double meanings, say only that a word has one and
+  give the safe alternative (agarrar/tomar instead of coger; blanquillos).
+  Never explain the vulgar meaning.
+- **Language of instruction:**
+  - Pre-A1 to A2: explanations in English.
+  - B1: English explanations; prompts and feedback may be simple Spanish.
+  - B2, C1 and Profesional: all in Spanish, with English only in translations.
+- **Objectives and can-do statements:** Spanish from A1 up ("Al terminar
+  podrás…", "Puedo…"); English at Pre-A1.
+- **Pronunciation respelling style:** hyphenated syllables with the stressed
+  syllable in CAPITALS ("keh-REE-ah"). Spanish v is respelled as b
+  ("fah-BOHR").
+- **Accuracy:** every accent, ¿ and ¡ must be correct, and translations must
+  be idiomatic.
+- **Duplicates:** no duplicate cards across decks. The only exception is the
+  deliberate Spain-vs-Mexico contrast deck (`local-ojo-espana-y-doble-sentido`).
+- **No real organisations** in role-play content. The workplace lesson uses
+  the made-up "Club Horizonte".
+
+## 3. Decision log (questions asked and answers given)
+
+Newest last. Keep adding to this.
+
+| Date | Question / request | Decision |
+|---|---|---|
+| 2026-11-23 | Add every word from the uploaded PDFs | Done. Every entry not already a card became one (pronunciation, kind, article, note, example). Deck files are now the source of truth; edit them directly. |
+| 2026-11-24 | Show all decks in the app; "make it as professional as possible" | All decks live, grouped into 5 levels (Primer, Segundo, Tercer, Cuarto paso, Profesional), with search, filters and progress bars. |
+| 2026-11-24 | Sentence PDFs (Beginner, Intermediate, Advanced, Professional) | Added as pattern decks. Each note names the pattern; the example is a one-word variation. Sections under 8 sentences are paired with a neighbour. |
+| 2026-11-24 | "_1" PDFs: "these are casual decks" | The register twins (casual tú / formal usted) became **separate decks** (`frases-*-de-tu`, `frases-*-de-usted`). Each card's example shows its counterpart. |
+| 2026-11-24 | Speak Like a Local PDF (uploaded twice; identical files) | Added once, as 7 decks. Register labels: C means informal; R means "recognise, use with care". |
+| 2026-11-24 | Beginner level has no grammar; 40 missing everyday words | 9 grammar decks with a "La regla" lesson panel; missing words added to their topic decks, not a catch-all deck. |
+| 2026-11-24 | "Set up Firebase" | **Firebase Authentication only** (Google + email/password). Progress stays in the Netlify database. No Firestore, no Storage, so **no Security Rules are needed**. Project `sobremesa-61c71`. |
+| 2026-11-24 | "Do we need rules?" | No (see above). |
+| 2026-11-24 | Netlify deploy failed after adding Firebase | Netlify's secret scanner flags "AIza…" keys. The Firebase web key is public by design, so it is safe-listed in `netlify.toml` (`SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES`). Scanning stays on for everything else. |
+| 2026-11-24 | Open, watch and merge PR #3; close PR #2 | Done. PR #2 duplicated 94% of #3's cards. |
+| 2026-11-24 | **Tarjeta 03: make Sobremesa lesson- and game-centred** | Implemented: 20 lessons, a lesson player with 14 step types, the learning path as home, `/repaso` mixed review, flashcards moved to `/tarjetas` as optional, evidence split by kind. |
+| 2026-11-24 | Lesson spec contradiction on objective language | Objectives and canDo in simple Spanish from A1 (see section 2). |
+| 2026-11-24 | Accent checking | A missing accent earns 75% credit; in a fix step whose error **is** the accent, it earns 0. |
+| 2026-11-24 | "Build a map for Claude … make it downloadable" | This file. It is sent to the owner as a download, and must be kept updated. |
+| 2026-11-24 | **Tarjeta 04** (full CEFR curriculum map, Pre-A1 to C2) | **On hold: don't start it.** The owner is still working on it. When it arrives, it is documentation only (two files: `SOBREMESA_MAPA_CURRICULAR.md` and `SOBREMESA_DEPENDENCIAS_CURRICULARES.md`), with no code, database or screen changes. |
+| 2026-11-24 | "Merge once done" (Tarjeta 03 work) | Open the PR, wait for the Netlify preview to pass, then merge. |
+| 2026-11-24 | Header on small phones | With three menu items, the wordmark is hidden below 460px. The logo icon stays and is labelled "Sobremesa, inicio". |
+
+## 4. Open questions (ask; don't guess)
+
+- **The "17 methods"** (Tarjeta 03 section 3). The list has not been shared.
+  `docs/METODOLOGIA.md` has a placeholder table. Fill it when the owner sends
+  the list.
+- **Tarjeta 03 section 8 is cut off** after "Las actividades deben estar
+  conectadas con una…". Ask for the rest.
+- **Google sign-in** is untested on the live site; the build sandbox blocks
+  Google's script. The owner should test it after deploy.
+- **Deploy previews** (`deploy-preview-N--comfy-taffy-91a5b3.netlify.app`)
+  aren't in Firebase's authorized domains, so Google sign-in fails there
+  unless the owner adds them.
+- **Audio** uses the browser's built-in Spanish voice. There are no recorded
+  native audio files yet.
+- **Open-writing feedback** is self-assessment against a checklist and model
+  answers. There is no AI tutor yet.
+- **Production database:** the `lesson_attempts` migration runs on the next
+  deploy, and lesson saving is untested against it. Locally there's no
+  database, so lesson saves show "No se pudo guardar" and `/progreso` errors
+  (its activity query always hits the database; same on `main`).
+- **Tarjeta 04** is on hold until the owner finishes it (see the decision log).
+- **Earlier briefs** (Tarjeta 00 to 02 and the Master Product Blueprint) are
+  referenced by Tarjeta 04 but haven't been shared in this repo. Ask for them
+  before work that depends on them.
+
+## 5. How the app is built
+
+**Stack:** React 19, TanStack Start + Router (file-based routes, server
+functions, SSR), Vite 8, Tailwind CSS 4, TypeScript strict. Hosted on Netlify
+(project `comfy-taffy-91a5b3`; `main` deploys to production). Netlify Database
+(Postgres) stores progress. Firebase Authentication handles sign-in.
+
+```
+CLAUDE.md                         This map
+docs/METODOLOGIA.md               The learning methodology (Tarjeta 03), as implemented
+content/lessons/                  Lesson sources and tooling
+  LESSON_SPEC.md                    How to write a lesson (rules for writers/agents)
+  curriculum.json                   Lesson briefs: slug, unit, level, kind, prerequisites
+  json/<slug>.json                  Lesson source (edit these)
+  validate.py                       Checks a lesson against the format and methodology
+  build.py                          Regenerates src/lib/lessons/content/ from valid JSON
+src/
+  routes/                         Pages (see section 6)
+  components/
+    lesson/                         Lesson player and activities
+      LessonPlayer.tsx                Intro, stage tracker, step flow, evidence summary
+      Activities.tsx                  11 scored activities (games, practice, writing, speaking)
+      Present.tsx                     Explain / vocab / dialogue views
+      AudioButton.tsx                 Speaks Spanish (es-MX voice)
+    AccountMenu.tsx                 Sign in / account menu (Firebase)
+    SiteHeader.tsx, SiteFooter.tsx, ProgressBar.tsx, LessonPanel.tsx, Pips.tsx, Azulejo.tsx
+  lib/
+    lessons/
+      types.ts                        Lesson format (source of truth for structure)
+      activities.ts                   What each activity measures (game-design contract)
+      curriculum.ts                   Units, path order, lookups
+      check.ts                        Answer checking (case/punctuation/accent rules)
+      content/                        GENERATED lesson files; don't edit, run build.py
+    decks.ts                        Card types, the 7 original decks, LEVELS, merged DECKS
+    decks-upcoming*.ts              All other card decks (source of truth; edit directly)
+    scheduling.ts                   Spaced-repetition boxes for cards
+    speech.ts                       Text-to-speech and speech recognition helpers
+    firebase-config.ts              Public Firebase web config
+    firebase-client.ts              Lazy Firebase Auth loader and error messages
+  server/
+    functions.ts                    All server functions (HTTP endpoints)
+    progress.server.ts              Learner cookie, card progress, streak, accounts and merge
+    lessons.server.ts               Lesson attempts, statuses, review-practice streak
+    auth.server.ts                  Verifies Firebase ID tokens (jose, Google public keys)
+netlify/database/migrations/      SQL migrations (never edit an applied one; add new)
+netlify.toml                      Build, dev, secret-scan safe-list
+```
+
+**Database tables** (one migration per change; never edit applied ones):
+
+| Table | Purpose |
+|---|---|
+| `learners` | One row per learner: id, streak, longest streak, last studied |
+| `card_progress` | Flashcard box and due date per learner and card |
+| `review_events` | Each flashcard answer (activity grid, accuracy) |
+| `accounts` | Firebase uid → learner id |
+| `lesson_attempts` | Each finished lesson: recognition, comprehension, production, communication and evaluation tallies |
+
+**Identity:** an httpOnly cookie `sobremesa_learner` holds a random learner
+id. Signing in links it to an account. Signing out clears the cookie, and the
+account's progress returns on the next sign-in.
+
+**Server functions** (`src/server/functions.ts`):
+
+- Lessons: `getLearnHome`, `getLessonStatuses`, `recordLessonAttempt`, `recordPractice`.
+- Cards: `getHome`, `getDeckSession`, `recordReview`, `getProgress`, `resetProgress`.
+- Accounts: `signIn`, `signOut`.
+
+**Lesson structure** (`types.ts`): a lesson has five sections in a fixed
+order:
+
+| Stage | Shown to the learner as | Allowed steps |
+|---|---|---|
+| `presentacion` | Aprende | explain, vocab, dialogue |
+| `practica` | Practica | guided practice |
+| `juego` | Juega | game steps only |
+| `aplicacion` | Úsalo | a scenario and/or write |
+| `evaluacion` | Demuéstralo | mostly production; at most one choose |
+
+**Scoring:** every activity reports a score from 0 to 1 and a capacity.
+- Capacities: reconocimiento, comprension, recuperacion, construccion,
+  aplicacion, comunicacion.
+- Grouping: recognition; comprehension; production (recuperación +
+  construcción + aplicación); communication.
+- A lesson **passes** when its evaluation stage averages 70% or more
+  (`PASS_MARK` in `lessons.server.ts`; it must match `LessonPlayer.tsx`).
+
+## 6. Routes (every page and where it leads)
+
+| Route | Page | Leads to |
+|---|---|---|
+| `/` | **Learning path** (home). Hero with "Continuar/Empezar: next lesson", stats (lessons passed, streak, review), units by level with lesson status, "Cómo aprendes aquí" | `/lecciones/$slug`, `/repaso`, `/tarjetas` |
+| `/lecciones/$lessonSlug` | **Lesson**: intro (objective, can-do, new concepts, connections, stages, prerequisite warning) → steps with stage tracker and Continuar bar → evidence summary (saves attempt) | next lesson, repeat, `/` |
+| `/repaso` | **Review hub**: "Práctica mixta" (up to 10 production, listening and game steps from lessons already attempted, weakest first, interleaved) and "Tarjetas (opcional)" | a review round (in-page), `/tarjetas`, weak lessons |
+| `/tarjetas` | **Optional flashcards**: 294 decks by level, search, filters | `/estudiar/$deckSlug`, `/repaso`, `/` |
+| `/estudiar/$deckSlug` | Flashcard / multiple-choice study session (dark screen) | `/tarjetas` |
+| `/progreso` | **Progress**: lessons passed, evidence by kind, lesson by lesson; then card statistics and reset | `/lecciones/$slug`, `/tarjetas` |
+| Header | Aprender (`/`, also active on lessons), Repaso (also active on `/tarjetas` and `/estudiar`), Progreso, Sign in / account menu | |
+| Footer | Hidden on `/lecciones` and `/estudiar` | |
+
+**Learner journeys:**
+
+- **First visit, signed out.** The home shows "Empezar: Las cinco vocales"
+  (the first lesson). Nothing is saved until the first answer or lesson
+  finish creates a learner cookie.
+- **Next lesson.** The next lesson is the first one not passed whose
+  prerequisites are passed; otherwise the first one not passed. Lessons are
+  never locked. Missing prerequisites only show a warning on the intro.
+- **Lesson outcomes.**
+  - Evaluation ≥ 70%: "¡Lección superada!", with all can-do items ticked.
+  - Below 70%: "Lección completada", with the score and a suggestion to
+    repeat. Repeating reshuffles the activities.
+  - If saving fails, a retry link appears. The lesson still counts locally.
+- **Review.** Before any lesson is attempted, `/repaso` points back to the
+  lessons. Afterwards, each round is seeded by the date and round number,
+  and ends with a score and links to the weak lessons.
+- **Sign-in.**
+  - The first time, the account adopts this browser's progress.
+  - On another device, that device's signed-out progress merges into the
+    account: the newest card box wins, counts add up, the best streak is
+    kept.
+  - Signing in as user B while the browser holds user A's learner never
+    merges A into B.
+- **Reset** (on `/progreso`) clears progress but keeps the learner, so the
+  account stays linked.
+
+## 7. Before you make a decision: checklist
+
+- [ ] Does it keep lessons as the core and flashcards optional? (Section 1)
+- [ ] Is it already decided in the decision log? Follow it.
+- [ ] Is it an open question? Ask the owner instead of guessing.
+- [ ] Does new learning content follow `content/lessons/LESSON_SPEC.md` and pass `validate.py`?
+- [ ] Does every new game state its objective, capacity and evidence in `activities.ts`?
+- [ ] Is recognition still kept separate from production?
+- [ ] Is it Mexican Spanish, non-vulgar and correctly accented?
+- [ ] Any database change: a **new** migration, never an edit.
+- [ ] Card ids, deck slugs and lesson slugs are stored in the database: never rename them.
+- [ ] Works at 360px phone width with no horizontal scroll?
+- [ ] `npx tsc --noEmit` and `npm run build` pass?
+- [ ] Updated this map?
+
+## 8. Working on it
+
+```bash
+npm install
+npm run dev            # http://localhost:3000 (signed-out pages work without a database)
+npx tsc --noEmit       # type check
+npm run build          # production build
+python3 -I content/lessons/validate.py content/lessons/json/<slug>.json
+python3 -I content/lessons/build.py    # regenerate lesson content files
+```
+
+**Deploying:**
+
+- `main` deploys to production on Netlify.
+- Work on a branch and open a pull request. Netlify builds a deploy preview
+  for it.
+- Merge only when the owner asks.
+- Migrations run automatically on deploy.

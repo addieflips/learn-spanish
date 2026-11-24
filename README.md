@@ -1,13 +1,14 @@
-# Sobremesa — learn Spanish
+# Sobremesa — learn Mexican Spanish
 
-A Mexican Spanish flashcard app with spaced repetition. More than 6,000 words,
-phrases, sentences and grammar drills in nearly 300 decks, arranged in five levels from
-first greetings to workplace Spanish, and studied as flashcards or multiple
-choice. Each answer
-moves a card between six boxes (*Nuevo → Frágil → Asentado → Familiar →
-Sólido → Dominado*) that rest from 10 minutes up to 40 days, so the words you
-keep forgetting come back first. It also tracks a daily streak, accuracy and
-a four-week activity grid.
+A Mexican Spanish learning platform built around **structured lessons, guided
+practice, educational games and real communication**, from first sounds (Pre-A1)
+to C1 and a workplace track. Each lesson teaches one thing, then moves from
+practice to games to using it in a new situation, and ends with a final check
+that separates recognising an answer from producing it. Review rounds mix
+earlier lessons; flashcards (6,700 cards in 294 decks) are an optional extra.
+
+**Start with `CLAUDE.md`**: the project map with every decision, the
+architecture and all routes. The teaching method is in `docs/METODOLOGIA.md`.
 
 Live at https://comfy-taffy-91a5b3.netlify.app (Netlify project `comfy-taffy-91a5b3`).
 

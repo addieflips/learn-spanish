@@ -49,8 +49,8 @@ export function LessonPanel({ lesson, color, defaultOpen }: { lesson: Lesson; co
               <table className="w-full min-w-[280px] border-collapse text-left text-[0.92rem]">
                 <thead>
                   <tr>
-                    {lesson.table.headers.map((h) => (
-                      <th key={h} scope="col" className="border-b border-night-line py-2 pr-4 font-mono text-[0.7rem] font-normal uppercase tracking-[0.12em] text-paper/45">
+                    {lesson.table.headers.map((h, i) => (
+                      <th key={i} scope="col" className="border-b border-night-line py-2 pr-4 font-mono text-[0.7rem] font-normal uppercase tracking-[0.12em] text-paper/45">
                         {h}
                       </th>
                     ))}
