@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { AccountMenu } from "./AccountMenu";
 
 function Mark({ className = "h-7 w-7" }: { className?: string }) {
   return (
@@ -29,20 +30,20 @@ export function SiteHeader() {
           : "sticky top-0 z-50 border-b border-rule bg-paper/85 text-ink backdrop-blur"
       }
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
-        <Link to="/" className="group flex items-baseline gap-2.5">
-          <Mark className="h-[22px] w-[22px] translate-y-[3px] text-terracotta transition-transform duration-500 group-hover:rotate-[-6deg]" />
-          <span className="display text-[1.35rem] tracking-[-0.03em]">Sobremesa</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:gap-6 sm:px-8">
+        <Link to="/" className="group flex min-w-0 items-baseline gap-2 sm:gap-2.5">
+          <Mark className="h-[22px] w-[22px] shrink-0 translate-y-[3px] text-terracotta transition-transform duration-500 group-hover:rotate-[-6deg]" />
+          <span className="display text-[1.2rem] tracking-[-0.03em] sm:text-[1.35rem]">Sobremesa</span>
           <span className="eyebrow hidden sm:inline text-ink-faint">español</span>
         </Link>
-        <nav className="flex items-center gap-1">
+        <nav className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           {NAV.map((item) => {
             const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                className={`rounded-full px-3.5 py-1.5 text-[0.9rem] transition-colors duration-200 ${
+                className={`rounded-full px-2.5 py-1.5 text-[0.88rem] transition-colors duration-200 sm:px-3.5 sm:text-[0.9rem] ${
                   active
                     ? dark
                       ? "bg-night-raised text-paper"
@@ -56,6 +57,9 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <span className="ml-1 sm:ml-2">
+            <AccountMenu dark={dark} />
+          </span>
         </nav>
       </div>
     </header>

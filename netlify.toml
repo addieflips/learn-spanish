@@ -6,3 +6,10 @@
   command = "npm run dev"
   targetPort = 3000
   framework = "#custom"
+
+# The Firebase web API key in src/lib/firebase-config.ts is public by design
+# (it identifies the Firebase project and ships to every browser), but it
+# starts with "AIza", which Netlify's secret scanner flags as a Google
+# secret. Safe-list that one value; scanning stays on for everything else.
+[build.environment]
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyCntsJ2OLqcqFujnBd1EyDLRfYVzZNpo0U"

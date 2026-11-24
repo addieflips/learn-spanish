@@ -10,6 +10,8 @@ import {
   getProgressData,
   recordReviewData,
   resetProgressData,
+  signInData,
+  signOutData,
 } from "./progress.server";
 
 const RATINGS: Rating[] = ["again", "good", "easy"];
@@ -39,3 +41,12 @@ export const recordReview = createServerFn({ method: "POST" })
 export const getProgress = createServerFn({ method: "GET" }).handler(() => getProgressData());
 
 export const resetProgress = createServerFn({ method: "POST" }).handler(() => resetProgressData());
+
+export const signIn = createServerFn({ method: "POST" })
+  .validator((data: { idToken: string }) => {
+    if (!data || typeof data.idToken !== "string" || data.idToken.length > 4096) throw new Error("Bad sign-in");
+    return { idToken: data.idToken };
+  })
+  .handler(({ data }) => signInData(data.idToken));
+
+export const signOut = createServerFn({ method: "POST" }).handler(() => signOutData());

@@ -1,8 +1,9 @@
 // Server-only database logic. Imported only from server function handlers,
 // so none of this ships to the browser.
 import { getDatabase } from "@netlify/database";
-import { getCookie, setCookie } from "@tanstack/react-start/server";
+import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
 import { CARDS_BY_ID, DECKS, DECKS_BY_SLUG, TOTAL_CARDS } from "~/lib/decks";
+import { verifyFirebaseToken } from "./auth.server";
 import {
   MASTERED_BOX,
   SESSION_SIZE,
@@ -23,10 +24,7 @@ function readLearnerId(): string | null {
   return id && /^[a-zA-Z0-9-]{8,64}$/.test(id) ? id : null;
 }
 
-function ensureLearnerId(): string {
-  const existing = readLearnerId();
-  const id = existing ?? crypto.randomUUID();
-  // Refresh on every write so the cookie never quietly expires on a regular.
+function writeLearnerCookie(id: string) {
   setCookie(LEARNER_COOKIE, id, {
     httpOnly: true,
     sameSite: "lax",
@@ -34,6 +32,13 @@ function ensureLearnerId(): string {
     path: "/",
     maxAge: ONE_YEAR_SECONDS,
   });
+}
+
+function ensureLearnerId(): string {
+  const existing = readLearnerId();
+  const id = existing ?? crypto.randomUUID();
+  // Refresh on every write so the cookie never quietly expires on a regular.
+  writeLearnerCookie(id);
   return id;
 }
 
@@ -127,8 +132,14 @@ async function loadLearner(learnerId: string): Promise<LearnerRow | null> {
 }
 
 function summarizeDecks(rows: ProgressRow[]): DeckSummary[] {
+  const rowsByDeck = new Map<string, ProgressRow[]>();
+  for (const row of rows) {
+    const list = rowsByDeck.get(row.deck_slug);
+    if (list) list.push(row);
+    else rowsByDeck.set(row.deck_slug, [row]);
+  }
   return DECKS.map((deck) => {
-    const deckRows = rows.filter((row) => row.deck_slug === deck.slug);
+    const deckRows = rowsByDeck.get(deck.slug) ?? [];
     const total = deck.cards.length;
     const seen = deckRows.length;
     return {
@@ -379,8 +390,125 @@ export async function resetProgressData(): Promise<{ ok: true }> {
   const learnerId = readLearnerId();
   if (learnerId) {
     const db = getDatabase();
-    // card_progress and review_events go with it (ON DELETE CASCADE).
-    await db.sql`DELETE FROM learners WHERE id = ${learnerId}`;
+    // Clear the learning history but keep the learner row, so a signed-in
+    // account stays linked to it.
+    await db.sql`DELETE FROM card_progress WHERE learner_id = ${learnerId}`;
+    await db.sql`DELETE FROM review_events WHERE learner_id = ${learnerId}`;
+    await db.sql`
+      UPDATE learners SET streak_days = 0, longest_streak_days = 0, last_studied_on = NULL
+      WHERE id = ${learnerId}
+    `;
   }
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Accounts: Firebase sign-in linked to a learner.
+//
+// The cookie keeps holding a random learner id; the Firebase uid is only ever
+// looked up after its token has been verified. Signing in:
+//   - on a known account: switch this browser to the account's learner, and
+//     fold in any progress this browser made while signed out;
+//   - for a new account: adopt this browser's progress, or start fresh.
+
+export interface AccountResult {
+  email: string | null;
+  /** True when this browser now points at a different learner than before. */
+  switched: boolean;
+}
+
+/** Move a signed-out learner's progress into an account's learner, then remove it. */
+async function mergeLearner(sourceId: string, targetId: string) {
+  const db = getDatabase();
+  const client = await db.pool.connect();
+  try {
+    await client.query("BEGIN");
+    // Streak: keep whichever learner studied most recently; keep the best record.
+    await client.query(
+      `UPDATE learners t SET
+         streak_days = CASE WHEN t.last_studied_on IS NULL OR s.last_studied_on > t.last_studied_on
+                            THEN s.streak_days ELSE t.streak_days END,
+         last_studied_on = GREATEST(t.last_studied_on, s.last_studied_on),
+         longest_streak_days = GREATEST(t.longest_streak_days, s.longest_streak_days)
+        FROM learners s
+       WHERE t.id = $2 AND s.id = $1`,
+      [sourceId, targetId],
+    );
+    // Cards studied on both: keep the most recent box and due date, add up the counts.
+    await client.query(
+      `UPDATE card_progress t SET
+         box = CASE WHEN s.updated_at > t.updated_at THEN s.box ELSE t.box END,
+         due_at = CASE WHEN s.updated_at > t.updated_at THEN s.due_at ELSE t.due_at END,
+         times_seen = t.times_seen + s.times_seen,
+         times_correct = t.times_correct + s.times_correct,
+         updated_at = GREATEST(t.updated_at, s.updated_at)
+        FROM card_progress s
+       WHERE t.learner_id = $2 AND s.learner_id = $1 AND s.card_id = t.card_id`,
+      [sourceId, targetId],
+    );
+    // Cards only studied while signed out: move them over.
+    await client.query(
+      `UPDATE card_progress SET learner_id = $2
+        WHERE learner_id = $1
+          AND card_id NOT IN (SELECT card_id FROM card_progress WHERE learner_id = $2)`,
+      [sourceId, targetId],
+    );
+    await client.query(`UPDATE review_events SET learner_id = $2 WHERE learner_id = $1`, [sourceId, targetId]);
+    // Anything left (the merged duplicates) goes with the old learner.
+    await client.query(`DELETE FROM learners WHERE id = $1`, [sourceId]);
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+export async function signInData(idToken: string): Promise<AccountResult> {
+  const user = await verifyFirebaseToken(idToken);
+  const db = getDatabase();
+  const current = readLearnerId();
+
+  const [account] = await db.sql<{ learner_id: string }>`
+    SELECT learner_id FROM accounts WHERE firebase_uid = ${user.uid}
+  `;
+  // This browser's learner can only be adopted or merged if it exists and
+  // isn't already another account's learner.
+  const [currentInfo] = current
+    ? await db.sql<{ owned: boolean }>`
+        SELECT EXISTS (SELECT 1 FROM accounts WHERE learner_id = ${current}) AS owned
+          FROM learners WHERE id = ${current}
+      `
+    : [];
+  const currentIsFree = Boolean(currentInfo) && !currentInfo.owned;
+
+  let learnerId: string;
+  if (account) {
+    learnerId = account.learner_id;
+    if (current && current !== learnerId && currentIsFree) await mergeLearner(current, learnerId);
+    await db.sql`UPDATE accounts SET email = ${user.email} WHERE firebase_uid = ${user.uid}`;
+  } else {
+    const candidate = currentIsFree && current ? current : crypto.randomUUID();
+    await db.sql`INSERT INTO learners (id) VALUES (${candidate}) ON CONFLICT (id) DO NOTHING`;
+    await db.sql`
+      INSERT INTO accounts (firebase_uid, learner_id, email) VALUES (${user.uid}, ${candidate}, ${user.email})
+      ON CONFLICT (firebase_uid) DO NOTHING
+    `;
+    // If another tab created the account first, use the one that won.
+    const [linked] = await db.sql<{ learner_id: string }>`
+      SELECT learner_id FROM accounts WHERE firebase_uid = ${user.uid}
+    `;
+    learnerId = linked.learner_id;
+  }
+
+  writeLearnerCookie(learnerId);
+  return { email: user.email, switched: learnerId !== current };
+}
+
+export function signOutData(): { ok: true } {
+  // The next answer starts a fresh signed-out learner; the account's progress
+  // stays safe and comes back on the next sign-in.
+  deleteCookie(LEARNER_COOKIE, { path: "/" });
   return { ok: true };
 }
