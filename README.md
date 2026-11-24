@@ -1,7 +1,7 @@
 # Sobremesa — learn Spanish
 
-A Mexican Spanish flashcard app with spaced repetition. More than 5,000 words,
-phrases and full sentences in about 200 decks, arranged in five levels from
+A Mexican Spanish flashcard app with spaced repetition. More than 6,000 words,
+phrases, sentences and grammar drills in nearly 300 decks, arranged in five levels from
 first greetings to workplace Spanish, and studied as flashcards or multiple
 choice. Each answer
 moves a card between six boxes (*Nuevo → Frágil → Asentado → Familiar →
@@ -59,7 +59,10 @@ npx netlify-cli database migrations apply
   | File | What it holds |
   |---|---|
   | `decks-upcoming.ts` | First batch of theme decks |
+  | `decks-upcoming-gramatica.ts` | Beginner grammar: rule lessons with drill cards |
   | `decks-upcoming-frases.ts` | Beginner sentence patterns |
+  | `decks-upcoming-frases-mas.ts` | Intermediate, advanced and workplace sentences |
+  | `decks-upcoming-frases-registro.ts` | Casual (tú) and formal (usted) twins of those sentences |
   | `decks-upcoming-basico.ts` | Beginner word list |
   | `decks-upcoming-medio.ts` | Intermediate words and phrases |
   | `decks-upcoming-local.ts` | Casual Mexican usage, Spain vs. Mexico |
@@ -70,6 +73,10 @@ npx netlify-cli database migrations apply
 - **Levels:** each deck's `level` must be one of the five in `LEVELS` in
   `decks.ts` (Primer paso, Segundo paso, Tercer paso, Cuarto paso,
   Profesional). The home page groups decks by these.
+- **Grammar decks:** a deck with a `lesson` (intro, numbered rules, optional
+  chart) shows it as a "La regla" panel on the study screen. Its cards are
+  drills: `es` holds the prompt ("el libro → plural") and `en` holds the
+  answer and its meaning ("los libros — the books").
 - **Add or change cards:** edit the deck's file. Never rename an existing
   card `id` or deck `slug`: saved progress is stored by them.
 - **Change the database:** add a *new* migration folder under

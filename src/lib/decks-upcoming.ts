@@ -13,6 +13,7 @@ import { EXTRA_DECKS } from "./decks-upcoming-extra";
 import { FRASES_DECKS } from "./decks-upcoming-frases";
 import { GRAMATICA_DECKS } from "./decks-upcoming-gramatica";
 import { MAS_FRASES_DECKS } from "./decks-upcoming-frases-mas";
+import { REGISTRO_DECKS } from "./decks-upcoming-frases-registro";
 import { LOCAL_DECKS } from "./decks-upcoming-local";
 import { MEDIO_DECKS } from "./decks-upcoming-medio";
 import { TRABAJO_DECKS } from "./decks-upcoming-trabajo";
@@ -3215,6 +3216,7 @@ export const UPCOMING_DECKS: Deck[] = [
   ...MEDIO_DECKS,
   ...LOCAL_DECKS,
   ...MAS_FRASES_DECKS,
+  ...REGISTRO_DECKS,
   ...EXTRA_DECKS,
   ...AVANZADO_DECKS,
   ...TRABAJO_DECKS,
