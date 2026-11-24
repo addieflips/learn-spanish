@@ -47,7 +47,10 @@ export function authErrorMessage(error: unknown): string {
       return "Your browser blocked the Google window. Allow pop-ups for this site and try again.";
     case "auth/unauthorized-domain":
       return "This site isn't on the Firebase authorized domains list yet.";
+    case "auth/operation-not-allowed":
+      return "This sign-in method isn't switched on in Firebase yet.";
     default:
+      console.warn("Sign-in error", code || error);
       return "Sign-in didn't work. Please try again.";
   }
 }
