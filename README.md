@@ -83,6 +83,23 @@ npx netlify-cli database migrations apply
   `netlify/database/migrations/`. Never edit or delete an existing one;
   Netlify refuses to deploy if an applied migration changes.
 
+## Accounts (Firebase sign-in)
+
+Sign-in uses Firebase Authentication (Google, and email + password). It stays
+hidden until `src/lib/firebase-config.ts` holds the web app's config from the
+Firebase console (Project settings → Your apps). Those values are public.
+
+- The browser signs in with Firebase, then sends its ID token to the `signIn`
+  server function. The server checks it against Google's public keys
+  (`src/server/auth.server.ts`); no service-account key is needed.
+- The `accounts` table links a Firebase user to a learner. The cookie still
+  holds the random learner id, never the Firebase uid.
+- First sign-in adopts this browser's progress. Signing in on another device
+  merges that device's signed-out progress into the account.
+- Signing out clears the cookie; the account's progress waits for next time.
+- Each site address must be listed in Firebase under Authentication →
+  Settings → Authorized domains.
+
 ## Deploying
 
 Netlify builds with `vite build` and publishes `dist/client` (see
