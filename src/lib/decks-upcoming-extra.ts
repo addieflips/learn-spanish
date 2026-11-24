@@ -10,7 +10,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Conectores y adverbios",
     english: "Connectors & Adverbs",
     blurb: "The little words that glue sentences together — often, instead of, not even, of course — so your Spanish stops sounding like a list.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "marigold",
     cards: [
       {
@@ -513,7 +513,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Verbos I",
     english: "Verbs I",
     blurb: "Forty-seven everyday -ar, -er and -ir verbs, from assembling furniture to cuddling your kids, with a few Mexican favorites like aventar and cachar.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "olive",
     cards: [
       {
@@ -1075,7 +1075,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Verbos II",
     english: "Verbs II",
     blurb: "Forty-seven everyday -ar, -er and -ir verbs, from comparar to fabricar, so you can describe what people actually do.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "plum",
     cards: [
       {
@@ -1635,7 +1635,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Verbos III",
     english: "Verbs III",
     blurb: "Another round of useful verbs, felicitar through presumir, with the stem changes and spelling traps that trip learners up.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "sea",
     cards: [
       {
@@ -2195,7 +2195,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Verbos IV",
     english: "Verbs IV",
     blurb: "Forty-seven everyday verbs, from quemar las tortillas to reservar una mesa, each with a sentence you could actually say in Mexico.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "clay",
     cards: [
       {
@@ -2758,7 +2758,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Adjetivos I",
     english: "Adjectives I",
     blurb: "Fifty-five adjectives to describe food, people, weather and places, including descompuesto, the word Mexicans use for anything that stops working.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "terracotta",
     cards: [
       {
@@ -3408,7 +3408,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Adjetivos II",
     english: "Adjectives II",
     blurb: "Fifty-five more everyday adjectives — from sticky and clumsy to sacred and tremendous — so you can describe anything with precision.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "azulejo",
     cards: [
       {
@@ -4056,7 +4056,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Personas y sociedad",
     english: "People & Society",
     blurb: "The people who fill a Mexican story — in-laws, neighbors, heroes, thieves and strangers on the bus — and the words that name them.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "marigold",
     cards: [
       {
@@ -4772,7 +4772,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Ideas y conceptos I",
     english: "Ideas & Abstract Nouns I",
     blurb: "The everyday abstract nouns — attitude, luck, detail, difficulty — that let you talk about ideas, not just things.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "olive",
     cards: [
       {
@@ -5316,7 +5316,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Ideas y conceptos II",
     english: "Ideas & Abstract Nouns II",
     blurb: "More words for ideas and feelings — habits, luck, legends, mysteries — so you can tell stories and give your opinion.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "plum",
     cards: [
       {
@@ -5866,7 +5866,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Ideas y conceptos III",
     english: "Ideas & Abstract Nouns III",
     blurb: "The third round of abstract nouns, from pánico to vistazo, so you can talk about feelings, stories and big ideas.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "sea",
     cards: [
       {
@@ -6424,7 +6424,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Objetos y materiales",
     english: "Things & Materials",
     blurb: "Everyday objects and the stuff they're made of, from steel and cotton to matches, glue and the dustpan under the sink.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "clay",
     cards: [
       {
@@ -7157,7 +7157,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Naturaleza, ciencia y lugares I",
     english: "Nature, Science & Places I",
     blurb: "Eagles, waterfalls, caves and cathedrals: the words for the wild places and the built ones you'll see on a trip through Mexico.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "terracotta",
     cards: [
       {
@@ -7696,7 +7696,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Naturaleza, ciencia y lugares II",
     english: "Nature, Science & Places II",
     blurb: "Parrots, frogs and thunderstorms, bridges, ports and temples: more nature and landscape words to describe the world around you.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "azulejo",
     cards: [
       {
@@ -8229,7 +8229,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Tiempo libre, deportes y cultura",
     english: "Leisure, Sports & Culture",
     blurb: "The words for weekends and fiestas in Mexico — sports on TV, music at the party, and the papalote in the park.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "marigold",
     cards: [
       {
@@ -8847,7 +8847,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Noticias, gobierno y ley",
     english: "News, Government & Law",
     blurb: "The vocabulary of the evening noticiero — elections, courts, crime and protests — so the headlines stop being a blur.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "olive",
     cards: [
       {
@@ -9493,7 +9493,7 @@ export const EXTRA_DECKS: Deck[] = [
     title: "Tecnología, viajes y emergencias",
     english: "Technology, Travel & Emergencies",
     blurb: "Words for getting around and getting help in Mexico — from the pesero and your laptop to the embassy and the emergency exit.",
-    level: "Segundo paso",
+    level: "Tercer paso",
     accent: "plum",
     cards: [
       {

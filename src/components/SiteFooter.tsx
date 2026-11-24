@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { TOTAL_CARDS } from "~/lib/decks";
+import { DECKS, TOTAL_CARDS } from "~/lib/decks";
 
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -11,7 +11,8 @@ export function SiteFooter() {
         <div className="max-w-md">
           <p className="display-italic text-2xl">Sobremesa</p>
           <p className="mt-2 text-sm text-ink-soft">
-            The stretch of conversation that outlasts the meal. {TOTAL_CARDS} cards across seven decks,
+            The stretch of conversation that outlasts the meal. {TOTAL_CARDS.toLocaleString("en-US")} cards across{" "}
+            {DECKS.length} decks,
             scheduled by how well you actually remember them.
           </p>
         </div>

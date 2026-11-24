@@ -1,5 +1,11 @@
-// The seven decks. Card ids are stored in the database, so never rename an
+// Deck content. Card ids are stored in the database, so never rename an
 // existing id: progress for that card would be orphaned.
+//
+// The seven original decks live in this file. The rest come from the theme
+// and word-list files (decks-upcoming*.ts) and are merged into DECKS below,
+// ordered by level.
+
+import { UPCOMING_DECKS } from "./decks-upcoming";
 
 export type Accent =
   | "terracotta"
@@ -26,12 +32,45 @@ export interface Deck {
   title: string;
   english: string;
   blurb: string;
-  level: string;
+  level: Level;
   accent: Accent;
   cards: Card[];
 }
 
-export const DECKS: Deck[] = [
+/** The learning ladder, in order. Every deck carries one of these labels. */
+export const LEVELS = [
+  {
+    id: "Primer paso",
+    english: "First steps",
+    blurb: "Greetings, numbers, food and the short phrases that carry a whole first conversation.",
+  },
+  {
+    id: "Segundo paso",
+    english: "Building blocks",
+    blurb: "Core vocabulary by topic: the home, the body, clothes, weather, work, money and getting around.",
+  },
+  {
+    id: "Tercer paso",
+    english: "Everyday fluency",
+    blurb: "Intermediate verbs, opinions, feelings and plans, plus the common words most lists leave out.",
+  },
+  {
+    id: "Cuarto paso",
+    english: "Advanced",
+    blurb: "Sayings, idioms and formal language, with vocabulary for news, law, science, money and culture.",
+  },
+  {
+    id: "Profesional",
+    english: "At work",
+    blurb: "Calls, emails, accounts, orders and meetings in polished Mexican business Spanish.",
+  },
+] as const;
+
+export type Level = (typeof LEVELS)[number]["id"];
+
+const LEVEL_ORDER = new Map<string, number>(LEVELS.map((level, i) => [level.id, i]));
+
+const CORE_DECKS: Deck[] = [
   {
     slug: "saludos",
     title: "Saludos y cortesía",
@@ -2649,6 +2688,11 @@ export const DECKS: Deck[] = [
   },
 ];
 
+/** All decks, grouped by level in ladder order; within a level, source order. */
+export const DECKS: Deck[] = [...CORE_DECKS, ...UPCOMING_DECKS].sort(
+  (a, b) => (LEVEL_ORDER.get(a.level) ?? 99) - (LEVEL_ORDER.get(b.level) ?? 99),
+);
+
 export type CardWithDeck = Card & { deckSlug: string };
 
 export const ALL_CARDS: CardWithDeck[] = DECKS.flatMap((deck) =>
@@ -2657,3 +2701,8 @@ export const ALL_CARDS: CardWithDeck[] = DECKS.flatMap((deck) =>
 export const CARDS_BY_ID = new Map(ALL_CARDS.map((card) => [card.id, card]));
 export const DECKS_BY_SLUG = new Map(DECKS.map((deck) => [deck.slug, deck]));
 export const TOTAL_CARDS = ALL_CARDS.length;
+
+/** Decks of one level, in order. */
+export function decksForLevel(level: Level): Deck[] {
+  return DECKS.filter((deck) => deck.level === level);
+}

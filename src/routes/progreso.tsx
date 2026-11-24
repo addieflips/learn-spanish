@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
 import { Pips } from "~/components/Pips";
+import { ProgressBar } from "~/components/ProgressBar";
 import { accentColor } from "~/lib/accent";
-import { CARDS_BY_ID, DECKS, DECKS_BY_SLUG } from "~/lib/decks";
+import { CARDS_BY_ID, DECKS, DECKS_BY_SLUG, LEVELS } from "~/lib/decks";
 import { BOX_NAMES, restLabel } from "~/lib/scheduling";
 import { getProgress, resetProgress } from "~/server/functions";
 
@@ -236,45 +237,103 @@ function ProgressPage() {
           </section>
 
           <section className="border-t border-rule pt-10">
-            <h2 className="display text-[2rem]">Deck by deck</h2>
-            <ul className="mt-6 divide-y divide-rule border-y border-rule">
-              {data.decks.map((summary) => {
-                const deck = DECKS_BY_SLUG.get(summary.slug);
-                if (!deck) return null;
-                const color = accentColor(deck.accent);
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-[2rem]">Deck by deck</h2>
+              <p className="eyebrow text-ink-faint">
+                {data.decks.filter((d) => d.seen > 0).length} of {data.decks.length} decks started
+              </p>
+            </div>
+            <div className="mt-6 flex flex-col gap-4">
+              {LEVELS.map((level, index) => {
+                const rows = data.decks.filter((summary) => DECKS_BY_SLUG.get(summary.slug)?.level === level.id);
+                if (rows.length === 0) return null;
+                const totals = rows.reduce(
+                  (acc, r) => ({ cards: acc.cards + r.total, mastered: acc.mastered + r.mastered, seen: acc.seen + r.seen, due: acc.due + r.due }),
+                  { cards: 0, mastered: 0, seen: 0, due: 0 },
+                );
+                const started = rows.filter((r) => r.seen > 0).length;
                 return (
-                  <li key={summary.slug}>
-                    <Link
-                      to="/estudiar/$deckSlug"
-                      params={{ deckSlug: summary.slug }}
-                      className="group grid grid-cols-1 items-center gap-x-6 gap-y-3 py-5 sm:grid-cols-[1fr_auto_auto]"
-                    >
+                  <details
+                    key={level.id}
+                    open={started > 0}
+                    className="group/level rounded-[3px] border border-rule bg-card open:shadow-[0_18px_30px_-28px_rgba(36,28,21,0.5)]"
+                  >
+                    <summary className="grid cursor-pointer list-none grid-cols-1 items-center gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-[1fr_auto_auto] [&::-webkit-details-marker]:hidden">
                       <div>
-                        <h3 className="display text-[1.45rem] transition-colors group-hover:text-terracotta">{deck.title}</h3>
-                        <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">{deck.english}</p>
+                        <p className="eyebrow text-terracotta">Nivel {String(index + 1).padStart(2, "0")}</p>
+                        <h3 className="display mt-1 text-[1.5rem]">
+                          {level.id}
+                          <span className="display-italic ml-2 text-[1.05rem] text-ink-faint">{level.english}</span>
+                        </h3>
                       </div>
-                      <Pips
-                        total={summary.total}
-                        filled={summary.mastered}
-                        partial={summary.seen - summary.mastered}
-                        color={color}
-                        className="text-ink sm:w-[150px]"
-                      />
+                      <div className="sm:w-[150px]">
+                        <ProgressBar
+                          total={totals.cards}
+                          filled={totals.mastered}
+                          partial={totals.seen - totals.mastered}
+                          color="var(--color-ink)"
+                          className="text-ink"
+                          height={5}
+                        />
+                      </div>
                       <p className="text-[0.85rem] text-ink-soft sm:w-[190px] sm:text-right">
-                        {summary.mastered}/{summary.total} mastered
-                        {summary.due > 0 ? (
-                          <span className="block" style={{ color }}>
-                            {summary.due} due now
+                        {totals.mastered}/{totals.cards} mastered
+                        <span className="block text-ink-faint">
+                          {started}/{rows.length} decks started
+                          {totals.due > 0 ? ` · ${totals.due} due` : ""}
+                          <span aria-hidden="true" className="ml-2 inline-block transition-transform group-open/level:rotate-90">
+                            ›
                           </span>
-                        ) : (
-                          <span className="block text-ink-faint">resting</span>
-                        )}
+                        </span>
                       </p>
-                    </Link>
-                  </li>
+                    </summary>
+                    <ul className="divide-y divide-rule border-t border-rule px-5">
+                      {rows.map((summary) => {
+                        const deck = DECKS_BY_SLUG.get(summary.slug);
+                        if (!deck) return null;
+                        const color = accentColor(deck.accent);
+                        return (
+                          <li key={summary.slug}>
+                            <Link
+                              to="/estudiar/$deckSlug"
+                              params={{ deckSlug: summary.slug }}
+                              className="group grid grid-cols-1 items-center gap-x-6 gap-y-3 py-4 sm:grid-cols-[1fr_auto_auto]"
+                            >
+                              <div>
+                                <h4 className="display text-[1.3rem] transition-colors group-hover:text-terracotta">{deck.title}</h4>
+                                <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">{deck.english}</p>
+                              </div>
+                              <div className="sm:w-[150px]">
+                                <ProgressBar
+                                  total={summary.total}
+                                  filled={summary.mastered}
+                                  partial={summary.seen - summary.mastered}
+                                  color={color}
+                                  className="text-ink"
+                                  height={5}
+                                />
+                              </div>
+                              <p className="text-[0.85rem] text-ink-soft sm:w-[190px] sm:text-right">
+                                {summary.mastered}/{summary.total} mastered
+                                {summary.due > 0 ? (
+                                  <span className="block" style={{ color }}>
+                                    {summary.due} due now
+                                  </span>
+                                ) : summary.seen === 0 ? (
+                                  <span className="block text-ink-faint">not started</span>
+                                ) : (
+                                  <span className="block text-ink-faint">resting</span>
+                                )}
+                              </p>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
                 );
               })}
-            </ul>
+            </div>
           </section>
 
           {data.trickiest.length > 0 ? (

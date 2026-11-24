@@ -10,7 +10,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Refranes mexicanos",
     english: "Mexican Sayings",
     blurb: "Twenty-five proverbs Mexican grandmothers quote at the kitchen table — learn them and you'll finally get the joke.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "plum",
     cards: [
       {
@@ -313,7 +313,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Modismos",
     english: "Idioms",
     blurb: "The figurative phrases that make Mexican conversation sparkle — from ponerse las pilas to a la mera hora — with the stories behind them.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "sea",
     cards: [
       {
@@ -775,7 +775,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Lenguaje formal",
     english: "Formal & Professional Language",
     blurb: "The set phrases of Mexican business emails and official letters, from the opening line to the cordial sign-off.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "clay",
     cards: [
       {
@@ -1142,7 +1142,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Frases para argumentar",
     english: "Discussing & Debating",
     blurb: "How to give an opinion, concede a point and push back politely when the conversation turns into a debate.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "terracotta",
     cards: [
       {
@@ -1439,7 +1439,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Expresiones naturales",
     english: "Natural-Sounding Expressions",
     blurb: "The colloquial expressions that make you sound like you actually live in Mexico, with notes on when they fit.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "azulejo",
     cards: [
       {
@@ -1709,7 +1709,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Verbos avanzados I",
     english: "Advanced Verbs I",
     blurb: "Thirty-eight verbs that lift your Spanish past the basics, from abarcar to fortalecer, with their traps and collocations.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "marigold",
     cards: [
       {
@@ -2173,7 +2173,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Verbos avanzados II",
     english: "Advanced Verbs II",
     blurb: "Thirty-eight verbs for talking about work, plans and consequences — the ones that make your Spanish sound grown-up and precise.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "olive",
     cards: [
       {
@@ -2634,7 +2634,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Verbos avanzados III",
     english: "Advanced Verbs III",
     blurb: "More verbs for meetings, news reports and serious talks: facing problems, backing people up, resuming what you left behind.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "plum",
     cards: [
       {
@@ -3071,7 +3071,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Adjetivos avanzados I",
     english: "Advanced Adjectives I",
     blurb: "Adjectives that sharpen your opinions — call a plan bold, a task arduous or a friend loyal, with exactly the right word.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "sea",
     cards: [
       {
@@ -3505,7 +3505,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Adjetivos avanzados II",
     english: "Advanced Adjectives II",
     blurb: "Thirty-six precise adjectives for describing people, work and ideas with the nuance a fluent speaker expects.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "clay",
     cards: [
       {
@@ -3938,7 +3938,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Ideas y pensamiento",
     english: "Ideas & Thinking",
     blurb: "The abstract nouns behind opinions, debates and plans — the words that let you argue a point instead of just stating it.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "terracotta",
     cards: [
       {
@@ -4362,7 +4362,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Negocios y finanzas",
     english: "Business & Finance",
     blurb: "Money and business vocabulary the way Mexicans use it, from the balance sheet to the distributor network of a wellness company.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "azulejo",
     cards: [
       {
@@ -4976,7 +4976,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Leyes y gobierno",
     english: "Law & Government",
     blurb: "The words behind contracts, courtrooms and campaigns, so the evening news and the notary's office both make sense.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "marigold",
     cards: [
       {
@@ -5385,7 +5385,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Medios y noticias",
     english: "Media & News",
     blurb: "How Mexicans talk about headlines, sources and what went viral, from the morning paper to the group chat.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "olive",
     cards: [
       {
@@ -5612,7 +5612,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Ciencia y salud",
     english: "Science & Health",
     blurb: "The vocabulary of studies, symptoms and specialists, for reading health news and following your doctor without missing a word.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "plum",
     cards: [
       {
@@ -6022,7 +6022,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Sentimientos complejos",
     english: "Nuanced Feelings",
     blurb: "Feelings too specific for 'happy' or 'sad': the words that let you say exactly what's going on inside.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "sea",
     cards: [
       {
@@ -6372,7 +6372,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Naturaleza y medio ambiente",
     english: "Nature & Environment",
     blurb: "The words you need to talk about droughts, hurricanes, endangered species and the changing climate in Mexico.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "clay",
     cards: [
       {
@@ -6634,7 +6634,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Mundo digital",
     english: "Digital World",
     blurb: "From browsers and backups to logging in and video calls, the Spanish you need for phones, screens and the office computer.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "terracotta",
     cards: [
       {
@@ -6934,7 +6934,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Más verbos avanzados I",
     english: "More Advanced Verbs I",
     blurb: "Forty-six verbs for contracts, the news, the clinic and serious conversation, the ones that make your Spanish sound grown-up.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "azulejo",
     cards: [
       {
@@ -7493,7 +7493,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Más verbos avanzados II",
     english: "More Advanced Verbs II",
     blurb: "Forty-six verbs for reports, negotiations and newspaper headlines, the ones that make your Spanish sound like a grown-up's.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "marigold",
     cards: [
       {
@@ -8045,7 +8045,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Sustantivos abstractos I",
     english: "Abstract Nouns I",
     blurb: "The nouns people reach for when they talk about life itself: growth, balance, discipline, dignity, and the skills to get there.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "olive",
     cards: [
       {
@@ -8468,7 +8468,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Sustantivos abstractos II",
     english: "Abstract Nouns II",
     blurb: "Leadership, loyalty, resilience, willpower: the big words of speeches, job interviews and late-night heart-to-heart talks.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "plum",
     cards: [
       {
@@ -8886,7 +8886,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Profesiones",
     english: "Professions",
     blurb: "Thirty-five job titles for talking about what people do for a living, from the clinic to the construction site.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "sea",
     cards: [
       {
@@ -9351,7 +9351,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Educación",
     english: "Education",
     blurb: "The words for getting through school in Mexico, from paying colegiatura to finally defending your tesis.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "clay",
     cards: [
       {
@@ -9589,7 +9589,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Cultura e historia de México",
     english: "Mexican Culture & History",
     blurb: "The names behind Mexico's holidays, history and art, so you can follow the conversation on September 15 and Día de Muertos.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "terracotta",
     cards: [
       {
@@ -9946,7 +9946,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Adverbios y conectores avanzados",
     english: "Advanced Adverbs & Connectors",
     blurb: "The connectors that make essays, meetings and news reports flow, plus adverbs that trip up English speakers like eventualmente.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "azulejo",
     cards: [
       {
@@ -10333,7 +10333,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Verbos con preposición",
     english: "Verbs + Prepositions",
     blurb: "The preposition each verb drags along — de, en, a, con — so you stop guessing and start sounding right.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "marigold",
     cards: [
       {
@@ -10689,7 +10689,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Arte y entretenimiento",
     english: "Arts & Entertainment",
     blurb: "From a Bellas Artes stage to your Friday-night series: the words to talk about books, music, film and art.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "olive",
     cards: [
       {
@@ -11104,7 +11104,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Deportes",
     english: "Sports",
     blurb: "Game-day vocabulary for the stadium, the park court and the living room, from gol to lucha libre.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "plum",
     cards: [
       {
@@ -11356,7 +11356,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Finanzas personales",
     english: "Personal Finance",
     blurb: "Money talk at the Mexican kitchen table: quincena, aguinaldo, enganche and the card statement you really should read.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "sea",
     cards: [
       {
@@ -11680,7 +11680,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Familia y crianza",
     english: "Family & Parenting",
     blurb: "Pregnancy, tantrums, stepparents and great-grandfathers: the words for talking about raising a family the way Mexican parents do.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "clay",
     cards: [
       {
@@ -12072,7 +12072,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Vivienda y comunidad",
     english: "Housing & Community",
     blurb: "From the gated privada to the lease and the HOA fee: how Mexicans talk about buying, renting and living somewhere.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "terracotta",
     cards: [
       {
@@ -12316,7 +12316,7 @@ export const AVANZADO_DECKS: Deck[] = [
     title: "Cuerpo y apariencia",
     english: "Body & Appearance",
     blurb: "Freckles, gray hairs, a slim build, a scar on the knee: the vocabulary for describing people the way they really look.",
-    level: "Tercer paso",
+    level: "Cuarto paso",
     accent: "azulejo",
     cards: [
       {

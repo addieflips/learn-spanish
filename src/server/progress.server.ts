@@ -127,8 +127,14 @@ async function loadLearner(learnerId: string): Promise<LearnerRow | null> {
 }
 
 function summarizeDecks(rows: ProgressRow[]): DeckSummary[] {
+  const rowsByDeck = new Map<string, ProgressRow[]>();
+  for (const row of rows) {
+    const list = rowsByDeck.get(row.deck_slug);
+    if (list) list.push(row);
+    else rowsByDeck.set(row.deck_slug, [row]);
+  }
   return DECKS.map((deck) => {
-    const deckRows = rows.filter((row) => row.deck_slug === deck.slug);
+    const deckRows = rowsByDeck.get(deck.slug) ?? [];
     const total = deck.cards.length;
     const seen = deckRows.length;
     return {

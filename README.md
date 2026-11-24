@@ -1,7 +1,9 @@
 # Sobremesa — learn Spanish
 
-A Spanish flashcard app with spaced repetition. 84 everyday words and phrases
-across seven decks, studied as flashcards or multiple choice. Each answer
+A Mexican Spanish flashcard app with spaced repetition. More than 5,000 words,
+phrases and full sentences in about 200 decks, arranged in five levels from
+first greetings to workplace Spanish, and studied as flashcards or multiple
+choice. Each answer
 moves a card between six boxes (*Nuevo → Frágil → Asentado → Familiar →
 Sólido → Dominado*) that rest from 10 minutes up to 40 days, so the words you
 keep forgetting come back first. It also tracks a daily streak, accuracy and
@@ -48,13 +50,28 @@ npx netlify-cli database migrations apply
 
 ## Editing content
 
-- **Add or change cards:** edit `src/lib/decks.ts`. Never rename an existing
-  card `id`: saved progress is stored by id.
-- **Upcoming decks:** `src/lib/decks-upcoming.ts` joins decks that are written
-  but not shown yet (the home page is laid out for seven decks). The big
-  batches built from the Mexican Spanish word-list PDFs live beside it in
-  `decks-upcoming-basico.ts`, `-extra.ts`, `-avanzado.ts` and `-trabajo.ts`.
-  To switch a deck on, move it into `DECKS` in `decks.ts` with its ids intact.
+- **Where decks live:** the seven original decks are in `src/lib/decks.ts`.
+  Every other deck is in a `src/lib/decks-upcoming*.ts` file, and
+  `decks-upcoming.ts` joins them. `decks.ts` merges everything into `DECKS`,
+  sorted by level, and that list drives the home page, the study screen and
+  the progress page.
+
+  | File | What it holds |
+  |---|---|
+  | `decks-upcoming.ts` | First batch of theme decks |
+  | `decks-upcoming-frases.ts` | Beginner sentence patterns |
+  | `decks-upcoming-basico.ts` | Beginner word list |
+  | `decks-upcoming-medio.ts` | Intermediate words and phrases |
+  | `decks-upcoming-local.ts` | Casual Mexican usage, Spain vs. Mexico |
+  | `decks-upcoming-extra.ts` | Everyday words the other lists missed |
+  | `decks-upcoming-avanzado.ts` | Advanced: idioms, formal language, abstract vocabulary |
+  | `decks-upcoming-trabajo.ts` | Professional and workplace Spanish |
+
+- **Levels:** each deck's `level` must be one of the five in `LEVELS` in
+  `decks.ts` (Primer paso, Segundo paso, Tercer paso, Cuarto paso,
+  Profesional). The home page groups decks by these.
+- **Add or change cards:** edit the deck's file. Never rename an existing
+  card `id` or deck `slug`: saved progress is stored by them.
 - **Change the database:** add a *new* migration folder under
   `netlify/database/migrations/`. Never edit or delete an existing one;
   Netlify refuses to deploy if an applied migration changes.

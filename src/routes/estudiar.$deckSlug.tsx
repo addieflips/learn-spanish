@@ -29,6 +29,38 @@ const RATING_BUTTONS: { rating: Rating; label: string; hint: string; key: string
 ];
 
 /** Small seeded random generator, so a card's choices stay stable between renders. */
+
+// Type sizes for card text, stepped down as the text gets longer so full
+// sentences fit the card as comfortably as single words. Each list runs from
+// short (a word) to long (a full sentence). Kept as literal class names so
+// Tailwind can see them.
+const CARD_TEXT_SIZES = {
+  front: [
+    "text-[3.1rem] leading-[1.02] sm:text-[4rem]",
+    "text-[2.4rem] leading-[1.06] sm:text-[3rem]",
+    "text-[1.95rem] leading-[1.12] sm:text-[2.4rem]",
+    "text-[1.6rem] leading-[1.18] sm:text-[2rem]",
+  ],
+  back: [
+    "text-[2.5rem] leading-[1.05] sm:text-[3rem]",
+    "text-[2rem] leading-[1.08] sm:text-[2.4rem]",
+    "text-[1.6rem] leading-[1.14] sm:text-[1.95rem]",
+    "text-[1.35rem] leading-[1.2] sm:text-[1.65rem]",
+  ],
+  choice: [
+    "text-[2.8rem] leading-[1.04] sm:text-[3.5rem]",
+    "text-[2.2rem] leading-[1.08] sm:text-[2.8rem]",
+    "text-[1.8rem] leading-[1.14] sm:text-[2.2rem]",
+    "text-[1.5rem] leading-[1.2] sm:text-[1.85rem]",
+  ],
+} as const;
+
+function cardTextSize(text: string, spot: keyof typeof CARD_TEXT_SIZES) {
+  const n = text.length;
+  const step = n <= 18 ? 0 : n <= 34 ? 1 : n <= 60 ? 2 : 3;
+  return CARD_TEXT_SIZES[spot][step];
+}
+
 function seededRandom(seed: string) {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i += 1) {
@@ -261,7 +293,7 @@ function StudySession({
                 <Azulejo size={46} opacity={0.2} />
               </div>
               <span className="eyebrow text-paper/45">{item?.isFresh ? "Nueva" : boxName(item?.box ?? 0)}</span>
-              <p className="display text-[3.1rem] leading-[1.02] text-paper sm:text-[4rem]">
+              <p className={`display text-balance break-words text-paper ${cardTextSize(card.es, "front")}`}>
                 {card.article ? <span className="display-italic text-[0.55em] text-paper/50">{card.article} </span> : null}
                 {card.es}
               </p>
@@ -274,7 +306,7 @@ function StudySession({
                 <span className="eyebrow" style={{ color }}>
                   {card.kind}
                 </span>
-                <p className="display mt-3 text-[2.5rem] leading-[1.05] sm:text-[3rem]">{card.en}</p>
+                <p className={`display mt-3 text-balance break-words ${cardTextSize(card.en, "back")}`}>{card.en}</p>
                 <p className="mt-2 font-mono text-[0.85rem] tracking-[0.06em] text-ink-faint">{card.say}</p>
               </div>
               <div className="mt-6 border-t border-rule pt-4">
@@ -319,7 +351,7 @@ function StudySession({
               <Azulejo size={46} opacity={0.2} />
             </div>
             <span className="eyebrow text-paper/45">What does this mean?</span>
-            <p className="display mt-3 text-[2.8rem] leading-[1.04] text-paper sm:text-[3.5rem]">
+            <p className={`display mt-3 text-balance break-words text-paper ${cardTextSize(card.es, "choice")}`}>
               {card.article ? <span className="display-italic text-[0.55em] text-paper/50">{card.article} </span> : null}
               {card.es}
             </p>
@@ -528,7 +560,7 @@ function DeckNotFound() {
       <div className="mx-auto max-w-xl px-5 py-28 text-center sm:px-8">
         <p className="eyebrow text-terracotta">Mazo no encontrado</p>
         <h1 className="display mt-4 text-[2.8rem]">No deck by that name</h1>
-        <p className="mt-4 text-paper/60">The link may be out of date. All seven decks are on the home page.</p>
+        <p className="mt-4 text-paper/60">The link may be out of date. Every deck is listed on the home page.</p>
         <Link
           to="/"
           className="mt-8 inline-block rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5"

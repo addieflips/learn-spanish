@@ -1,16 +1,18 @@
-// Decks that are written and checked but not shown in the app yet.
-// The home page is laid out for seven decks, so these wait here until it can
-// show more. To switch one on, move it into DECKS in decks.ts (keep its card
-// ids exactly as they are: saved progress is stored by id).
+// Every deck beyond the seven originals in decks.ts. decks.ts merges these
+// into DECKS, so they appear in the app like any other deck. Card ids are
+// stored in the database: never rename an existing id.
 //
-// The first batch of theme decks lives in this file. Later batches, built from
-// the Mexican Spanish word-list PDFs, live in their own files and are joined
+// The first batch of theme decks lives in this file. The batches built from
+// the Mexican Spanish word-list PDFs live in their own files and are joined
 // into UPCOMING_DECKS at the bottom.
 
 import type { Deck } from "./decks";
 import { AVANZADO_DECKS } from "./decks-upcoming-avanzado";
 import { BASICO_DECKS } from "./decks-upcoming-basico";
 import { EXTRA_DECKS } from "./decks-upcoming-extra";
+import { FRASES_DECKS } from "./decks-upcoming-frases";
+import { LOCAL_DECKS } from "./decks-upcoming-local";
+import { MEDIO_DECKS } from "./decks-upcoming-medio";
 import { TRABAJO_DECKS } from "./decks-upcoming-trabajo";
 
 const FIRST_BATCH: Deck[] = [
@@ -3204,7 +3206,10 @@ const FIRST_BATCH: Deck[] = [
 
 export const UPCOMING_DECKS: Deck[] = [
   ...FIRST_BATCH,
+  ...FRASES_DECKS,
   ...BASICO_DECKS,
+  ...MEDIO_DECKS,
+  ...LOCAL_DECKS,
   ...EXTRA_DECKS,
   ...AVANZADO_DECKS,
   ...TRABAJO_DECKS,
