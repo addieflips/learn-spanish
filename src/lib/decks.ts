@@ -96,7 +96,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-buenos-dias",
         es: "buenos días",
         en: "good morning",
-        say: "BWEH-nos DEE-ahs",
+        say: "BWEH-nohs DEE-ahs",
         kind: "phrase",
         note: 'Plural in Spanish — literally "good days".',
         example: {
@@ -108,7 +108,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-buenas-tardes",
         es: "buenas tardes",
         en: "good afternoon",
-        say: "BWEH-nas TAR-des",
+        say: "BWEH-nahs TAHR-dehs",
         kind: "phrase",
         note: "Used from roughly lunch until dark.",
         example: {
@@ -120,7 +120,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-buenas-noches",
         es: "buenas noches",
         en: "good evening / good night",
-        say: "BWEH-nas NO-ches",
+        say: "BWEH-nahs NOH-chehs",
         kind: "phrase",
         note: "Both a greeting and a farewell after dark.",
         example: {
@@ -132,7 +132,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-como-estas",
         es: "¿cómo estás?",
         en: "how are you?",
-        say: "KOH-mo es-TAHS",
+        say: "KOH-moh ehs-TAHS",
         kind: "phrase",
         note: "Informal. Use ¿cómo está? with someone you address as usted.",
         example: {
@@ -144,7 +144,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-como-te-llamas",
         es: "¿cómo te llamas?",
         en: "what's your name?",
-        say: "KOH-mo teh YAH-mas",
+        say: "KOH-moh teh YAH-mahs",
         kind: "phrase",
         note: 'Literally "how do you call yourself?"',
         example: {
@@ -156,7 +156,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-mucho-gusto",
         es: "mucho gusto",
         en: "nice to meet you",
-        say: "MOO-cho GOOS-toh",
+        say: "MOO-choh GOOS-toh",
         kind: "phrase",
         example: {
           es: "Mucho gusto, he oído hablar de ti.",
@@ -167,7 +167,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-por-favor",
         es: "por favor",
         en: "please",
-        say: "por fah-VOR",
+        say: "pohr fah-BOHR",
         kind: "phrase",
         example: {
           es: "Un café con leche, por favor.",
@@ -178,7 +178,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-gracias",
         es: "gracias",
         en: "thank you",
-        say: "GRAH-syas",
+        say: "GRAH-syahs",
         kind: "phrase",
         note: "Muchas gracias for extra warmth.",
         example: {
@@ -202,7 +202,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-lo-siento",
         es: "lo siento",
         en: "I'm sorry",
-        say: "lo SYEN-toh",
+        say: "loh SYEHN-toh",
         kind: "phrase",
         note: "For regret. For bumping into someone, use perdón.",
         example: {
@@ -214,7 +214,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-perdon",
         es: "perdón",
         en: "excuse me / sorry",
-        say: "per-DOHN",
+        say: "pehr-DOHN",
         kind: "phrase",
         note: "The all-purpose word for squeezing past someone.",
         example: {
@@ -226,7 +226,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-hasta-luego",
         es: "hasta luego",
         en: "see you later",
-        say: "AHS-tah LWEH-go",
+        say: "AHS-tah LWEH-goh",
         kind: "phrase",
         example: {
           es: "Me voy corriendo. ¡Hasta luego!",
@@ -261,7 +261,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-muy-bien-y-tu",
         es: "muy bien, ¿y tú?",
         en: "very well, and you?",
-        say: "mooy BYEN ee TOO",
+        say: "mooy BYEHN ee TOO",
         kind: "phrase",
         note: "With someone you call usted: ¿y usted?",
         example: {
@@ -285,7 +285,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-esta-bien",
         es: "está bien",
         en: "it's okay / all right",
-        say: "es-TAH BYEN",
+        say: "ehs-TAH BYEHN",
         kind: "phrase",
         note: "For agreeing to a plan or reassuring someone.",
         example: {
@@ -309,7 +309,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-de-donde-eres",
         es: "¿de dónde eres?",
         en: "where are you from?",
-        say: "deh DOHN-deh EH-res",
+        say: "deh DOHN-deh EH-rehs",
         kind: "phrase",
         note: "With usted: ¿de dónde es? Answer with soy de...",
         example: {
@@ -321,7 +321,7 @@ const CORE_DECKS: Deck[] = [
         id: "saludos-cuantos-anos",
         es: "¿cuántos años tienes?",
         en: "how old are you?",
-        say: "KWAHN-tohs AH-nyohs TYEH-nes",
+        say: "KWAHN-tohs AH-nyohs TYEH-nehs",
         kind: "phrase",
         note: "Spanish uses tener (to have) for age: tengo treinta años.",
         example: {
@@ -414,7 +414,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-desayuno",
         es: "desayuno",
         en: "breakfast",
-        say: "deh-sah-YOO-no",
+        say: "deh-sah-YOO-noh",
         kind: "noun",
         article: "el",
         example: {
@@ -426,7 +426,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-almuerzo",
         es: "almuerzo",
         en: "lunch",
-        say: "al-MWER-so",
+        say: "ahl-MWEHR-soh",
         kind: "noun",
         article: "el",
         note: "In Spain the midday meal is often just la comida.",
@@ -463,7 +463,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-queso",
         es: "queso",
         en: "cheese",
-        say: "KEH-so",
+        say: "KEH-soh",
         kind: "noun",
         article: "el",
         example: {
@@ -475,7 +475,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-pollo",
         es: "pollo",
         en: "chicken",
-        say: "PO-yo",
+        say: "POH-yoh",
         kind: "noun",
         article: "el",
         example: {
@@ -487,7 +487,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-verduras",
         es: "verduras",
         en: "vegetables",
-        say: "ver-DOO-ras",
+        say: "behr-DOO-rahs",
         kind: "noun",
         article: "las",
         example: {
@@ -499,7 +499,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-manzana",
         es: "manzana",
         en: "apple",
-        say: "man-SAH-nah",
+        say: "mahn-SAH-nah",
         kind: "noun",
         article: "la",
         note: "In some cities una manzana is also a city block.",
@@ -537,7 +537,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-cuenta",
         es: "cuenta",
         en: "the bill / check",
-        say: "KWEN-tah",
+        say: "KWEHN-tah",
         kind: "noun",
         article: "la",
         note: "La cuenta, por favor is the whole sentence you need.",
@@ -550,7 +550,7 @@ const CORE_DECKS: Deck[] = [
         id: "comida-tengo-hambre",
         es: "tengo hambre",
         en: "I'm hungry",
-        say: "TEN-go AHM-breh",
+        say: "TEHN-goh AHM-breh",
         kind: "phrase",
         note: 'Spanish "has" hunger rather than "is" hungry.',
         example: {
@@ -753,7 +753,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-aeropuerto",
         es: "aeropuerto",
         en: "airport",
-        say: "ah-eh-ro-PWER-toh",
+        say: "ah-eh-roh-PWEHR-toh",
         kind: "noun",
         article: "el",
         example: {
@@ -765,7 +765,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-estacion",
         es: "estación",
         en: "station",
-        say: "es-tah-SYON",
+        say: "ehs-tah-SYOHN",
         kind: "noun",
         article: "la",
         example: {
@@ -813,7 +813,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-izquierda",
         es: "a la izquierda",
         en: "to the left",
-        say: "ah lah ees-KYER-dah",
+        say: "ah lah ees-KYEHR-dah",
         kind: "phrase",
         example: {
           es: "El museo queda a la izquierda.",
@@ -824,7 +824,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-todo-recto",
         es: "todo recto",
         en: "straight ahead",
-        say: "TOH-doh REK-toh",
+        say: "TOH-doh REHK-toh",
         kind: "phrase",
         example: {
           es: "Sigue todo recto hasta la plaza.",
@@ -835,7 +835,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-donde-esta",
         es: "¿dónde está...?",
         en: "where is...?",
-        say: "DON-deh es-TAH",
+        say: "DOHN-deh ehs-TAH",
         kind: "phrase",
         example: {
           es: "Perdón, ¿dónde está el baño?",
@@ -883,7 +883,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-estoy-perdido",
         es: "estoy perdido",
         en: "I'm lost",
-        say: "es-TOY per-DEE-doh",
+        say: "ehs-TOY pehr-DEE-doh",
         kind: "phrase",
         note: "Say perdida if you are speaking about yourself in the feminine.",
         example: {
@@ -919,7 +919,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-pasaporte",
         es: "pasaporte",
         en: "passport",
-        say: "pah-sah-POR-teh",
+        say: "pah-sah-POHR-teh",
         kind: "noun",
         article: "el",
         example: {
@@ -943,7 +943,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-reservacion",
         es: "reservación",
         en: "reservation, booking",
-        say: "rreh-ser-bah-SYOHN",
+        say: "rreh-sehr-bah-SYOHN",
         kind: "noun",
         article: "la",
         note: "Mexico usually says reservación; Spain prefers reserva. Both are correct.",
@@ -982,7 +982,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-tren",
         es: "tren",
         en: "train",
-        say: "TREN",
+        say: "TREHN",
         kind: "noun",
         article: "el",
         note: "Buses are more common than trains for travel in Mexico, but you'll see tren in names like el Tren Maya.",
@@ -995,7 +995,7 @@ const CORE_DECKS: Deck[] = [
         id: "viaje-barco",
         es: "barco",
         en: "ship, boat",
-        say: "BAR-koh",
+        say: "BAHR-koh",
         kind: "noun",
         article: "el",
         note: "A small motorboat is una lancha.",
@@ -1066,7 +1066,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-que-hora-es",
         es: "¿qué hora es?",
         en: "what time is it?",
-        say: "keh OH-rah es",
+        say: "keh OH-rah ehs",
         kind: "phrase",
         example: {
           es: "Perdón, ¿qué hora es?",
@@ -1112,7 +1112,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-ayer",
         es: "ayer",
         en: "yesterday",
-        say: "ah-YER",
+        say: "ah-YEHR",
         kind: "adverb",
         example: {
           es: "Ayer llovió todo el día.",
@@ -1135,7 +1135,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-mes",
         es: "mes",
         en: "month",
-        say: "mes",
+        say: "mehs",
         kind: "noun",
         article: "el",
         example: {
@@ -1147,7 +1147,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-ano",
         es: "año",
         en: "year",
-        say: "AH-nyo",
+        say: "AH-nyoh",
         kind: "noun",
         article: "el",
         note: "The tilde matters — ano means something else entirely.",
@@ -1160,7 +1160,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-temprano",
         es: "temprano",
         en: "early",
-        say: "tem-PRAH-no",
+        say: "tehm-PRAH-noh",
         kind: "adverb",
         example: {
           es: "Me levanto temprano los martes.",
@@ -1171,7 +1171,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-tarde",
         es: "tarde",
         en: "late / afternoon",
-        say: "TAR-deh",
+        say: "TAHR-deh",
         kind: "adverb",
         note: "La tarde is the afternoon; tarde on its own means late.",
         example: {
@@ -1195,7 +1195,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-siempre",
         es: "siempre",
         en: "always",
-        say: "SYEM-preh",
+        say: "SYEHM-preh",
         kind: "adverb",
         example: {
           es: "Siempre desayuno de pie.",
@@ -1219,7 +1219,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-tiempo",
         es: "tiempo",
         en: "time (in general)",
-        say: "TYEM-poh",
+        say: "TYEHM-poh",
         kind: "noun",
         article: "el",
         note: "Also \"weather\": hace buen tiempo. In Mexico people usually say el clima for weather.",
@@ -1284,7 +1284,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-a-veces",
         es: "a veces",
         en: "sometimes",
-        say: "ah BEH-ses",
+        say: "ah BEH-sehs",
         kind: "adverb",
         example: {
           es: "A veces como en la oficina.",
@@ -1295,7 +1295,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-antes-de",
         es: "antes de",
         en: "before",
-        say: "AHN-tes deh",
+        say: "AHN-tehs deh",
         kind: "phrase",
         note: "Followed by a noun or an infinitive: antes de salir.",
         example: {
@@ -1307,7 +1307,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-despues-de",
         es: "después de",
         en: "after",
-        say: "des-PWES deh",
+        say: "dehs-PWEHS deh",
         kind: "phrase",
         example: {
           es: "Después de la clase vamos por un café.",
@@ -1341,7 +1341,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-otra-vez",
         es: "otra vez",
         en: "again",
-        say: "OH-trah BES",
+        say: "OH-trah BEHS",
         kind: "phrase",
         note: "De nuevo also means \"again\".",
         example: {
@@ -1388,7 +1388,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-tres",
         es: "tres",
         en: "three",
-        say: "TRES",
+        say: "TREHS",
         kind: "number",
         example: {
           es: "Mi clase empieza a las tres.",
@@ -1465,7 +1465,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-diez",
         es: "diez",
         en: "ten",
-        say: "DYES",
+        say: "DYEHS",
         kind: "number",
         example: {
           es: "Son diez pesos, joven.",
@@ -1536,7 +1536,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-cincuenta",
         es: "cincuenta",
         en: "fifty",
-        say: "seen-KWEN-tah",
+        say: "seen-KWEHN-tah",
         kind: "number",
         note: "Cuarenta (40), sesenta (60), setenta (70), ochenta (80), noventa (90).",
         example: {
@@ -1548,7 +1548,7 @@ const CORE_DECKS: Deck[] = [
         id: "tiempo-cien",
         es: "cien",
         en: "one hundred",
-        say: "SYEN",
+        say: "SYEHN",
         kind: "number",
         note: "Exactly 100 is cien; from 101 it's ciento: ciento uno.",
         example: {
@@ -1596,7 +1596,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-hermana",
         es: "hermana",
         en: "sister",
-        say: "er-MAH-nah",
+        say: "ehr-MAH-nah",
         kind: "noun",
         article: "la",
         example: {
@@ -1608,7 +1608,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-hermano",
         es: "hermano",
         en: "brother",
-        say: "er-MAH-no",
+        say: "ehr-MAH-noh",
         kind: "noun",
         article: "el",
         example: {
@@ -1632,7 +1632,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-hijo",
         es: "hijo",
         en: "son",
-        say: "EE-ho",
+        say: "EE-hoh",
         kind: "noun",
         article: "el",
         example: {
@@ -1644,7 +1644,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-amigo",
         es: "amigo",
         en: "friend",
-        say: "ah-MEE-go",
+        say: "ah-MEE-goh",
         kind: "noun",
         article: "el",
         note: "Una amiga for a female friend.",
@@ -1670,7 +1670,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-abuelos",
         es: "abuelos",
         en: "grandparents",
-        say: "ah-BWEH-los",
+        say: "ah-BWEH-lohs",
         kind: "noun",
         article: "los",
         example: {
@@ -1682,7 +1682,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-vecino",
         es: "vecino",
         en: "neighbour",
-        say: "beh-SEE-no",
+        say: "beh-SEE-noh",
         kind: "noun",
         article: "el",
         example: {
@@ -1694,7 +1694,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-gente",
         es: "gente",
         en: "people",
-        say: "HEN-teh",
+        say: "HEHN-teh",
         kind: "noun",
         article: "la",
         note: "Singular in Spanish: la gente es amable.",
@@ -1707,7 +1707,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-nino",
         es: "niño",
         en: "child / boy",
-        say: "NEE-nyo",
+        say: "NEE-nyoh",
         kind: "noun",
         article: "el",
         example: {
@@ -1769,7 +1769,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-maestro",
         es: "maestro / maestra",
         en: "teacher",
-        say: "mah-ES-troh / mah-ES-trah",
+        say: "mah-EHS-troh / mah-EHS-trah",
         kind: "noun",
         article: "el / la",
         note: "In Mexico maestro is the usual word for a schoolteacher; profesor is common at university.",
@@ -1782,7 +1782,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-estudiante",
         es: "estudiante",
         en: "student",
-        say: "es-too-DYAHN-teh",
+        say: "ehs-too-DYAHN-teh",
         kind: "noun",
         article: "el / la",
         note: "Words ending in -ante or -ista are the same for men and women: el / la periodista.",
@@ -1795,7 +1795,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-cocinero",
         es: "cocinero / cocinera",
         en: "cook",
-        say: "koh-see-NEH-roh",
+        say: "koh-see-NEH-roh / koh-see-NEH-rah",
         kind: "noun",
         article: "el / la",
         note: "A professional chef is also called chef.",
@@ -1808,7 +1808,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-chilango",
         es: "chilango / chilanga",
         en: "person from Mexico City",
-        say: "chee-LAHN-goh",
+        say: "chee-LAHN-goh / chee-LAHN-gah",
         kind: "noun · informal",
         note: "Informal. Many people from the capital use it proudly, but it can also be teasing. Neutral: capitalino or de la Ciudad de México.",
         example: {
@@ -1820,7 +1820,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-norteno",
         es: "norteño / norteña",
         en: "person from northern Mexico; norteño music",
-        say: "nor-TEH-nyoh",
+        say: "nohr-TEH-nyoh / nohr-TEH-nyah",
         kind: "noun",
         note: "For the south people simply say del sur. Avoid sureño: it's rare in Mexico, and in the US it's the name of a gang.",
         example: {
@@ -1832,7 +1832,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-oaxaqueno",
         es: "oaxaqueño / oaxaqueña",
         en: "person from Oaxaca",
-        say: "wah-hah-KEH-nyoh",
+        say: "wah-hah-KEH-nyoh / wah-hah-KEH-nyah",
         kind: "noun",
         example: {
           es: "Mi abuela es oaxaqueña y habla zapoteco.",
@@ -1843,7 +1843,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-tapatio",
         es: "tapatío / tapatía",
         en: "person from Guadalajara",
-        say: "tah-pah-TEE-oh",
+        say: "tah-pah-TEE-oh / tah-pah-TEE-ah",
         kind: "noun",
         note: "Also used for things from the city, like el jarabe tapatío (the Mexican hat dance).",
         example: {
@@ -1855,7 +1855,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-poblano",
         es: "poblano / poblana",
         en: "person from Puebla",
-        say: "poh-BLAH-noh",
+        say: "poh-BLAH-noh / poh-BLAH-nah",
         kind: "noun",
         note: "Also the poblano chili and mole poblano.",
         example: {
@@ -1867,7 +1867,7 @@ const CORE_DECKS: Deck[] = [
         id: "gente-yucateco",
         es: "yucateco / yucateca",
         en: "person from Yucatán",
-        say: "yoo-kah-TEH-koh",
+        say: "yoo-kah-TEH-koh / yoo-kah-TEH-kah",
         kind: "noun",
         note: "Spanish in Yucatán uses many words from Maya.",
         example: {
@@ -1890,7 +1890,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-ser",
         es: "ser",
         en: "to be (essence)",
-        say: "ser",
+        say: "sehr",
         kind: "verb",
         note: "Soy, eres, es. Used for identity and lasting traits.",
         example: {
@@ -1902,7 +1902,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-estar",
         es: "estar",
         en: "to be (state, place)",
-        say: "es-TAR",
+        say: "ehs-TAHR",
         kind: "verb",
         note: "Estoy, estás, está. Used for moods and locations.",
         example: {
@@ -1914,7 +1914,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-tener",
         es: "tener",
         en: "to have",
-        say: "teh-NER",
+        say: "teh-NEHR",
         kind: "verb",
         note: "Tengo, tienes, tiene. Also carries age: tengo veinte años.",
         example: {
@@ -1926,7 +1926,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-hacer",
         es: "hacer",
         en: "to do / to make",
-        say: "ah-SER",
+        say: "ah-SEHR",
         kind: "verb",
         note: "Hago, haces, hace. Also weather: hace frío.",
         example: {
@@ -1950,7 +1950,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-querer",
         es: "querer",
         en: "to want / to love",
-        say: "keh-RER",
+        say: "keh-REHR",
         kind: "verb",
         note: "Quiero, quieres, quiere. Te quiero is affectionate love.",
         example: {
@@ -1962,7 +1962,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-poder",
         es: "poder",
         en: "to be able to / can",
-        say: "po-DER",
+        say: "poh-DEHR",
         kind: "verb",
         note: "Puedo, puedes, puede.",
         example: {
@@ -1974,7 +1974,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-saber",
         es: "saber",
         en: "to know (facts)",
-        say: "sah-BER",
+        say: "sah-BEHR",
         kind: "verb",
         note: "Sé, sabes, sabe. For knowing people, use conocer.",
         example: {
@@ -2010,7 +2010,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-ver",
         es: "ver",
         en: "to see / to watch",
-        say: "ber",
+        say: "behr",
         kind: "verb",
         note: "Veo, ves, ve.",
         example: {
@@ -2022,7 +2022,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-dar",
         es: "dar",
         en: "to give",
-        say: "dar",
+        say: "dahr",
         kind: "verb",
         note: "Doy, das, da. Dar un paseo means to take a walk.",
         example: {
@@ -2034,7 +2034,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-conocer",
         es: "conocer",
         en: "to know (people, places)",
-        say: "koh-noh-SER",
+        say: "koh-noh-SEHR",
         kind: "verb",
         note: "yo conozco. Use saber for facts, conocer for people and places.",
         example: {
@@ -2046,7 +2046,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-pensar",
         es: "pensar",
         en: "to think",
-        say: "pen-SAR",
+        say: "pehn-SAHR",
         kind: "verb",
         note: "e → ie: yo pienso. Pensar en = to think about.",
         example: {
@@ -2058,7 +2058,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-poner",
         es: "poner",
         en: "to put",
-        say: "poh-NER",
+        say: "poh-NEHR",
         kind: "verb",
         note: "yo pongo. Ponerse = to put on (clothes).",
         example: {
@@ -2082,7 +2082,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-traer",
         es: "traer",
         en: "to bring",
-        say: "trah-ER",
+        say: "trah-EHR",
         kind: "verb",
         note: "yo traigo. In Mexico traer also means \"to have on you\": ¿traes cambio?",
         example: {
@@ -2106,7 +2106,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-dormir",
         es: "dormir",
         en: "to sleep",
-        say: "dor-MEER",
+        say: "dohr-MEER",
         kind: "verb",
         note: "o → ue: yo duermo.",
         example: {
@@ -2118,7 +2118,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-almorzar",
         es: "almorzar",
         en: "to have a late breakfast / brunch",
-        say: "ahl-mor-SAR",
+        say: "ahl-mohr-SAHR",
         kind: "verb",
         note: "o → ue: yo almuerzo. In Mexico el almuerzo is a hearty mid-morning meal; elsewhere it often means lunch.",
         example: {
@@ -2130,7 +2130,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-comenzar",
         es: "comenzar",
         en: "to start, to begin",
-        say: "koh-men-SAR",
+        say: "koh-mehn-SAHR",
         kind: "verb",
         note: "e → ie: yo comienzo. Empezar means the same and is more common in speech.",
         example: {
@@ -2142,7 +2142,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-perder",
         es: "perder",
         en: "to lose; to miss (a bus, a flight)",
-        say: "per-DER",
+        say: "pehr-DEHR",
         kind: "verb",
         note: "e → ie: yo pierdo.",
         example: {
@@ -2154,7 +2154,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-mentir",
         es: "mentir",
         en: "to lie (tell a lie)",
-        say: "men-TEER",
+        say: "mehn-TEER",
         kind: "verb",
         note: "e → ie: yo miento. A lie is una mentira.",
         example: {
@@ -2166,7 +2166,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-servir",
         es: "servir",
         en: "to serve; to work (function)",
-        say: "ser-BEER",
+        say: "sehr-BEER",
         kind: "verb",
         note: "e → i: yo sirvo. No sirve = it doesn't work.",
         example: {
@@ -2178,7 +2178,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-mover",
         es: "mover",
         en: "to move (something)",
-        say: "moh-BER",
+        say: "moh-BEHR",
         kind: "verb",
         note: "o → ue: yo muevo. Moving house is mudarse.",
         example: {
@@ -2190,7 +2190,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-volar",
         es: "volar",
         en: "to fly",
-        say: "boh-LAR",
+        say: "boh-LAHR",
         kind: "verb",
         note: "o → ue: yo vuelo. Un vuelo = a flight.",
         example: {
@@ -2202,7 +2202,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-caer",
         es: "caer",
         en: "to fall",
-        say: "kah-ER",
+        say: "kah-EHR",
         kind: "verb",
         note: "yo caigo. Caerse is the everyday \"to fall down\"; me cae bien = I like him/her.",
         example: {
@@ -2226,7 +2226,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-manejar",
         es: "manejar",
         en: "to drive",
-        say: "mah-neh-HAR",
+        say: "mah-neh-HAHR",
         kind: "verb",
         note: "Mexico says manejar. Conducir (yo conduzco) is the word in Spain and in formal writing.",
         example: {
@@ -2238,7 +2238,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-enviar",
         es: "enviar",
         en: "to send",
-        say: "en-bee-AR",
+        say: "ehn-bee-AHR",
         kind: "verb",
         note: "yo envío (stress on the í). In conversation Mexicans usually say mandar.",
         example: {
@@ -2250,7 +2250,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-encontrar",
         es: "encontrar",
         en: "to find; to meet",
-        say: "en-kohn-TRAR",
+        say: "ehn-kohn-TRAHR",
         kind: "verb",
         note: "o → ue: yo encuentro.",
         example: {
@@ -2262,7 +2262,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-gustar",
         es: "gustar",
         en: "to like (literally \"to please\")",
-        say: "goos-TAR",
+        say: "goos-TAHR",
         kind: "verb",
         note: "Works backwards from English: me gusta el café (coffee pleases me). Plural thing: me gustan los tacos.",
         example: {
@@ -2274,7 +2274,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-hay",
         es: "hay",
         en: "there is, there are",
-        say: "AY",
+        say: "EYE",
         kind: "verb",
         note: "From haber. One form for singular and plural: hay un banco, hay dos bancos.",
         example: {
@@ -2286,7 +2286,7 @@ const CORE_DECKS: Deck[] = [
         id: "verbos-tener-que",
         es: "tener que",
         en: "to have to",
-        say: "teh-NER keh",
+        say: "teh-NEHR keh",
         kind: "phrase",
         note: "tener + que + infinitive: tengo que trabajar.",
         example: {
@@ -2322,7 +2322,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-cocina",
         es: "cocina",
         en: "kitchen",
-        say: "ko-SEE-nah",
+        say: "koh-SEE-nah",
         kind: "noun",
         article: "la",
         note: "Also the verb cocinar, to cook.",
@@ -2335,7 +2335,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-cuarto",
         es: "cuarto",
         en: "room",
-        say: "KWAR-toh",
+        say: "KWAHR-toh",
         kind: "noun",
         article: "el",
         note: 'Also means "a quarter" when telling time.',
@@ -2348,7 +2348,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-ventana",
         es: "ventana",
         en: "window",
-        say: "ben-TAH-nah",
+        say: "behn-TAH-nah",
         kind: "noun",
         article: "la",
         example: {
@@ -2360,7 +2360,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-puerta",
         es: "puerta",
         en: "door / gate",
-        say: "PWER-tah",
+        say: "PWEHR-tah",
         kind: "noun",
         article: "la",
         example: {
@@ -2384,7 +2384,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-tienda",
         es: "tienda",
         en: "shop",
-        say: "TYEN-dah",
+        say: "TYEHN-dah",
         kind: "noun",
         article: "la",
         example: {
@@ -2396,7 +2396,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-mercado",
         es: "mercado",
         en: "market",
-        say: "mer-KAH-doh",
+        say: "mehr-KAH-doh",
         kind: "noun",
         article: "el",
         example: {
@@ -2420,7 +2420,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-barrio",
         es: "barrio",
         en: "neighbourhood",
-        say: "BAH-rryo",
+        say: "BAH-rryoh",
         kind: "noun",
         article: "el",
         note: "Roll the double r.",
@@ -2445,7 +2445,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-ascensor",
         es: "ascensor",
         en: "lift / elevator",
-        say: "ah-sen-SOR",
+        say: "ah-sehn-SOHR",
         kind: "noun",
         article: "el",
         note: "El elevador in much of Latin America.",
@@ -2471,7 +2471,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-departamento",
         es: "departamento",
         en: "apartment",
-        say: "deh-par-tah-MEN-toh",
+        say: "deh-pahr-tah-MEHN-toh",
         kind: "noun",
         article: "el",
         note: "Mexican. Spain says piso; many countries say apartamento.",
@@ -2587,7 +2587,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-estufa",
         es: "estufa",
         en: "stove",
-        say: "es-TOO-fah",
+        say: "ehs-TOO-fah",
         kind: "noun",
         article: "la",
         note: "In Mexico it's the kitchen stove; in Spain estufa means a heater.",
@@ -2600,7 +2600,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-lugar",
         es: "lugar",
         en: "place; spot",
-        say: "loo-GAR",
+        say: "loo-GAHR",
         kind: "noun",
         article: "el",
         note: "¿Hay lugar? = Is there room / a free seat?",
@@ -2625,7 +2625,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-escuela",
         es: "escuela",
         en: "school",
-        say: "es-KWEH-lah",
+        say: "ehs-KWEH-lah",
         kind: "noun",
         article: "la",
         note: "La prepa = high school; la secundaria = middle school (Mexico).",
@@ -2663,7 +2663,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-supermercado",
         es: "supermercado",
         en: "supermarket",
-        say: "soo-per-mer-KAH-doh",
+        say: "soo-pehr-mehr-KAH-doh",
         kind: "noun",
         article: "el",
         note: "Often shortened to el súper.",
@@ -2688,7 +2688,7 @@ const CORE_DECKS: Deck[] = [
         id: "ciudad-taller",
         es: "taller",
         en: "workshop; garage (car repair)",
-        say: "tah-YER",
+        say: "tah-YEHR",
         kind: "noun",
         article: "el",
         example: {

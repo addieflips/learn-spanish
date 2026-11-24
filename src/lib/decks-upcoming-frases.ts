@@ -41,7 +41,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-soy-soy-de-utah-pero-vivo-en-mexico",
         es: "Soy de Utah, pero vivo en México.",
         en: "I'm from Utah, but I live in Mexico.",
-        say: "soy deh oo-TAH PEH-roh VEE-voh ehn MEHK-see-koh",
+        say: "soy deh oo-TAH PEH-roh BEE-boh ehn MEH-hee-koh",
         kind: "sentence",
         note: "Pattern: Soy de + place for where you're from; vivo en + place for where you live now.",
         example: {
@@ -113,7 +113,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-soy-es-mi-primera-vez-en-mexico",
         es: "Es mi primera vez en México.",
         en: "It's my first time in Mexico.",
-        say: "ehs mee pree-MEH-rah vehs ehn MEHK-see-koh",
+        say: "ehs mee pree-MEH-rah behs ehn MEH-hee-koh",
         kind: "sentence",
         note: "Pattern: Es mi primera vez en + place. Vez is feminine, so primera.",
         example: {
@@ -137,7 +137,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-soy-es-la-una-de-la-tarde",
         es: "Es la una de la tarde.",
         en: "It's one in the afternoon.",
-        say: "ehs lah OO-nah deh lah TAR-deh",
+        say: "ehs lah OO-nah deh lah TAHR-deh",
         kind: "sentence",
         note: "Telling time: es la una for one o'clock only; every other hour uses son las.",
         example: {
@@ -209,7 +209,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-soy-hoy-es-viernes-por-fin",
         es: "Hoy es viernes, por fin.",
         en: "It's Friday today, finally.",
-        say: "oy ehs VYEHR-nehs pohr feen",
+        say: "oy ehs BYEHR-nehs pohr feen",
         kind: "sentence",
         note: "Pattern: Hoy es + day. Days of the week are lowercase in Spanish.",
         example: {
@@ -255,7 +255,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-estoy-estoy-un-poco-nervioso",
         es: "Estoy un poco nervioso.",
         en: "I'm a little nervous.",
-        say: "ehs-TOY oon POH-koh nehr-VYOH-soh",
+        say: "ehs-TOY oon POH-koh nehr-BYOH-soh",
         kind: "sentence",
         note: "Pattern: Estoy + un poco + feeling. A man says nervioso; a woman says nerviosa.",
         example: {
@@ -267,7 +267,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-estoy-estoy-feliz-de-verte",
         es: "Estoy feliz de verte.",
         en: "I'm happy to see you.",
-        say: "ehs-TOY feh-LEES deh VEHR-teh",
+        say: "ehs-TOY feh-LEES deh BEHR-teh",
         kind: "sentence",
         note: "Pattern: Estoy + feeling + de + infinitive. Verte is the tú form, for a friend.",
         example: {
@@ -339,7 +339,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-estoy-estoy-de-vacaciones",
         es: "Estoy de vacaciones.",
         en: "I'm on vacation.",
-        say: "ehs-TOY deh vah-kah-SYOH-nehs",
+        say: "ehs-TOY deh bah-kah-SYOH-nehs",
         kind: "sentence",
         note: "Pattern: Estar de + noun for a temporary situation: de vacaciones, de viaje.",
         example: {
@@ -565,7 +565,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-tengo-tengo-que-no-tengo-efectivo",
         es: "No tengo efectivo.",
         en: "I don't have cash.",
-        say: "noh TEHN-goh eh-fehk-TEE-voh",
+        say: "noh TEHN-goh eh-fehk-TEE-boh",
         kind: "sentence",
         note: "No tengo + noun. Efectivo is cash; cashiers ask ¿efectivo o tarjeta?",
         example: {
@@ -577,7 +577,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-tengo-tengo-que-tengo-que-trabajar-manana",
         es: "Tengo que trabajar mañana.",
         en: "I have to work tomorrow.",
-        say: "TEHN-goh keh trah-bah-HAR mah-NYAH-nah",
+        say: "TEHN-goh keh trah-bah-HAHR mah-NYAH-nah",
         kind: "sentence",
         note: "Pattern: Tengo que + infinitive = I have to.",
         example: {
@@ -601,7 +601,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-tengo-tengo-que-tengo-que-llamar-a-mi-mama",
         es: "Tengo que llamar a mi mamá.",
         en: "I have to call my mom.",
-        say: "TEHN-goh keh yah-MAR ah mee mah-MAH",
+        say: "TEHN-goh keh yah-MAHR ah mee mah-MAH",
         kind: "sentence",
         note: "Tengo que + infinitive. Put a before a person: llamar a mi mamá.",
         example: {
@@ -695,7 +695,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-quiero-quiero-un-cafe-por-favor",
         es: "Quiero un café, por favor.",
         en: "I want a coffee, please.",
-        say: "KYEH-roh oon kah-FEH pohr fah-VOHR",
+        say: "KYEH-roh oon kah-FEH pohr fah-BOHR",
         kind: "sentence",
         note: "Pattern: Quiero + noun. With por favor it's fine at any counter.",
         example: {
@@ -755,7 +755,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-quiero-quiero-descansar-un-rato",
         es: "Quiero descansar un rato.",
         en: "I want to rest for a while.",
-        say: "KYEH-roh dehs-kahn-SAR oon RAH-toh",
+        say: "KYEH-roh dehs-kahn-SAHR oon RAH-toh",
         kind: "sentence",
         note: "Quiero + infinitive + un rato. Un rato (a while) is everywhere in Mexican speech.",
         example: {
@@ -767,7 +767,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-quiero-quiero-hablar-contigo",
         es: "Quiero hablar contigo.",
         en: "I want to talk to you.",
-        say: "KYEH-roh ah-BLAR kohn-TEE-goh",
+        say: "KYEH-roh ah-BLAHR kohn-TEE-goh",
         kind: "sentence",
         note: "Quiero + verb + contigo (with you, tú). With usted, say con usted.",
         example: {
@@ -779,7 +779,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-quiero-quiero-comprar-un-regalo",
         es: "Quiero comprar un regalo.",
         en: "I want to buy a gift.",
-        say: "KYEH-roh kohm-PRAR oon reh-GAH-loh",
+        say: "KYEH-roh kohm-PRAHR oon reh-GAH-loh",
         kind: "sentence",
         note: "Pattern: Quiero comprar + noun. Useful at the mercado or the mall.",
         example: {
@@ -803,7 +803,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-quiero-quieres-algo-de-tomar",
         es: "¿Quieres algo de tomar?",
         en: "Do you want something to drink?",
-        say: "KYEH-rehs AHL-goh deh toh-MAR",
+        say: "KYEH-rehs AHL-goh deh toh-MAHR",
         kind: "sentence",
         note: "Pattern: ¿Quieres algo de + infinitive? In Mexico tomar is the everyday verb for drinking.",
         example: {
@@ -839,7 +839,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-quiero-quieres-venir-con-nosotros",
         es: "¿Quieres venir con nosotros?",
         en: "Do you want to come with us?",
-        say: "KYEH-rehs veh-NEER kohn noh-SOH-trohs",
+        say: "KYEH-rehs beh-NEER kohn noh-SOH-trohs",
         kind: "sentence",
         note: "Invitation pattern, tú form. To ask a group, use quieren.",
         example: {
@@ -885,7 +885,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-necesito-necesito-una-farmacia",
         es: "Necesito una farmacia.",
         en: "I need a pharmacy.",
-        say: "neh-seh-SEE-toh OO-nah far-MAH-syah",
+        say: "neh-seh-SEE-toh OO-nah fahr-MAH-syah",
         kind: "sentence",
         note: "Necesito + place is a quick way to ask for directions; add ¿hay uno cerca? or ¿hay una cerca?",
         example: {
@@ -921,7 +921,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-necesito-necesito-cargar-mi-celular",
         es: "Necesito cargar mi celular.",
         en: "I need to charge my phone.",
-        say: "neh-seh-SEE-toh kar-GAR mee seh-loo-LAR",
+        say: "neh-seh-SEE-toh kahr-GAHR mee seh-loo-LAHR",
         kind: "sentence",
         note: "Necesito + infinitive + mi + noun. Mexicans say celular (or cel) for a cell phone.",
         example: {
@@ -957,7 +957,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-necesito-necesito-descansar",
         es: "Necesito descansar.",
         en: "I need to rest.",
-        say: "neh-seh-SEE-toh dehs-kahn-SAR",
+        say: "neh-seh-SEE-toh dehs-kahn-SAHR",
         kind: "sentence",
         note: "Pattern: Necesito + infinitive, nothing else needed.",
         example: {
@@ -1027,7 +1027,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-me-gusta-me-gusta-mucho-la-comida-mexicana",
         es: "Me gusta mucho la comida mexicana.",
         en: "I really like Mexican food.",
-        say: "meh GOOS-tah MOO-choh lah koh-MEE-dah mehk-see-KAH-nah",
+        say: "meh GOOS-tah MOO-choh lah koh-MEE-dah meh-hee-KAH-nah",
         kind: "sentence",
         note: "Pattern: Me gusta + singular noun. Mucho goes right after gusta.",
         example: {
@@ -1039,7 +1039,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-me-gusta-me-gusta-caminar-en-el-parque",
         es: "Me gusta caminar en el parque.",
         en: "I like walking in the park.",
-        say: "meh GOOS-tah kah-mee-NAR ehn ehl PAR-keh",
+        say: "meh GOOS-tah kah-mee-NAHR ehn ehl PAHR-keh",
         kind: "sentence",
         note: "Pattern: Me gusta + infinitive. A verb always takes singular gusta.",
         example: {
@@ -1135,7 +1135,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-me-gusta-te-gusta-bailar",
         es: "¿Te gusta bailar?",
         en: "Do you like to dance?",
-        say: "teh GOOS-tah beye-LAR",
+        say: "teh GOOS-tah beye-LAHR",
         kind: "sentence",
         note: "Pattern: ¿Te gusta + infinitive? Te is for someone you'd call tú.",
         example: {
@@ -1159,7 +1159,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-me-gusta-a-mi-hijo-le-gusta-jugar-futbol",
         es: "A mi hijo le gusta jugar futbol.",
         en: "My son likes to play soccer.",
-        say: "ah mee EE-hoh leh GOOS-tah hoo-GAR foot-BOHL",
+        say: "ah mee EE-hoh leh GOOS-tah hoo-GAHR foot-BOHL",
         kind: "sentence",
         note: "Pattern: A + person + le gusta. In Mexico it's jugar futbol, no al needed.",
         example: {
@@ -1183,7 +1183,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-me-gusta-nos-gusta-viajar",
         es: "Nos gusta viajar.",
         en: "We like to travel.",
-        say: "nohs GOOS-tah vyah-HAR",
+        say: "nohs GOOS-tah byah-HAHR",
         kind: "sentence",
         note: "Pattern: Nos gusta + infinitive, for 'we like'.",
         example: {
@@ -1241,7 +1241,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-voy-a-llegar-tarde",
         es: "Voy a llegar tarde.",
         en: "I'm going to be late.",
-        say: "voy ah yeh-GAR TAR-deh",
+        say: "boy ah yeh-GAHR TAHR-deh",
         kind: "sentence",
         note: "Pattern: Voy a + infinitive. Handy text to send when you're stuck in traffic.",
         example: {
@@ -1253,7 +1253,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-voy-a-comer-con-mi-familia",
         es: "Voy a comer con mi familia.",
         en: "I'm going to eat with my family.",
-        say: "voy ah koh-MEHR kohn mee fah-MEE-lyah",
+        say: "boy ah koh-MEHR kohn mee fah-MEE-lyah",
         kind: "sentence",
         note: "Pattern: Voy a + infinitive. In Mexico comer is the big afternoon meal.",
         example: {
@@ -1265,7 +1265,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-voy-a-llamarte-manana",
         es: "Voy a llamarte mañana.",
         en: "I'm going to call you tomorrow.",
-        say: "voy ah yah-MAR-teh mah-NYAH-nah",
+        say: "boy ah yah-MAHR-teh mah-NYAH-nah",
         kind: "sentence",
         note: "Pattern: Voy a + infinitive + pronoun. Te can also go first: Te voy a llamar.",
         example: {
@@ -1277,7 +1277,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-voy-a-estudiar-esta-noche",
         es: "Voy a estudiar esta noche.",
         en: "I'm going to study tonight.",
-        say: "voy ah ehs-too-DYAHR EHS-tah NOH-cheh",
+        say: "boy ah ehs-too-DYAHR EHS-tah NOH-cheh",
         kind: "sentence",
         note: "Pattern: Voy a + infinitive + time. Esta noche means tonight.",
         example: {
@@ -1289,7 +1289,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-voy-a-ir-al-super",
         es: "Voy a ir al súper.",
         en: "I'm going to go to the grocery store.",
-        say: "voy ah eer ahl SOO-pehr",
+        say: "boy ah eer ahl SOO-pehr",
         kind: "sentence",
         note: "Pattern: Voy a ir a + place; a + el becomes al. Súper is short for supermercado.",
         example: {
@@ -1301,7 +1301,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-voy-a-pensarlo",
         es: "Voy a pensarlo.",
         en: "I'm going to think about it.",
-        say: "voy ah pehn-SAR-loh",
+        say: "boy ah pehn-SAHR-loh",
         kind: "sentence",
         note: "Pattern: Voy a + infinitive + lo. A polite way to put off a decision.",
         example: {
@@ -1313,7 +1313,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-vamos-a-ver",
         es: "Vamos a ver.",
         en: "We'll see.",
-        say: "VAH-mohs ah vehr",
+        say: "BAH-mohs ah behr",
         kind: "sentence",
         note: "Pattern: Vamos a + infinitive, for 'we're going to'. Alone, it's a noncommittal 'we'll see'.",
         example: {
@@ -1325,7 +1325,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-vamos-a-la-fiesta-el-sabado",
         es: "Vamos a la fiesta el sábado.",
         en: "We're going to the party on Saturday.",
-        say: "VAH-mohs ah lah FYEHS-tah ehl SAH-bah-doh",
+        say: "BAH-mohs ah lah FYEHS-tah ehl SAH-bah-doh",
         kind: "sentence",
         note: "Pattern: Vamos a + place, no infinitive needed. El sábado means on Saturday.",
         example: {
@@ -1337,7 +1337,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-que-vas-a-hacer-el-fin-de-semana",
         es: "¿Qué vas a hacer el fin de semana?",
         en: "What are you going to do this weekend?",
-        say: "keh vahs ah ah-SEHR ehl feen deh seh-MAH-nah",
+        say: "keh bahs ah ah-SEHR ehl feen deh seh-MAH-nah",
         kind: "sentence",
         note: "Pattern: ¿Qué vas a + infinitive? Vas is the tú form.",
         example: {
@@ -1349,7 +1349,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-a-que-hora-vas-a-llegar",
         es: "¿A qué hora vas a llegar?",
         en: "What time are you going to arrive?",
-        say: "ah keh OH-rah vahs ah yeh-GAR",
+        say: "ah keh OH-rah bahs ah yeh-GAHR",
         kind: "sentence",
         note: "Pattern: ¿A qué hora vas a + infinitive? Asks when a plan will happen.",
         example: {
@@ -1361,7 +1361,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-va-a-llover",
         es: "Va a llover.",
         en: "It's going to rain.",
-        say: "vah ah yoh-VEHR",
+        say: "bah ah yoh-BEHR",
         kind: "sentence",
         note: "Pattern: Va a + infinitive, for weather and things that are about to happen.",
         example: {
@@ -1373,7 +1373,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-va-a-hacer-calor-hoy",
         es: "Va a hacer calor hoy.",
         en: "It's going to be hot today.",
-        say: "vah ah ah-SEHR kah-LOHR oy",
+        say: "bah ah ah-SEHR kah-LOHR oy",
         kind: "sentence",
         note: "Pattern: Va a hacer + weather noun. Weather uses hacer: hace calor, hace frío.",
         example: {
@@ -1385,7 +1385,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-a-no-voy-a-poder-ir",
         es: "No voy a poder ir.",
         en: "I'm not going to be able to go.",
-        say: "noh voy ah poh-DEHR eer",
+        say: "noh boy ah poh-DEHR eer",
         kind: "sentence",
         note: "Pattern: No voy a poder + infinitive. A polite way to turn down an invitation.",
         example: {
@@ -1407,7 +1407,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-voy-al-trabajo",
         es: "Voy al trabajo.",
         en: "I'm going to work.",
-        say: "voy ahl trah-BAH-hoh",
+        say: "boy ahl trah-BAH-hoh",
         kind: "sentence",
         note: "Pattern: Voy a + place. A + el becomes al.",
         example: {
@@ -1419,7 +1419,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-voy-a-la-escuela",
         es: "Voy a la escuela.",
         en: "I'm going to school.",
-        say: "voy ah lah ehs-KWEH-lah",
+        say: "boy ah lah ehs-KWEH-lah",
         kind: "sentence",
         note: "Pattern: Voy a la + feminine place. La never merges with a.",
         example: {
@@ -1431,7 +1431,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-voy-a-casa",
         es: "Voy a casa.",
         en: "I'm going home.",
-        say: "voy ah KAH-sah",
+        say: "boy ah KAH-sah",
         kind: "sentence",
         note: "Pattern: Voy a casa, with no article, means I'm going home.",
         example: {
@@ -1443,7 +1443,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-voy-con-mi-hermana",
         es: "Voy con mi hermana.",
         en: "I'm going with my sister.",
-        say: "voy kohn mee ehr-MAH-nah",
+        say: "boy kohn mee ehr-MAH-nah",
         kind: "sentence",
         note: "Pattern: Voy con + person, for who you're going with.",
         example: {
@@ -1455,7 +1455,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-ahorita-voy",
         es: "Ahorita voy.",
         en: "I'm coming. / I'll be right there.",
-        say: "ah-oh-REE-tah voy",
+        say: "ah-oh-REE-tah boy",
         kind: "sentence",
         note: "Pattern: time word + voy. Ahorita can mean right now or in a while; tone tells you which.",
         example: {
@@ -1467,7 +1467,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-ya-voy",
         es: "Ya voy.",
         en: "Coming!",
-        say: "yah voy",
+        say: "yah boy",
         kind: "sentence",
         note: "Pattern: Ya + voy. Ya makes it right now: shout it when someone calls you.",
         example: {
@@ -1479,7 +1479,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-vengo-del-doctor",
         es: "Vengo del doctor.",
         en: "I'm coming from the doctor.",
-        say: "VEHN-goh dehl dohk-TOHR",
+        say: "BEHN-goh dehl dohk-TOHR",
         kind: "sentence",
         note: "Pattern: Vengo de + place. De + el becomes del.",
         example: {
@@ -1491,7 +1491,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-vengo-a-ver-a-juan",
         es: "Vengo a ver a Juan.",
         en: "I'm here to see Juan.",
-        say: "VEHN-goh ah vehr ah hwahn",
+        say: "BEHN-goh ah behr ah hwahn",
         kind: "sentence",
         note: "Pattern: Vengo a + infinitive, to say why you're here. Use a before a person.",
         example: {
@@ -1503,7 +1503,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-vienes-conmigo",
         es: "¿Vienes conmigo?",
         en: "Are you coming with me?",
-        say: "VYEH-nehs kohn-MEE-goh",
+        say: "BYEH-nehs kohn-MEE-goh",
         kind: "sentence",
         note: "Pattern: ¿Vienes con + person? Con + mí becomes conmigo.",
         example: {
@@ -1515,7 +1515,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-a-donde-vas",
         es: "¿A dónde vas?",
         en: "Where are you going?",
-        say: "ah DOHN-deh vahs",
+        say: "ah DOHN-deh bahs",
         kind: "sentence",
         note: "Pattern: ¿A dónde + ir? Asks where someone is headed. Dónde takes an accent.",
         example: {
@@ -1527,7 +1527,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-voy-vengo-de-donde-vienes",
         es: "¿De dónde vienes?",
         en: "Where are you coming from?",
-        say: "deh DOHN-deh VYEH-nehs",
+        say: "deh DOHN-deh BYEH-nehs",
         kind: "sentence",
         note: "Pattern: ¿De dónde + venir? Asks where you just were; for origin, ask ¿De dónde eres?",
         example: {
@@ -1549,7 +1549,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-pasar",
         es: "¿Puedo pasar?",
         en: "May I come in?",
-        say: "PWEH-doh pah-SAR",
+        say: "PWEH-doh pah-SAHR",
         kind: "sentence",
         note: "Pattern: ¿Puedo + infinitive? asks permission. Say it at someone's door or office.",
         example: {
@@ -1561,7 +1561,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-sentarme-aqui",
         es: "¿Puedo sentarme aquí?",
         en: "Can I sit here?",
-        say: "PWEH-doh sehn-TAR-meh ah-KEE",
+        say: "PWEH-doh sehn-TAHR-meh ah-KEE",
         kind: "sentence",
         note: "Pattern: ¿Puedo + reflexive infinitive? The me attaches to the end: sentarme.",
         example: {
@@ -1573,7 +1573,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-pagar-con-tarjeta",
         es: "¿Puedo pagar con tarjeta?",
         en: "Can I pay by card?",
-        say: "PWEH-doh pah-GAR kohn tar-HEH-tah",
+        say: "PWEH-doh pah-GAHR kohn tahr-HEH-tah",
         kind: "sentence",
         note: "Pattern: ¿Puedo pagar con…? Ask before you order at small shops and taquerías.",
         example: {
@@ -1585,7 +1585,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-usar-el-bano",
         es: "¿Puedo usar el baño?",
         en: "Can I use the bathroom?",
-        say: "PWEH-doh oo-SAR ehl BAH-nyoh",
+        say: "PWEH-doh oo-SAHR ehl BAH-nyoh",
         kind: "sentence",
         note: "Pattern: ¿Puedo usar + noun? You'll also hear ¿Puedo pasar al baño?",
         example: {
@@ -1597,7 +1597,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-tomar-una-foto",
         es: "¿Puedo tomar una foto?",
         en: "Can I take a picture?",
-        say: "PWEH-doh toh-MAR OO-nah FOH-toh",
+        say: "PWEH-doh toh-MAHR OO-nah FOH-toh",
         kind: "sentence",
         note: "Pattern: ¿Puedo + verb + noun? Mexico says tomar una foto; sacar una foto works too.",
         example: {
@@ -1609,7 +1609,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-probarlo",
         es: "¿Puedo probarlo?",
         en: "Can I try it?",
-        say: "PWEH-doh proh-BAR-loh",
+        say: "PWEH-doh proh-BAHR-loh",
         kind: "sentence",
         note: "Pattern: ¿Puedo + infinitive + lo? Lo attaches to the end. Great at a market stall.",
         example: {
@@ -1621,7 +1621,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedes-repetirlo-por-favor",
         es: "¿Puedes repetirlo, por favor?",
         en: "Can you say it again, please?",
-        say: "PWEH-dehs reh-peh-TEER-loh pohr fah-VOHR",
+        say: "PWEH-dehs reh-peh-TEER-loh pohr fah-BOHR",
         kind: "sentence",
         note: "Pattern: ¿Puedes + infinitive? asks a friend a favor. With usted: ¿Puede repetirlo?",
         example: {
@@ -1633,7 +1633,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedes-hablar-mas-despacio",
         es: "¿Puedes hablar más despacio?",
         en: "Can you speak more slowly?",
-        say: "PWEH-dehs ah-BLAR mahs dehs-PAH-syoh",
+        say: "PWEH-dehs ah-BLAHR mahs dehs-PAH-syoh",
         kind: "sentence",
         note: "Pattern: ¿Puedes + infinitive + más…? A lifesaver when the Spanish comes too fast.",
         example: {
@@ -1645,7 +1645,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedes-cerrar-la-puerta",
         es: "¿Puedes cerrar la puerta?",
         en: "Can you close the door?",
-        say: "PWEH-dehs seh-RRAR lah PWEHR-tah",
+        say: "PWEH-dehs seh-RRAHR lah PWEHR-tah",
         kind: "sentence",
         note: "Pattern: ¿Puedes + verb + noun? A friendly request, not a question about ability.",
         example: {
@@ -1657,7 +1657,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-me-puede-ayudar-con-esto",
         es: "¿Me puede ayudar con esto?",
         en: "Can you help me with this?",
-        say: "meh PWEH-deh ah-yoo-DAR kohn EHS-toh",
+        say: "meh PWEH-deh ah-yoo-DAHR kohn EHS-toh",
         kind: "sentence",
         note: "Pattern: ¿Me puede + infinitive? Polite form, for usted: strangers, clerks, elders.",
         example: {
@@ -1681,7 +1681,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-me-puedes-mandar-la-direccion",
         es: "¿Me puedes mandar la dirección?",
         en: "Can you send me the address?",
-        say: "meh PWEH-dehs mahn-DAR lah dee-rehk-SYOHN",
+        say: "meh PWEH-dehs mahn-DAHR lah dee-rehk-SYOHN",
         kind: "sentence",
         note: "Pattern: ¿Me puedes + infinitive? Me goes before puedes. Tú form, for friends.",
         example: {
@@ -1705,7 +1705,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-no-puedo-encontrar-mis-llaves",
         es: "No puedo encontrar mis llaves.",
         en: "I can't find my keys.",
-        say: "noh PWEH-doh ehn-kohn-TRAR mees YAH-vehs",
+        say: "noh PWEH-doh ehn-kohn-TRAHR mees YAH-behs",
         kind: "sentence",
         note: "Pattern: No puedo + infinitive. Mexicans also just say No encuentro mis llaves.",
         example: {
@@ -1717,7 +1717,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-puedo-puedes-puedo-dejar-mi-maleta-aqui",
         es: "¿Puedo dejar mi maleta aquí?",
         en: "Can I leave my suitcase here?",
-        say: "PWEH-doh deh-HAR mee mah-LEH-tah ah-KEE",
+        say: "PWEH-doh deh-HAHR mee mah-LEH-tah ah-KEE",
         kind: "sentence",
         note: "Pattern: ¿Puedo dejar + noun + aquí? Useful at a hotel before check-in.",
         example: {
@@ -1751,7 +1751,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hay-hay-una-farmacia-cerca",
         es: "¿Hay una farmacia cerca?",
         en: "Is there a pharmacy nearby?",
-        say: "eye OO-nah far-MAH-syah SEHR-kah",
+        say: "eye OO-nah fahr-MAH-syah SEHR-kah",
         kind: "sentence",
         note: "Pattern: ¿Hay + noun + cerca? Cerca means nearby.",
         example: {
@@ -1787,7 +1787,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hay-hay-algo-vegetariano",
         es: "¿Hay algo vegetariano?",
         en: "Is there anything vegetarian?",
-        say: "eye AHL-goh veh-heh-tah-RYAH-noh",
+        say: "eye AHL-goh beh-heh-tah-RYAH-noh",
         kind: "sentence",
         note: "Pattern: ¿Hay algo + adjective? In a question, algo means anything.",
         example: {
@@ -1847,7 +1847,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hay-no-hay-de-que-preocuparse",
         es: "No hay de qué preocuparse.",
         en: "There's nothing to worry about.",
-        say: "noh eye deh keh preh-oh-koo-PAR-seh",
+        say: "noh eye deh keh preh-oh-koo-PAHR-seh",
         kind: "sentence",
         note: "Pattern: No hay de qué + infinitive. On its own, No hay de qué means you're welcome.",
         example: {
@@ -1859,7 +1859,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hay-hay-que-esperar",
         es: "Hay que esperar.",
         en: "You have to wait.",
-        say: "eye keh ehs-peh-RAR",
+        say: "eye keh ehs-peh-RAHR",
         kind: "sentence",
         note: "Pattern: Hay que + infinitive: 'you have to', said in general, not to anyone in particular.",
         example: {
@@ -1871,7 +1871,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hay-hay-que-pagar-en-la-caja",
         es: "Hay que pagar en la caja.",
         en: "You have to pay at the register.",
-        say: "eye keh pah-GAR ehn lah KAH-hah",
+        say: "eye keh pah-GAHR ehn lah KAH-hah",
         kind: "sentence",
         note: "Pattern: Hay que + infinitive. Common in shops where you order first and pay after.",
         example: {
@@ -1989,7 +1989,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-donde-esta-esta-enfrente-del-parque",
         es: "Está enfrente del parque.",
         en: "It's across from the park.",
-        say: "ehs-TAH ehn-FREHN-teh dehl PAR-keh",
+        say: "ehs-TAH ehn-FREHN-teh dehl PAHR-keh",
         kind: "sentence",
         note: "Pattern: Está enfrente de + place. De + el becomes del.",
         example: {
@@ -2071,7 +2071,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-me-da-la-carta-por-favor",
         es: "¿Me da la carta, por favor?",
         en: "Can I have the menu, please?",
-        say: "meh dah lah KAR-tah pohr fah-VOHR",
+        say: "meh dah lah KAHR-tah pohr fah-BOHR",
         kind: "sentence",
         note: "Pattern: ¿Me da…? The polite way to ask for something, with usted.",
         example: {
@@ -2107,7 +2107,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-me-trae-la-cuenta-por-favor",
         es: "¿Me trae la cuenta, por favor?",
         en: "Can you bring me the check, please?",
-        say: "meh TRAH-eh lah KWEHN-tah pohr fah-VOHR",
+        say: "meh TRAH-eh lah KWEHN-tah pohr fah-BOHR",
         kind: "sentence",
         note: "Pattern: ¿Me trae…? to ask the mesero to bring something to the table.",
         example: {
@@ -2119,7 +2119,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-que-lleva",
         es: "¿Qué lleva?",
         en: "What's in it?",
-        say: "keh YEH-vah",
+        say: "keh YEH-bah",
         kind: "sentence",
         note: "Llevar here means 'to have in it': ¿Qué lleva? asks for the ingredients.",
         example: {
@@ -2143,7 +2143,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-sin-chile-por-favor",
         es: "Sin chile, por favor.",
         en: "No chile, please.",
-        say: "seen CHEE-leh pohr fah-VOHR",
+        say: "seen CHEE-leh pohr fah-BOHR",
         kind: "sentence",
         note: "Pattern: Sin + ingredient, to leave something out.",
         example: {
@@ -2155,7 +2155,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-para-llevar-por-favor",
         es: "Para llevar, por favor.",
         en: "To go, please.",
-        say: "PAH-rah yeh-VAR pohr fah-VOHR",
+        say: "PAH-rah yeh-BAHR pohr fah-BOHR",
         kind: "sentence",
         note: "Para llevar = to go. For here is para comer aquí.",
         example: {
@@ -2179,7 +2179,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-lo-mismo-por-favor",
         es: "Lo mismo, por favor.",
         en: "The same, please.",
-        say: "loh MEES-moh pohr fah-VOHR",
+        say: "loh MEES-moh pohr fah-BOHR",
         kind: "sentence",
         note: "Lo mismo = the same thing. Handy for ordering what someone else just ordered.",
         example: {
@@ -2191,7 +2191,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-pedir-en-un-restaurante-estuvo-delicioso",
         es: "Estuvo delicioso.",
         en: "It was delicious.",
-        say: "ehs-TOO-voh deh-lee-SYOH-soh",
+        say: "ehs-TOO-boh deh-lee-SYOH-soh",
         kind: "sentence",
         note: "Estuvo (past of estar) for a meal you just finished. Also common: estuvo muy rico.",
         example: {
@@ -2297,7 +2297,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-de-compras-solo-estoy-viendo-gracias",
         es: "Solo estoy viendo, gracias.",
         en: "I'm just looking, thanks.",
-        say: "SOH-loh ehs-TOY VYEHN-doh GRAH-syahs",
+        say: "SOH-loh ehs-TOY BYEHN-doh GRAH-syahs",
         kind: "sentence",
         note: "Pattern: estar + -ando/-iendo for what you're doing right now.",
         example: {
@@ -2333,7 +2333,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-de-compras-me-lo-puedo-probar",
         es: "¿Me lo puedo probar?",
         en: "Can I try it on?",
-        say: "meh loh PWEH-doh proh-BAR",
+        say: "meh loh PWEH-doh proh-BAHR",
         kind: "sentence",
         note: "Probarse = to try on. Change lo to la, los or las to match the item.",
         example: {
@@ -2369,7 +2369,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-de-compras-me-llevo-los-dos",
         es: "Me llevo los dos.",
         en: "I'll take both.",
-        say: "meh YEH-voh lohs dohs",
+        say: "meh YEH-boh lohs dohs",
         kind: "sentence",
         note: "Llevarse = to take, to buy. Me llevo… is how you close a purchase.",
         example: {
@@ -2403,7 +2403,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-preguntas-para-conocer-a-alguien-cuanto-tiempo-llevas-aqui",
         es: "¿Cuánto tiempo llevas aquí?",
         en: "How long have you been here?",
-        say: "KWAHN-toh TYEHM-poh YEH-vahs ah-KEE",
+        say: "KWAHN-toh TYEHM-poh YEH-bahs ah-KEE",
         kind: "sentence",
         note: "Pattern: ¿Cuánto tiempo llevas + place? Llevar for time spent so far.",
         example: {
@@ -2463,7 +2463,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-preguntas-para-conocer-a-alguien-cual-es-tu-comida-favorita",
         es: "¿Cuál es tu comida favorita?",
         en: "What's your favorite food?",
-        say: "kwahl ehs too koh-MEE-dah fah-voh-REE-tah",
+        say: "kwahl ehs too koh-MEE-dah fah-boh-REE-tah",
         kind: "sentence",
         note: "Pattern: ¿Cuál es tu… favorito/a? Use cuál, not qué, before es.",
         example: {
@@ -2487,7 +2487,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-preguntas-para-conocer-a-alguien-desde-cuando-vives-aqui",
         es: "¿Desde cuándo vives aquí?",
         en: "How long have you lived here?",
-        say: "DEHS-deh KWAHN-doh VEE-vehs ah-KEE",
+        say: "DEHS-deh KWAHN-doh BEE-behs ah-KEE",
         kind: "sentence",
         note: "Desde cuándo + present tense = how long. English switches to 'have been'.",
         example: {
@@ -2523,7 +2523,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-preguntas-para-conocer-a-alguien-cual-es-tu-pelicula-favorita",
         es: "¿Cuál es tu película favorita?",
         en: "What's your favorite movie?",
-        say: "kwahl ehs too peh-LEE-koo-lah fah-voh-REE-tah",
+        say: "kwahl ehs too peh-LEE-koo-lah fah-boh-REE-tah",
         kind: "sentence",
         note: "Película is feminine, so favorita. A masculine noun takes favorito.",
         example: {
@@ -2581,7 +2581,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-mi-dia-llevo-a-los-ninos-a-la-escuela",
         es: "Llevo a los niños a la escuela.",
         en: "I take the kids to school.",
-        say: "YEH-voh ah lohs NEE-nyohs ah lah ehs-KWEH-lah",
+        say: "YEH-boh ah lohs NEE-nyohs ah lah ehs-KWEH-lah",
         kind: "sentence",
         note: "Pattern: Llevo a + person + a + place. Note the personal a before people.",
         example: {
@@ -2593,7 +2593,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-mi-dia-trabajo-de-nueve-a-cinco",
         es: "Trabajo de nueve a cinco.",
         en: "I work from nine to five.",
-        say: "trah-BAH-hoh deh NWEH-veh ah SEEN-koh",
+        say: "trah-BAH-hoh deh NWEH-beh ah SEEN-koh",
         kind: "sentence",
         note: "Pattern: de + hour + a + hour, for 'from… to…'.",
         example: {
@@ -2641,7 +2641,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-mi-dia-veo-la-tele-con-mi-esposo",
         es: "Veo la tele con mi esposo.",
         en: "I watch TV with my husband.",
-        say: "VEH-oh lah TEH-leh kohn mee ehs-POH-soh",
+        say: "BEH-oh lah TEH-leh kohn mee ehs-POH-soh",
         kind: "sentence",
         note: "Ver = to watch. Tele is short for televisión.",
         example: {
@@ -2665,7 +2665,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-mi-dia-los-domingos-vamos-a-la-iglesia",
         es: "Los domingos vamos a la iglesia.",
         en: "On Sundays we go to church.",
-        say: "lohs doh-MEEN-gohs VAH-mohs ah lah ee-GLEH-syah",
+        say: "lohs doh-MEEN-gohs BAH-mohs ah lah ee-GLEH-syah",
         kind: "sentence",
         note: "Los + day = every week on that day. Vamos = we go; a + el = al.",
         example: {
@@ -2689,7 +2689,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-mi-dia-a-veces-salgo-a-correr",
         es: "A veces salgo a correr.",
         en: "Sometimes I go running.",
-        say: "ah VEH-sehs SAHL-goh ah koh-RREHR",
+        say: "ah BEH-sehs SAHL-goh ah koh-RREHR",
         kind: "sentence",
         note: "Pattern: Salir a + infinitive = to go out and do something. Salgo is irregular.",
         example: {
@@ -2701,7 +2701,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-mi-dia-me-levanto-temprano-entre-semana",
         es: "Me levanto temprano entre semana.",
         en: "I get up early on weekdays.",
-        say: "meh leh-VAHN-toh tehm-PRAH-noh EHN-treh seh-MAH-nah",
+        say: "meh leh-BAHN-toh tehm-PRAH-noh EHN-treh seh-MAH-nah",
         kind: "sentence",
         note: "Levantarse = to get up. Entre semana = Monday to Friday.",
         example: {
@@ -2747,7 +2747,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-en-casa-vamos-a-cenar",
         es: "Vamos a cenar.",
         en: "Let's have dinner.",
-        say: "VAH-mohs ah seh-NAR",
+        say: "BAH-mohs ah seh-NAHR",
         kind: "sentence",
         note: "Vamos a + infinitive = let's… or we're going to…",
         example: {
@@ -2771,7 +2771,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-en-casa-apaga-la-luz-por-favor",
         es: "Apaga la luz, por favor.",
         en: "Turn off the light, please.",
-        say: "ah-PAH-gah lah loos pohr fah-VOHR",
+        say: "ah-PAH-gah lah loos pohr fah-BOHR",
         kind: "sentence",
         note: "Tú command: apaga = turn off. In Mexico, turn on is prender.",
         example: {
@@ -2783,7 +2783,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-en-casa-cierra-la-ventana",
         es: "Cierra la ventana.",
         en: "Close the window.",
-        say: "SYEH-rrah lah vehn-TAH-nah",
+        say: "SYEH-rrah lah behn-TAH-nah",
         kind: "sentence",
         note: "Tú command of cerrar (e changes to ie). The opposite is abre.",
         example: {
@@ -2795,7 +2795,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-en-casa-donde-dejaste-las-llaves",
         es: "¿Dónde dejaste las llaves?",
         en: "Where did you leave the keys?",
-        say: "DOHN-deh deh-HAHS-teh lahs YAH-vehs",
+        say: "DOHN-deh deh-HAHS-teh lahs YAH-behs",
         kind: "sentence",
         note: "Pattern: ¿Dónde dejaste…? Dejar = to leave something somewhere.",
         example: {
@@ -2843,7 +2843,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-en-casa-lavate-los-dientes-antes-de-dormir",
         es: "Lávate los dientes antes de dormir.",
         en: "Brush your teeth before bed.",
-        say: "LAH-vah-teh lohs DYEHN-tehs AHN-tehs deh dohr-MEER",
+        say: "LAH-bah-teh lohs DYEHN-tehs AHN-tehs deh dohr-MEER",
         kind: "sentence",
         note: "Lávate = tú command of lavarse. Antes de + infinitive = before …ing.",
         example: {
@@ -2949,7 +2949,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ayer-perdi-mi-cartera",
         es: "Perdí mi cartera.",
         en: "I lost my wallet.",
-        say: "pehr-DEE mee kar-TEH-rah",
+        say: "pehr-DEE mee kahr-TEH-rah",
         kind: "sentence",
         note: "Pattern: preterite yo form of an -er verb: perder becomes perdí.",
         example: {
@@ -2961,7 +2961,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ayer-llegue-tarde-al-trabajo",
         es: "Llegué tarde al trabajo.",
         en: "I got to work late.",
-        say: "yeh-GEH TAR-deh ahl trah-BAH-hoh",
+        say: "yeh-GEH TAHR-deh ahl trah-BAH-hoh",
         kind: "sentence",
         note: "Pattern: llegar becomes llegué; the u keeps the hard g sound.",
         example: {
@@ -3009,7 +3009,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ayer-fue-un-dia-largo",
         es: "Fue un día largo.",
         en: "It was a long day.",
-        say: "fweh oon DEE-ah LAR-goh",
+        say: "fweh oon DEE-ah LAHR-goh",
         kind: "sentence",
         note: "Pattern: Fue + noun phrase. Fue is the past of ser for something that's over.",
         example: {
@@ -3021,7 +3021,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ayer-vi-una-pelicula-muy-buena",
         es: "Vi una película muy buena.",
         en: "I saw a really good movie.",
-        say: "vee OO-nah peh-LEE-koo-lah mooy BWEH-nah",
+        say: "bee OO-nah peh-LEE-koo-lah mooy BWEH-nah",
         kind: "sentence",
         note: "Pattern: ver becomes vi, no accent. Buena agrees with película.",
         example: {
@@ -3091,7 +3091,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ya-todavia-todavia-estoy-en-la-oficina",
         es: "Todavía estoy en la oficina.",
         en: "I'm still at the office.",
-        say: "toh-dah-VEE-ah ehs-TOY ehn lah oh-fee-SEE-nah",
+        say: "toh-dah-BEE-ah ehs-TOY ehn lah oh-fee-SEE-nah",
         kind: "sentence",
         note: "Pattern: Todavía + verb = still. Estar, because it's where you are right now.",
         example: {
@@ -3103,7 +3103,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ya-todavia-todavia-no-entiendo",
         es: "Todavía no entiendo.",
         en: "I still don't understand.",
-        say: "toh-dah-VEE-ah noh ehn-TYEHN-doh",
+        say: "toh-dah-BEE-ah noh ehn-TYEHN-doh",
         kind: "sentence",
         note: "Pattern: Todavía no + present = still not / not yet.",
         example: {
@@ -3115,7 +3115,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ya-todavia-acabo-de-llegar",
         es: "Acabo de llegar.",
         en: "I just arrived.",
-        say: "ah-KAH-boh deh yeh-GAR",
+        say: "ah-KAH-boh deh yeh-GAHR",
         kind: "sentence",
         note: "Pattern: Acabo de + infinitive = I just did it.",
         example: {
@@ -3139,7 +3139,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-ya-todavia-ya-me-voy-a-dormir",
         es: "Ya me voy a dormir.",
         en: "I'm going to bed now.",
-        say: "yah meh voy ah dohr-MEER",
+        say: "yah meh boy ah dohr-MEER",
         kind: "sentence",
         note: "Pattern: Ya me voy a + infinitive = I'm about to go do it now.",
         example: {
@@ -3185,7 +3185,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-conectar-ideas-no-voy-porque-estoy-cansado",
         es: "No voy porque estoy cansado.",
         en: "I'm not going because I'm tired.",
-        say: "noh voy POHR-keh ehs-TOY kahn-SAH-doh",
+        say: "noh boy POHR-keh ehs-TOY kahn-SAH-doh",
         kind: "sentence",
         note: "Pattern: … porque + reason. A man says cansado; a woman says cansada.",
         example: {
@@ -3197,7 +3197,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-conectar-ideas-me-gusta-el-cafe-pero-sin-azucar",
         es: "Me gusta el café, pero sin azúcar.",
         en: "I like coffee, but without sugar.",
-        say: "meh GOOS-tah ehl kah-FEH PEH-roh seen ah-SOO-kar",
+        say: "meh GOOS-tah ehl kah-FEH PEH-roh seen ah-SOO-kahr",
         kind: "sentence",
         note: "Pattern: pero sin + noun adds a condition to what you like.",
         example: {
@@ -3233,7 +3233,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-conectar-ideas-estudio-espanol-porque-quiero-hablar-con-mis-vec",
         es: "Estudio español porque quiero hablar con mis vecinos.",
         en: "I study Spanish because I want to talk with my neighbors.",
-        say: "ehs-TOO-dyoh ehs-pah-NYOHL POHR-keh KYEH-roh ah-BLAR kohn mees veh-SEE-nohs",
+        say: "ehs-TOO-dyoh ehs-pah-NYOHL POHR-keh KYEH-roh ah-BLAHR kohn mees beh-SEE-nohs",
         kind: "sentence",
         note: "Pattern: … porque quiero + infinitive to explain your reason.",
         example: {
@@ -3245,7 +3245,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-conectar-ideas-vivo-aqui-pero-trabajo-en-el-centro",
         es: "Vivo aquí, pero trabajo en el centro.",
         en: "I live here, but I work downtown.",
-        say: "VEE-voh ah-KEE PEH-roh trah-BAH-hoh ehn ehl SEHN-troh",
+        say: "BEE-boh ah-KEE PEH-roh trah-BAH-hoh ehn ehl SEHN-troh",
         kind: "sentence",
         note: "Pattern: contrast two facts with pero. El centro means downtown.",
         example: {
@@ -3281,7 +3281,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-conectar-ideas-creo-que-va-a-llover",
         es: "Creo que va a llover.",
         en: "I think it's going to rain.",
-        say: "KREH-oh keh vah ah yoh-VEHR",
+        say: "KREH-oh keh bah ah yoh-BEHR",
         kind: "sentence",
         note: "Pattern: Creo que + sentence. Va a + infinitive for what's about to happen.",
         example: {
@@ -3305,7 +3305,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-conectar-ideas-si-no-llueve-vamos-al-parque",
         es: "Si no llueve, vamos al parque.",
         en: "If it doesn't rain, we'll go to the park.",
-        say: "see noh YWEH-veh VAH-mohs ahl PAR-keh",
+        say: "see noh YWEH-beh BAH-mohs ahl PAHR-keh",
         kind: "sentence",
         note: "Pattern: Si + present, present. Spanish uses the present for both halves.",
         example: {
@@ -3327,7 +3327,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hacer-planes-que-vas-a-hacer-hoy",
         es: "¿Qué vas a hacer hoy?",
         en: "What are you doing today?",
-        say: "keh vahs ah ah-SEHR oy",
+        say: "keh bahs ah ah-SEHR oy",
         kind: "sentence",
         note: "Pattern: ¿Qué vas a + infinitive? Ir a + infinitive talks about plans.",
         example: {
@@ -3339,7 +3339,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hacer-planes-estas-libre-el-viernes",
         es: "¿Estás libre el viernes?",
         en: "Are you free on Friday?",
-        say: "ehs-TAHS LEE-breh ehl VYEHR-nehs",
+        say: "ehs-TAHS LEE-breh ehl BYEHR-nehs",
         kind: "sentence",
         note: "Pattern: ¿Estás libre + el + day? El viernes means on Friday; no word for \"on.\"",
         example: {
@@ -3351,7 +3351,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hacer-planes-nos-vemos-a-las-cinco",
         es: "¿Nos vemos a las cinco?",
         en: "Shall we meet at five?",
-        say: "nohs VEH-mohs ah lahs SEEN-koh",
+        say: "nohs BEH-mohs ah lahs SEEN-koh",
         kind: "sentence",
         note: "Pattern: ¿Nos vemos a las + hour? proposes a time to meet.",
         example: {
@@ -3363,7 +3363,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hacer-planes-te-paso-a-buscar",
         es: "¿Te paso a buscar?",
         en: "Should I pick you up?",
-        say: "teh PAH-soh ah boos-KAR",
+        say: "teh PAH-soh ah boos-KAHR",
         kind: "sentence",
         note: "Pattern: ¿Te paso a + infinitive? In Mexico you'll also hear ¿Paso por ti?",
         example: {
@@ -3399,7 +3399,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hacer-planes-perfecto-ahi-nos-vemos",
         es: "Perfecto, ahí nos vemos.",
         en: "Perfect, see you there.",
-        say: "pehr-FEHK-toh ah-EE nohs VEH-mohs",
+        say: "pehr-FEHK-toh ah-EE nohs BEH-mohs",
         kind: "sentence",
         note: "Pattern: Perfecto + nos vemos + place or time to close the plan.",
         example: {
@@ -3447,7 +3447,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-hacer-planes-te-aviso-manana",
         es: "Te aviso mañana.",
         en: "I'll let you know tomorrow.",
-        say: "teh ah-VEE-soh mah-NYAH-nah",
+        say: "teh ah-BEE-soh mah-NYAH-nah",
         kind: "sentence",
         note: "Pattern: Te aviso + when = I'll let you know. Avisar is used constantly in Mexico.",
         example: {
@@ -3505,7 +3505,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-el-tiempo-y-el-clima-esta-lloviendo",
         es: "Está lloviendo.",
         en: "It's raining.",
-        say: "ehs-TAH yoh-VYEHN-doh",
+        say: "ehs-TAH yoh-BYEHN-doh",
         kind: "sentence",
         note: "Pattern: Está + -ando/-iendo for weather happening right now.",
         example: {
@@ -3577,7 +3577,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-el-tiempo-y-el-clima-ya-es-tarde",
         es: "Ya es tarde.",
         en: "It's late already.",
-        say: "yah ehs TAR-deh",
+        say: "yah ehs TAHR-deh",
         kind: "sentence",
         note: "Pattern: Ya es + tarde/hora. Often a polite hint that it's time to go.",
         example: {
@@ -3601,7 +3601,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-el-tiempo-y-el-clima-nos-vemos-el-proximo-lunes",
         es: "Nos vemos el próximo lunes.",
         en: "See you next Monday.",
-        say: "nohs VEH-mohs ehl PROHK-see-moh LOO-nehs",
+        say: "nohs BEH-mohs ehl PROHK-see-moh LOO-nehs",
         kind: "sentence",
         note: "Pattern: Nos vemos + el próximo + day, week or month.",
         example: {
@@ -3683,7 +3683,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-sentimientos-y-reacciones-me-da-gusto-verte",
         es: "Me da gusto verte.",
         en: "It's good to see you.",
-        say: "meh dah GOOS-toh VEHR-teh",
+        say: "meh dah GOOS-toh BEHR-teh",
         kind: "sentence",
         note: "Pattern: Me da gusto + infinitive. A very Mexican way to say it's nice to…",
         example: {
@@ -3707,7 +3707,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-sentimientos-y-reacciones-felicidades-por-tu-nuevo-trabajo",
         es: "¡Felicidades por tu nuevo trabajo!",
         en: "Congratulations on your new job!",
-        say: "feh-lee-see-DAH-dehs pohr too NWEH-voh trah-BAH-hoh",
+        say: "feh-lee-see-DAH-dehs pohr too NWEH-boh trah-BAH-hoh",
         kind: "sentence",
         note: "Pattern: ¡Felicidades por + news! Mexicans also say ¡Felicidades! on birthdays.",
         example: {
@@ -3765,7 +3765,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-problemas-y-emergencias-llame-a-una-ambulancia-por-favor",
         es: "Llame a una ambulancia, por favor.",
         en: "Call an ambulance, please.",
-        say: "YAH-meh ah OO-nah ahm-boo-LAHN-syah pohr fah-VOHR",
+        say: "YAH-meh ah OO-nah ahm-boo-LAHN-syah pohr fah-BOHR",
         kind: "sentence",
         note: "Pattern: usted command + por favor. To a friend, say llama.",
         example: {
@@ -3777,7 +3777,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-problemas-y-emergencias-me-robaron-el-celular",
         es: "Me robaron el celular.",
         en: "My phone was stolen.",
-        say: "meh roh-BAH-rohn ehl seh-loo-LAR",
+        say: "meh roh-BAH-rohn ehl seh-loo-LAHR",
         kind: "sentence",
         note: "Pattern: Me robaron + thing. The \"they\" form is how Spanish says \"was stolen.\"",
         example: {
@@ -3813,7 +3813,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-problemas-y-emergencias-me-puede-llevar-a-esta-direccion",
         es: "¿Me puede llevar a esta dirección?",
         en: "Can you take me to this address?",
-        say: "meh PWEH-deh yeh-VAR ah EHS-tah dee-rehk-SYOHN",
+        say: "meh PWEH-deh yeh-BAHR ah EHS-tah dee-rehk-SYOHN",
         kind: "sentence",
         note: "Pattern: ¿Me puede + infinitive? Polite usted form, e.g. for a taxi driver.",
         example: {
@@ -3919,7 +3919,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-por-telefono-y-mensajes-te-marco-mas-tarde",
         es: "Te marco más tarde.",
         en: "I'll call you later.",
-        say: "teh MAR-koh mahs TAR-deh",
+        say: "teh MAHR-koh mahs TAHR-deh",
         kind: "sentence",
         note: "Pattern: Te marco + when. Marcar is the everyday Mexican verb for calling someone.",
         example: {
@@ -3931,7 +3931,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-por-telefono-y-mensajes-me-puedes-marcar-en-cinco-minutos",
         es: "¿Me puedes marcar en cinco minutos?",
         en: "Can you call me in five minutes?",
-        say: "meh PWEH-dehs mar-KAR ehn SEEN-koh mee-NOO-tohs",
+        say: "meh PWEH-dehs mahr-KAHR ehn SEEN-koh mee-NOO-tohs",
         kind: "sentence",
         note: "Pattern: ¿Me puedes + infinitive? With usted, say ¿Me puede marcar…?",
         example: {
@@ -3955,7 +3955,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-por-telefono-y-mensajes-ya-vi-tu-mensaje",
         es: "Ya vi tu mensaje.",
         en: "I saw your message.",
-        say: "yah vee too mehn-SAH-heh",
+        say: "yah bee too mehn-SAH-heh",
         kind: "sentence",
         note: "Pattern: Ya + preterite = I've already done it.",
         example: {
@@ -3967,7 +3967,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-por-telefono-y-mensajes-perdon-no-vi-tu-llamada",
         es: "Perdón, no vi tu llamada.",
         en: "Sorry, I didn't see your call.",
-        say: "pehr-DOHN noh vee too yah-MAH-dah",
+        say: "pehr-DOHN noh bee too yah-MAH-dah",
         kind: "sentence",
         note: "Pattern: Perdón + no + preterite to apologize for something you missed.",
         example: {
@@ -3979,7 +3979,7 @@ export const FRASES_DECKS: Deck[] = [
         id: "frases-por-telefono-y-mensajes-avisame-cuando-llegues",
         es: "Avísame cuando llegues.",
         en: "Let me know when you get there.",
-        say: "ah-VEE-sah-meh KWAHN-doh YEH-gehs",
+        say: "ah-BEE-sah-meh KWAHN-doh YEH-gehs",
         kind: "sentence",
         note: "Pattern: cuando + subjunctive for something that hasn't happened yet. A very common goodbye.",
         example: {

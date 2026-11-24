@@ -55,7 +55,7 @@ const FIRST_BATCH: Deck[] = [
         id: "mexico-no-manches",
         es: "¡no manches!",
         en: "no way! / you're kidding!",
-        say: "noh MAHN-ches",
+        say: "noh MAHN-chehs",
         kind: "expression · informal",
         note: "Informal. Fine among friends; stronger versions exist, so save this one for casual company.",
         example: {
@@ -199,7 +199,7 @@ const FIRST_BATCH: Deck[] = [
         id: "mexico-carnal",
         es: "carnal",
         en: "bro, close friend",
-        say: "kar-NAHL",
+        say: "kahr-NAHL",
         kind: "slang · informal",
         note: "Informal. Spelled without an accent mark; stress falls on the last syllable. Literally a blood brother.",
         example: {
@@ -357,7 +357,7 @@ const FIRST_BATCH: Deck[] = [
         id: "tiempo-libre-jugador",
         es: "jugador / jugadora",
         en: "player",
-        say: "hoo-gah-DOR",
+        say: "hoo-gah-DOHR / hoo-gah-DOH-rah",
         kind: "noun",
         article: "el / la",
         example: {
@@ -369,7 +369,7 @@ const FIRST_BATCH: Deck[] = [
         id: "tiempo-libre-partido",
         es: "partido",
         en: "game, match",
-        say: "par-TEE-doh",
+        say: "pahr-TEE-doh",
         kind: "noun",
         article: "el",
         note: "Also a political party.",
@@ -433,7 +433,7 @@ const FIRST_BATCH: Deck[] = [
         id: "tiempo-libre-internet",
         es: "internet",
         en: "internet",
-        say: "een-ter-NET",
+        say: "een-tehr-NEHT",
         kind: "noun",
         article: "el",
         note: "Usually written without a capital. El internet is most common in Mexico.",
@@ -456,7 +456,7 @@ const FIRST_BATCH: Deck[] = [
         id: "colores-color",
         es: "color",
         en: "colour",
-        say: "koh-LOR",
+        say: "koh-LOHR",
         kind: "noun",
         article: "el",
         example: {
@@ -492,7 +492,7 @@ const FIRST_BATCH: Deck[] = [
         id: "colores-verde",
         es: "verde",
         en: "green",
-        say: "BER-deh",
+        say: "BEHR-deh",
         kind: "adjective",
         note: "Same for masculine and feminine; plural verdes.",
         example: {
@@ -677,7 +677,7 @@ const FIRST_BATCH: Deck[] = [
         id: "descripciones-mejor",
         es: "mejor",
         en: "better; best",
-        say: "meh-HOR",
+        say: "meh-HOHR",
         kind: "adjective",
         note: "El / la mejor = the best.",
         example: {
@@ -689,7 +689,7 @@ const FIRST_BATCH: Deck[] = [
         id: "descripciones-peor",
         es: "peor",
         en: "worse; worst",
-        say: "peh-OR",
+        say: "peh-OHR",
         kind: "adjective",
         note: "El / la peor = the worst.",
         example: {
@@ -713,7 +713,7 @@ const FIRST_BATCH: Deck[] = [
         id: "descripciones-lento",
         es: "lento",
         en: "slow",
-        say: "LEN-toh",
+        say: "LEHN-toh",
         kind: "adjective",
         example: {
           es: "El internet está muy lento hoy.",
@@ -792,7 +792,7 @@ const FIRST_BATCH: Deck[] = [
         id: "palabras-porque",
         es: "porque",
         en: "because",
-        say: "POR-keh",
+        say: "POHR-keh",
         kind: "conjunction",
         note: "One word, no accent. ¿Por qué? (two words, accent) means \"why?\"",
         example: {
@@ -816,7 +816,7 @@ const FIRST_BATCH: Deck[] = [
         id: "palabras-tambien",
         es: "también",
         en: "also, too",
-        say: "tahm-BYEN",
+        say: "tahm-BYEHN",
         kind: "adverb",
         example: {
           es: "—Me encantan los tacos. —A mí también.",
@@ -861,7 +861,7 @@ const FIRST_BATCH: Deck[] = [
         id: "palabras-sin-embargo",
         es: "sin embargo",
         en: "however",
-        say: "seen em-BAR-goh",
+        say: "seen ehm-BAHR-goh",
         kind: "phrase",
         note: "More common in writing; in conversation people usually say pero.",
         example: {
@@ -908,7 +908,7 @@ const FIRST_BATCH: Deck[] = [
         id: "palabras-en",
         es: "en",
         en: "in, on, at",
-        say: "EN",
+        say: "EHN",
         kind: "preposition",
         example: {
           es: "Estoy en la oficina.",
@@ -931,7 +931,7 @@ const FIRST_BATCH: Deck[] = [
         id: "palabras-por",
         es: "por",
         en: "for; through; because of",
-        say: "POR",
+        say: "POHR",
         kind: "preposition",
         note: "Por covers cause, exchange and route: gracias por todo, por la calle.",
         example: {
@@ -1141,7 +1141,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-quien",
         es: "¿quién?",
         en: "who?",
-        say: "KYEN",
+        say: "KYEHN",
         kind: "question word",
         note: "Plural: ¿quiénes?",
         example: {
@@ -1201,7 +1201,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-por-que",
         es: "¿por qué?",
         en: "why?",
-        say: "por KEH",
+        say: "pohr KEH",
         kind: "question word",
         note: "Two words with an accent. The answer uses porque (because).",
         example: {
@@ -1249,7 +1249,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-usted",
         es: "usted",
         en: "you (formal)",
-        say: "oos-TED",
+        say: "oos-TEHD",
         kind: "pronoun",
         note: "Used with older people, strangers and at work. It takes the él / ella verb form.",
         example: {
@@ -1261,7 +1261,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-el-ella",
         es: "él / ella",
         en: "he / she",
-        say: "EL / EH-yah",
+        say: "EHL / EH-yah",
         kind: "pronoun",
         note: "Él with an accent is \"he\"; el without one is \"the\".",
         example: {
@@ -1285,7 +1285,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-ustedes",
         es: "ustedes",
         en: "you (plural)",
-        say: "oos-TEH-des",
+        say: "oos-TEH-dehs",
         kind: "pronoun",
         note: "In Mexico ustedes is the only plural \"you\", for friends and strangers alike. Vosotros is used in Spain.",
         example: {
@@ -1309,7 +1309,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-este",
         es: "este / esta",
         en: "this",
-        say: "ES-teh / ES-tah",
+        say: "EHS-teh / EHS-tah",
         kind: "adjective",
         note: "Ese / esa = that. Este... is also a filler like \"um...\".",
         example: {
@@ -1333,7 +1333,7 @@ const FIRST_BATCH: Deck[] = [
         id: "preguntas-nuestro",
         es: "nuestro",
         en: "our",
-        say: "NWES-troh",
+        say: "NWEHS-troh",
         kind: "adjective",
         note: "Agrees with the thing owned: nuestra casa, nuestros amigos.",
         example: {
@@ -1355,7 +1355,7 @@ const FIRST_BATCH: Deck[] = [
         id: "sentimientos-amor",
         es: "amor",
         en: "love",
-        say: "ah-MOR",
+        say: "ah-MOHR",
         kind: "noun",
         article: "el",
         note: "Also a term of endearment: amor, mi amor.",
@@ -1453,7 +1453,7 @@ const FIRST_BATCH: Deck[] = [
         id: "sentimientos-nervioso",
         es: "nervioso",
         en: "nervous",
-        say: "ner-BYOH-soh",
+        say: "nehr-BYOH-soh",
         kind: "adjective",
         example: {
           es: "Siempre me pongo nerviosa antes de hablar en público.",
@@ -1464,7 +1464,7 @@ const FIRST_BATCH: Deck[] = [
         id: "sentimientos-extranar",
         es: "extrañar",
         en: "to miss (someone)",
-        say: "eks-trah-NYAR",
+        say: "ehks-trah-NYAHR",
         kind: "verb",
         note: "Used across Latin America; Spain often says echar de menos.",
         example: {
@@ -1499,7 +1499,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-hablar",
         es: "hablar",
         en: "to speak, to talk",
-        say: "ah-BLAR",
+        say: "ah-BLAHR",
         kind: "verb",
         example: {
           es: "Mañana hablo con mi jefa.",
@@ -1510,7 +1510,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-escuchar",
         es: "escuchar",
         en: "to listen (to)",
-        say: "es-koo-CHAR",
+        say: "ehs-koo-CHAHR",
         kind: "verb",
         note: "No word for \"to\" needed: escucho la radio.",
         example: {
@@ -1522,7 +1522,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-preguntar",
         es: "preguntar",
         en: "to ask (a question)",
-        say: "preh-goon-TAR",
+        say: "preh-goon-TAHR",
         kind: "verb",
         note: "To ask for something is pedir: pedir la cuenta.",
         example: {
@@ -1534,7 +1534,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-contestar",
         es: "contestar",
         en: "to answer",
-        say: "kohn-tes-TAR",
+        say: "kohn-tehs-TAHR",
         kind: "verb",
         example: {
           es: "Nunca contestas el teléfono.",
@@ -1545,7 +1545,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-gritar",
         es: "gritar",
         en: "to shout",
-        say: "gree-TAR",
+        say: "gree-TAHR",
         kind: "verb",
         example: {
           es: "No grites, el bebé está dormido.",
@@ -1556,7 +1556,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-caminar",
         es: "caminar",
         en: "to walk",
-        say: "kah-mee-NAR",
+        say: "kah-mee-NAHR",
         kind: "verb",
         example: {
           es: "Camino al trabajo cuando no llueve.",
@@ -1567,7 +1567,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-correr",
         es: "correr",
         en: "to run",
-        say: "koh-RRER",
+        say: "koh-RREHR",
         kind: "verb",
         note: "In Mexico it also means \"to fire\": lo corrieron = he got fired.",
         example: {
@@ -1579,7 +1579,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-nadar",
         es: "nadar",
         en: "to swim",
-        say: "nah-DAR",
+        say: "nah-DAHR",
         kind: "verb",
         example: {
           es: "¿Sabes nadar?",
@@ -1590,7 +1590,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-comer",
         es: "comer",
         en: "to eat; to have the main meal",
-        say: "koh-MER",
+        say: "koh-MEHR",
         kind: "verb",
         note: "In Mexico comer also means to have the big afternoon meal: ¿ya comiste?",
         example: {
@@ -1602,7 +1602,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-viajar",
         es: "viajar",
         en: "to travel",
-        say: "byah-HAR",
+        say: "byah-HAHR",
         kind: "verb",
         example: {
           es: "Queremos viajar a Chiapas en abril.",
@@ -1613,7 +1613,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-necesitar",
         es: "necesitar",
         en: "to need",
-        say: "neh-seh-see-TAR",
+        say: "neh-seh-see-TAHR",
         kind: "verb",
         example: {
           es: "Necesito un cargador para el celular.",
@@ -1624,7 +1624,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-usar",
         es: "usar",
         en: "to use; to wear",
-        say: "oo-SAR",
+        say: "oo-SAHR",
         kind: "verb",
         example: {
           es: "¿Usas lentes para leer?",
@@ -1635,7 +1635,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-empujar",
         es: "empujar",
         en: "to push",
-        say: "em-poo-HAR",
+        say: "ehm-poo-HAHR",
         kind: "verb",
         note: "Door signs in Mexico say Empuje (push).",
         example: {
@@ -1647,7 +1647,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-jalar",
         es: "jalar",
         en: "to pull",
-        say: "hah-LAR",
+        say: "hah-LAHR",
         kind: "verb",
         note: "Door signs in Mexico say Jale (pull). Spain uses tirar for this.",
         example: {
@@ -1659,7 +1659,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-tirar",
         es: "tirar",
         en: "to throw; to throw away",
-        say: "tee-RAR",
+        say: "tee-RAHR",
         kind: "verb",
         note: "In Mexico tirar means \"throw\", not \"pull\" (that's only on door signs in Spain). Tirar la basura = to throw out the trash.",
         example: {
@@ -1671,7 +1671,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-agarrar",
         es: "agarrar",
         en: "to grab, to take",
-        say: "ah-gah-RRAR",
+        say: "ah-gah-RRAHR",
         kind: "verb",
         note: "Very everyday in Mexico: agarrar un taxi.",
         example: {
@@ -1683,7 +1683,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-soltar",
         es: "soltar",
         en: "to let go, to release",
-        say: "sohl-TAR",
+        say: "sohl-TAHR",
         kind: "verb",
         note: "o → ue: suelto, suelta.",
         example: {
@@ -1695,7 +1695,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-apretar",
         es: "apretar",
         en: "to press, to squeeze",
-        say: "ah-preh-TAR",
+        say: "ah-preh-TAHR",
         kind: "verb",
         note: "e → ie: aprieto. Also \"to be too tight\": estos zapatos me aprietan.",
         example: {
@@ -1707,7 +1707,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-prender",
         es: "prender",
         en: "to turn on",
-        say: "pren-DER",
+        say: "prehn-DEHR",
         kind: "verb",
         note: "Mexico mostly says prender. Encender means the same and is more formal.",
         example: {
@@ -1719,7 +1719,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-accion-apagar",
         es: "apagar",
         en: "to turn off",
-        say: "ah-pah-GAR",
+        say: "ah-pah-GAHR",
         kind: "verb",
         example: {
           es: "Apaga la tele antes de dormir.",
@@ -1740,7 +1740,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-mas-actuar",
         es: "actuar",
         en: "to act",
-        say: "ahk-TWAR",
+        say: "ahk-TWAHR",
         kind: "verb",
         note: "yo actúo: the accent moves onto the u.",
         example: {
@@ -1800,7 +1800,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-mas-interferir",
         es: "interferir",
         en: "to interfere",
-        say: "een-ter-feh-REER",
+        say: "een-tehr-feh-REER",
         kind: "verb",
         note: "e → ie: yo interfiero.",
         example: {
@@ -1824,7 +1824,7 @@ const FIRST_BATCH: Deck[] = [
         id: "verbos-mas-crecer",
         es: "crecer",
         en: "to grow",
-        say: "kreh-SER",
+        say: "kreh-SEHR",
         kind: "verb",
         note: "yo crezco.",
         example: {
@@ -1919,7 +1919,7 @@ const FIRST_BATCH: Deck[] = [
         id: "cuerpo-diente",
         es: "diente",
         en: "tooth",
-        say: "DYEN-teh",
+        say: "DYEHN-teh",
         kind: "noun",
         article: "el",
         example: {
@@ -1982,7 +1982,7 @@ const FIRST_BATCH: Deck[] = [
         id: "cuerpo-pierna",
         es: "pierna",
         en: "leg",
-        say: "PYER-nah",
+        say: "PYEHR-nah",
         kind: "noun",
         article: "la",
         example: {
@@ -2007,7 +2007,7 @@ const FIRST_BATCH: Deck[] = [
         id: "cuerpo-espalda",
         es: "espalda",
         en: "back",
-        say: "es-PAHL-dah",
+        say: "ehs-PAHL-dah",
         kind: "noun",
         article: "la",
         example: {
@@ -2032,7 +2032,7 @@ const FIRST_BATCH: Deck[] = [
         id: "cuerpo-estomago",
         es: "estómago",
         en: "stomach",
-        say: "es-TOH-mah-goh",
+        say: "ehs-TOH-mah-goh",
         kind: "noun",
         article: "el",
         example: {
@@ -2117,7 +2117,7 @@ const FIRST_BATCH: Deck[] = [
         id: "ropa-vestido",
         es: "vestido",
         en: "dress",
-        say: "bes-TEE-doh",
+        say: "behs-TEE-doh",
         kind: "noun",
         article: "el",
         example: {
@@ -2155,7 +2155,7 @@ const FIRST_BATCH: Deck[] = [
         id: "ropa-sueter",
         es: "suéter",
         en: "sweater",
-        say: "SWEH-ter",
+        say: "SWEH-tehr",
         kind: "noun",
         article: "el",
         example: {
@@ -2192,7 +2192,7 @@ const FIRST_BATCH: Deck[] = [
         id: "ropa-aretes",
         es: "aretes",
         en: "earrings",
-        say: "ah-REH-tes",
+        say: "ah-REH-tehs",
         kind: "noun",
         article: "los",
         note: "Mexican. Spain says pendientes.",
@@ -2217,7 +2217,7 @@ const FIRST_BATCH: Deck[] = [
         id: "ropa-collar",
         es: "collar",
         en: "necklace",
-        say: "koh-YAR",
+        say: "koh-YAHR",
         kind: "noun",
         article: "el",
         note: "Also a dog's collar.",
@@ -2230,7 +2230,7 @@ const FIRST_BATCH: Deck[] = [
         id: "ropa-coser",
         es: "coser",
         en: "to sew",
-        say: "koh-SER",
+        say: "koh-SEHR",
         kind: "verb",
         note: "Don't mix it up with cocer (to cook / boil).",
         example: {
@@ -2338,7 +2338,7 @@ const FIRST_BATCH: Deck[] = [
         id: "animales-cerdo",
         es: "cerdo",
         en: "pig",
-        say: "SER-doh",
+        say: "SEHR-doh",
         kind: "noun",
         article: "el",
         note: "Mexico also says puerco and cochino. Pork is carne de puerco.",
@@ -2376,7 +2376,7 @@ const FIRST_BATCH: Deck[] = [
         id: "animales-pez",
         es: "pez",
         en: "fish (alive)",
-        say: "PES",
+        say: "PEHS",
         kind: "noun",
         article: "el",
         note: "Plural peces. Fish on your plate is pescado.",
@@ -2389,7 +2389,7 @@ const FIRST_BATCH: Deck[] = [
         id: "animales-tortuga",
         es: "tortuga",
         en: "turtle",
-        say: "tor-TOO-gah",
+        say: "tohr-TOO-gah",
         kind: "noun",
         article: "la",
         example: {
@@ -2439,7 +2439,7 @@ const FIRST_BATCH: Deck[] = [
         id: "animales-hormiga",
         es: "hormiga",
         en: "ant",
-        say: "or-MEE-gah",
+        say: "ohr-MEE-gah",
         kind: "noun",
         article: "la",
         example: {
@@ -2649,7 +2649,7 @@ const FIRST_BATCH: Deck[] = [
         id: "mercado-agua-fresca",
         es: "agua fresca",
         en: "fruit water",
-        say: "AH-gwah FRES-kah",
+        say: "AH-gwah FREHS-kah",
         kind: "noun",
         article: "el",
         note: "Feminine, but takes el in the singular, like el agua. Common flavours: horchata, jamaica (hibiscus), tamarindo.",
@@ -2662,7 +2662,7 @@ const FIRST_BATCH: Deck[] = [
         id: "mercado-refresco",
         es: "refresco",
         en: "soft drink, soda",
-        say: "rreh-FRES-koh",
+        say: "rreh-FREHS-koh",
         kind: "noun",
         article: "el",
         example: {
@@ -2686,7 +2686,7 @@ const FIRST_BATCH: Deck[] = [
         id: "mercado-cerveza",
         es: "cerveza",
         en: "beer",
-        say: "ser-BEH-sah",
+        say: "sehr-BEH-sah",
         kind: "noun",
         article: "la",
         note: "Informally, una chela.",
@@ -2781,7 +2781,7 @@ const FIRST_BATCH: Deck[] = [
         id: "naturaleza-selva",
         es: "selva",
         en: "jungle, rainforest",
-        say: "SEL-bah",
+        say: "SEHL-bah",
         kind: "noun",
         article: "la",
         example: {
@@ -2793,7 +2793,7 @@ const FIRST_BATCH: Deck[] = [
         id: "naturaleza-arbol",
         es: "árbol",
         en: "tree",
-        say: "AR-bohl",
+        say: "AHR-bohl",
         kind: "noun",
         article: "el",
         example: {
@@ -2805,7 +2805,7 @@ const FIRST_BATCH: Deck[] = [
         id: "naturaleza-flor",
         es: "flor",
         en: "flower",
-        say: "FLOR",
+        say: "FLOHR",
         kind: "noun",
         article: "la",
         example: {
@@ -2830,7 +2830,7 @@ const FIRST_BATCH: Deck[] = [
         id: "naturaleza-estrella",
         es: "estrella",
         en: "star",
-        say: "es-TREH-yah",
+        say: "ehs-TREH-yah",
         kind: "noun",
         article: "la",
         example: {
@@ -2842,7 +2842,7 @@ const FIRST_BATCH: Deck[] = [
         id: "naturaleza-acampar",
         es: "acampar",
         en: "to camp",
-        say: "ah-kahm-PAR",
+        say: "ah-kahm-PAHR",
         kind: "verb",
         note: "A tent in Mexico is una casa de campaña (tienda de campaña in Spain).",
         example: {
@@ -2877,7 +2877,7 @@ const FIRST_BATCH: Deck[] = [
         id: "dinero-efectivo",
         es: "efectivo",
         en: "cash",
-        say: "eh-fek-TEE-boh",
+        say: "eh-fehk-TEE-boh",
         kind: "noun",
         article: "el",
         note: "¿Efectivo o tarjeta? is a question you'll hear at every till.",
@@ -2890,7 +2890,7 @@ const FIRST_BATCH: Deck[] = [
         id: "dinero-tarjeta",
         es: "tarjeta",
         en: "card",
-        say: "tar-HEH-tah",
+        say: "tahr-HEH-tah",
         kind: "noun",
         article: "la",
         note: "Tarjeta de crédito / de débito.",
@@ -2953,7 +2953,7 @@ const FIRST_BATCH: Deck[] = [
         id: "dinero-pagar",
         es: "pagar",
         en: "to pay",
-        say: "pah-GAR",
+        say: "pah-GAHR",
         kind: "verb",
         example: {
           es: "Hoy pago yo.",
@@ -2964,7 +2964,7 @@ const FIRST_BATCH: Deck[] = [
         id: "dinero-cobrar",
         es: "cobrar",
         en: "to charge; to get paid",
-        say: "koh-BRAR",
+        say: "koh-BRAHR",
         kind: "verb",
         note: "¿Me cobra? = Can I pay? (said to a waiter or cashier).",
         example: {
@@ -2976,7 +2976,7 @@ const FIRST_BATCH: Deck[] = [
         id: "dinero-ahorrar",
         es: "ahorrar",
         en: "to save (money)",
-        say: "ah-oh-RRAR",
+        say: "ah-oh-RRAHR",
         kind: "verb",
         example: {
           es: "Estoy ahorrando para un viaje a Japón.",
@@ -3059,7 +3059,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-herramienta",
         es: "herramienta",
         en: "tool",
-        say: "eh-rrah-MYEN-tah",
+        say: "eh-rrah-MYEHN-tah",
         kind: "noun",
         article: "la",
         example: {
@@ -3071,7 +3071,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-martillo",
         es: "martillo",
         en: "hammer",
-        say: "mar-TEE-yoh",
+        say: "mahr-TEE-yoh",
         kind: "noun",
         article: "el",
         example: {
@@ -3096,7 +3096,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-tornillo",
         es: "tornillo",
         en: "screw",
-        say: "tor-NEE-yoh",
+        say: "tohr-NEE-yoh",
         kind: "noun",
         article: "el",
         example: {
@@ -3108,7 +3108,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-desarmador",
         es: "desarmador",
         en: "screwdriver",
-        say: "deh-sar-mah-DOR",
+        say: "deh-sahr-mah-DOHR",
         kind: "noun",
         article: "el",
         note: "Mexican. Destornillador in most other places.",
@@ -3146,7 +3146,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-escalera",
         es: "escalera",
         en: "ladder; stairs",
-        say: "es-kah-LEH-rah",
+        say: "ehs-kah-LEH-rah",
         kind: "noun",
         article: "la",
         example: {
@@ -3158,7 +3158,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-arreglar",
         es: "arreglar",
         en: "to fix, to repair",
-        say: "ah-rreh-GLAR",
+        say: "ah-rreh-GLAHR",
         kind: "verb",
         note: "Componer is also common in Mexico.",
         example: {
@@ -3170,7 +3170,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-empresa",
         es: "empresa",
         en: "company, business",
-        say: "em-PREH-sah",
+        say: "ehm-PREH-sah",
         kind: "noun",
         article: "la",
         example: {
@@ -3194,7 +3194,7 @@ const FIRST_BATCH: Deck[] = [
         id: "herramientas-sueldo",
         es: "sueldo",
         en: "salary, pay",
-        say: "SWEL-doh",
+        say: "SWEHL-doh",
         kind: "noun",
         article: "el",
         note: "Many Mexican jobs pay every quincena (twice a month).",

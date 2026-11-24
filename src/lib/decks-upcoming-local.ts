@@ -41,7 +41,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-casuales-chambear",
         es: "chambear",
         en: "to work",
-        say: "chahm-beh-AR",
+        say: "chahm-beh-AHR",
         kind: "verb · informal",
         note: "Casual, with friends and coworkers. Comes from chamba, 'job'.",
         example: {
@@ -90,7 +90,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-casuales-chavo-chava",
         es: "chavo / chava",
         en: "young guy / young woman",
-        say: "CHAH-voh CHAH-vah",
+        say: "CHAH-boh CHAH-bah",
         kind: "noun · informal",
         article: "el / la",
         note: "Casual, fine among friends and coworkers. Los chavos means young people or kids.",
@@ -127,7 +127,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-casuales-como-ves",
         es: "¿cómo ves?",
         en: "what do you think?",
-        say: "KOH-moh vehs",
+        say: "KOH-moh behs",
         kind: "expression",
         note: "Asks for an opinion; fine at home or at work. Usted form: ¿cómo ve?",
         example: {
@@ -139,7 +139,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-casuales-ahi-se-va",
         es: "ahí se va",
         en: "it'll do; close enough",
-        say: "ah-EE seh vah",
+        say: "ah-EE seh bah",
         kind: "expression · informal",
         note: "Casual, with friends or coworkers, about something that's good enough.",
         example: {
@@ -212,7 +212,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-casuales-cotorrear",
         es: "cotorrear",
         en: "to chat and joke around",
-        say: "koh-toh-rreh-AR",
+        say: "koh-toh-rreh-AHR",
         kind: "verb · informal",
         note: "Casual, with friends. A fun hangout is un cotorreo.",
         example: {
@@ -224,7 +224,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-casuales-echar-relajo",
         es: "echar relajo",
         en: "to goof around",
-        say: "eh-CHAR reh-LAH-hoh",
+        say: "eh-CHAHR reh-LAH-hoh",
         kind: "expression · informal",
         note: "Casual, with friends and family. Relajo means fun or chaos; ¡qué relajo! is 'what a mess!'",
         example: {
@@ -409,7 +409,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-cortesia-y-rituales-provecho",
         es: "¡Provecho!",
         en: "Enjoy your meal!",
-        say: "proh-VEH-choh",
+        say: "proh-BEH-choh",
         kind: "phrase",
         note: "Say it to people eating as you pass, even strangers at a fonda; they'll answer gracias.",
         example: {
@@ -481,7 +481,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-cortesia-y-rituales-no-gracias-provecho",
         es: "No, gracias, provecho.",
         en: "No thanks, enjoy.",
-        say: "noh GRAH-syahs proh-VEH-choh",
+        say: "noh GRAH-syahs proh-BEH-choh",
         kind: "phrase",
         note: "The polite reply when someone offers you their food with ¿gusta?",
         example: {
@@ -517,7 +517,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-cortesia-y-rituales-me-hace-el-favor-de",
         es: "¿Me hace el favor de…?",
         en: "Would you do me the favor of…? / Would you please…?",
-        say: "meh AH-seh ehl fah-VOHR deh",
+        say: "meh AH-seh ehl fah-BOHR deh",
         kind: "phrase",
         note: "Usted form, followed by an infinitive. With tú: ¿me haces el favor de…?",
         example: {
@@ -529,7 +529,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-cortesia-y-rituales-de-parte-de-quien",
         es: "¿De parte de quién?",
         en: "Who's calling?",
-        say: "deh PAR-teh deh kyehn",
+        say: "deh PAHR-teh deh kyehn",
         kind: "phrase",
         note: "Standard on the phone or at reception. The answer: de parte de Ana.",
         example: {
@@ -577,7 +577,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-cortesia-y-rituales-que-le-vaya-bien",
         es: "Que le vaya bien.",
         en: "Have a good one.",
-        say: "keh leh VAH-yah byehn",
+        say: "keh leh BAH-yah byehn",
         kind: "phrase",
         note: "Polite form, for usted. With friends: que te vaya bien.",
         example: {
@@ -651,7 +651,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-cortesia-y-rituales-marchante-marchanta",
         es: "marchante / marchanta",
         en: "customer, regular",
-        say: "mar-CHAHN-teh mar-CHAHN-tah",
+        say: "mahr-CHAHN-teh mahr-CHAHN-tah",
         kind: "noun",
         article: "el / la",
         note: "Market vendors call you this to win you over, sometimes even on your first visit.",
@@ -723,7 +723,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-muletillas-y-diminutivos-me-haces-un-favorcito",
         es: "¿Me haces un favorcito?",
         en: "Can you do me a little favor?",
-        say: "meh AH-sehs oon fah-vohr-SEE-toh",
+        say: "meh AH-sehs oon fah-bohr-SEE-toh",
         kind: "phrase",
         note: "The -ito softens the request. Usted form: ¿me hace un favorcito?",
         example: {
@@ -807,7 +807,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-muletillas-y-diminutivos-nomas-queria-saludar",
         es: "Nomás quería saludar.",
         en: "I just wanted to say hi.",
-        say: "noh-MAHS keh-REE-ah sah-loo-DAR",
+        say: "noh-MAHS keh-REE-ah sah-loo-DAHR",
         kind: "phrase · informal",
         note: "Casual, for calls or messages to friends and family. Quería sounds softer than quiero.",
         example: {
@@ -831,7 +831,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-muletillas-y-diminutivos-igual-llego-tarde",
         es: "Igual llego tarde.",
         en: "I might be late.",
-        say: "ee-GWAHL YEH-goh TAR-deh",
+        say: "ee-GWAHL YEH-goh TAHR-deh",
         kind: "phrase · informal",
         note: "Casual, with friends and coworkers. Igual here means 'maybe', not 'the same'.",
         example: {
@@ -843,7 +843,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-muletillas-y-diminutivos-fijate-que-no-voy-a-poder-ir",
         es: "Fíjate que no voy a poder ir.",
         en: "You know what, I won't be able to go.",
-        say: "FEE-hah-teh keh noh voy ah poh-DEHR eer",
+        say: "FEE-hah-teh keh noh boy ah poh-DEHR eer",
         kind: "phrase",
         note: "Fíjate que softens bad news. Usted form: fíjese que.",
         example: {
@@ -940,7 +940,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-palabras-del-nahuatl-llevate-tu-itacate",
         es: "Llévate tu itacate.",
         en: "Take some food home with you.",
-        say: "YEH-vah-teh too ee-tah-KAH-teh",
+        say: "YEH-bah-teh too ee-tah-KAH-teh",
         kind: "phrase",
         note: "What a host says as you leave; tú form. To an older guest: Llévese su itacate.",
         example: {
@@ -1105,7 +1105,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-que-va-a-ser-joven",
         es: "¿Qué va a ser, joven?",
         en: "What'll it be?",
-        say: "keh vah ah sehr HOH-vehn",
+        say: "keh bah ah sehr HOH-behn",
         kind: "phrase",
         note: "What a vendor or waiter asks; joven is a polite way to address any man, not just young ones.",
         example: {
@@ -1117,7 +1117,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-me-da-tres-de-pastor-por-favor",
         es: "Me da tres de pastor, por favor.",
         en: "Three al pastor, please.",
-        say: "meh dah trehs deh pahs-TOHR pohr fah-VOHR",
+        say: "meh dah trehs deh pahs-TOHR pohr fah-BOHR",
         kind: "phrase",
         note: "Me da… is the everyday polite way to order; at a taco stand, de pastor means tacos.",
         example: {
@@ -1153,7 +1153,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-sin-cebolla-por-favor",
         es: "Sin cebolla, por favor.",
         en: "No onion, please.",
-        say: "seen seh-BOH-yah pohr fah-VOHR",
+        say: "seen seh-BOH-yah pohr fah-BOHR",
         kind: "phrase",
         note: "Swap in any ingredient: sin chile, sin crema, sin queso.",
         example: {
@@ -1165,7 +1165,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-para-aqui-o-para-llevar",
         es: "¿Para aquí o para llevar?",
         en: "For here or to go?",
-        say: "PAH-rah ah-KEE oh PAH-rah yeh-VAR",
+        say: "PAH-rah ah-KEE oh PAH-rah yeh-BAHR",
         kind: "phrase",
         note: "Answer simply: Para aquí or Para llevar, por favor.",
         example: {
@@ -1201,7 +1201,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-otro-de-suadero-por-favor",
         es: "Otro de suadero, por favor.",
         en: "Another suadero, please.",
-        say: "OH-troh deh swah-DEH-roh pohr fah-VOHR",
+        say: "OH-troh deh swah-DEH-roh pohr fah-BOHR",
         kind: "phrase",
         note: "Otro de… is how you keep ordering tacos one at a time; suadero is a soft, juicy beef cut.",
         example: {
@@ -1237,7 +1237,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-acepta-tarjeta",
         es: "¿Acepta tarjeta?",
         en: "Do you take card?",
-        say: "ah-SEHP-tah tar-HEH-tah",
+        say: "ah-SEHP-tah tahr-HEH-tah",
         kind: "phrase",
         note: "Usted form. Small stands are often cash only, so you may hear Nada más efectivo.",
         example: {
@@ -1261,7 +1261,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-quiere-redondear",
         es: "¿Quiere redondear?",
         en: "Would you like to round up?",
-        say: "KYEH-reh reh-dohn-deh-AR",
+        say: "KYEH-reh reh-dohn-deh-AHR",
         kind: "phrase",
         note: "Cashiers ask this to round your total up as a donation to charity; No, gracias is fine.",
         example: {
@@ -1273,7 +1273,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-una-recarga-de-cien-por-favor",
         es: "Una recarga de cien, por favor.",
         en: "A 100-peso phone top-up, please.",
-        say: "OO-nah reh-KAR-gah deh syehn pohr fah-VOHR",
+        say: "OO-nah reh-KAHR-gah deh syehn pohr fah-BOHR",
         kind: "phrase",
         note: "Prepaid phone credit at any OXXO; they'll ask for your number and your carrier.",
         example: {
@@ -1357,7 +1357,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-lleno-por-favor",
         es: "Lleno, por favor.",
         en: "Fill it up, please.",
-        say: "YEH-noh pohr fah-VOHR",
+        say: "YEH-noh pohr fah-BOHR",
         kind: "phrase",
         note: "Gas stations are full-service in Mexico; it's customary to tip the attendant a few pesos.",
         example: {
@@ -1369,7 +1369,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-doscientos-de-magna-por-favor",
         es: "Doscientos de Magna, por favor.",
         en: "200 pesos of regular, please.",
-        say: "dohs-SYEHN-tohs deh MAHG-nah pohr fah-VOHR",
+        say: "dohs-SYEHN-tohs deh MAHG-nah pohr fah-BOHR",
         kind: "phrase",
         note: "Magna is regular gas, Premium is premium; people usually order by pesos, not liters.",
         example: {
@@ -1393,7 +1393,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-le-reviso-el-aire",
         es: "¿Le reviso el aire?",
         en: "Should I check your tires?",
-        say: "leh reh-VEE-soh ehl EYE-reh",
+        say: "leh reh-BEE-soh ehl EYE-reh",
         kind: "phrase",
         note: "The attendant is offering to check your tire pressure; el aire is the air in the tires.",
         example: {
@@ -1466,7 +1466,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-en-la-calle-el-viene-viene",
         es: "el viene-viene",
         en: "informal parking helper",
-        say: "ehl VYEH-neh VYEH-neh",
+        say: "ehl BYEH-neh BYEH-neh",
         kind: "noun",
         article: "el",
         note: "He waves you into a street spot shouting ¡viene, viene! and expects a tip.",
@@ -1526,7 +1526,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-ojo-espana-y-doble-sentido-sale-va-esta-bien",
         es: "sale / va / está bien",
         en: "OK",
-        say: "SAH-leh vah ehs-TAH byehn",
+        say: "SAH-leh bah ehs-TAH byehn",
         kind: "expression",
         note: "Spain says vale; in Mexico it's sale, va or está bien (sale and va are the casual ones).",
         example: {
@@ -1564,7 +1564,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-ojo-espana-y-doble-sentido-celular",
         es: "celular",
         en: "cell phone",
-        say: "seh-loo-LAR",
+        say: "seh-loo-LAHR",
         kind: "noun",
         article: "el",
         note: "Spain says móvil; in Mexico it's celular, or cel for short.",
@@ -1577,7 +1577,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-ojo-espana-y-doble-sentido-departamento",
         es: "departamento",
         en: "apartment",
-        say: "deh-par-tah-MEHN-toh",
+        say: "deh-pahr-tah-MEHN-toh",
         kind: "noun",
         article: "el",
         note: "Spain says piso; in Mexico it's departamento, often shortened to depa.",
@@ -1629,7 +1629,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-ojo-espana-y-doble-sentido-estacionar",
         es: "estacionar",
         en: "to park",
-        say: "ehs-tah-syoh-NAR",
+        say: "ehs-tah-syoh-NAHR",
         kind: "verb",
         note: "Spain says aparcar; in Mexico it's estacionar(se), and a parking lot is un estacionamiento.",
         example: {
@@ -1742,7 +1742,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-ojo-espana-y-doble-sentido-agarrar-tomar",
         es: "agarrar / tomar",
         en: "to grab / to take",
-        say: "ah-gah-RRAR toh-MAR",
+        say: "ah-gah-RRAHR toh-MAHR",
         kind: "verb",
         note: "Avoid coger in Mexico: it's vulgar slang. Use agarrar or tomar.",
         example: {
@@ -1910,7 +1910,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-frases-para-aprender-me-equivoque",
         es: "Me equivoqué.",
         en: "I made a mistake.",
-        say: "meh eh-kee-voh-KEH",
+        say: "meh eh-kee-boh-KEH",
         kind: "phrase",
         note: "Reflexive verb. Equivocarse de + noun = to pick the wrong one: me equivoqué de camión.",
         example: {
@@ -1922,7 +1922,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-frases-para-aprender-me-corrige-si-me-equivoco",
         es: "¿Me corrige si me equivoco?",
         en: "Will you correct me if I'm wrong?",
-        say: "meh koh-RREE-heh see meh eh-kee-VOH-koh",
+        say: "meh koh-RREE-heh see meh eh-kee-BOH-koh",
         kind: "phrase",
         note: "Usted form; with a friend, ¿Me corriges si me equivoco?",
         example: {
@@ -1958,7 +1958,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-frases-para-aprender-todavia-me-cuesta",
         es: "Todavía me cuesta.",
         en: "I still find it hard.",
-        say: "toh-dah-VEE-ah meh KWEHS-tah",
+        say: "toh-dah-BEE-ah meh KWEHS-tah",
         kind: "phrase",
         note: "Costar here = to be hard for you; Mexicans often add trabajo: me cuesta trabajo.",
         example: {
@@ -1970,7 +1970,7 @@ export const LOCAL_DECKS: Deck[] = [
         id: "local-frases-para-aprender-tengo-acento-verdad",
         es: "Tengo acento, ¿verdad?",
         en: "I have an accent, don't I?",
-        say: "TEHN-goh ah-SEHN-toh vehr-DAHD",
+        say: "TEHN-goh ah-SEHN-toh behr-DAHD",
         kind: "phrase",
         note: "Adding ¿verdad? or ¿no? turns a statement into a check, like English 'don't I?'",
         example: {
