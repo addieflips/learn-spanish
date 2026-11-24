@@ -242,8 +242,8 @@ function StudySession({
 
       {mode === "choice" ? (
         <p className="mt-3 text-[0.85rem] text-ink-soft">
-          Multiple choice is practice: it can settle a card up to <em>{boxName(RECOGNITION_MAX_BOX)}</em>. To master a
-          word, recall it from memory in Flashcards on a few different days.
+          Multiple choice is practice: it can build a card up to <em>{boxName(RECOGNITION_MAX_BOX)}</em>. Recalling it
+          from memory in Flashcards on different days takes it further.
         </p>
       ) : null}
 

@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest"
 import { cookieJar, newBrowser } from "../helpers/setup";
 import { startTestDatabase, type TestDatabase } from "../helpers/test-db";
 import { DECKS_BY_SLUG } from "~/lib/decks";
-import { MASTERED_BOX, RECOGNITION_MAX_BOX, SESSION_SIZE, type Rating, type StudyMode } from "~/lib/scheduling";
+import { TOP_BOX, RECOGNITION_MAX_BOX, SESSION_SIZE, type Rating, type StudyMode } from "~/lib/scheduling";
 import {
   getDeckSessionData,
   getHomeData,
@@ -48,7 +48,7 @@ async function progressRow(cardId: string) {
 describe("saving answers", () => {
   test("the first answer creates the learner, saves the card and logs the answer", async () => {
     const result = await answer(CARD, "good", "flip", "2026-11-24");
-    expect(result).toEqual({ correct: true, box: 1, stage: 1, counted: true, mastered: false });
+    expect(result).toEqual({ correct: true, box: 1, stage: 1, counted: true, strong: false });
     expect(cookieJar.get("sobremesa_learner")).toMatch(/^[0-9a-f-]{36}$/);
 
     expect(await progressRow(CARD)).toEqual({ box: 1, recall_days: 1, times_seen: 1, times_correct: 1 });
@@ -73,15 +73,15 @@ describe("saving answers", () => {
   });
 });
 
-describe("mastery", () => {
-  test("a card cannot be mastered in one sitting, however many times it is answered", async () => {
+describe("review strength (never mastery)", () => {
+  test("a card cannot be strong in one sitting, however many times it is answered", async () => {
     for (let i = 0; i < 25; i += 1) await answer(CARD, "easy", "flip", "2026-11-24");
     const row = await progressRow(CARD);
     expect(row.box).toBe(2); // the first answer moved it; the other 24 were practice
     expect(row.recall_days).toBe(1);
     expect(row.times_seen).toBe(25);
     const progress = await getProgressData();
-    expect(progress.cardsMastered).toBe(0);
+    expect(progress.cardsStrong).toBe(0);
   });
 
   test("practice answers are logged but marked as not counted", async () => {
@@ -92,7 +92,7 @@ describe("mastery", () => {
     expect(rows).toEqual([{ counted: true }, { counted: false }]);
   });
 
-  test("multiple choice never masters a card, even over many days", async () => {
+  test("multiple choice never lifts a card past Asentado, even over many days", async () => {
     for (let day = 1; day <= 12; day += 1) {
       await makeDue(CARD);
       await answer(CARD, "good", "choice", `2026-11-${String(day).padStart(2, "0")}`);
@@ -100,31 +100,31 @@ describe("mastery", () => {
     const row = await progressRow(CARD);
     expect(row.box).toBe(RECOGNITION_MAX_BOX);
     expect(row.recall_days).toBe(0);
-    expect((await getProgressData()).cardsMastered).toBe(0);
+    expect((await getProgressData()).cardsStrong).toBe(0);
   });
 
-  test("spaced recall on separate days earns mastery, and every page shows it", async () => {
+  test("spaced recall on separate days earns the top box, and every page shows it", async () => {
     const days = ["2026-11-01", "2026-11-02", "2026-11-05", "2026-11-12", "2026-11-28"];
     for (const day of days) {
       await makeDue(CARD);
       await answer(CARD, "good", "flip", day);
     }
     const row = await progressRow(CARD);
-    expect(row).toMatchObject({ box: MASTERED_BOX, recall_days: 5 });
+    expect(row).toMatchObject({ box: TOP_BOX, recall_days: 5 });
 
     const home = await getHomeData();
-    expect(home.cardsMastered).toBe(1);
-    expect(home.summaries.find((s) => s.slug === "saludos")).toMatchObject({ seen: 1, mastered: 1, due: 0 });
+    expect(home.cardsStrong).toBe(1);
+    expect(home.summaries.find((s) => s.slug === "saludos")).toMatchObject({ seen: 1, strong: 1, due: 0 });
     const progress = await getProgressData();
-    expect(progress.cardsMastered).toBe(1);
-    expect(progress.stageSpread[MASTERED_BOX]).toBe(1);
+    expect(progress.cardsStrong).toBe(1);
+    expect(progress.stageSpread[TOP_BOX]).toBe(1);
   });
 
-  test("a miss after mastery sends the card back to the start", async () => {
+  test("a miss at the top sends the card back to the start", async () => {
     await answer(CARD, "good", "flip", "2026-11-01");
     await tdb.db.query(`UPDATE card_progress SET box = 5, recall_days = 4`);
     const result = await answer(CARD, "again", "flip", "2026-11-30");
-    expect(result).toMatchObject({ box: 0, counted: true, mastered: false });
+    expect(result).toMatchObject({ box: 0, counted: true, strong: false });
   });
 });
 
@@ -195,7 +195,7 @@ describe("study sessions", () => {
 describe("progress page", () => {
   test("is empty and valid for a brand-new visitor", async () => {
     const progress = await getProgressData();
-    expect(progress).toMatchObject({ reviews: 0, correct: 0, cardsSeen: 0, cardsMastered: 0, trickiest: [] });
+    expect(progress).toMatchObject({ reviews: 0, correct: 0, cardsSeen: 0, cardsStrong: 0, trickiest: [] });
     expect(progress.streak).toEqual({ studyDays: 0, lastStudiedOn: null, recent: [] });
     expect(progress.starterDecks.length).toBeGreaterThan(0);
   });

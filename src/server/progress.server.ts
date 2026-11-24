@@ -21,7 +21,7 @@ import { db as getDatabase } from "./db.server";
 import {
   MAX_BOX,
   SESSION_SIZE,
-  isMastered,
+  isStrong,
   scheduleReview,
   stageFor,
   type Rating,
@@ -64,7 +64,7 @@ export interface DeckSummary {
   slug: string;
   total: number;
   seen: number;
-  mastered: number;
+  strong: number;
   due: number;
   fresh: number;
 }
@@ -86,7 +86,7 @@ export interface HomeData {
   summaries: DeckSummary[];
   cardsTotal: number;
   cardsSeen: number;
-  cardsMastered: number;
+  cardsStrong: number;
   streak: StreakInfo;
   /** The server's date, used until the page knows the learner's own date. */
   serverToday: string;
@@ -114,7 +114,7 @@ export interface ReviewResult {
   stage: number;
   /** False when the answer was practice and left the schedule unchanged. */
   counted: boolean;
-  mastered: boolean;
+  strong: boolean;
 }
 
 export interface ProgressDeck {
@@ -128,12 +128,12 @@ export interface ProgressDeck {
 export interface ProgressData {
   cardsTotal: number;
   cardsSeen: number;
-  cardsMastered: number;
+  cardsStrong: number;
   streak: StreakInfo;
   serverToday: string;
   reviews: number;
   correct: number;
-  /** Cards per stage, Nuevo … Dominado. */
+  /** Cards per review-strength stage, Nuevo … Arraigado. */
   stageSpread: number[];
   decks: ProgressDeck[];
   summaries: DeckSummary[];
@@ -207,7 +207,7 @@ function summarizeDeck(slug: string, total: number, deckRows: ProgressRow[]): De
     slug,
     total,
     seen,
-    mastered: deckRows.filter((row) => isMastered(row.box, row.recall_days)).length,
+    strong: deckRows.filter((row) => isStrong(row.box, row.recall_days)).length,
     due: deckRows.filter((row) => row.is_due).length,
     fresh: total - seen,
   };
@@ -224,7 +224,7 @@ export async function getHomeData(): Promise<HomeData> {
     summaries: summarizeDecks(rows),
     cardsTotal: TOTAL_CARDS,
     cardsSeen: rows.length,
-    cardsMastered: rows.filter((row) => isMastered(row.box, row.recall_days)).length,
+    cardsStrong: rows.filter((row) => isStrong(row.box, row.recall_days)).length,
     streak,
     serverToday: serverToday(),
   };
@@ -377,7 +377,7 @@ export async function recordReviewData(input: {
       box: outcome.box,
       stage: stageFor(outcome.box, outcome.recallDays),
       counted: outcome.counted,
-      mastered: isMastered(outcome.box, outcome.recallDays),
+      strong: isStrong(outcome.box, outcome.recallDays),
     };
   } catch (error) {
     await client.query("ROLLBACK");
@@ -435,7 +435,7 @@ export async function getProgressData(): Promise<ProgressData> {
   return {
     cardsTotal: TOTAL_CARDS,
     cardsSeen: rows.length,
-    cardsMastered: rows.filter((row) => isMastered(row.box, row.recall_days)).length,
+    cardsStrong: rows.filter((row) => isStrong(row.box, row.recall_days)).length,
     streak,
     serverToday: serverToday(),
     reviews: Number(total.reviews),

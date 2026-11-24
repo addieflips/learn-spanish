@@ -7,7 +7,7 @@ import { accentColor } from "~/lib/accent";
 import { rachaHint, rachaStatus, shiftDay, useLocalToday } from "~/lib/dates";
 import { errorRef } from "~/lib/errors";
 import { LEVELS } from "~/lib/levels";
-import { BOX_NAMES, MASTERY_MIN_RECALL_DAYS, restLabel } from "~/lib/scheduling";
+import { BOX_NAMES, STRONG_MIN_RECALL_DAYS, restLabel } from "~/lib/scheduling";
 import { getProgress, resetProgress } from "~/server/functions";
 
 export const Route = createFileRoute("/progreso")({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/progreso")({
 
 // Activity grid: five shades from "none" to "busiest day".
 const HEAT_COLORS = ["#e7d9c4", "#eec6b4", "#dd9376", "#c96448", "#a4381f"];
-// One blue per box, light (Nuevo) to deep (Dominado).
+// One blue per box, light (Nuevo) to deep (Arraigado).
 const BOX_COLORS = ["#cfdde6", "#a8c2d1", "#7ea5bb", "#5686a3", "#3a6d8b", "#24506b"];
 const ACTIVITY_DAYS = 28;
 // Spanish weekday initials, Sunday first (matches getUTCDay()).
@@ -95,7 +95,7 @@ function BoxSpread({ stageSpread, unseen }: { stageSpread: number[]; unseen: num
   const rows = [
     ...stageSpread.map((count, box) => ({
       label: BOX_NAMES[box],
-      sub: box === BOX_NAMES.length - 1 ? `recalled on ${MASTERY_MIN_RECALL_DAYS}+ days` : `rests ${restLabel(box)}`,
+      sub: box === BOX_NAMES.length - 1 ? `recalled on ${STRONG_MIN_RECALL_DAYS}+ days` : `rests ${restLabel(box)}`,
       count,
       color: BOX_COLORS[box],
     })),
@@ -106,7 +106,7 @@ function BoxSpread({ stageSpread, unseen }: { stageSpread: number[]; unseen: num
   return (
     <figure className="m-0">
       <figcaption className="flex items-baseline justify-between gap-4 border-b border-rule pb-3">
-        <h3 className="display text-[1.6rem]">Where your cards sit</h3>
+        <h3 className="display text-[1.6rem]">Review strength</h3>
         <span className="eyebrow text-ink-faint">cards</span>
       </figcaption>
       <ul className="mt-4 flex flex-col gap-2.5">
@@ -131,8 +131,9 @@ function BoxSpread({ stageSpread, unseen }: { stageSpread: number[]; unseen: num
         ))}
       </ul>
       <p className="mt-4 text-[0.82rem] text-ink-soft">
-        Cards move up only when they come back due and you recall them. Multiple choice can take a card as far as
-        Asentado; Dominado needs recall from memory on at least {MASTERY_MIN_RECALL_DAYS} different days.
+        This is review strength: how firmly a card is held, and so how long it rests. It is not mastery. Cards move
+        up only when they come back due; multiple choice can take a card as far as Asentado, and Arraigado needs
+        recall from memory on at least {STRONG_MIN_RECALL_DAYS} different days.
       </p>
     </figure>
   );
@@ -224,16 +225,16 @@ function ProgressPage() {
             </>
           ) : (
             <>
-              {data.cardsMastered} words
+              {data.cardsSeen} {data.cardsSeen === 1 ? "word" : "words"}
               <br />
-              <span className="display-italic text-plum">have stuck.</span>
+              <span className="display-italic text-plum">in practice.</span>
             </>
           )}
         </h1>
         <p className="mt-5 max-w-xl text-ink-soft">
           {data.reviews === 0
-            ? "Answer a handful of cards and this page fills in: mastery levels, accuracy, a four-week activity grid, and the words that keep catching you out."
-            : `Out of ${data.cardsTotal.toLocaleString("en-US")} cards in the collection, ${data.cardsSeen} ${data.cardsSeen === 1 ? "has" : "have"} been shown to you at least once. A word counts as stuck once you've recalled it from memory on several different days.`}
+            ? "Answer a handful of cards and this page fills in: how firmly each word is held in review, accuracy, a four-week activity grid, and the words that keep catching you out."
+            : `Out of ${data.cardsTotal.toLocaleString("en-US")} cards in the collection, ${data.cardsSeen} ${data.cardsSeen === 1 ? "has" : "have"} been shown to you at least once. Deck practice builds review strength; mastery will be measured in lessons, where you type, say and use words yourself.`}
         </p>
       </header>
 
@@ -256,10 +257,10 @@ function ProgressPage() {
             />
             <Figure label="Acierto" value={accuracy} suffix="%" note={`${data.correct} of ${data.reviews} right`} />
             <Figure
-              label="Dominadas"
-              value={data.cardsMastered}
+              label="Arraigadas"
+              value={data.cardsStrong}
               suffix={`/ ${data.cardsTotal}`}
-              note={`${data.cardsSeen} seen at least once`}
+              note="Top review strength, not mastery"
             />
           </section>
 
@@ -280,8 +281,8 @@ function ProgressPage() {
                 const rows = data.summaries.filter((summary) => decksBySlug.get(summary.slug)?.level === level.id);
                 if (rows.length === 0) return null;
                 const totals = rows.reduce(
-                  (acc, r) => ({ cards: acc.cards + r.total, mastered: acc.mastered + r.mastered, seen: acc.seen + r.seen, due: acc.due + r.due }),
-                  { cards: 0, mastered: 0, seen: 0, due: 0 },
+                  (acc, r) => ({ cards: acc.cards + r.total, strong: acc.strong + r.strong, seen: acc.seen + r.seen, due: acc.due + r.due }),
+                  { cards: 0, strong: 0, seen: 0, due: 0 },
                 );
                 const started = rows.filter((r) => r.seen > 0).length;
                 return (
@@ -301,15 +302,15 @@ function ProgressPage() {
                       <div className="sm:w-[150px]">
                         <ProgressBar
                           total={totals.cards}
-                          filled={totals.mastered}
-                          partial={totals.seen - totals.mastered}
+                          filled={totals.strong}
+                          partial={totals.seen - totals.strong}
                           color="var(--color-ink)"
                           className="text-ink"
                           height={5}
                         />
                       </div>
                       <p className="text-[0.85rem] text-ink-soft sm:w-[190px] sm:text-right">
-                        {totals.mastered}/{totals.cards} mastered
+                        {totals.strong}/{totals.cards} rooted
                         <span className="block text-ink-faint">
                           {started}/{rows.length} decks started
                           {totals.due > 0 ? ` · ${totals.due} due` : ""}
@@ -338,15 +339,15 @@ function ProgressPage() {
                               <div className="sm:w-[150px]">
                                 <ProgressBar
                                   total={summary.total}
-                                  filled={summary.mastered}
-                                  partial={summary.seen - summary.mastered}
+                                  filled={summary.strong}
+                                  partial={summary.seen - summary.strong}
                                   color={color}
                                   className="text-ink"
                                   height={5}
                                 />
                               </div>
                               <p className="text-[0.85rem] text-ink-soft sm:w-[190px] sm:text-right">
-                                {summary.mastered}/{summary.total} mastered
+                                {summary.strong}/{summary.total} rooted
                                 {summary.due > 0 ? (
                                   <span className="block" style={{ color }}>
                                     {summary.due} due now

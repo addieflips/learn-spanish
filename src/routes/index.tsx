@@ -33,7 +33,7 @@ const HOW_IT_WORKS = [
   {
     n: "02",
     title: "Grade yourself honestly",
-    body: "Missed, got it, or easy decides when the card comes back: ten minutes, a few days, or weeks later. A word only counts as mastered once you've recalled it from memory on several different days. Multiple choice is practice, not proof.",
+    body: "Missed, got it, or easy decides when the card comes back: ten minutes, a few days, or weeks later. Cards only move up when they come back due, and multiple choice is practice, not proof. Deck study builds review strength; it never counts as mastery on its own.",
   },
   {
     n: "03",
@@ -77,7 +77,7 @@ function deckStage(summary: DeckSummary) {
   if (summary.seen === 0) return "Sin empezar";
   if (summary.due > 0) return "Para repasar";
   if (summary.fresh > 0) return "En curso";
-  if (summary.mastered === summary.total) return "Dominado";
+  if (summary.strong === summary.total) return "Arraigado";
   return "Al día";
 }
 
@@ -141,8 +141,8 @@ function DeckCard({
           <div className="min-w-0 flex-1">
             <ProgressBar
               total={summary.total}
-              filled={summary.mastered}
-              partial={summary.seen - summary.mastered}
+              filled={summary.strong}
+              partial={summary.seen - summary.strong}
               color={color}
               className="max-w-[220px] text-ink"
             />
@@ -176,11 +176,11 @@ function LevelHeading({
     (acc, deck) => {
       const s = summaries.get(deck.slug);
       acc.cards += deck.total;
-      acc.mastered += s?.mastered ?? 0;
+      acc.strong += s?.strong ?? 0;
       acc.seen += s?.seen ?? 0;
       return acc;
     },
-    { cards: 0, mastered: 0, seen: 0 },
+    { cards: 0, strong: 0, seen: 0 },
   );
   return (
     <div className="grid grid-cols-1 gap-y-4 border-b border-rule pb-5 md:grid-cols-12 md:gap-x-10">
@@ -198,13 +198,13 @@ function LevelHeading({
             {decks.length} {decks.length === 1 ? "deck" : "decks"} · {formatCount(totals.cards)} cards
           </span>
           <span className="tabular-nums text-ink-soft">
-            {formatCount(totals.mastered)} mastered
+            {formatCount(totals.strong)} rooted
           </span>
         </div>
         <ProgressBar
           total={totals.cards}
-          filled={totals.mastered}
-          partial={totals.seen - totals.mastered}
+          filled={totals.strong}
+          partial={totals.seen - totals.strong}
           color="var(--color-ink)"
           className="mt-2.5 text-ink"
           height={5}
@@ -375,19 +375,20 @@ function HomePage() {
               hint="Never shown to you yet"
             />
             <div>
-              <p className="eyebrow text-paper/55">Dominadas</p>
+              <p className="eyebrow text-paper/55">Arraigadas</p>
               <p className="display mt-1.5 text-[2.6rem] leading-none tabular-nums">
-                {formatCount(data.cardsMastered)}
+                {formatCount(data.cardsStrong)}
                 <span className="display-italic text-[1.4rem] text-paper/50">/{formatCount(data.cardsTotal)}</span>
               </p>
               <ProgressBar
                 total={data.cardsTotal}
-                filled={data.cardsMastered}
-                partial={data.cardsSeen - data.cardsMastered}
+                filled={data.cardsStrong}
+                partial={data.cardsSeen - data.cardsStrong}
                 color="var(--color-marigold)"
                 className="mt-3.5 max-w-[190px]"
                 trackColor="rgba(244,236,224,0.16)"
               />
+              <p className="mt-2 text-[0.82rem] text-paper/60">Top review strength, not mastery</p>
             </div>
           </div>
         </div>

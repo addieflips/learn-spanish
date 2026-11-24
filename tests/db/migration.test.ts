@@ -19,7 +19,7 @@ afterAll(async () => {
   await db.stop();
 });
 
-test("existing progress survives and inflated mastery is no longer shown as Dominado", async () => {
+test("existing progress survives and inflated top boxes are no longer shown as the top stage", async () => {
   // The database as it is in production before this change.
   await db.applyMigrations(MIGRATIONS_DIR, "20261124120000_create_accounts");
   await db.exec(`
@@ -60,11 +60,11 @@ test("existing progress survives and inflated mastery is no longer shown as Domi
   const events = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM review_events`);
   expect(events.rows[0].n).toBe(8);
 
-  // What the learner now sees: only the card recalled on 3 days is Dominado.
+  // What the learner now sees: only the card recalled on 3 days is at the top stage.
   newBrowser();
   cookieJar.set("sobremesa_learner", "learner-aaaa-1111");
   const progress = await getProgressData();
-  expect(progress.cardsMastered).toBe(1);
+  expect(progress.cardsStrong).toBe(1);
   expect(progress.stageSpread).toEqual([0, 0, 0, 0, 2, 1]);
   // The old reset-to-1 streak is replaced by study days, counted from history.
   expect(progress.streak.studyDays).toBe(7);

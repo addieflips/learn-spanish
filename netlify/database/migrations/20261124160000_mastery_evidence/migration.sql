@@ -1,8 +1,11 @@
--- Mastery evidence. Additive only: no existing column or row is removed.
+-- Recall evidence for review strength. Additive only: no existing column or
+-- row is removed or rewritten.
 --
 -- recall_days: how many different days the learner answered this card
--- correctly from memory (flashcard mode). A card now needs several such days
--- before it can count as mastered; multiple choice never adds to it.
+-- correctly from memory (flashcard mode, self-graded) on a scheduled review.
+-- A card now needs several such days to reach the top review-strength box;
+-- multiple choice never adds to it. Self-graded recall is not mastery
+-- evidence (blueprint section 7); mastery comes later from the evidence model.
 -- last_recall_on: the most recent of those days (learner's local date), so a
 -- second correct answer on the same day is not counted twice.
 ALTER TABLE "card_progress" ADD COLUMN "recall_days" integer DEFAULT 0 NOT NULL;

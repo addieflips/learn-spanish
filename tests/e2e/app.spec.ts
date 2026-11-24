@@ -57,7 +57,7 @@ test("answers save and show up on the progress page", async ({ page }) => {
   await expect(page.getByText("Card 4 of 12")).toBeVisible();
 
   await page.goto("/progreso");
-  await expect(page.getByRole("heading", { name: /words have stuck/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /3 words in practice/ })).toBeVisible();
   await expect(page.getByText("3 answers in all", { exact: true })).toBeVisible();
   await expect(page.getByText("Today counts")).toBeVisible();
   await expect(page.getByText("2 of 3 right")).toBeVisible();
@@ -71,7 +71,7 @@ test("answers save and show up on the progress page", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Continue studying/ })).toBeVisible();
 });
 
-test("re-running a session is practice and cannot master cards", async ({ page }) => {
+test("re-running a session is practice and cannot promote cards", async ({ page }) => {
   await page.goto("/estudiar/basico-colores");
   await hydrated(page);
   const total = Number((await page.getByText(/^Card 1 of \d+/).textContent())!.match(/of (\d+)/)![1]);
@@ -87,10 +87,14 @@ test("re-running a session is practice and cannot master cards", async ({ page }
     await expect(page.getByText(i + 1 < total ? `Card ${i + 2} of ${total}` : "Sesión terminada")).toBeVisible();
   }
   await expect(page.getByText(/practice round/)).toBeVisible();
-  await expect(page.getByText("Dominado")).toHaveCount(0);
+  // No card moved past its first step: every row reads "practice".
+  await expect(page.getByText("Arraigado")).toHaveCount(0);
+  await expect(page.getByText("· practice")).toHaveCount(total);
 
+  // Nothing reached the top review strength.
   await page.goto("/progreso");
-  await expect(page.getByRole("heading", { name: /^0 words/ })).toBeVisible();
+  await expect(page.getByText("Top review strength, not mastery")).toBeVisible();
+  await expect(page.locator("text=Arraigadas").locator("..")).toContainText("0");
 });
 
 test("multiple choice is explained as practice and still saves", async ({ page }) => {

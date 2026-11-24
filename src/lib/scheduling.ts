@@ -1,41 +1,43 @@
-// Spacing and mastery rules. Pure functions with no database or browser code,
-// so they can be shared by the server, the pages and the tests.
+// Review-strength rules for deck study. Pure functions with no database or
+// browser code, so they can be shared by the server, the pages and the tests.
 //
-// Two separate ideas live here:
+// The *box* is a card's review strength: it decides when the card comes back
+// (Leitner-style spacing, box 0 rests 10 minutes, box 5 rests 40 days).
 //
-// 1. The *box* decides when a card comes back (Leitner-style spacing). Box 0
-//    is "just missed" and rests 10 minutes; box 5 rests 40 days.
-// 2. *Mastery* is a claim about the learner, so it needs stronger evidence
-//    than a box number:
-//      - only answers given from memory count (flashcard recall). Picking from
-//        multiple choice is practice and familiarity, never mastery evidence;
-//      - only scheduled reviews count. Answering a card again before it is due
-//        (re-running a session, an extra pass) is practice and does not move
-//        it up;
-//      - it takes successful recall on several different days, spread out by
-//        the growing rest periods, before a card can reach the top box.
+// Review strength is NOT mastery. Under the approved blueprint (section 7),
+// mastery needs independent typed, spoken or written evidence across
+// different days and activity types, which deck study cannot provide:
+// multiple choice and self-graded flashcards never count toward mastery.
+// Mastery will come from the evidence model and lessons (Phase 1, item 11).
 //
+// So that review strength is honest too:
+//   - multiple choice can lift a card only to RECOGNITION_MAX_BOX;
+//   - answering a card before it is due (re-running a session, an extra
+//     pass) is practice and never moves it up;
+//   - the top box needs successful recall on several different days.
 // A miss always counts: forgetting is real evidence wherever it shows up, and
 // sending the card back to box 0 brings it back soon so it can be relearned.
 
 export const BOX_INTERVAL_MINUTES = [10, 1440, 4320, 10080, 23040, 57600] as const;
-export const BOX_NAMES = ["Nuevo", "Frágil", "Asentado", "Familiar", "Sólido", "Dominado"] as const;
+// Names for review strength. The top box used to be "Dominado" (mastered);
+// it is now "Arraigado" (rooted), because deck study alone is not mastery.
+export const BOX_NAMES = ["Nuevo", "Frágil", "Asentado", "Familiar", "Sólido", "Arraigado"] as const;
 export const MAX_BOX = BOX_INTERVAL_MINUTES.length - 1;
-export const MASTERED_BOX = MAX_BOX;
+export const TOP_BOX = MAX_BOX;
 export const SESSION_SIZE = 12;
 
 /** Highest box multiple choice alone can lift a card to ("Asentado", 3-day rest). */
 export const RECOGNITION_MAX_BOX = 2;
-/** Different days of successful scheduled recall needed before a card is mastered. */
-export const MASTERY_MIN_RECALL_DAYS = 3;
+/** Different days of successful scheduled recall needed to reach the top box. */
+export const STRONG_MIN_RECALL_DAYS = 3;
 
 export type Rating = "again" | "good" | "easy";
 export type StudyMode = "flip" | "choice";
 
 /**
- * What kind of evidence an answer gives. Only "recall" (answering from memory
- * with no options shown) can build towards mastery. Future activity types
- * (listening, reading, writing a sentence, conversation) slot in here.
+ * What kind of evidence an answer gives. "recall" is self-graded flashcard
+ * recall: it can build full review strength but, being self-graded, never
+ * counts as mastery evidence. "recognition" is picking from options.
  */
 export type Evidence = "recall" | "recognition";
 
@@ -78,7 +80,7 @@ export interface ReviewOutcome {
   restMinutes: number | null;
 }
 
-/** Apply one answer to a card's schedule and mastery evidence. */
+/** Apply one answer to a card's review strength and schedule. */
 export function scheduleReview(input: ReviewInput): ReviewOutcome {
   const current = input.box ?? 0;
 
@@ -100,26 +102,27 @@ export function scheduleReview(input: ReviewInput): ReviewOutcome {
     // and it never pulls down a card that recall already lifted higher.
     box = Math.max(current, Math.min(box, RECOGNITION_MAX_BOX));
   }
-  if (box >= MASTERED_BOX && recallDays < MASTERY_MIN_RECALL_DAYS) {
+  if (box >= TOP_BOX && recallDays < STRONG_MIN_RECALL_DAYS) {
     // Not enough separate days of recall yet: hold just below the top.
-    box = MASTERED_BOX - 1;
+    box = TOP_BOX - 1;
   }
   return { box, counted: true, recallDays, restMinutes: intervalMinutes(box) };
 }
 
-/** A card is mastered only with the top box *and* enough days of recall. */
-export function isMastered(box: number, recallDays: number): boolean {
-  return box >= MASTERED_BOX && recallDays >= MASTERY_MIN_RECALL_DAYS;
+/** Top review strength: the top box *and* enough separate days of recall. */
+export function isStrong(box: number, recallDays: number): boolean {
+  return box >= TOP_BOX && recallDays >= STRONG_MIN_RECALL_DAYS;
 }
 
 /**
- * The stage shown to the learner. Matches the box, except that a card in the
- * top box without enough recall evidence (possible for progress saved before
- * these rules existed) shows as "Sólido" until it earns "Dominado".
+ * The review-strength stage shown to the learner. Matches the box, except
+ * that a card in the top box without enough days of recall (possible for
+ * progress saved before these rules, e.g. by re-running one session) shows
+ * as "Sólido" until it earns the top stage.
  */
 export function stageFor(box: number, recallDays: number): number {
   const clamped = Math.min(Math.max(box, 0), MAX_BOX);
-  if (clamped >= MASTERED_BOX && !isMastered(clamped, recallDays)) return MASTERED_BOX - 1;
+  if (clamped >= TOP_BOX && !isStrong(clamped, recallDays)) return TOP_BOX - 1;
   return clamped;
 }
 

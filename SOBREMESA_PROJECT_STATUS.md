@@ -99,3 +99,149 @@ The README's "Editing content" section now states the respelling rules.
 4. **Case number 48217**: written as one full number (*cuarenta y ocho mil
    doscientos diecisiete*). Call-centre staff often read such numbers digit by
    digit instead. Say if you prefer that.
+
+---
+
+## Honest progress, racha, errors, performance and tests (November 24, 2026)
+
+Phase 0 items 1–3 and 5, and Phase 1 items 6–7, of the build phases in
+`docs/MASTER_PRODUCT_BLUEPRINT.md`. One pull request, one commit per area of
+work is not practical here because the areas share the same files, so the PR
+description lists each area separately.
+
+### What was fixed
+
+**Progress no longer overstates learning.**
+- Answering a card before it is due (re-running a session, the extra pass)
+  is now *practice*: it is saved and counted in accuracy, but it never moves
+  the card up. Before, a card could reach the top box in a few minutes.
+- Multiple choice can lift a card only to *Asentado* (box 2). It never adds
+  recall evidence.
+- The top box needs successful recall on at least 3 different days, and
+  "Too easy" can no longer jump straight into it.
+- A miss still always counts and brings the card back in 10 minutes.
+- Following the approved blueprint (section 7 and Phase 0 item 1), deck
+  study is now shown as **review strength**, not mastery: self-graded
+  flashcards and multiple choice never count toward mastery. The top box is
+  renamed *Dominado* → *Arraigado* ("rooted"), "mastered" wording is gone from
+  every screen, and the progress page says plainly that mastery will be
+  measured in lessons.
+- Existing progress saved before these rules: boxes are left exactly as they
+  were, but a card in the top box shows as *Sólido* until it has recall on 3
+  different days (calculated from the learner's past answers).
+
+**The racha pauses instead of resetting.** It counts every day the learner
+has studied and never drops back. After a break the home and progress pages
+say "Paused. It picks up whenever you're back"; nothing says "study today to
+keep it". The progress page also shows "this week: n of 7 days" in place of
+"best run". Existing learners' racha is counted from their full history, so
+anyone whose old streak was reset gets those days back.
+
+**The activity grid uses the learner's own date**, not the server's UTC date.
+
+**No raw errors reach learners.** Every server function now catches
+failures, writes the full detail (SQL, stack trace) to the server log with a
+6-character reference, and sends the page a plain message. Every route has a
+friendly error screen with "Try again" and "Back to the decks", and a
+not-found page. A failed answer save keeps the learner's place and says so;
+a failed reset says nothing was erased. The browser console still logs the
+details for debugging.
+
+**Account-link failures are visible.** If sign-in works but linking progress
+to the account fails, the account button shows a dot and the menu explains it
+with a "Try again" button.
+
+**Pages load only the cards they need.** All 6,697 cards used to be bundled
+into a 2.5 MB script (767 KB compressed) that every page downloaded. Now:
+- the browser bundle has no card content at all (largest script 295 KB,
+  94 KB compressed, mostly React and Firebase);
+- the study page gets its deck details and the session's 12 cards, with the
+  multiple-choice options built on the server (about 5 KB compressed);
+- search runs on the server, accent-insensitive as before;
+- the database reads only the current deck's rows for a session, and one
+  shared connection pool replaces a new pool per query.
+
+**The study screen uses the warm paper palette** (cream, beige, card white,
+ink and the deck's accent), as do the header and the grammar rule panel on
+study pages. The old near-black theme is gone.
+
+Also: footer copy updated (it no longer claims progress is browser-only and
+no longer imports every card); `npm run dev` applies migrations to the local
+database first; multiple-choice questions never show two options with the
+same English; Spanish text on the study screen is marked `lang="es"`; the
+unturned card back is hidden from screen readers.
+
+### Database change (runs automatically when this is merged)
+
+Migration `20261124160000_mastery_evidence` is additive only:
+- adds `card_progress.recall_days` (default 0) and `card_progress.last_recall_on`;
+- fills them from each learner's existing correct flashcard answers
+  (one per distinct day);
+- adds `review_events.counted` (left empty for old answers);
+- adds an index on `card_progress (learner_id, deck_slug)`.
+
+No row or column is deleted or rewritten; boxes, due dates, counts and
+history are untouched. Tested on a copy of the old schema with old-style data
+(see below).
+
+### What was tested (all run, all passing)
+
+- **43 unit and database tests** (`npm test`), run against a real Postgres
+  (in-memory PGlite, the engine Netlify's local tooling uses) with every
+  migration applied. They call the real server code: saving answers, practice
+  versus counted answers, multiple choice capped at Asentado, the 3-day rule,
+  racha pausing over a 10-day gap, session queue order (due first, then new,
+  resting cards left out, extra pass), progress and home totals, reset only
+  touching one learner, the migration on old-style data, and a database
+  outage producing only friendly messages. Also: every shipped card id still
+  exists, ids are unique, choices never duplicate, search, and the
+  pronunciation check from the pronunciation thread.
+- **16 browser tests** (`npm run test:e2e`), 8 journeys on a Pixel 7-sized
+  phone and a 1280 px desktop, against the real dev server and a throwaway
+  database: answers save and appear on the progress and home pages; re-running
+  a session promotes nothing; multiple choice saves and explains itself;
+  search; a failed save (simulated) shows a plain message and keeps the card;
+  a failed page load shows the friendly screen and recovers on "Try again";
+  unknown decks and addresses; no sideways scrolling on any page; the study
+  screen background is the paper colour.
+- **Database switched off entirely** (dev server pointed at a dead address):
+  home, progress and study pages return the friendly screen with a reference;
+  the HTML contains no SQL, address or password.
+- `npm run typecheck`, `npm run build`, `npm run check:bundle` (also confirmed
+  it fails on the old 2.5 MB bundle), `npm run check:pronunciation`.
+- Screenshots of the study screen (front, back, multiple choice) and progress
+  page at phone and desktop sizes, checked by eye.
+
+A CI workflow (`.github/workflows/ci.yml`) runs all of the above on every pull
+request.
+
+### Still incomplete
+
+- **Mastery itself is not measured yet.** Under the approved rule it needs
+  typed, spoken or written evidence from at least two activity types over
+  several days. Today's app has only multiple choice and self-graded
+  flashcards, neither of which counts, so nothing can be mastered until the
+  evidence model (Phase 1 item 11) and production activities (Phase 2) exist.
+  `recall_days` and `review_events.counted` are a start on that evidence.
+- **Rate limits and security headers** (Phase 0 item 4) are not done.
+- **Session length** choice (short / standard / long) is not done; sessions
+  are still 12 cards.
+- The home page still receives the details of all 294 decks (about 55 KB
+  compressed) because it lists them all; loading each level's decks on demand
+  would trim it further.
+- Remaining accessibility items from the audit (announcing flashcard
+  feedback, an `<h1>` per study state) were not part of this pass.
+- Audio, the journal and the AI tutor were out of scope for this thread
+  (blueprint Phase 1 item 9 and Phase 3).
+- The CI workflow will run for the first time on this pull request.
+
+### Decisions for Addie
+
+1. **New name for the top review-strength box: *Arraigado*** ("rooted"),
+   replacing *Dominado*, since deck study can no longer claim mastery. Easy to
+   change if you prefer another word.
+2. **The racha is "study days"**: it counts every day you have studied and
+   never goes down. Paired with "this week: n of 7 days" as the gentle
+   consistency measure.
+3. **Multiple choice stops at *Asentado*** (box 2, a 3-day rest). A higher
+   or lower cap is a one-line change.

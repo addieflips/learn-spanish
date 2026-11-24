@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "check": "npm run typecheck && npm test && npm run build && npm run check:bundle && npm run test:e2e"
+    "check": "npm run typecheck && npm test && npm run build && npm run check:bundle && npm run test:e2e",
+    "check:pronunciation": "node scripts/check-pronunciation.mjs"
   },
   "dependencies": {
     "@netlify/database": "^2.0.3",
