@@ -2,7 +2,7 @@
 
 **Level 2 document.** It defines the whole product and must respect [Tarjeta 00](TARJETA_00.md) (Level 1). Specialised blueprints (Level 3) expand single sections of it and must not contradict it.
 
-**Status:** Sections 1–8 approved by Addie (24 November 2026). Sections 9–14 written and *Need review*.
+**Status:** Approved by Addie, 24 November 2026 (sections 1–8 and 9–14, including decisions D1–D3).
 **Date:** 24 November 2026
 **Sources:** Tarjeta 00; the earlier English permanent rules; the audit [`SOBREMESA_PROJECT_AUDIT.md`](../SOBREMESA_PROJECT_AUDIT.md) and Addie's decisions in it; the [reconciliation](TARJETA_00_RECONCILIATION.md), whose recommendations this blueprint adopts.
 
@@ -482,7 +482,7 @@ Pre-A1 cannot be taught without sound, and the guided path starts at Pre-A1 (sec
 | Text match | Audio is generated or recorded from the exact text shown; a change to the text marks its audio for regeneration |
 | Review | A sample of every batch is checked by ear for accent, stress and naturalness before it ships |
 
-**Proposed sources** (decision for Addie, section 14.4): native recordings for the Pre-A1 sound lessons and minimal pairs (where every detail matters), and high-quality Mexican Spanish synthetic voices for the large vocabulary and sentence bank, with sample review. Audio is produced ahead of time and stored as files, never generated while the learner waits.
+**Sources** (decided by Addie, 24 November; section 14.4 D1): native recordings for the Pre-A1 sound lessons and minimal pairs (where every detail matters), and high-quality Mexican Spanish synthetic voices for the large vocabulary and sentence bank, with sample review. Audio is produced ahead of time and stored as files, never generated while the learner waits.
 
 ### 9.3 Pronunciation teaching
 
@@ -615,7 +615,7 @@ Navigation: Home, Vocabulary, Progress, Journal, plus the account menu. Review h
 
 ### 12.3 Interface language
 
-Today the interface mixes English and Spanish without a rule (audit). Proposed rule: the interface is in English for beginners, with a fixed set of Spanish words for core ideas (*Nuevo, Practicando, Lo entiendo, Lo uso, Vocabulario, Sobremesa*); from A2 the learner can switch the interface to Spanish. Instructions inside lessons move gradually into Spanish as levels rise.
+Today the interface mixes English and Spanish without a rule (audit). Rule (decided by Addie, 24 November; D2): the interface is in English for beginners, with a fixed set of Spanish words for core ideas (*Nuevo, Practicando, Lo entiendo, Lo uso, Vocabulario, Sobremesa*); from A2 the learner can switch the interface to Spanish. Instructions inside lessons move gradually into Spanish as levels rise.
 
 ### 12.4 Visual identity
 
@@ -753,9 +753,9 @@ Every pull request and `SOBREMESA_PROJECT_STATUS.md` use Tarjeta 00's labels: *C
 
 ### 14.4 Decisions for Addie
 
-These need Addie's choice before the item they affect. Each has a recommendation.
+All three recommendations were approved by Addie on 24 November 2026.
 
-| # | Decision | Recommendation | Needed before |
+| # | Decision | Decided | Applies from |
 |---|---|---|---|
 | D1 | Where audio comes from | Native recordings for Pre-A1 sounds and minimal pairs; high-quality Mexican synthetic voices for the rest, with sample checks by ear | Item 9 |
 | D2 | Interface language rule | English interface with fixed Spanish words for core ideas; optional Spanish interface from A2 (section 12.3) | Item 12 |
@@ -765,7 +765,7 @@ These need Addie's choice before the item they affect. Each has a recommendation
 
 ## Decisions used in this document
 
-All from Addie, 24 November 2026: lessons, not flashcards, are the centre; multiple choice never counts toward mastery; mastery needs repeated success over spaced reviews; streaks pause, never reset; word decks stay openable; the study screen moves to the warm palette; illustrations are generated; the AI tutor is built after the curriculum and progress-tracking systems; audio comes first after Phase 1. Sections 1–8 approved 24 November.
+All from Addie, 24 November 2026: lessons, not flashcards, are the centre; multiple choice never counts toward mastery; mastery needs repeated success over spaced reviews; streaks pause, never reset; word decks stay openable; the study screen moves to the warm palette; illustrations are generated; the AI tutor is built after the curriculum and progress-tracking systems; audio comes first after Phase 1. Sections 1–14 approved 24 November, with D1 audio sources, D2 interface language and D3 skipping Pre-A1 by a short check.
 
 ## Starting values to tune
 
