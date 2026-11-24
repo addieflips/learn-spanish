@@ -6,6 +6,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Browser tests (tests/e2e) start their own throwaway database and pass its
 // address in NETLIFY_DB_URL, so the dev server must not start the local one.
+// The app has no edge functions, and the edge-functions dev server needs a
+// matching Deno install (CI runners have another version, which crashed the
+// dev server mid-run), so tests leave it off too.
 const useExternalDatabase = process.env.SOBREMESA_E2E === "1";
 
 export default defineConfig({
@@ -13,7 +16,11 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart(),
-    netlify(useExternalDatabase ? { dev: { database: { enabled: false } } } : undefined),
+    netlify(
+      useExternalDatabase
+        ? { dev: { database: { enabled: false }, edgeFunctions: { enabled: false } } }
+        : undefined,
+    ),
     viteReact(),
   ],
 });
