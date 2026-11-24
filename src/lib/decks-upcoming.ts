@@ -11,6 +11,7 @@ import { AVANZADO_DECKS } from "./decks-upcoming-avanzado";
 import { BASICO_DECKS } from "./decks-upcoming-basico";
 import { EXTRA_DECKS } from "./decks-upcoming-extra";
 import { FRASES_DECKS } from "./decks-upcoming-frases";
+import { MAS_FRASES_DECKS } from "./decks-upcoming-frases-mas";
 import { LOCAL_DECKS } from "./decks-upcoming-local";
 import { MEDIO_DECKS } from "./decks-upcoming-medio";
 import { TRABAJO_DECKS } from "./decks-upcoming-trabajo";
@@ -3210,6 +3211,7 @@ export const UPCOMING_DECKS: Deck[] = [
   ...BASICO_DECKS,
   ...MEDIO_DECKS,
   ...LOCAL_DECKS,
+  ...MAS_FRASES_DECKS,
   ...EXTRA_DECKS,
   ...AVANZADO_DECKS,
   ...TRABAJO_DECKS,
