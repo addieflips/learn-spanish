@@ -213,7 +213,7 @@ Mastery is judged from **evidence gathered across activity types**, not from one
 | Used in a sentence | Sentence building, writing, journal | Yes |
 | Applied in conversation | Scenario or tutor conversation | Yes |
 
-Proposed rule (to tune once real activities exist): an item counts as mastered when it has **recent, spaced evidence from at least two of the "Yes" types, at least one of which is production** (recall, sentence use or conversation). Not every word needs every format. Grammar points and sounds use the same model with their own activity types. Spaced review keeps scheduling items, but its box number becomes "review strength", not mastery.
+Proposed rule (to tune once real activities exist): an item counts as mastered when it has **repeated successes spread over spaced reviews (not one sitting), from at least two of the "Yes" types, at least one of which is production** (recall, sentence use or conversation). Not every word needs every format. Grammar points and sounds use the same model with their own activity types. Spaced review keeps scheduling items, but its box number becomes "review strength", not mastery.
 
 ---
 
@@ -240,7 +240,7 @@ Design   Illustration style starts with the lesson player; full rollout continue
 **Phase 1 — Stop the current app overstating learning, and make it safe** (small, no new features)
 1. **Honest progress.** Re-runs and extra passes become practice that does not move cards up; multiple-choice answers never count toward mastery; until the evidence model exists, show "review strength" instead of "Dominado / mastered". *Depends on:* nothing.
 2. **Error states.** Friendly error page on every route; never show SQL to visitors. *Depends on:* nothing.
-3. **Gentle streak and session length.** Replace reset-to-zero with a non-punishing measure; offer short, standard and long sessions. *Depends on:* nothing.
+3. **Pausing streak and session length.** Decided: the streak pauses instead of resetting (flexible, guilt-free); offer short, standard and long sessions. *Depends on:* nothing.
 4. **Accessibility fixes.** `lang="es"` on Spanish text, hide the unturned card back from screen readers, `<h1>` on study pages, announce feedback, text for the activity grid. *Depends on:* nothing.
 5. **Small accuracy fixes.** Footer copy, local-date activity grid, visible account-link error, README. *Depends on:* nothing.
 
@@ -273,12 +273,15 @@ Design   Illustration style starts with the lesson player; full rollout continue
 
 ## 14. Decisions for Addie
 
-**Already decided (24 November):** multiple-choice answers are never enough on their own to count as mastery. Mastery needs evidence from several activity types (section 12).
+**Decided by Addie (24 November):**
+1. **Streak pauses instead of resetting.** A flexible, guilt-free streak: missed days do not erase progress or read as failure. It encourages consistency without punishment. (Roadmap step 3.)
+2. **Multiple choice never counts toward mastery.** It contributes to practice and familiarity only. Mastery needs stronger evidence (recall without options, correct use, understanding in context) **and repeated success over time with spaced review**, never a single correct answer. Learners must not be able to master an item within minutes. (Steps 1 and 10, section 12.)
+3. **The study screen moves to the warm paper palette** (cream, beige, terracotta, brown, muted accents) so the whole app feels consistent. The dark study theme is retired. (Joins step 11 for lesson screens; can be done earlier as its own small step.)
+
+Addie also asked that every issue in this audit be addressed, starting with critical bugs and performance, then the missing learning features (audio, journal, AI tutor) in a sensible dependency order without placeholders, with real automated tests and a `SOBREMESA_PROJECT_STATUS.md` kept up to date. That work runs separately from this document.
 
 Still open:
-1. **Streak.** Keep a streak that pauses instead of resetting, or replace it with something like "days studied this month"?
-2. **Where decks live once lessons exist.** Keep a secondary "Repaso / Vocabulario" area where learners can still open a deck, or show vocabulary only through lessons and review?
-3. **Lesson and study screen colour.** Keep the dark study screen, or move to the warm paper palette for the new lesson screens?
-4. **Illustrations.** Commission or source a consistent illustrated set, or start with a small set and grow it lesson by lesson?
+1. **Where decks live once lessons exist.** Keep a secondary "Repaso / Vocabulario" area where learners can still open a deck, or show vocabulary only through lessons and review?
+2. **Illustrations.** Commission or source a consistent illustrated set, or start with a small set and grow it lesson by lesson?
 
 Nothing in the roadmap has been started.
