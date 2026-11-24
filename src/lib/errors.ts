@@ -1,0 +1,26 @@
+// Plain-language error messages shared by the server and the pages. Technical
+// details never reach the learner; they are logged with a short reference.
+
+export const FRIENDLY_ERRORS = {
+  home: "We couldn't load your decks just now.",
+  session: "We couldn't open this deck just now.",
+  review: "That answer didn't save.",
+  progress: "We couldn't load your progress just now.",
+  reset: "We couldn't reset your progress.",
+  search: "Search isn't working just now.",
+  signIn: "We couldn't connect your account.",
+  signOut: "We couldn't finish signing you out.",
+} as const;
+
+export type FriendlyErrorKey = keyof typeof FRIENDLY_ERRORS;
+
+/** The "(ref ABC123)" tag added by the server, if the error carries one. */
+export function errorRef(error: unknown): string | null {
+  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  return /\(ref ([A-Z0-9]{6})\)/.exec(message)?.[1] ?? null;
+}
+
+/** True when the browser reports it has no connection. */
+export function isOffline() {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}

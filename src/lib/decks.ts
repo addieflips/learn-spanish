@@ -6,15 +6,9 @@
 // ordered by level.
 
 import { UPCOMING_DECKS } from "./decks-upcoming";
+import { LEVELS, type Accent, type Level } from "./levels";
 
-export type Accent =
-  | "terracotta"
-  | "azulejo"
-  | "marigold"
-  | "olive"
-  | "plum"
-  | "sea"
-  | "clay";
+export { LEVELS, type Accent, type Level };
 
 export interface Card {
   id: string;
@@ -49,36 +43,7 @@ export interface Deck {
   lesson?: Lesson;
 }
 
-/** The learning ladder, in order. Every deck carries one of these labels. */
-export const LEVELS = [
-  {
-    id: "Primer paso",
-    english: "First steps",
-    blurb: "Greetings, numbers, food and the short phrases that carry a whole first conversation.",
-  },
-  {
-    id: "Segundo paso",
-    english: "Building blocks",
-    blurb: "Core vocabulary by topic: the home, the body, clothes, weather, work, money and getting around.",
-  },
-  {
-    id: "Tercer paso",
-    english: "Everyday fluency",
-    blurb: "Intermediate verbs, opinions, feelings and plans, plus the common words most lists leave out.",
-  },
-  {
-    id: "Cuarto paso",
-    english: "Advanced",
-    blurb: "Sayings, idioms and formal language, with vocabulary for news, law, science, money and culture.",
-  },
-  {
-    id: "Profesional",
-    english: "At work",
-    blurb: "Calls, emails, accounts, orders and meetings in polished Mexican business Spanish.",
-  },
-] as const;
 
-export type Level = (typeof LEVELS)[number]["id"];
 
 const LEVEL_ORDER = new Map<string, number>(LEVELS.map((level, i) => [level.id, i]));
 

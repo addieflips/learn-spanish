@@ -1,4 +1,4 @@
-import type { Accent } from "./decks";
+import type { Accent } from "./levels";
 
 const ACCENT_COLORS: Record<Accent, string> = {
   terracotta: "var(--color-terracotta)",

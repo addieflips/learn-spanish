@@ -1,16 +1,21 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
+import { ErrorScreen } from "~/components/ErrorScreen";
 import { ProgressBar } from "~/components/ProgressBar";
 import { accentColor } from "~/lib/accent";
-import { DECKS, LEVELS, TOTAL_CARDS, type Deck, type Level } from "~/lib/decks";
+import { rachaHint, rachaStatus, useLocalToday } from "~/lib/dates";
+import { LEVELS, type Level } from "~/lib/levels";
 import { SESSION_SIZE } from "~/lib/scheduling";
-import { getHome } from "~/server/functions";
+import type { DeckInfo } from "~/server/catalog.server";
+import { getHome, searchDecks } from "~/server/functions";
 import type { DeckSummary } from "~/server/progress.server";
 
 export const Route = createFileRoute("/")({
   loader: () => getHome(),
   component: HomePage,
+  pendingComponent: HomePending,
+  errorComponent: (props) => <ErrorScreen {...props} area="home" />,
 });
 
 const HERO_CARDS = [
@@ -28,7 +33,7 @@ const HOW_IT_WORKS = [
   {
     n: "02",
     title: "Grade yourself honestly",
-    body: "Missed, got it, or easy. That single judgement decides when the card comes back: ten minutes, three days, or six weeks.",
+    body: "Missed, got it, or easy decides when the card comes back: ten minutes, a few days, or weeks later. A word only counts as mastered once you've recalled it from memory on several different days. Multiple choice is practice, not proof.",
   },
   {
     n: "03",
@@ -49,30 +54,22 @@ const formatCount = (n: number) => n.toLocaleString("en-US");
 /** Decks shown per level before "Show all". */
 const PREVIEW_COUNT = 6;
 
-/** Lower-case and strip accents so "numeros" finds "Números". */
-function fold(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
-
 /**
  * Which deck to suggest: the one with the most overdue cards; otherwise the
  * first deck already started that still has unseen cards; otherwise the first
  * untouched deck in ladder order.
  */
-function pickNextDeck(summaries: Map<string, DeckSummary>, cardsSeen: number): Deck {
-  if (cardsSeen === 0) return DECKS[0];
-  const withSummary = DECKS.map((deck) => ({ deck, summary: summaries.get(deck.slug) })).filter(
-    (d): d is { deck: Deck; summary: DeckSummary } => d.summary !== undefined,
+function pickNextDeck(decks: DeckInfo[], summaries: Map<string, DeckSummary>, cardsSeen: number): DeckInfo {
+  if (cardsSeen === 0) return decks[0];
+  const withSummary = decks.map((deck) => ({ deck, summary: summaries.get(deck.slug) })).filter(
+    (d): d is { deck: DeckInfo; summary: DeckSummary } => d.summary !== undefined,
   );
   const mostDue = [...withSummary].sort((a, b) => b.summary.due - a.summary.due)[0];
   if (mostDue && mostDue.summary.due > 0) return mostDue.deck;
   const started = withSummary.find((d) => d.summary.seen > 0 && d.summary.fresh > 0);
   if (started) return started.deck;
   const untouched = withSummary.find((d) => d.summary.fresh > 0);
-  return untouched?.deck ?? DECKS[0];
+  return untouched?.deck ?? decks[0];
 }
 
 /** A short Spanish label for where the learner stands with a deck. */
@@ -91,7 +88,7 @@ function DeckCard({
   showLevel = false,
   delay = 0,
 }: {
-  deck: Deck;
+  deck: DeckInfo;
   summary: DeckSummary;
   featured?: boolean;
   /** Show the level label (used where decks from different levels sit together). */
@@ -99,7 +96,7 @@ function DeckCard({
   delay?: number;
 }) {
   const color = accentColor(deck.accent);
-  const preview = deck.cards.slice(0, featured ? 5 : 3);
+  const preview = deck.preview.slice(0, featured ? 5 : 3);
 
   return (
     <Link
@@ -133,9 +130,9 @@ function DeckCard({
           {deck.blurb}
         </p>
         <p className="flex flex-wrap gap-x-2 gap-y-1 text-[0.82rem] text-ink-faint">
-          {preview.map((card) => (
-            <span key={card.id} className="display-italic text-[0.98rem] text-ink-soft">
-              {card.es}
+          {preview.map((word, i) => (
+            <span key={`${word}-${i}`} lang="es" className="display-italic text-[0.98rem] text-ink-soft">
+              {word}
               <span className="not-italic"> ·</span>
             </span>
           ))}
@@ -172,13 +169,13 @@ function LevelHeading({
 }: {
   index: number;
   level: (typeof LEVELS)[number];
-  decks: Deck[];
+  decks: DeckInfo[];
   summaries: Map<string, DeckSummary>;
 }) {
   const totals = decks.reduce(
     (acc, deck) => {
       const s = summaries.get(deck.slug);
-      acc.cards += deck.cards.length;
+      acc.cards += deck.total;
       acc.mastered += s?.mastered ?? 0;
       acc.seen += s?.seen ?? 0;
       return acc;
@@ -257,27 +254,25 @@ function Stat({ label, value, unit, hint }: { label: string; value: number; unit
 
 function HomePage() {
   const data = Route.useLoaderData();
-  const summaries = useMemo(() => new Map(data.decks.map((d) => [d.slug, d])), [data.decks]);
-  const nextDeck = pickNextDeck(summaries, data.cardsSeen);
+  const summaries = useMemo(() => new Map(data.summaries.map((d) => [d.slug, d])), [data.summaries]);
+  const decksBySlug = useMemo(() => new Map(data.decks.map((d) => [d.slug, d])), [data.decks]);
+  const nextDeck = pickNextDeck(data.decks, summaries, data.cardsSeen);
   const nextSummary = summaries.get(nextDeck.slug);
-  const dueTotal = data.decks.reduce((n, d) => n + d.due, 0);
-  const freshTotal = data.decks.reduce((n, d) => n + d.fresh, 0);
+  const dueTotal = data.summaries.reduce((n, d) => n + d.due, 0);
+  const freshTotal = data.summaries.reduce((n, d) => n + d.fresh, 0);
+  const today = useLocalToday(data.serverToday);
+  const racha = rachaStatus(data.streak, today);
 
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [levelFilter, setLevelFilter] = useState<Level | "all">("all");
-  const needle = fold(query.trim());
+  const search = useDeckSearch(query);
   const matches = useMemo(() => {
-    if (!needle) return null;
-    return DECKS.filter(
-      (deck) =>
-        (levelFilter === "all" || deck.level === levelFilter) &&
-        (fold(deck.title).includes(needle) ||
-          fold(deck.english).includes(needle) ||
-          fold(deck.blurb).includes(needle) ||
-          deck.cards.some((card) => fold(card.es).includes(needle) || fold(card.en).includes(needle))),
-    );
-  }, [needle, levelFilter]);
+    if (!search.slugs) return null;
+    return search.slugs
+      .map((slug) => decksBySlug.get(slug))
+      .filter((deck): deck is DeckInfo => deck !== undefined && (levelFilter === "all" || deck.level === levelFilter));
+  }, [search.slugs, decksBySlug, levelFilter]);
   const visibleLevels = LEVELS.filter((level) => levelFilter === "all" || level.id === levelFilter);
 
   return (
@@ -307,7 +302,7 @@ function HomePage() {
               className="rise mt-7 max-w-lg text-[1.08rem] leading-relaxed text-ink-soft"
               style={{ animationDelay: "330ms" }}
             >
-              {formatCount(TOTAL_CARDS)} Mexican Spanish words and phrases in {DECKS.length} decks, from your first{" "}
+              {formatCount(data.cardsTotal)} Mexican Spanish words and phrases in {data.decks.length} decks, from your first{" "}
               <span className="display-italic text-ink">hola</span> to a polished call at work — drilled with flashcards
               and multiple choice, and scheduled around the ones you keep forgetting.
             </p>
@@ -318,7 +313,7 @@ function HomePage() {
                 className="letterpress group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-paper transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span className="text-[1.02rem]">
-                  {data.cardsSeen === 0 ? `Start with ${DECKS[0].title}` : "Continue studying"}
+                  {data.cardsSeen === 0 ? `Start with ${data.decks[0].title}` : "Continue studying"}
                 </span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
@@ -363,15 +358,9 @@ function HomePage() {
           <div className="relative grid grid-cols-2 gap-y-7 sm:grid-cols-4 sm:gap-x-8">
             <Stat
               label="Racha"
-              value={data.streakDays}
-              unit={data.streakDays === 1 ? "day" : "days"}
-              hint={
-                data.studiedToday
-                  ? "Today is counted"
-                  : data.streakDays > 0
-                    ? "Study today to keep it"
-                    : "Answer one card to begin"
-              }
+              value={data.streak.studyDays}
+              unit={data.streak.studyDays === 1 ? "study day" : "study days"}
+              hint={rachaHint(racha)}
             />
             <Stat
               label="Para repasar"
@@ -408,7 +397,7 @@ function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
           <h2 className="display text-[2.4rem] sm:text-[3rem]">Los mazos</h2>
           <p className="max-w-sm text-[0.94rem] text-ink-soft">
-            {DECKS.length} decks in {LEVELS.length} levels. Pick anything — the scheduler works per card, so decks can
+            {data.decks.length} decks in {LEVELS.length} levels. Pick anything — the scheduler works per card, so decks can
             be studied in any order and revisited whenever.
           </p>
         </div>
@@ -456,8 +445,17 @@ function HomePage() {
           </label>
         </div>
 
-        {matches ? (
-          <div className="mt-8">
+        {search.error ? (
+          <p role="alert" className="mt-8 max-w-md text-ink-soft">
+            Search isn't working just now. The decks below are all still here, and trying again in a moment usually
+            works.
+          </p>
+        ) : search.loading && !matches ? (
+          <p className="eyebrow mt-8 text-ink-faint" aria-live="polite">
+            Searching…
+          </p>
+        ) : matches ? (
+          <div className="mt-8" aria-live="polite">
             <p className="eyebrow text-ink-faint">
               {matches.length === 0
                 ? "No decks match"
@@ -482,7 +480,7 @@ function HomePage() {
         ) : (
           <div className="mt-12 flex flex-col gap-16">
             {visibleLevels.map((level) => {
-              const levelDecks = DECKS.filter((deck) => deck.level === level.id);
+              const levelDecks = data.decks.filter((deck) => deck.level === level.id);
               if (levelDecks.length === 0) return null;
               const index = LEVELS.findIndex((l) => l.id === level.id);
               const showAll = levelFilter !== "all" || expanded.has(level.id) || levelDecks.length <= PREVIEW_COUNT;
@@ -568,6 +566,57 @@ function HomePage() {
           </ol>
         </div>
       </section>
+    </main>
+  );
+}
+
+/**
+ * Accent-insensitive search across deck titles and every card, run on the
+ * server so the browser never has to download the whole curriculum. Waits for
+ * a short pause in typing before asking.
+ */
+function useDeckSearch(query: string) {
+  const trimmed = query.trim();
+  const [state, setState] = useState<{ query: string; slugs: string[] | null; loading: boolean; error: boolean }>({
+    query: "",
+    slugs: null,
+    loading: false,
+    error: false,
+  });
+
+  useEffect(() => {
+    if (!trimmed) {
+      setState({ query: "", slugs: null, loading: false, error: false });
+      return;
+    }
+    let cancelled = false;
+    setState((prev) => ({ ...prev, loading: true, error: false }));
+    const timer = setTimeout(() => {
+      searchDecks({ data: { query: trimmed } })
+        .then((slugs) => {
+          if (!cancelled) setState({ query: trimmed, slugs, loading: false, error: false });
+        })
+        .catch((error) => {
+          console.error("[sobremesa] search failed", error);
+          if (!cancelled) setState({ query: trimmed, slugs: null, loading: false, error: true });
+        });
+    }, 220);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [trimmed]);
+
+  // Results for an older query are hidden while the new one loads.
+  return { ...state, slugs: state.query === trimmed ? state.slugs : null };
+}
+
+function HomePending() {
+  return (
+    <main className="mx-auto max-w-6xl px-5 pt-14 sm:px-8" aria-busy="true" aria-label="Loading your decks">
+      <div className="h-4 w-56 animate-pulse rounded bg-paper-deep" />
+      <div className="mt-6 h-36 max-w-xl animate-pulse rounded bg-paper-deep/70" />
+      <div className="mt-14 h-28 animate-pulse rounded-[4px] bg-paper-deep/70" />
     </main>
   );
 }

@@ -1,26 +1,36 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
+import { ErrorScreen } from "~/components/ErrorScreen";
 import { LessonPanel } from "~/components/LessonPanel";
 import { StudyShell } from "~/components/StudyShell";
 import { accentColor } from "~/lib/accent";
-import { DECKS_BY_SLUG, type Card, type Deck } from "~/lib/decks";
-import { boxName, restLabel, type Rating, type StudyMode } from "~/lib/scheduling";
+import { localDate } from "~/lib/dates";
+import { errorRef, isOffline } from "~/lib/errors";
+import { RECOGNITION_MAX_BOX, boxName, restLabel, type Rating, type StudyMode } from "~/lib/scheduling";
+import type { StudyCard, StudyDeck } from "~/server/catalog.server";
 import { getDeckSession, recordReview } from "~/server/functions";
 import type { DeckSummary, QueueItem } from "~/server/progress.server";
 
 export const Route = createFileRoute("/estudiar/$deckSlug")({
   loader: async ({ params }) => {
-    if (!DECKS_BY_SLUG.has(params.deckSlug)) throw notFound();
-    return getDeckSession({ data: { deckSlug: params.deckSlug } });
+    // Only this deck's session (at most 12 cards) is fetched; the rest of the
+    // curriculum stays on the server.
+    const session = await getDeckSession({ data: { deckSlug: params.deckSlug } });
+    if (!session) throw notFound();
+    return session;
   },
-  head: ({ params }) => {
-    const deck = DECKS_BY_SLUG.get(params.deckSlug);
-    return { meta: [{ title: deck ? `${deck.title} · Sobremesa` : "Sobremesa" }] };
-  },
+  head: ({ loaderData }) => ({
+    meta: [{ title: loaderData ? `${loaderData.deck.title} · Sobremesa` : "Sobremesa" }],
+  }),
   component: StudyPage,
   pendingComponent: StudyPending,
   notFoundComponent: DeckNotFound,
+  errorComponent: (props) => (
+    <StudyShell>
+      <ErrorScreen {...props} area="session" />
+    </StudyShell>
+  ),
 });
 
 const RATING_BUTTONS: { rating: Rating; label: string; hint: string; key: string }[] = [
@@ -28,8 +38,6 @@ const RATING_BUTTONS: { rating: Rating; label: string; hint: string; key: string
   { rating: "good", label: "Got it", hint: "moves up one box", key: "2" },
   { rating: "easy", label: "Too easy", hint: "skips a box", key: "3" },
 ];
-
-/** Small seeded random generator, so a card's choices stay stable between renders. */
 
 // Type sizes for card text, stepped down as the text gets longer so full
 // sentences fit the card as comfortably as single words. Each list runs from
@@ -62,63 +70,23 @@ function cardTextSize(text: string, spot: keyof typeof CARD_TEXT_SIZES) {
   return CARD_TEXT_SIZES[spot][step];
 }
 
-function seededRandom(seed: string) {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i += 1) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return () => {
-    h = Math.imul(h ^ (h >>> 15), h | 1);
-    h ^= h + Math.imul(h ^ (h >>> 7), h | 61);
-    return ((h ^ (h >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** The right answer plus up to three wrong ones from the same deck, shuffled. */
-function buildChoices(card: Card, deck: Deck): Card[] {
-  const random = seededRandom(card.id);
-  const others = deck.cards.filter((c) => c.id !== card.id);
-  const wrong: Card[] = [];
-  const picked = new Set<string>();
-  while (wrong.length < Math.min(3, others.length)) {
-    const candidate = others[Math.floor(random() * others.length)];
-    if (!picked.has(candidate.id)) {
-      picked.add(candidate.id);
-      wrong.push(candidate);
-    }
-  }
-  const choices = [card, ...wrong];
-  for (let i = choices.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [choices[i], choices[j]] = [choices[j], choices[i]];
-  }
-  return choices;
-}
-
-/** Today's date in the browser's own time zone, as YYYY-MM-DD (used for streaks). */
-function localDate() {
-  const now = new Date();
-  const offsetMs = now.getTimezoneOffset() * 60_000;
-  return new Date(now.getTime() - offsetMs).toISOString().slice(0, 10);
-}
-
 interface Answer {
-  cardId: string;
+  card: StudyCard;
   correct: boolean;
-  box: number;
+  stage: number;
+  /** False for practice answers that left the schedule unchanged. */
+  counted: boolean;
 }
 
 function StudyPage() {
   const data = Route.useLoaderData();
   const { deckSlug } = Route.useParams();
-  const deck = DECKS_BY_SLUG.get(deckSlug)!;
 
   return (
     <StudyShell>
       <StudySession
         key={`${deckSlug}-${data.queue.length}`}
-        deck={deck}
+        deck={data.deck}
         queue={data.queue}
         counts={data.counts}
         isExtraPass={data.isExtraPass}
@@ -133,13 +101,12 @@ function StudySession({
   counts,
   isExtraPass,
 }: {
-  deck: Deck;
+  deck: StudyDeck;
   queue: QueueItem[];
   counts: DeckSummary;
   isExtraPass: boolean;
 }) {
   const color = accentColor(deck.accent);
-  const cardsById = useMemo(() => new Map(deck.cards.map((c) => [c.id, c])), [deck]);
 
   const [mode, setMode] = useState<StudyMode>("flip");
   const [index, setIndex] = useState(0);
@@ -150,8 +117,8 @@ function StudySession({
   const [error, setError] = useState<string | null>(null);
 
   const item = queue[index];
-  const card = item ? cardsById.get(item.cardId) : undefined;
-  const choices = useMemo(() => (card && mode === "choice" ? buildChoices(card, deck) : []), [card, deck, mode]);
+  const card = item?.card;
+  const choices = useMemo(() => (item && mode === "choice" ? item.choices : []), [item, mode]);
   const finished = index >= queue.length;
 
   const submit = useCallback(
@@ -161,14 +128,23 @@ function StudySession({
       setError(null);
       try {
         const result = await recordReview({
-          data: { cardId: item.cardId, rating, mode: answerMode, localDate: localDate() },
+          data: { cardId: item.card.id, rating, mode: answerMode, localDate: localDate() },
         });
-        setAnswers((prev) => [...prev, { cardId: item.cardId, correct: result.correct, box: result.box }]);
+        setAnswers((prev) => [
+          ...prev,
+          { card: item.card, correct: result.correct, stage: result.stage, counted: result.counted },
+        ]);
         setIndex((i) => i + 1);
         setFace("front");
         setChosen(null);
-      } catch {
-        setError("That answer did not save. Check your connection and try again.");
+      } catch (caught) {
+        console.error("[sobremesa] saving an answer failed", caught);
+        const ref = errorRef(caught);
+        setError(
+          isOffline()
+            ? "That answer didn't save because you seem to be offline. Your place is kept: reconnect and choose again."
+            : `That answer didn't save. Your place is kept, so try choosing again in a moment.${ref ? ` (Reference ${ref})` : ""}`,
+        );
       } finally {
         setSaving(false);
       }
@@ -213,7 +189,6 @@ function StudySession({
       <SessionSummary
         deck={deck}
         answers={answers}
-        cardsById={cardsById}
         onRestart={() => {
           setAnswers([]);
           setIndex(0);
@@ -225,36 +200,38 @@ function StudySession({
     );
   }
 
-  if (!card) return <NothingDue deck={deck} counts={counts} />;
+  if (!card || !item) return <NothingDue deck={deck} counts={counts} />;
 
   const pickedRight = chosen === card.id;
   // Grammar decks are drills: the front is a prompt and the back is the answer.
   const isDrill = Boolean(deck.lesson);
+  const stageLabel = item.isFresh ? "Nueva" : boxName(item.stage);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pb-20 pt-8 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow" style={{ color }}>
+          <h1 className="eyebrow" style={{ color }}>
             {deck.title}
-          </p>
-          <p className="mt-1.5 font-mono text-[0.82rem] text-paper/55">
+          </h1>
+          <p className="mt-1.5 font-mono text-[0.82rem] text-ink-soft">
             Card {index + 1} of {queue.length}
-            {isExtraPass ? " · extra pass, nothing was overdue" : ""}
+            {isExtraPass ? " · practice round, nothing was due" : ""}
           </p>
         </div>
-        <div role="group" aria-label="Study mode" className="flex rounded-full border border-night-line p-0.5">
+        <div role="group" aria-label="Study mode" className="flex rounded-full border border-rule bg-card p-0.5">
           {(["flip", "choice"] as const).map((m) => (
             <button
               key={m}
               type="button"
+              aria-pressed={mode === m}
               onClick={() => {
                 setMode(m);
                 setFace("front");
                 setChosen(null);
               }}
               className={`rounded-full px-4 py-1.5 text-[0.85rem] transition-colors duration-200 ${
-                mode === m ? "bg-paper text-ink" : "text-paper/60 hover:text-paper"
+                mode === m ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
               }`}
             >
               {m === "flip" ? "Flashcards" : "Multiple choice"}
@@ -263,12 +240,19 @@ function StudySession({
         </div>
       </div>
 
+      {mode === "choice" ? (
+        <p className="mt-3 text-[0.85rem] text-ink-soft">
+          Multiple choice is practice: it can settle a card up to <em>{boxName(RECOGNITION_MAX_BOX)}</em>. To master a
+          word, recall it from memory in Flashcards on a few different days.
+        </p>
+      ) : null}
+
       <div className="mt-5 flex gap-1" aria-hidden="true">
         {queue.map((q, i) => {
           const answer = answers[i];
           return (
             <span
-              key={q.cardId}
+              key={q.card.id}
               className="h-[3px] flex-1 rounded-full transition-colors duration-300"
               style={{
                 backgroundColor: answer
@@ -276,8 +260,8 @@ function StudySession({
                     ? color
                     : "var(--color-terracotta)"
                   : i === index
-                    ? "rgba(244,236,224,0.55)"
-                    : "rgba(244,236,224,0.14)",
+                    ? "rgba(36,28,21,0.45)"
+                    : "rgba(36,28,21,0.12)",
               }}
             />
           );
@@ -292,32 +276,40 @@ function StudySession({
             <button
               type="button"
               onClick={() => setFace("back")}
-              className="flip-face relative flex min-h-[330px] w-full flex-col items-start justify-between overflow-hidden rounded-[4px] border border-night-line bg-night-raised px-7 py-8 text-left sm:px-10"
+              aria-hidden={face === "back"}
+              tabIndex={face === "back" ? -1 : 0}
+              className="flip-face relative flex min-h-[330px] w-full flex-col items-start justify-between overflow-hidden rounded-[4px] border border-rule bg-card px-7 py-8 text-left shadow-[0_24px_40px_-34px_rgba(36,28,21,0.55)] sm:px-10"
             >
               <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48" style={{ color }}>
-                <Azulejo size={46} opacity={0.2} />
+                <Azulejo size={46} opacity={0.16} />
               </div>
-              <span className="eyebrow text-paper/45">{item?.isFresh ? "Nueva" : boxName(item?.box ?? 0)}</span>
-              <p className={`display text-balance break-words text-paper ${cardTextSize(card.es, "front")}`}>
-                {card.article ? <span className="display-italic text-[0.55em] text-paper/50">{card.article} </span> : null}
+              <span className="eyebrow text-ink-faint">{stageLabel}</span>
+              <p lang="es" className={`display text-balance break-words text-ink ${cardTextSize(card.es, "front")}`}>
+                {card.article ? <span className="display-italic text-[0.55em] text-ink-faint">{card.article} </span> : null}
                 {card.es}
               </p>
-              <span className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-paper/40">
+              <span className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ink-faint">
                 {isDrill ? "Answer out loud, then tap or press space" : "Tap or press space to turn over"}
               </span>
             </button>
-            <div className="flip-face flip-face-back flex min-h-[330px] w-full flex-col justify-between overflow-hidden rounded-[4px] border border-night-line bg-paper px-7 py-8 text-ink sm:px-10">
+            <div
+              aria-hidden={face === "front"}
+              className="flip-face flip-face-back relative flex min-h-[330px] w-full flex-col justify-between overflow-hidden rounded-[4px] border border-rule bg-paper-deep/60 px-7 py-8 text-ink shadow-[0_24px_40px_-34px_rgba(36,28,21,0.55)] sm:px-10"
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[4px]" style={{ backgroundColor: color }} />
               <div>
                 <span className="eyebrow" style={{ color }}>
                   {card.kind}
                 </span>
                 <p className={`display mt-3 text-balance break-words ${cardTextSize(card.en, "back")}`}>{card.en}</p>
-                <p className="mt-2 font-mono text-[0.85rem] tracking-[0.06em] text-ink-faint">{card.say}</p>
+                <p className="mt-2 font-mono text-[0.85rem] tracking-[0.06em] text-ink-soft">{card.say}</p>
               </div>
               <div className="mt-6 border-t border-rule pt-4">
-                <p className="display-italic text-[1.25rem]">{card.example.es}</p>
+                <p lang="es" className="display-italic text-[1.25rem]">
+                  {card.example.es}
+                </p>
                 <p className="mt-1 text-[0.92rem] text-ink-soft">{card.example.en}</p>
-                {card.note ? <p className="mt-3 text-[0.85rem] text-ink-faint">{card.note}</p> : null}
+                {card.note ? <p className="mt-3 text-[0.85rem] text-ink-soft">{card.note}</p> : null}
               </div>
             </div>
           </div>
@@ -330,20 +322,20 @@ function StudySession({
                     type="button"
                     disabled={saving}
                     onClick={() => void submit(b.rating, "flip")}
-                    className="group rounded-[3px] border border-night-line bg-night-raised px-4 py-3.5 text-left transition-colors duration-200 hover:border-paper/40 disabled:opacity-50"
+                    className="group rounded-[3px] border border-rule bg-card px-4 py-3.5 text-left transition-colors duration-200 hover:border-ink-faint disabled:opacity-50"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="text-paper">{b.label}</span>
-                      <span className="font-mono text-[0.7rem] text-paper/35">{b.key}</span>
+                      <span className="text-ink">{b.label}</span>
+                      <span className="font-mono text-[0.7rem] text-ink-faint">{b.key}</span>
                     </span>
-                    <span className="mt-0.5 block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-paper/40">
-                      {b.hint}
+                    <span className="mt-0.5 block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">
+                      {isExtraPass && b.rating !== "again" ? "practice, no change" : b.hint}
                     </span>
                   </button>
                 ))}
               </div>
             ) : (
-              <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-paper/35">
+              <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-ink-faint">
                 {isDrill ? "Make the form before you turn it over" : "Say it out loud first"}
               </p>
             )}
@@ -351,17 +343,17 @@ function StudySession({
         </div>
       ) : (
         <div className="mt-9">
-          <div className="relative overflow-hidden rounded-[4px] border border-night-line bg-night-raised px-7 py-9 sm:px-10">
+          <div className="relative overflow-hidden rounded-[4px] border border-rule bg-card px-7 py-9 shadow-[0_24px_40px_-34px_rgba(36,28,21,0.55)] sm:px-10">
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48" style={{ color }}>
-              <Azulejo size={46} opacity={0.2} />
+              <Azulejo size={46} opacity={0.16} />
             </div>
-            <span className="eyebrow text-paper/45">{isDrill ? "Pick the right form" : "What does this mean?"}</span>
-            <p className={`display mt-3 text-balance break-words text-paper ${cardTextSize(card.es, "choice")}`}>
-              {card.article ? <span className="display-italic text-[0.55em] text-paper/50">{card.article} </span> : null}
+            <span className="eyebrow text-ink-faint">{isDrill ? "Pick the right form" : "What does this mean?"}</span>
+            <p lang="es" className={`display mt-3 text-balance break-words text-ink ${cardTextSize(card.es, "choice")}`}>
+              {card.article ? <span className="display-italic text-[0.55em] text-ink-faint">{card.article} </span> : null}
               {card.es}
             </p>
             {chosen ? (
-              <p className="slide-in mt-4 font-mono text-[0.85rem] tracking-[0.06em] text-paper/50">{card.say}</p>
+              <p className="slide-in mt-4 font-mono text-[0.85rem] tracking-[0.06em] text-ink-soft">{card.say}</p>
             ) : null}
           </div>
           <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -375,45 +367,47 @@ function StudySession({
                   type="button"
                   disabled={answered}
                   onClick={() => setChosen(choice.id)}
-                  className="flex items-center gap-3 rounded-[3px] border px-4 py-3.5 text-left transition-all duration-200 disabled:cursor-default"
+                  className="flex items-center gap-3 rounded-[3px] border bg-card px-4 py-3.5 text-left transition-all duration-200 hover:border-ink-faint disabled:cursor-default"
                   style={{
                     borderColor: answered
                       ? isRight
                         ? color
                         : isPicked
                           ? "var(--color-terracotta)"
-                          : "var(--color-night-line)"
-                      : "var(--color-night-line)",
-                    backgroundColor: answered && isRight ? `color-mix(in srgb, ${color} 13%, transparent)` : "transparent",
-                    opacity: answered && !isRight && !isPicked ? 0.45 : 1,
+                          : "var(--color-rule)"
+                      : "var(--color-rule)",
+                    backgroundColor: answered && isRight ? `color-mix(in srgb, ${color} 12%, var(--color-card))` : undefined,
+                    opacity: answered && !isRight && !isPicked ? 0.5 : 1,
                   }}
                 >
-                  <span className="font-mono text-[0.7rem] text-paper/35">{i + 1}</span>
-                  <span className="text-paper">{choice.en}</span>
+                  <span className="font-mono text-[0.7rem] text-ink-faint">{i + 1}</span>
+                  <span className="text-ink">{choice.en}</span>
                 </button>
               );
             })}
           </div>
           <div className="mt-6 min-h-[110px]">
             {chosen ? (
-              <div className="slide-in rounded-[3px] border border-night-line bg-night-raised/60 px-5 py-4">
+              <div className="slide-in rounded-[3px] border border-rule bg-card px-5 py-4" aria-live="polite">
                 <p className="display text-[1.35rem]" style={{ color: pickedRight ? color : "var(--color-terracotta)" }}>
                   {pickedRight ? "¡Correcto!" : "Not this time"}
                 </p>
-                <p className="display-italic mt-2 text-[1.15rem] text-paper">{card.example.es}</p>
-                <p className="mt-1 text-[0.9rem] text-paper/55">{card.example.en}</p>
+                <p lang="es" className="display-italic mt-2 text-[1.15rem] text-ink">
+                  {card.example.es}
+                </p>
+                <p className="mt-1 text-[0.9rem] text-ink-soft">{card.example.en}</p>
                 <button
                   type="button"
                   disabled={saving}
                   onClick={() => void submit(pickedRight ? "good" : "again", "choice")}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[0.92rem] text-ink transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-50"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.92rem] text-paper transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-50"
                 >
                   {index + 1 === queue.length ? "Finish session" : "Next card"}
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
             ) : (
-              <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-paper/35">
+              <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-ink-faint">
                 Pick one, or press 1–{choices.length}
               </p>
             )}
@@ -424,7 +418,7 @@ function StudySession({
       {error ? (
         <p
           role="alert"
-          className="mt-6 rounded-[3px] border border-terracotta/60 bg-terracotta/10 px-4 py-3 text-[0.9rem] text-paper"
+          className="mt-6 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-4 py-3 text-[0.9rem] text-ink"
         >
           {error}
         </p>
@@ -433,24 +427,24 @@ function StudySession({
   );
 }
 
-function NothingDue({ deck, counts }: { deck: Deck; counts: DeckSummary }) {
+function NothingDue({ deck, counts }: { deck: StudyDeck; counts: DeckSummary }) {
   return (
     <div className="mx-auto w-full max-w-2xl px-5 py-24 text-center sm:px-8">
       <p className="eyebrow" style={{ color: accentColor(deck.accent) }}>
         {deck.title}
       </p>
       <h1 className="display mt-4 text-[2.8rem] leading-[1]">Nothing due here</h1>
-      <p className="mx-auto mt-4 max-w-md text-paper/60">
+      <p className="mx-auto mt-4 max-w-md text-ink-soft">
         All {counts.total} cards in this deck are resting. They will resurface as their intervals run out — the next
         one is on its way.
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-4">
-        <Link to="/" className="rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5">
+        <Link to="/" className="rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5">
           Pick another deck
         </Link>
         <Link
           to="/progreso"
-          className="rounded-full border border-night-line px-6 py-3 text-paper/80 transition-colors hover:text-paper"
+          className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
           See your progress
         </Link>
@@ -462,19 +456,18 @@ function NothingDue({ deck, counts }: { deck: Deck; counts: DeckSummary }) {
 function SessionSummary({
   deck,
   answers,
-  cardsById,
   onRestart,
   canRestart,
 }: {
-  deck: Deck;
+  deck: StudyDeck;
   answers: Answer[];
-  cardsById: Map<string, Card>;
   onRestart: () => void;
   canRestart: boolean;
 }) {
   const color = accentColor(deck.accent);
   const right = answers.filter((a) => a.correct).length;
   const percent = answers.length ? Math.round((right / answers.length) * 100) : 0;
+  const practice = answers.filter((a) => !a.counted).length;
 
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pb-24 pt-12 sm:px-8">
@@ -488,27 +481,30 @@ function SessionSummary({
             ? "Nothing reviewed."
             : `${right} of ${answers.length} right.`}
       </h1>
-      <p className="mt-4 max-w-lg text-paper/60">
+      <p className="mt-4 max-w-lg text-ink-soft">
         {answers.length === 0
           ? "You left before grading anything, so nothing changed."
-          : `${percent}% accuracy on this pass. Each card below now rests for as long as its box says.`}
+          : practice === answers.length
+            ? `${percent}% on this practice round. These cards weren't due yet, so their schedule stays as it was (a missed card still comes back soon).`
+            : `${percent}% accuracy on this pass. Each card below now rests for as long as its stage says.`}
       </p>
       {answers.length > 0 ? (
-        <ul className="mt-9 divide-y divide-night-line border-y border-night-line">
-          {answers.map((answer) => {
-            const card = cardsById.get(answer.cardId);
-            if (!card) return null;
-            return (
-              <li key={answer.cardId} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5">
-                <span className="display text-[1.35rem] text-paper">{card.es}</span>
-                <span className="flex-1 text-[0.92rem] text-paper/50">{card.en}</span>
-                <span className="font-mono text-[0.74rem] uppercase tracking-[0.12em]">
-                  <span style={{ color: answer.correct ? color : "var(--color-terracotta)" }}>{boxName(answer.box)}</span>
-                  <span className="text-paper/35"> · {restLabel(answer.box)}</span>
+        <ul className="mt-9 divide-y divide-rule border-y border-rule">
+          {answers.map((answer, i) => (
+            <li key={`${answer.card.id}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5">
+              <span lang="es" className="display text-[1.35rem] text-ink">
+                {answer.card.es}
+              </span>
+              <span className="flex-1 text-[0.92rem] text-ink-soft">{answer.card.en}</span>
+              <span className="font-mono text-[0.74rem] uppercase tracking-[0.12em]">
+                <span style={{ color: answer.correct ? color : "var(--color-terracotta)" }}>{boxName(answer.stage)}</span>
+                <span className="text-ink-faint">
+                  {" · "}
+                  {answer.counted ? restLabel(answer.stage) : "practice"}
                 </span>
-              </li>
-            );
-          })}
+              </span>
+            </li>
+          ))}
         </ul>
       ) : null}
       <div className="mt-10 flex flex-wrap gap-4">
@@ -516,24 +512,29 @@ function SessionSummary({
           <button
             type="button"
             onClick={onRestart}
-            className="rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5"
+            className="rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
           >
-            Run the same cards again
+            Practise these again
           </button>
         ) : null}
         <Link
           to="/"
-          className="rounded-full border border-night-line px-6 py-3 text-paper/80 transition-colors hover:text-paper"
+          className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
           Another deck
         </Link>
         <Link
           to="/progreso"
-          className="rounded-full border border-night-line px-6 py-3 text-paper/80 transition-colors hover:text-paper"
+          className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
           Progress
         </Link>
       </div>
+      {canRestart ? (
+        <p className="mt-4 text-[0.85rem] text-ink-faint">
+          Practising again is good for memory, but it won't move cards forward early: they move up only when they're due.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -541,17 +542,17 @@ function SessionSummary({
 function StudyPending() {
   return (
     <StudyShell>
-      <div className="mx-auto w-full max-w-3xl px-5 pt-8 sm:px-8">
-        <div className="h-4 w-40 animate-pulse rounded bg-night-raised" />
+      <div className="mx-auto w-full max-w-3xl px-5 pt-8 sm:px-8" aria-busy="true" aria-label="Loading your cards">
+        <div className="h-4 w-40 animate-pulse rounded bg-paper-deep" />
         <div className="mt-5 flex gap-1">
           {Array.from({ length: 12 }, (_, i) => (
-            <span key={i} className="h-[3px] flex-1 rounded-full bg-night-raised" />
+            <span key={i} className="h-[3px] flex-1 rounded-full bg-paper-deep" />
           ))}
         </div>
-        <div className="mt-9 h-[330px] animate-pulse rounded-[4px] border border-night-line bg-night-raised" />
+        <div className="mt-9 h-[330px] animate-pulse rounded-[4px] border border-rule bg-card" />
         <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="h-[70px] animate-pulse rounded-[3px] border border-night-line bg-night-raised" />
+            <div key={i} className="h-[70px] animate-pulse rounded-[3px] border border-rule bg-card" />
           ))}
         </div>
       </div>
@@ -565,10 +566,10 @@ function DeckNotFound() {
       <div className="mx-auto max-w-xl px-5 py-28 text-center sm:px-8">
         <p className="eyebrow text-terracotta">Mazo no encontrado</p>
         <h1 className="display mt-4 text-[2.8rem]">No deck by that name</h1>
-        <p className="mt-4 text-paper/60">The link may be out of date. Every deck is listed on the home page.</p>
+        <p className="mt-4 text-ink-soft">The link may be out of date. Every deck is listed on the home page.</p>
         <Link
           to="/"
-          className="mt-8 inline-block rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5"
+          className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
         >
           Back to the decks
         </Link>

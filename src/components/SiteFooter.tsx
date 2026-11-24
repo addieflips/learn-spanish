@@ -1,5 +1,4 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { DECKS, TOTAL_CARDS } from "~/lib/decks";
 
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -11,9 +10,8 @@ export function SiteFooter() {
         <div className="max-w-md">
           <p className="display-italic text-2xl">Sobremesa</p>
           <p className="mt-2 text-sm text-ink-soft">
-            The stretch of conversation that outlasts the meal. {TOTAL_CARDS.toLocaleString("en-US")} cards across{" "}
-            {DECKS.length} decks,
-            scheduled by how well you actually remember them.
+            The stretch of conversation that outlasts the meal. Mexican Spanish from first greetings to work, with
+            every word scheduled by how well you actually remember it.
           </p>
         </div>
         <div className="flex flex-col gap-1.5 text-sm sm:items-end">
@@ -23,7 +21,7 @@ export function SiteFooter() {
           <Link to="/progreso" className="text-ink-soft transition-colors hover:text-terracotta">
             Your progress
           </Link>
-          <p className="eyebrow mt-3 text-ink-faint">Progress saved to this browser</p>
+          <p className="eyebrow mt-3 text-ink-faint">Progress saved to this browser, or your account when signed in</p>
         </div>
       </div>
     </footer>
