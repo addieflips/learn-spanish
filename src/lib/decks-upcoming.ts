@@ -11,6 +11,7 @@ import { AVANZADO_DECKS } from "./decks-upcoming-avanzado";
 import { BASICO_DECKS } from "./decks-upcoming-basico";
 import { EXTRA_DECKS } from "./decks-upcoming-extra";
 import { FRASES_DECKS } from "./decks-upcoming-frases";
+import { GRAMATICA_DECKS } from "./decks-upcoming-gramatica";
 import { MAS_FRASES_DECKS } from "./decks-upcoming-frases-mas";
 import { LOCAL_DECKS } from "./decks-upcoming-local";
 import { MEDIO_DECKS } from "./decks-upcoming-medio";
@@ -3205,7 +3206,9 @@ const FIRST_BATCH: Deck[] = [
   },
 ];
 
+// Grammar comes first so it sits right after the opening decks of Primer paso.
 export const UPCOMING_DECKS: Deck[] = [
+  ...GRAMATICA_DECKS,
   ...FIRST_BATCH,
   ...FRASES_DECKS,
   ...BASICO_DECKS,

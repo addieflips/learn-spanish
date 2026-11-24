@@ -27,6 +27,16 @@ export interface Card {
   example: { es: string; en: string };
 }
 
+/** A short written explanation shown above a grammar deck's cards. */
+export interface Lesson {
+  /** One or two sentences: what this is and why it matters. */
+  intro: string;
+  /** The rules, most common case first. */
+  points: { rule: string; examples: string }[];
+  /** Optional chart, e.g. a conjugation table. */
+  table?: { caption: string; headers: string[]; rows: string[][] };
+}
+
 export interface Deck {
   slug: string;
   title: string;
@@ -35,6 +45,8 @@ export interface Deck {
   level: Level;
   accent: Accent;
   cards: Card[];
+  /** Grammar decks carry a lesson; their cards are drills (prompt → answer). */
+  lesson?: Lesson;
 }
 
 /** The learning ladder, in order. Every deck carries one of these labels. */

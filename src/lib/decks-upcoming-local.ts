@@ -1,5 +1,5 @@
 // Casual Mexican usage from the Speak Like a Local PDF.
-// 7 decks, 155 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 7 decks, 157 cards. Not shown in the app yet: see decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";
@@ -1473,6 +1473,31 @@ export const LOCAL_DECKS: Deck[] = [
         example: {
           es: "El viene-viene nos ayudó a estacionarnos y le dimos diez pesos.",
           en: "The parking guy helped us park and we gave him ten pesos.",
+        },
+      },
+      {
+        id: "local-en-la-calle-empuje-jale",
+        es: "empuje / jale",
+        en: "push / pull (door signs)",
+        say: "ehm-POO-heh / HAH-leh",
+        kind: "phrase",
+        note: "Jalar is the Mexican verb for pull; Spain says tirar, so there the sign reads tire.",
+        example: {
+          es: "La puerta dice jale, no empuje.",
+          en: "The door says pull, not push.",
+        },
+      },
+      {
+        id: "local-en-la-calle-sanitarios",
+        es: "sanitarios",
+        en: "restrooms",
+        say: "sah-nee-TAH-ryohs",
+        kind: "noun",
+        article: "los",
+        note: "The word on signs; when asking, people say ¿dónde está el baño?",
+        example: {
+          es: "Los sanitarios están al fondo, junto a la cocina.",
+          en: "The restrooms are at the back, next to the kitchen.",
         },
       },
     ],

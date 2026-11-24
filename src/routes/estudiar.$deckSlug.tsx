@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
+import { LessonPanel } from "~/components/LessonPanel";
 import { StudyShell } from "~/components/StudyShell";
 import { accentColor } from "~/lib/accent";
 import { DECKS_BY_SLUG, type Card, type Deck } from "~/lib/decks";
@@ -227,6 +228,8 @@ function StudySession({
   if (!card) return <NothingDue deck={deck} counts={counts} />;
 
   const pickedRight = chosen === card.id;
+  // Grammar decks are drills: the front is a prompt and the back is the answer.
+  const isDrill = Boolean(deck.lesson);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pb-20 pt-8 sm:px-8">
@@ -281,6 +284,8 @@ function StudySession({
         })}
       </div>
 
+      {deck.lesson ? <LessonPanel lesson={deck.lesson} color={color} defaultOpen={counts.seen === 0} /> : null}
+
       {mode === "flip" ? (
         <div className="flip-scene mt-9">
           <div key={card.id} className="flip-inner min-h-[330px]" data-face={face}>
@@ -298,7 +303,7 @@ function StudySession({
                 {card.es}
               </p>
               <span className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-paper/40">
-                Tap or press space to turn over
+                {isDrill ? "Answer out loud, then tap or press space" : "Tap or press space to turn over"}
               </span>
             </button>
             <div className="flip-face flip-face-back flex min-h-[330px] w-full flex-col justify-between overflow-hidden rounded-[4px] border border-night-line bg-paper px-7 py-8 text-ink sm:px-10">
@@ -339,7 +344,7 @@ function StudySession({
               </div>
             ) : (
               <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-paper/35">
-                Say it out loud first
+                {isDrill ? "Make the form before you turn it over" : "Say it out loud first"}
               </p>
             )}
           </div>
@@ -350,7 +355,7 @@ function StudySession({
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48" style={{ color }}>
               <Azulejo size={46} opacity={0.2} />
             </div>
-            <span className="eyebrow text-paper/45">What does this mean?</span>
+            <span className="eyebrow text-paper/45">{isDrill ? "Pick the right form" : "What does this mean?"}</span>
             <p className={`display mt-3 text-balance break-words text-paper ${cardTextSize(card.es, "choice")}`}>
               {card.article ? <span className="display-italic text-[0.55em] text-paper/50">{card.article} </span> : null}
               {card.es}
