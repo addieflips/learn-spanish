@@ -1178,7 +1178,7 @@ No se propone cambiar el proveedor de autenticación, los métodos de inicio de 
 |---|---|---|
 | PD1 | Alcance por fases | **Ya decidido:** fases del blueprint §14 (sección 2) |
 | PD2 | Idioma de la interfaz | **Ya decidido:** D2 del blueprint (sección 5.2) |
-| PD3 | Correspondencia de los cinco estados de la tarjeta con las siete etapas del blueprint | **Pendiente.** Recomendación: la de la sección 13.1 |
+| PD3 | Correspondencia de los cinco estados de la tarjeta con las siete etapas del blueprint | **Recomendación vigente:** la de la sección 13.1. Se usa mientras Addie no indique otra cosa |
 | PD4 | Agrupar las pantallas del blueprint (Home, Vocabulary, Progress, Journal, Settings) en Explore · Journal · Me | **Decidido (Addie, 24/11):** tres pestañas, como en la sección 5.1; el tutor y el repaso no son destinos de la navegación |
 
 ## 22. Dependencias y orden de desarrollo
@@ -1260,7 +1260,7 @@ Una funcionalidad está terminada cuando:
 5. **Partes no verificadas del sistema actual** (auditoría §27): guardado real, progreso con datos, inicio de sesión y fusión. Las fichas dan por buenos solo los resultados de la auditoría.
 6. **Valores iniciales por ajustar:** duración de sesiones, tope de repaso, umbral de dificultad, regla de dominio y retención de 90 días son propuestas para calibrar con datos reales.
 7. **Requisitos legales de privacidad** según el país de los estudiantes: no evaluados; pueden necesitar asesoría (R27).
-8. **Preguntas para Addie:** PD3 (sección 21) y las decisiones marcadas [A], cada una cuando llegue su ítem.
+8. **Preguntas para Addie:** las decisiones marcadas [A], cada una cuando llegue su ítem. PD3 queda con la recomendación de la sección 13.1 hasta que Addie indique otra cosa.
 
 ---
 
