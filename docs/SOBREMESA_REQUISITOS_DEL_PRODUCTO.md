@@ -39,7 +39,7 @@ Sobre esos tres sistemas se apoyan el selector del siguiente paso, el repaso, el
 
 **Qué se construye primero.** El orden es el del blueprint §14: terminar la Fase 0 (en curso) → pruebas y CI → contenido cargado desde el servidor → **audio**, en paralelo con el modelo curricular y la evidencia → motor de lecciones con Pre-A1. Luego las actividades hasta A2, y después ajustes y privacidad, Journal y tutor (sección 22).
 
-**Qué necesita la aprobación de Addie.** Las decisiones de la sección 21. Las primeras que bloquean trabajo son: R20 (pruebas y CI, ítem 6), R15 y R16 (qué servicio de voces y dónde guardar el audio, ítem 9), R11 (los ids de concepto son los ids de tarjeta, ítem 10), R1 y R7 (tablas de evidencia y uso del progreso actual, ítem 11) y PD4 (agrupar las pantallas del blueprint en Explore · Journal · Me).
+**Qué necesita la aprobación de Addie.** Las decisiones de la sección 21. Las primeras que bloquean trabajo son: R20 (pruebas y CI, ítem 6), R15 y R16 (qué servicio de voces y dónde guardar el audio, ítem 9), R11 (los ids de concepto son los ids de tarjeta, ítem 10), R1 y R7 (tablas de evidencia y uso del progreso actual, ítem 11). La agrupación de pantallas en Explore · Journal · Me (PD4) ya está decidida.
 
 ---
 
@@ -195,7 +195,7 @@ Cada recorrido indica qué existe hoy [H] y qué se propone. Las pantallas se de
 | «Progreso» (`/progreso`) | Progress | **Me → Progreso** (`/yo/progreso`; `/progreso` redirige) | Reúne lo personal |
 | Diálogo de cuenta | Settings + menú de cuenta | **Me → Ajustes** (`/yo/ajustes`) | Reúne lo personal |
 
-**Diferencia con el blueprint y recomendación.** El blueprint (§12.1) nombra cinco destinos (Home, Vocabulary, Progress, Journal y el menú de cuenta con Settings). La Tarjeta 02 pide respetar tres: Explore · Journal · Me. Las pantallas son las mismas; solo cambia cómo se agrupan. Se recomienda agruparlas en tres pestañas como indica la tabla, porque tres destinos son más fáciles de recordar en móvil y no se agrega ninguna pantalla. Se mantienen las dos reglas del blueprint: el repaso no tiene pantalla propia y el tutor no es un destino de la navegación. Como hay dos documentos aprobados que difieren, la agrupación queda para confirmación de Addie (PD4), según la Tarjeta 00 §13.
+**Diferencia con el blueprint y recomendación.** El blueprint (§12.1) nombra cinco destinos (Home, Vocabulary, Progress, Journal y el menú de cuenta con Settings). La Tarjeta 02 pide respetar tres: Explore · Journal · Me. Las pantallas son las mismas; solo cambia cómo se agrupan. Se recomienda agruparlas en tres pestañas como indica la tabla, porque tres destinos son más fáciles de recordar en móvil y no se agrega ninguna pantalla. Se mantienen las dos reglas del blueprint: el repaso no tiene pantalla propia y el tutor no es un destino de la navegación. **Decidido por Addie el 24/11 (PD4):** se agrupan en tres pestañas como indica la tabla.
 
 No se rediseña ninguna pantalla en esta tarea. Las rutas propuestas son un plan.
 
@@ -651,7 +651,7 @@ Cada ficha sigue los 11 apartados de la Tarjeta 02, §17. Para no repetir, los a
 8. **Aceptación:** (a) a 375 px y 1280 px, Explore, Journal y Me se abren con una sola pulsación; (b) ninguna ruta muestra SQL ni pila de errores al forzar un fallo de base de datos; (c) dentro de una lección no se ven pestañas y «Salir» guarda la posición; (d) Lighthouse móvil sin errores de accesibilidad graves.
 9. **Estado:** *Parcial* (3 rutas, navegación Mazos/Progreso; error de ruta *Con errores*, E4).
 10. **Pendiente:** P0-2, nuevas rutas, barra inferior móvil, contraste y `lang` (P4-2).
-11. **Decisiones:** PD4 (agrupación en Explore · Journal · Me).
+11. **Decisiones:** PD4 ya decidida (tres pestañas).
 
 ### S2. Autenticación y cuentas
 1. **Propósito:** guardar el progreso entre dispositivos sin obligar a crear cuenta.
@@ -1179,7 +1179,7 @@ No se propone cambiar el proveedor de autenticación, los métodos de inicio de 
 | PD1 | Alcance por fases | **Ya decidido:** fases del blueprint §14 (sección 2) |
 | PD2 | Idioma de la interfaz | **Ya decidido:** D2 del blueprint (sección 5.2) |
 | PD3 | Correspondencia de los cinco estados de la tarjeta con las siete etapas del blueprint | **Pendiente.** Recomendación: la de la sección 13.1 |
-| PD4 | Agrupar las pantallas del blueprint (Home, Vocabulary, Progress, Journal, Settings) en Explore · Journal · Me | **Pendiente.** Recomendación: la de la sección 5.1; el tutor y el repaso no son destinos de la navegación |
+| PD4 | Agrupar las pantallas del blueprint (Home, Vocabulary, Progress, Journal, Settings) en Explore · Journal · Me | **Decidido (Addie, 24/11):** tres pestañas, como en la sección 5.1; el tutor y el repaso no son destinos de la navegación |
 
 ## 22. Dependencias y orden de desarrollo
 
@@ -1253,14 +1253,14 @@ Una funcionalidad está terminada cuando:
 
 ## 24. Limitaciones y preguntas pendientes
 
-1. **Navegación con dos fuentes aprobadas que difieren** (blueprint §12.1 y Tarjeta 02): se recomienda una agrupación en la sección 5.1, pendiente de confirmar (PD4).
+1. **Navegación:** la diferencia entre el blueprint §12.1 y la Tarjeta 02 quedó resuelta por Addie el 24/11 (PD4: tres pestañas). El blueprint §12.1 debería actualizarse para reflejarlo.
 2. **No hay blueprints especializados.** El currículo detallado, la arquitectura de lecciones, el vocabulario por nivel y la gramática exacta se definirán en ellos.
 3. **Costos sin cifras.** Audio, IA y voz no se pueden presupuestar sin elegir proveedores y medir (R15–R18).
 4. **Evaluación fonética no comprobada.** No se ha probado ningún servicio con aprendices; hasta entonces, la expresión oral no produce evidencia automática de dominio.
 5. **Partes no verificadas del sistema actual** (auditoría §27): guardado real, progreso con datos, inicio de sesión y fusión. Las fichas dan por buenos solo los resultados de la auditoría.
 6. **Valores iniciales por ajustar:** duración de sesiones, tope de repaso, umbral de dificultad, regla de dominio y retención de 90 días son propuestas para calibrar con datos reales.
 7. **Requisitos legales de privacidad** según el país de los estudiantes: no evaluados; pueden necesitar asesoría (R27).
-8. **Preguntas para Addie:** PD3 y PD4 (sección 21) y las decisiones marcadas [A], cada una cuando llegue su ítem.
+8. **Preguntas para Addie:** PD3 (sección 21) y las decisiones marcadas [A], cada una cuando llegue su ítem.
 
 ---
 
