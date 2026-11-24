@@ -50,6 +50,11 @@ npx netlify-cli database migrations apply
 
 - **Add or change cards:** edit `src/lib/decks.ts`. Never rename an existing
   card `id`: saved progress is stored by id.
+- **Upcoming decks:** `src/lib/decks-upcoming.ts` joins decks that are written
+  but not shown yet (the home page is laid out for seven decks). The big
+  batches built from the Mexican Spanish word-list PDFs live beside it in
+  `decks-upcoming-basico.ts`, `-extra.ts`, `-avanzado.ts` and `-trabajo.ts`.
+  To switch a deck on, move it into `DECKS` in `decks.ts` with its ids intact.
 - **Change the database:** add a *new* migration folder under
   `netlify/database/migrations/`. Never edit or delete an existing one;
   Netlify refuses to deploy if an applied migration changes.

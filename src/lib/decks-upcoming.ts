@@ -2,10 +2,18 @@
 // The home page is laid out for seven decks, so these wait here until it can
 // show more. To switch one on, move it into DECKS in decks.ts (keep its card
 // ids exactly as they are: saved progress is stored by id).
+//
+// The first batch of theme decks lives in this file. Later batches, built from
+// the Mexican Spanish word-list PDFs, live in their own files and are joined
+// into UPCOMING_DECKS at the bottom.
 
 import type { Deck } from "./decks";
+import { AVANZADO_DECKS } from "./decks-upcoming-avanzado";
+import { BASICO_DECKS } from "./decks-upcoming-basico";
+import { EXTRA_DECKS } from "./decks-upcoming-extra";
+import { TRABAJO_DECKS } from "./decks-upcoming-trabajo";
 
-export const UPCOMING_DECKS: Deck[] = [
+const FIRST_BATCH: Deck[] = [
   {
     slug: "mexico",
     title: "Hablar como en México",
@@ -3192,4 +3200,12 @@ export const UPCOMING_DECKS: Deck[] = [
       },
     ],
   },
+];
+
+export const UPCOMING_DECKS: Deck[] = [
+  ...FIRST_BATCH,
+  ...BASICO_DECKS,
+  ...EXTRA_DECKS,
+  ...AVANZADO_DECKS,
+  ...TRABAJO_DECKS,
 ];
