@@ -268,7 +268,7 @@ Lectura de palabras sueltas: sí. Comprensión lectora de textos: no. Comprensi�
 ### Precisión lingüística
 
 - Muestras revisadas a mano: los ejemplos son naturales y mayormente mexicanos, con notas de registro y variantes regionales. [O]
-- Errores sistemáticos encontrados: E5 (pronunciación) y E8 (españolismos en los mazos originales). [H]
+- Errores sistemáticos encontrados: E8 (españolismos en los mazos originales). E5 (pronunciación) ya se corrigió en el PR #5. [H]
 - Duplicados reales: solo 28 tarjetas repiten el texto en español de otra, casi todas a propósito (homógrafos como *café*, o el mazo de contraste España–México). [H]
 - No se revisaron una por una las 6,697 tarjetas. La revisión fue por muestreo y por patrones automáticos. [O]
 
