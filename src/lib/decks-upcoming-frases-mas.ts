@@ -5950,13 +5950,13 @@ export const MAS_FRASES_DECKS: Deck[] = [
       {
         id: "frases-avanzado-dinero-y-vivienda-antes-de-firmar-el-contrato-leelo-co",
         es: "Antes de firmar el contrato, léelo con calma.",
-        en: "Before you sign the lease, read it carefully.",
+        en: "Before you sign the contract, read it carefully.",
         say: "AHN-tehs deh feer-MAR ehl kohn-TRAH-toh LEH-eh-loh kohn KAHL-mah",
         kind: "sentence",
         note: "Antes de + infinitive; léelo is a tú command with the pronoun attached, so it needs an accent.",
         example: {
           es: "Antes de firmar el contrato, revísalo con calma.",
-          en: "Before you sign the lease, go over it carefully.",
+          en: "Before you sign the contract, go over it carefully.",
         },
       },
       {
