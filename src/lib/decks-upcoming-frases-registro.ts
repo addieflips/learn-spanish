@@ -17,7 +17,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-gracias-por-comunicarte-a-soporte-a-miembros-te",
         es: "Gracias por comunicarte a Soporte a Miembros, te atiende Laura. ¿Con quién hablo?",
         en: "Thank you for calling Member Support, this is Laura. Who am I speaking with?",
-        say: "GRAH-syahs pohr koh-moo-nee-KAR-teh ah soh-POHR-teh ah MYEHM-brohs teh ah-TYEHN-deh LOW-rah kohn kyehn AH-bloh",
+        say: "GRAH-syahs pohr koh-moo-nee-KAHR-teh ah soh-POHR-teh ah MYEHM-brohs teh ah-TYEHN-deh LOW-rah kohn kyehn AH-bloh",
         kind: "sentence · informal",
         note: "Tú form: comunicarse → comunicarte, le → te, ¿Con quién tengo el gusto? → ¿Con quién hablo? Use it with coworkers or members who already use tú with you.",
         example: {
@@ -29,7 +29,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-buenas-tardes-ana-en-que-te-puedo-ayudar-hoy",
         es: "Buenas tardes, Ana. ¿En qué te puedo ayudar hoy?",
         en: "Good afternoon, Ana. How can I help you today?",
-        say: "BWEH-nahs TAR-dehs AH-nah ehn keh teh PWEH-doh ah-yoo-DAR oy",
+        say: "BWEH-nahs TAHR-dehs AH-nah ehn keh teh PWEH-doh ah-yoo-DAHR oy",
         kind: "sentence · informal",
         note: "Tú form: señora Martínez → Ana, le → te, el día de hoy → hoy. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -53,7 +53,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-para-poder-ayudarte-me-podrias-dar-tu-numero-de",
         es: "Para poder ayudarte, ¿me podrías dar tu número de miembro?",
         en: "To help you, could you give me your member number?",
-        say: "PAH-rah poh-DEHR ah-yoo-DAR-teh meh poh-DREE-ahs dar too NOO-meh-roh deh MYEHM-broh",
+        say: "PAH-rah poh-DEHR ah-yoo-DAHR-teh meh poh-DREE-ahs dahr too NOO-meh-roh deh MYEHM-broh",
         kind: "sentence · informal",
         note: "Tú form: ayudarle → ayudarte, ¿me podría proporcionar su → ¿me podrías dar tu. Good for team chats and members who prefer tú.",
         example: {
@@ -65,7 +65,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-me-confirmas-tu-nombre-completo-y-tu-fecha-de-n",
         es: "¿Me confirmas tu nombre completo y tu fecha de nacimiento, por favor?",
         en: "Could you confirm your full name and date of birth, please?",
-        say: "meh kohn-FEER-mahs too NOHM-breh kohm-PLEH-toh ee too FEH-chah deh nah-see-MYEHN-toh pohr fah-VOHR",
+        say: "meh kohn-FEER-mahs too NOHM-breh kohm-PLEH-toh ee too FEH-chah deh nah-see-MYEHN-toh pohr fah-BOHR",
         kind: "sentence · informal",
         note: "Tú form: confirma → confirmas, su → tu (twice). Use it with coworkers or members who already use tú with you.",
         example: {
@@ -77,7 +77,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-por-tu-seguridad-necesito-verificar-algunos-dat",
         es: "Por tu seguridad, necesito verificar algunos datos.",
         en: "For your security, I need to verify some information.",
-        say: "pohr too seh-goo-ree-DAHD neh-seh-SEE-toh veh-ree-fee-KAR ahl-GOO-nohs DAH-tohs",
+        say: "pohr too seh-goo-ree-DAHD neh-seh-SEE-toh beh-ree-fee-KAHR ahl-GOO-nohs DAH-tohs",
         kind: "sentence · informal",
         note: "Tú form: Por su → Por tu. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -161,7 +161,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-me-podrias-dar-un-poco-mas-de-detalle",
         es: "¿Me podrías dar un poco más de detalle?",
         en: "Could you give me a little more detail?",
-        say: "meh poh-DREE-ahs dar oon POH-koh mahs deh deh-TAH-yeh",
+        say: "meh poh-DREE-ahs dahr oon POH-koh mahs deh deh-TAH-yeh",
         kind: "sentence · informal",
         note: "Tú form: podría → podrías. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -173,7 +173,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-1-si-entiendo-bien-tu-pedido-llego-incompleto-ver",
         es: "Si entiendo bien, tu pedido llegó incompleto, ¿verdad?",
         en: "If I understand correctly, your order arrived incomplete, right?",
-        say: "see ehn-TYEHN-doh byehn too peh-DEE-doh yeh-GOH een-kohm-PLEH-toh vehr-DAHD",
+        say: "see ehn-TYEHN-doh byehn too peh-DEE-doh yeh-GOH een-kohm-PLEH-toh behr-DAHD",
         kind: "sentence · informal",
         note: "Tú form: su pedido → tu pedido, ¿es correcto? → ¿verdad? Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -243,7 +243,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-tienes-toda-la-razon-en-estar-molesto",
         es: "Tienes toda la razón en estar molesto.",
         en: "You have every right to be upset.",
-        say: "TYEH-nehs TOH-dah lah rah-SOHN ehn ehs-TAR moh-LEHS-toh",
+        say: "TYEH-nehs TOH-dah lah rah-SOHN ehn ehs-TAHR moh-LEHS-toh",
         kind: "sentence · informal",
         note: "Tú form: Tiene → Tienes; say molesta to a woman. Use it when the caller is on tú terms with you.",
         example: {
@@ -255,7 +255,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-dejame-revisar-que-esta-pasando",
         es: "Déjame revisar qué está pasando.",
         en: "Let me check what's going on.",
-        say: "DEH-hah-meh reh-vee-SAR keh ehs-TAH pah-SAHN-doh",
+        say: "DEH-hah-meh reh-bee-SAHR keh ehs-TAH pah-SAHN-doh",
         kind: "sentence · informal",
         note: "Tú form: Permítame → Déjame. Good for team chats and members who prefer tú.",
         example: {
@@ -267,7 +267,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-te-puedo-poner-en-espera-un-par-de-minutos-mien",
         es: "¿Te puedo poner en espera un par de minutos mientras lo reviso?",
         en: "Can I put you on hold for a couple of minutes while I check?",
-        say: "teh PWEH-doh poh-NEHR ehn ehs-PEH-rah oon par deh mee-NOO-tohs MYEHN-trahs loh reh-VEE-soh",
+        say: "teh PWEH-doh poh-NEHR ehn ehs-PEH-rah oon pahr deh mee-NOO-tohs MYEHN-trahs loh reh-BEE-soh",
         kind: "sentence · informal",
         note: "Tú form: ¿Me permite ponerlo en espera → ¿Te puedo poner en espera. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -291,7 +291,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-voy-a-necesitar-unos-minutos-mas-esta-bien-si-t",
         es: "Voy a necesitar unos minutos más, ¿está bien si te dejo en espera?",
         en: "I'll need a few more minutes, is it OK if I keep you on hold?",
-        say: "voy ah neh-seh-see-TAR OO-nohs mee-NOO-tohs mahs ehs-TAH byehn see teh DEH-hoh ehn ehs-PEH-rah",
+        say: "boy ah neh-seh-see-TAHR OO-nohs mee-NOO-tohs mahs ehs-TAH byehn see teh DEH-hoh ehn ehs-PEH-rah",
         kind: "sentence · informal",
         note: "Tú form: lo dejo → te dejo. Use it when the caller is on tú terms with you.",
         example: {
@@ -303,7 +303,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-te-voy-a-transferir-con-el-area-de-comisiones-q",
         es: "Te voy a transferir con el área de comisiones, que es la que puede resolverlo.",
         en: "I'm going to transfer you to the commissions department, which can resolve this.",
-        say: "teh voy ah trahns-feh-REER kohn ehl AH-reh-ah deh koh-mee-SYOH-nehs keh ehs lah keh PWEH-deh reh-sohl-VEHR-loh",
+        say: "teh boy ah trahns-feh-REER kohn ehl AH-reh-ah deh koh-mee-SYOH-nehs keh ehs lah keh PWEH-deh reh-sohl-BEHR-loh",
         kind: "sentence · informal",
         note: "Tú form: Lo voy a transferir → Te voy a transferir. Good for team chats and members who prefer tú.",
         example: {
@@ -327,7 +327,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-mi-companero-ya-tiene-todos-los-detalles-no-vas",
         es: "Mi compañero ya tiene todos los detalles, no vas a tener que repetir la información.",
         en: "My colleague already has all the details, you won't have to repeat anything.",
-        say: "mee kohm-pah-NYEH-roh yah TYEH-neh TOH-dohs lohs deh-TAH-yehs noh vahs ah teh-NEHR keh reh-peh-TEER lah een-fohr-mah-SYOHN",
+        say: "mee kohm-pah-NYEH-roh yah TYEH-neh TOH-dohs lohs deh-TAH-yehs noh bahs ah teh-NEHR keh reh-peh-TEER lah een-fohr-mah-SYOHN",
         kind: "sentence · informal",
         note: "Tú form: no tendrá que → no vas a tener que. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -339,7 +339,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-ya-actualice-tu-direccion-de-envio",
         es: "Ya actualicé tu dirección de envío.",
         en: "I've updated your shipping address.",
-        say: "yah ahk-twah-lee-SEH too dee-rehk-SYOHN deh ehn-VEE-oh",
+        say: "yah ahk-twah-lee-SEH too dee-rehk-SYOHN deh ehn-BEE-oh",
         kind: "sentence · informal",
         note: "Tú form: su dirección → tu dirección. Use it when the caller is on tú terms with you.",
         example: {
@@ -351,7 +351,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-te-acabo-de-mandar-un-correo-para-restablecer-t",
         es: "Te acabo de mandar un correo para restablecer tu contraseña.",
         en: "I just sent you an email to reset your password.",
-        say: "teh ah-KAH-boh deh mahn-DAR oon koh-RREH-oh PAH-rah rehs-tah-bleh-SEHR too kohn-trah-SEH-nyah",
+        say: "teh ah-KAH-boh deh mahn-DAHR oon koh-RREH-oh PAH-rah rehs-tah-bleh-SEHR too kohn-trah-SEH-nyah",
         kind: "sentence · informal",
         note: "Tú form: Le acabo de enviar → Te acabo de mandar, su → tu. Good for team chats and members who prefer tú.",
         example: {
@@ -363,7 +363,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-revisa-tambien-tu-bandeja-de-correo-no-deseado",
         es: "Revisa también tu bandeja de correo no deseado.",
         en: "Also check your spam folder.",
-        say: "reh-VEE-sah tahm-BYEHN too bahn-DEH-hah deh koh-RREH-oh noh deh-seh-AH-doh",
+        say: "reh-BEE-sah tahm-BYEHN too bahn-DEH-hah deh koh-RREH-oh noh deh-seh-AH-doh",
         kind: "sentence · informal",
         note: "Tú form: Revise → Revisa, su bandeja → tu bandeja. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -375,7 +375,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-tu-cuenta-esta-activa-y-al-corriente",
         es: "Tu cuenta está activa y al corriente.",
         en: "Your account is active and up to date.",
-        say: "too KWEHN-tah ehs-TAH ahk-TEE-vah ee ahl koh-RRYEHN-teh",
+        say: "too KWEHN-tah ehs-TAH ahk-TEE-bah ee ahl koh-RRYEHN-teh",
         kind: "sentence · informal",
         note: "Tú form: Su cuenta → Tu cuenta. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -387,7 +387,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-veo-que-tu-cuenta-se-desactivo-por-falta-de-com",
         es: "Veo que tu cuenta se desactivó por falta de compras.",
         en: "I see your account was deactivated due to no purchases.",
-        say: "VEH-oh keh too KWEHN-tah seh deh-sahk-tee-VOH pohr FAHL-tah deh KOHM-prahs",
+        say: "BEH-oh keh too KWEHN-tah seh deh-sahk-tee-BOH pohr FAHL-tah deh KOHM-prahs",
         kind: "sentence · informal",
         note: "Tú form: su cuenta → tu cuenta. Use it when the caller is on tú terms with you.",
         example: {
@@ -423,7 +423,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-2-tu-patrocinador-aparece-en-la-seccion-mi-equipo",
         es: "Tu patrocinador aparece en la sección \"Mi equipo\" de tu oficina virtual.",
         en: "Your sponsor appears in the \"My Team\" section of your back office.",
-        say: "too pah-troh-see-nah-DOHR ah-pah-REH-seh ehn lah sehk-SYOHN mee eh-KEE-poh deh too oh-fee-SEE-nah veer-TWAHL",
+        say: "too pah-troh-see-nah-DOHR ah-pah-REH-seh ehn lah sehk-SYOHN mee eh-KEE-poh deh too oh-fee-SEE-nah beer-TWAHL",
         kind: "sentence · informal",
         note: "Tú form: Su patrocinador → Tu patrocinador, su oficina → tu oficina. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -445,7 +445,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-voy-a-enviar-tu-solicitud-de-excepcion-al-comit",
         es: "Voy a enviar tu solicitud de excepción al comité de cumplimiento.",
         en: "I'll send your exception request to the compliance committee.",
-        say: "voy ah ehn-VYAHR too soh-lee-see-TOOD deh ehks-sehp-SYOHN ahl koh-mee-TEH deh koom-plee-MYEHN-toh",
+        say: "boy ah ehn-BYAHR too soh-lee-see-TOOD deh ehks-sehp-SYOHN ahl koh-mee-TEH deh koom-plee-MYEHN-toh",
         kind: "sentence · informal",
         note: "Tú form: su solicitud → tu solicitud. Use it when the caller is on tú terms with you.",
         example: {
@@ -457,7 +457,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-te-avisaremos-por-correo-en-cuanto-tengamos-una",
         es: "Te avisaremos por correo en cuanto tengamos una respuesta.",
         en: "We'll let you know by email as soon as we have an answer.",
-        say: "teh ah-vee-sah-REH-mohs pohr koh-RREH-oh ehn KWAHN-toh tehn-GAH-mohs OO-nah rehs-PWEHS-tah",
+        say: "teh ah-bee-sah-REH-mohs pohr koh-RREH-oh ehn KWAHN-toh tehn-GAH-mohs OO-nah rehs-PWEHS-tah",
         kind: "sentence · informal",
         note: "Tú form: Le avisaremos → Te avisaremos. Good for team chats and members who prefer tú.",
         example: {
@@ -469,7 +469,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-tu-nueva-inscrita-ya-aparece-en-tu-linea-descen",
         es: "Tu nueva inscrita ya aparece en tu línea descendente.",
         en: "Your new enrollee now appears in your downline.",
-        say: "too NWEH-vah eens-KREE-tah yah ah-pah-REH-seh ehn too LEE-neh-ah dehs-sehn-DEHN-teh",
+        say: "too NWEH-bah eens-KREE-tah yah ah-pah-REH-seh ehn too LEE-neh-ah dehs-sehn-DEHN-teh",
         kind: "sentence · informal",
         note: "Tú form: Su → Tu, su línea → tu línea. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -481,7 +481,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-este-mes-llevas-85-puntos-de-volumen-personal-t",
         es: "Este mes llevas 85 puntos de volumen personal; te faltan 15 para calificar.",
         en: "This month you have 85 personal volume points; you need 15 more to qualify.",
-        say: "EHS-teh mehs YEH-vahs 85 POON-tohs deh voh-LOO-mehn pehr-soh-NAHL teh FAHL-tahn 15 PAH-rah kah-lee-fee-KAR",
+        say: "EHS-teh mehs YEH-bahs oh-CHEHN-tah ee SEEN-koh POON-tohs deh boh-LOO-mehn pehr-soh-NAHL teh FAHL-tahn KEEN-seh PAH-rah kah-lee-fee-KAHR",
         kind: "sentence · informal",
         note: "Tú form: lleva → llevas, le faltan → te faltan. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -493,7 +493,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-veo-que-tu-rango-pagado-fue-menor-a-tu-rango-al",
         es: "Veo que tu rango pagado fue menor a tu rango alcanzado.",
         en: "I see your paid rank was lower than your achieved rank.",
-        say: "VEH-oh keh too RAHN-goh pah-GAH-doh fweh meh-NOHR ah too RAHN-goh ahl-kahn-SAH-doh",
+        say: "BEH-oh keh too RAHN-goh pah-GAH-doh fweh meh-NOHR ah too RAHN-goh ahl-kahn-SAH-doh",
         kind: "sentence · informal",
         note: "Tú form: su rango → tu rango (twice). Use it when the caller is on tú terms with you.",
         example: {
@@ -505,7 +505,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-eso-paso-porque-una-de-tus-piernas-no-cumplio-c",
         es: "Eso pasó porque una de tus piernas no cumplió con el volumen requerido.",
         en: "That happened because one of your legs didn't meet the required volume.",
-        say: "EH-soh pah-SOH POHR-keh OO-nah deh toos PYEHR-nahs noh koom-PLYOH kohn ehl voh-LOO-mehn reh-keh-REE-doh",
+        say: "EH-soh pah-SOH POHR-keh OO-nah deh toos PYEHR-nahs noh koom-PLYOH kohn ehl boh-LOO-mehn reh-keh-REE-doh",
         kind: "sentence · informal",
         note: "Tú form: sus piernas → tus piernas. Good for team chats and members who prefer tú.",
         example: {
@@ -517,7 +517,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-te-voy-a-mandar-el-desglose-de-tus-comisiones-p",
         es: "Te voy a mandar el desglose de tus comisiones para que lo revises con calma.",
         en: "I'll send you the breakdown of your commissions so you can go over it calmly.",
-        say: "teh voy ah mahn-DAR ehl dehs-GLOH-seh deh toos koh-mee-SYOH-nehs PAH-rah keh loh reh-VEE-sehs kohn KAHL-mah",
+        say: "teh boy ah mahn-DAHR ehl dehs-GLOH-seh deh toos koh-mee-SYOH-nehs PAH-rah keh loh reh-BEE-sehs kohn KAHL-mah",
         kind: "sentence · informal",
         note: "Tú form: Le → Te, sus → tus, lo revise → lo revises. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -541,7 +541,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-te-gustaria-que-te-explique-como-calcular-tu-vo",
         es: "¿Te gustaría que te explique cómo calcular tu volumen de grupo?",
         en: "Would you like me to explain how to calculate your group volume?",
-        say: "teh goos-tah-REE-ah keh teh ehks-PLEE-keh KOH-moh kahl-koo-LAR too voh-LOO-mehn deh GROO-poh",
+        say: "teh goos-tah-REE-ah keh teh ehks-PLEE-keh KOH-moh kahl-koo-LAHR too boh-LOO-mehn deh GROO-poh",
         kind: "sentence · informal",
         note: "Tú form: Le gustaría que le → Te gustaría que te, su → tu. Use it when the caller is on tú terms with you.",
         example: {
@@ -565,7 +565,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-te-comparto-el-numero-de-guia-para-que-puedas-r",
         es: "Te comparto el número de guía para que puedas rastrearlo.",
         en: "Here's the tracking number so you can track it.",
-        say: "teh kohm-PAR-toh ehl NOO-meh-roh deh GEE-ah PAH-rah keh PWEH-dahs rahs-treh-AR-loh",
+        say: "teh kohm-PAHR-toh ehl NOO-meh-roh deh GEE-ah PAH-rah keh PWEH-dahs rahs-treh-AHR-loh",
         kind: "sentence · informal",
         note: "Tú form: Le comparto → Te comparto, pueda → puedas. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -589,7 +589,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-me-podrias-mandar-una-foto-del-producto-y-de-la",
         es: "¿Me podrías mandar una foto del producto y de la caja?",
         en: "Could you send me a photo of the product and the box?",
-        say: "meh poh-DREE-ahs mahn-DAR OO-nah FOH-toh dehl proh-DOOK-toh ee deh lah KAH-hah",
+        say: "meh poh-DREE-ahs mahn-DAHR OO-nah FOH-toh dehl proh-DOOK-toh ee deh lah KAH-hah",
         kind: "sentence · informal",
         note: "Tú form: ¿Me podría enviar → ¿Me podrías mandar. Use it when the caller is on tú terms with you.",
         example: {
@@ -601,7 +601,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-te-vamos-a-reenviar-el-producto-sin-costo",
         es: "Te vamos a reenviar el producto sin costo.",
         en: "We'll resend the product at no cost.",
-        say: "teh VAH-mohs ah reh-ehn-VYAHR ehl proh-DOOK-toh seen KOHS-toh",
+        say: "teh BAH-mohs ah reh-ehn-BYAHR ehl proh-DOOK-toh seen KOHS-toh",
         kind: "sentence · informal",
         note: "Tú form: Le vamos → Te vamos. Good for team chats and members who prefer tú.",
         example: {
@@ -613,7 +613,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-no-es-necesario-que-devuelvas-el-producto-danad",
         es: "No es necesario que devuelvas el producto dañado.",
         en: "There's no need to return the damaged product.",
-        say: "noh ehs neh-seh-SAH-ryoh keh deh-VWEHL-vahs ehl proh-DOOK-toh dah-NYAH-doh",
+        say: "noh ehs neh-seh-SAH-ryoh keh deh-BWEHL-bahs ehl proh-DOOK-toh dah-NYAH-doh",
         kind: "sentence · informal",
         note: "Tú form: devuelva → devuelvas. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -625,7 +625,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-para-devoluciones-tienes-30-dias-a-partir-de-la",
         es: "Para devoluciones, tienes 30 días a partir de la fecha de entrega.",
         en: "For returns, you have 30 days from the delivery date.",
-        say: "PAH-rah deh-voh-loo-SYOH-nehs TYEH-nehs 30 DEE-ahs ah par-TEER deh lah FEH-chah deh ehn-TREH-gah",
+        say: "PAH-rah deh-boh-loo-SYOH-nehs TYEH-nehs TRAYN-tah DEE-ahs ah pahr-TEER deh lah FEH-chah deh ehn-TREH-gah",
         kind: "sentence · informal",
         note: "Tú form: tiene → tienes. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -637,7 +637,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-3-el-reembolso-se-vera-reflejado-en-tu-tarjeta-en",
         es: "El reembolso se verá reflejado en tu tarjeta en cinco a diez días hábiles.",
         en: "The refund will appear on your card in five to ten business days.",
-        say: "ehl reh-ehm-BOHL-soh seh veh-RAH reh-fleh-HAH-doh ehn too tar-HEH-tah ehn SEEN-koh ah dyehs DEE-ahs AH-bee-lehs",
+        say: "ehl reh-ehm-BOHL-soh seh beh-RAH reh-fleh-HAH-doh ehn too tahr-HEH-tah ehn SEEN-koh ah dyehs DEE-ahs AH-bee-lehs",
         kind: "sentence · informal",
         note: "Tú form: su tarjeta → tu tarjeta. Use it when the caller is on tú terms with you.",
         example: {
@@ -659,7 +659,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-tu-pedido-de-lealtad-se-procesara-el-dia-10-de",
         es: "Tu pedido de lealtad se procesará el día 10 de cada mes.",
         en: "Your loyalty order will process on the 10th of each month.",
-        say: "too peh-DEE-doh deh leh-ahl-TAHD seh proh-seh-sah-RAH ehl DEE-ah 10 deh KAH-dah mehs",
+        say: "too peh-DEE-doh deh leh-ahl-TAHD seh proh-seh-sah-RAH ehl DEE-ah dyehs deh KAH-dah mehs",
         kind: "sentence · informal",
         note: "Tú form: Su pedido → Tu pedido. Good for team chats and members who prefer tú.",
         example: {
@@ -683,7 +683,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-ese-producto-esta-agotado-por-el-momento-te-sug",
         es: "Ese producto está agotado por el momento; te sugiero esta alternativa.",
         en: "That product is out of stock right now; I suggest this alternative.",
-        say: "EH-seh proh-DOOK-toh ehs-TAH ah-goh-TAH-doh pohr ehl moh-MEHN-toh teh soo-HYEH-roh EHS-tah ahl-tehr-nah-TEE-vah",
+        say: "EH-seh proh-DOOK-toh ehs-TAH ah-goh-TAH-doh pohr ehl moh-MEHN-toh teh soo-HYEH-roh EHS-tah ahl-tehr-nah-TEE-bah",
         kind: "sentence · informal",
         note: "Tú form: le sugiero → te sugiero. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -743,7 +743,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-si-cambia-la-politica-con-gusto-te-aviso",
         es: "Si cambia la política, con gusto te aviso.",
         en: "If the policy changes, I'll gladly let you know.",
-        say: "see KAHM-byah lah poh-LEE-tee-kah kohn GOOS-toh teh ah-VEE-soh",
+        say: "see KAHM-byah lah poh-LEE-tee-kah kohn GOOS-toh teh ah-BEE-soh",
         kind: "sentence · informal",
         note: "Tú form: le aviso → te aviso. Use it when the caller is on tú terms with you.",
         example: {
@@ -779,7 +779,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-entiendo-tu-frustracion-y-voy-a-hacer-todo-lo-p",
         es: "Entiendo tu frustración y voy a hacer todo lo posible por ayudarte.",
         en: "I understand your frustration, and I'll do everything I can to help.",
-        say: "ehn-TYEHN-doh too froos-trah-SYOHN ee voy ah ah-SEHR TOH-doh loh poh-SEE-bleh pohr ah-yoo-DAR-teh",
+        say: "ehn-TYEHN-doh too froos-trah-SYOHN ee boy ah ah-SEHR TOH-doh loh poh-SEE-bleh pohr ah-yoo-DAHR-teh",
         kind: "sentence · informal",
         note: "Tú form: su frustración → tu frustración, ayudarle → ayudarte. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -791,7 +791,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-te-pido-de-favor-que-me-dejes-terminar-de-revis",
         es: "Te pido de favor que me dejes terminar de revisar.",
         en: "I kindly ask you to let me finish checking.",
-        say: "teh PEE-doh deh fah-VOHR keh meh DEH-hehs tehr-mee-NAR deh reh-vee-SAR",
+        say: "teh PEE-doh deh fah-BOHR keh meh DEH-hehs tehr-mee-NAHR deh reh-bee-SAHR",
         kind: "sentence · informal",
         note: "Tú form: Le pido → Te pido, me permita → me dejes. Use it when the caller is on tú terms with you.",
         example: {
@@ -803,7 +803,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-si-lo-prefieres-puedo-pedirle-a-mi-supervisora",
         es: "Si lo prefieres, puedo pedirle a mi supervisora que te llame.",
         en: "If you prefer, I can ask my supervisor to call you.",
-        say: "see loh preh-FYEH-rehs PWEH-doh peh-DEER-leh ah mee soo-pehr-vee-SOH-rah keh teh YAH-meh",
+        say: "see loh preh-FYEH-rehs PWEH-doh peh-DEER-leh ah mee soo-pehr-bee-SOH-rah keh teh YAH-meh",
         kind: "sentence · informal",
         note: "Tú form: prefiere → prefieres, le llame → te llame. Good for team chats and members who prefer tú.",
         example: {
@@ -815,7 +815,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-voy-a-dar-seguimiento-personalmente-a-tu-caso",
         es: "Voy a dar seguimiento personalmente a tu caso.",
         en: "I'll personally follow up on your case.",
-        say: "voy ah dar seh-gee-MYEHN-toh pehr-soh-nahl-MEHN-teh ah too KAH-soh",
+        say: "boy ah dahr seh-gee-MYEHN-toh pehr-soh-nahl-MEHN-teh ah too KAH-soh",
         kind: "sentence · informal",
         note: "Tú form: su caso → tu caso. Use it with coworkers or members who already use tú with you.",
         example: {
@@ -827,7 +827,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-te-llamo-el-jueves-para-confirmar-que-todo-qued",
         es: "Te llamo el jueves para confirmar que todo quedó resuelto.",
         en: "I'll call you Thursday to confirm everything is resolved.",
-        say: "teh YAH-moh ehl HWEH-vehs PAH-rah kohn-feer-MAR keh TOH-doh keh-DOH reh-SWEHL-toh",
+        say: "teh YAH-moh ehl HWEH-behs PAH-rah kohn-feer-MAHR keh TOH-doh keh-DOH reh-SWEHL-toh",
         kind: "sentence · informal",
         note: "Tú form: Le llamo → Te llamo. Fine for younger members or anyone who speaks to you as tú.",
         example: {
@@ -839,7 +839,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-te-recomiendo-diluirlo-con-un-aceite-portador-a",
         es: "Te recomiendo diluirlo con un aceite portador antes de aplicarlo en la piel.",
         en: "I recommend diluting it with a carrier oil before applying it to the skin.",
-        say: "teh reh-koh-MYEHN-doh dee-LWEER-loh kohn oon ah-SAY-teh pohr-tah-DOHR AHN-tehs deh ah-plee-KAR-loh ehn lah pyehl",
+        say: "teh reh-koh-MYEHN-doh dee-LWEER-loh kohn oon ah-SAY-teh pohr-tah-DOHR AHN-tehs deh ah-plee-KAHR-loh ehn lah pyehl",
         kind: "sentence · informal",
         note: "Tú form: Le recomiendo → Te recomiendo. Use it when the caller is on tú terms with you.",
         example: {
@@ -851,7 +851,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-4-no-podemos-dar-recomendaciones-medicas-te-sugie",
         es: "No podemos dar recomendaciones médicas; te sugiero consultarlo con tu doctor.",
         en: "We can't give medical advice; I suggest you check with your doctor.",
-        say: "noh poh-DEH-mohs dar reh-koh-mehn-dah-SYOH-nehs MEH-dee-kahs teh soo-HYEH-roh kohn-sool-TAR-loh kohn too dohk-TOHR",
+        say: "noh poh-DEH-mohs dahr reh-koh-mehn-dah-SYOH-nehs MEH-dee-kahs teh soo-HYEH-roh kohn-sool-TAHR-loh kohn too dohk-TOHR",
         kind: "sentence · informal",
         note: "Tú form: le sugiero → te sugiero, su doctor → tu doctor. Good for team chats and members who prefer tú.",
         example: {
@@ -873,7 +873,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-te-puedo-mandar-la-ficha-de-seguridad-del-produ",
         es: "Te puedo mandar la ficha de seguridad del producto.",
         en: "I can send you the product's safety sheet.",
-        say: "teh PWEH-doh mahn-DAR lah FEE-chah deh seh-goo-ree-DAHD dehl proh-DOOK-toh",
+        say: "teh PWEH-doh mahn-DAHR lah FEE-chah deh seh-goo-ree-DAHD dehl proh-DOOK-toh",
         kind: "sentence · informal",
         note: "Tú form: le → te, and enviar → mandar, the everyday verb. Use it with members or coworkers who use tú with you.",
         example: {
@@ -885,7 +885,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-ese-producto-es-fotosensible-asi-que-evita-el-s",
         es: "Ese producto es fotosensible, así que evita el sol después de aplicarlo.",
         en: "That product is photosensitive, so avoid the sun after applying it.",
-        say: "EH-seh proh-DOOK-toh ehs foh-toh-sehn-SEE-bleh ah-SEE keh eh-VEE-tah ehl sohl dehs-PWEHS deh ah-plee-KAR-loh",
+        say: "EH-seh proh-DOOK-toh ehs foh-toh-sehn-SEE-bleh ah-SEE keh eh-BEE-tah ehl sohl dehs-PWEHS deh ah-plee-KAHR-loh",
         kind: "sentence · informal",
         note: "Tú form: evite → evita, the tú command. Use it with members or coworkers who use tú with you.",
         example: {
@@ -897,7 +897,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-para-resumir-hoy-actualizamos-tu-direccion-y-re",
         es: "Para resumir, hoy actualizamos tu dirección y reenviamos tu pedido.",
         en: "To summarize, today we updated your address and resent your order.",
-        say: "PAH-rah reh-soo-MEER oy ahk-twah-lee-SAH-mohs too dee-rehk-SYOHN ee reh-ehn-VYAH-mohs too peh-DEE-doh",
+        say: "PAH-rah reh-soo-MEER oy ahk-twah-lee-SAH-mohs too dee-rehk-SYOHN ee reh-ehn-BYAH-mohs too peh-DEE-doh",
         kind: "sentence · informal",
         note: "Tú form: su dirección → tu dirección, su pedido → tu pedido. Use it with members or coworkers who use tú with you.",
         example: {
@@ -909,7 +909,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-tu-numero-de-caso-es-el-48217-por-si-necesitas",
         es: "Tu número de caso es el 48217, por si necesitas comunicarte de nuevo.",
         en: "Your case number is 48217 in case you need to contact us again.",
-        say: "too NOO-meh-roh deh KAH-soh ehs ehl 48217 pohr see neh-seh-SEE-tahs koh-moo-nee-KAR-teh deh NWEH-voh",
+        say: "too NOO-meh-roh deh KAH-soh ehs ehl kwah-REHN-tah ee OH-choh meel dohs-SYEHN-tohs dyeh-see-SYEH-teh pohr see neh-seh-SEE-tahs koh-moo-nee-KAHR-teh deh NWEH-boh",
         kind: "sentence · informal",
         note: "Tú form: su → tu, necesita → necesitas, comunicarse → comunicarte. Use it with members or coworkers who use tú with you.",
         example: {
@@ -921,7 +921,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-hay-alguna-otra-cuenta-o-pedido-que-quieras-que",
         es: "¿Hay alguna otra cuenta o pedido que quieras que revise?",
         en: "Is there any other account or order you'd like me to check?",
-        say: "eye ahl-GOO-nah OH-trah KWEHN-tah oh peh-DEE-doh keh KYEH-rahs keh reh-VEE-seh",
+        say: "eye ahl-GOO-nah OH-trah KWEHN-tah oh peh-DEE-doh keh KYEH-rahs keh reh-BEE-seh",
         kind: "sentence · informal",
         note: "Tú form: quiera → quieras; quiero que still takes the subjunctive. Use it with members or coworkers who use tú with you.",
         example: {
@@ -945,7 +945,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-que-tengas-una-excelente-tarde",
         es: "Que tengas una excelente tarde.",
         en: "Have an excellent afternoon.",
-        say: "keh TEHN-gahs OO-nah ehks-seh-LEHN-teh TAR-deh",
+        say: "keh TEHN-gahs OO-nah ehks-seh-LEHN-teh TAHR-deh",
         kind: "sentence · informal",
         note: "Tú form: tenga → tengas, after the wish que. Use it with members or coworkers who use tú with you.",
         example: {
@@ -957,7 +957,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-al-terminar-la-llamada-vas-a-recibir-una-breve",
         es: "Al terminar la llamada vas a recibir una breve encuesta; tu opinión es muy valiosa.",
         en: "After the call you're going to get a short survey; your feedback is very valuable.",
-        say: "ahl tehr-mee-NAR lah yah-MAH-dah vahs ah reh-see-BEER OO-nah BREH-veh ehn-KWEHS-tah too oh-pee-NYOHN ehs mooy vah-LYOH-sah",
+        say: "ahl tehr-mee-NAHR lah yah-MAH-dah bahs ah reh-see-BEER OO-nah BREH-beh ehn-KWEHS-tah too oh-pee-NYOHN ehs mooy bah-LYOH-sah",
         kind: "sentence · informal",
         note: "Tú form: recibirá → vas a recibir (ir a, more conversational), su → tu. Use it with members or coworkers who use tú with you.",
         example: {
@@ -981,7 +981,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-te-escribo-para-darle-seguimiento-a-tu-solicitu",
         es: "Te escribo para darle seguimiento a tu solicitud del lunes.",
         en: "I'm writing to follow up on your request from Monday.",
-        say: "teh ehs-KREE-boh PAH-rah DAR-leh seh-gee-MYEHN-toh ah too soh-lee-see-TOOD dehl LOO-nehs",
+        say: "teh ehs-KREE-boh PAH-rah DAHR-leh seh-gee-MYEHN-toh ah too soh-lee-see-TOOD dehl LOO-nehs",
         kind: "sentence · informal",
         note: "Tú form: Le → Te, su → tu, del día lunes → del lunes. Darle in darle seguimiento stays. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1029,7 +1029,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-lamentamos-informarte-que-tu-solicitud-no-proce",
         es: "Lamentamos informarte que tu solicitud no procede.",
         en: "We regret to inform you that your request cannot be approved.",
-        say: "lah-mehn-TAH-mohs een-fohr-MAR-teh keh too soh-lee-see-TOOD noh proh-SEH-deh",
+        say: "lah-mehn-TAH-mohs een-fohr-MAHR-teh keh too soh-lee-see-TOOD noh proh-SEH-deh",
         kind: "sentence · informal",
         note: "Tú form: informarle → informarte, su → tu. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1041,7 +1041,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-gracias-por-tu-paciencia-mientras-revisamos-tu",
         es: "Gracias por tu paciencia mientras revisamos tu caso.",
         en: "Thank you for your patience while we review your case.",
-        say: "GRAH-syahs pohr too pah-SYEHN-syah MYEHN-trahs reh-vee-SAH-mohs too KAH-soh",
+        say: "GRAH-syahs pohr too pah-SYEHN-syah MYEHN-trahs reh-bee-SAH-mohs too KAH-soh",
         kind: "sentence · informal",
         note: "Tú form: su paciencia → tu paciencia, su caso → tu caso. Use it in team chats or with members who use tú.",
         example: {
@@ -1053,7 +1053,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-5-sigues-ahi-si-no-recibo-respuesta-en-cinco-minu",
         es: "¿Sigues ahí? Si no recibo respuesta en cinco minutos, voy a cerrar el chat.",
         en: "Are you still there? If I don't hear back in five minutes, I'm going to close the chat.",
-        say: "SEE-gehs ah-EE see noh reh-SEE-boh rehs-PWEHS-tah ehn SEEN-koh mee-NOO-tohs voy ah seh-RRAR ehl chaht",
+        say: "SEE-gehs ah-EE see noh reh-SEE-boh rehs-PWEHS-tah ehn SEEN-koh mee-NOO-tohs boy ah seh-RRAHR ehl chaht",
         kind: "sentence · informal",
         note: "Tú form: ¿Sigue en línea? → ¿Sigues ahí?, cerraré → voy a cerrar (more conversational). Use it in team chats or with members who use tú.",
         example: {
@@ -1087,7 +1087,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-me-podrias-explicar-como-funcionan-las-prestaci",
         es: "¿Me podrías explicar cómo funcionan las prestaciones?",
         en: "Could you explain how the benefits work?",
-        say: "meh poh-DREE-ahs ehks-plee-KAR KOH-moh foon-SYOH-nahn lahs prehs-tah-SYOH-nehs",
+        say: "meh poh-DREE-ahs ehks-plee-KAHR KOH-moh foon-SYOH-nahn lahs prehs-tah-SYOH-nehs",
         kind: "sentence · informal",
         note: "Tú form: podría → podrías. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1135,7 +1135,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-este-paquete-te-conviene-porque-ahorras-un-25",
         es: "Este paquete te conviene porque ahorras un 25 %.",
         en: "This package is a good fit because you save 25%.",
-        say: "EHS-teh pah-KEH-teh teh kohn-VYEH-neh POHR-keh ah-OH-rrahs oon 25 %",
+        say: "EHS-teh pah-KEH-teh teh kohn-BYEH-neh POHR-keh ah-OH-rrahs oon bayn-tee-SEEN-koh pohr SYEHN-toh",
         kind: "sentence · informal",
         note: "Tú form: le conviene → te conviene, ahorra → ahorras. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1147,7 +1147,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-si-te-inscribes-hoy-el-kit-de-inicio-incluye-el",
         es: "Si te inscribes hoy, el kit de inicio incluye el envío gratis.",
         en: "If you enroll today, the starter kit includes free shipping.",
-        say: "see teh eens-KREE-behs oy ehl keet deh ee-NEE-syoh een-KLOO-yeh ehl ehn-VEE-oh GRAH-tees",
+        say: "see teh eens-KREE-behs oy ehl keet deh ee-NEE-syoh een-KLOO-yeh ehl ehn-BEE-oh GRAH-tees",
         kind: "sentence · informal",
         note: "Tú form: se inscribe → te inscribes. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1159,7 +1159,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-entiendo-que-el-precio-es-un-factor-veamos-que",
         es: "Entiendo que el precio es un factor; veamos qué opciones tienes.",
         en: "I understand price is a factor; let's see what options you have.",
-        say: "ehn-TYEHN-doh keh ehl PREH-syoh ehs oon fahk-TOHR veh-AH-mohs keh ohp-SYOH-nehs TYEH-nehs",
+        say: "ehn-TYEHN-doh keh ehl PREH-syoh ehs oon fahk-TOHR beh-AH-mohs keh ohp-SYOH-nehs TYEH-nehs",
         kind: "sentence · informal",
         note: "Tú form: tiene → tienes. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1183,7 +1183,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-que-tendria-que-pasar-para-que-esto-te-funcione",
         es: "¿Qué tendría que pasar para que esto te funcione?",
         en: "What would have to happen for this to work for you?",
-        say: "keh tehn-DREE-ah keh pah-SAR PAH-rah keh EHS-toh teh foon-SYOH-neh",
+        say: "keh tehn-DREE-ah keh pah-SAHR PAH-rah keh EHS-toh teh foon-SYOH-neh",
         kind: "sentence · informal",
         note: "Tú form: le funcione → te funcione. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1195,7 +1195,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-te-pedimos-que-quites-la-publicacion-en-un-plaz",
         es: "Te pedimos que quites la publicación en un plazo de 48 horas.",
         en: "We ask that you take down the post within 48 hours.",
-        say: "teh peh-DEE-mohs keh KEE-tehs lah poo-blee-kah-SYOHN ehn oon PLAH-soh deh 48 OH-rahs",
+        say: "teh peh-DEE-mohs keh KEE-tehs lah poo-blee-kah-SYOHN ehn oon PLAH-soh deh kwah-REHN-tah ee OH-choh OH-rahs",
         kind: "sentence · informal",
         note: "Tú form: Le → Te, retire → quites (the everyday verb), still subjunctive. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1207,7 +1207,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-con-gusto-te-comparto-el-reglamento-para-que-lo",
         es: "Con gusto te comparto el reglamento para que lo tengas a la mano.",
         en: "I'm happy to share the policies so you have them on hand.",
-        say: "kohn GOOS-toh teh kohm-PAR-toh ehl reh-glah-MEHN-toh PAH-rah keh loh TEHN-gahs ah lah MAH-noh",
+        say: "kohn GOOS-toh teh kohm-PAHR-toh ehl reh-glah-MEHN-toh PAH-rah keh loh TEHN-gahs ah lah MAH-noh",
         kind: "sentence · informal",
         note: "Tú form: le comparto → te comparto, tenga → tengas. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1219,7 +1219,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-te-repito-el-numero-para-confirmar-cuatro-ocho",
         es: "Te repito el número para confirmar: cuatro, ocho, dos, uno, siete.",
         en: "Let me repeat the number to confirm: four, eight, two, one, seven.",
-        say: "teh reh-PEE-toh ehl NOO-meh-roh PAH-rah kohn-feer-MAR KWAH-troh OH-choh dohs OO-noh SYEH-teh",
+        say: "teh reh-PEE-toh ehl NOO-meh-roh PAH-rah kohn-feer-MAHR KWAH-troh OH-choh dohs OO-noh SYEH-teh",
         kind: "sentence · informal",
         note: "Tú form: Le repito → Te repito. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1231,7 +1231,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-me-lo-podrias-deletrear-por-favor",
         es: "¿Me lo podrías deletrear, por favor?",
         en: "Could you spell it for me, please?",
-        say: "meh loh poh-DREE-ahs deh-leh-treh-AR pohr fah-VOHR",
+        say: "meh loh poh-DREE-ahs deh-leh-treh-AHR pohr fah-BOHR",
         kind: "sentence · informal",
         note: "Tú form: podría → podrías. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1243,7 +1243,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-te-marco-en-horario-del-centro-te-parece-a-las",
         es: "Te marco en horario del centro, ¿te parece a las once?",
         en: "I'll call you on Central Time; does eleven work?",
-        say: "teh MAR-koh ehn oh-RAH-ryoh dehl SEHN-troh teh pah-REH-seh ah lahs OHN-seh",
+        say: "teh MAHR-koh ehn oh-RAH-ryoh dehl SEHN-troh teh pah-REH-seh ah lahs OHN-seh",
         kind: "sentence · informal",
         note: "Tú form: Le marco → Te marco, ¿le parece? → ¿te parece? Use it with members or coworkers who use tú with you.",
         example: {
@@ -1255,7 +1255,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-hola-buenas-tardes-te-llama-laura-de-soporte-a",
         es: "Hola, buenas tardes, te llama Laura de Soporte a Miembros.",
         en: "Hello, good afternoon, this is Laura from Member Support.",
-        say: "OH-lah BWEH-nahs TAR-dehs teh YAH-mah LOW-rah deh soh-POHR-teh ah MYEHM-brohs",
+        say: "OH-lah BWEH-nahs TAHR-dehs teh YAH-mah LOW-rah deh soh-POHR-teh ah MYEHM-brohs",
         kind: "sentence · informal",
         note: "Tú form: le llama → te llama. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1267,7 +1267,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-te-llamo-para-darle-seguimiento-a-tu-caso-numer",
         es: "Te llamo para darle seguimiento a tu caso número 48217.",
         en: "I'm calling to follow up on your case number 48217.",
-        say: "teh YAH-moh PAH-rah DAR-leh seh-gee-MYEHN-toh ah too KAH-soh NOO-meh-roh 48217",
+        say: "teh YAH-moh PAH-rah DAHR-leh seh-gee-MYEHN-toh ah too KAH-soh NOO-meh-roh kwah-REHN-tah ee OH-choh meel dohs-SYEHN-tohs dyeh-see-SYEH-teh",
         kind: "sentence · informal",
         note: "Tú form: Le → Te, su caso → tu caso. Darle in darle seguimiento stays. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1279,7 +1279,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-6-por-favor-devuelveme-la-llamada-al-55-1234-5678",
         es: "Por favor, devuélveme la llamada al 55 1234 5678.",
         en: "Please call me back at 55 1234 5678.",
-        say: "pohr fah-VOHR deh-VWEHL-veh-meh lah yah-MAH-dah ahl 55 1234 5678",
+        say: "pohr fah-BOHR deh-BWEHL-beh-meh lah yah-MAH-dah ahl seen-KWEHN-tah ee SEEN-koh, DOH-seh, TRAYN-tah ee KWAH-troh, seen-KWEHN-tah ee SAYS, seh-TEHN-tah ee OH-choh",
         kind: "sentence · informal",
         note: "Tú form: devuélvame → devuélveme, the tú command. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1301,7 +1301,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-si-prefieres-puedes-responder-al-correo-que-te",
         es: "Si prefieres, puedes responder al correo que te acabo de mandar.",
         en: "If you prefer, you can reply to the email I just sent you.",
-        say: "see preh-FYEH-rehs PWEH-dehs rehs-pohn-DEHR ahl koh-RREH-oh keh teh ah-KAH-boh deh mahn-DAR",
+        say: "see preh-FYEH-rehs PWEH-dehs rehs-pohn-DEHR ahl koh-RREH-oh keh teh ah-KAH-boh deh mahn-DAHR",
         kind: "sentence · informal",
         note: "Tú form: prefiere → prefieres, puede → puedes, le → te, enviar → mandar. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1313,7 +1313,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-te-vuelvo-a-intentar-manana-en-la-manana",
         es: "Te vuelvo a intentar mañana en la mañana.",
         en: "I'll try you again tomorrow morning.",
-        say: "teh VWEHL-voh ah een-tehn-TAR mah-NYAH-nah ehn lah mah-NYAH-nah",
+        say: "teh BWEHL-boh ah een-tehn-TAHR mah-NYAH-nah ehn lah mah-NYAH-nah",
         kind: "sentence · informal",
         note: "Tú form: Le → Te, and por la mañana → en la mañana, the everyday Mexican way. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1325,7 +1325,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-primero-cierra-la-sesion-y-vuelve-a-entrar",
         es: "Primero, cierra la sesión y vuelve a entrar.",
         en: "First, log out and log back in.",
-        say: "pree-MEH-roh SYEH-rrah lah seh-SYOHN ee VWEHL-veh ah ehn-TRAR",
+        say: "pree-MEH-roh SYEH-rrah lah seh-SYOHN ee BWEHL-beh ah ehn-TRAHR",
         kind: "sentence · informal",
         note: "Tú form: cierre → cierra, vuelva → vuelve (tú commands). Use it with members or coworkers who use tú with you.",
         example: {
@@ -1337,7 +1337,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-intenta-borrar-el-cache-del-navegador",
         es: "Intenta borrar el caché del navegador.",
         en: "Try clearing your browser cache.",
-        say: "een-TEHN-tah boh-RRAR ehl kah-CHEH dehl nah-veh-gah-DOHR",
+        say: "een-TEHN-tah boh-RRAHR ehl kah-CHEH dehl nah-beh-gah-DOHR",
         kind: "sentence · informal",
         note: "Tú form: Intente → Intenta, the tú command. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1349,7 +1349,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-desde-que-dispositivo-estas-entrando-computador",
         es: "¿Desde qué dispositivo estás entrando, computadora o celular?",
         en: "What device are you using, computer or phone?",
-        say: "DEHS-deh keh dees-poh-see-TEE-voh ehs-TAHS ehn-TRAHN-doh kohm-poo-tah-DOH-rah oh seh-loo-LAR",
+        say: "DEHS-deh keh dees-poh-see-TEE-boh ehs-TAHS ehn-TRAHN-doh kohm-poo-tah-DOH-rah oh seh-loo-LAHR",
         kind: "sentence · informal",
         note: "Tú form: está entrando → estás entrando. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1361,7 +1361,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-haz-clic-en-el-icono-de-tu-perfil-arriba-a-la-d",
         es: "Haz clic en el ícono de tu perfil, arriba a la derecha.",
         en: "Click your profile icon at the top right.",
-        say: "ahs klees ehn ehl EE-koh-noh deh too pehr-FEEL ah-RREE-bah ah lah deh-REH-chah",
+        say: "ahs kleek ehn ehl EE-koh-noh deh too pehr-FEEL ah-RREE-bah ah lah deh-REH-chah",
         kind: "sentence · informal",
         note: "Tú form: Haga → Haz (irregular tú command), su perfil → tu perfil. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1385,7 +1385,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-el-problema-ya-quedo-resuelto-me-confirmas-si-y",
         es: "El problema ya quedó resuelto, ¿me confirmas si ya puedes entrar?",
         en: "The problem is resolved, can you confirm whether you can log in now?",
-        say: "ehl proh-BLEH-mah yah keh-DOH reh-SWEHL-toh meh kohn-FEER-mahs see yah PWEH-dehs ehn-TRAR",
+        say: "ehl proh-BLEH-mah yah keh-DOH reh-SWEHL-toh meh kohn-FEER-mahs see yah PWEH-dehs ehn-TRAHR",
         kind: "sentence · informal",
         note: "Tú form: me confirma → me confirmas, puede → puedes. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1397,7 +1397,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-muy-buena-pregunta-dejame-averiguarlo-y-te-resp",
         es: "Muy buena pregunta; déjame averiguarlo y te respondo por correo.",
         en: "Very good question; let me find out and I'll reply by email.",
-        say: "mooy BWEH-nah preh-GOON-tah DEH-hah-meh ah-veh-ree-GWAHR-loh ee teh rehs-POHN-doh pohr koh-RREH-oh",
+        say: "mooy BWEH-nah preh-GOON-tah DEH-hah-meh ah-beh-ree-GWAHR-loh ee teh rehs-POHN-doh pohr koh-RREH-oh",
         kind: "sentence · informal",
         note: "Tú form: déjeme → déjame, le respondo → te respondo. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1409,7 +1409,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-guarda-todas-tus-facturas-para-comprobar-los-ga",
         es: "Guarda todas tus facturas para comprobar los gastos.",
         en: "Keep all your receipts to document expenses.",
-        say: "GWAHR-dah TOH-dahs toos fahk-TOO-rahs PAH-rah kohm-proh-BAR lohs GAHS-tohs",
+        say: "GWAHR-dah TOH-dahs toos fahk-TOO-rahs PAH-rah kohm-proh-BAHR lohs GAHS-tohs",
         kind: "sentence · informal",
         note: "Tú form: Guarde → Guarda, sus facturas → tus facturas. Use it in team chats or with members who use tú.",
         example: {
@@ -1421,7 +1421,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-tu-7-me-podrias-dar-la-factura-a-nombre-de-la-empres",
         es: "¿Me podrías dar la factura a nombre de la empresa?",
         en: "Could you make out the invoice to the company?",
-        say: "meh poh-DREE-ahs dar lah fahk-TOO-rah ah NOHM-breh deh lah ehm-PREH-sah",
+        say: "meh poh-DREE-ahs dahr lah fahk-TOO-rah ah NOHM-breh deh lah ehm-PREH-sah",
         kind: "sentence · informal",
         note: "Tú form: podría → podrías. Use it with members or coworkers who use tú with you.",
         example: {
@@ -1443,7 +1443,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-disculpe-que-lo-interrumpa-podria-aclarar-ese",
         es: "Disculpe que lo interrumpa, ¿podría aclarar ese dato?",
         en: "Sorry to interrupt, could you clarify that figure?",
-        say: "dees-KOOL-peh keh loh een-teh-RROOM-pah poh-DREE-ah ah-klah-RAR EH-seh DAH-toh",
+        say: "dees-KOOL-peh keh loh een-teh-RROOM-pah poh-DREE-ah ah-klah-RAHR EH-seh DAH-toh",
         kind: "sentence · formal",
         note: "Usted form: Disculpa → Disculpe, te → lo (la to a woman), podrías → podría. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1467,7 +1467,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-me-gustaria-platicar-con-usted-sobre-como-le-h",
         es: "Me gustaría platicar con usted sobre cómo le ha ido este mes.",
         en: "I'd like to talk with you about how this month has gone.",
-        say: "meh goos-tah-REE-ah plah-tee-KAR kohn oos-TEHD SOH-breh KOH-moh leh ah EE-doh EHS-teh mehs",
+        say: "meh goos-tah-REE-ah plah-tee-KAHR kohn oos-TEHD SOH-breh KOH-moh leh ah EE-doh EHS-teh mehs",
         kind: "sentence · formal",
         note: "Usted form: contigo → con usted, te ha ido → le ha ido. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1479,7 +1479,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-que-necesita-de-mi-para-lograrlo",
         es: "¿Qué necesita de mí para lograrlo?",
         en: "What do you need from me to achieve it?",
-        say: "keh neh-seh-SEE-tah deh mee PAH-rah loh-GRAR-loh",
+        say: "keh neh-seh-SEE-tah deh mee PAH-rah loh-GRAHR-loh",
         kind: "sentence · formal",
         note: "Usted form: necesitas → necesita. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1491,7 +1491,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-note-que-ha-llegado-tarde-varias-veces-esta-to",
         es: "Noté que ha llegado tarde varias veces; ¿está todo bien?",
         en: "I noticed you've been late several times; is everything OK?",
-        say: "noh-TEH keh ah yeh-GAH-doh TAR-deh VAH-ryahs VEH-sehs ehs-TAH TOH-doh byehn",
+        say: "noh-TEH keh ah yeh-GAH-doh TAHR-deh BAH-ryahs BEH-sehs ehs-TAH TOH-doh byehn",
         kind: "sentence · formal",
         note: "Usted form: has llegado → ha llegado. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1503,7 +1503,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-confio-en-que-lo-va-a-hacer-muy-bien",
         es: "Confío en que lo va a hacer muy bien.",
         en: "I'm confident you'll do great.",
-        say: "kohn-FEE-oh ehn keh loh vah ah ah-SEHR mooy byehn",
+        say: "kohn-FEE-oh ehn keh loh bah ah ah-SEHR mooy byehn",
         kind: "sentence · formal",
         note: "Usted form: vas → va. Lo means 'it' here, so it stays. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1515,7 +1515,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-muy-bien-solo-le-falto-verificar-la-identidad",
         es: "Muy bien, solo le faltó verificar la identidad.",
         en: "Very good, you just forgot to verify the identity.",
-        say: "mooy byehn SOH-loh leh fahl-TOH veh-ree-fee-KAR lah ee-dehn-tee-DAHD",
+        say: "mooy byehn SOH-loh leh fahl-TOH beh-ree-fee-KAHR lah ee-dehn-tee-DAHD",
         kind: "sentence · formal",
         note: "Usted form: te faltó → le faltó. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1551,7 +1551,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-trabajo-de-usted-le-debo-una-la-proxima-comida-va-por-mi-cuenta",
         es: "Le debo una; la próxima comida va por mi cuenta.",
         en: "I owe you one; next lunch is on me.",
-        say: "leh DEH-boh OO-nah lah PROHK-see-mah koh-MEE-dah vah pohr mee KWEHN-tah",
+        say: "leh DEH-boh OO-nah lah PROHK-see-mah koh-MEE-dah bah pohr mee KWEHN-tah",
         kind: "sentence · formal",
         note: "Usted form: Te debo una → Le debo una. Use it with your boss, clients or coworkers you don't know well.",
         example: {
@@ -1609,7 +1609,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-1-quiero-que-venga-a-mi-cumpleanos",
         es: "Quiero que venga a mi cumpleaños.",
         en: "I want you to come to my birthday.",
-        say: "KYEH-roh keh VEHN-gah ah mee koom-pleh-AH-nyohs",
+        say: "KYEH-roh keh BEHN-gah ah mee koom-pleh-AH-nyohs",
         kind: "sentence · formal",
         note: "Usted form: vengas → venga. Quiero que still triggers the subjunctive. Use it with elders, in-laws and people you don't know well.",
         example: {
@@ -1705,7 +1705,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-1-me-alegra-que-haya-decidido-venir",
         es: "Me alegra que haya decidido venir.",
         en: "I'm glad you decided to come.",
-        say: "meh ah-LEH-grah keh AH-yah deh-see-DEE-doh veh-NEER",
+        say: "meh ah-LEH-grah keh AH-yah deh-see-DEE-doh beh-NEER",
         kind: "sentence · formal",
         note: "Usted form: hayas → haya. Me alegra que triggers the subjunctive. Use it with elders, in-laws and people you don't know well.",
         example: {
@@ -1717,7 +1717,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-1-me-da-gusto-que-le-vaya-bien",
         es: "Me da gusto que le vaya bien.",
         en: "I'm happy things are going well for you.",
-        say: "meh dah GOOS-toh keh leh VAH-yah byehn",
+        say: "meh dah GOOS-toh keh leh BAH-yah byehn",
         kind: "sentence · formal",
         note: "Usted form: te vaya → le vaya. Me da gusto que triggers the subjunctive. Use it with elders, in-laws and people you don't know well.",
         example: {
@@ -1729,7 +1729,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-1-siento-mucho-que-no-pueda-venir",
         es: "Siento mucho que no pueda venir.",
         en: "I'm so sorry you can't come.",
-        say: "SYEHN-toh MOO-choh keh noh PWEH-dah veh-NEER",
+        say: "SYEHN-toh MOO-choh keh noh PWEH-dah beh-NEER",
         kind: "sentence · formal",
         note: "Usted form: puedas → pueda. Siento que triggers the subjunctive. Use it with elders, in-laws and people you don't know well.",
         example: {
@@ -1811,7 +1811,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-2-mas-vale-que-se-apure",
         es: "Más vale que se apure.",
         en: "You'd better hurry.",
-        say: "mahs VAH-leh keh seh ah-POO-reh",
+        say: "mahs BAH-leh keh seh ah-POO-reh",
         kind: "sentence · formal",
         note: "Usted form: te apures → se apure. Firm but still respectful, e.g. with an older relative.",
         example: {
@@ -1847,7 +1847,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-2-ojala-me-hubiera-avisado",
         es: "Ojalá me hubiera avisado.",
         en: "I wish you had told me.",
-        say: "oh-hah-LAH meh oo-BYEH-rah ah-vee-SAH-doh",
+        say: "oh-hah-LAH meh oo-BYEH-rah ah-bee-SAH-doh",
         kind: "sentence · formal",
         note: "Usted form: hubieras → hubiera. Use it with elders, customers and people you don't know.",
         example: {
@@ -1871,7 +1871,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-2-en-cuanto-sepa-algo-le-aviso",
         es: "En cuanto sepa algo, le aviso.",
         en: "As soon as I know something, I'll let you know.",
-        say: "ehn KWAHN-toh SEH-pah AHL-goh leh ah-VEE-soh",
+        say: "ehn KWAHN-toh SEH-pah AHL-goh leh ah-BEE-soh",
         kind: "sentence · formal",
         note: "Usted form: te aviso → le aviso. Sepa stays: it's \"I\". Common with clients and patients.",
         example: {
@@ -1895,7 +1895,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-2-lo-dejo-aqui-para-que-no-se-le-olvide",
         es: "Lo dejo aquí para que no se le olvide.",
         en: "I'll leave it here so you don't forget.",
-        say: "loh DEH-hoh ah-KEE PAH-rah keh noh seh leh ohl-VEE-deh",
+        say: "loh DEH-hoh ah-KEE PAH-rah keh noh seh leh ohl-BEE-deh",
         kind: "sentence · formal",
         note: "Usted form: se te olvide → se le olvide. Use it with elders, customers and people you don't know.",
         example: {
@@ -1943,7 +1943,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-2-yo-que-usted-no-firmaria-nada-todavia",
         es: "Yo que usted, no firmaría nada todavía.",
         en: "If I were you, I wouldn't sign anything yet.",
-        say: "yoh keh oos-TEHD noh feer-mah-REE-ah NAH-dah toh-dah-VEE-ah",
+        say: "yoh keh oos-TEHD noh feer-mah-REE-ah NAH-dah toh-dah-BEE-ah",
         kind: "sentence · formal",
         note: "Usted form: yo que tú → yo que usted. Firmaría stays: it's \"I\". Use it with elders, customers and people you don't know.",
         example: {
@@ -1967,7 +1967,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-2-podria-ayudarme-con-esto",
         es: "¿Podría ayudarme con esto?",
         en: "Could you help me with this?",
-        say: "poh-DREE-ah ah-yoo-DAR-meh kohn EHS-toh",
+        say: "poh-DREE-ah ah-yoo-DAHR-meh kohn EHS-toh",
         kind: "sentence · formal",
         note: "Usted form: podrías → podría. Ayudarme stays. Use it with elders, customers and people you don't know.",
         example: {
@@ -1989,7 +1989,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-3-le-importaria-cerrar-la-ventana",
         es: "¿Le importaría cerrar la ventana?",
         en: "Would you mind closing the window?",
-        say: "leh eem-pohr-tah-REE-ah seh-RRAR lah vehn-TAH-nah",
+        say: "leh eem-pohr-tah-REE-ah seh-RRAHR lah behn-TAH-nah",
         kind: "sentence · formal",
         note: "Usted form: te importaría → le importaría. Use it with elders, customers and people you don't know.",
         example: {
@@ -2001,7 +2001,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-3-deberia-descansar-mas",
         es: "Debería descansar más.",
         en: "You should rest more.",
-        say: "deh-beh-REE-ah dehs-kahn-SAR mahs",
+        say: "deh-beh-REE-ah dehs-kahn-SAHR mahs",
         kind: "sentence · formal",
         note: "Usted form: deberías → debería. Gentle advice to an elder or a patient.",
         example: {
@@ -2049,7 +2049,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-3-si-me-hubiera-avisado-lo-habria-esperado",
         es: "Si me hubiera avisado, lo habría esperado.",
         en: "If you had told me, I would have waited for you.",
-        say: "see meh oo-BYEH-rah ah-vee-SAH-doh loh ah-BREE-ah ehs-peh-RAH-doh",
+        say: "see meh oo-BYEH-rah ah-bee-SAH-doh loh ah-BREE-ah ehs-peh-RAH-doh",
         kind: "sentence · formal",
         note: "Usted form: hubieras → hubiera, te habría esperado → lo habría esperado (la to a woman).",
         example: {
@@ -2085,7 +2085,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-3-me-sorprendio-que-no-viniera",
         es: "Me sorprendió que no viniera.",
         en: "I was surprised you didn't come.",
-        say: "meh sohr-prehn-DYOH keh noh vee-NYEH-rah",
+        say: "meh sohr-prehn-DYOH keh noh bee-NYEH-rah",
         kind: "sentence · formal",
         note: "Usted form: vinieras → viniera. Use it with elders, customers and people you don't know.",
         example: {
@@ -2097,7 +2097,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-3-alguna-vez-ha-probado-los-chapulines",
         es: "¿Alguna vez ha probado los chapulines?",
         en: "Have you ever tried grasshoppers?",
-        say: "ahl-GOO-nah vehs ah proh-BAH-doh lohs chah-poo-LEE-nehs",
+        say: "ahl-GOO-nah behs ah proh-BAH-doh lohs chah-poo-LEE-nehs",
         kind: "sentence · formal",
         note: "Usted form: has probado → ha probado. A friendly question for a visitor or an older guest.",
         example: {
@@ -2179,7 +2179,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-eso-depende-de-como-lo-vea",
         es: "Eso depende de cómo lo vea.",
         en: "That depends on how you look at it.",
-        say: "EH-soh deh-PEHN-deh deh KOH-moh loh VEH-ah",
+        say: "EH-soh deh-PEHN-deh deh KOH-moh loh BEH-ah",
         kind: "sentence · formal",
         note: "Usted form: veas → vea. Use it with elders, customers and people you don't know.",
         example: {
@@ -2203,7 +2203,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-mientras-mas-practique-mejor-le-va-a-salir",
         es: "Mientras más practique, mejor le va a salir.",
         en: "The more you practice, the better it will turn out.",
-        say: "MYEHN-trahs mahs prahk-TEE-keh meh-HOHR leh vah ah sah-LEER",
+        say: "MYEHN-trahs mahs prahk-TEE-keh meh-HOHR leh bah ah sah-LEER",
         kind: "sentence · formal",
         note: "Usted form: practiques → practique, te va → le va. Use it with elders, customers and people you don't know.",
         example: {
@@ -2251,7 +2251,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-voy-con-usted-siempre-y-cuando-regresemos-t",
         es: "Voy con usted, siempre y cuando regresemos temprano.",
         en: "I'll go with you, as long as we get back early.",
-        say: "voy kohn oos-TEHD SYEHM-preh ee KWAHN-doh reh-greh-SEH-mohs tehm-PRAH-noh",
+        say: "boy kohn oos-TEHD SYEHM-preh ee KWAHN-doh reh-greh-SEH-mohs tehm-PRAH-noh",
         kind: "sentence · formal",
         note: "Usted form: contigo → con usted. Regresemos stays: it's \"we\". Use it with elders, customers and people you don't know.",
         example: {
@@ -2299,7 +2299,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-antes-de-firmar-el-contrato-lealo-con-calma",
         es: "Antes de firmar el contrato, léalo con calma.",
         en: "Before you sign the contract, read it carefully.",
-        say: "AHN-tehs deh feer-MAR ehl kohn-TRAH-toh LEH-ah-loh kohn KAHL-mah",
+        say: "AHN-tehs deh feer-MAHR ehl kohn-TRAH-toh LEH-ah-loh kohn KAHL-mah",
         kind: "sentence · formal",
         note: "Usted form: léelo → léalo. Use it with elders, customers and people you don't know.",
         example: {
@@ -2311,7 +2311,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-mas-vale-que-pague-la-tarjeta-completa-cada",
         es: "Más vale que pague la tarjeta completa cada mes.",
         en: "You'd better pay off the card in full every month.",
-        say: "mahs VAH-leh keh PAH-geh lah tar-HEH-tah kohm-PLEH-tah KAH-dah mehs",
+        say: "mahs BAH-leh keh PAH-geh lah tahr-HEH-tah kohm-PLEH-tah KAH-dah mehs",
         kind: "sentence · formal",
         note: "Usted form: pagues → pague. Sounds like advice from a bank adviser to a client.",
         example: {
@@ -2323,7 +2323,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-antes-de-que-le-recete-algo-necesito-revisa",
         es: "Antes de que le recete algo, necesito revisarlo.",
         en: "Before I prescribe anything, I need to examine you.",
-        say: "AHN-tehs deh keh leh reh-SEH-teh AHL-goh neh-seh-SEE-toh reh-vee-SAR-loh",
+        say: "AHN-tehs deh keh leh reh-SEH-teh AHL-goh neh-seh-SEE-toh reh-bee-SAHR-loh",
         kind: "sentence · formal",
         note: "Usted form: te recete → le recete, revisarte → revisarlo (revisarla to a woman). How doctors talk.",
         example: {
@@ -2335,7 +2335,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-usted-4-por-si-acaso-llevese-una-chamarra",
         es: "Por si acaso, llévese una chamarra.",
         en: "Just in case, take a jacket.",
-        say: "pohr see ah-KAH-soh YEH-veh-seh OO-nah chah-MAH-rrah",
+        say: "pohr see ah-KAH-soh YEH-beh-seh OO-nah chah-MAH-rrah",
         kind: "sentence · formal",
         note: "Usted form: llévate → llévese. Caring advice to an elder or a guest.",
         example: {
@@ -2369,7 +2369,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-tu-quisiera-pedirte-un-favor",
         es: "Quisiera pedirte un favor.",
         en: "I'd like to ask you a favor.",
-        say: "kee-SYEH-rah peh-DEER-teh oon fah-VOHR",
+        say: "kee-SYEH-rah peh-DEER-teh oon fah-BOHR",
         kind: "sentence · informal",
         note: "Tú form: pedirle → pedirte. Still very polite, for a friend or coworker who uses tú with you.",
         example: {
@@ -2381,7 +2381,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-tu-te-molestaria-esperar-un-momento",
         es: "¿Te molestaría esperar un momento?",
         en: "Would you mind waiting a moment?",
-        say: "teh moh-lehs-tah-REE-ah ehs-peh-RAR oon moh-MEHN-toh",
+        say: "teh moh-lehs-tah-REE-ah ehs-peh-RAHR oon moh-MEHN-toh",
         kind: "sentence · informal",
         note: "Tú form: le molestaría → te molestaría. Polite but friendly, for a coworker or friend.",
         example: {
@@ -2405,7 +2405,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-tu-si-no-es-mucha-molestia-me-podrias-mandar-la-inf",
         es: "Si no es mucha molestia, ¿me podrías mandar la información?",
         en: "If it's not too much trouble, could you send me the information?",
-        say: "see noh ehs MOO-chah moh-LEHS-tyah meh poh-DREE-ahs mahn-DAR lah een-fohr-mah-SYOHN",
+        say: "see noh ehs MOO-chah moh-LEHS-tyah meh poh-DREE-ahs mahn-DAHR lah een-fohr-mah-SYOHN",
         kind: "sentence · informal",
         note: "Tú form: podría → podrías. A courteous request to a teammate who uses tú with you.",
         example: {
@@ -2429,7 +2429,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-avanzado-de-tu-si-el-dolor-sigue-vuelve-la-proxima-semana",
         es: "Si el dolor sigue, vuelve la próxima semana.",
         en: "If the pain continues, come back next week.",
-        say: "see ehl doh-LOHR SEE-geh VWEHL-veh lah PROHK-see-mah seh-MAH-nah",
+        say: "see ehl doh-LOHR SEE-geh BWEHL-beh lah PROHK-see-mah seh-MAH-nah",
         kind: "sentence · informal",
         note: "Tú form: vuelva → vuelve (tú command). A doctor might say it to a young patient or a friend.",
         example: {
@@ -2463,7 +2463,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-tu-me-haces-el-favor-de",
         es: "¿Me haces el favor de…?",
         en: "Would you do me the favor of…? / Would you please…?",
-        say: "meh AH-sehs ehl fah-VOHR deh",
+        say: "meh AH-sehs ehl fah-BOHR deh",
         kind: "sentence · informal",
         note: "Tú form: hace → haces. Use it with friends, family and people your age.",
         example: {
@@ -2499,7 +2499,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-tu-aceptas-tarjeta",
         es: "¿Aceptas tarjeta?",
         en: "Do you take card?",
-        say: "ah-SEHP-tahs tar-HEH-tah",
+        say: "ah-SEHP-tahs tahr-HEH-tah",
         kind: "sentence · informal",
         note: "Tú form: acepta → aceptas. Fine at a casual stall where the vendor uses tú with you.",
         example: {
@@ -2523,7 +2523,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-tu-quieres-redondear",
         es: "¿Quieres redondear?",
         en: "Would you like to round up?",
-        say: "KYEH-rehs reh-dohn-deh-AR",
+        say: "KYEH-rehs reh-dohn-deh-AHR",
         kind: "sentence · informal",
         note: "Tú form: quiere → quieres. A young cashier may ask you this way.",
         example: {
@@ -2571,7 +2571,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-tu-te-reviso-el-aire",
         es: "¿Te reviso el aire?",
         en: "Should I check your tires?",
-        say: "teh reh-VEE-soh ehl EYE-reh",
+        say: "teh reh-BEE-soh ehl EYE-reh",
         kind: "sentence · informal",
         note: "Tú form: le reviso → te reviso. A young gas-station attendant might say it to you.",
         example: {
@@ -2631,7 +2631,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-tu-me-corriges-si-me-equivoco",
         es: "¿Me corriges si me equivoco?",
         en: "Will you correct me if I'm wrong?",
-        say: "meh koh-RREE-hehs see meh eh-kee-VOH-koh",
+        say: "meh koh-RREE-hehs see meh eh-kee-BOH-koh",
         kind: "sentence · informal",
         note: "Tú form: corrige → corriges. Equivoco stays: it's \"I\". For a friend or language partner.",
         example: {
@@ -2643,7 +2643,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-tu-me-traes-la-cuenta-por-favor",
         es: "¿Me traes la cuenta, por favor?",
         en: "Can you bring me the check, please?",
-        say: "meh TRAH-ehs lah KWEHN-tah pohr fah-VOHR",
+        say: "meh TRAH-ehs lah KWEHN-tah pohr fah-BOHR",
         kind: "sentence · informal",
         note: "Tú form: trae → traes. Fine with a young waiter at a casual place.",
         example: {
@@ -2701,7 +2701,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-usted-me-hace-un-favorcito",
         es: "¿Me hace un favorcito?",
         en: "Can you do me a little favor?",
-        say: "meh AH-seh oon fah-vohr-SEE-toh",
+        say: "meh AH-seh oon fah-bohr-SEE-toh",
         kind: "sentence · formal",
         note: "Usted form: haces → hace. Use it with elders, customers and people you don't know.",
         example: {
@@ -2713,7 +2713,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-usted-fijese-que-no-voy-a-poder-ir",
         es: "Fíjese que no voy a poder ir.",
         en: "You know what, I won't be able to go.",
-        say: "FEE-heh-seh keh noh voy ah poh-DEHR eer",
+        say: "FEE-heh-seh keh noh boy ah poh-DEHR eer",
         kind: "sentence · formal",
         note: "Usted form: fíjate → fíjese. A polite way to cancel with an elder or acquaintance.",
         example: {
@@ -2737,7 +2737,7 @@ export const REGISTRO_DECKS: Deck[] = [
         id: "frases-local-de-usted-llevese-su-itacate",
         es: "Llévese su itacate.",
         en: "Take some food home with you.",
-        say: "YEH-veh-seh soo ee-tah-KAH-teh",
+        say: "YEH-beh-seh soo ee-tah-KAH-teh",
         kind: "sentence · formal",
         note: "Usted form: llévate tu → llévese su. What a host says to an older guest.",
         example: {
