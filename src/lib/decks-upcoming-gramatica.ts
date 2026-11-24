@@ -170,7 +170,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-el-y-la-ciudad",
         es: "ciudad → el or la?",
         en: "la ciudad — the city",
-        say: "lah see-oo-DAHD",
+        say: "lah syoo-DAHD",
         kind: "grammar",
         note: "Nouns ending in -dad are always feminine: la ciudad.",
         example: {
@@ -182,7 +182,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-el-y-la-cancion",
         es: "canción → a / an",
         en: "una canción — a song",
-        say: "OO-nah kahn-see-OHN",
+        say: "OO-nah kahn-SYOHN",
         kind: "grammar",
         note: "Nouns ending in -ción are always feminine: una canción.",
         example: {
@@ -355,7 +355,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-plurales-ciudades",
         es: "la ciudad → plural",
         en: "las ciudades — the cities",
-        say: "lahs see-oo-DAH-dehs",
+        say: "lahs syoo-DAH-dehs",
         kind: "grammar",
         note: "Nouns ending in a consonant add -es: ciudad → ciudades.",
         example: {
@@ -439,7 +439,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-plurales-camiones",
         es: "el camión → plural",
         en: "los camiones — the buses",
-        say: "lohs kah-mee-OH-nehs",
+        say: "lohs kah-MYOH-nehs",
         kind: "grammar",
         note: "The accent on -ón drops in the plural: camiones. In Mexico, camión means bus.",
         example: {
@@ -451,7 +451,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-plurales-canciones",
         es: "la canción → plural",
         en: "las canciones — the songs",
-        say: "lahs kahn-see-OH-nehs",
+        say: "lahs kahn-SYOH-nehs",
         kind: "grammar",
         note: "-ción words lose their accent when they add -es: canciones.",
         example: {
@@ -674,7 +674,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-concordancia-tiendas-cerradas",
         es: "Las tiendas están ___. (cerrados / cerradas)",
         en: "Las tiendas están cerradas. — The stores are closed.",
-        say: "lahs tee-EHN-dahs ehs-TAHN seh-RRAH-dahs",
+        say: "lahs TYEHN-dahs ehs-TAHN seh-RRAH-dahs",
         kind: "grammar",
         note: "After estar the adjective still agrees with the subject: tiendas → cerradas.",
         example: {
@@ -1146,7 +1146,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-presente-er-ir-vivir-yo",
         es: "vivir → yo",
         en: "vivo — I live",
-        say: "VEE-voh",
+        say: "BEE-boh",
         kind: "grammar",
         note: "-ir verbs also make the yo form with -o.",
         example: {
@@ -1158,7 +1158,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-presente-er-ir-vivir-nosotros",
         es: "vivir → nosotros",
         en: "vivimos — we live",
-        say: "vee-VEE-mohs",
+        say: "bee-BEE-mohs",
         kind: "grammar",
         note: "Trap: -ir verbs use -imos for nosotros, not -emos.",
         example: {
@@ -1170,7 +1170,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-presente-er-ir-vivir-ustedes",
         es: "vivir → ustedes",
         en: "viven — you all live",
-        say: "VEE-vehn",
+        say: "BEE-behn",
         kind: "grammar",
         note: "Ustedes takes the ellos ending -en, the same for -er and -ir.",
         example: {
@@ -1218,7 +1218,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-presente-er-ir-vender-ellas",
         es: "vender → ellas",
         en: "venden — they sell",
-        say: "VEHN-dehn",
+        say: "BEHN-dehn",
         kind: "grammar",
         note: "Ellas, like ellos, takes -en.",
         example: {
@@ -1670,7 +1670,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-ir-yo",
         es: "ir → yo",
         en: "voy — I go, I'm going",
-        say: "VOY",
+        say: "BOY",
         kind: "grammar",
         note: "The yo form of ir is voy: it looks nothing like ir, so learn it by heart.",
         example: {
@@ -1682,7 +1682,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-ir-tu",
         es: "ir → tú",
         en: "vas — you go, you're going",
-        say: "VAHS",
+        say: "BAHS",
         kind: "grammar",
         note: "Tú form of ir: vas, ending in -s like most tú forms.",
         example: {
@@ -1694,7 +1694,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-ir-el",
         es: "ir → él / ella / usted",
         en: "va — he / she goes, you (usted) go",
-        say: "VAH",
+        say: "BAH",
         kind: "grammar",
         note: "Él, ella and usted all use va.",
         example: {
@@ -1706,7 +1706,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-ir-nosotros",
         es: "ir → nosotros",
         en: "vamos — we go, we're going",
-        say: "VAH-mohs",
+        say: "BAH-mohs",
         kind: "grammar",
         note: "Nosotros form of ir; on its own, ¡Vamos! also means 'Let's go!'",
         example: {
@@ -1718,7 +1718,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-ir-ellos",
         es: "ir → ellos / ustedes",
         en: "van — they go, you all go",
-        say: "VAHN",
+        say: "BAHN",
         kind: "grammar",
         note: "Ellos and ustedes share van.",
         example: {
@@ -1766,7 +1766,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-al",
         es: "Voy ___ súper. (a el / al)",
         en: "Voy al súper. — I'm going to the store.",
-        say: "VOY ahl SOO-pehr",
+        say: "BOY ahl SOO-pehr",
         kind: "grammar",
         note: "A + el always joins into al; 'a el' is never written.",
         example: {
@@ -1778,7 +1778,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-a-la",
         es: "Vamos ___ playa. (a la / al)",
         en: "Vamos a la playa. — We're going to the beach.",
-        say: "VAH-mohs ah lah PLAH-yah",
+        say: "BAH-mohs ah lah PLAH-yah",
         kind: "grammar",
         note: "Only a + el contracts; a + la stays as two words: a la playa.",
         example: {
@@ -1790,7 +1790,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-tener-e-ir-ir-a-comer",
         es: "Voy a ___. (como / comer)",
         en: "Voy a comer. — I'm going to eat.",
-        say: "VOY ah koh-MEHR",
+        say: "BOY ah koh-MEHR",
         kind: "grammar",
         note: "Plans: ir a + infinitive. Conjugate ir, keep the second verb in its basic form.",
         example: {
@@ -1897,7 +1897,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-no-y-preguntas-nadie",
         es: "Veo a alguien. → negative",
         en: "No veo a nadie. — I don't see anyone.",
-        say: "noh VEH-oh ah NAH-dyeh",
+        say: "noh BEH-oh ah NAH-dyeh",
         kind: "grammar",
         note: "Alguien becomes nadie; keep both no and the a before a person.",
         example: {
@@ -1909,7 +1909,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-no-y-preguntas-nunca",
         es: "Voy siempre. → negative",
         en: "No voy nunca. — I never go.",
-        say: "noh VOY NOON-kah",
+        say: "noh BOY NOON-kah",
         kind: "grammar",
         note: "Siempre becomes nunca: no voy nunca. Nunca can also go first, without no: nunca voy.",
         example: {
@@ -1933,7 +1933,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-no-y-preguntas-verdad",
         es: "Hace calor. → add ¿verdad?",
         en: "Hace calor, ¿verdad? — It's hot, isn't it?",
-        say: "AH-seh kah-LOHR, vehr-DAHD",
+        say: "AH-seh kah-LOHR, behr-DAHD",
         kind: "grammar",
         note: "Add ¿verdad? to check something; the ¿ opens only the tag, not the whole sentence.",
         example: {
@@ -1957,7 +1957,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         id: "gramatica-no-y-preguntas-donde",
         es: "Vives aquí. → ask where",
         en: "¿Dónde vives? — Where do you live?",
-        say: "DOHN-deh VEE-vehs",
+        say: "DOHN-deh BEE-behs",
         kind: "grammar",
         note: "Dónde (where) has an accent in questions and goes first.",
         example: {

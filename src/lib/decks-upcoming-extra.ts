@@ -29,7 +29,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-a-traves-de",
         es: "a través de",
         en: "through / across",
-        say: "ah trah-VEHS deh",
+        say: "ah trah-BEHS deh",
         kind: "preposition",
         note: "Works for physical space and for means: a través de una amiga, a través de la ventana.",
         example: {
@@ -148,7 +148,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-definitivamente",
         es: "definitivamente",
         en: "definitely",
-        say: "deh-fee-nee-tee-vah-MEHN-teh",
+        say: "deh-fee-nee-tee-bah-MEHN-teh",
         kind: "adverb",
         example: {
           es: "Definitivamente este es el mejor pozole de la ciudad.",
@@ -171,7 +171,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-en-vez-de",
         es: "en vez de",
         en: "instead of",
-        say: "ehn vehs deh",
+        say: "ehn behs deh",
         kind: "preposition",
         note: "Followed by a noun or an infinitive: en vez de salir. En lugar de is the same.",
         example: {
@@ -195,7 +195,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-evidentemente",
         es: "evidentemente",
         en: "evidently / clearly",
-        say: "eh-vee-dehn-teh-MEHN-teh",
+        say: "eh-bee-dehn-teh-MEHN-teh",
         kind: "adverb",
         example: {
           es: "Evidentemente nadie leyó el correo que mandé.",
@@ -324,7 +324,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-nuevamente",
         es: "nuevamente",
         en: "again",
-        say: "nweh-vah-MEHN-teh",
+        say: "nweh-bah-MEHN-teh",
         kind: "adverb",
         note: "Formal; otra vez and de nuevo are the everyday choices.",
         example: {
@@ -336,7 +336,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-obviamente",
         es: "obviamente",
         en: "obviously",
-        say: "ohb-vyah-MEHN-teh",
+        say: "ohb-byah-MEHN-teh",
         kind: "adverb",
         example: {
           es: "Obviamente se me olvidó el paraguas y me empapé.",
@@ -428,7 +428,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-salvo",
         es: "salvo",
         en: "except / save",
-        say: "SAHL-voh",
+        say: "SAHL-boh",
         kind: "preposition",
         note: "A bit more formal than excepto or menos.",
         example: {
@@ -463,7 +463,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-todavia-no",
         es: "todavía no",
         en: "not yet",
-        say: "toh-dah-VEE-ah noh",
+        say: "toh-dah-BEE-ah noh",
         kind: "phrase",
         note: "The natural answer to a ¿ya...? question: ¿Ya comiste? —Todavía no.",
         example: {
@@ -499,7 +499,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-conectores-y-adverbios-verdaderamente",
         es: "verdaderamente",
         en: "truly",
-        say: "vehr-dah-deh-rah-MEHN-teh",
+        say: "behr-dah-deh-rah-MEHN-teh",
         kind: "adverb",
         example: {
           es: "El mole de mi abuela es verdaderamente delicioso.",
@@ -520,7 +520,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-abandonar",
         es: "abandonar",
         en: "to abandon",
-        say: "ah-bahn-doh-NAR",
+        say: "ah-bahn-doh-NAHR",
         kind: "verb",
         example: {
           es: "Nunca abandones a tus mascotas, son parte de la familia.",
@@ -531,7 +531,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-acelerar",
         es: "acelerar",
         en: "to speed up / accelerate",
-        say: "ah-seh-leh-RAR",
+        say: "ah-seh-leh-RAHR",
         kind: "verb",
         note: "Mexicans also use it for 'hurry up': ¡acelérale!",
         example: {
@@ -543,7 +543,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-acompanar",
         es: "acompañar",
         en: "to accompany / go with",
-        say: "ah-kohm-pah-NYAR",
+        say: "ah-kohm-pah-NYAHR",
         kind: "verb",
         note: "Also for food: el arroz acompaña al pollo.",
         example: {
@@ -555,7 +555,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-aconsejar",
         es: "aconsejar",
         en: "to advise",
-        say: "ah-kohn-seh-HAR",
+        say: "ah-kohn-seh-HAHR",
         kind: "verb",
         note: "Takes the subjunctive: te aconsejo que lleves suéter.",
         example: {
@@ -567,7 +567,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-activar",
         es: "activar",
         en: "to activate",
-        say: "ahk-tee-VAR",
+        say: "ahk-tee-BAHR",
         kind: "verb",
         example: {
           es: "Para activar su tarjeta, marque al número de atrás.",
@@ -578,7 +578,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-acusar",
         es: "acusar",
         en: "to accuse",
-        say: "ah-koo-SAR",
+        say: "ah-koo-SAHR",
         kind: "verb",
         note: "Acusar de + noun or infinitive. Kids also use it for 'to tell on': ¡te voy a acusar!",
         example: {
@@ -590,7 +590,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-adivinar",
         es: "adivinar",
         en: "to guess",
-        say: "ah-dee-vee-NAR",
+        say: "ah-dee-bee-NAHR",
         kind: "verb",
         example: {
           es: "Adivina quién me llamó hoy: ¡tu primo de Guadalajara!",
@@ -601,7 +601,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-administrar",
         es: "administrar",
         en: "to manage / administer",
-        say: "ahd-mee-nees-TRAR",
+        say: "ahd-mee-nees-TRAHR",
         kind: "verb",
         note: "Also for medicine: administrar un medicamento.",
         example: {
@@ -613,7 +613,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-admirar",
         es: "admirar",
         en: "to admire",
-        say: "ahd-mee-RAR",
+        say: "ahd-mee-RAHR",
         kind: "verb",
         example: {
           es: "Admiro mucho a las enfermeras del hospital.",
@@ -636,7 +636,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-adorar",
         es: "adorar",
         en: "to adore",
-        say: "ah-doh-RAR",
+        say: "ah-doh-RAHR",
         kind: "verb",
         example: {
           es: "Mis hijos adoran los tamales de dulce.",
@@ -647,7 +647,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-afectar",
         es: "afectar",
         en: "to affect",
-        say: "ah-fehk-TAR",
+        say: "ah-fehk-TAHR",
         kind: "verb",
         example: {
           es: "La lluvia afectó la señal del internet toda la tarde.",
@@ -658,7 +658,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-afirmar",
         es: "afirmar",
         en: "to state / affirm",
-        say: "ah-feer-MAR",
+        say: "ah-feer-MAHR",
         kind: "verb",
         note: "Common in news reports: el alcalde afirmó que...",
         example: {
@@ -670,7 +670,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-agacharse",
         es: "agacharse",
         en: "to bend down / duck",
-        say: "ah-gah-CHAR-seh",
+        say: "ah-gah-CHAHR-seh",
         kind: "verb",
         note: "Reflexive. ¡Agáchate! is what you shout when something flies toward someone.",
         example: {
@@ -682,7 +682,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-alimentar",
         es: "alimentar",
         en: "to feed",
-        say: "ah-lee-mehn-TAR",
+        say: "ah-lee-mehn-TAHR",
         kind: "verb",
         note: "In everyday speech dar de comer is more common: dale de comer al perro.",
         example: {
@@ -718,7 +718,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-analizar",
         es: "analizar",
         en: "to analyze",
-        say: "ah-nah-lee-SAR",
+        say: "ah-nah-lee-SAHR",
         kind: "verb",
         example: {
           es: "El laboratorio va a analizar las muestras mañana.",
@@ -729,7 +729,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-animar",
         es: "animar",
         en: "to cheer up / encourage",
-        say: "ah-nee-MAR",
+        say: "ah-nee-MAHR",
         kind: "verb",
         note: "Animarse a = to work up the nerve: ¿te animas?",
         example: {
@@ -753,7 +753,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-apapachar",
         es: "apapachar",
         en: "to cuddle / pamper",
-        say: "ah-pah-pah-CHAR",
+        say: "ah-pah-pah-CHAHR",
         kind: "verb · informal",
         note: "Mexican word from Nahuatl, said to mean 'caress with the soul'. Noun: un apapacho.",
         example: {
@@ -765,7 +765,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-aplicar",
         es: "aplicar",
         en: "to apply",
-        say: "ah-plee-KAR",
+        say: "ah-plee-KAHR",
         kind: "verb",
         note: "In Mexico also 'to apply for' a job (aplicar a) and 'no aplica' for exclusions.",
         example: {
@@ -777,7 +777,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-apuntar",
         es: "apuntar",
         en: "to point, aim / jot down",
-        say: "ah-poon-TAR",
+        say: "ah-poon-TAHR",
         kind: "verb",
         note: "Apuntarse = to sign up: ¿quién se apunta?",
         example: {
@@ -789,7 +789,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-armar",
         es: "armar",
         en: "to assemble / put together",
-        say: "ar-MAR",
+        say: "ahr-MAHR",
         kind: "verb",
         note: "Armar un rompecabezas = do a puzzle; armarse de paciencia = brace yourself.",
         example: {
@@ -801,7 +801,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-arrancar",
         es: "arrancar",
         en: "to start (an engine) / pull out, tear off",
-        say: "ah-rrahn-KAR",
+        say: "ah-rrahn-KAHR",
         kind: "verb",
         note: "Also to kick off an event: ya arrancó la fiesta.",
         example: {
@@ -813,7 +813,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-arruinar",
         es: "arruinar",
         en: "to ruin",
-        say: "ah-rrwee-NAR",
+        say: "ah-rrwee-NAHR",
         kind: "verb",
         example: {
           es: "La lluvia arruinó la fiesta en el jardín.",
@@ -824,7 +824,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-atacar",
         es: "atacar",
         en: "to attack",
-        say: "ah-tah-KAR",
+        say: "ah-tah-KAHR",
         kind: "verb",
         note: "Figurative too: me atacó la risa = I got the giggles.",
         example: {
@@ -848,7 +848,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-atrapar",
         es: "atrapar",
         en: "to catch / trap",
-        say: "ah-trah-PAR",
+        say: "ah-trah-PAHR",
         kind: "verb",
         example: {
           es: "El gato atrapó un ratón en la cocina.",
@@ -859,7 +859,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-atravesar",
         es: "atravesar",
         en: "to cross / go through",
-        say: "ah-trah-veh-SAR",
+        say: "ah-trah-beh-SAHR",
         kind: "verb",
         note: "Stem-changing: atravieso. Also figurative: atravesar una crisis.",
         example: {
@@ -871,7 +871,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-aventar",
         es: "aventar",
         en: "to throw / toss",
-        say: "ah-vehn-TAR",
+        say: "ah-behn-TAHR",
         kind: "verb",
         note: "Everyday Mexican verb; Spain says tirar or lanzar. Stem-changing: aviento.",
         example: {
@@ -895,7 +895,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-besar",
         es: "besar",
         en: "to kiss",
-        say: "beh-SAR",
+        say: "beh-SAHR",
         kind: "verb",
         example: {
           es: "La abuela besó a cada nieto antes de irse.",
@@ -906,7 +906,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-bloquear",
         es: "bloquear",
         en: "to block",
-        say: "bloh-keh-AR",
+        say: "bloh-keh-AHR",
         kind: "verb",
         note: "Also for phones and contacts: lo bloqueé en WhatsApp.",
         example: {
@@ -918,7 +918,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-bostezar",
         es: "bostezar",
         en: "to yawn",
-        say: "bohs-teh-SAR",
+        say: "bohs-teh-SAHR",
         kind: "verb",
         note: "Spelling: z becomes c before e: bostecé.",
         example: {
@@ -930,7 +930,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-brillar",
         es: "brillar",
         en: "to shine",
-        say: "bree-YAR",
+        say: "bree-YAHR",
         kind: "verb",
         example: {
           es: "Las estrellas brillan más en el campo que en la ciudad.",
@@ -941,7 +941,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-cachar",
         es: "cachar",
         en: "to catch",
-        say: "kah-CHAR",
+        say: "kah-CHAHR",
         kind: "verb · informal",
         note: "Mexican, from English 'catch'. Also to catch someone out: te caché.",
         example: {
@@ -953,7 +953,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-calcular",
         es: "calcular",
         en: "to calculate",
-        say: "kahl-koo-LAR",
+        say: "kahl-koo-LAHR",
         kind: "verb",
         note: "Also 'to reckon': calculo que llegamos a las seis.",
         example: {
@@ -965,7 +965,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-calmarse",
         es: "calmarse",
         en: "to calm down",
-        say: "kahl-MAR-seh",
+        say: "kahl-MAHR-seh",
         kind: "verb",
         note: "Reflexive. Tranquilizarse means the same.",
         example: {
@@ -977,7 +977,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-castigar",
         es: "castigar",
         en: "to punish",
-        say: "kahs-tee-GAR",
+        say: "kahs-tee-GAHR",
         kind: "verb",
         note: "Estar castigado = to be grounded.",
         example: {
@@ -1001,7 +1001,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-citar",
         es: "citar",
         en: "to quote / make an appointment",
-        say: "see-TAR",
+        say: "see-TAHR",
         kind: "verb",
         note: "Una cita = an appointment or a date.",
         example: {
@@ -1013,7 +1013,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-clasificar",
         es: "clasificar",
         en: "to classify / sort",
-        say: "klah-see-fee-KAR",
+        say: "klah-see-fee-KAHR",
         kind: "verb",
         note: "Also 'to qualify' in sports: México clasificó al Mundial.",
         example: {
@@ -1025,7 +1025,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-colaborar",
         es: "colaborar",
         en: "to collaborate",
-        say: "koh-lah-boh-RAR",
+        say: "koh-lah-boh-RAHR",
         kind: "verb",
         example: {
           es: "Varios vecinos colaboraron para pintar la escuela.",
@@ -1036,7 +1036,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-colocar",
         es: "colocar",
         en: "to place / put",
-        say: "koh-loh-KAR",
+        say: "koh-loh-KAHR",
         kind: "verb",
         note: "A touch more careful than poner; also to place someone in a job.",
         example: {
@@ -1048,7 +1048,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-1-combinar",
         es: "combinar",
         en: "to combine / match",
-        say: "kohm-bee-NAR",
+        say: "kohm-bee-NAHR",
         kind: "verb",
         note: "For clothes and colors it means 'to go with': combina con.",
         example: {
@@ -1082,7 +1082,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-comparar",
         es: "comparar",
         en: "to compare",
-        say: "kohm-pah-RAR",
+        say: "kohm-pah-RAHR",
         kind: "verb",
         note: "Comparar X con Y, never 'a'.",
         example: {
@@ -1106,7 +1106,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-completar",
         es: "completar",
         en: "to complete",
-        say: "kohm-pleh-TAR",
+        say: "kohm-pleh-TAHR",
         kind: "verb",
         note: "For forms, llenar (to fill out) is the everyday word.",
         example: {
@@ -1130,7 +1130,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-concentrarse",
         es: "concentrarse",
         en: "to concentrate",
-        say: "kohn-sehn-TRAR-seh",
+        say: "kohn-sehn-TRAHR-seh",
         kind: "verb",
         note: "Reflexive: me concentro en algo.",
         example: {
@@ -1142,7 +1142,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-confesar",
         es: "confesar",
         en: "to confess",
-        say: "kohn-feh-SAR",
+        say: "kohn-feh-SAHR",
         kind: "verb",
         note: "Stem change e→ie: confieso, confiesas.",
         example: {
@@ -1166,7 +1166,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-congelar",
         es: "congelar",
         en: "to freeze",
-        say: "kohn-heh-LAR",
+        say: "kohn-heh-LAHR",
         kind: "verb",
         example: {
           es: "Congela la carne si no la vas a usar hoy.",
@@ -1177,7 +1177,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-conquistar",
         es: "conquistar",
         en: "to conquer; to win over",
-        say: "kohn-kees-TAR",
+        say: "kohn-kees-TAHR",
         kind: "verb",
         example: {
           es: "Los tacos de ese puesto conquistaron a toda la oficina.",
@@ -1188,7 +1188,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-conservar",
         es: "conservar",
         en: "to keep; to preserve",
-        say: "kohn-sehr-VAR",
+        say: "kohn-sehr-BAHR",
         kind: "verb",
         note: "Also for food: conservar en el refri.",
         example: {
@@ -1224,7 +1224,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-contratar",
         es: "contratar",
         en: "to hire",
-        say: "kohn-trah-TAR",
+        say: "kohn-trah-TAHR",
         kind: "verb",
         note: "Personal a: contratar a alguien.",
         example: {
@@ -1236,7 +1236,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-controlar",
         es: "controlar",
         en: "to control",
-        say: "kohn-troh-LAR",
+        say: "kohn-troh-LAHR",
         kind: "verb",
         example: {
           es: "El doctor dice que debo controlar el azúcar.",
@@ -1271,7 +1271,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-criticar",
         es: "criticar",
         en: "to criticize",
-        say: "kree-tee-KAR",
+        say: "kree-tee-KAHR",
         kind: "verb",
         note: "Spelling: critiqué, critique (c→qu before e).",
         example: {
@@ -1283,7 +1283,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-cruzar",
         es: "cruzar",
         en: "to cross",
-        say: "kroo-SAR",
+        say: "kroo-SAHR",
         kind: "verb",
         note: "Spelling: crucé, crucemos (z→c before e).",
         example: {
@@ -1295,7 +1295,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-culpar",
         es: "culpar",
         en: "to blame",
-        say: "kool-PAR",
+        say: "kool-PAHR",
         kind: "verb",
         note: "Culpar a alguien de algo. Echar la culpa is the everyday phrase.",
         example: {
@@ -1307,7 +1307,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-cultivar",
         es: "cultivar",
         en: "to grow (crops)",
-        say: "kool-tee-VAR",
+        say: "kool-tee-BAHR",
         kind: "verb",
         example: {
           es: "En Oaxaca cultivan maíz, frijol y calabaza juntos.",
@@ -1329,7 +1329,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-declarar",
         es: "declarar",
         en: "to declare",
-        say: "deh-klah-RAR",
+        say: "deh-klah-RAHR",
         kind: "verb",
         note: "Also taxes: declarar impuestos ante el SAT.",
         example: {
@@ -1341,7 +1341,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-demostrar",
         es: "demostrar",
         en: "to demonstrate; to prove",
-        say: "deh-mohs-TRAR",
+        say: "deh-mohs-TRAHR",
         kind: "verb",
         note: "Stem change o→ue: demuestro, demuestras.",
         example: {
@@ -1353,7 +1353,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-descongelar",
         es: "descongelar",
         en: "to thaw; to defrost",
-        say: "dehs-kohn-heh-LAR",
+        say: "dehs-kohn-heh-LAHR",
         kind: "verb",
         note: "Food thaws reflexively: el pollo se descongela.",
         example: {
@@ -1377,7 +1377,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-desmayarse",
         es: "desmayarse",
         en: "to faint",
-        say: "dehs-mah-YAR-seh",
+        say: "dehs-mah-YAHR-seh",
         kind: "verb",
         note: "Reflexive: se desmayó.",
         example: {
@@ -1389,7 +1389,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-detectar",
         es: "detectar",
         en: "to detect",
-        say: "deh-tehk-TAR",
+        say: "deh-tehk-TAHR",
         kind: "verb",
         example: {
           es: "La app detecta cualquier movimiento en la puerta de entrada.",
@@ -1400,7 +1400,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-determinar",
         es: "determinar",
         en: "to determine",
-        say: "deh-tehr-mee-NAR",
+        say: "deh-tehr-mee-NAHR",
         kind: "verb",
         example: {
           es: "El análisis va a determinar si necesitas tratamiento.",
@@ -1411,7 +1411,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-disenar",
         es: "diseñar",
         en: "to design",
-        say: "dee-seh-NYAR",
+        say: "dee-seh-NYAHR",
         kind: "verb",
         example: {
           es: "Mi prima diseña vestidos para quince años.",
@@ -1422,7 +1422,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-disparar",
         es: "disparar",
         en: "to shoot; to fire",
-        say: "dees-pah-RAR",
+        say: "dees-pah-RAHR",
         kind: "verb",
         note: "Dispararse (reflexive) = to shoot up, skyrocket, as with prices.",
         example: {
@@ -1446,7 +1446,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-donar",
         es: "donar",
         en: "to donate",
-        say: "doh-NAR",
+        say: "doh-NAHR",
         kind: "verb",
         example: {
           es: "Vamos a donar la ropa que ya no nos queda.",
@@ -1457,7 +1457,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-durar",
         es: "durar",
         en: "to last",
-        say: "doo-RAR",
+        say: "doo-RAHR",
         kind: "verb",
         note: "Don't confuse with tardar (to take time doing something).",
         example: {
@@ -1469,7 +1469,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-editar",
         es: "editar",
         en: "to edit",
-        say: "eh-dee-TAR",
+        say: "eh-dee-TAHR",
         kind: "verb",
         example: {
           es: "¿Puedes editar el video antes de subirlo a redes?",
@@ -1480,7 +1480,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-eliminar",
         es: "eliminar",
         en: "to eliminate; to delete",
-        say: "eh-lee-mee-NAR",
+        say: "eh-lee-mee-NAHR",
         kind: "verb",
         note: "Borrar is the everyday word for deleting; eliminar sounds more technical.",
         example: {
@@ -1516,7 +1516,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-entregar",
         es: "entregar",
         en: "to deliver; to hand in",
-        say: "ehn-treh-GAR",
+        say: "ehn-treh-GAHR",
         kind: "verb",
         note: "Entregar la tarea = to hand in homework. Spelling: entregué.",
         example: {
@@ -1528,7 +1528,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-entrenar",
         es: "entrenar",
         en: "to train; to work out",
-        say: "ehn-treh-NAR",
+        say: "ehn-treh-NAHR",
         kind: "verb",
         example: {
           es: "Entrenamos en el parque los martes y jueves.",
@@ -1551,7 +1551,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-examinar",
         es: "examinar",
         en: "to examine",
-        say: "ehk-sah-mee-NAR",
+        say: "ehk-sah-mee-NAHR",
         kind: "verb",
         example: {
           es: "El doctor me examinó la garganta y los oídos.",
@@ -1562,7 +1562,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-experimentar",
         es: "experimentar",
         en: "to experience; to experiment",
-        say: "ehks-peh-ree-mehn-TAR",
+        say: "ehks-peh-ree-mehn-TAHR",
         kind: "verb",
         note: "Experimentar con algo = to experiment with something.",
         example: {
@@ -1574,7 +1574,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-explorar",
         es: "explorar",
         en: "to explore",
-        say: "ehks-ploh-RAR",
+        say: "ehks-ploh-RAHR",
         kind: "verb",
         example: {
           es: "Vamos a explorar las cuevas cerca del pueblo.",
@@ -1597,7 +1597,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-expresar",
         es: "expresar",
         en: "to express",
-        say: "ehks-preh-SAR",
+        say: "ehks-preh-SAHR",
         kind: "verb",
         example: {
           es: "A veces me cuesta expresar lo que siento.",
@@ -1620,7 +1620,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-2-fabricar",
         es: "fabricar",
         en: "to manufacture",
-        say: "fah-bree-KAR",
+        say: "fah-bree-KAHR",
         kind: "verb",
         note: "Spelling: fabriqué (c→qu before e).",
         example: {
@@ -1642,7 +1642,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-felicitar",
         es: "felicitar",
         en: "to congratulate",
-        say: "feh-lee-see-TAR",
+        say: "feh-lee-see-TAHR",
         kind: "verb",
         note: "Felicitar a alguien por algo. The exclamation is ¡Felicidades!",
         example: {
@@ -1654,7 +1654,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-formar",
         es: "formar",
         en: "to form",
-        say: "fohr-MAR",
+        say: "fohr-MAHR",
         kind: "verb",
         note: "Formarse = to line up, very common in Mexico: ¡fórmense!",
         example: {
@@ -1666,7 +1666,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-forzar",
         es: "forzar",
         en: "to force",
-        say: "fohr-SAR",
+        say: "fohr-SAHR",
         kind: "verb",
         note: "Stem change o→ue: fuerzo, fuerzas; spelling: forcé.",
         example: {
@@ -1678,7 +1678,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-fracasar",
         es: "fracasar",
         en: "to fail",
-        say: "frah-kah-SAR",
+        say: "frah-kah-SAHR",
         kind: "verb",
         note: "For exams use reprobar; fracasar is for plans and businesses.",
         example: {
@@ -1690,7 +1690,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-frenar",
         es: "frenar",
         en: "to brake",
-        say: "freh-NAR",
+        say: "freh-NAHR",
         kind: "verb",
         example: {
           es: "Frena despacio, el pavimento está mojado.",
@@ -1701,7 +1701,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-fumar",
         es: "fumar",
         en: "to smoke",
-        say: "foo-MAR",
+        say: "foo-MAHR",
         kind: "verb",
         example: {
           es: "Aquí no se puede fumar; está prohibido en todo el edificio.",
@@ -1712,7 +1712,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-girar",
         es: "girar",
         en: "to turn; to spin",
-        say: "hee-RAR",
+        say: "hee-RAHR",
         kind: "verb",
         note: "For driving directions Mexicans say dar vuelta: da vuelta a la derecha.",
         example: {
@@ -1724,7 +1724,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-gobernar",
         es: "gobernar",
         en: "to govern",
-        say: "goh-behr-NAR",
+        say: "goh-behr-NAHR",
         kind: "verb",
         note: "Stem change e→ie: gobierna.",
         example: {
@@ -1736,7 +1736,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-golpear",
         es: "golpear",
         en: "to hit",
-        say: "gohl-peh-AR",
+        say: "gohl-peh-AHR",
         kind: "verb",
         example: {
           es: "Alguien golpeó la puerta a las tres de la mañana.",
@@ -1747,7 +1747,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-gozar",
         es: "gozar",
         en: "to enjoy",
-        say: "goh-SAR",
+        say: "goh-SAHR",
         kind: "verb",
         note: "Gozar de algo. A bit more formal than disfrutar; spelling: gocé.",
         example: {
@@ -1759,7 +1759,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-hallar",
         es: "hallar",
         en: "to find",
-        say: "ah-YAR",
+        say: "ah-YAHR",
         kind: "verb",
         note: "Encontrar is far more common in speech. 'No me hallo' = I don't feel at home.",
         example: {
@@ -1771,7 +1771,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-identificar",
         es: "identificar",
         en: "to identify",
-        say: "ee-dehn-tee-fee-KAR",
+        say: "ee-dehn-tee-fee-KAHR",
         kind: "verb",
         note: "Identificarse = to show ID: ¿se puede identificar?",
         example: {
@@ -1783,7 +1783,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-ignorar",
         es: "ignorar",
         en: "to ignore; to not know",
-        say: "eeg-noh-RAR",
+        say: "eeg-noh-RAHR",
         kind: "verb",
         note: "Second sense: ignoro si vendrá = I don't know if he'll come.",
         example: {
@@ -1795,7 +1795,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-imitar",
         es: "imitar",
         en: "to imitate",
-        say: "ee-mee-TAR",
+        say: "ee-mee-TAHR",
         kind: "verb",
         example: {
           es: "Mi sobrino imita muy bien la voz de su maestro.",
@@ -1806,7 +1806,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-inspirar",
         es: "inspirar",
         en: "to inspire",
-        say: "eens-pee-RAR",
+        say: "eens-pee-RAHR",
         kind: "verb",
         example: {
           es: "Esa maestra inspiró a muchos alumnos a estudiar medicina.",
@@ -1817,7 +1817,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-insultar",
         es: "insultar",
         en: "to insult",
-        say: "een-sool-TAR",
+        say: "een-sool-TAHR",
         kind: "verb",
         example: {
           es: "El árbitro expulsó al jugador por insultar al público.",
@@ -1840,7 +1840,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-interpretar",
         es: "interpretar",
         en: "to interpret",
-        say: "een-tehr-preh-TAR",
+        say: "een-tehr-preh-TAHR",
         kind: "verb",
         note: "Also to perform a role or song: interpretó a Frida en la obra.",
         example: {
@@ -1852,7 +1852,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-inventar",
         es: "inventar",
         en: "to invent; to make up",
-        say: "een-vehn-TAR",
+        say: "een-behn-TAHR",
         kind: "verb",
         note: "¡No inventes! is a very Mexican reaction: no way!",
         example: {
@@ -1864,7 +1864,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-invertir",
         es: "invertir",
         en: "to invest",
-        say: "een-vehr-TEER",
+        say: "een-behr-TEER",
         kind: "verb",
         note: "Stem change: invierto, invirtió. Also to reverse an order.",
         example: {
@@ -1876,7 +1876,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-investigar",
         es: "investigar",
         en: "to investigate; to research",
-        say: "een-vehs-tee-GAR",
+        say: "een-behs-tee-GAHR",
         kind: "verb",
         note: "Spelling: investigué (g→gu before e).",
         example: {
@@ -1888,7 +1888,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-jurar",
         es: "jurar",
         en: "to swear",
-        say: "hoo-RAR",
+        say: "hoo-RAHR",
         kind: "verb",
         note: "Te lo juro = I swear. Not for cursing; that's decir groserías.",
         example: {
@@ -1900,7 +1900,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-juzgar",
         es: "juzgar",
         en: "to judge",
-        say: "hoos-GAR",
+        say: "hoos-GAHR",
         kind: "verb",
         note: "Spelling: juzgué, juzgues (g→gu before e).",
         example: {
@@ -1912,7 +1912,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-lanzar",
         es: "lanzar",
         en: "to throw; to launch",
-        say: "lahn-SAR",
+        say: "lahn-SAHR",
         kind: "verb",
         note: "For throwing, Mexicans often say aventar: aviéntame la pelota.",
         example: {
@@ -1924,7 +1924,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-liberar",
         es: "liberar",
         en: "to free; to release",
-        say: "lee-beh-RAR",
+        say: "lee-beh-RAHR",
         kind: "verb",
         example: {
           es: "Liberaron a las tortugas en la playa al atardecer.",
@@ -1935,7 +1935,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-limitar",
         es: "limitar",
         en: "to limit",
-        say: "lee-mee-TAR",
+        say: "lee-mee-TAHR",
         kind: "verb",
         example: {
           es: "El doctor me pidió limitar la sal y el refresco.",
@@ -1946,7 +1946,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-luchar",
         es: "luchar",
         en: "to fight; to struggle",
-        say: "loo-CHAR",
+        say: "loo-CHAHR",
         kind: "verb",
         note: "Luchar por algo = to fight for something. La lucha libre is Mexican wrestling.",
         example: {
@@ -1958,7 +1958,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-manchar",
         es: "manchar",
         en: "to stain",
-        say: "mahn-CHAR",
+        say: "mahn-CHAHR",
         kind: "verb",
         note: "Often reflexive: mancharse. La mancha = the stain.",
         example: {
@@ -1970,7 +1970,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-masticar",
         es: "masticar",
         en: "to chew",
-        say: "mahs-tee-KAR",
+        say: "mahs-tee-KAHR",
         kind: "verb",
         example: {
           es: "Mastica bien antes de tragar, no hay prisa.",
@@ -1981,7 +1981,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-montar",
         es: "montar",
         en: "to ride; to set up",
-        say: "mohn-TAR",
+        say: "mohn-TAHR",
         kind: "verb",
         note: "Montar a caballo = to ride a horse; for bikes, andar en bici.",
         example: {
@@ -2005,7 +2005,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-narrar",
         es: "narrar",
         en: "to narrate; to tell",
-        say: "nah-RRAR",
+        say: "nah-RRAHR",
         kind: "verb",
         note: "Sports announcers narran el partido.",
         example: {
@@ -2017,7 +2017,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-navegar",
         es: "navegar",
         en: "to sail; to browse",
-        say: "nah-veh-GAR",
+        say: "nah-beh-GAHR",
         kind: "verb",
         note: "Navegar en internet = to browse the web. Spelling: navegué.",
         example: {
@@ -2029,7 +2029,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-nombrar",
         es: "nombrar",
         en: "to name; to appoint",
-        say: "nohm-BRAR",
+        say: "nohm-BRAHR",
         kind: "verb",
         example: {
           es: "Nombraron a Laura gerente de la sucursal.",
@@ -2040,7 +2040,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-observar",
         es: "observar",
         en: "to observe; to watch",
-        say: "ohb-sehr-VAR",
+        say: "ohb-sehr-BAHR",
         kind: "verb",
         example: {
           es: "Observa cómo lo hace ella y luego inténtalo tú.",
@@ -2051,7 +2051,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-ocultar",
         es: "ocultar",
         en: "to hide",
-        say: "oh-kool-TAR",
+        say: "oh-kool-TAHR",
         kind: "verb",
         note: "Esconder is the everyday word; ocultar is slightly more formal.",
         example: {
@@ -2063,7 +2063,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-ocupar",
         es: "ocupar",
         en: "to occupy; to take up",
-        say: "oh-koo-PAR",
+        say: "oh-koo-PAHR",
         kind: "verb",
         note: "Mexican use: ocupar = to need. ¿Ocupas algo? = Do you need anything?",
         example: {
@@ -2087,7 +2087,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-parpadear",
         es: "parpadear",
         en: "to blink",
-        say: "par-pah-deh-AR",
+        say: "pahr-pah-deh-AHR",
         kind: "verb",
         note: "Also for lights: la luz parpadea = the light flickers.",
         example: {
@@ -2135,7 +2135,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-pintar",
         es: "pintar",
         en: "to paint",
-        say: "peen-TAR",
+        say: "peen-TAHR",
         kind: "verb",
         example: {
           es: "Este fin de semana vamos a pintar la cocina de amarillo.",
@@ -2146,7 +2146,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-pisar",
         es: "pisar",
         en: "to step on",
-        say: "pee-SAR",
+        say: "pee-SAHR",
         kind: "verb",
         example: {
           es: "¡No pises ahí, el piso está recién trapeado!",
@@ -2157,7 +2157,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-planchar",
         es: "planchar",
         en: "to iron",
-        say: "plahn-CHAR",
+        say: "plahn-CHAHR",
         kind: "verb",
         example: {
           es: "Tengo que planchar mi camisa para la entrevista de mañana.",
@@ -2168,7 +2168,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-3-presionar",
         es: "presionar",
         en: "to press; to pressure",
-        say: "preh-syoh-NAR",
+        say: "preh-syoh-NAHR",
         kind: "verb",
         note: "Also to pressure someone: no me presiones.",
         example: {
@@ -2202,7 +2202,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-prever",
         es: "prever",
         en: "to foresee",
-        say: "preh-VEHR",
+        say: "preh-BEHR",
         kind: "verb",
         note: "Conjugates like ver: preveo, previó, previsto.",
         example: {
@@ -2225,7 +2225,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-protestar",
         es: "protestar",
         en: "to protest",
-        say: "proh-tehs-TAR",
+        say: "proh-tehs-TAHR",
         kind: "verb",
         note: "Protestar por algo = to protest about something.",
         example: {
@@ -2237,7 +2237,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-provocar",
         es: "provocar",
         en: "to cause / to provoke",
-        say: "proh-voh-KAR",
+        say: "proh-boh-KAHR",
         kind: "verb",
         note: "Usually 'to cause' (an accident, a fire); provoking a person is the second sense.",
         example: {
@@ -2249,7 +2249,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-quemar",
         es: "quemar",
         en: "to burn",
-        say: "keh-MAR",
+        say: "keh-MAHR",
         kind: "verb",
         note: "Reflexive quemarse for burning yourself: me quemé la mano.",
         example: {
@@ -2261,7 +2261,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-rascar",
         es: "rascar",
         en: "to scratch",
-        say: "rahs-KAR",
+        say: "rahs-KAHR",
         kind: "verb",
         note: "Rascarse = to scratch an itch; a cat scratching you is arañar.",
         example: {
@@ -2273,7 +2273,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-reaccionar",
         es: "reaccionar",
         en: "to react",
-        say: "reh-ahk-syoh-NAR",
+        say: "reh-ahk-syoh-NAHR",
         kind: "verb",
         example: {
           es: "El paciente reaccionó bien al nuevo medicamento.",
@@ -2296,7 +2296,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-reemplazar",
         es: "reemplazar",
         en: "to replace",
-        say: "reh-ehm-plah-SAR",
+        say: "reh-ehm-plah-SAHR",
         kind: "verb",
         note: "Also spelled remplazar. Foco is the Mexican word for light bulb.",
         example: {
@@ -2308,7 +2308,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-reflexionar",
         es: "reflexionar",
         en: "to reflect, think over",
-        say: "reh-flehk-syoh-NAR",
+        say: "reh-flehk-syoh-NAHR",
         kind: "verb",
         note: "Means to think deeply; a mirror 'reflects' with reflejar.",
         example: {
@@ -2320,7 +2320,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-relacionar",
         es: "relacionar",
         en: "to relate, link",
-        say: "reh-lah-syoh-NAR",
+        say: "reh-lah-syoh-NAHR",
         kind: "verb",
         note: "Relacionarse con = to mix with people or be connected to something.",
         example: {
@@ -2332,7 +2332,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-reparar",
         es: "reparar",
         en: "to repair",
-        say: "reh-pah-RAR",
+        say: "reh-pah-RAHR",
         kind: "verb",
         note: "In everyday speech Mexicans more often say arreglar or componer.",
         example: {
@@ -2344,7 +2344,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-repartir",
         es: "repartir",
         en: "to hand out / to deliver",
-        say: "reh-par-TEER",
+        say: "reh-pahr-TEER",
         kind: "verb",
         note: "Also to divide up among people: repartir el pastel.",
         example: {
@@ -2356,7 +2356,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-representar",
         es: "representar",
         en: "to represent",
-        say: "reh-preh-sehn-TAR",
+        say: "reh-preh-sehn-TAHR",
         kind: "verb",
         example: {
           es: "Ella representa a la empresa en las juntas con el gobierno.",
@@ -2367,7 +2367,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-rescatar",
         es: "rescatar",
         en: "to rescue",
-        say: "rehs-kah-TAR",
+        say: "rehs-kah-TAHR",
         kind: "verb",
         example: {
           es: "Los bomberos rescataron al perrito del canal.",
@@ -2378,7 +2378,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-reservar",
         es: "reservar",
         en: "to reserve / to book",
-        say: "reh-sehr-VAR",
+        say: "reh-sehr-BAHR",
         kind: "verb",
         note: "For hotels Mexicans also say hacer una reservación (Spain: una reserva).",
         example: {
@@ -2402,7 +2402,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-respetar",
         es: "respetar",
         en: "to respect",
-        say: "rehs-peh-TAR",
+        say: "rehs-peh-TAHR",
         kind: "verb",
         example: {
           es: "Aquí nadie respeta los límites de velocidad.",
@@ -2413,7 +2413,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-respirar",
         es: "respirar",
         en: "to breathe",
-        say: "rehs-pee-RAR",
+        say: "rehs-pee-RAHR",
         kind: "verb",
         note: "Respirar hondo = to take a deep breath.",
         example: {
@@ -2425,7 +2425,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-restar",
         es: "restar",
         en: "to subtract",
-        say: "rehs-TAR",
+        say: "rehs-TAHR",
         kind: "verb",
         note: "Also 'to remain': restan diez minutos. The noun is la resta.",
         example: {
@@ -2437,7 +2437,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-resultar",
         es: "resultar",
         en: "to turn out",
-        say: "reh-sool-TAR",
+        say: "reh-sool-TAHR",
         kind: "verb",
         note: "Resulta que… = it turns out that…, a very common way to open a story.",
         example: {
@@ -2449,7 +2449,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-retirar",
         es: "retirar",
         en: "to withdraw / to remove",
-        say: "reh-tee-RAR",
+        say: "reh-tee-RAHR",
         kind: "verb",
         note: "Retirarse = to retire from work, or to excuse yourself: me retiro, buenas noches.",
         example: {
@@ -2461,7 +2461,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-rodear",
         es: "rodear",
         en: "to surround",
-        say: "roh-deh-AR",
+        say: "roh-deh-AHR",
         kind: "verb",
         example: {
           es: "Un jardín con árboles frutales rodea la casa de mi abuela.",
@@ -2472,7 +2472,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-roncar",
         es: "roncar",
         en: "to snore",
-        say: "rohn-KAR",
+        say: "rohn-KAHR",
         kind: "verb",
         example: {
           es: "Mi esposo ronca tanto que me cambio de cuarto.",
@@ -2483,7 +2483,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-salvar",
         es: "salvar",
         en: "to save / to rescue",
-        say: "sahl-VAR",
+        say: "sahl-BAHR",
         kind: "verb",
         note: "Saving money is ahorrar and saving a file is guardar, never salvar.",
         example: {
@@ -2495,7 +2495,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-separar",
         es: "separar",
         en: "to separate",
-        say: "seh-pah-RAR",
+        say: "seh-pah-RAHR",
         kind: "verb",
         note: "Separarse = to split up as a couple.",
         example: {
@@ -2507,7 +2507,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-significar",
         es: "significar",
         en: "to mean",
-        say: "seeg-nee-fee-KAR",
+        say: "seeg-nee-fee-KAHR",
         kind: "verb",
         note: "For 'what do you mean?' say ¿qué quieres decir?, not significar.",
         example: {
@@ -2519,7 +2519,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-sobrar",
         es: "sobrar",
         en: "to be left over",
-        say: "soh-BRAR",
+        say: "soh-BRAHR",
         kind: "verb",
         note: "Works like gustar: me sobra tiempo. Las sobras = leftovers.",
         example: {
@@ -2531,7 +2531,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-solucionar",
         es: "solucionar",
         en: "to solve",
-        say: "soh-loo-syoh-NAR",
+        say: "soh-loo-syoh-NAHR",
         kind: "verb",
         note: "Synonym of resolver; in conversation Mexicans also say arreglar.",
         example: {
@@ -2543,7 +2543,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-soportar",
         es: "soportar",
         en: "to stand, bear",
-        say: "soh-pohr-TAR",
+        say: "soh-pohr-TAHR",
         kind: "verb",
         note: "Also to bear a weight. Moral support is apoyar, not soportar.",
         example: {
@@ -2579,7 +2579,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-sudar",
         es: "sudar",
         en: "to sweat",
-        say: "soo-DAR",
+        say: "soo-DAHR",
         kind: "verb",
         example: {
           es: "Sudé muchísimo esperando el metro en pleno mayo.",
@@ -2590,7 +2590,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-sumar",
         es: "sumar",
         en: "to add (up)",
-        say: "soo-MAR",
+        say: "soo-MAHR",
         kind: "verb",
         note: "Adding numbers only; adding an ingredient is agregar. The noun is la suma.",
         example: {
@@ -2614,7 +2614,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-tapar",
         es: "tapar",
         en: "to cover",
-        say: "tah-PAR",
+        say: "tah-PAHR",
         kind: "verb",
         note: "Also to block: me tapaste la vista. La tapa = lid.",
         example: {
@@ -2638,7 +2638,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-temblar",
         es: "temblar",
         en: "to shake, tremble",
-        say: "tehm-BLAR",
+        say: "tehm-BLAHR",
         kind: "verb",
         note: "In Mexico, está temblando means an earthquake is happening. Stem-changing: tiemblo.",
         example: {
@@ -2650,7 +2650,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-tragar",
         es: "tragar",
         en: "to swallow",
-        say: "trah-GAR",
+        say: "trah-GAHR",
         kind: "verb",
         note: "Informally also 'to wolf down food'; un tragón is a big eater.",
         example: {
@@ -2662,7 +2662,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-transformar",
         es: "transformar",
         en: "to transform",
-        say: "trahns-fohr-MAR",
+        say: "trahns-fohr-MAHR",
         kind: "verb",
         example: {
           es: "Transformaron la vieja fábrica en un centro cultural.",
@@ -2673,7 +2673,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-transportar",
         es: "transportar",
         en: "to transport",
-        say: "trahns-pohr-TAR",
+        say: "trahns-pohr-TAHR",
         kind: "verb",
         example: {
           es: "Esta empresa transporta fruta de Michoacán a la capital.",
@@ -2684,7 +2684,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-ubicar",
         es: "ubicar",
         en: "to locate",
-        say: "oo-bee-KAR",
+        say: "oo-bee-KAHR",
         kind: "verb",
         note: "Very Mexican: ubicarse = to get your bearings; ¿ya te ubicas? = do you know where you are?",
         example: {
@@ -2696,7 +2696,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-untar",
         es: "untar",
         en: "to spread (butter, cream)",
-        say: "oon-TAR",
+        say: "oon-TAHR",
         kind: "verb",
         note: "For butter, cream or lotion; spreading news is difundir.",
         example: {
@@ -2708,7 +2708,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-utilizar",
         es: "utilizar",
         en: "to use, utilize",
-        say: "oo-tee-lee-SAR",
+        say: "oo-tee-lee-SAHR",
         kind: "verb",
         note: "Slightly more formal than usar; common on signs and in offices.",
         example: {
@@ -2720,7 +2720,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-variar",
         es: "variar",
         en: "to vary",
-        say: "vah-RYAHR",
+        say: "bah-RYAHR",
         kind: "verb",
         note: "Para variar = 'for a change', often sarcastic: llegó tarde, para variar.",
         example: {
@@ -2732,7 +2732,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-vigilar",
         es: "vigilar",
         en: "to watch over, keep an eye on",
-        say: "vee-hee-LAR",
+        say: "bee-hee-LAHR",
         kind: "verb",
         note: "Also 'to guard'; un vigilante is a security guard.",
         example: {
@@ -2744,7 +2744,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-verbos-4-vomitar",
         es: "vomitar",
         en: "to vomit",
-        say: "voh-mee-TAR",
+        say: "boh-mee-TAHR",
         kind: "verb",
         example: {
           es: "El niño vomitó dos veces en la noche; llévalo al doctor.",
@@ -2845,7 +2845,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-atractivo",
         es: "atractivo",
         en: "attractive",
-        say: "ah-trahk-TEE-voh",
+        say: "ah-trahk-TEE-boh",
         kind: "adjective",
         note: "Also a noun: el atractivo turístico = tourist attraction.",
         example: {
@@ -2880,7 +2880,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-breve",
         es: "breve",
         en: "brief",
-        say: "BREH-veh",
+        say: "BREH-beh",
         kind: "adjective",
         note: "En breve = shortly, in a moment.",
         example: {
@@ -2904,7 +2904,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-civil",
         es: "civil",
         en: "civil",
-        say: "see-VEEL",
+        say: "see-BEEL",
         kind: "adjective",
         note: "Casarse por el civil = to have the legal (non-church) wedding; el registro civil issues the papers.",
         example: {
@@ -2963,7 +2963,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-conveniente",
         es: "conveniente",
         en: "convenient, advisable",
-        say: "kohn-veh-NYEHN-teh",
+        say: "kohn-beh-NYEHN-teh",
         kind: "adjective",
         note: "Often means 'advisable' rather than 'handy'; for a handy location say queda cerca or es práctico.",
         example: {
@@ -3070,7 +3070,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-diverso",
         es: "diverso",
         en: "diverse",
-        say: "dee-VEHR-soh",
+        say: "dee-BEHR-soh",
         kind: "adjective",
         note: "Plural before a noun means 'various': por diversos motivos.",
         example: {
@@ -3151,7 +3151,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-espectacular",
         es: "espectacular",
         en: "spectacular",
-        say: "ehs-pehk-tah-koo-LAR",
+        say: "ehs-pehk-tah-koo-LAHR",
         kind: "adjective",
         example: {
           es: "La vista desde la pirámide es espectacular.",
@@ -3174,7 +3174,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-exclusivo",
         es: "exclusivo",
         en: "exclusive",
-        say: "ehks-kloo-SEE-voh",
+        say: "ehks-kloo-SEE-boh",
         kind: "adjective",
         example: {
           es: "Es una oferta exclusiva para clientes con tarjeta.",
@@ -3231,7 +3231,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-favorito",
         es: "favorito",
         en: "favorite",
-        say: "fah-voh-REE-toh",
+        say: "fah-boh-REE-toh",
         kind: "adjective",
         example: {
           es: "¿Cuál es tu platillo favorito de la cocina mexicana?",
@@ -3359,7 +3359,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-1-inevitable",
         es: "inevitable",
         en: "inevitable, unavoidable",
-        say: "ee-neh-vee-TAH-bleh",
+        say: "ee-neh-bee-TAH-bleh",
         kind: "adjective",
         example: {
           es: "Con esta lluvia, el tráfico es inevitable.",
@@ -3450,7 +3450,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-invisible",
         es: "invisible",
         en: "invisible",
-        say: "een-vee-SEE-bleh",
+        say: "een-bee-SEE-bleh",
         kind: "adjective",
         example: {
           es: "Los microbios son invisibles a simple vista.",
@@ -3555,7 +3555,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-maravilloso",
         es: "maravilloso",
         en: "wonderful",
-        say: "mah-rah-vee-YOH-soh",
+        say: "mah-rah-bee-YOH-soh",
         kind: "adjective",
         example: {
           es: "¡Qué maravilloso que toda la familia venga en diciembre!",
@@ -3601,7 +3601,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-negativo",
         es: "negativo",
         en: "negative",
-        say: "neh-gah-TEE-voh",
+        say: "neh-gah-TEE-boh",
         kind: "adjective",
         example: {
           es: "La prueba de covid salió negativa, qué alivio.",
@@ -3658,7 +3658,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-obvio",
         es: "obvio",
         en: "obvious",
-        say: "OHB-vyoh",
+        say: "OHB-byoh",
         kind: "adjective",
         note: "Young Mexicans use '¡obvio!' on its own to mean 'duh, of course'.",
         example: {
@@ -3741,7 +3741,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-popular",
         es: "popular",
         en: "popular",
-        say: "poh-poo-LAR",
+        say: "poh-poo-LAHR",
         kind: "adjective",
         note: "Also means working-class: una colonia popular.",
         example: {
@@ -3753,7 +3753,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-positivo",
         es: "positivo",
         en: "positive",
-        say: "poh-see-TEE-voh",
+        say: "poh-see-TEE-boh",
         kind: "adjective",
         example: {
           es: "Mi mamá siempre tiene una actitud positiva.",
@@ -3868,7 +3868,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-salvaje",
         es: "salvaje",
         en: "wild",
-        say: "sahl-VAH-heh",
+        say: "sahl-BAH-heh",
         kind: "adjective",
         note: "Same form for masculine and feminine.",
         example: {
@@ -4031,7 +4031,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-violento",
         es: "violento",
         en: "violent",
-        say: "vyoh-LEHN-toh",
+        say: "byoh-LEHN-toh",
         kind: "adjective",
         example: {
           es: "La película tiene escenas demasiado violentas para los niños.",
@@ -4042,7 +4042,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-adjetivos-2-visible",
         es: "visible",
         en: "visible",
-        say: "vee-SEE-bleh",
+        say: "bee-SEE-bleh",
         kind: "adjective",
         example: {
           es: "El rayón sigue visible en la puerta del carro.",
@@ -4422,7 +4422,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-personas-y-sociedad-invitado",
         es: "invitado",
         en: "guest",
-        say: "een-vee-TAH-doh",
+        say: "een-bee-TAH-doh",
         kind: "noun",
         article: "el",
         note: "A hotel guest is a huésped, not an invitado.",
@@ -4691,7 +4691,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-personas-y-sociedad-viajero",
         es: "viajero",
         en: "traveler",
-        say: "vyah-HEH-roh",
+        say: "byah-HEH-roh",
         kind: "noun",
         article: "el",
         note: "Feminine viajera. A bus station is 'la central de autobuses'.",
@@ -4704,7 +4704,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-personas-y-sociedad-victima",
         es: "víctima",
         en: "victim",
-        say: "VEEK-tee-mah",
+        say: "BEEK-tee-mah",
         kind: "noun",
         article: "la",
         note: "Always feminine, even for a man: 'él fue la víctima'.",
@@ -4717,7 +4717,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-personas-y-sociedad-viuda",
         es: "viuda",
         en: "widow",
-        say: "VYOO-dah",
+        say: "BYOO-dah",
         kind: "noun",
         article: "la",
         note: "'Viuda negra' is the black widow spider.",
@@ -4730,7 +4730,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-personas-y-sociedad-viudo",
         es: "viudo",
         en: "widower",
-        say: "VYOO-doh",
+        say: "BYOO-doh",
         kind: "noun",
         article: "el",
         note: "'Quedar viudo' means to be widowed.",
@@ -4743,7 +4743,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-personas-y-sociedad-voluntario",
         es: "voluntario",
         en: "volunteer",
-        say: "voh-loon-TAH-ryoh",
+        say: "boh-loon-TAH-ryoh",
         kind: "noun",
         article: "el",
         note: "Feminine voluntaria; 'de manera voluntaria' means voluntarily.",
@@ -4843,7 +4843,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-1-alternativa",
         es: "alternativa",
         en: "alternative",
-        say: "ahl-tehr-nah-TEE-vah",
+        say: "ahl-tehr-nah-TEE-bah",
         kind: "noun",
         article: "la",
         example: {
@@ -4868,7 +4868,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-1-aventura",
         es: "aventura",
         en: "adventure",
-        say: "ah-vehn-TOO-rah",
+        say: "ah-behn-TOO-rah",
         kind: "noun",
         article: "la",
         example: {
@@ -5192,7 +5192,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-1-desventaja",
         es: "desventaja",
         en: "disadvantage",
-        say: "dehs-vehn-TAH-hah",
+        say: "dehs-behn-TAH-hah",
         kind: "noun",
         article: "la",
         example: {
@@ -5229,7 +5229,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-1-diversion",
         es: "diversión",
         en: "fun",
-        say: "dee-vehr-SYOHN",
+        say: "dee-behr-SYOHN",
         kind: "noun",
         article: "la",
         example: {
@@ -5323,7 +5323,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-2-evolucion",
         es: "evolución",
         en: "evolution",
-        say: "eh-voh-loo-SYOHN",
+        say: "eh-boh-loo-SYOHN",
         kind: "noun",
         article: "la",
         note: "Also the progress of a patient or a situation, not only Darwin.",
@@ -5675,7 +5675,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-2-maravilla",
         es: "maravilla",
         en: "wonder",
-        say: "mah-rah-VEE-yah",
+        say: "mah-rah-BEE-yah",
         kind: "noun",
         article: "la",
         note: "De maravilla = wonderfully: Me fue de maravilla en la entrevista.",
@@ -5763,7 +5763,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-2-motivo",
         es: "motivo",
         en: "reason / motive",
-        say: "moh-TEE-voh",
+        say: "moh-TEE-boh",
         kind: "noun",
         article: "el",
         note: "Con motivo de = on the occasion of; sin motivo = for no reason.",
@@ -5776,7 +5776,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-2-movimiento",
         es: "movimiento",
         en: "movement",
-        say: "moh-vee-MYEHN-toh",
+        say: "moh-bee-MYEHN-toh",
         kind: "noun",
         article: "el",
         example: {
@@ -5788,7 +5788,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-2-novedad",
         es: "novedad",
         en: "novelty / news",
-        say: "noh-veh-DAHD",
+        say: "noh-beh-DAHD",
         kind: "noun",
         article: "la",
         note: "¿Qué novedades? = What's new?; sin novedad = nothing to report.",
@@ -5899,7 +5899,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-3-participacion",
         es: "participación",
         en: "participation",
-        say: "par-tee-see-pah-SYOHN",
+        say: "pahr-tee-see-pah-SYOHN",
         kind: "noun",
         article: "la",
         example: {
@@ -6358,7 +6358,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-3-variedad",
         es: "variedad",
         en: "variety",
-        say: "vah-ryeh-DAHD",
+        say: "bah-ryeh-DAHD",
         kind: "noun",
         article: "la",
         example: {
@@ -6370,7 +6370,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-3-venganza",
         es: "venganza",
         en: "revenge",
-        say: "vehn-GAHN-sah",
+        say: "behn-GAHN-sah",
         kind: "noun",
         article: "la",
         note: "Verb: vengarse de alguien = to take revenge on someone.",
@@ -6383,7 +6383,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-3-ventaja",
         es: "ventaja",
         en: "advantage",
-        say: "vehn-TAH-hah",
+        say: "behn-TAH-hah",
         kind: "noun",
         article: "la",
         note: "Opposite: desventaja. llevar ventaja = to be ahead.",
@@ -6396,7 +6396,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-3-violencia",
         es: "violencia",
         en: "violence",
-        say: "vyoh-LEHN-syah",
+        say: "byoh-LEHN-syah",
         kind: "noun",
         article: "la",
         example: {
@@ -6408,7 +6408,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-ideas-y-conceptos-3-vistazo",
         es: "vistazo",
         en: "glance / quick look",
-        say: "vees-TAH-soh",
+        say: "bees-TAH-soh",
         kind: "noun",
         article: "el",
         note: "Almost always with echar: echar un vistazo = to take a look.",
@@ -6548,7 +6548,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-objetos-y-materiales-carbon",
         es: "carbón",
         en: "coal / charcoal",
-        say: "kar-BOHN",
+        say: "kahr-BOHN",
         kind: "noun",
         article: "el",
         note: "A Mexican barbecue is a carne asada, grilled over carbón.",
@@ -7011,7 +7011,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-objetos-y-materiales-polvo",
         es: "polvo",
         en: "dust / powder",
-        say: "POHL-voh",
+        say: "POHL-boh",
         kind: "noun",
         article: "el",
         note: "Also powder: leche en polvo = powdered milk; sacudir = to dust.",
@@ -7141,7 +7141,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-objetos-y-materiales-vidrio",
         es: "vidrio",
         en: "glass",
-        say: "VEE-dryoh",
+        say: "BEE-dryoh",
         kind: "noun",
         article: "el",
         note: "Glass as a material; a drinking glass is a vaso. Spain often says cristal.",
@@ -7216,7 +7216,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-1-arcoiris",
         es: "arcoíris",
         en: "rainbow",
-        say: "ar-koh-EE-rees",
+        say: "ahr-koh-EE-rees",
         kind: "noun",
         article: "el",
         note: "Same form in the plural: los arcoíris. Also written arco iris.",
@@ -7229,7 +7229,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-1-ardilla",
         es: "ardilla",
         en: "squirrel",
-        say: "ar-DEE-yah",
+        say: "ahr-DEE-yah",
         kind: "noun",
         article: "la",
         example: {
@@ -7253,7 +7253,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-1-atardecer",
         es: "atardecer",
         en: "sunset / dusk",
-        say: "ah-tar-deh-SEHR",
+        say: "ah-tahr-deh-SEHR",
         kind: "noun",
         article: "el",
         note: "The time of day; the sunset itself is often la puesta del sol.",
@@ -7305,7 +7305,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-1-carcel",
         es: "cárcel",
         en: "jail / prison",
-        say: "KAR-sehl",
+        say: "KAHR-sehl",
         kind: "noun",
         article: "la",
         example: {
@@ -7467,7 +7467,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-1-cueva",
         es: "cueva",
         en: "cave",
-        say: "KWEH-vah",
+        say: "KWEH-bah",
         kind: "noun",
         article: "la",
         example: {
@@ -7654,7 +7654,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-1-lagartija",
         es: "lagartija",
         en: "lizard",
-        say: "lah-gar-TEE-hah",
+        say: "lah-gahr-TEE-hah",
         kind: "noun",
         article: "la",
         note: "A small lizard. Lagartijas also means push-ups at the gym.",
@@ -8137,7 +8137,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-2-universo",
         es: "universo",
         en: "universe",
-        say: "oo-nee-VEHR-soh",
+        say: "oo-nee-BEHR-soh",
         kind: "noun",
         article: "el",
         example: {
@@ -8149,7 +8149,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-2-venado",
         es: "venado",
         en: "deer",
-        say: "veh-NAH-doh",
+        say: "beh-NAH-doh",
         kind: "noun",
         article: "el",
         note: "The usual word in Mexico; ciervo sounds literary or European.",
@@ -8162,7 +8162,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-2-veneno",
         es: "veneno",
         en: "poison / venom",
-        say: "veh-NEH-noh",
+        say: "beh-NEH-noh",
         kind: "noun",
         article: "el",
         example: {
@@ -8174,7 +8174,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-naturaleza-ciencia-y-lugares-2-virus",
         es: "virus",
         en: "virus",
-        say: "VEE-roos",
+        say: "BEE-roos",
         kind: "noun",
         article: "el",
         note: "Same form in the plural: los virus.",
@@ -8262,7 +8262,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-arquitectura",
         es: "arquitectura",
         en: "architecture",
-        say: "ar-kee-tehk-TOO-rah",
+        say: "ahr-kee-tehk-TOO-rah",
         kind: "noun",
         article: "la",
         example: {
@@ -8274,7 +8274,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-atletismo",
         es: "atletismo",
         en: "track and field",
-        say: "aht-leh-TEES-moh",
+        say: "ah-tleh-TEES-moh",
         kind: "noun",
         article: "el",
         example: {
@@ -8325,7 +8325,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-calaverita",
         es: "calaverita",
         en: "sugar skull / Day of the Dead poem",
-        say: "kah-lah-veh-REE-tah",
+        say: "kah-lah-beh-REE-tah",
         kind: "noun",
         article: "la",
         note: "Both the candy skull on the ofrenda and the playful rhymed verse written for Día de Muertos.",
@@ -8338,7 +8338,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-carnaval",
         es: "carnaval",
         en: "carnival",
-        say: "kar-nah-VAHL",
+        say: "kahr-nah-BAHL",
         kind: "noun",
         article: "el",
         example: {
@@ -8350,7 +8350,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-cartas",
         es: "cartas",
         en: "playing cards",
-        say: "KAR-tahs",
+        say: "KAHR-tahs",
         kind: "noun",
         article: "las",
         note: "Also means letters (mail); context tells you which. A deck is la baraja.",
@@ -8527,7 +8527,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-fuegos-artificiales",
         es: "fuegos artificiales",
         en: "fireworks",
-        say: "FWEH-gohs ar-tee-fee-SYAH-lehs",
+        say: "FWEH-gohs ahr-tee-fee-SYAH-lehs",
         kind: "noun",
         article: "los",
         note: "Small firecrackers are cohetes; the whole display is also called pirotecnia.",
@@ -8795,7 +8795,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-victoria",
         es: "victoria",
         en: "victory",
-        say: "veek-TOH-ryah",
+        say: "beek-TOH-ryah",
         kind: "noun",
         article: "la",
         example: {
@@ -8807,7 +8807,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-videojuego",
         es: "videojuego",
         en: "video game",
-        say: "vee-deh-oh-HWEH-goh",
+        say: "bee-deh-oh-HWEH-goh",
         kind: "noun",
         article: "el",
         example: {
@@ -8819,7 +8819,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-violin",
         es: "violín",
         en: "violin",
-        say: "vyoh-LEEN",
+        say: "byoh-LEEN",
         kind: "noun",
         article: "el",
         example: {
@@ -8831,7 +8831,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tiempo-libre-deportes-y-cultura-voleibol",
         es: "voleibol",
         en: "volleyball",
-        say: "voh-lay-BOHL",
+        say: "boh-lay-BOHL",
         kind: "noun",
         article: "el",
         note: "Often shortened to voli; beach volleyball is voleibol de playa.",
@@ -8866,7 +8866,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-noticias-gobierno-y-ley-arma",
         es: "arma",
         en: "weapon",
-        say: "AR-mah",
+        say: "AHR-mah",
         kind: "noun",
         article: "el",
         note: "Feminine, but takes el/un before the stressed a-: el arma, un arma, las armas.",
@@ -8879,7 +8879,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-noticias-gobierno-y-ley-articulo",
         es: "artículo",
         en: "article",
-        say: "ar-TEE-koo-loh",
+        say: "ahr-TEE-koo-loh",
         kind: "noun",
         article: "el",
         note: "A news piece, a section of a law (artículo 123) or a product item.",
@@ -9209,7 +9209,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-noticias-gobierno-y-ley-militar",
         es: "militar",
         en: "military / soldier",
-        say: "mee-lee-TAR",
+        say: "mee-lee-TAHR",
         kind: "noun",
         article: "el / la",
         note: "Also an adjective: base militar. As a noun, a service member: un militar, una militar.",
@@ -9260,7 +9260,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-noticias-gobierno-y-ley-partido-politico",
         es: "partido político",
         en: "political party",
-        say: "par-TEE-doh poh-LEE-tee-koh",
+        say: "pahr-TEE-doh poh-LEE-tee-koh",
         kind: "noun",
         article: "el",
         note: "Partido alone can also be a match: partido de futbol.",
@@ -9477,7 +9477,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-noticias-gobierno-y-ley-voto",
         es: "voto",
         en: "vote",
-        say: "VOH-toh",
+        say: "BOH-toh",
         kind: "noun",
         article: "el",
         note: "Verb: votar. Also a vow: voto de silencio.",
@@ -9629,7 +9629,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tecnologia-viajes-y-emergencias-evacuacion",
         es: "evacuación",
         en: "evacuation",
-        say: "eh-vah-kwah-SYOHN",
+        say: "eh-bah-kwah-SYOHN",
         kind: "noun",
         article: "la",
         note: "Simulacros de evacuación (drills) are routine in Mexican offices and schools.",
@@ -9681,7 +9681,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tecnologia-viajes-y-emergencias-laptop",
         es: "laptop",
         en: "laptop",
-        say: "LAP-tohp",
+        say: "LAHP-tohp",
         kind: "noun",
         article: "la",
         note: "Feminine in Mexico (la laptop); Spain says el portátil.",
@@ -9809,7 +9809,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tecnologia-viajes-y-emergencias-software",
         es: "software",
         en: "software",
-        say: "SOFT-wehr",
+        say: "SOHFT-wehr",
         kind: "noun",
         article: "el",
         note: "Pronounced roughly as in English; it never takes a plural.",
@@ -9861,7 +9861,7 @@ export const EXTRA_DECKS: Deck[] = [
         id: "extra-tecnologia-viajes-y-emergencias-visa",
         es: "visa",
         en: "visa",
-        say: "VEE-sah",
+        say: "BEE-sah",
         kind: "noun",
         article: "la",
         note: "Spain says visado; in Mexico it is always la visa.",
