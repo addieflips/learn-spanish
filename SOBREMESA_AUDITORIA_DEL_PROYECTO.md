@@ -1,9 +1,9 @@
 # Sobremesa — Auditoría completa del proyecto (Tarjeta 01)
 
 **Fecha:** 24 de noviembre de 2026
-**Versión auditada:** rama `main`, commit `bf11088` (la misma versión publicada en producción; despliegue de Netlify `6b05ac2e…`, publicado el 24/11/2026 a las 15:25 UTC).
+**Versión auditada:** rama `main`, commit `bf11088` (la misma versión publicada en producción; despliegue de Netlify `6b05ac2e…`, publicado el 24/11/2026 a las 15:25 UTC). **Actualizada** con `main` en `17e8902`, que integra el PR #5 (corrección de pronunciación) y el PR #6 (Tarjeta 00 en `docs/`). Ese cambio solo toca contenido y documentación; el código de la aplicación es idéntico.
 **Tipo de tarea:** auditoría de solo lectura. No se modificó código, contenido, base de datos, configuración ni dependencias del proyecto. El único cambio es este documento.
-**Documentos de referencia:** Tarjeta 00 (instrucciones permanentes, incluidas en las instrucciones del proyecto), las reglas permanentes de Sobremesa, las decisiones de Addie del 24/11/2026 y la auditoría anterior en inglés (`SOBREMESA_PROJECT_AUDIT.md`), que esta amplía y vuelve a verificar.
+**Documentos de referencia:** Tarjeta 00 (`docs/TARJETA_00.md`, más su versión en inglés y `docs/TARJETA_00_RECONCILIATION.md`), las reglas permanentes de Sobremesa, las decisiones de Addie del 24/11/2026 y la auditoría anterior en inglés (`SOBREMESA_PROJECT_AUDIT.md`), que esta amplía y vuelve a verificar.
 
 ### Cómo leer este documento
 
@@ -48,7 +48,7 @@ Comparada con la Tarjeta 00 y con la dirección de producto de Addie («Sobremes
   - Los errores muestran al visitante la consulta SQL completa. [H, en local]
   - Cada página descarga las 6,697 tarjetas: 2.5 MB de JavaScript, 767 KB comprimidos. [H]
   - No hay ninguna prueba automatizada. [H]
-- **Pronunciación:** 981 guías escriben la *v* española como la *v* inglesa. Hay una corrección en curso en otra rama, aún no integrada en `main`. [H]
+- **Pronunciación:** las 981 guías que escribían la *v* española como la *v* inglesa ya se corrigieron en `main` (PR #5), junto con otros errores de sonido y acento en 1,698 tarjetas. El script `scripts/check-pronunciation.mjs` revisa las 6,697 guías y reporta 0 problemas. Sigue sin haber audio. [H]
 
 El contenido existente es un activo valioso. La recomendación central es **conservarlo como banco de vocabulario y repaso**, sin cambiar los identificadores de tarjeta, y construir encima un modelo curricular con lecciones y dominio basado en evidencia.
 
@@ -62,7 +62,8 @@ El contenido existente es un activo valioso. La recomendación central es **cons
 | Modelo educativo | Tarjetas de reconocimiento; lejos de la visión de la Tarjeta 00. [H] |
 | Medición del aprendizaje | No confiable: dominio inflable y basado en una sola actividad. [H] |
 | Pruebas | No existen. [H] |
-| Trabajo en curso (no está en `main`) | Rama `claude/project-thread-fl3813`: corrección de guías de pronunciación y una verificación automática (1 commit, 15 archivos). Correcciones de la Fase 1 en otro hilo, sin rama publicada al momento de esta auditoría. **Todo esto se considera pendiente, no resuelto.** [H] |
+| Integrado desde la primera versión de esta auditoría | PR #5: corrección de las guías de pronunciación y script de verificación. PR #6: Tarjeta 00 en `docs/`, documento de conciliación y `SOBREMESA_PROJECT_STATUS.md`. [H] |
+| Trabajo en curso (no está en `main`) | Correcciones de la Fase 1 (dominio, errores, racha, etc.) en otro hilo. **Se consideran pendientes, no resueltas.** [H] |
 
 ## 3. Arquitectura existente
 
@@ -109,6 +110,9 @@ Hay dos paquetes «extraneous» en `node_modules` (`@emnapi/runtime`, `@img/shar
 learn-spanish/
 ├─ README.md                      guía (parcialmente desactualizada: habla de «siete mazos»)
 ├─ SOBREMESA_PROJECT_AUDIT.md     auditoría anterior (inglés)
+├─ SOBREMESA_PROJECT_STATUS.md    estado del trabajo: qué se corrigió, qué se probó, qué falta
+├─ docs/                          TARJETA_00.md (es), TARJETA_00.en.md, TARJETA_00_RECONCILIATION.md, README.md
+├─ scripts/check-pronunciation.mjs  verificación de las guías de pronunciación (no está en package.json)
 ├─ netlify.toml                   build, dev, omisión del escaneo de la clave web pública de Firebase
 ├─ vite.config.ts · tsconfig.json · package.json · package-lock.json
 ├─ netlify/database/migrations/
@@ -205,7 +209,7 @@ Hay un texto estático que no refleja el estado real: el pie de página dice «P
 | E2 | **La opción múltiple otorga dominio.** Acertar = «Got it» (+1 caja). | Reconocer entre 4 opciones cuenta igual que recordar. Los distractores son tarjetas al azar del mismo mazo, a menudo fáciles de descartar. Contradice la decisión de Addie. | `estudiar.$deckSlug.tsx` (`buildChoices`, `submit`) |
 | E3 | **La racha se reinicia a 0** si pasa más de un día; mensaje «Study today to keep it». | Presión y castigo por días perdidos. Contradice la Tarjeta 00 y la decisión de Addie (la racha debe pausarse). | `liveStreak()` y el `UPDATE` de rachas en `progress.server.ts` |
 | E4 | **Errores técnicos visibles.** Ninguna ruta tiene `errorComponent`; el error por defecto muestra «Something went wrong!» con la consulta SQL completa. | Exposición de detalles internos y mala experiencia. Comprobado en local en `/progreso`. | `__root.tsx` y todas las rutas |
-| E5 | **981 guías de pronunciación** escriben *v* como la *v* inglesa (p. ej. *vivir → VEE-voh*, *por favor → por fah-VOR*). | Enseña un sonido incorrecto para el español mexicano. Hay corrección en curso en la rama `claude/project-thread-fl3813`, no integrada. | `say` en `src/lib/decks*.ts` |
+| E5 | ~~**981 guías de pronunciación** escribían *v* como la *v* inglesa.~~ **Resuelto en `main` (PR #5).** | Se corrigieron 1,698 tarjetas; `node scripts/check-pronunciation.mjs` → «6697 pronunciation guides checked, 0 with problems» (ejecutado en esta auditoría). Pendiente: el script no corre automáticamente en cada PR. | `say` en `src/lib/decks*.ts`, `scripts/check-pronunciation.mjs` |
 | E6 | **El calendario de actividad usa la fecha UTC del servidor** como «hoy», mientras las rachas usan la fecha local del navegador. | Por la tarde y la noche en México, el repaso de hoy aparece en la casilla de mañana o no aparece. | `getProgressData` (`current_date`) |
 | E7 | **Fallo silencioso al vincular la cuenta.** Si `signIn` falla, el error se ignora. | La persona se ve con la sesión iniciada, pero su progreso se guarda en un estudiante anónimo. | `AccountMenu.tsx` (`catch { linkedUid.current = null }`) |
 | E8 | **Contradicciones de contenido.** *almuerzo* = «lunch» en un mazo, y en otro una nota correcta dice que en México es comida de media mañana. *billete* (México: *boleto*), *ascensor*, *bocadillo de queso manchego*, ejemplo con Cádiz. | Español de España presentado por defecto en mazos iniciales. | `decks.ts` (`comida-almuerzo`, `viaje-billete`, etc.) |
@@ -351,7 +355,7 @@ Ninguno de los puntos L1–L15 aplica todavía. Para que un tutor cumpla la Tarj
 | Velocidad y repetición de fragmentos | No existe |
 | Reconocimiento de voz | No existe |
 | Evaluación de pronunciación | No existe |
-| Pronunciación mexicana | Solo por escrito (`say`), con el error E5 |
+| Pronunciación mexicana | Solo por escrito (`say`); las guías ya siguen reglas mexicanas (PR #5) |
 | Funcionalidad solo visual | Instrucciones «Dilo en voz alta» sin micrófono (sección 8) |
 
 ### Journal (sección P)
@@ -477,7 +481,7 @@ Escalabilidad: Postgres con índices en `(learner_id, due_at)` y `(learner_id, r
 | Falta de práctica contextual | No hay textos, diálogos interactivos ni escenarios [H] |
 | Retención a largo plazo | Hay espaciado, pero inflable y medido con una sola caja [H] |
 | Contenido poco natural | Bajo: los ejemplos son naturales (muestreo) [O] |
-| Uso incorrecto del español mexicano | Españolismos en los mazos originales (E8) y pronunciación de la *v* (E5) [H] |
+| Uso incorrecto del español mexicano | Españolismos en los mazos originales (E8). La pronunciación de la *v* (E5) ya se corrigió [H] |
 | Vocabulario antes de construcción | Invertido en Primer paso [H] |
 | Desarrollo continuo del vocabulario | **Sí se cumple:** el vocabulario crece en todos los niveles (Segundo paso 563 sustantivos, Tercero 860, Cuarto 482, Profesional 611) [H] |
 
@@ -509,7 +513,7 @@ No hay sistemas de estado, servicios ni almacenes de datos duplicados. [H]
 
 | Principio | Estado | Evidencia |
 |---|---|---|
-| Español mexicano como variante principal | **Parcial (mayormente cumplido)** | Contenido mexicano con notas regionales; E5 y E8 pendientes |
+| Español mexicano como variante principal | **Parcial (mayormente cumplido)** | Contenido mexicano con notas regionales; guías de pronunciación corregidas (PR #5); E8 pendiente |
 | Currículo completo Pre-A1 → C2 | **No cumplido** | Sección 12 |
 | Enseñanza progresiva | **No cumplido** | Sin orden ni lecciones |
 | Respeto a prerrequisitos | **No cumplido** | Pretérito y subjuntivo antes de enseñarse |
@@ -529,7 +533,7 @@ No hay sistemas de estado, servicios ni almacenes de datos duplicados. [H]
 | Explicaciones claras y corrección que explica el porqué | **Parcial** | Notas en tarjetas y gramática; la opción múltiple no explica el error |
 | Contenido separado de la interfaz | **Cumplido** | `src/lib/decks*` |
 | No inventar resultados de pruebas | **Cumplido** en el trabajo reciente | — |
-| Documentación del proyecto actualizada | **Parcial** | README desactualizado |
+| Documentación del proyecto actualizada | **Parcial** | Tarjeta 00, conciliación y `SOBREMESA_PROJECT_STATUS.md` ya están en el repo; el README sigue desactualizado |
 
 **Decisiones técnicas que podrían dificultar el desarrollo futuro:**
 - Un modelo de datos con «tarjeta + caja» como única unidad de progreso.
@@ -545,11 +549,11 @@ No hay sistemas de estado, servicios ni almacenes de datos duplicados. [H]
 
 ## 23. Comparación con Master Product Blueprint
 
-**No fue posible realizar esta comparación.** El documento «SOBREMESA — Master Product Blueprint» y los blueprints especializados **no existen** en el repositorio, en la carpeta compartida del proyecto ni en las instrucciones del proyecto al momento de esta auditoría. [H]
+**No fue posible realizar esta comparación.** El documento «SOBREMESA — Master Product Blueprint» y los blueprints especializados **no existen** en el repositorio, en la carpeta compartida del proyecto ni en las instrucciones del proyecto al momento de esta auditoría. `docs/TARJETA_00_RECONCILIATION.md` lo confirma («Not written yet», con un esquema propuesto en espera de aprobación). [H]
 
 No se inventa su contenido. Cuando exista, esta sección deberá completarse comparando cada requisito con las secciones 6 a 22.
 
-Mientras tanto, las referencias de visión disponibles son la Tarjeta 00, las reglas permanentes del proyecto y las decisiones de Addie del 24/11/2026:
+Mientras tanto, las referencias de visión disponibles son la Tarjeta 00 (`docs/TARJETA_00.md`), las recomendaciones propuestas en `docs/TARJETA_00_RECONCILIATION.md`, las reglas permanentes del proyecto y las decisiones de Addie del 24/11/2026:
 - Sobremesa no debe ser una aplicación de tarjetas.
 - El dominio se basa en evidencia de varias actividades.
 - La racha se pausa.
@@ -570,12 +574,12 @@ Resumen; el detalle por prioridad está en la sección 26.
 3. **Racha que se pausa** y sesiones de distinta duración.
 4. **Cargar el contenido por partes desde el servidor**, no todo en el cliente.
 5. **Pruebas automatizadas** de servidor, programación de repasos, rachas y fusión de cuentas, más pruebas de punta a punta con una base desechable. CI en cada PR.
-6. **Integrar la corrección de pronunciación** (rama en curso) y hacer la pasada de español mexicano en los mazos originales, conservando ids.
+6. **Pasada de español mexicano** en los mazos originales, conservando ids. La corrección de pronunciación ya está integrada (PR #5); falta ejecutar su verificación en CI.
 7. **Modelo curricular:** unidades, lecciones, actividades, nivel MCER, objetivos y prerrequisitos. Los mazos actuales pasan a ser el banco de vocabulario.
 8. **Dominio por evidencia:** registro por concepto y tipo de actividad, con éxito repetido y espaciado.
 9. **Reproductor de lecciones** y camino guiado; los mazos siguen disponibles en un área secundaria de repaso.
 10. **Actividades nuevas**, una a la vez: pronunciación y alfabetización con audio, producción y escritura, comprensión auditiva, gramática A2–B2, lectura graduada, habla, conversaciones y escenarios, evaluaciones y ubicación.
-11. **Journal, configuración y privacidad, y luego tutor de IA** anclado al currículo y a la evidencia.
+11. **Tutor de IA** anclado al currículo y a la evidencia, luego **Journal**, y **configuración y privacidad**.
 12. **Identidad visual:** pantalla de estudio cálida, contraste AA, ilustraciones generadas tipo cuento, `lang="es"`.
 
 ## 25. Dependencias entre funcionalidades
@@ -585,13 +589,13 @@ P0  Dominio honesto · Errores amables · Racha que se pausa · Rate limit
         │
 P1  Pruebas + CI ──► Carga de contenido en servidor ──► Modelo curricular ──► Dominio por evidencia
         │                                                     │
-        │                         Pronunciación y contenido mexicano (paralelo)
+        │                         Contenido mexicano (paralelo; pronunciación ya corregida)
         ▼                                                     ▼
 P2  Reproductor de lecciones + camino guiado ──► Pronunciación y audio ──► Comprensión auditiva · Habla
                                           ├──► Producción y escritura ──► Gramática A2–B2 ──► Conversaciones
                                           ├──► Lectura graduada
                                           └──► Evaluaciones y ubicación
-P3  Journal (necesita escritura) · Configuración y privacidad · Tutor de IA (necesita currículo, evidencia, errores, conversaciones)
+P3  Tutor de IA (necesita currículo, evidencia, errores, conversaciones) · Journal (necesita escritura) · Configuración y privacidad
 P4  Paleta cálida en estudio, contraste, ilustraciones, accesibilidad fina, texto y README
 ```
 
@@ -672,15 +676,15 @@ Cada punto se entrega como un PR independiente. La prioridad refleja importancia
 - **Antes:** P1-1.
 - **Verificación:** tamaño del paquete inicial (meta: menos de 300 KB comprimidos); Lighthouse móvil; pruebas de punta a punta sin cambios.
 
-**P1-3. Contenido mexicano y pronunciación**
-- **Problema:** E5 y E8.
+**P1-3. Contenido mexicano**
+- **Problema:** E8. (E5, pronunciación, ya se resolvió en el PR #5.)
 - **Por qué importa:** precisión lingüística.
 - **Dependencias:** ninguna (en paralelo).
 - **Qué hacer:**
-  - Integrar la rama `claude/project-thread-fl3813` tras revisión, auditando todas las guías y no solo la *v*.
   - Corregir *billete*, *almuerzo*, *ascensor* y los ejemplos españoles, conservando los ids.
+  - Ejecutar `scripts/check-pronunciation.mjs` en CI (P1-1) para que las guías no vuelvan a desviarse.
 - **Antes:** nada.
-- **Verificación:** la verificación automática incluida en esa rama, más revisión por muestreo.
+- **Verificación:** revisión por muestreo; el script de pronunciación en verde en cada PR.
 
 **P1-4. Modelo curricular**
 - **Problema:** no hay currículo.
@@ -751,18 +755,18 @@ Cada punto se entrega como un PR independiente. La prioridad refleja importancia
 
 ### P3 — Expansión
 
-**P3-1. Journal**
-- **Qué hacer:** entradas privadas con sugerencias ligadas a la lección actual; historial; retroalimentación opcional.
-- **Depende de:** P2-3 (escritura), P3-2 (privacidad).
+**P3-1. Tutor de IA**
+- **Qué hacer:** compañero de conversación (y después retroalimentación del Journal), anclado al currículo, al nivel, a la evidencia y a los errores recurrentes. Nunca sustituye las lecciones. Con control de costos y revisión de exactitud lingüística.
+- **Depende de:** P1-4, P1-5, P2-8. Sigue el orden ya registrado (audio → tutor → Journal), pero solo después del modelo curricular y de evidencia, como recomienda `docs/TARJETA_00_RECONCILIATION.md` (C4).
+- **Verificación:** conjunto de evaluación con errores típicos y comprobación de que no introduce contenido fuera de nivel.
 
-**P3-2. Configuración y privacidad**
+**P3-2. Journal**
+- **Qué hacer:** entradas privadas con sugerencias ligadas a la lección actual; historial; retroalimentación opcional.
+- **Depende de:** P2-3 (escritura), P3-3 (privacidad). La retroalimentación del Journal con IA usa el tutor (P3-1).
+
+**P3-3. Configuración y privacidad**
 - **Qué hacer:** perfil, tú/usted, duración de sesión, audio, metas, idioma de interfaz; borrar cuenta, exportar datos, aviso de privacidad.
 - **Depende de:** P0-3, P2-2.
-
-**P3-3. Tutor de IA**
-- **Qué hacer:** compañero de conversación y retroalimentación del Journal, anclado al currículo, al nivel, a la evidencia y a los errores recurrentes. Nunca sustituye las lecciones. Con control de costos y revisión de exactitud lingüística.
-- **Depende de:** P1-4, P1-5, P2-8, P3-1.
-- **Verificación:** conjunto de evaluación con errores típicos y comprobación de que no introduce contenido fuera de nivel.
 
 **P3-4. Niveles C1–C2**
 - **Depende de:** P2 completo.
@@ -793,7 +797,7 @@ Cada punto se entrega como un PR independiente. La prioridad refleja importancia
 4. **Sin dispositivos físicos ni lectores de pantalla reales.** La experiencia móvil se probó con emulación de 375 px.
 5. **Contenido revisado por muestreo y patrones.** No se leyeron una por una las 6,697 tarjetas; puede haber errores lingüísticos no detectados.
 6. **Master Product Blueprint inexistente** (sección 23).
-7. **Trabajo en curso no evaluado como terminado:** la corrección de pronunciación (rama `claude/project-thread-fl3813`) y las correcciones de la Fase 1 se tratan como pendientes.
+7. **Trabajo en curso no evaluado como terminado:** las correcciones de la Fase 1 se tratan como pendientes hasta que lleguen a `main`. La corrección de pronunciación (PR #5) sí está integrada y se verificó con su script.
 8. **Tiempos de carga** medidos en local; no representan una red móvil real.
 
 ---
