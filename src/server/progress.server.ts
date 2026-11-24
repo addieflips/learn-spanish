@@ -19,7 +19,7 @@ const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 // ---------------------------------------------------------------------------
 // Learner identity: an anonymous id kept in a cookie, one per browser.
 
-function readLearnerId(): string | null {
+export function readLearnerId(): string | null {
   const id = getCookie(LEARNER_COOKIE);
   return id && /^[a-zA-Z0-9-]{8,64}$/.test(id) ? id : null;
 }
@@ -34,7 +34,7 @@ function writeLearnerCookie(id: string) {
   });
 }
 
-function ensureLearnerId(): string {
+export function ensureLearnerId(): string {
   const existing = readLearnerId();
   const id = existing ?? crypto.randomUUID();
   // Refresh on every write so the cookie never quietly expires on a regular.
@@ -109,7 +109,7 @@ interface LearnerRow {
   days_since: number | null;
 }
 
-async function loadProgressRows(learnerId: string): Promise<ProgressRow[]> {
+export async function loadProgressRows(learnerId: string): Promise<ProgressRow[]> {
   const db = getDatabase();
   const rows = await db.sql<ProgressRow>`
     SELECT card_id, deck_slug, box, (due_at <= now()) AS is_due, times_seen, times_correct
@@ -120,7 +120,7 @@ async function loadProgressRows(learnerId: string): Promise<ProgressRow[]> {
   return rows.filter((row) => CARDS_BY_ID.has(row.card_id));
 }
 
-async function loadLearner(learnerId: string): Promise<LearnerRow | null> {
+export async function loadLearner(learnerId: string): Promise<LearnerRow | null> {
   const db = getDatabase();
   const rows = await db.sql<LearnerRow>`
     SELECT streak_days, longest_streak_days,
@@ -158,7 +158,7 @@ function summarizeDecks(rows: ProgressRow[]): DeckSummary[] {
  * Dates are compared on the database clock, so near midnight this can be a
  * few hours generous; the streak itself is updated with the browser's date.
  */
-function liveStreak(learner: LearnerRow | null) {
+export function liveStreak(learner: LearnerRow | null) {
   if (!learner || learner.days_since === null) return { streakDays: 0, studiedToday: false };
   const daysSince = Number(learner.days_since);
   return {
@@ -234,6 +234,36 @@ export async function getDeckSessionData(deckSlug: string): Promise<DeckSession>
   return { queue, counts, isExtraPass };
 }
 
+/** Anything that can run a query: a pooled client inside a transaction. */
+export interface Queryable {
+  query: (text: string, params?: unknown[]) => Promise<unknown>;
+}
+
+/**
+ * Create the learner on first activity, then roll the streak forward using
+ * the browser's local date: same day keeps it, the next day extends it,
+ * anything later restarts it at 1. Used by lessons and card reviews alike.
+ */
+export async function touchLearner(client: Queryable, learnerId: string, localDate: string) {
+  await client.query(`INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [learnerId]);
+  await client.query(
+    `UPDATE learners
+       SET streak_days = s.next_streak,
+           longest_streak_days = GREATEST(longest_streak_days, s.next_streak),
+           last_studied_on = GREATEST(last_studied_on, $2::date)
+      FROM (
+        SELECT CASE
+                 WHEN last_studied_on >= $2::date THEN streak_days
+                 WHEN last_studied_on = $2::date - 1 THEN streak_days + 1
+                 ELSE 1
+               END AS next_streak
+          FROM learners WHERE id = $1
+      ) AS s
+     WHERE learners.id = $1`,
+    [learnerId, localDate],
+  );
+}
+
 export async function recordReviewData(input: {
   cardId: string;
   rating: Rating;
@@ -251,29 +281,7 @@ export async function recordReviewData(input: {
   try {
     await client.query("BEGIN");
 
-    // Create the learner on first answer, then roll the streak forward using
-    // the browser's local date: same day keeps it, the next day extends it,
-    // anything later restarts it at 1.
-    await client.query(
-      `INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`,
-      [learnerId],
-    );
-    await client.query(
-      `UPDATE learners
-         SET streak_days = s.next_streak,
-             longest_streak_days = GREATEST(longest_streak_days, s.next_streak),
-             last_studied_on = GREATEST(last_studied_on, $2::date)
-        FROM (
-          SELECT CASE
-                   WHEN last_studied_on >= $2::date THEN streak_days
-                   WHEN last_studied_on = $2::date - 1 THEN streak_days + 1
-                   ELSE 1
-                 END AS next_streak
-            FROM learners WHERE id = $1
-        ) AS s
-       WHERE learners.id = $1`,
-      [learnerId, input.localDate],
-    );
+    await touchLearner(client, learnerId, input.localDate);
 
     const current = await client.query<{ box: number }>(
       `SELECT box FROM card_progress WHERE learner_id = $1 AND card_id = $2 FOR UPDATE`,

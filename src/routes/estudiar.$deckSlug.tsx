@@ -445,7 +445,7 @@ function NothingDue({ deck, counts }: { deck: Deck; counts: DeckSummary }) {
         one is on its way.
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-4">
-        <Link to="/" className="rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5">
+        <Link to="/tarjetas" className="rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5">
           Pick another deck
         </Link>
         <Link
@@ -522,7 +522,7 @@ function SessionSummary({
           </button>
         ) : null}
         <Link
-          to="/"
+          to="/tarjetas"
           className="rounded-full border border-night-line px-6 py-3 text-paper/80 transition-colors hover:text-paper"
         >
           Another deck
@@ -565,9 +565,9 @@ function DeckNotFound() {
       <div className="mx-auto max-w-xl px-5 py-28 text-center sm:px-8">
         <p className="eyebrow text-terracotta">Mazo no encontrado</p>
         <h1 className="display mt-4 text-[2.8rem]">No deck by that name</h1>
-        <p className="mt-4 text-paper/60">The link may be out of date. Every deck is listed on the home page.</p>
+        <p className="mt-4 text-paper/60">The link may be out of date. Every deck is listed on the cards page.</p>
         <Link
-          to="/"
+          to="/tarjetas"
           className="mt-8 inline-block rounded-full bg-paper px-6 py-3 text-ink transition-transform duration-200 hover:-translate-y-0.5"
         >
           Back to the decks

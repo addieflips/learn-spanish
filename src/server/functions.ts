@@ -3,6 +3,14 @@
 // on the server.
 import { createServerFn } from "@tanstack/react-start";
 import { DECKS_BY_SLUG } from "~/lib/decks";
+import { LESSONS_BY_SLUG } from "~/lib/lessons/curriculum";
+import {
+  getLearnHomeData,
+  getLessonStatusesData,
+  recordLessonAttemptData,
+  recordPracticeData,
+  type LessonAttemptInput,
+} from "./lessons.server";
 import type { Rating, StudyMode } from "~/lib/scheduling";
 import {
   getDeckSessionData,
@@ -50,3 +58,22 @@ export const signIn = createServerFn({ method: "POST" })
   .handler(({ data }) => signInData(data.idToken));
 
 export const signOut = createServerFn({ method: "POST" }).handler(() => signOutData());
+
+export const getLearnHome = createServerFn({ method: "GET" }).handler(() => getLearnHomeData());
+
+export const getLessonStatuses = createServerFn({ method: "GET" }).handler(() => getLessonStatusesData());
+
+export const recordLessonAttempt = createServerFn({ method: "POST" })
+  .validator((data: LessonAttemptInput) => {
+    if (!data || typeof data.lessonSlug !== "string" || !LESSONS_BY_SLUG.has(data.lessonSlug)) throw new Error("Unknown lesson");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data.localDate)) throw new Error("Bad date");
+    return data;
+  })
+  .handler(({ data }) => recordLessonAttemptData(data));
+
+export const recordPractice = createServerFn({ method: "POST" })
+  .validator((data: { localDate: string }) => {
+    if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.localDate)) throw new Error("Bad date");
+    return data;
+  })
+  .handler(({ data }) => recordPracticeData(data.localDate));

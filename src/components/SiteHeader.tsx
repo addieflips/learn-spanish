@@ -14,7 +14,8 @@ function Mark({ className = "h-7 w-7" }: { className?: string }) {
 }
 
 const NAV = [
-  { to: "/", label: "Mazos" },
+  { to: "/", label: "Aprender" },
+  { to: "/repaso", label: "Repaso" },
   { to: "/progreso", label: "Progreso" },
 ] as const;
 
@@ -38,7 +39,12 @@ export function SiteHeader() {
         </Link>
         <nav className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           {NAV.map((item) => {
-            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+            const active =
+              item.to === "/"
+                ? pathname === "/" || pathname.startsWith("/lecciones")
+                : item.to === "/repaso"
+                  ? pathname.startsWith("/repaso") || pathname.startsWith("/tarjetas") || pathname.startsWith("/estudiar")
+                  : pathname.startsWith(item.to);
             return (
               <Link
                 key={item.to}

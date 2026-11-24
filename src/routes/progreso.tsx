@@ -6,10 +6,15 @@ import { ProgressBar } from "~/components/ProgressBar";
 import { accentColor } from "~/lib/accent";
 import { CARDS_BY_ID, DECKS, DECKS_BY_SLUG, LEVELS } from "~/lib/decks";
 import { BOX_NAMES, restLabel } from "~/lib/scheduling";
-import { getProgress, resetProgress } from "~/server/functions";
+import { LESSONS_BY_SLUG, LESSON_ORDER, UNIT_OF } from "~/lib/lessons/curriculum";
+import { getLessonStatuses, getProgress, resetProgress } from "~/server/functions";
+import type { LessonStatus } from "~/server/lessons.server";
 
 export const Route = createFileRoute("/progreso")({
-  loader: () => getProgress(),
+  loader: async () => {
+    const [cards, lessons] = await Promise.all([getProgress(), getLessonStatuses()]);
+    return { cards, lessons };
+  },
   head: () => ({ meta: [{ title: "Tu progreso · Sobremesa" }] }),
   component: ProgressPage,
 });
@@ -129,37 +134,92 @@ function Figure({ label, value, suffix, note }: { label: string; value: number; 
   );
 }
 
-function EmptyState() {
+const pct = (v: number | null | undefined) => (v === null || v === undefined ? null : Math.round(v * 100));
+
+function LessonEvidence({ lessons }: { lessons: LessonStatus[] }) {
+  if (lessons.length === 0) {
+    return (
+      <section className="py-10">
+        <p className="max-w-xl text-ink-soft">
+          Finish a lesson and this page shows what you can do: what you recognise, what you understand, what you can
+          produce on your own and what you can use to communicate.
+        </p>
+        <Link to="/" className="mt-5 inline-block rounded-full bg-ink px-6 py-3 text-[0.95rem] text-paper">
+          Ir a las lecciones →
+        </Link>
+      </section>
+    );
+  }
+  const avg = (key: "recognition" | "comprehension" | "production" | "communication") => {
+    const vals = lessons.map((l) => l.last?.[key]).filter((v): v is number => typeof v === "number");
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  };
+  const rows = [
+    { key: "production" as const, label: "Producción", note: "Recordar, construir y aplicar sin opciones." },
+    { key: "communication" as const, label: "Comunicación", note: "Hablar y escribir para cumplir una tarea." },
+    { key: "comprehension" as const, label: "Comprensión", note: "Entender lo que oyes y lees." },
+    { key: "recognition" as const, label: "Reconocimiento", note: "Elegir entre opciones. No cuenta como dominio." },
+  ];
+  const ordered = LESSON_ORDER.filter((l) => lessons.some((s) => s.slug === l.slug));
+  const bySlug = new Map(lessons.map((l) => [l.slug, l]));
   return (
-    <section className="py-14">
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {DECKS.slice(0, 3).map((deck) => (
-          <Link
-            key={deck.slug}
-            to="/estudiar/$deckSlug"
-            params={{ deckSlug: deck.slug }}
-            className="group rounded-[3px] border border-dashed border-rule px-6 py-7 transition-colors hover:border-solid"
-            style={{ borderLeftColor: accentColor(deck.accent) }}
-          >
-            <p className="eyebrow" style={{ color: accentColor(deck.accent) }}>
-              {deck.level}
-            </p>
-            <h3 className="display mt-3 text-[1.6rem]">{deck.title}</h3>
-            <p className="mt-2 text-[0.9rem] text-ink-soft">{deck.blurb}</p>
-            <p className="mt-4 text-[0.9rem] text-terracotta">
-              Start this deck{" "}
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </p>
-          </Link>
-        ))}
+    <section className="grid grid-cols-1 gap-x-12 gap-y-10 py-10 md:grid-cols-2">
+      <div>
+        <h2 className="display text-[1.6rem]">Evidence, by kind</h2>
+        <p className="mt-1 text-[0.88rem] text-ink-faint">Average of your latest attempt at each lesson.</p>
+        <ul className="mt-5 flex flex-col gap-4">
+          {rows.map((r) => {
+            const v = avg(r.key);
+            if (v === null) return null;
+            return (
+              <li key={r.key}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <p>{r.label}</p>
+                  <p className="font-mono text-[0.8rem] text-ink-soft">{pct(v)}%</p>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-rule/60">
+                  <div className="h-full rounded-full bg-plum" style={{ width: `${pct(v)}%` }} />
+                </div>
+                <p className="mt-1 text-[0.8rem] text-ink-faint">{r.note}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <div className="mt-10 rule-dotted h-px w-full" />
+      <div>
+        <h2 className="display text-[1.6rem]">Lesson by lesson</h2>
+        <ul className="mt-4 divide-y divide-rule border-y border-rule">
+          {ordered.map((lesson) => {
+            const st = bySlug.get(lesson.slug)!;
+            return (
+              <li key={lesson.slug}>
+                <Link
+                  to="/lecciones/$lessonSlug"
+                  params={{ lessonSlug: lesson.slug }}
+                  className="group flex items-center justify-between gap-4 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate group-hover:text-terracotta">{LESSONS_BY_SLUG.get(lesson.slug)?.title}</p>
+                    <p className="text-[0.78rem] text-ink-faint">
+                      {lesson.level} · {UNIT_OF.get(lesson.slug)?.title} · {st.attempts} {st.attempts === 1 ? "intento" : "intentos"}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className={`text-[0.85rem] ${st.passed ? "text-olive" : "text-marigold"}`}>{st.passed ? "Superada" : "En curso"}</p>
+                    <p className="font-mono text-[0.75rem] text-ink-faint">eval. {pct(st.bestEvaluation) ?? 0}%</p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
 
 function ProgressPage() {
-  const data = Route.useLoaderData();
+  const { cards: data, lessons } = Route.useLoaderData();
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -184,29 +244,42 @@ function ProgressPage() {
         </div>
         <p className="eyebrow text-plum">Tu progreso</p>
         <h1 className="display mt-4 max-w-2xl text-[3rem] leading-[0.95] sm:text-[4rem]">
-          {data.reviews === 0 ? (
+          {lessons.length === 0 ? (
             <>
-              Nothing recorded
+              Your path
               <br />
-              <span className="display-italic text-plum">yet.</span>
+              <span className="display-italic text-plum">starts here.</span>
             </>
           ) : (
             <>
-              {data.cardsMastered} words
+              {lessons.filter((l) => l.passed).length} of {LESSON_ORDER.length} lessons
               <br />
-              <span className="display-italic text-plum">have stuck.</span>
+              <span className="display-italic text-plum">passed.</span>
             </>
           )}
         </h1>
         <p className="mt-5 max-w-xl text-ink-soft">
-          {data.reviews === 0
-            ? "Answer a handful of cards and this page fills in: mastery levels, accuracy, a four-week activity grid, and the words that keep catching you out."
-            : `Out of ${data.cardsTotal} cards in the collection, ${data.cardsSeen} have been shown to you at least once. Everything here is kept for this browser only.`}
+          A lesson counts as passed when its final check, on new material and without hints, reaches 70%. Recognising an
+          answer and producing it are tracked separately.
         </p>
       </header>
 
+      <LessonEvidence lessons={lessons} />
+
+      <div className="mt-16 flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
+        <div>
+          <p className="eyebrow text-ink-faint">Repaso opcional</p>
+          <h2 className="display mt-1 text-[2rem]">Tarjetas</h2>
+        </div>
+        <Link to="/tarjetas" className="text-[0.92rem] text-ink-soft underline underline-offset-4 hover:text-terracotta">
+          Abrir las tarjetas
+        </Link>
+      </div>
+
       {data.reviews === 0 ? (
-        <EmptyState />
+        <p className="py-8 text-ink-soft">
+          No card reviews yet. Cards are an optional extra for quick vocabulary recall between lessons.
+        </p>
       ) : (
         <>
           <section className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-rule py-9 sm:grid-cols-4">

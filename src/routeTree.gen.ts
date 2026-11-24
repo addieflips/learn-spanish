@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProgresoRouteImport } from './routes/progreso'
+import { Route as RepasoRouteImport } from './routes/repaso'
+import { Route as TarjetasRouteImport } from './routes/tarjetas'
 import { Route as EstudiarDeckSlugRouteImport } from './routes/estudiar.$deckSlug'
+import { Route as LeccionesLessonSlugRouteImport } from './routes/lecciones.$lessonSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +26,86 @@ const ProgresoRoute = ProgresoRouteImport.update({
   path: '/progreso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RepasoRoute = RepasoRouteImport.update({
+  id: '/repaso',
+  path: '/repaso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarjetasRoute = TarjetasRouteImport.update({
+  id: '/tarjetas',
+  path: '/tarjetas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EstudiarDeckSlugRoute = EstudiarDeckSlugRouteImport.update({
   id: '/estudiar/$deckSlug',
   path: '/estudiar/$deckSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeccionesLessonSlugRoute = LeccionesLessonSlugRouteImport.update({
+  id: '/lecciones/$lessonSlug',
+  path: '/lecciones/$lessonSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/progreso': typeof ProgresoRoute
+  '/repaso': typeof RepasoRoute
+  '/tarjetas': typeof TarjetasRoute
   '/estudiar/$deckSlug': typeof EstudiarDeckSlugRoute
+  '/lecciones/$lessonSlug': typeof LeccionesLessonSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/progreso': typeof ProgresoRoute
+  '/repaso': typeof RepasoRoute
+  '/tarjetas': typeof TarjetasRoute
   '/estudiar/$deckSlug': typeof EstudiarDeckSlugRoute
+  '/lecciones/$lessonSlug': typeof LeccionesLessonSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/progreso': typeof ProgresoRoute
+  '/repaso': typeof RepasoRoute
+  '/tarjetas': typeof TarjetasRoute
   '/estudiar/$deckSlug': typeof EstudiarDeckSlugRoute
+  '/lecciones/$lessonSlug': typeof LeccionesLessonSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/progreso' | '/estudiar/$deckSlug'
+  fullPaths:
+    | '/'
+    | '/progreso'
+    | '/repaso'
+    | '/tarjetas'
+    | '/estudiar/$deckSlug'
+    | '/lecciones/$lessonSlug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/progreso' | '/estudiar/$deckSlug'
-  id: '__root__' | '/' | '/progreso' | '/estudiar/$deckSlug'
+  to:
+    | '/'
+    | '/progreso'
+    | '/repaso'
+    | '/tarjetas'
+    | '/estudiar/$deckSlug'
+    | '/lecciones/$lessonSlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/progreso'
+    | '/repaso'
+    | '/tarjetas'
+    | '/estudiar/$deckSlug'
+    | '/lecciones/$lessonSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProgresoRoute: typeof ProgresoRoute
+  RepasoRoute: typeof RepasoRoute
+  TarjetasRoute: typeof TarjetasRoute
   EstudiarDeckSlugRoute: typeof EstudiarDeckSlugRoute
+  LeccionesLessonSlugRoute: typeof LeccionesLessonSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +124,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgresoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/repaso': {
+      id: '/repaso'
+      path: '/repaso'
+      fullPath: '/repaso'
+      preLoaderRoute: typeof RepasoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarjetas': {
+      id: '/tarjetas'
+      path: '/tarjetas'
+      fullPath: '/tarjetas'
+      preLoaderRoute: typeof TarjetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/estudiar/$deckSlug': {
       id: '/estudiar/$deckSlug'
       path: '/estudiar/$deckSlug'
       fullPath: '/estudiar/$deckSlug'
       preLoaderRoute: typeof EstudiarDeckSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lecciones/$lessonSlug': {
+      id: '/lecciones/$lessonSlug'
+      path: '/lecciones/$lessonSlug'
+      fullPath: '/lecciones/$lessonSlug'
+      preLoaderRoute: typeof LeccionesLessonSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +158,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProgresoRoute: ProgresoRoute,
+  RepasoRoute: RepasoRoute,
+  TarjetasRoute: TarjetasRoute,
   EstudiarDeckSlugRoute: EstudiarDeckSlugRoute,
+  LeccionesLessonSlugRoute: LeccionesLessonSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
