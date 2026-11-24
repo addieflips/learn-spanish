@@ -1,5 +1,5 @@
 // Casual Mexican usage from the Speak Like a Local PDF.
-// 7 decks, 157 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 7 decks, 157 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";

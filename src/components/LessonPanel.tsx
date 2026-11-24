@@ -32,7 +32,10 @@ export function LessonPanel({ lesson, color, defaultOpen }: { lesson: Lesson; co
               <span className="font-mono text-[0.72rem] leading-[1.6rem] text-paper/40">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="text-[0.95rem] text-paper">{point.rule}</p>
-                <p className="display-italic mt-0.5 text-[1.05rem]" style={{ color }}>
+                <p
+                  className="display-italic mt-0.5 text-[1.05rem]"
+                  style={{ color: `color-mix(in oklab, ${color} 45%, var(--color-paper))` }}
+                >
                   {point.examples}
                 </p>
               </div>

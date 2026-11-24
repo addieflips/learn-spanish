@@ -1,5 +1,5 @@
 // Beginner decks from the Beginner Mexican Spanish and Mexican Spanish Word List PDFs.
-// 37 decks, 912 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 37 decks, 912 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";

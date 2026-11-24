@@ -1,5 +1,5 @@
 // Everyday-gap decks from the Mexican Spanish Missing Words Supplement PDF.
-// 17 decks, 790 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 17 decks, 790 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";

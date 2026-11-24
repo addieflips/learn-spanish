@@ -1,5 +1,5 @@
 // Pattern-based sentence decks from the Beginner Mexican Spanish: Building Sentences PDF.
-// 24 decks, 312 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 24 decks, 312 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";

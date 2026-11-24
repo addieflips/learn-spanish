@@ -1,5 +1,5 @@
 // Intermediate decks from the Intermediate Mexican Spanish PDF.
-// 30 decks, 980 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 30 decks, 980 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";

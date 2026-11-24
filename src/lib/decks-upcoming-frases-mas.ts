@@ -1,5 +1,5 @@
 // Intermediate, advanced and workplace sentence decks from the Building Sentences PDFs.
-// 62 decks, 724 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 62 decks, 724 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";

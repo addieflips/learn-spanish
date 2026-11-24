@@ -1,5 +1,5 @@
 // Advanced decks from the Advanced Mexican Spanish PDF.
-// 33 decks, 998 cards. Not shown in the app yet: see decks-upcoming.ts.
+// 33 decks, 998 cards. Merged into DECKS through decks-upcoming.ts.
 // Card ids are stored in the database, so never rename an existing id.
 
 import type { Deck } from "./decks";
