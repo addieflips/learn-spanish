@@ -2,7 +2,7 @@
 
 **Level 2 document.** It defines the whole product and must respect [Tarjeta 00](TARJETA_00.md) (Level 1). Specialised blueprints (Level 3) expand single sections of it and must not contradict it.
 
-**Status:** Draft, part 1 of 2. Sections 1–8 are written and *Need review*. Sections 9–14 are *Pending*; they follow once Addie has reviewed part 1.
+**Status:** Approved by Addie, 24 November 2026 (sections 1–8 and 9–14, including decisions D1–D3).
 **Date:** 24 November 2026
 **Sources:** Tarjeta 00; the earlier English permanent rules; the audit [`SOBREMESA_PROJECT_AUDIT.md`](../SOBREMESA_PROJECT_AUDIT.md) and Addie's decisions in it; the [reconciliation](TARJETA_00_RECONCILIATION.md), whose recommendations this blueprint adopts.
 
@@ -18,12 +18,12 @@
 6. [Vocabulary and grammar](#6-vocabulary-and-grammar)
 7. [Measuring progress and mastery](#7-measuring-progress-and-mastery)
 8. [Review and retention](#8-review-and-retention)
-9. Audio, pronunciation, listening and speaking — *pending (part 2)*
-10. Reading, writing and the journal — *pending (part 2)*
-11. The AI tutor and its limits — *pending (part 2)*
-12. The app experience and visual identity — *pending (part 2)*
-13. Technical setup and data — *pending (part 2)*
-14. Build phases — *pending (part 2); replaces the audit's roadmap*
+9. [Audio, pronunciation, listening and speaking](#9-audio-pronunciation-listening-and-speaking)
+10. [Reading, writing and the journal](#10-reading-writing-and-the-journal)
+11. [The AI tutor and its limits](#11-the-ai-tutor-and-its-limits)
+12. [The app experience and visual identity](#12-the-app-experience-and-visual-identity)
+13. [Technical setup and data](#13-technical-setup-and-data)
+14. [Build phases](#14-build-phases)
 
 ---
 
@@ -462,10 +462,311 @@ A mastered concept answered correctly and independently after a long gap (two we
 
 ---
 
-## Decisions used in this part
 
-All from Addie, 24 November 2026: lessons, not flashcards, are the centre; multiple choice never counts toward mastery; mastery needs repeated success over spaced reviews; streaks pause, never reset; word decks stay openable; the study screen moves to the warm palette; illustrations are generated; the AI tutor is built after the curriculum and progress-tracking systems; audio comes first after Phase 1.
+## 9. Audio, pronunciation, listening and speaking
 
-## Open questions for part 1
+### 9.1 Why audio comes first
 
-None that block part 2. The starting values in sections 4.4 (session lengths), 4.6 (struggle threshold), 7.3 (mastery rule) and 8.5 (review cap) are proposals to tune once real activities exist; Addie can change any of them in review.
+Pre-A1 cannot be taught without sound, and the guided path starts at Pre-A1 (section 3.2). Written respellings help (all 6,697 were corrected to Mexican rules in PR #5) but cannot teach vowel quality, the soft *b* and *d* between vowels, or the tapped *r*. Audio is therefore the first new capability after Phase 0 (Addie, 24 November), and the guided path does not open without it.
+
+### 9.2 Audio standard
+
+| Requirement | Standard |
+|---|---|
+| Variety | Mexican Spanish, central Mexican pronunciation as the base; other accents only where a lesson teaches them (B2+), labelled |
+| Quality | Native recordings or high-quality natural synthetic speech (Tarjeta §4). No robotic or Spain-accented voices |
+| Coverage | Every lesson item, every vocabulary concept, every example sentence used in a lesson, every dialogue and listening passage |
+| Speeds | Natural speed, plus a slower version that keeps natural sounds (not stretched robot speech); natural speed only from B1 listening checks |
+| Controls | Play, replay, slow; replaying or slowing marks the answer as "with help" (section 5.3) |
+| Voices | Several consistent voices (male, female, different ages) so learners hear variety; the same character keeps the same voice |
+| Text match | Audio is generated or recorded from the exact text shown; a change to the text marks its audio for regeneration |
+| Review | A sample of every batch is checked by ear for accent, stress and naturalness before it ships |
+
+**Sources** (decided by Addie, 24 November; section 14.4 D1): native recordings for the Pre-A1 sound lessons and minimal pairs (where every detail matters), and high-quality Mexican Spanish synthetic voices for the large vocabulary and sentence bank, with sample review. Audio is produced ahead of time and stored as files, never generated while the learner waits.
+
+### 9.3 Pronunciation teaching
+
+Pre-A1 units 1–7 (section 3.2) teach the sound system step by step: hear it, see how it is spelled, compare it with English, say it, check it. Each later lesson includes a short pronunciation point when new words bring a new pattern. The written respelling stays as a support, shown on request after Pre-A1, so learners read Spanish spelling rather than depend on the respelling.
+
+### 9.4 Listening
+
+| Level | Listening activities |
+|---|---|
+| Pre-A1 | Tell sounds apart (*pero / perro*), hear a word and pick the spelling, dictation of single words |
+| A1–A2 | Short slow dialogues in everyday places, listen-and-answer, dictation of short sentences |
+| B1 | Natural-speed conversations, voice messages, announcements, stories |
+| B2+ | Radio-style, interviews, TV-style scenes, overlapping speech, labelled regional accents |
+
+Listening passages use known vocabulary (as with reading, section 10.1) and record receptive evidence for each target concept.
+
+### 9.5 Speaking
+
+Built in two steps, so no speaking activity counts as evidence before it can be checked reliably:
+
+1. **Listen, record, compare.** The learner records themselves and plays it back next to the model. Practice only; no mastery evidence. Recordings stay on the device unless the learner chooses otherwise.
+2. **Checked speech.** Speech recognition checks words and sentences. It counts as productive evidence only after it has been tested on Mexican Spanish speech and on learner accents with acceptable accuracy, and it never marks a valid regional pronunciation wrong. Pronunciation feedback names one fixable thing at a time.
+
+Scenario turns (section 5.3) can be spoken or typed; spoken turns count once step 2 is in place.
+
+---
+
+## 10. Reading, writing and the journal
+
+### 10.1 Graded reading
+
+- **Pre-A1:** reading single words and short labels aloud (decoding).
+- **A1–A2:** short texts (messages, menus, signs, short stories) built from known vocabulary.
+- **B1+:** longer stories, articles and real-world texts, with a growing share of new words learned from context.
+- Target: readers know about 95% of the words in a passage before reading it; the rest are glossed on tap. Tapping a gloss is recorded as help.
+- Reading questions check meaning, not word-spotting. Correct answers record receptive evidence for the concepts in the passage.
+- Texts show Mexican life: neighbourhoods, markets, family, work, food, festivals, with regional notes.
+- Today's 1,253 full-sentence cards become a source of example sentences and short reading items once their grammar is taught.
+
+### 10.2 Writing
+
+Writing grows in steps:
+
+| Step | Activity | Level |
+|---|---|---|
+| 1 | Copy and spell single words, with accents and *ñ* | Pre-A1 |
+| 2 | Type a word or short phrase from a picture or English prompt | A1 |
+| 3 | Build a sentence from tiles, then without tiles | A1–A2 |
+| 4 | Write a sentence of your own using a target word or structure | A2 |
+| 5 | Short messages and emails for a situation | A2–B1 |
+| 6 | Paragraphs, opinions, stories; formal and informal registers | B1+ |
+
+Checking: accent and capitalisation slips are accepted with a note (except in Pre-A1 spelling); valid regional forms are accepted (section 3.4). Free writing is checked first for the target items only (did the learner use *fui* correctly?), not for everything; full feedback on free writing comes with the AI tutor.
+
+### 10.3 Journal
+
+**Problem it solves:** learners need a low-pressure place to write about their own life with the Spanish they know; this is where words become *their* words.
+
+- **Private by default.** Only the learner sees entries. Entries are never shared, never used to train models, and can be exported or deleted.
+- **Prompts tied to the path:** each prompt uses the current unit's words and grammar ("Describe your kitchen using *hay* and three new words").
+- **Free entries** are always allowed, with no word count or daily requirement.
+- **Evidence:** target items used correctly in a prompted entry record productive evidence (section 7.2).
+- **Feedback** is optional and gentle: first a check of the prompt's target items, later full AI feedback (section 11) that corrects what matters for the learner's level and never rewrites their voice.
+- **History:** past entries stay readable, so learners can see how their Spanish has grown.
+
+---
+
+## 11. The AI tutor and its limits
+
+### 11.1 Role
+
+The tutor is a patient Mexican Spanish teacher who knows the curriculum, the learner's level and evidence, and their recurring mistakes (Tarjeta §11). It is a conversation partner, an explainer and a feedback giver. It never replaces the structured lessons and never sets the path.
+
+It is built only after the curriculum model, the evidence model and scenarios exist (Addie, 24 November; section 14).
+
+### 11.2 What the tutor knows
+
+At the start of every exchange the tutor receives, from Systems 1 and 3 (never guessed): level and current unit; completed lessons; concepts introduced, with stage and receptive/productive mastery; vocabulary known; prerequisites of what is being practised; recurring error patterns; interface and formality preferences (tú/usted).
+
+### 11.3 What it may and may not do
+
+| May personalise | Must not |
+|---|---|
+| Explanations, examples, pace | Invent grammar rules |
+| Practice activities and conversations | Introduce concepts whose prerequisites are not met |
+| Feedback and reinforcement | Skip fundamentals or teach random content instead of the curriculum |
+| Which known words a conversation uses | Treat a concept as mastered because a lesson was completed |
+| | Mark valid regional Spanish wrong |
+| | Change learning objectives |
+| | Grant mastery without evidence |
+
+### 11.4 How the limits are enforced
+
+- **Grounding:** grammar explanations come from the validated curriculum entries for that grammar point; the tutor adapts their wording, not their content.
+- **Level control:** conversations are limited to known vocabulary and taught structures, plus a small number of new words, which are glossed and introduced as new.
+- **Write access:** the tutor can only *record evidence* through defined activity types (conversation turn, journal feedback). It cannot change the curriculum, stages or mastery directly.
+- **Correction policy:** correct what matters for the current objective and level, recast the rest naturally, and never correct a valid regional form. One or two corrections per turn at most, with a short reason.
+- **Mistake memory:** errors are tagged by pattern (gender agreement, *ser/estar*, preterite endings) and feed the struggle logic (section 4.6) and review (section 8).
+- **Checking quality:** before launch and after each change, the tutor is run against an evaluation set of typical learner errors, regional forms and off-level requests. It ships only if it passes.
+- **Cost and safety:** usage limits per learner, server-side keys only, and a calm fallback if the service is unavailable (the lesson path never depends on the tutor).
+
+---
+
+## 12. The app experience and visual identity
+
+### 12.1 Screens
+
+The app stays small. Each screen has one purpose and one obvious main action.
+
+| Screen | Purpose | Main action |
+|---|---|---|
+| **Home** | Show the one recommended next step and a calm summary | Continue |
+| **Lesson** | Do the lesson, one activity at a time | Next |
+| **Vocabulary** | Browse and study word decks (secondary; Addie, 24 Nov) | Study a deck |
+| **Progress** | Can-do statements and what is understood / usable (section 7.5) | — |
+| **Journal** | Write | New entry |
+| **Settings** | Session length, tú/usted, audio speed, interface language, account, privacy | — |
+
+Navigation: Home, Vocabulary, Progress, Journal, plus the account menu. Review has no screen of its own; it lives inside lessons and the next step. The tutor opens from scenarios and the journal, not as a separate destination.
+
+### 12.2 Experience rules
+
+- **One next step** on Home; everything else is secondary.
+- **Short activities** with a clear instruction line in plain language.
+- **Pause anywhere**; resume where you stopped, on any device.
+- **Session length** chosen once (short, standard, long), changeable any time.
+- **No guilt:** streaks pause, never reset; no "you lost" wording; no red failure screens.
+- **Notifications:** none by default. An optional, gentle reminder the learner sets up themselves.
+- **Progress** is honest and understandable (section 7.5): no inflated mastery, no carried-over mastery shown as earned.
+
+### 12.3 Interface language
+
+Today the interface mixes English and Spanish without a rule (audit). Rule (decided by Addie, 24 November; D2): the interface is in English for beginners, with a fixed set of Spanish words for core ideas (*Nuevo, Practicando, Lo entiendo, Lo uso, Vocabulario, Sobremesa*); from A2 the learner can switch the interface to Spanish. Instructions inside lessons move gradually into Spanish as levels rise.
+
+### 12.4 Visual identity
+
+- **Palette:** warm cream, beige, terracotta, brown, sage green, grey-blue and soft gold (Tarjeta §12). Today's tokens (*paper, card, ink, terracotta, azulejo, marigold, olive, clay*) already fit; *plum* and *sea* are reviewed against the palette in the interface design blueprint. The dark study theme (*night*) is retired in favour of the warm paper palette (Addie, 24 Nov).
+- **Illustrations:** generated (Addie, 24 Nov), in one consistent style: fully coloured miniature storybook worlds (cafés, bookshops, markets, streets, kitchens, homes) with soft hand-drawn outlines. Every illustration has a teaching job (showing a word in context, setting a scene for a dialogue); none is decoration only. Every illustration has alt text. The style guide is set with the first lesson player work.
+- **Avoid:** childish or corporate design, neon, overloaded screens, too many cards on one screen, heavy animation (Tarjeta §12; English rules).
+- **Motion:** subtle transitions only, and none when the device asks for reduced motion.
+
+### 12.5 Accessibility
+
+WCAG 2.2 AA as the target: contrast, focus, keyboard use, screen-reader labels, `lang="es"` on all Spanish text (so screen readers use a Spanish voice), captions or transcripts for all audio, no information by colour alone, text that resizes. Every new screen is checked at phone and desktop widths.
+
+---
+
+## 13. Technical setup and data
+
+This section sets what the technology must achieve. **Tarjeta 02** (requirements and architecture) defines how, and must stay consistent with it.
+
+### 13.1 Keep the current stack
+
+TanStack Start with React and TypeScript, Tailwind CSS, Netlify hosting, Netlify Database (Postgres) and Firebase sign-in all stay (Tarjeta §14: no unnecessary rebuilds). New dependencies are added only when they solve a stated problem.
+
+### 13.2 Content as validated data
+
+- Curriculum (System 1) and teaching content (System 2) are data, kept apart from interface code and checked against a schema on every change: no missing prerequisites, no concept used before it is introduced, every item has the fields its activities need (audio, illustration, example).
+- **Card ids are permanent.** They become the ids of vocabulary concepts. A test freezes them so none is ever renamed or deleted by accident.
+- Content is sent to the browser per lesson or per deck, not all at once (today the whole bank ships in one 2.5 MB file).
+- Audio and illustrations are stored as files on a CDN, linked from the content by id.
+
+### 13.3 Learner data
+
+| Data | Rule |
+|---|---|
+| Existing progress (`card_progress`, `review_events`) | Kept. Becomes review strength and recognition evidence (section 4.5) |
+| Evidence (new) | Append-only; never rewritten; mastery can be recalculated from it |
+| Mastery, stage, review schedule (new) | Derived from evidence; can be rebuilt |
+| Lesson position | Saved after each activity, for pause and resume |
+| Journal and recordings | Private to the learner; exportable and deletable |
+| Database changes | Additive migrations only. Any change that removes or rewrites data is explained to Addie first (Tarjeta §14) |
+
+### 13.4 Quality and safety
+
+- Automated tests for scheduling, streaks, mastery rules, content validation and the main learner journeys, run on every pull request with type checks, the build and the pronunciation check.
+- Friendly error screens; technical details only in server logs.
+- Rate limits on writes; server-side keys for audio and AI services.
+- Privacy notice, account deletion and data export before journal and tutor launch.
+
+---
+
+## 14. Build phases
+
+This replaces the roadmap in the English audit (section 13) and lines up with the priorities in the Spanish audit (`SOBREMESA_AUDITORIA_DEL_PROYECTO.md`, P0–P4). Each numbered item is one area and one pull request, following "one area at a time" and "no incomplete dependency". Labels in brackets are the Spanish audit's.
+
+### Phase 0 — Make today's app honest and safe *(in progress in another thread)*
+
+1. Honest progress: re-runs do not promote; multiple choice and self-graded cards never count as mastery; show review strength. [P0-1]
+2. Friendly error screens. [P0-2]
+3. Pausing streak; local-date activity grid. [P0-3]
+4. Rate limits and security headers. [P0-4]
+5. Visible account-link error; footer and README copy. [P0-5, P4-4]
+
+**Done when:** no screen overstates learning, no SQL reaches a visitor, a missed day never resets anything.
+
+### Phase 1 — Foundations
+
+6. Tests and CI, including the card-id freeze and the pronunciation check. [P1-1]
+7. Load content per page from the server. [P1-2]
+8. Mexican content pass on the remaining Spain-default cards, ids kept. [P1-3]
+9. **Audio pipeline:** source decision, production and storage of audio, a player with slow and replay; first coverage for Pre-A1 and the A1 core. Can run alongside 10–11. *(Audio first, Addie 24 Nov)* [P2-2, moved earlier]
+10. **Curriculum model** with the three systems, Pre-A1, CEFR mapping and prerequisite links; existing decks mapped in. Data only. [P1-4]
+11. **Evidence model:** append-only evidence, seven stages, receptive and productive mastery, help recorded. [P1-5]
+
+**Done when:** the curriculum and evidence models pass their validation tests, and Pre-A1 audio exists and has been reviewed by ear.
+
+### Phase 2 — The learning experience
+
+12. **Lesson player plus the Pre-A1 unit**, warm palette and the first generated illustrations. The guided path opens for new learners only when Pre-A1 is complete. Existing learners can take a short check to skip it. [P2-1, P2-2, P4-1, P4-3]
+13. **Home becomes one next step**; decks move to the Vocabulary area. [P2-1]
+14. Production and writing activities with accent- and variant-tolerant checking. [P2-3]
+15. A1 units in the lesson player, using the existing bank; Primer paso sentences become exposure until their grammar is taught.
+16. Review engine v2: concepts, varied activity types, capped review, gentle return after breaks (section 8).
+17. Help when a learner struggles (section 4.6).
+18. Listening activities. [P2-4]
+19. Graded reading. [P2-6]
+20. Speaking, step 1: listen, record, compare. [P2-7]
+21. A2 units and grammar, then B1. [P2-5]
+22. Conversations and scenarios. [P2-8]
+23. Unit checks and placement. [P2-9]
+
+**Done when:** a new learner can go from Pre-A1 to the end of A2 entirely through lessons, with honest receptive and productive progress, without opening a deck.
+
+### Phase 3 — Personal practice and the tutor
+
+24. Settings and privacy: session length, tú/usted, audio speed, interface language, notifications opt-in, delete account, export data, privacy notice. [P3-3]
+25. Journal with prompts and target-item checking. [P3-2]
+26. **AI tutor** for scenarios and journal feedback, grounded in the curriculum and evidence, passing its evaluation set. [P3-1]
+27. Speaking, step 2: checked speech, once accuracy is proven.
+28. B2 units and grammar.
+
+**Done when:** the tutor passes its evaluation set and never shows off-level content in testing, and the journal is private, exportable and deletable.
+
+### Phase 4 — Advanced levels and refinement
+
+29. C1 and C2 curriculum and content. [P3-4]
+30. Regional varieties for recognition (Spain, Caribbean, Rioplatense) at B2–C1.
+31. Finer review model, accessibility refinements, performance.
+
+### 14.1 Specialised blueprints and when they are written
+
+Each Level 3 blueprint is written just before its phase needs it, and must follow this document:
+
+| Blueprint | Needed before item |
+|---|---|
+| Audio system | 9 |
+| Pre-A1 → C2 curriculum (starting with Pre-A1 and A1 in full) | 10 |
+| Assessment and mastery | 11 |
+| Lesson architecture and interface design (incl. illustration style guide) | 12 |
+| Vocabulary system, grammar system | 15 |
+| Adaptive learning engine (review and struggle help) | 16 |
+| Listening, speaking | 18, 20 |
+| Journal | 25 |
+| AI tutor | 26 |
+
+### 14.2 What changes from the earlier roadmaps
+
+- Audio moves from after the lesson player to Phase 1, because Pre-A1 needs it and Addie put audio first.
+- The lesson player launches together with Pre-A1, so the guided path never starts at greetings.
+- Review v2 and struggle help are new items (Tarjeta §7, §10).
+- The tutor stays after the curriculum, evidence and scenarios (Addie, 24 Nov); the journal is just before it, so the tutor can give journal feedback at launch.
+- C1–C2 are planned (Phase 4).
+
+### 14.3 How progress is reported
+
+Every pull request and `SOBREMESA_PROJECT_STATUS.md` use Tarjeta 00's labels: *Completed, Partially implemented, Pending, Tested, Not tested, Needs review*. A feature is never called complete if only its screen exists.
+
+### 14.4 Decisions for Addie
+
+All three recommendations were approved by Addie on 24 November 2026.
+
+| # | Decision | Decided | Applies from |
+|---|---|---|---|
+| D1 | Where audio comes from | Native recordings for Pre-A1 sounds and minimal pairs; high-quality Mexican synthetic voices for the rest, with sample checks by ear | Item 9 |
+| D2 | Interface language rule | English interface with fixed Spanish words for core ideas; optional Spanish interface from A2 (section 12.3) | Item 12 |
+| D3 | Existing learners and Pre-A1 | Offer a short check to skip Pre-A1; never force them back through it | Item 12 |
+
+---
+
+## Decisions used in this document
+
+All from Addie, 24 November 2026: lessons, not flashcards, are the centre; multiple choice never counts toward mastery; mastery needs repeated success over spaced reviews; streaks pause, never reset; word decks stay openable; the study screen moves to the warm palette; illustrations are generated; the AI tutor is built after the curriculum and progress-tracking systems; audio comes first after Phase 1. Sections 1–14 approved 24 November, with D1 audio sources, D2 interface language and D3 skipping Pre-A1 by a short check.
+
+## Starting values to tune
+
+Session lengths (4.4), struggle threshold (4.6), mastery rule (7.3), review cap (8.5) and the reading coverage target (10.1) are starting proposals, to be tuned with real learner data. Changing them needs no change to the rest of this blueprint.
