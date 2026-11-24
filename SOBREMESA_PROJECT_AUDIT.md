@@ -252,7 +252,7 @@ Design   Illustration style starts with the lesson player; full rollout continue
 **Phase 3 — The learning model (the core change)**
 9. **Curriculum model.** Units → lessons → activities, each with CEFR level, objective, prerequisites and the vocabulary, grammar points and sounds it teaches. Existing decks are mapped in as the vocabulary and sentence bank. Data only, no new screens. *Depends on:* 6, 7.
 10. **Evidence-based mastery.** Record evidence per item and activity type (section 12); new append-only tables; existing box data kept as review strength. *Depends on:* 9.
-11. **Lesson player and guided path.** One lesson = short explanation → visual vocabulary in context → guided practice → quick knowledge check → apply it. The home page's one recommended next step becomes the next lesson, with due review folded in. Decks move out of the centre of the home page into a secondary review / vocabulary area. First illustration style set here. *Depends on:* 9, 10.
+11. **Lesson player and guided path.** One lesson = short explanation → visual vocabulary in context → guided practice → quick knowledge check → apply it. The home page's one recommended next step becomes the next lesson, with due review folded in. Decks move out of the centre of the home page into a secondary review / vocabulary area where learners can still open any word deck. First generated storybook illustration style set here. *Depends on:* 9, 10.
 
 **Phase 4 — Activity types** (each its own PR, in this order, each adding evidence types)
 12. **Pronunciation and literacy unit, plus audio.** Letters, sounds, syllables, stress; high-quality Mexican Spanish audio on lesson items. Prerequisite for listening and speaking. *Depends on:* 11.
@@ -278,10 +278,11 @@ Design   Illustration style starts with the lesson player; full rollout continue
 2. **Multiple choice never counts toward mastery.** It contributes to practice and familiarity only. Mastery needs stronger evidence (recall without options, correct use, understanding in context) **and repeated success over time with spaced review**, never a single correct answer. Learners must not be able to master an item within minutes. (Steps 1 and 10, section 12.)
 3. **The study screen moves to the warm paper palette** (cream, beige, terracotta, brown, muted accents) so the whole app feels consistent. The dark study theme is retired. (Joins step 11 for lesson screens; can be done earlier as its own small step.)
 
+4. **Word decks stay openable.** Once lessons exist, learners can still open word decks directly from a secondary review / vocabulary area, alongside lessons and spaced review. (Step 11.)
+5. **Storybook illustrations will be generated.** A consistent generated style for the cozy storybook scenes, starting with the lesson player and visual vocabulary lessons. (Step 11 and Visual identity.)
+
 Addie also asked that every issue in this audit be addressed, starting with critical bugs and performance, then the missing learning features (audio, journal, AI tutor) in a sensible dependency order without placeholders, with real automated tests and a `SOBREMESA_PROJECT_STATUS.md` kept up to date. That work runs separately from this document.
 
-Still open:
-1. **Where decks live once lessons exist.** Keep a secondary "Repaso / Vocabulario" area where learners can still open a deck, or show vocabulary only through lessons and review?
-2. **Illustrations.** Commission or source a consistent illustrated set, or start with a small set and grow it lesson by lesson?
+No decisions are open right now.
 
 Nothing in the roadmap has been started.
