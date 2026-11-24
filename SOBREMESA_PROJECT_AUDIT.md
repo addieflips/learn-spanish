@@ -3,6 +3,7 @@
 **Date:** 24 November 2026
 **Commit audited:** `69d6a51` (current `main`, after PR #3)
 **Scope:** Read-only. No code, content, database or design was changed. This document is the only file added.
+**Updated 24 November:** roadmap and decisions revised to Addie's product direction (section 12): Sobremesa is lesson-centred, not a flashcard app, and mastery needs evidence across activity types.
 **Builds on:** the Card 00 audit of 23 November 2026 (commit `33bffbb`). Since then `main` grew from 84 cards in 7 decks to 6,697 cards in 294 decks and gained Firebase sign-in, so every finding below was re-checked against the current code.
 
 ## How this audit was done
@@ -144,7 +145,7 @@ AI tutor · audio (any) · alphabet, sounds, syllables and stress lessons · lis
 | Interleaving | **Missing.** Sessions are always one deck. |
 | Comprehensible input, reading, listening | **Missing.** No passages or audio. |
 | Corrective feedback that explains why | **Partial.** Grammar notes explain traps; multiple-choice feedback only shows right/wrong plus the example. |
-| Demonstrated mastery | **Unreliable** (box count only, inflatable). |
+| Demonstrated mastery | **Unreliable.** Box count only, inflatable, and based on a single activity type. |
 | Full CEFR Pre-A1 → C2 | **Partial.** Five named levels, not mapped to CEFR; grammar only covers early A1. |
 | Mexican Spanish default, label regional variation | **Mostly met.** Large Mexican content with regional notes. A few original cards still default to Spain: *billete* (Mexico: *boleto*), *almuerzo* glossed as "lunch" (contradicted by another card's correct note), *ascensor* (Mexico mostly *elevador*), a *bocadillo de queso manchego* example, a Cádiz example. |
 | Speaking, writing, conversation | **Missing.** |
@@ -171,7 +172,7 @@ AI tutor · audio (any) · alphabet, sounds, syllables and stress lessons · lis
 
 | Rule | Verdict |
 |---|---|
-| 1. Protect the product vision (comprehensive platform) | **Not yet.** Today Sobremesa is a strong flashcard app, not a curriculum. |
+| 1. Protect the product vision (comprehensive platform) | **Not yet.** Today Sobremesa is a strong flashcard app, which is exactly what the product direction says it must not become (section 12). |
 | 2. Follow the existing project | Met by recent work: ids kept, migrations append-only. |
 | 3. One area at a time | Mostly met. PR #3 bundled content, five-level redesign and accounts together. |
 | 4. Completeness (loading, empty, error states) | Loading and empty states exist on the study screen. **Error states are missing** on every route. |
@@ -185,56 +186,99 @@ AI tutor · audio (any) · alphabet, sounds, syllables and stress lessons · lis
 
 ---
 
-## 12. Recommended improvements, dependencies and order
+## 12. Product direction (Addie, 24 November 2026)
 
-The order follows the rules' "do not move forward with an incomplete dependency". Each step is one area, delivered as its own PR.
+After the first version of this audit, Addie set the direction that the roadmap below follows:
+
+> Sobremesa must not become a flashcard-based learning app. Lessons, explanations, interactive activities, real-world language use and communication stay at the center. The goal is for someone to understand Spanish, recognise patterns, form their own thoughts and communicate independently, not to memorise a collection of words.
+
+What this means for the existing app:
+
+- **Today the whole product is decks.** The home page is a deck library, the only activity is a card session, and "mastery" is a card's box number. That is the opposite of the stated direction, so the main work ahead is not polishing decks but building the lesson experience around them.
+- **The 6,697 cards are a valuable asset, not the product.** They become the vocabulary and sentence bank that lessons draw from and that spaced review brings back. Card ids are kept, so no saved progress is lost.
+- **Vocabulary is taught inside lessons**, with illustrations, context, real examples, listening, pronunciation, reading, speaking and use, then reinforced by spaced review and independent recall.
+- **Activity mix to build:** visual vocabulary lessons; step-by-step pronunciation and literacy; grammar that builds on earlier concepts; listening with natural Mexican Spanish; speaking and pronunciation practice; graded reading; writing the learner's own sentences; interactive conversations and realistic scenarios; short quizzes and knowledge checks; spaced review and independent recall; a personal journal.
+
+### How mastery should work (evidence model)
+
+Mastery is judged from **evidence gathered across activity types**, not from one flashcard box.
+
+| Evidence type | Example activity | Counts toward mastery? |
+|---|---|---|
+| Introduced / exposed | Seen in a lesson, picture, dialogue | No (tracked as "met") |
+| Recognised with options | Multiple choice, matching | No. Useful to introduce, check and practise, **never sufficient on its own** |
+| Recalled without options | Type or say the meaning or the Spanish | Yes |
+| Understood by ear | Listening activity | Yes |
+| Recognised in reading | Graded reading passage | Yes |
+| Used in a sentence | Sentence building, writing, journal | Yes |
+| Applied in conversation | Scenario or tutor conversation | Yes |
+
+Proposed rule (to tune once real activities exist): an item counts as mastered when it has **recent, spaced evidence from at least two of the "Yes" types, at least one of which is production** (recall, sentence use or conversation). Not every word needs every format. Grammar points and sounds use the same model with their own activity types. Spaced review keeps scheduling items, but its box number becomes "review strength", not mastery.
+
+---
+
+## 13. Recommended improvements, dependencies and order
+
+The order follows the rule "do not move forward with an incomplete dependency". Each numbered step is one area, delivered as its own PR.
 
 ```
-Honest mastery ──► Error states ──► Tests ──► Curriculum model ──► Lesson flow & production exercises
-       │                                            │                        │
-       └── Gentle streak + session length           ├──► Pronunciation foundation + audio
-                                                    ├──► Grammar lessons A2–B2
-                                                    └──► Assessment / placement ──► AI tutor
-Content: Mexican pass + v→b respellings (any time, independent)
-Performance: per-deck content loading (before content grows further)
-Design: illustrations (after core screens settle)
+Phase 1  Honest progress · error states · gentle streak · a11y · copy fixes      (independent, small)
+            │
+Phase 2  Tests + CI ──► server-side content loading          Mexican content + respellings (any time)
+            │
+Phase 3  Curriculum model ──► Evidence-based mastery ──► Lesson player + guided path
+            │                                                │
+Phase 4     └──► Pronunciation & literacy + audio ──► Listening · Speaking
+                 Production & writing ──► Grammar A2→B2 ──► Reading ──► Scenarios ──► Checks & placement
+            │
+Phase 5  Journal · Settings & privacy ──► AI tutor (needs curriculum + evidence + scenarios)
+Design   Illustration style starts with the lesson player; full rollout continues alongside Phase 4
 ```
 
 ### Prioritised development roadmap
 
-**Phase 1 — Make what exists honest and safe (small, high value)**
-1. **Honest mastery.** Re-runs and extra passes become practice that does not move boxes; multiple choice caps below *Dominado* until recall is shown. *Depends on:* nothing.
-2. **Error states.** Friendly error component on every route; never show SQL. *Depends on:* nothing.
-3. **Gentle streak and session length.** Replace the reset-to-zero streak with a non-punishing measure (e.g. days studied this month); offer short (6), standard (12) and long (24) sessions. *Depends on:* nothing.
-4. **Accessibility fixes.** `lang="es"` on Spanish text, hide the unturned card back from screen readers, `<h1>` on study pages, announce answer feedback, text for the activity grid. *Depends on:* nothing.
+**Phase 1 — Stop the current app overstating learning, and make it safe** (small, no new features)
+1. **Honest progress.** Re-runs and extra passes become practice that does not move cards up; multiple-choice answers never count toward mastery; until the evidence model exists, show "review strength" instead of "Dominado / mastered". *Depends on:* nothing.
+2. **Error states.** Friendly error page on every route; never show SQL to visitors. *Depends on:* nothing.
+3. **Gentle streak and session length.** Replace reset-to-zero with a non-punishing measure; offer short, standard and long sessions. *Depends on:* nothing.
+4. **Accessibility fixes.** `lang="es"` on Spanish text, hide the unturned card back from screen readers, `<h1>` on study pages, announce feedback, text for the activity grid. *Depends on:* nothing.
 5. **Small accuracy fixes.** Footer copy, local-date activity grid, visible account-link error, README. *Depends on:* nothing.
 
-**Phase 2 — Foundations for growth**
-6. **Tests and CI.** Unit tests for scheduling, streak, queue and account merge; a test that freezes existing card ids; typecheck + build on each PR. *Depends on:* Phase 1 logic settled.
-7. **Per-deck content loading.** Stop shipping all content to the browser. *Depends on:* tests (to refactor safely).
-8. **Mexican content pass + pronunciation respellings.** Fix the Spain-default cards (keep ids) and the 981 *v* respellings. *Depends on:* nothing; can run alongside.
+**Phase 2 — Foundations**
+6. **Tests and CI.** Scheduling, streak, queue, account merge; a test that freezes existing card ids; typecheck and build on every PR. *Depends on:* Phase 1.
+7. **Server-side content loading.** Stop shipping all 6,697 cards to every browser; lessons will need to fetch only the items they use. *Depends on:* 6.
+8. **Mexican content pass and respellings.** Fix the Spain-default cards (keep ids) and the 981 *v* respellings. *Depends on:* nothing; can run alongside.
 
-**Phase 3 — Turn decks into a curriculum**
-9. **Curriculum model.** Add CEFR level, objective, prerequisites and skill type to each deck (data only, no new screens). Map the five levels to CEFR. Reorder Primer paso so core vocabulary comes before sentence patterns. *Depends on:* 6.
-10. **Guided path.** "Up next" follows the curriculum and prerequisites, mixing due reviews with the next new unit (interleaving). *Depends on:* 9.
-11. **Lesson flow and production exercises.** Explain → guided practice → recognition → production (English → Spanish, typed with accent-tolerant checking) → review. Track exposure / recognition / guided / independent separately. *Depends on:* 1, 9.
-12. **Pronunciation foundation and audio.** Alphabet, sounds, syllables and stress unit; recorded or high-quality Mexican Spanish audio on cards. *Depends on:* 9, 11.
-13. **Grammar beyond A1.** Lessons for the tenses and structures the existing sentence decks already use. *Depends on:* 9, 11.
+**Phase 3 — The learning model (the core change)**
+9. **Curriculum model.** Units → lessons → activities, each with CEFR level, objective, prerequisites and the vocabulary, grammar points and sounds it teaches. Existing decks are mapped in as the vocabulary and sentence bank. Data only, no new screens. *Depends on:* 6, 7.
+10. **Evidence-based mastery.** Record evidence per item and activity type (section 12); new append-only tables; existing box data kept as review strength. *Depends on:* 9.
+11. **Lesson player and guided path.** One lesson = short explanation → visual vocabulary in context → guided practice → quick knowledge check → apply it. The home page's one recommended next step becomes the next lesson, with due review folded in. Decks move out of the centre of the home page into a secondary review / vocabulary area. First illustration style set here. *Depends on:* 9, 10.
 
-**Phase 4 — Assessment, practice and personalisation**
-14. **Placement and level checks.** *Depends on:* 9, 11.
-15. **Settings.** Session length default, tú/usted preference, audio speed, delete account and export data, privacy notice. *Depends on:* 3, 12.
-16. **Reading and listening input; dialogues.** *Depends on:* 12.
-17. **Journal / writing practice.** *Depends on:* 11.
-18. **AI tutor.** Grounded in the curriculum model and the learner's tracked mistakes. *Depends on:* 9, 11, 14.
+**Phase 4 — Activity types** (each its own PR, in this order, each adding evidence types)
+12. **Pronunciation and literacy unit, plus audio.** Letters, sounds, syllables, stress; high-quality Mexican Spanish audio on lesson items. Prerequisite for listening and speaking. *Depends on:* 11.
+13. **Production and writing.** Typed recall with accent-tolerant checking, sentence building, writing short sentences of one's own. *Depends on:* 11.
+14. **Listening activities.** *Depends on:* 12.
+15. **Grammar lessons A2 → B2**, each building on earlier concepts, for the structures the existing sentence decks already use. *Depends on:* 11, 13.
+16. **Graded reading.** Short passages that grow in difficulty and reuse known vocabulary. *Depends on:* 11.
+17. **Speaking practice.** Listen, record and compare first; speech recognition later. *Depends on:* 12.
+18. **Interactive conversations and scenarios.** Scripted, branching Mexican everyday situations (café, market, doctor, work call). *Depends on:* 13, 14.
+19. **Knowledge checks and placement.** End-of-unit checks and an optional placement test. *Depends on:* 13–16.
 
-**Phase 5 — Visual identity**
-19. **Illustrations and warmer study screen.** Storybook scenes for levels and key screens. *Depends on:* core screens settling after Phase 3.
+**Phase 5 — Personal practice and AI**
+20. **Journal.** Private writing practice with prompts tied to current lessons. *Depends on:* 13.
+21. **Settings and privacy.** tú/usted preference, session length, audio speed, delete account, export data, privacy notice. *Depends on:* 3, 12.
+22. **AI tutor.** Conversation partner and journal feedback, grounded in the curriculum model and the learner's evidence and repeated mistakes; never replaces the structured lessons. *Depends on:* 10, 18, 20.
 
-## 13. Decisions needed from Addie before Phase 1
+**Visual identity** runs alongside: the illustration style starts with the lesson player (step 11), because visual vocabulary lessons need it, and extends to every new activity type.
 
-1. **Streak replacement.** Keep a streak that pauses instead of resetting, or replace it with "days studied this month"?
-2. **Multiple choice and mastery.** Should multiple-choice answers be allowed to move a card all the way to *Dominado*, or stop one box short until a recall answer is given?
-3. **Study screen colour.** Keep the dark study screen, or move it to the warm paper palette?
+## 14. Decisions for Addie
+
+**Already decided (24 November):** multiple-choice answers are never enough on their own to count as mastery. Mastery needs evidence from several activity types (section 12).
+
+Still open:
+1. **Streak.** Keep a streak that pauses instead of resetting, or replace it with something like "days studied this month"?
+2. **Where decks live once lessons exist.** Keep a secondary "Repaso / Vocabulario" area where learners can still open a deck, or show vocabulary only through lessons and review?
+3. **Lesson and study screen colour.** Keep the dark study screen, or move to the warm paper palette for the new lesson screens?
+4. **Illustrations.** Commission or source a consistent illustrated set, or start with a small set and grow it lesson by lesson?
 
 Nothing in the roadmap has been started.
