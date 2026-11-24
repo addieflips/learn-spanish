@@ -80,6 +80,15 @@ npx netlify-cli database migrations apply
   answer and its meaning ("los libros — the books").
 - **Add or change cards:** edit the deck's file. Never rename an existing
   card `id` or deck `slug`: saved progress is stored by them.
+- **Pronunciation guides (`say`):** an English-reader respelling of Mexican
+  Spanish. Syllables are joined with hyphens and the stressed syllable is in
+  capitals (`pohr fah-BOHR`). Write vowels as `ah eh ee oh oo`, glides as
+  `y w`, and `ay` (seis), `eye` (hay, aire), `oy`, `ow` (auto), `ehw`
+  (euforia). Spanish b and v are both `b`; j, ge, gi are `h`; ll and y are `y`;
+  z, ce, ci are `s`; ñ is `ny`; strong r is `rr`. -ción is one syllable,
+  `SYOHN`. Spell numbers out. Run `node scripts/check-pronunciation.mjs`
+  after editing content: it fails on English v, th, j, digits, bare vowels
+  and the other rules listed at the top of that file.
 - **Change the database:** add a *new* migration folder under
   `netlify/database/migrations/`. Never edit or delete an existing one;
   Netlify refuses to deploy if an applied migration changes.
