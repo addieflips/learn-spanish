@@ -524,7 +524,7 @@ export const BASICO_DECKS: Deck[] = [
         kind: "phrase",
         note: "Casada is for a woman; a man says estoy casado.",
         example: {
-          es: "Estoy casada desde hace cinco años con un chico de Puebla.",
+          es: "Estoy casada desde hace cinco años con un muchacho de Puebla.",
           en: "I've been married for five years to a guy from Puebla.",
         },
       },
@@ -4331,7 +4331,7 @@ export const BASICO_DECKS: Deck[] = [
       {
         id: "basico-la-casa-enchufe",
         es: "enchufe",
-        en: "plug / outlet",
+        en: "plug (on a cord)",
         say: "ehn-CHOO-feh",
         kind: "noun",
         article: "el",
@@ -5391,9 +5391,9 @@ export const BASICO_DECKS: Deck[] = [
         en: "to play (games, sports)",
         say: "hoo-GAHR",
         kind: "verb",
-        note: "Mexico says jugar fútbol (Spain adds 'al'). For instruments use tocar.",
+        note: "Mexico says jugar futbol (Spain adds 'al'). For instruments use tocar.",
         example: {
-          es: "Los niños juegan fútbol en la calle todas las tardes.",
+          es: "Los niños juegan futbol en la calle todas las tardes.",
           en: "The kids play soccer in the street every afternoon.",
         },
       },
@@ -8639,7 +8639,7 @@ export const BASICO_DECKS: Deck[] = [
         article: "el",
         note: "Hair on the head; pelo is more casual and also covers body and animal hair.",
         example: {
-          es: "Mi hermana tiene el cabello largo y rizado.",
+          es: "Mi hermana tiene el cabello largo y chino.",
           en: "My sister has long, curly hair.",
         },
       },
@@ -9000,7 +9000,7 @@ export const BASICO_DECKS: Deck[] = [
         article: "la",
         note: "Many Mexican pharmacies have a doctor's office next door with cheap consultations.",
         example: {
-          es: "¿Hay una farmacia de guardia cerca de aquí?",
+          es: "¿Hay una farmacia de 24 horas cerca de aquí?",
           en: "Is there a pharmacy open all night near here?",
         },
       },

@@ -13,13 +13,13 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
 | Formas (género, artículo, plural, verbo) | 2637 |
 | Ejemplos | 6681 |
-| Variantes regionales | 219 |
+| Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 10 |
 | Grupos pedagógicos | 10 |
 | Enlaces con lecciones de la Tarjeta 05 | 1527 |
 | Errores | 0 |
-| Avisos | 268 |
+| Avisos | 267 |
 
 ## 2. Cobertura de los campos
 
@@ -31,7 +31,7 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 | Categoría | 6603 | 99 % |
 | Definición en español | 8 | 0 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3628 | 55 % |
+| Sílaba tónica | 3627 | 55 % |
 | Dos ejemplos o más | 7 | 0 % |
 | Colocaciones | 6 | 0 % |
 | Situación | 96 | 1 % |
@@ -113,20 +113,21 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 167 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 168 |
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
-| Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 4 |
+| Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
 | Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
 Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
 
-### El ejemplo no muestra la palabra (167)
+### El ejemplo no muestra la palabra (168)
 
 - `colores-rojo` «rojo» no aparece en «¿Me pasas la salsa roja?»
 - `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
 - `animales-pez` «pez» no aparece en «Hay peces de colores en el arrecife.»
+- `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
 - `ciudad-supermercado` «supermercado» no aparece en «Paso al súper por leche.»
 - `verbos-accion-soltar` «soltar» no aparece en «¡No sueltes la mano de tu hermanito!»
 - `verbos-accion-apretar` «apretar» no aparece en «Aprieta el botón verde para abrir.»
@@ -135,7 +136,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `basico-verbos-comunes-1-acostarse` «acostarse» no aparece en «Los niños se acuestan temprano entre semana.»
 - `basico-verbos-comunes-1-vestirse` «vestirse» no aparece en «Vístete rápido, que ya vamos tarde.»
 - `basico-verbos-comunes-1-sentarse` «sentarse» no aparece en «Siéntese, por favor, el doctor ya la va a atender.»
-- `basico-verbos-comunes-1-jugar` «jugar» no aparece en «Los niños juegan fútbol en la calle todas las tardes.»
+- `basico-verbos-comunes-1-jugar` «jugar» no aparece en «Los niños juegan futbol en la calle todas las tardes.»
 - `basico-verbos-comunes-1-morir` «morir» no aparece en «Mi abuelo murió hace dos años, en diciembre.»
 - `basico-verbos-comunes-1-sonreir` «sonreír» no aparece en «La enfermera sonrió para tranquilizar al niño.»
 - `basico-verbos-comunes-1-volver` «volver» no aparece en «Vuelvo en diez minutos, voy por el pan.»
@@ -183,8 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `verbos-reir` «reír» no aparece en «Siempre me río con tus historias.»
 - `verbos-encontrar` «encontrar» no aparece en «No encuentro mi celular.»
 - `verbos-tener-que` «tener que» no aparece en «Tengo que irme, mañana entro temprano.»
-- `verbos-mas-adquirir` «adquirir» no aparece en «La empresa adquiere equipo nuevo cada año.»
-- … y 107 más.
+- … y 108 más.
 
 ### Sentido sin categoría (50)
 
@@ -290,10 +290,8 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `frases-avanzado-busco-a-alguien-que-busco-un-departamento-que-tenga-do` «busco un departamento que tenga estacionamiento» en frases-avanzado-busco-a-alguien-que-busco-un-departamento-que-tenga-do, frases-avanzado-dinero-y-vivienda-busco-un-departamento-que-acepte-mas
 - `trabajo-servicio-al-cliente-verificacion` «le enviamos un código de verificación a su celular» en trabajo-servicio-al-cliente-verificacion, trabajo-tecnologia-y-sistemas-codigo-de-verificacion
 
-### Palabra habitual en España y poco natural en México, sin etiqueta regional (4)
+### Palabra habitual en España y poco natural en México, sin etiqueta regional (2)
 
-- `viaje-billete` «billete»: en México se dice «boleto»
-- `ciudad-ascensor` «ascensor»: en México se dice «elevador»
 - `basico-verbos-comunes-3-conducir` «conducir»: en México se dice «manejar»
 - `basico-transporte-y-direcciones-coche` «coche»: en México se dice «carro»
 

@@ -79,6 +79,27 @@ The README's "Editing content" section now states the respelling rules.
   new guide (a phone number): it wraps inside the card, with no horizontal
   scrolling.
 
+### Rate limits and security headers (Phase 0 item 4, decision R21)
+
+- **Rate limits** live in the database (table `rate_limits`, fixed windows).
+  Starting limits, in `src/server/rate-limit.server.ts`:
+  - 60 answers a minute per learner;
+  - 600 answers a minute per IP address (a school or office shares one);
+  - 30 new learners an hour per IP;
+  - 20 sign-ins every 10 minutes per IP;
+  - 10 progress resets an hour per learner.
+
+  Going over returns HTTP 429 with "You're going a little fast. Wait a minute
+  and try again; nothing was lost." Old windows are pruned after a day.
+- **Security headers** on every page: Content-Security-Policy (allowing only
+  this site, Google Fonts and Firebase sign-in), X-Frame-Options DENY,
+  nosniff, Referrer-Policy, Permissions-Policy (microphone for this site only)
+  and HSTS. The CSP is set by request middleware (`src/start.ts`), enforced
+  in production and report-only in development; the others are also in
+  `netlify.toml`.
+- If a real learner is ever blocked, raise the number in `LIMITS`; no
+  migration is needed.
+
 ### Still incomplete
 
 - **No audio.** A written respelling cannot teach the softer *b* between
@@ -223,7 +244,6 @@ request.
   flashcards, neither of which counts, so nothing can be mastered until the
   evidence model (Phase 1 item 11) and production activities (Phase 2) exist.
   `recall_days` and `review_events.counted` are a start on that evidence.
-- **Rate limits and security headers** (Phase 0 item 4) are not done.
 - **Session length** choice (short / standard / long) is not done; sessions
   are still 12 cards.
 - The home page still receives the details of all 294 decks (about 55 KB
@@ -384,7 +404,7 @@ roadmap items that build them (12 lesson player, 13 home and *Vocabulario*,
 - **Quality:**
   - 20 checks: errors fail CI; warnings go to
     `docs/SOBREMESA_INFORME_DE_VOCABULARIO.md`;
-  - today: 0 errors and 268 warnings for review (Spain-default words for the
+  - today: 0 errors and 267 warnings for review (Spain-default words for the
     item 8 pass, examples that don't show the word, 50 unclassified senses,
     and others).
 
@@ -430,3 +450,46 @@ standard §13.6.
   approved).
 - Screens and in-lesson activities (items 12, 13, 14 and 16).
 - Specialist validation of every item marked [V].
+
+## Mexican Spanish content pass (roadmap item 8, November 25, 2026)
+
+The full change list and the decisions are in
+[`docs/SOBREMESA_PASE_ESPANOL_MEXICANO.md`](docs/SOBREMESA_PASE_ESPANOL_MEXICANO.md).
+
+- **What was reviewed:** all 6,697 cards, read card by card in four
+  independent passes, plus an automated search for Spain-default words.
+- **What was found:** the cards were already largely Mexican. The remaining
+  Spain defaults were mostly in the seven original decks:
+  - *almuerzo* glossed as "lunch";
+  - *billete* and *ascensor*;
+  - *bocadillo*, *café solo* and *cortado*;
+  - *todo recto* and *gira a la derecha*;
+  - a trip to Cádiz.
+- **What changed:** 44 cards (81 field edits). The headword changed on 8
+  of them: *boleto redondo*, *todo derecho*, *elevador*, *jitomates*,
+  *¿Te paso a recoger?*, *por si las dudas*, *medio tiempo* and *contrato
+  por tiempo indeterminado*. The rest are examples and notes. No card id
+  changed, so saved progress is unaffected.
+- **New check:** `tests/unit/mexican-spanish.test.ts` fails if any card
+  uses a Spain-default word without a label (Tarjeta 02 S7, acceptance b).
+- **Decisions for Addie:** MX1 to MX7 in the document, plus the four
+  pronunciation choices from N5 (recommendation: keep all four as they are).
+
+## Audio blueprint (roadmap item 9 groundwork, November 25, 2026)
+
+[`docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md`](docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md)
+is a proposal and documentation only.
+
+- **What's in it:** the audio system (manifest, text-for-the-voice,
+  validator, format, player), a comparison of voice services for R15 and of
+  storage for R16, a 50-sentence listening test, and a plan for the native
+  Pre-A1 recordings.
+- **Size and cost:** the 6,697 cards are 421,153 characters. A full pass with
+  normal and slow versions costs about 24 US dollars with Azure or Polly.
+- **Recommendations:**
+  - Azure AI Speech Mexican neural voices, confirmed only after Addie hears
+    the 50-sentence test;
+  - Bunny.net for storage;
+  - native recordings from at least four central-Mexico voices plus a
+    child's voice, under a written commercial-rights contract.
+- **Decisions for Addie:** AU1 to AU6.

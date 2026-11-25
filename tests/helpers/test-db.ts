@@ -24,7 +24,7 @@ export async function startTestDatabase(): Promise<TestDatabase> {
     db,
     url,
     async clear() {
-      await db.exec("TRUNCATE evidence_events, concept_state, review_events, card_progress, accounts, learners RESTART IDENTITY CASCADE");
+      await db.exec("TRUNCATE rate_limits, evidence_events, concept_state, review_events, card_progress, accounts, learners RESTART IDENTITY CASCADE");
     },
     async stop() {
       const { closeDatabase } = await import("~/server/db.server");

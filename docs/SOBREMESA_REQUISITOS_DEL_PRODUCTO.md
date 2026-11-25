@@ -1126,6 +1126,7 @@ No se propone cambiar el proveedor de autenticación, los métodos de inicio de 
 - **Alternativas:** funciones de Netlify para límite de peticiones o lógica propia.
 - **Si no se hace:** riesgo de llenar la base de datos.
 - **Aprobación:** Addie (P0-4).
+- **Decidido por Addie el 25/11/2026** (al pedir el ítem 4 de la hoja de ruta): lógica propia en la base de datos, tabla `rate_limits` (migración `20261125170000_rate_limits`, aditiva). Límites iniciales, en `src/server/rate-limit.server.ts`: 60 respuestas por minuto por estudiante, 600 por minuto por IP, 30 estudiantes nuevos por hora por IP, 20 inicios de sesión cada 10 minutos por IP y 10 reinicios de progreso por hora. Quien se pasa recibe un 429 con un mensaje amable y no pierde nada. Encabezados: CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y HSTS (`src/lib/security-headers.ts` y `netlify.toml`). En desarrollo la CSP solo informa (`Report-Only`).
 
 **R22. Mantener el contenido en TypeScript y cargarlo en el servidor** [L]
 - Mueve contenido del cliente al servidor sin cambiar datos ni ids. Se resuelve en P1-2.

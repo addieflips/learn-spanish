@@ -19,6 +19,7 @@ import {
 } from "./catalog.server";
 import { db as getDatabase } from "./db.server";
 import { clearEvidence, mergeEvidence } from "./evidence.server";
+import { LIMITS, clientIp, hit } from "./rate-limit.server";
 import {
   MAX_BOX,
   SESSION_SIZE,
@@ -297,6 +298,14 @@ export async function recordReviewData(input: {
   const card = CARDS_BY_ID.get(input.cardId);
   if (!card) throw new Error(`Unknown card: ${input.cardId}`);
 
+  // Rate limits (R21): answers per learner and per network, and how many new
+  // anonymous learners one network can create (each first answer makes a row).
+  const ip = clientIp();
+  const existing = readLearnerId();
+  if (existing) await hit(`answers:learner:${existing}`, LIMITS.answersPerLearner);
+  else if (ip !== "unknown") await hit(`new-learner:ip:${ip}`, LIMITS.newLearnersPerIp);
+  if (ip !== "unknown") await hit(`answers:ip:${ip}`, LIMITS.answersPerIp);
+
   const learnerId = ensureLearnerId();
   const correct = input.rating !== "again";
   const client = await getDatabase().pool.connect();
@@ -458,6 +467,7 @@ export async function getProgressData(): Promise<ProgressData> {
 export async function resetProgressData(): Promise<{ ok: true }> {
   const learnerId = readLearnerId();
   if (learnerId) {
+    await hit(`reset:learner:${learnerId}`, LIMITS.resetsPerLearner);
     const client = await getDatabase().pool.connect();
     try {
       // Clear the learning history but keep the learner row, so a signed-in
@@ -549,6 +559,8 @@ async function mergeLearner(sourceId: string, targetId: string) {
 }
 
 export async function signInData(idToken: string): Promise<AccountResult> {
+  const ip = clientIp();
+  if (ip !== "unknown") await hit(`sign-in:ip:${ip}`, LIMITS.signInsPerIp);
   const user = await verifyFirebaseToken(idToken);
   const db = getDatabase();
   const current = readLearnerId();

@@ -181,7 +181,7 @@ const CORE_DECKS: Deck[] = [
         en: "excuse me / sorry",
         say: "pehr-DOHN",
         kind: "phrase",
-        note: "The all-purpose word for squeezing past someone.",
+        note: "For bumping into someone or a small slip. To squeeze past someone, Mexicans usually say con permiso.",
         example: {
           es: "Perdón, ¿me deja pasar?",
           en: "Excuse me, may I get through?",
@@ -390,14 +390,14 @@ const CORE_DECKS: Deck[] = [
       {
         id: "comida-almuerzo",
         es: "almuerzo",
-        en: "lunch",
+        en: "late breakfast, brunch",
         say: "ahl-MWEHR-soh",
         kind: "noun",
         article: "el",
-        note: "In Spain the midday meal is often just la comida.",
+        note: "In Mexico el almuerzo is a hearty late breakfast, around 10 to 12; the main midday meal is la comida (2 to 4 p.m.). In Spain and much of Latin America almuerzo means lunch.",
         example: {
-          es: "El almuerzo es a las dos en punto.",
-          en: "Lunch is at two o’clock sharp.",
+          es: "Los domingos el almuerzo es a las once: chilaquiles con café.",
+          en: "On Sundays brunch is at eleven: chilaquiles and coffee.",
         },
       },
       {
@@ -432,8 +432,8 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "el",
         example: {
-          es: "Un bocadillo de queso manchego.",
-          en: "A manchego cheese sandwich.",
+          es: "Una torta de queso manchego.",
+          en: "A manchego cheese torta.",
         },
       },
       {
@@ -444,7 +444,7 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "el",
         example: {
-          es: "El pollo al ajillo está buenísimo.",
+          es: "El pollo al mojo de ajo está buenísimo.",
           en: "The garlic chicken is delicious.",
         },
       },
@@ -456,7 +456,7 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "las",
         example: {
-          es: "Añade las verduras al final.",
+          es: "Agrega las verduras al final.",
           en: "Add the vegetables at the end.",
         },
       },
@@ -494,8 +494,8 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "el",
         example: {
-          es: "Un café solo y un cortado.",
-          en: "One espresso and one cortado.",
+          es: "Un americano y un café de olla, por favor.",
+          en: "One americano and one café de olla (spiced pot coffee), please.",
         },
       },
       {
@@ -740,15 +740,15 @@ const CORE_DECKS: Deck[] = [
       },
       {
         id: "viaje-billete",
-        es: "billete",
-        en: "ticket",
-        say: "bee-YEH-teh",
+        es: "boleto redondo",
+        en: "round-trip ticket",
+        say: "boh-LEH-toh rreh-DOHN-doh",
         kind: "noun",
         article: "el",
-        note: "Latin America generally says el boleto or el pasaje.",
+        note: "In Mexico a ticket is el boleto; one way is un boleto sencillo. Spain says billete, but in Mexico un billete is a banknote: un billete de quinientos.",
         example: {
-          es: "Un billete de ida y vuelta, por favor.",
-          en: "A return ticket, please.",
+          es: "Un boleto redondo a Puebla, por favor.",
+          en: "A round-trip ticket to Puebla, please.",
         },
       },
       {
@@ -770,7 +770,7 @@ const CORE_DECKS: Deck[] = [
         say: "ah lah deh-REH-chah",
         kind: "phrase",
         example: {
-          es: "Gira a la derecha en el semáforo.",
+          es: "Da vuelta a la derecha en el semáforo.",
           en: "Turn right at the traffic light.",
         },
       },
@@ -787,12 +787,13 @@ const CORE_DECKS: Deck[] = [
       },
       {
         id: "viaje-todo-recto",
-        es: "todo recto",
+        es: "todo derecho",
         en: "straight ahead",
-        say: "TOH-doh REHK-toh",
+        say: "TOH-doh deh-REH-choh",
         kind: "phrase",
+        note: "Mexico says (todo) derecho; Spain says todo recto.",
         example: {
-          es: "Sigue todo recto hasta la plaza.",
+          es: "Sigue derecho hasta la plaza.",
           en: "Keep going straight until the square.",
         },
       },
@@ -827,8 +828,8 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "la",
         example: {
-          es: "La llegada se ha retrasado una hora.",
-          en: "The arrival has been delayed by an hour.",
+          es: "La llegada se retrasó una hora.",
+          en: "The arrival was delayed by an hour.",
         },
       },
       {
@@ -1092,8 +1093,8 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "la",
         example: {
-          es: "La semana que viene voy a Cádiz.",
-          en: "Next week I'm going to Cádiz.",
+          es: "La semana que entra voy a Veracruz.",
+          en: "Next week I'm going to Veracruz.",
         },
       },
       {
@@ -1539,6 +1540,7 @@ const CORE_DECKS: Deck[] = [
         say: "MAH-dreh",
         kind: "noun",
         article: "la",
+        note: "In everyday Mexican speech people say mi mamá. Madre sounds formal and turns up in many strong slang expressions, so use mamá in conversation.",
         example: {
           es: "Mi madre cocina los domingos.",
           en: "My mother cooks on Sundays.",
@@ -1551,7 +1553,7 @@ const CORE_DECKS: Deck[] = [
         say: "PAH-dreh",
         kind: "noun",
         article: "el",
-        note: 'Los padres means "the parents", not "the fathers".',
+        note: "Los padres means \"the parents\", not \"the fathers\". Day to day Mexicans say mi papá and mis papás; ¡qué padre! means \"how cool!\".",
         example: {
           es: "Mi padre es de Valparaíso.",
           en: "My father is from Valparaíso.",
@@ -1589,8 +1591,8 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "la",
         example: {
-          es: "Su hija empieza el colegio.",
-          en: "Their daughter is starting school.",
+          es: "Su hija ya entra a la primaria.",
+          en: "Their daughter is starting elementary school.",
         },
       },
       {
@@ -1883,7 +1885,7 @@ const CORE_DECKS: Deck[] = [
         kind: "verb",
         note: "Tengo, tienes, tiene. Also carries age: tengo veinte años.",
         example: {
-          es: "Tengo dos entradas de más.",
+          es: "Tengo dos boletos de más.",
           en: "I have two spare tickets.",
         },
       },
@@ -2341,7 +2343,7 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "la",
         example: {
-          es: "Olvidé las llaves dentro.",
+          es: "Se me olvidaron las llaves adentro.",
           en: "I left the keys inside.",
         },
       },
@@ -2377,7 +2379,7 @@ const CORE_DECKS: Deck[] = [
         kind: "noun",
         article: "la",
         example: {
-          es: "Nos vemos en la plaza mayor.",
+          es: "Nos vemos en la plaza principal.",
           en: "Let's meet in the main square.",
         },
       },
@@ -2388,7 +2390,7 @@ const CORE_DECKS: Deck[] = [
         say: "BAH-rryoh",
         kind: "noun",
         article: "el",
-        note: "Roll the double r.",
+        note: "Roll the double r. In Mexican cities the everyday word for a neighbourhood is la colonia; barrio is used for old, traditional neighbourhoods and has a warm, close-knit feel.",
         example: {
           es: "Es el mejor barrio de la ciudad.",
           en: "It's the best neighbourhood in the city.",
@@ -2408,15 +2410,15 @@ const CORE_DECKS: Deck[] = [
       },
       {
         id: "ciudad-ascensor",
-        es: "ascensor",
-        en: "lift / elevator",
-        say: "ah-sehn-SOHR",
+        es: "elevador",
+        en: "elevator",
+        say: "eh-leh-bah-DOHR",
         kind: "noun",
         article: "el",
-        note: "El elevador in much of Latin America.",
+        note: "Mexico says elevador; Spain says ascensor.",
         example: {
-          es: "El ascensor está averiado otra vez.",
-          en: "The lift is broken again.",
+          es: "El elevador está descompuesto otra vez.",
+          en: "The elevator is broken again.",
         },
       },
       {

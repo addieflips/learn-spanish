@@ -3,6 +3,7 @@
 // log, tagged with a short reference the learner can quote.
 import { randomBytes } from "node:crypto";
 import { FRIENDLY_ERRORS, type FriendlyErrorKey } from "~/lib/errors";
+import { RateLimitError, markTooManyRequests } from "./rate-limit.server";
 
 /** Errors from the router (not found, redirects) must pass through untouched. */
 function isRouterSignal(error: unknown) {
@@ -21,6 +22,13 @@ export async function withFriendlyErrors<T>(key: FriendlyErrorKey, action: () =>
     return await action();
   } catch (error) {
     if (isRouterSignal(error)) throw error;
+    if (error instanceof RateLimitError) {
+      // Too many requests: answer 429 with a calm message; nothing was lost.
+      markTooManyRequests(error);
+      const friendly = new Error(FRIENDLY_ERRORS.rateLimit);
+      friendly.stack = undefined;
+      throw friendly;
+    }
     const ref = newErrorRef();
     console.error(`[sobremesa] ${key} failed (ref ${ref})`, error);
     const friendly = new Error(`${FRIENDLY_ERRORS[key]} (ref ${ref})`);

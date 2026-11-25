@@ -1814,7 +1814,7 @@ Sirve para una palabra suelta o un lote nuevo (así se resolvieron los 395 térm
 | Niveles asignados | 676 sentidos (232 Pre-A1, 444 A1); 5.977 sin asignar |
 | Términos del currículo sin sentido | 0 (eran 395: sección 13.6) |
 | Errores del validador | 0 |
-| Avisos | 268 |
+| Avisos | 267 |
 
 **Cobertura de campos** (sentidos principales): categoría 99 %; sílaba tónica 55 %; nivel 8 %; situación 1 %; definición en español 8 sentidos; AFI 2; dos ejemplos o más 8; colocaciones 6; frecuencia y prioridad 8; **audio 0; imágenes 0**.
 

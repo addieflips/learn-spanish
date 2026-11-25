@@ -5603,7 +5603,7 @@ export const EXTRA_DECKS: Deck[] = [
         say: "HWEH-goh",
         kind: "noun",
         article: "el",
-        note: "In Mexico also a match: el juego del América. Spain says partido.",
+        note: "In Mexico also a match: el juego del América. Partido is just as common in Mexico.",
         example: {
           es: "¿Vamos a ver el juego de las Chivas esta noche?",
           en: "Are we going to watch the Chivas game tonight?",
@@ -9799,7 +9799,7 @@ export const EXTRA_DECKS: Deck[] = [
         en: "help!",
         say: "soh-KOH-rroh",
         kind: "interjection",
-        note: "A desperate cry for help, stronger than auxilio; also a noun meaning aid or rescue.",
+        note: "A cry for help, and also a noun meaning aid or rescue. In Mexico the usual shout is ¡Auxilio!; ¡Socorro! is understood but sounds more Spanish or literary.",
         example: {
           es: "¡Socorro! ¡Se está incendiando la casa de al lado!",
           en: "Help! The house next door is on fire!",

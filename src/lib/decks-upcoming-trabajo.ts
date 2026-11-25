@@ -2342,14 +2342,14 @@ export const TRABAJO_DECKS: Deck[] = [
       },
       {
         id: "trabajo-recursos-humanos-contrato-indefinido",
-        es: "contrato indefinido",
+        es: "contrato por tiempo indeterminado",
         en: "permanent contract",
-        say: "kohn-TRAH-toh een-deh-fee-NEE-doh",
+        say: "kohn-TRAH-toh pohr TYEHM-poh een-deh-tehr-mee-NAH-doh",
         kind: "noun",
         article: "el",
-        note: "Also called contrato de planta or de base in Mexico.",
+        note: "Mexico's legal term (Ley Federal del Trabajo); at the office people say contrato de planta or de base. Spain says contrato indefinido.",
         example: {
-          es: "Lo que busco es estabilidad, o sea, un contrato indefinido.",
+          es: "Lo que busco es estabilidad, o sea, un contrato por tiempo indeterminado.",
           en: "What I'm looking for is stability, that is, a permanent contract.",
         },
       },
@@ -4483,7 +4483,7 @@ export const TRABAJO_DECKS: Deck[] = [
         en: "can we talk after the meeting?",
         say: "poh-DEH-mohs ah-BLAHR dehs-PWEHS deh lah HOON-tah",
         kind: "phrase",
-        note: "Junta is the Mexican word for a meeting; Spain says reunión.",
+        note: "Junta is the everyday Mexican word for a work meeting; reunión is also normal in Mexico, and it's the usual word in Spain.",
         example: {
           es: "¿Podemos hablar después de la junta? Tengo una duda sobre el turno.",
           en: "Can we talk after the meeting? I have a question about the shift.",
@@ -6214,7 +6214,7 @@ export const TRABAJO_DECKS: Deck[] = [
         say: "SAH-lah deh HOON-tahs",
         kind: "noun",
         article: "la",
-        note: "Junta = meeting in Mexico; Spain says reunión and sala de reuniones.",
+        note: "Junta = meeting in Mexico, so the room is la sala de juntas; Spain says sala de reuniones. Reunión is also normal in Mexico.",
         example: {
           es: "¿Está libre la sala de juntas a las cuatro?",
           en: "Is the conference room free at four?",
@@ -7406,8 +7406,8 @@ export const TRABAJO_DECKS: Deck[] = [
         kind: "noun",
         article: "el",
         example: {
-          es: "Hacemos seguimiento de ventas con una llamada a los tres días.",
-          en: "We do sales follow-up with a call three days later.",
+          es: "Para el seguimiento de ventas, le marcamos al cliente a los tres días.",
+          en: "For sales follow-up, we call the customer three days later.",
         },
       },
       {
@@ -9052,7 +9052,7 @@ export const TRABAJO_DECKS: Deck[] = [
         say: "SEHL-dah",
         kind: "noun",
         article: "la",
-        note: "A spreadsheet cell, and also a jail cell. A phone's cell is la célula.",
+        note: "A spreadsheet cell, and also a jail cell. A cell phone is el celular; a living cell is la célula.",
         example: {
           es: "Escriba el código del producto en la celda vacía.",
           en: "Type the product code in the empty cell.",
@@ -10667,7 +10667,7 @@ export const TRABAJO_DECKS: Deck[] = [
         en: "to dilute",
         say: "dee-loo-EER",
         kind: "verb",
-        note: "Takes an accent in some forms: diluyo, diluí, dilúyalo.",
+        note: "Adds a y in some forms (diluyo, diluyó); the command dilúyalo takes a written accent.",
         example: {
           es: "Hay que diluir los aceites fuertes antes de usarlos con niños.",
           en: "You have to dilute strong oils before using them with children.",
@@ -11547,14 +11547,14 @@ export const TRABAJO_DECKS: Deck[] = [
       },
       {
         id: "trabajo-terminos-de-oficina-adicionales-media-jornada",
-        es: "media jornada",
+        es: "medio tiempo",
         en: "part-time / half-day",
-        say: "MEH-dyah hohr-NAH-dah",
+        say: "MEH-dyoh TYEHM-poh",
         kind: "noun",
-        article: "la",
-        note: "Medio tiempo is the more common Mexican term for a part-time job.",
+        article: "el",
+        note: "The usual Mexican term: un empleo de medio tiempo. Spain says media jornada. Its pair is tiempo completo.",
         example: {
-          es: "Busco un empleo de media jornada mientras termino la carrera.",
+          es: "Busco un empleo de medio tiempo mientras termino la carrera.",
           en: "I'm looking for a part-time job while I finish my degree.",
         },
       },

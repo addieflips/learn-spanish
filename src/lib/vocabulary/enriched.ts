@@ -217,7 +217,18 @@ export const ENRICHED: Record<string, Enrichment> = {
 };
 
 /** Headword → entry id, to keep an entry id when the headword's spelling changes. */
-export const ENTRY_ID_OVERRIDES: Record<string, string> = {};
+export const ENTRY_ID_OVERRIDES: Record<string, string> = {
+  // Keys are normalised headwords (lower case, no article or ¿?¡! marks), as withoutArticle() gives them.
+  // Mexican Spanish pass (roadmap item 8, PR #21): headwords corrected, ids kept.
+  elevador: "e-ascensor",
+  "boleto redondo": "e-billete",
+  "contrato por tiempo indeterminado": "e-contrato-indefinido",
+  "cuánto cuestan los jitomates": "e-cuanto-cuestan-los-tomates",
+  "medio tiempo": "e-media-jornada",
+  "por si las dudas": "e-por-las-dudas",
+  "te paso a recoger": "e-te-paso-a-buscar",
+  "todo derecho": "e-todo-recto",
+};
 
 /**
  * Duplicate sense → primary sense. Progress is stored under the primary id;
