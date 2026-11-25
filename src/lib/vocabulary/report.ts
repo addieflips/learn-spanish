@@ -4,6 +4,8 @@
 import { CATEGORIES_BY_ID } from "./categories";
 import type { VocabularyCatalogue } from "./catalog";
 import { CHECKS, summarize, type Issue } from "./validate";
+import { SKIP_REASONS } from "./data/curriculum-decisions";
+import { NEW_ENTRIES_SOURCE } from "./data/new-entries";
 import { CEFR_LEVELS } from "./types";
 
 const pct = (n: number, total: number) => (total ? `${Math.round((n / total) * 100)} %` : "—");
@@ -102,6 +104,22 @@ export function buildReport(c: VocabularyCatalogue, issues: Issue[]): string {
   }
   const ambiguous = c.gaps.filter((g) => g.reason === "ambiguo");
   lines.push(`**Coincidencias ambiguas (${ambiguous.length}),** enlazadas al primer candidato y marcadas para revisión: ${ambiguous.map((g) => `${g.lesson} *${g.term}* (${g.candidates?.join(", ")})`).join(" · ") || "ninguna"}`);
+  lines.push("");
+
+  const drafts = c.gaps.filter((g) => g.reason === "borrador");
+  lines.push(`**Entradas en borrador que esperan revisión (${drafts.length} usos en lecciones):** ${[...new Set(drafts.flatMap((g) => g.candidates ?? []))].map((id) => `\`${id}\``).join(", ") || "ninguna"}`);
+  lines.push("");
+  const fresh = c.meanings.filter((m) => m.source.deckSlug === NEW_ENTRIES_SOURCE);
+  lines.push(`**Entradas nuevas** (\`data/new-entries.ts\`): ${fresh.length} en total, ${fresh.filter((m) => m.status === "borrador").length} en borrador, ${fresh.filter((m) => m.status === "revisado").length} revisadas, ${fresh.filter((m) => m.status === "aprobado").length} aprobadas.`);
+  lines.push("");
+  lines.push(`**Términos que no son objetivos de vocabulario** (${c.skipped.length} usos; \`data/curriculum-decisions.ts\`):`);
+  lines.push("");
+  lines.push("| Razón | Términos |");
+  lines.push("|---|---|");
+  for (const [reason, text] of Object.entries(SKIP_REASONS)) {
+    const terms = [...new Set(c.skipped.filter((x) => x.reason === reason).map((x) => x.term))];
+    if (terms.length) lines.push(`| ${text} | ${terms.map((t) => `*${t}*`).join(", ")} |`);
+  }
   lines.push("");
 
   lines.push("## 6. Resultados de las comprobaciones");

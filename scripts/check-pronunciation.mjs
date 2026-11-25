@@ -88,8 +88,11 @@ export function checkCard({ es = "", say }) {
   return problems;
 }
 
+/** Content files outside the deck files that also carry pronunciation guides. */
+const EXTRA_FILES = ["vocabulary/data/new-entries.ts"];
+
 export function checkAll(dir = LIB) {
-  const files = readdirSync(dir).filter((f) => /^decks.*\.ts$/.test(f));
+  const files = [...readdirSync(dir).filter((f) => /^decks.*\.ts$/.test(f)), ...EXTRA_FILES];
   const failures = [];
   let total = 0;
   for (const file of files) {

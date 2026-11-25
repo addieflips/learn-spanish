@@ -11,7 +11,10 @@ import { DECKS, type Card, type Deck } from "../decks";
 import { DECK_CATEGORIES, CARD_CATEGORY_OVERRIDES, withParents } from "./categories";
 import { ENRICHED, ENTRY_ID_OVERRIDES, ALIASES, RELATIONS, COLLOCATIONS, COURSE_LINK_OVERRIDES } from "./enriched";
 import { GROUPS } from "./groups";
+import { NEW_ENTRIES, NEW_ENTRIES_SOURCE, type NewEntry } from "./data/new-entries";
+import { TERM_LINKS, TERM_SKIPS, type SkipReason } from "./data/curriculum-decisions";
 import curriculumTerms from "./data/curriculum-terms.json";
+import { PUBLISHABLE_STATUSES } from "./types";
 import type {
   Cefr,
   EntryType,
@@ -299,6 +302,20 @@ export function baseForms(word: string): string[] {
 
 const DECK_LEVEL_ORDER = ["Primer paso", "Segundo paso", "Tercer paso", "Cuarto paso", "Profesional"];
 
+/** Fields a new entry carries itself instead of taking them from a deck. */
+function applyNewEntry(meaning: VocabularyMeaning, entry: NewEntry) {
+  meaning.categoryIds = withParents(entry.category);
+  meaning.status = entry.status;
+  if (entry.review) meaning.review = entry.review;
+  else delete meaning.review;
+  meaning.createdOn = entry.addedOn;
+  meaning.updatedOn = entry.addedOn;
+  if (entry.regions) meaning.regions = entry.regions;
+  if (entry.mexicanUse) meaning.mexicanUse = entry.mexicanUse;
+  if (entry.receptiveOnly) meaning.receptiveOnly = true;
+  if (entry.warnings?.length) meaning.warnings = [...(meaning.warnings ?? []), ...entry.warnings];
+}
+
 // ---------------------------------------------------------------------------
 // Course links (Tarjeta 05)
 
@@ -322,9 +339,17 @@ export interface CurriculumTerm {
 }
 
 export interface CatalogueGap extends CurriculumTerm {
-  /** Why it was not linked: no sense found, or a person must choose. */
-  reason: "sin-entrada" | "ambiguo";
+  /**
+   * Why it was not linked: no sense found, a person must choose between
+   * senses, or the only sense is a draft waiting for review.
+   */
+  reason: "sin-entrada" | "ambiguo" | "borrador";
   candidates?: string[];
+}
+
+/** A curriculum term that is not a vocabulary target, with the reason. */
+export interface SkippedTerm extends CurriculumTerm {
+  reason: SkipReason;
 }
 
 // ---------------------------------------------------------------------------
@@ -344,6 +369,8 @@ export interface VocabularyCatalogue {
   aliases: Map<string, string>;
   /** Curriculum terms with no sense in the catalogue yet (content work for item 10). */
   gaps: CatalogueGap[];
+  /** Curriculum terms that are not vocabulary targets (TERM_SKIPS). */
+  skipped: SkippedTerm[];
   meaningsById: Map<string, VocabularyMeaning>;
   entriesById: Map<string, VocabularyEntry>;
 }
@@ -352,13 +379,26 @@ let cached: VocabularyCatalogue | null = null;
 
 /** The whole catalogue, built once per process. */
 export function vocabularyCatalogue(): VocabularyCatalogue {
-  if (!cached) cached = buildCatalogue(DECKS);
+  if (!cached) cached = buildCatalogue([...DECKS, newEntriesDeck()]);
   return cached;
 }
 
 /** The concept id progress is stored under: the primary sense for an alias. */
 export function conceptIdFor(meaningId: string): string {
   return vocabularyCatalogue().aliases.get(meaningId) ?? meaningId;
+}
+
+/** The new entries as a pseudo-deck, so they go through the same derivation as cards. */
+export function newEntriesDeck(entries: NewEntry[] = NEW_ENTRIES): Deck {
+  return {
+    slug: NEW_ENTRIES_SOURCE,
+    title: "Vocabulario nuevo",
+    english: "New vocabulary",
+    blurb: "Words the curriculum needs that the decks did not have.",
+    level: "Primer paso",
+    accent: "olive",
+    cards: entries,
+  };
 }
 
 export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
@@ -405,6 +445,7 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
       };
       const warnings = warningsFor(card, deck);
       if (warnings.length) meaning.warnings = warnings;
+      if (deck.slug === NEW_ENTRIES_SOURCE) applyNewEntry(meaning, card as NewEntry);
       Object.assign(meaning, enriched?.meaning ?? {});
       meanings.push(meaning);
       entryTypes.set(card.id, entryTypeFor(card, deck));
@@ -486,9 +527,10 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
       headword: head,
       entryType: entryTypes.get(first.id)!,
       meaningIds: senses.map((s) => s.id),
-      status: "revisado",
-      createdOn: LEGACY_DATE,
-      updatedOn: LEGACY_DATE,
+      // An entry is published when at least one of its senses is.
+      status: senses.some((x) => PUBLISHABLE_STATUSES.includes(x.status)) ? "revisado" : first.status,
+      createdOn: senses.map((x) => x.createdOn).sort()[0],
+      updatedOn: senses.map((x) => x.updatedOn).sort().reverse()[0],
     });
     for (const s of senses) s.entryId = id;
   }
@@ -527,11 +569,24 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
   };
   const courseLinks: VocabularyCourseLink[] = [];
   const gaps: CatalogueGap[] = [];
+  const skipped: SkippedTerm[] = [];
   for (const t of curriculumTerms as CurriculumTerm[]) {
     const unit = t.lesson.slice(0, 3);
-    const override = COURSE_LINK_OVERRIDES[`${t.lesson}|${t.term}`];
+    const skip = TERM_SKIPS[t.term];
+    if (skip) {
+      skipped.push({ ...t, reason: skip });
+      continue;
+    }
+    const override = COURSE_LINK_OVERRIDES[`${t.lesson}|${t.term}`] ?? TERM_LINKS[t.term];
     if (override === null) continue; // a person decided this term is not a vocabulary target
-    let candidates = override ? [meaningsById.get(override)!] : lookup(t.term);
+    let candidates = override ? [meaningsById.get(override)!].filter(Boolean) : lookup(t.term);
+    // Drafts are never linked to lessons: they wait for review.
+    const drafts = candidates.filter((m) => !PUBLISHABLE_STATUSES.includes(m.status));
+    candidates = candidates.filter((m) => PUBLISHABLE_STATUSES.includes(m.status));
+    if (!candidates.length && drafts.length) {
+      gaps.push({ ...t, reason: "borrador", candidates: drafts.map((m) => m.id) });
+      continue;
+    }
     if (!candidates.length) {
       gaps.push({ ...t, reason: "sin-entrada" });
       continue;
@@ -594,6 +649,7 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
     groups: GROUPS,
     aliases,
     gaps,
+    skipped,
     meaningsById,
     entriesById,
   };

@@ -366,12 +366,11 @@ roadmap items that build them (12 lesson player, 13 home and *Vocabulario*,
   - 10 situation groups, including Tarjeta 06's kitchen example;
   - 8 fully worked example entries.
 - **Curriculum links:**
-  - 1,217 links to Tarjeta 05 lessons, extracted with
+  - 1,527 links to Tarjeta 05 lessons, extracted with
     `scripts/extract-curriculum-vocabulary.mjs`;
-  - CEFR levels set only from the curriculum, never guessed: 514 senses so
+  - CEFR levels set only from the curriculum, never guessed: 676 senses so
     far;
-  - 395 curriculum terms not yet in the catalogue, listed in the report as
-    content work.
+  - the 395 curriculum terms that had no entry are resolved (see below).
 - **Mastery and review:**
   - receptive and productive mastery computed from evidence, using the
     Blueprint §7.3 rule; losing mastery per §7.4, with no reset;
@@ -385,9 +384,34 @@ roadmap items that build them (12 lesson player, 13 home and *Vocabulario*,
 - **Quality:**
   - 20 checks: errors fail CI; warnings go to
     `docs/SOBREMESA_INFORME_DE_VOCABULARIO.md`;
-  - today: 0 errors and 265 warnings for review (Spain-default words for the
+  - today: 0 errors and 268 warnings for review (Spain-default words for the
     item 8 pass, examples that don't show the word, 50 unclassified senses,
     and others).
+
+### The 395 curriculum gaps (added 25 Nov)
+
+Every curriculum term with no entry now has a decision, recorded in
+`src/lib/vocabulary/data/curriculum-decisions.ts`:
+
+- **115 terms are linked to an existing sense.** These are conjugated
+  forms, usted forms with the same sense, and variants.
+- **75 terms are marked as not vocabulary,** each with its reason (85 uses
+  in the lessons): grammar, metalanguage, names, fragments, Spain forms that
+  are only recognised, and sound illustrations.
+- **119 Mexican words and chunks are new entries** in
+  `src/lib/vocabulary/data/new-entries.ts`.
+
+**How the new entries were reviewed.** One writer drafted them, then a
+separate reviewer checked each one against the standard:
+
+- 17 were corrected;
+- 1 duplicate was removed;
+- 3 decisions were changed.
+
+The five entries that reviewer wrote got a third reading. All 119 are
+"revisado" (reviewed), not "aprobado" (approved): specialist validation
+[V] is still pending. The report now shows 0 gaps and 0 drafts. See
+standard §13.6.
 
 ### Tested
 
@@ -402,7 +426,7 @@ roadmap items that build them (12 lesson player, 13 home and *Vocabulario*,
 
 - Field coverage: Spanish definitions, IPA, audio and images are near zero.
   Fill them starting with Pre-A1 and A1, with review.
-- Add the 395 missing curriculum terms as draft entries for review (item
-  10).
+- Specialist validation [V] of the 119 new entries (they are reviewed, not
+  approved).
 - Screens and in-lesson activities (items 12, 13, 14 and 16).
 - Specialist validation of every item marked [V].

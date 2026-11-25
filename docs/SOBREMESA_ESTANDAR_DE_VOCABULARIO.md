@@ -1210,7 +1210,7 @@ Cada elemento sale con su concepto, su dirección, el código de actividad y el 
 ### 13.2 Enlaces con las lecciones (Tarjeta 05)
 
 - **Origen:** el campo **Vocabulario** de cada lección de la Tarjeta 05. Las marcas **N** y **R** dan el papel (`introduce`, `recicla`); «productivo», «receptivo» y «exposición» dan la profundidad (la exposición cuenta como receptiva).
-- **Hoy:** 1.612 términos de 145 lecciones → **1.217 enlaces** con 571 sentidos (`source: "tarjeta-05"`), y **395 términos sin sentido** (huecos).
+- **Hoy:** 1.612 términos de 145 lecciones → **1.527 enlaces** con 741 sentidos (`source: "tarjeta-05"`), **85 usos** de términos que no son vocabulario (gramática, metalenguaje, nombres propios, fragmentos, formas de otra variedad, palabras que solo ilustran un sonido) y **0 huecos**. Hasta el 25/11 había 395 huecos; se resolvieron como se explica en la sección 13.6.
 
 | Papel / profundidad | Enlaces |
 |---|---|
@@ -1248,9 +1248,26 @@ Cada elemento sale con su concepto, su dirección, el código de actividad y el 
 4. se prefieren los mazos normales a las copias del mazo de contraste;
 5. entre varios candidatos, primero las palabras antes que las oraciones y luego el mazo de nivel más temprano;
 6. si los candidatos tienen **significados distintos**, el enlace se marca `needsReview` y sale como hueco `ambiguo` (hoy: 0);
-7. si no hay candidato, hueco `sin-entrada` (hoy: 395).
+7. si no hay candidato, hueco `sin-entrada` (hoy: 0).
 
 **Elecciones manuales** (`COURSE_LINK_OVERRIDES` en `enriched.ts`, clave `"lección|término"`): un id de sentido fija el enlace; `null` indica que el término no es un objetivo de vocabulario (por ejemplo, metalenguaje). Hoy hay 11: *café* bebida en U03.L05, U04.L05, U04.L08, U06.L06 y U06.L11, y color en U06.L05 y U09.L03; *bueno* adjetivo (no el «¿Bueno?» del teléfono) en U04.L03, U09.L04 y U09.L05; *¿verdad?* como pregunta de confirmación en U11.L04. El validador da error si una elección cita un término que la lección no tiene o un sentido que no existe.
+
+### 13.6 Cómo se resolvieron los 395 huecos (25/11/2026)
+
+Los 395 usos sin sentido (336 términos distintos) se clasificaron uno por uno en `src/lib/vocabulary/data/curriculum-decisions.ts`:
+
+| Decisión | Términos | Dónde |
+|---|---|---|
+| **Enlace a un sentido existente** con otra forma: conjugaciones (*duermo* → *dormir*), formas de *usted* cuyo sentido es el mismo (*oiga* → *oye*, *mire* → *mira*), variantes (*gordito* → *gordo*) | 115 | `TERM_LINKS` (el validador comprueba que el sentido exista) |
+| **No es vocabulario** (85 usos): gramática, metalenguaje, nombres propios, fragmentos, formas de otra variedad que solo se reconocen, palabras que solo ilustran un sonido | 75 | `TERM_SKIPS`, con la razón (`SKIP_REASONS`) |
+| **Entrada nueva**: 119 palabras y bloques mexicanos que los mazos no tenían (*México, el depa, ¿Te late?, ahorita se lo traigo, apellido paterno, se renta, ¡bomba!*…) | 119 | `src/lib/vocabulary/data/new-entries.ts` (ids `v-…`); otras 22 grafías del currículo apuntan a ellas desde `TERM_LINKS` (*materno*, *dé vuelta*…) |
+
+**Revisión.** Un redactor escribió las entradas como «borrador». Un revisor distinto revisó cada una contra este estándar:
+- corrigió 17 (región de *¡ira!* y *lonche*, traducción de *moreno*, ejemplos que no mostraban la forma, tónicas, registro formal de *siga derecho*);
+- quitó 1 por duplicar una tarjeta (*para comer aquí* → `basico-pedir-y-comprar-para-aqui`);
+- cambió 3 decisiones: *cuídese* tiene sentido propio porque U15.L02 practica elegir entre *cuídese* y *cuídate*; *auto*, *teatro* y *alfabeto* son vocabulario, no metalenguaje; *¡bomba!* yucateca no es la bomba de las noticias.
+
+Las 5 entradas que escribió ese revisor las revisó una tercera lectura. Las 119 están **«revisado»**, con `review` firmado y la nota «Pendiente de validación lingüística especializada [V]»; ninguna está «aprobada».
 
 ### 13.4 Alias en lugar de duplicados
 
@@ -1758,7 +1775,7 @@ groups:    [grupo-por-la-ciudad (objetos)]
 
 ## 16. Reglas para incorporar nuevo vocabulario en el futuro
 
-Sirve para una palabra suelta, un lote nuevo o los 395 términos que el currículo ya pide. Addie dio permiso permanente para agregar palabras mexicanas **sin duplicar las existentes** (Tarjeta 02 §8); este procedimiento es la forma de hacerlo.
+Sirve para una palabra suelta o un lote nuevo (así se resolvieron los 395 términos que pedía el currículo, sección 13.6). Addie dio permiso permanente para agregar palabras mexicanas **sin duplicar las existentes** (Tarjeta 02 §8); este procedimiento es la forma de hacerlo.
 
 | Paso | Qué hacer | Cómo se comprueba |
 |---|---|---|
@@ -1784,8 +1801,8 @@ Sirve para una palabra suelta, un lote nuevo o los 395 términos que el currícu
 | Dato | Valor |
 |---|---|
 | Tarjetas existentes | 6.697 (6.553 de vocabulario y 144 ejercicios de gramática) |
-| Entradas | 6.535 |
-| Sentidos (conceptos) | 6.553 |
+| Entradas | 6.653 (6.535 de tarjetas y 118 nuevas) |
+| Sentidos (conceptos) | 6.672 (6.553 de tarjetas y 119 nuevos) |
 | Alias | 19 (6 declarados y 13 del mazo de contraste) |
 | Formas | 2.594 |
 | Ejemplos | 6.562 |
@@ -1793,18 +1810,18 @@ Sirve para una palabra suelta, un lote nuevo o los 395 términos que el currícu
 | Relaciones | 8 |
 | Colocaciones | 10 |
 | Grupos pedagógicos | 10 |
-| Enlaces con lecciones de la Tarjeta 05 | 1.217 (571 sentidos) |
-| Niveles asignados | 514 sentidos (218 Pre-A1, 296 A1); 6.020 sin asignar |
-| Términos del currículo sin sentido | 395 (126 introducidos como productivos, 220 como receptivos, 49 reciclados) |
+| Enlaces con lecciones de la Tarjeta 05 | 1.527 (741 sentidos) |
+| Niveles asignados | 676 sentidos (232 Pre-A1, 444 A1); 5.977 sin asignar |
+| Términos del currículo sin sentido | 0 (eran 395: sección 13.6) |
 | Errores del validador | 0 |
-| Avisos | 265 |
+| Avisos | 268 |
 
 **Cobertura de campos** (sentidos principales): categoría 99 %; sílaba tónica 55 %; nivel 8 %; situación 1 %; definición en español 8 sentidos; AFI 2; dos ejemplos o más 8; colocaciones 6; frecuencia y prioridad 8; **audio 0; imágenes 0**.
 
 ### Lo que falta
 
 1. **Cobertura de campos.** Definiciones en español, AFI, audio e imágenes están prácticamente a cero. Se completan empezando por el vocabulario de Pre-A1 y A1, con revisión, y el audio con el ítem 9 (R15, R16).
-2. **Los 395 huecos del currículo.** Entran como entradas `borrador` para revisión (ítem 10), siguiendo la sección 16. Algunos son metalenguaje o fórmulas que no necesitan entrada: se marcan con `null` en `COURSE_LINK_OVERRIDES`.
+2. **Validación especializada de las 119 entradas nuevas** ([V]): están «revisadas» por una revisión editorial independiente, no «aprobadas».
 3. **Las pantallas y actividades.** *Vocabulario* en *Explore* (ítem 13), actividades dentro de las lecciones (12, 14) y repaso dentro de las lecciones (16), con las reglas de la sección 13.8. Hoy no hay endpoint que use `evidence.server.ts`.
 4. **Validación especializada** de todo lo marcado [V]: las advertencias regionales de las entradas de ejemplo, las etiquetas de registro (sobre todo coloquial y jerga), la fuente de frecuencia, el AFI y las variantes. Hasta entonces nada está `aprobado`.
 

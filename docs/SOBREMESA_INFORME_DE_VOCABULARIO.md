@@ -8,18 +8,18 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6535 |
-| Sentidos (conceptos) | 6553 |
+| Entradas | 6653 |
+| Sentidos (conceptos) | 6672 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2594 |
-| Ejemplos | 6562 |
+| Formas (género, artículo, plural, verbo) | 2637 |
+| Ejemplos | 6681 |
 | Variantes regionales | 219 |
 | Relaciones | 8 |
 | Colocaciones | 10 |
 | Grupos pedagógicos | 10 |
-| Enlaces con lecciones de la Tarjeta 05 | 1217 |
+| Enlaces con lecciones de la Tarjeta 05 | 1527 |
 | Errores | 0 |
-| Avisos | 265 |
+| Avisos | 268 |
 
 ## 2. Cobertura de los campos
 
@@ -27,11 +27,11 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 514 | 8 % |
-| Categoría | 6484 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 676 | 10 % |
+| Categoría | 6603 | 99 % |
 | Definición en español | 8 | 0 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3590 | 55 % |
+| Sílaba tónica | 3628 | 55 % |
 | Dos ejemplos o más | 7 | 0 % |
 | Colocaciones | 6 | 0 % |
 | Situación | 96 | 1 % |
@@ -45,69 +45,84 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 
 | Nivel | Sentidos |
 |---|---|
-| Pre-A1 | 218 |
-| A1 | 296 |
+| Pre-A1 | 232 |
+| A1 | 444 |
 | A2 | 0 |
 | B1 | 0 |
 | B2 | 0 |
 | C1 | 0 |
 | C2 | 0 |
-| Sin asignar | 6020 |
+| Sin asignar | 5977 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1340 |
+| Trabajo y estudios | 1348 |
 | Acciones y actividades | 927 |
-| Interacción social y conversaciones | 848 |
-| Descripciones y características | 370 |
+| Interacción social y conversaciones | 867 |
+| Descripciones y características | 377 |
 | Ideas y conceptos | 278 |
-| Palabras para unir y relacionar | 263 |
+| Palabras para unir y relacionar | 265 |
 | Personas y relaciones | 258 |
-| Compras y dinero | 241 |
-| Hogar y objetos cotidianos | 214 |
-| Salud y bienestar | 202 |
-| Tiempo, fechas y calendario | 186 |
-| Tecnología y comunicación | 175 |
+| Compras y dinero | 250 |
+| Hogar y objetos cotidianos | 217 |
+| Tiempo, fechas y calendario | 206 |
+| Salud y bienestar | 205 |
+| Tecnología y comunicación | 178 |
+| Comida y bebidas | 177 |
 | Emociones y sentimientos | 169 |
-| Comida y bebidas | 161 |
-| Ocio, deportes y cultura | 152 |
-| Naturaleza y medioambiente | 144 |
+| Ocio, deportes y cultura | 159 |
+| Naturaleza y medioambiente | 146 |
 | Sociedad, noticias y gobierno | 144 |
-| Transporte y desplazamientos | 102 |
-| Lugares y ubicaciones | 77 |
-| Cuerpo y cuidado personal | 75 |
+| Transporte y desplazamientos | 107 |
+| Lugares y ubicaciones | 88 |
+| Cuerpo y cuidado personal | 76 |
 | Números y cantidades | 71 |
 | (sin categoría) | 50 |
+| Ropa y accesorios | 38 |
 | Animales | 36 |
-| Ropa y accesorios | 36 |
-| Colores y formas | 15 |
+| Colores y formas | 16 |
 
 ## 5. Palabras del currículo que todavía no están en el catálogo
 
-Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ningún sentido (395). Algunos son metalenguaje o fórmulas que no necesitan entrada; los demás son trabajo de contenido (ítem 10 del blueprint). **No se crean automáticamente:** cada entrada nueva entra como «borrador» y se revisa (estándar §16).
+Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ningún sentido (0). Algunos son metalenguaje o fórmulas que no necesitan entrada; los demás son trabajo de contenido (ítem 10 del blueprint). **No se crean automáticamente:** cada entrada nueva entra como «borrador» y se revisa (estándar §16).
 
-**Introducidas como productivos (126):** U03.L06 *Más despacio* · U05.L07 *entrada* · U06.L02 *gracias. ¿Y tú?* · U06.L10 *¿Qué día es hoy? — Hoy es…* · U09.L04 *muchas; poco* · U10.L02 *nosotras* · U10.L03 *te llamas* · U10.L03 *se llama* · U10.L05 *español* · U10.L05 *inglés* · U10.L05 *música* · U10.L08 *enfermero* · U10.L08 *México* · U10.L08 *mexicano* · U10.L08 *Estados Unidos* · U10.L08 *estadounidense* · U10.L08 *Canadá* · U10.L08 *canadiense* · U10.L08 *¿De dónde es usted?* · U10.L09 *en casa* · U10.L12 *al* · U11.L05 *¿Con quién…?* · U11.L07 *por aquí* · U11.L08 *al lado de* · U11.L08 *enfrente de* · U11.L08 *cerca de* · U11.L08 *lejos de* · U11.L08 *del* · U11.L10 *tener … años* · U11.L10 *¿Cuántos años…?* · U11.L10 *¿De quién es* · U11.L10 *son…?* · U11.L11 *de él* · U11.L11 *de ella* · U11.L11 *de usted* · U11.L11 *de ellos* · U11.L11 *de ustedes* · U11.L12 *e* · U11.L12 *i-* · U11.L12 *hi-* · U12.L02 *de estatura mediana* · U12.L02 *chino* · U12.L02 *lacio* · U12.L02 *usar lentes* · U12.L03 *Es la una* · U12.L03 *Son las…* · U12.L03 *y cuarto* · U12.L03 *y media* · U12.L03 *menos cuarto* · U12.L03 *un cuarto para…* · U12.L03 *diez para…* · U12.L03 *a la* · U12.L03 *a las* · U12.L03 *de la mañana* · U12.L03 *de la tarde* · U12.L03 *de la noche* · U12.L03 *de… a…* · U12.L04 *tomar el camión* · U12.L04 *tomar el metro* · U12.L04 *duermo* · U12.L06 *gustan* · U12.L07 *a mí* · U12.L07 *a ti* · U12.L07 *me encantan* · U12.L07 *preferir* · U12.L07 *prefieres* · U12.L07 *prefiere* · U12.L07 *la música* · U12.L07 *las películas* · U12.L08 *ir a* · U12.L08 *hoy en la noche* · U12.L08 *mañana en la mañana* · U12.L09 *¿Puedes…?* · U12.L09 *¿Me puede ayudar?* · U13.L03 *arroba* · U13.L03 *punto* · U13.L03 *guion bajo* · U13.L07 *agua de jamaica* · U13.L07 *comida corrida* · U13.L07 *guisado* · U13.L08 *doscientos… novecientos* · U14.L01 *quiero inscribirme a…* · U14.L02 *mi hermano mayor* · U14.L05 *en la mañana* · U14.L05 *los fines de semana* · U14.L06 *¿Me trae…?* · U14.L06 *¿Qué hay de comer?* · U14.L06 *para comer aquí* · U14.L06 *¿Me pasas…?* · U14.L07 *¿Qué guisados hay?* · U14.L07 *¿Y de tomar?* · U14.L07 *sin carne* · U14.L07 *sin chile* · U14.L07 *Aquí tiene* · U14.L08 *¿A cómo…?* · U14.L08 *medio kilo* · U14.L08 *la pieza* · U14.L08 *a diez la pieza* · U14.L08 *Es todo* · U14.L09 *¿Me puede decir…?* · U14.L09 *¿Sabe dónde está…?* · U14.L09 *por aquí* · U14.L09 *¿Está lejos? ¿Está cerca?* · U14.L10 *¿Quieres…?* · U14.L10 *al…?* · U14.L10 *Nos vemos en…* · U14.L10 *tengo que…* · U14.L10 *¿Y si…?* · U14.L11 *el impermeable* · U14.L11 *la sombrilla* · U14.L11 *tener frío* · U14.L11 *tener calor* · U14.L12 *la muela* · U14.L12 *me duele(n)* · U14.L12 *¿Tiene algo para…?* · U14.L13 *los fines de semana* · U14.L13 *quiero aprender…* · U14.L13 *¿Platicamos?* · U15.L02 *cuídese* · U15.L02 *usted también* · U15.L02 *tú también* · U15.L04 *puedes hablarme de tú* · U15.L07 *¿Como a qué hora?* · U15.L07 *¿A qué hora exactamente?* · U15.L07 *Ahorita no* · U15.L07 *Nos vemos al rato*
+**Introducidas como productivos (0):** ninguna
 
-**Introducidas como receptivos (220):** U01.L01 *alfabeto* · U01.L06 *México* · U02.L02 *masa* · U02.L08 *zapato* · U03.L01 *un* · U03.L01 *el* · U03.L02 *dos pesos* · U03.L02 *paso* · U03.L02 *goma* · U03.L02 *col* · U03.L03 *patata* · U03.L04 *el* · U03.L04 *un* · U03.L05 *Es…* · U03.L05 *¿Es…?* · U03.L07 *buen día* · U04.L01 *sílaba* · U04.L01 *sílaba abierta* · U04.L01 *sílaba cerrada* · U04.L03 *diptongo* · U04.L03 *vocal abierta* · U04.L03 *vocal cerrada* · U04.L03 *auto* · U04.L04 *hiato* · U04.L04 *teatro* · U04.L05 *sílaba tónica* · U04.L05 *sílaba átona* · U04.L06 *aguda* · U04.L06 *llana (grave)* · U04.L06 *esdrújula* · U04.L06 *llana* · U04.L06 *Toluca* · U04.L06 *Durango* · U04.L06 *Morelos* · U04.L06 *Monterrey* · U04.L07 *López* · U04.L07 *Pérez* · U04.L07 *Martínez* · U04.L07 *González* · U04.L07 *Hernández* · U04.L07 *Gómez* · U04.L09 *signos de interrogación* · U04.L09 *signos de exclamación* · U05.L01 *foto* · U05.L07 *prohibido fumar* · U06.L01 *pase* · U06.L01 *aquí tiene* · U06.L03 *-o/-a* · U06.L04 *un* · U06.L05 *¿De qué color es?* · U06.L06 *café de olla* · U06.L06 *¿Algo más?* · U06.L07 *medio kilo* · U06.L11 *la música* · U07.L01 *come* · U07.L01 *duerme* · U07.L01 *lee* · U07.L03 *Es…* · U07.L05 *el* · U07.L05 *un* · U07.L10 *caminan* · U08.L01 *nombre propio* · U08.L02 *masculino* · U08.L02 *femenino* · U08.L03 *la lección* · U08.L04 *el agua fría* · U08.L06 *singular* · U08.L06 *plural* · U08.L07 *¿Dónde están…?* · U08.L09 *concordancia* · U08.L09 *aguas frescas* · U09.L01 *¿Cómo es?* · U09.L04 *buen* · U09.L04 *gran* · U09.L06 *son* · U10.L01 *Ud.* · U10.L02 *Uds.* · U10.L02 *vosotros* · U10.L02 *vosotras* · U10.L03 *nos llamamos* · U10.L03 *se llaman* · U10.L04 *infinitivo* · U10.L04 *raíz* · U10.L05 *conjugar* · U10.L06 *sujeto* · U10.L10 *¡Está rico!* · U10.L13 *Pase* · U11.L01 *sujeto* · U11.L01 *predicado* · U11.L02 *llega* · U11.L03 *No… nada* · U11.L03 *No… nunca* · U11.L05 *¿Cuál es…?* · U11.L06 *¿Cuál es tu número?* · U11.L08 *arriba de* · U11.L08 *abajo de* · U11.L08 *frente a* · U11.L09 *al fondo* · U11.L11 *vuestro* · U11.L12 *u* · U11.L12 *o-* · U11.L12 *ho-* · U12.L02 *moreno* · U12.L02 *chaparro* · U12.L02 *gordito* · U12.L02 *moreno* · U12.L02 *Chaparro* · U12.L02 *gordito* · U12.L03 *¿Qué horas son?* · U12.L03 *en punto* · U12.L04 *me levanto* · U12.L04 *me baño* · U13.L01 *enfermero* · U13.L01 *me dicen…* · U13.L02 *pelo lacio* · U13.L02 *pelo chino* · U13.L03 *nombre completo* · U13.L03 *apellido paterno* · U13.L03 *materno* · U13.L03 *domicilio* · U13.L03 *¿Me da su…?* · U13.L04 *¿A cuántos estamos?* · U13.L04 *confirma* · U13.L05 *de… a…* · U13.L05 *con destino a* · U13.L05 *habla…* · U13.L06 *se levanta* · U13.L06 *se duerme* · U13.L06 *ve* · U13.L07 *¿Qué va a querer?* · U13.L07 *¿y de tomar?* · U13.L07 *el postre* · U13.L07 *pollo en mole* · U13.L09 *medio kilo* · U13.L09 *la pieza* · U13.L10 *siga derecho* · U13.L10 *dé vuelta a la derecha* · U13.L10 *cruce la calle* · U13.L10 *camine* · U13.L10 *a dos cuadras* · U13.L10 *en la esquina* · U13.L10 *a mano derecha* · U13.L10 *la parada del camión* · U13.L10 *la estación del metro* · U13.L11 *el depa* · U13.L11 *amueblado* · U13.L11 *incluye* · U13.L11 *al mes* · U13.L11 *se renta* · U13.L11 *se vende* · U13.L12 *¿Te late?* · U13.L12 *entradas* · U13.L12 *las palomitas* · U13.L12 *la película* · U13.L12 *la entrada* · U13.L12 *lleven* · U13.L12 *avísenme* · U13.L12 *q* · U13.L12 *xq* · U13.L12 *tmb* · U13.L13 *llueve* · U13.L13 *grados* · U13.L13 *la sombrilla* · U13.L13 *cada… horas* · U13.L13 *de estómago* · U13.L13 *tome* · U13.L13 *no tome* · U13.L13 *No se deje al alcance de los niños* · U14.L01 *tome asiento* · U14.L03 *canoso* · U14.L03 *canosa* · U14.L03 *gafas* · U14.L05 *como a las…* · U14.L06 *¿Algo más?* · U14.L06 *Ahorita se lo traigo* · U14.L06 *¿Me regala…?* · U14.L07 *la tinga* · U14.L07 *las calabacitas* · U14.L07 *los chiles rellenos* · U14.L07 *la sopa de fideo* · U14.L07 *de postre* · U14.L08 *aquella* · U14.L08 *la guayaba* · U14.L08 *¿Qué le damos?* · U14.L09 *mire* · U14.L09 *ándele* · U14.L09 *como a cinco minutos* · U14.L10 *¿Te late?* · U14.L11 *traer puesto* · U14.L11 *¿Qué traes puesto?* · U14.L12 *el dolor de…* · U14.L13 *el intercambio de idiomas* · U14.L13 *jubilado* · U14.L13 *jubilada* · U15.L01 *ahí la llevo* · U15.L02 *a usted* · U15.L02 *¿me regala…?* · U15.L02 *bye* · U15.L02 *bai* · U15.L03 *oiga* · U15.L03 *güerito* · U15.L03 *güerita* · U15.L04 *licenciado* · U15.L04 *licenciada* · U15.L04 *vosotros* · U15.L05 *depa* · U15.L07 *luego luego* · U15.L07 *ahorita no* · U15.L08 *entre semana* · U15.L08 *el Grito* · U15.L08 *las fiestas patrias* · U15.L08 *el pan de muerto* · U15.L09 *troca* · U15.L09 *lonche* · U15.L09 *¡ira!* · U15.L09 *zumo* · U15.L09 *móvil* · U15.L09 *ordenador* · U15.L09 *vosotros* · U15.L09 *queréis*
+**Introducidas como receptivos (0):** ninguna
 
 **Coincidencias ambiguas (0),** enlazadas al primer candidato y marcadas para revisión: ninguna
+
+**Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
+
+**Entradas nuevas** (`data/new-entries.ts`): 119 en total, 0 en borrador, 119 revisadas, 0 aprobadas.
+
+**Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
+
+| Razón | Términos |
+|---|---|
+| Gramática: un artículo, una terminación, una contracción o una forma conjugada que se enseña como gramática | *un*, *el*, *-o/-a*, *-ar*, *al*, *del*, *de él*, *de ella*, *de usted*, *de ellos*, *de ustedes*, *e*, *i-*, *hi-*, *u*, *o-*, *ho-*, *a mí*, *a ti* |
+| Metalenguaje: un término para hablar de la lengua (sílaba, sujeto), no vocabulario de comunicación | *sílaba tónica*, *sílaba*, *sílaba abierta*, *sílaba cerrada*, *diptongo*, *vocal abierta*, *vocal cerrada*, *hiato*, *sílaba átona*, *aguda*, *llana (grave)*, *esdrújula*, *llana*, *signos de interrogación*, *signos de exclamación*, *nombre propio*, *masculino*, *femenino*, *singular*, *plural*, *concordancia*, *infinitivo*, *raíz*, *conjugar*, *sujeto*, *predicado* |
+| Nombre propio de persona o de lugar, usado para practicar sonidos o tildes | *Toluca*, *Durango*, *Morelos*, *Monterrey*, *López*, *Pérez*, *Martínez*, *González*, *Hernández*, *Gómez* |
+| Fragmento de un bloque («a la», «al…?»), cubierto por el bloque completo o por la gramática | *a la*, *a las*, *al…?* |
+| Forma de otra variedad (España) o abreviatura de chat que solo se reconoce; está en las variantes o en la lección | *patata*, *vosotros*, *vosotras*, *vuestro*, *entradas*, *q*, *xq*, *tmb*, *gafas*, *zumo*, *móvil*, *ordenador*, *queréis* |
+| Palabra que solo ilustra un sonido o un contraste en una lección de pronunciación, sin objetivo de vocabulario | *masa*, *paso*, *goma*, *col* |
 
 ## 6. Resultados de las comprobaciones
 
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 165 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 167 |
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 4 |
-| Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 1 |
+| Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
-Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
+Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
 
-### El ejemplo no muestra la palabra (165)
+### El ejemplo no muestra la palabra (167)
 
 - `colores-rojo` «rojo» no aparece en «¿Me pasas la salsa roja?»
 - `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
@@ -169,7 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `verbos-encontrar` «encontrar» no aparece en «No encuentro mi celular.»
 - `verbos-tener-que` «tener que» no aparece en «Tengo que irme, mañana entro temprano.»
 - `verbos-mas-adquirir` «adquirir» no aparece en «La empresa adquiere equipo nuevo cada año.»
-- … y 105 más.
+- … y 107 más.
 
 ### Sentido sin categoría (50)
 
@@ -282,6 +297,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `basico-verbos-comunes-3-conducir` «conducir»: en México se dice «manejar»
 - `basico-transporte-y-direcciones-coche` «coche»: en México se dice «carro»
 
-### Terminación que no suele ir con ese género (puede ser una excepción real) (1)
+### Terminación que no suele ir con ese género (puede ser una excepción real) (2)
 
 - `trabajo-contabilidad-y-finanzas-iva` «el iva»: masculino terminado en -a
+- `v-depa` «el depa»: masculino terminado en -a

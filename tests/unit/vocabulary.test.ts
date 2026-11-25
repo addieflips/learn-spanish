@@ -16,6 +16,7 @@ import {
   vocabularyCatalogue,
 } from "~/lib/vocabulary/catalog";
 import { buildReport } from "~/lib/vocabulary/report";
+import { NEW_ENTRIES } from "~/lib/vocabulary/data/new-entries";
 import { summarize, validateCatalogue } from "~/lib/vocabulary/validate";
 
 const catalogue = vocabularyCatalogue();
@@ -26,7 +27,7 @@ const frozenEntryIds: string[] = JSON.parse(
 describe("identity (decision R11)", () => {
   test("every vocabulary card is a sense with the same id", () => {
     const vocabularyCards = DECKS.filter((d) => !d.lesson).flatMap((d) => d.cards);
-    expect(catalogue.meanings.length).toBe(vocabularyCards.length);
+    expect(catalogue.meanings.length).toBe(vocabularyCards.length + NEW_ENTRIES.length);
     for (const card of vocabularyCards) expect(catalogue.meaningsById.has(card.id), card.id).toBe(true);
   });
 
@@ -34,7 +35,7 @@ describe("identity (decision R11)", () => {
     const drills = DECKS.filter((d) => d.lesson).flatMap((d) => d.cards);
     expect(drills.length).toBeGreaterThan(0);
     for (const card of drills) expect(catalogue.meaningsById.has(card.id)).toBe(false);
-    expect(catalogue.meanings.length + drills.length).toBe(ALL_CARDS.length);
+    expect(catalogue.meanings.length + drills.length).toBe(ALL_CARDS.length + NEW_ENTRIES.length);
   });
 
   test("every entry id that has ever shipped still exists", () => {

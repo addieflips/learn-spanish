@@ -22,6 +22,8 @@ import {
 } from "./catalog";
 import { ENRICHED, COURSE_LINK_OVERRIDES } from "./enriched";
 import { SITUATIONS } from "./groups";
+import { NEW_ENTRIES_SOURCE } from "./data/new-entries";
+import { SKIP_REASONS, TERM_LINKS, TERM_SKIPS } from "./data/curriculum-decisions";
 import curriculumTerms from "./data/curriculum-terms.json";
 import {
   CEFR_LEVELS,
@@ -56,6 +58,7 @@ export const CHECKS: Record<string, { severity: Severity; area: string; descript
   "registro": { severity: "error", area: "Español mexicano", description: "Lo vulgar solo puede ser receptivo y desde C1; lo receptivo no puede pedirse en producción" },
   "nivel-sin-fuente": { severity: "error", area: "Contenido pedagógico", description: "Un nivel MCER asignado sin decir de dónde viene" },
   "signos": { severity: "error", area: "Gramática", description: "¿? o ¡! sin pareja en un ejemplo" },
+  "entrada-nueva": { severity: "error", area: "Duplicados", description: "Una entrada nueva que repite un sentido existente, con un id sin «v-» o publicada sin revisión" },
   "duplicado-probable": { severity: "aviso", area: "Duplicados", description: "La misma palabra con la misma categoría gramatical en dos sentidos que no están declarados como alias" },
   "genero-dudoso": { severity: "aviso", area: "Gramática", description: "Terminación que no suele ir con ese género (puede ser una excepción real)" },
   "plural-dudoso": { severity: "aviso", area: "Gramática", description: "Plural distinto del que dan las reglas" },
@@ -214,6 +217,32 @@ export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
     if (sameMeaning.length > 1) {
       add("duplicado-probable", `«${key.split("|")[0]}»: ${sameMeaning.map((m) => `${m.id} (${m.en})`).join(" · ")}`, sameMeaning[0].id);
     }
+  }
+
+  // New entries ---------------------------------------------------------------
+  const existingKeys = new Map<string, string>();
+  for (const m of c.meanings) {
+    if (m.source.deckSlug === NEW_ENTRIES_SOURCE) continue;
+    for (const part of m.es.split(/\s*\/\s*/)) existingKeys.set(`${fold(withoutArticle(part))}|${m.pos}`, m.id);
+  }
+  for (const m of c.meanings) {
+    if (m.source.deckSlug !== NEW_ENTRIES_SOURCE) continue;
+    if (!m.id.startsWith("v-")) add("entrada-nueva", `El id de una entrada nueva empieza con «v-»: ${m.id}`, m.id);
+    const dup = existingKeys.get(`${fold(withoutArticle(m.es))}|${m.pos}`);
+    if (dup) add("entrada-nueva", `«${m.es}» ya existe como ${dup}: declárala como alias o enlázala, no la dupliques`, m.id);
+    if (PUBLISHABLE_STATUSES.includes(m.status) && !m.review?.by) add("entrada-nueva", "Publicada sin revisión registrada", m.id);
+  }
+
+  // Curriculum decisions -----------------------------------------------------
+  const termSet = new Set((curriculumTerms as CurriculumTerm[]).map((t) => t.term));
+  for (const [term, id] of Object.entries(TERM_LINKS)) {
+    if (!termSet.has(term)) add("referencia-rota", `Enlace de término que ninguna lección nombra: «${term}»`);
+    if (!c.meaningsById.has(id)) add("referencia-rota", `«${term}» enlazado a ${id}, que no existe`);
+  }
+  for (const [term, reason] of Object.entries(TERM_SKIPS)) {
+    if (!termSet.has(term)) add("referencia-rota", `Término omitido que ninguna lección nombra: «${term}»`);
+    if (!(reason in SKIP_REASONS)) add("valor-invalido", `Razón «${reason}» para «${term}»`);
+    if (term in TERM_LINKS) add("valor-invalido", `«${term}» está a la vez enlazado y omitido`);
   }
 
   // Aliases -----------------------------------------------------------------
