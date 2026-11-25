@@ -923,7 +923,7 @@ The existing content is evaluated **as a bank**, not as the curriculum. [Approve
 | **Naturalness** | Example sentences are mostly natural and situated (e.g. "Buenos días, ¿ya está abierta la panadería?"); no systematic review by a native editor yet | Sample [Verified]; map §15.2 |
 | **Proficiency level** | Deck levels are topic difficulty labels, not CEFR; Primer paso contains sentence cards that use grammar not yet taught (audit: 17 with preterite) | Audit §12; Blueprint §3.5 |
 | **Educational value** | High as a vocabulary and sentence bank (word senses, examples, notes, gender); low as instruction (no explanation except 9 rule panels, no sequence, no production) | Audits |
-| **Duplication** | Some words appear in more than one deck; word senses are already separate concepts (*café* coffee / brown) | Audit §21; Blueprint §6.1 |
+| **Duplication** | Low: only 28 cards repeat another card's Spanish text, almost all on purpose (homographs like *café*, the Spain–Mexico contrast deck, tú/usted register decks). One accidental overlap: two greetings decks (`saludos`, `basico-saludos`) in Primer paso, to be unified in the curriculum with ids kept | Spanish audit §12, §21 |
 | **Missing context** | No audio, no illustrations; many cards have only one example | Audits |
 | **Structured instruction** | Usable as items inside lessons after mapping each card to a unit and concept (item 10); the 1,253 full-sentence cards become reading and listening exposure until their grammar is taught | Blueprint §6.1, §10.1 |
 | **Supplemental practice** | Directly usable today as optional deck study in *Vocabulario* | A-P3 |
@@ -967,7 +967,7 @@ All additive. [Approved rule: Blueprint §13.3; R2]
 | Risk | Why it matters | Mitigation |
 |---|---|---|
 | Card ids are long, topic-based strings | Become permanent concept ids (R11), including unclear ones | Accept, with `retired` / `replacedBy` aliases (Tarjeta 02 §7.5) |
-| A word in several decks (duplicates) | Two card ids for one concept would split evidence | Item 10 chooses one canonical id and aliases the others; progress read from both |
+| The few cards that share a word sense across decks (e.g. the two greetings decks) | Two card ids for one concept would split evidence | Item 10 chooses one canonical id and aliases the others; progress read from both |
 | Two sources of review strength during transition (R7) | Bugs if one is forgotten | One read function; tests |
 | Existing learners' history has no "help" flag and no activity type | Cannot be upgraded into mastery evidence | Counts only as recognition/review strength (Blueprint §4.5) |
 | Real learner data volume unknown | Affects migration timing and anonymous-row policy | Measure before items 11 and 24 [Open] |
