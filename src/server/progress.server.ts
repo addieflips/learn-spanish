@@ -1,14 +1,29 @@
 // Server-only database logic. Imported only from server function handlers,
 // so none of this ships to the browser.
-import { getDatabase } from "@netlify/database";
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
-import { CARDS_BY_ID, DECKS, DECKS_BY_SLUG, TOTAL_CARDS } from "~/lib/decks";
 import { verifyFirebaseToken } from "./auth.server";
 import {
-  MASTERED_BOX,
+  CARDS_BY_ID,
+  DECKS,
+  DECKS_BY_SLUG,
+  TOTAL_CARDS,
+  buildChoices,
+  deckInfo,
+  searchDecks,
+  studyCard,
+  studyDeck,
+  type Choice,
+  type DeckInfo,
+  type StudyCard,
+  type StudyDeck,
+} from "./catalog.server";
+import { db as getDatabase } from "./db.server";
+import {
+  MAX_BOX,
   SESSION_SIZE,
-  intervalMinutes,
-  nextBox,
+  isStrong,
+  scheduleReview,
+  stageFor,
   type Rating,
   type StudyMode,
 } from "~/lib/scheduling";
@@ -49,27 +64,45 @@ export interface DeckSummary {
   slug: string;
   total: number;
   seen: number;
-  mastered: number;
+  strong: number;
   due: number;
   fresh: number;
 }
 
+/**
+ * The racha (streak) counts every day the learner has studied. It never
+ * resets: after a break it simply pauses and carries on from the same number.
+ * Dates are the learner's own local dates, as sent with each answer.
+ */
+export interface StreakInfo {
+  studyDays: number;
+  lastStudiedOn: string | null;
+  /** Up to the 40 most recent study days, newest first, with answer counts. */
+  recent: { day: string; reviews: number }[];
+}
+
 export interface HomeData {
-  decks: DeckSummary[];
+  decks: DeckInfo[];
+  summaries: DeckSummary[];
   cardsTotal: number;
   cardsSeen: number;
-  cardsMastered: number;
-  streakDays: number;
-  studiedToday: boolean;
+  cardsStrong: number;
+  streak: StreakInfo;
+  /** The server's date, used until the page knows the learner's own date. */
+  serverToday: string;
 }
 
 export interface QueueItem {
-  cardId: string;
+  card: StudyCard;
+  choices: Choice[];
   box: number;
+  /** Stage to show (see stageFor): differs from box only for old, unproven cards. */
+  stage: number;
   isFresh: boolean;
 }
 
 export interface DeckSession {
+  deck: StudyDeck;
   queue: QueueItem[];
   counts: DeckSummary;
   isExtraPass: boolean;
@@ -78,16 +111,35 @@ export interface DeckSession {
 export interface ReviewResult {
   correct: boolean;
   box: number;
+  stage: number;
+  /** False when the answer was practice and left the schedule unchanged. */
+  counted: boolean;
+  strong: boolean;
 }
 
-export interface ProgressData extends HomeData {
+export interface ProgressDeck {
+  slug: string;
+  title: string;
+  english: string;
+  level: DeckInfo["level"];
+  accent: DeckInfo["accent"];
+}
+
+export interface ProgressData {
+  cardsTotal: number;
+  cardsSeen: number;
+  cardsStrong: number;
+  streak: StreakInfo;
+  serverToday: string;
   reviews: number;
   correct: number;
-  activeDays: number;
-  longestStreakDays: number;
-  boxSpread: number[];
-  activity: { day: string; reviews: number }[];
-  trickiest: { cardId: string; deckSlug: string; accuracy: number; timesSeen: number }[];
+  /** Cards per review-strength stage, Nuevo … Arraigado. */
+  stageSpread: number[];
+  decks: ProgressDeck[];
+  summaries: DeckSummary[];
+  /** First decks of the ladder, for the empty state. */
+  starterDecks: DeckInfo[];
+  trickiest: { cardId: string; es: string; en: string; accent: DeckInfo["accent"]; accuracy: number; timesSeen: number }[];
 }
 
 // ---------------------------------------------------------------------------
@@ -97,22 +149,13 @@ interface ProgressRow {
   card_id: string;
   deck_slug: string;
   box: number;
+  recall_days: number;
   is_due: boolean;
-  times_seen: number;
-  times_correct: number;
-}
-
-interface LearnerRow {
-  streak_days: number;
-  longest_streak_days: number;
-  /** Days since last study, by the database clock: 0 = today, 1 = yesterday. */
-  days_since: number | null;
 }
 
 async function loadProgressRows(learnerId: string): Promise<ProgressRow[]> {
-  const db = getDatabase();
-  const rows = await db.sql<ProgressRow>`
-    SELECT card_id, deck_slug, box, (due_at <= now()) AS is_due, times_seen, times_correct
+  const rows = await getDatabase().sql<ProgressRow>`
+    SELECT card_id, deck_slug, box, recall_days, (due_at <= now()) AS is_due
     FROM card_progress
     WHERE learner_id = ${learnerId}
   `;
@@ -120,15 +163,32 @@ async function loadProgressRows(learnerId: string): Promise<ProgressRow[]> {
   return rows.filter((row) => CARDS_BY_ID.has(row.card_id));
 }
 
-async function loadLearner(learnerId: string): Promise<LearnerRow | null> {
+async function loadStreak(learnerId: string | null): Promise<StreakInfo> {
+  if (!learnerId) return { studyDays: 0, lastStudiedOn: null, recent: [] };
   const db = getDatabase();
-  const rows = await db.sql<LearnerRow>`
-    SELECT streak_days, longest_streak_days,
-           (current_date - last_studied_on) AS days_since
-    FROM learners
-    WHERE id = ${learnerId}
-  `;
-  return rows[0] ?? null;
+  const [totals, recent] = await Promise.all([
+    db.sql<{ study_days: number }>`
+      SELECT count(DISTINCT reviewed_on)::int AS study_days FROM review_events WHERE learner_id = ${learnerId}
+    `,
+    db.sql<{ day: string; reviews: number }>`
+      SELECT to_char(reviewed_on, 'YYYY-MM-DD') AS day, count(*)::int AS reviews
+      FROM review_events
+      WHERE learner_id = ${learnerId}
+      GROUP BY reviewed_on
+      ORDER BY reviewed_on DESC
+      LIMIT 40
+    `,
+  ]);
+  const days = recent.map((row) => ({ day: row.day, reviews: Number(row.reviews) }));
+  return {
+    studyDays: Number(totals[0]?.study_days ?? 0),
+    lastStudiedOn: days[0]?.day ?? null,
+    recent: days,
+  };
+}
+
+function serverToday() {
+  return new Date().toISOString().slice(0, 10);
 }
 
 function summarizeDecks(rows: ProgressRow[]): DeckSummary[] {
@@ -138,100 +198,93 @@ function summarizeDecks(rows: ProgressRow[]): DeckSummary[] {
     if (list) list.push(row);
     else rowsByDeck.set(row.deck_slug, [row]);
   }
-  return DECKS.map((deck) => {
-    const deckRows = rowsByDeck.get(deck.slug) ?? [];
-    const total = deck.cards.length;
-    const seen = deckRows.length;
-    return {
-      slug: deck.slug,
-      total,
-      seen,
-      mastered: deckRows.filter((row) => row.box >= MASTERED_BOX).length,
-      due: deckRows.filter((row) => row.is_due).length,
-      fresh: total - seen,
-    };
-  });
+  return DECKS.map((deck) => summarizeDeck(deck.slug, deck.cards.length, rowsByDeck.get(deck.slug) ?? []));
 }
 
-/**
- * The stored streak is only "live" if the learner studied today or yesterday.
- * Dates are compared on the database clock, so near midnight this can be a
- * few hours generous; the streak itself is updated with the browser's date.
- */
-function liveStreak(learner: LearnerRow | null) {
-  if (!learner || learner.days_since === null) return { streakDays: 0, studiedToday: false };
-  const daysSince = Number(learner.days_since);
+function summarizeDeck(slug: string, total: number, deckRows: ProgressRow[]): DeckSummary {
+  const seen = deckRows.length;
   return {
-    streakDays: daysSince <= 1 ? learner.streak_days : 0,
-    studiedToday: daysSince <= 0,
-  };
-}
-
-function emptyHome(): HomeData {
-  return {
-    decks: summarizeDecks([]),
-    cardsTotal: TOTAL_CARDS,
-    cardsSeen: 0,
-    cardsMastered: 0,
-    streakDays: 0,
-    studiedToday: false,
+    slug,
+    total,
+    seen,
+    strong: deckRows.filter((row) => isStrong(row.box, row.recall_days)).length,
+    due: deckRows.filter((row) => row.is_due).length,
+    fresh: total - seen,
   };
 }
 
 export async function getHomeData(): Promise<HomeData> {
   const learnerId = readLearnerId();
-  if (!learnerId) return emptyHome();
-
-  const [rows, learner] = await Promise.all([loadProgressRows(learnerId), loadLearner(learnerId)]);
+  const [rows, streak] = await Promise.all([
+    learnerId ? loadProgressRows(learnerId) : Promise.resolve([]),
+    loadStreak(learnerId),
+  ]);
   return {
-    decks: summarizeDecks(rows),
+    decks: DECKS.map(deckInfo),
+    summaries: summarizeDecks(rows),
     cardsTotal: TOTAL_CARDS,
     cardsSeen: rows.length,
-    cardsMastered: rows.filter((row) => row.box >= MASTERED_BOX).length,
-    ...liveStreak(learner),
+    cardsStrong: rows.filter((row) => isStrong(row.box, row.recall_days)).length,
+    streak,
+    serverToday: serverToday(),
   };
 }
 
-export async function getDeckSessionData(deckSlug: string): Promise<DeckSession> {
+/** Slugs of decks matching a search, in ladder order. */
+export function searchDeckData(query: string): string[] {
+  return searchDecks(query);
+}
+
+/** A study session for one deck, or null if there is no such deck. */
+export async function getDeckSessionData(deckSlug: string): Promise<DeckSession | null> {
   const deck = DECKS_BY_SLUG.get(deckSlug);
-  if (!deck) throw new Error(`Unknown deck: ${deckSlug}`);
+  if (!deck) return null;
+  const cardsById = new Map(deck.cards.map((card) => [card.id, card]));
 
   const learnerId = readLearnerId();
-  const rows = learnerId ? (await loadProgressRows(learnerId)).filter((r) => r.deck_slug === deckSlug) : [];
-  const counts = summarizeDecks(rows).find((summary) => summary.slug === deckSlug)!;
-
-  const db = getDatabase();
-  // Seen cards, most overdue first.
-  const ordered = learnerId
-    ? await db.sql<{ card_id: string; box: number; is_due: boolean }>`
-        SELECT card_id, box, (due_at <= now()) AS is_due
-        FROM card_progress
-        WHERE learner_id = ${learnerId} AND deck_slug = ${deckSlug}
-        ORDER BY due_at ASC
-      `
+  // Only this deck's rows, most overdue first.
+  const seen = learnerId
+    ? (
+        await getDatabase().sql<ProgressRow>`
+          SELECT card_id, deck_slug, box, recall_days, (due_at <= now()) AS is_due
+          FROM card_progress
+          WHERE learner_id = ${learnerId} AND deck_slug = ${deckSlug}
+          ORDER BY due_at ASC
+        `
+      ).filter((row) => cardsById.has(row.card_id))
     : [];
-  const seen = ordered.filter((row) => CARDS_BY_ID.has(row.card_id));
+  const counts = summarizeDeck(deck.slug, deck.cards.length, seen);
   const seenIds = new Set(seen.map((row) => row.card_id));
 
-  // Overdue cards lead, then the session is topped up with unseen cards.
-  const due: QueueItem[] = seen
-    .filter((row) => row.is_due)
-    .map((row) => ({ cardId: row.card_id, box: row.box, isFresh: false }));
-  const fresh: QueueItem[] = deck.cards
-    .filter((card) => !seenIds.has(card.id))
-    .map((card) => ({ cardId: card.id, box: 0, isFresh: true }));
+  const toItem = (cardId: string, box: number, recallDays: number, isFresh: boolean): QueueItem => {
+    const card = cardsById.get(cardId)!;
+    return {
+      card: studyCard(card),
+      choices: buildChoices(card, deck),
+      box,
+      stage: stageFor(box, recallDays),
+      isFresh,
+    };
+  };
 
-  let queue = [...due, ...fresh].slice(0, SESSION_SIZE);
+  // Overdue cards lead, then the session is topped up with unseen cards.
+  const due = seen.filter((row) => row.is_due).map((row) => ({ row, isFresh: false }));
+  const fresh = deck.cards.filter((card) => !seenIds.has(card.id));
+  let queue: QueueItem[] = [
+    ...due.map(({ row }) => toItem(row.card_id, row.box, row.recall_days, false)),
+    ...fresh.slice(0, SESSION_SIZE).map((card) => toItem(card.id, 0, 0, true)),
+  ].slice(0, SESSION_SIZE);
   let isExtraPass = false;
 
   // Nothing due and nothing new: offer an extra pass over the cards that
-  // come back soonest, so the deck is never a dead end.
+  // come back soonest, so the deck is never a dead end. These answers are
+  // practice: the server will not promote cards that are not due yet.
   if (queue.length === 0 && seen.length > 0) {
-    queue = seen.slice(0, SESSION_SIZE).map((row) => ({ cardId: row.card_id, box: row.box, isFresh: false }));
+    queue = seen.slice(0, SESSION_SIZE).map((row) => toItem(row.card_id, row.box, row.recall_days, false));
     isExtraPass = true;
   }
 
-  return { queue, counts, isExtraPass };
+  return { deck: studyDeck(deck), queue, counts, isExtraPass };
 }
 
 export async function recordReviewData(input: {
@@ -245,64 +298,87 @@ export async function recordReviewData(input: {
 
   const learnerId = ensureLearnerId();
   const correct = input.rating !== "again";
-  const db = getDatabase();
-  const client = await db.pool.connect();
+  const client = await getDatabase().pool.connect();
 
   try {
     await client.query("BEGIN");
 
-    // Create the learner on first answer, then roll the streak forward using
-    // the browser's local date: same day keeps it, the next day extends it,
-    // anything later restarts it at 1.
-    await client.query(
-      `INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`,
-      [learnerId],
-    );
+    // Create the learner on first answer. last_studied_on and streak_days
+    // count study days; a gap never resets them (the racha pauses instead).
+    await client.query(`INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [learnerId]);
     await client.query(
       `UPDATE learners
-         SET streak_days = s.next_streak,
-             longest_streak_days = GREATEST(longest_streak_days, s.next_streak),
-             last_studied_on = GREATEST(last_studied_on, $2::date)
-        FROM (
-          SELECT CASE
-                   WHEN last_studied_on >= $2::date THEN streak_days
-                   WHEN last_studied_on = $2::date - 1 THEN streak_days + 1
-                   ELSE 1
-                 END AS next_streak
-            FROM learners WHERE id = $1
-        ) AS s
-       WHERE learners.id = $1`,
+          SET streak_days = CASE WHEN last_studied_on IS NULL OR last_studied_on < $2::date
+                                 THEN streak_days + 1 ELSE streak_days END,
+              longest_streak_days = GREATEST(longest_streak_days,
+                CASE WHEN last_studied_on IS NULL OR last_studied_on < $2::date
+                     THEN streak_days + 1 ELSE streak_days END),
+              last_studied_on = GREATEST(last_studied_on, $2::date)
+        WHERE id = $1`,
       [learnerId, input.localDate],
     );
 
-    const current = await client.query<{ box: number }>(
-      `SELECT box FROM card_progress WHERE learner_id = $1 AND card_id = $2 FOR UPDATE`,
+    const current = await client.query<{
+      box: number;
+      is_due: boolean;
+      recall_days: number;
+      last_recall_on: string | null;
+    }>(
+      `SELECT box, (due_at <= now()) AS is_due, recall_days, to_char(last_recall_on, 'YYYY-MM-DD') AS last_recall_on
+         FROM card_progress WHERE learner_id = $1 AND card_id = $2 FOR UPDATE`,
       [learnerId, card.id],
     );
-    const box = nextBox(current.rows[0]?.box ?? 0, input.rating);
-    const restMinutes = intervalMinutes(box);
+    const row = current.rows[0];
+    const outcome = scheduleReview({
+      box: row ? row.box : null,
+      isDue: row ? row.is_due : true,
+      recallDays: row?.recall_days ?? 0,
+      isNewRecallDay: !row?.last_recall_on || input.localDate > row.last_recall_on,
+      rating: input.rating,
+      mode: input.mode,
+    });
+    const recalledToday = outcome.recallDays > (row?.recall_days ?? 0);
 
     await client.query(
       `INSERT INTO card_progress
-         (learner_id, card_id, deck_slug, box, due_at, times_seen, times_correct, updated_at)
-       VALUES ($1, $2, $3, $4, now() + make_interval(mins => $5), 1, $6, now())
+         (learner_id, card_id, deck_slug, box, due_at, times_seen, times_correct, recall_days, last_recall_on, updated_at)
+       VALUES ($1, $2, $3, $4, now() + make_interval(mins => $5), 1, $6, $7, $8::date, now())
        ON CONFLICT (learner_id, card_id) DO UPDATE SET
          box = EXCLUDED.box,
-         due_at = EXCLUDED.due_at,
+         due_at = CASE WHEN $9::boolean THEN EXCLUDED.due_at ELSE card_progress.due_at END,
          times_seen = card_progress.times_seen + 1,
          times_correct = card_progress.times_correct + EXCLUDED.times_correct,
+         recall_days = EXCLUDED.recall_days,
+         last_recall_on = CASE WHEN $10::boolean THEN EXCLUDED.last_recall_on ELSE card_progress.last_recall_on END,
          updated_at = now()`,
-      [learnerId, card.id, card.deckSlug, box, restMinutes, correct ? 1 : 0],
+      [
+        learnerId,
+        card.id,
+        card.deckSlug,
+        outcome.box,
+        outcome.restMinutes ?? 0,
+        correct ? 1 : 0,
+        outcome.recallDays,
+        recalledToday ? input.localDate : null,
+        outcome.restMinutes !== null,
+        recalledToday,
+      ],
     );
 
     await client.query(
-      `INSERT INTO review_events (learner_id, card_id, deck_slug, correct, mode, reviewed_on)
-       VALUES ($1, $2, $3, $4, $5, $6::date)`,
-      [learnerId, card.id, card.deckSlug, correct, input.mode, input.localDate],
+      `INSERT INTO review_events (learner_id, card_id, deck_slug, correct, mode, reviewed_on, counted)
+       VALUES ($1, $2, $3, $4, $5, $6::date, $7)`,
+      [learnerId, card.id, card.deckSlug, correct, input.mode, input.localDate, outcome.counted],
     );
 
     await client.query("COMMIT");
-    return { correct, box };
+    return {
+      correct,
+      box: outcome.box,
+      stage: stageFor(outcome.box, outcome.recallDays),
+      counted: outcome.counted,
+      strong: isStrong(outcome.box, outcome.recallDays),
+    };
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;
@@ -311,77 +387,69 @@ export async function recordReviewData(input: {
   }
 }
 
-const ACTIVITY_DAYS = 28;
 const TRICKIEST_LIMIT = 6;
+const STARTER_DECKS = 3;
 
 export async function getProgressData(): Promise<ProgressData> {
   const learnerId = readLearnerId();
-  const home = await getHomeData();
   const db = getDatabase();
 
-  // Always return a full four-week grid, ending today.
-  const activityRows = await db.sql<{ day: string; reviews: number }>`
-    SELECT to_char(d.day, 'YYYY-MM-DD') AS day, COALESCE(r.reviews, 0)::int AS reviews
-    FROM generate_series(current_date - ${ACTIVITY_DAYS - 1}::int, current_date, interval '1 day') AS d(day)
-    LEFT JOIN (
-      SELECT reviewed_on, count(*) AS reviews
-      FROM review_events
-      WHERE learner_id = ${learnerId ?? ""}
-      GROUP BY reviewed_on
-    ) r ON r.reviewed_on = d.day::date
-    ORDER BY d.day
-  `;
-  const activity = activityRows.map((row) => ({ day: row.day, reviews: Number(row.reviews) }));
-
-  if (!learnerId) {
-    return {
-      ...home,
-      reviews: 0,
-      correct: 0,
-      activeDays: 0,
-      longestStreakDays: 0,
-      boxSpread: [0, 0, 0, 0, 0, 0],
-      activity,
-      trickiest: [],
-    };
-  }
-
-  const [totals, learner, rows] = await Promise.all([
-    db.sql<{ reviews: number; correct: number; active_days: number }>`
-      SELECT count(*)::int AS reviews,
-             count(*) FILTER (WHERE correct)::int AS correct,
-             count(DISTINCT reviewed_on)::int AS active_days
-      FROM review_events
-      WHERE learner_id = ${learnerId}
-    `,
-    loadLearner(learnerId),
-    loadProgressRows(learnerId),
+  const [rows, streak, totals, misses] = await Promise.all([
+    learnerId ? loadProgressRows(learnerId) : Promise.resolve([]),
+    loadStreak(learnerId),
+    learnerId
+      ? db.sql<{ reviews: number; correct: number }>`
+          SELECT count(*)::int AS reviews, count(*) FILTER (WHERE correct)::int AS correct
+          FROM review_events WHERE learner_id = ${learnerId}
+        `
+      : Promise.resolve([]),
+    // Cards answered wrong at least once, worst accuracy first.
+    learnerId
+      ? db.sql<{ card_id: string; times_seen: number; times_correct: number }>`
+          SELECT card_id, times_seen, times_correct
+          FROM card_progress
+          WHERE learner_id = ${learnerId} AND times_correct < times_seen
+          ORDER BY (times_correct::float / times_seen) ASC, times_seen DESC
+          LIMIT ${TRICKIEST_LIMIT * 2}
+        `
+      : Promise.resolve([]),
   ]);
 
-  const boxSpread = [0, 0, 0, 0, 0, 0];
-  for (const row of rows) boxSpread[Math.min(Math.max(row.box, 0), 5)] += 1;
+  const stageSpread = Array.from({ length: MAX_BOX + 1 }, () => 0);
+  for (const row of rows) stageSpread[stageFor(row.box, row.recall_days)] += 1;
 
-  // Cards answered wrong at least once, worst accuracy first.
-  const trickiest = rows
-    .filter((row) => row.times_seen > 0 && row.times_correct < row.times_seen)
-    .map((row) => ({
+  const trickiest = misses
+    .map((row) => ({ row, card: CARDS_BY_ID.get(row.card_id) }))
+    .filter((entry) => entry.card !== undefined)
+    .slice(0, TRICKIEST_LIMIT)
+    .map(({ row, card }) => ({
       cardId: row.card_id,
-      deckSlug: row.deck_slug,
-      accuracy: row.times_correct / row.times_seen,
-      timesSeen: row.times_seen,
-    }))
-    .sort((a, b) => a.accuracy - b.accuracy || b.timesSeen - a.timesSeen)
-    .slice(0, TRICKIEST_LIMIT);
+      es: card!.es,
+      en: card!.en,
+      accent: DECKS_BY_SLUG.get(card!.deckSlug)!.accent,
+      accuracy: Number(row.times_correct) / Number(row.times_seen),
+      timesSeen: Number(row.times_seen),
+    }));
 
-  const total = totals[0] ?? { reviews: 0, correct: 0, active_days: 0 };
+  const total = totals[0] ?? { reviews: 0, correct: 0 };
   return {
-    ...home,
+    cardsTotal: TOTAL_CARDS,
+    cardsSeen: rows.length,
+    cardsStrong: rows.filter((row) => isStrong(row.box, row.recall_days)).length,
+    streak,
+    serverToday: serverToday(),
     reviews: Number(total.reviews),
     correct: Number(total.correct),
-    activeDays: Number(total.active_days),
-    longestStreakDays: learner?.longest_streak_days ?? 0,
-    boxSpread,
-    activity,
+    stageSpread,
+    decks: DECKS.map((deck) => ({
+      slug: deck.slug,
+      title: deck.title,
+      english: deck.english,
+      level: deck.level,
+      accent: deck.accent,
+    })),
+    summaries: summarizeDecks(rows),
+    starterDecks: DECKS.slice(0, STARTER_DECKS).map(deckInfo),
     trickiest,
   };
 }
@@ -389,15 +457,24 @@ export async function getProgressData(): Promise<ProgressData> {
 export async function resetProgressData(): Promise<{ ok: true }> {
   const learnerId = readLearnerId();
   if (learnerId) {
-    const db = getDatabase();
-    // Clear the learning history but keep the learner row, so a signed-in
-    // account stays linked to it.
-    await db.sql`DELETE FROM card_progress WHERE learner_id = ${learnerId}`;
-    await db.sql`DELETE FROM review_events WHERE learner_id = ${learnerId}`;
-    await db.sql`
-      UPDATE learners SET streak_days = 0, longest_streak_days = 0, last_studied_on = NULL
-      WHERE id = ${learnerId}
-    `;
+    const client = await getDatabase().pool.connect();
+    try {
+      // Clear the learning history but keep the learner row, so a signed-in
+      // account stays linked to it. One transaction: all or nothing.
+      await client.query("BEGIN");
+      await client.query(`DELETE FROM card_progress WHERE learner_id = $1`, [learnerId]);
+      await client.query(`DELETE FROM review_events WHERE learner_id = $1`, [learnerId]);
+      await client.query(
+        `UPDATE learners SET streak_days = 0, longest_streak_days = 0, last_studied_on = NULL WHERE id = $1`,
+        [learnerId],
+      );
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
   return { ok: true };
 }
@@ -441,6 +518,8 @@ async function mergeLearner(sourceId: string, targetId: string) {
          due_at = CASE WHEN s.updated_at > t.updated_at THEN s.due_at ELSE t.due_at END,
          times_seen = t.times_seen + s.times_seen,
          times_correct = t.times_correct + s.times_correct,
+         recall_days = GREATEST(t.recall_days, s.recall_days),
+         last_recall_on = GREATEST(t.last_recall_on, s.last_recall_on),
          updated_at = GREATEST(t.updated_at, s.updated_at)
         FROM card_progress s
        WHERE t.learner_id = $2 AND s.learner_id = $1 AND s.card_id = t.card_id`,

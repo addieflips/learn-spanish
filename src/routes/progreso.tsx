@@ -1,23 +1,28 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
-import { Pips } from "~/components/Pips";
+import { ErrorScreen } from "~/components/ErrorScreen";
 import { ProgressBar } from "~/components/ProgressBar";
 import { accentColor } from "~/lib/accent";
-import { CARDS_BY_ID, DECKS, DECKS_BY_SLUG, LEVELS } from "~/lib/decks";
-import { BOX_NAMES, restLabel } from "~/lib/scheduling";
+import { rachaHint, rachaStatus, shiftDay, useLocalToday } from "~/lib/dates";
+import { errorRef } from "~/lib/errors";
+import { LEVELS } from "~/lib/levels";
+import { BOX_NAMES, STRONG_MIN_RECALL_DAYS, restLabel } from "~/lib/scheduling";
 import { getProgress, resetProgress } from "~/server/functions";
 
 export const Route = createFileRoute("/progreso")({
   loader: () => getProgress(),
   head: () => ({ meta: [{ title: "Tu progreso · Sobremesa" }] }),
   component: ProgressPage,
+  pendingComponent: ProgressPending,
+  errorComponent: (props) => <ErrorScreen {...props} area="progress" />,
 });
 
 // Activity grid: five shades from "none" to "busiest day".
 const HEAT_COLORS = ["#e7d9c4", "#eec6b4", "#dd9376", "#c96448", "#a4381f"];
-// One blue per box, light (Nuevo) to deep (Dominado).
+// One blue per box, light (Nuevo) to deep (Arraigado).
 const BOX_COLORS = ["#cfdde6", "#a8c2d1", "#7ea5bb", "#5686a3", "#3a6d8b", "#24506b"];
+const ACTIVITY_DAYS = 28;
 // Spanish weekday initials, Sunday first (matches getUTCDay()).
 const WEEKDAY_INITIALS = ["D", "L", "M", "X", "J", "V", "S"];
 
@@ -31,7 +36,17 @@ function weekdayInitial(day: string) {
   return WEEKDAY_INITIALS[new Date(`${day}T00:00:00Z`).getUTCDay()];
 }
 
+/** Four weeks ending on the learner's own today, filled from their study days. */
+function buildActivity(recent: { day: string; reviews: number }[], today: string) {
+  const byDay = new Map(recent.map((d) => [d.day, d.reviews]));
+  return Array.from({ length: ACTIVITY_DAYS }, (_, i) => {
+    const day = shiftDay(today, i - (ACTIVITY_DAYS - 1));
+    return { day, reviews: byDay.get(day) ?? 0 };
+  });
+}
+
 function ActivityGrid({ activity }: { activity: { day: string; reviews: number }[] }) {
+  const studied = activity.filter((d) => d.reviews > 0).length;
   const max = Math.max(1, ...activity.map((d) => d.reviews));
   const total = activity.reduce((n, d) => n + d.reviews, 0);
 
@@ -39,9 +54,12 @@ function ActivityGrid({ activity }: { activity: { day: string; reviews: number }
     <figure className="m-0">
       <figcaption className="flex items-baseline justify-between gap-4 border-b border-rule pb-3">
         <h3 className="display text-[1.6rem]">Last four weeks</h3>
-        <span className="eyebrow text-ink-faint">{total} reviews</span>
+        <span className="eyebrow text-ink-faint">{total} answers</span>
       </figcaption>
-      <div className="mt-4 grid grid-cols-7 gap-1.5">
+      <p className="sr-only">
+        You studied on {studied} of the last {activity.length} days, {total} answers in all.
+      </p>
+      <div className="mt-4 grid grid-cols-7 gap-1.5" aria-hidden="true">
         {activity.map((d, i) => (
           <div
             key={d.day}
@@ -57,7 +75,7 @@ function ActivityGrid({ activity }: { activity: { day: string; reviews: number }
           </div>
         ))}
       </div>
-      <div className="mt-8 flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.1em] text-ink-faint">
+      <div aria-hidden="true" className="mt-8 flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.1em] text-ink-faint">
         <span>menos</span>
         {HEAT_COLORS.map((c, i) => (
           <span
@@ -73,11 +91,11 @@ function ActivityGrid({ activity }: { activity: { day: string; reviews: number }
   );
 }
 
-function BoxSpread({ boxSpread, unseen }: { boxSpread: number[]; unseen: number }) {
+function BoxSpread({ stageSpread, unseen }: { stageSpread: number[]; unseen: number }) {
   const rows = [
-    ...boxSpread.map((count, box) => ({
+    ...stageSpread.map((count, box) => ({
       label: BOX_NAMES[box],
-      sub: `rests ${restLabel(box)}`,
+      sub: box === BOX_NAMES.length - 1 ? `recalled on ${STRONG_MIN_RECALL_DAYS}+ days` : `rests ${restLabel(box)}`,
       count,
       color: BOX_COLORS[box],
     })),
@@ -88,7 +106,7 @@ function BoxSpread({ boxSpread, unseen }: { boxSpread: number[]; unseen: number 
   return (
     <figure className="m-0">
       <figcaption className="flex items-baseline justify-between gap-4 border-b border-rule pb-3">
-        <h3 className="display text-[1.6rem]">Where your cards sit</h3>
+        <h3 className="display text-[1.6rem]">Review strength</h3>
         <span className="eyebrow text-ink-faint">cards</span>
       </figcaption>
       <ul className="mt-4 flex flex-col gap-2.5">
@@ -112,6 +130,11 @@ function BoxSpread({ boxSpread, unseen }: { boxSpread: number[]; unseen: number 
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-[0.82rem] text-ink-soft">
+        This is review strength: how firmly a card is held, and so how long it rests. It is not mastery. Cards move
+        up only when they come back due; multiple choice can take a card as far as Asentado, and Arraigado needs
+        recall from memory on at least {STRONG_MIN_RECALL_DAYS} different days.
+      </p>
     </figure>
   );
 }
@@ -129,11 +152,11 @@ function Figure({ label, value, suffix, note }: { label: string; value: number; 
   );
 }
 
-function EmptyState() {
+function EmptyState({ decks }: { decks: { slug: string; title: string; level: string; blurb: string; accent: Parameters<typeof accentColor>[0] }[] }) {
   return (
     <section className="py-14">
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {DECKS.slice(0, 3).map((deck) => (
+        {decks.map((deck) => (
           <Link
             key={deck.slug}
             to="/estudiar/$deckSlug"
@@ -163,14 +186,24 @@ function ProgressPage() {
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
   const accuracy = data.reviews ? Math.round((data.correct / data.reviews) * 100) : 0;
+  const today = useLocalToday(data.serverToday);
+  const racha = rachaStatus(data.streak, today);
+  const activity = useMemo(() => buildActivity(data.streak.recent, today), [data.streak.recent, today]);
+  const decksBySlug = useMemo(() => new Map(data.decks.map((d) => [d.slug, d])), [data.decks]);
 
   async function eraseEverything() {
     setClearing(true);
+    setResetError(null);
     try {
       await resetProgress();
       await router.invalidate();
       setConfirming(false);
+    } catch (error) {
+      console.error("[sobremesa] reset failed", error);
+      const ref = errorRef(error);
+      setResetError(`We couldn't reset your progress, so nothing was erased. Please try again.${ref ? ` (Reference ${ref})` : ""}`);
     } finally {
       setClearing(false);
     }
@@ -192,64 +225,64 @@ function ProgressPage() {
             </>
           ) : (
             <>
-              {data.cardsMastered} words
+              {data.cardsSeen} {data.cardsSeen === 1 ? "word" : "words"}
               <br />
-              <span className="display-italic text-plum">have stuck.</span>
+              <span className="display-italic text-plum">in practice.</span>
             </>
           )}
         </h1>
         <p className="mt-5 max-w-xl text-ink-soft">
           {data.reviews === 0
-            ? "Answer a handful of cards and this page fills in: mastery levels, accuracy, a four-week activity grid, and the words that keep catching you out."
-            : `Out of ${data.cardsTotal} cards in the collection, ${data.cardsSeen} have been shown to you at least once. Everything here is kept for this browser only.`}
+            ? "Answer a handful of cards and this page fills in: how firmly each word is held in review, accuracy, a four-week activity grid, and the words that keep catching you out."
+            : `Out of ${data.cardsTotal.toLocaleString("en-US")} cards in the collection, ${data.cardsSeen} ${data.cardsSeen === 1 ? "has" : "have"} been shown to you at least once. Deck practice builds review strength; mastery will be measured in lessons, where you type, say and use words yourself.`}
         </p>
       </header>
 
       {data.reviews === 0 ? (
-        <EmptyState />
+        <EmptyState decks={data.starterDecks} />
       ) : (
         <>
           <section className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-rule py-9 sm:grid-cols-4">
             <Figure
-              label="Racha actual"
-              value={data.streakDays}
-              suffix={data.streakDays === 1 ? "day" : "days"}
-              note={`Best run: ${data.longestStreakDays}`}
+              label="Racha"
+              value={data.streak.studyDays}
+              suffix={data.streak.studyDays === 1 ? "study day" : "study days"}
+              note={rachaHint(racha)}
             />
             <Figure
-              label="Respuestas"
-              value={data.reviews}
-              suffix="reviews"
-              note={`Across ${data.activeDays} ${data.activeDays === 1 ? "day" : "days"}`}
+              label="Esta semana"
+              value={racha.daysThisWeek}
+              suffix="of 7 days"
+              note={`${data.reviews} ${data.reviews === 1 ? "answer" : "answers"} in all`}
             />
             <Figure label="Acierto" value={accuracy} suffix="%" note={`${data.correct} of ${data.reviews} right`} />
             <Figure
-              label="Dominadas"
-              value={data.cardsMastered}
+              label="Arraigadas"
+              value={data.cardsStrong}
               suffix={`/ ${data.cardsTotal}`}
-              note={`${data.cardsSeen} seen at least once`}
+              note="Top review strength, not mastery"
             />
           </section>
 
           <section className="grid grid-cols-1 gap-x-12 gap-y-12 py-12 md:grid-cols-2">
-            <BoxSpread boxSpread={data.boxSpread} unseen={data.cardsTotal - data.cardsSeen} />
-            <ActivityGrid activity={data.activity} />
+            <BoxSpread stageSpread={data.stageSpread} unseen={data.cardsTotal - data.cardsSeen} />
+            <ActivityGrid activity={activity} />
           </section>
 
           <section className="border-t border-rule pt-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="display text-[2rem]">Deck by deck</h2>
               <p className="eyebrow text-ink-faint">
-                {data.decks.filter((d) => d.seen > 0).length} of {data.decks.length} decks started
+                {data.summaries.filter((d) => d.seen > 0).length} of {data.summaries.length} decks started
               </p>
             </div>
             <div className="mt-6 flex flex-col gap-4">
               {LEVELS.map((level, index) => {
-                const rows = data.decks.filter((summary) => DECKS_BY_SLUG.get(summary.slug)?.level === level.id);
+                const rows = data.summaries.filter((summary) => decksBySlug.get(summary.slug)?.level === level.id);
                 if (rows.length === 0) return null;
                 const totals = rows.reduce(
-                  (acc, r) => ({ cards: acc.cards + r.total, mastered: acc.mastered + r.mastered, seen: acc.seen + r.seen, due: acc.due + r.due }),
-                  { cards: 0, mastered: 0, seen: 0, due: 0 },
+                  (acc, r) => ({ cards: acc.cards + r.total, strong: acc.strong + r.strong, seen: acc.seen + r.seen, due: acc.due + r.due }),
+                  { cards: 0, strong: 0, seen: 0, due: 0 },
                 );
                 const started = rows.filter((r) => r.seen > 0).length;
                 return (
@@ -269,15 +302,15 @@ function ProgressPage() {
                       <div className="sm:w-[150px]">
                         <ProgressBar
                           total={totals.cards}
-                          filled={totals.mastered}
-                          partial={totals.seen - totals.mastered}
+                          filled={totals.strong}
+                          partial={totals.seen - totals.strong}
                           color="var(--color-ink)"
                           className="text-ink"
                           height={5}
                         />
                       </div>
                       <p className="text-[0.85rem] text-ink-soft sm:w-[190px] sm:text-right">
-                        {totals.mastered}/{totals.cards} mastered
+                        {totals.strong}/{totals.cards} rooted
                         <span className="block text-ink-faint">
                           {started}/{rows.length} decks started
                           {totals.due > 0 ? ` · ${totals.due} due` : ""}
@@ -289,7 +322,7 @@ function ProgressPage() {
                     </summary>
                     <ul className="divide-y divide-rule border-t border-rule px-5">
                       {rows.map((summary) => {
-                        const deck = DECKS_BY_SLUG.get(summary.slug);
+                        const deck = decksBySlug.get(summary.slug);
                         if (!deck) return null;
                         const color = accentColor(deck.accent);
                         return (
@@ -306,15 +339,15 @@ function ProgressPage() {
                               <div className="sm:w-[150px]">
                                 <ProgressBar
                                   total={summary.total}
-                                  filled={summary.mastered}
-                                  partial={summary.seen - summary.mastered}
+                                  filled={summary.strong}
+                                  partial={summary.seen - summary.strong}
                                   color={color}
                                   className="text-ink"
                                   height={5}
                                 />
                               </div>
                               <p className="text-[0.85rem] text-ink-soft sm:w-[190px] sm:text-right">
-                                {summary.mastered}/{summary.total} mastered
+                                {summary.strong}/{summary.total} rooted
                                 {summary.due > 0 ? (
                                   <span className="block" style={{ color }}>
                                     {summary.due} due now
@@ -344,17 +377,16 @@ function ProgressPage() {
               </div>
               <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {data.trickiest.map((t) => {
-                  const card = CARDS_BY_ID.get(t.cardId);
-                  const deck = DECKS_BY_SLUG.get(t.deckSlug);
-                  if (!card || !deck) return null;
                   return (
                     <li
                       key={t.cardId}
                       className="rounded-[3px] border border-rule bg-card px-5 py-4"
-                      style={{ borderLeft: `4px solid ${accentColor(deck.accent)}` }}
+                      style={{ borderLeft: `4px solid ${accentColor(t.accent)}` }}
                     >
-                      <p className="display text-[1.5rem]">{card.es}</p>
-                      <p className="text-[0.9rem] text-ink-soft">{card.en}</p>
+                      <p lang="es" className="display text-[1.5rem]">
+                        {t.es}
+                      </p>
+                      <p className="text-[0.9rem] text-ink-soft">{t.en}</p>
                       <p className="mt-2.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-faint">
                         {Math.round(t.accuracy * 100)}% over {t.timesSeen} tries
                       </p>
@@ -370,8 +402,14 @@ function ProgressPage() {
               <div className="max-w-md">
                 <h2 className="display text-[1.4rem]">Start over</h2>
                 <p className="mt-1 text-[0.9rem] text-ink-soft">
-                  Clears every review, box, and streak for this browser. The cards themselves stay where they are.
+                  Clears every answer, stage and study day for this browser (or your account, if you're signed in).
+                  The cards themselves stay where they are.
                 </p>
+                {resetError ? (
+                  <p role="alert" className="mt-3 text-[0.88rem] text-terracotta">
+                    {resetError}
+                  </p>
+                ) : null}
               </div>
               {confirming ? (
                 <div className="flex flex-wrap items-center gap-3">
@@ -404,6 +442,20 @@ function ProgressPage() {
           </section>
         </>
       )}
+    </main>
+  );
+}
+
+function ProgressPending() {
+  return (
+    <main className="mx-auto max-w-6xl px-5 pt-14 sm:px-8" aria-busy="true" aria-label="Loading your progress">
+      <div className="h-4 w-32 animate-pulse rounded bg-paper-deep" />
+      <div className="mt-6 h-28 max-w-lg animate-pulse rounded bg-paper-deep/70" />
+      <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {Array.from({ length: 4 }, (_, i) => (
+          <div key={i} className="h-20 animate-pulse rounded bg-paper-deep/60" />
+        ))}
+      </div>
     </main>
   );
 }

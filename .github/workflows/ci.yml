@@ -1,0 +1,32 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit and database tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Pronunciation guides
+        run: npm run check:pronunciation
+      - name: Browser bundle stays small
+        run: npm run check:bundle
+      - name: Install browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (phone and desktop sizes)
+        run: npm run test:e2e -- --trace off
