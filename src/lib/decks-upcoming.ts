@@ -1512,7 +1512,7 @@ const FIRST_BATCH: Deck[] = [
         en: "to listen (to)",
         say: "ehs-koo-CHAHR",
         kind: "verb",
-        note: "No word for \"to\" needed: escucho la radio.",
+        note: "No word for \"to\" needed: escucho el radio.",
         example: {
           es: "Escucho podcasts en el camión.",
           en: "I listen to podcasts on the bus.",

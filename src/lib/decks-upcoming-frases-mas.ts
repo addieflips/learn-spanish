@@ -6355,7 +6355,7 @@ export const MAS_FRASES_DECKS: Deck[] = [
         en: "The more I practice, the more I like it.",
         say: "KWAHN-toh mahs prahk-TEE-koh mahs meh GOOS-tah",
         kind: "sentence",
-        note: "Cuanto más…, más…: the more…, the more…. In Mexico you'll also hear entre más.",
+        note: "Cuanto más…, más…: the more…, the more…. Correct everywhere, but in everyday Mexican speech mientras más or entre más is more common: mientras más practico, más me gusta.",
         example: {
           es: "Cuanto más leo, más entiendo.",
           en: "The more I read, the more I understand.",

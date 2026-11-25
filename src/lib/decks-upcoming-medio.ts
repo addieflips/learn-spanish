@@ -1544,7 +1544,7 @@ export const MEDIO_DECKS: Deck[] = [
         en: "let's meet at five",
         say: "keh-DAH-mohs ah lahs SEEN-koh",
         kind: "phrase",
-        note: "Quedar here means to agree to meet; also quedamos en que… (we agreed that…).",
+        note: "Quedar here means to agree to meet; in Mexico you'll also hear quedamos de vernos a las cinco. Also quedamos en que… (we agreed that…).",
         example: {
           es: "Entonces quedamos a las cinco en la cafetería de siempre.",
           en: "So we'll meet at five at the usual café.",
@@ -2006,7 +2006,7 @@ export const MEDIO_DECKS: Deck[] = [
         kind: "phrase",
         note: "Mexicans also say me duele la panza, which is more casual.",
         example: {
-          es: "Me duele el estómago después de comer; creo que fue el marisco.",
+          es: "Me duele el estómago después de comer; creo que fueron los mariscos.",
           en: "My stomach hurts after eating; I think it was the seafood.",
         },
       },
@@ -4194,7 +4194,7 @@ export const MEDIO_DECKS: Deck[] = [
         en: "to take out / to get (a grade) / to take (a photo)",
         say: "sah-KAHR",
         kind: "verb",
-        note: "Sacar buenas notas = get good grades; sacar una foto = take a photo.",
+        note: "Sacar buenas calificaciones = get good grades (Mexico says calificaciones; notas is more Spain); sacar una foto = take a photo.",
         example: {
           es: "Mi hija sacó diez en el examen de matemáticas.",
           en: "My daughter got a ten on her math exam.",
@@ -11017,13 +11017,13 @@ export const MEDIO_DECKS: Deck[] = [
       {
         id: "medio-falsos-amigos-constipado",
         es: "constipado",
-        en: "stuffed up / having a head cold",
+        en: "having a cold (Spain) / stuffed up",
         say: "kohns-tee-PAH-doh",
         kind: "adjective",
         note: "In Spain it means a cold; in Mexico many take it as 'constipated', so say resfriado or congestionado.",
         example: {
-          es: "Ando constipado y no puedo respirar bien por la nariz.",
-          en: "I'm all stuffed up and can't breathe well through my nose.",
+          es: "En España, «estoy constipado» quiere decir que tienes un resfriado.",
+          en: "In Spain, «estoy constipado» means you have a cold.",
         },
       },
       {

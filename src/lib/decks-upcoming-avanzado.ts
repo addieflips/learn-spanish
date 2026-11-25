@@ -1563,13 +1563,13 @@ export const AVANZADO_DECKS: Deck[] = [
       },
       {
         id: "avanzado-expresiones-naturales-por-las-dudas",
-        es: "por las dudas",
+        es: "por si las dudas",
         en: "just in case",
-        say: "pohr lahs DOO-dahs",
+        say: "pohr see lahs DOO-dahs",
         kind: "expression · informal",
         note: "Everyday equivalent of 'por si acaso'.",
         example: {
-          es: "Llévate un suéter por las dudas, en la noche hace frío.",
+          es: "Llévate un suéter por si las dudas, en la noche hace frío.",
           en: "Take a sweater just in case; it gets cold at night.",
         },
       },

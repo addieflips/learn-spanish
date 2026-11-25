@@ -455,7 +455,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         kind: "grammar",
         note: "-ción words lose their accent when they add -es: canciones.",
         example: {
-          es: "Mi abuela sabe todas las canciones de la radio.",
+          es: "Mi abuela se sabe todas las canciones del radio.",
           en: "My grandma knows all the songs on the radio.",
         },
       },
@@ -2271,7 +2271,7 @@ export const GRAMATICA_DECKS: Deck[] = [
         kind: "grammar",
         note: "Those = esos (masculine) or esas (feminine): esos niños, esas niñas.",
         example: {
-          es: "Esos niños juegan fútbol en la calle todas las tardes.",
+          es: "Esos niños juegan futbol en la calle todas las tardes.",
           en: "Those kids play soccer in the street every afternoon.",
         },
       },

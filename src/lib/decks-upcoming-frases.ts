@@ -2259,11 +2259,11 @@ export const FRASES_DECKS: Deck[] = [
       },
       {
         id: "frases-de-compras-cuanto-cuestan-los-tomates",
-        es: "¿Cuánto cuestan los tomates?",
+        es: "¿Cuánto cuestan los jitomates?",
         en: "How much are the tomatoes?",
-        say: "KWAHN-toh KWEHS-tahn lohs toh-MAH-tehs",
+        say: "KWAHN-toh KWEHS-tahn lohs hee-toh-MAH-tehs",
         kind: "sentence",
-        note: "Plural: cuestan for more than one thing. At the market you'll also hear jitomates.",
+        note: "Plural: cuestan for more than one thing. In central Mexico the red tomato is el jitomate; at the market, tomate on its own often means the green tomatillo.",
         example: {
           es: "¿Cuánto cuestan los aguacates?",
           en: "How much are the avocados?",
@@ -3361,9 +3361,9 @@ export const FRASES_DECKS: Deck[] = [
       },
       {
         id: "frases-hacer-planes-te-paso-a-buscar",
-        es: "¿Te paso a buscar?",
+        es: "¿Te paso a recoger?",
         en: "Should I pick you up?",
-        say: "teh PAH-soh ah boos-KAHR",
+        say: "teh PAH-soh ah reh-koh-HEHR",
         kind: "sentence",
         note: "Pattern: ¿Te paso a + infinitive? In Mexico you'll also hear ¿Paso por ti?",
         example: {
