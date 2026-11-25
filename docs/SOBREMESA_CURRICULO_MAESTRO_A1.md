@@ -730,3 +730,224 @@ Escuchar (audio nativo para cada sonido, D1) · distinguir sonidos (pares vocál
 | 11.9 | Preparación; contribuye a «Control fonológico» y «Control ortográfico» A1 | — |
 
 ---
+
+### Unidad 3 — Pronunciación y reconocimiento auditivo
+
+**Curso PA.1 · Pre-A1 · 8 lecciones + comprobación**
+
+#### A. Propósito de la unidad
+El estudiante pasa de los sonidos aislados al **habla**: distingue sonidos que el oído inglés confunde, reconoce palabras conocidas dichas por distintas personas, oye qué sílaba es la fuerte, percibe el ritmo del español y la diferencia entre una afirmación y una pregunta. También aprende a **pedir que le repitan** (*¿Mande?*, *Más despacio, por favor*) y reconoce los saludos del día. Es importante porque la comprensión auditiva es la habilidad con la que el principiante más se frustra, y porque oír bien es la condición para pronunciar bien.
+
+#### B. Resultados de aprendizaje
+- **U03-o1** distinguir al oír *p/b*, *t/d*, *k/g*, *r/rr* y las vocales en sílabas y palabras;
+- **U03-o2** reconocer al oído palabras conocidas dichas por voces distintas (edad, género, velocidad), incluidos los saludos del día;
+- **U03-o3** identificar la sílaba fuerte de una palabra oída;
+- **U03-o4** distinguir por la entonación si una frase corta es afirmación, pregunta o exclamación;
+- **U03-o5** pedir repetición o que hablen más despacio con fórmulas mexicanas adecuadas;
+- **U03-o6** decir palabras y saludos conocidos de forma comprensible, con la sílaba fuerte en su lugar (práctica, M6).
+
+#### C. Requisitos previos
+U02 completo en lo esencial: vocales (U02-o1), lectura de las grafías (U02-o2). Las palabras de esta unidad son las de U02 y algunas nuevas con imagen.
+
+#### D. Conceptos nuevos
+| Tipo | Conceptos |
+|---|---|
+| **Conocimiento lingüístico** | Sonoridad *p/b, t/d, k/g* (F06 ampliado); homófonos por seseo y *h* (*casa/caza*, *hola/ola*) (F17, F14); acento de palabra como fenómeno oído (F22, percepción); ritmo silábico y vocales átonas plenas (F30, introducción); enlace entre palabras (F29); entonación enunciativa, interrogativa y exclamativa (F28) |
+| **Habilidades** | Discriminación auditiva; segmentar palabras en una frase oída; reconocer palabras en voces distintas; autoevaluar la propia grabación |
+| **Funciones comunicativas** | Pedir repetición (*¿Mande?*, *¿Cómo?*, *Otra vez, por favor*, *Más despacio, por favor*) (P04); reconocer saludos (*Hola, buenos días, buenas tardes, buenas noches, ¿cómo estás?, bien, gracias*) (P01, exposición → reconocimiento) |
+
+#### E. Lecciones
+
+##### U03.L01 — ¿*p* o *b*? Escuchar como en español (SL · Au · 6–8 min)
+- **Objetivo:** distinguir *p/b*, *t/d*, *k/g* al oír sílabas y palabras.
+- **Previo:** U02.L05–L06.
+- **Concepto principal:** sonoridad sin aspiración (F06 ampliado).
+- **Explicación:** «English listeners often hear Spanish *p* as *b*, because Spanish *p* has no puff of air. The real difference in Spanish is the buzz in your throat: put your hand on your throat and say *ba* — you'll feel it; *pa* has no buzz.»
+- **Ejemplos:** *pan / van*, *peso / beso*, *tos / dos*, *casa / gasa*, *coma / goma*.
+- **Vocabulario:** N (receptivo, con imagen): *pan, beso, goma*; R: *peso*, *casa*, *dos*.
+- **Errores frecuentes:** escribir *b* por *p* y *d* por *t* al dictado (*dos* bien, pero *tos* → «dos»).
+- **Práctica guiada:** pares por elección con audio nativo (OM, D1); escuchar con la mano en la garganta.
+- **Práctica independiente:** dictado de sílabas y de palabras de pares nuevos, solo palabras reales y frecuentes (*pata / bata*, *toma / doma*, *cama / gama*) [V: lista final de pares por un especialista] (DI).
+- **Aplicación:** en una panadería ilustrada: oír *pan* o *van* en contexto y escribir la palabra que tiene sentido.
+- **Evidencia:** OM (práctica), DI (cuenta, «discriminación»).
+- **Dominio:** ≥90 % de acierto en dictado de pares nuevos, en ≥3 sesiones espaciadas.
+
+##### U03.L02 — Palabras que suenan igual y palabras en voz de otros (SL + CO · Au Le · 6–8 min)
+- **Objetivo:** reconocer al oído palabras conocidas en voces distintas y saber que algunas palabras suenan igual pero se escriben distinto.
+- **Previo:** U02.L08–L09, U03.L01.
+- **Concepto principal:** reconocimiento de palabras; homófonos (F17, F14 aplicados).
+- **Explicación:** «In Mexico, *casa* (house) and *caza* (hunting) sound the same, and so do *hola* (hello) and *ola* (wave). Context tells you which one it is. Different people also sound a bit different: an older man, a child, someone talking fast. The word is still the same.»
+- **Ejemplos:** *casa / caza*, *hola / ola*, *vaso* dicho por cinco voces; *tubo / tuvo* (solo reconocer).
+- **Vocabulario:** N (receptivo, con imagen): *ola*; R: palabras de U02.
+- **Errores frecuentes:** pensar que se oyó mal porque la palabra suena igual a otra; no reconocer una palabra conocida en voz rápida.
+- **Práctica guiada:** escuchar la misma palabra por voces distintas y escribirla (con imagen de apoyo); emparejar homófonos con su imagen según la frase.
+- **Práctica independiente:** escuchar palabras conocidas sin imagen y escribirlas (DI); escribir el significado (en inglés) de la palabra que tiene sentido en una frase con homófono (TM).
+- **Aplicación:** en la playa ilustrada, oír *¡Hola!* y *la ola*, y explicar qué dijo cada persona.
+- **Evidencia:** DI, TM (cuentan).
+- **Dominio:** reconocer y escribir ≥85 % de palabras conocidas dichas por voces y velocidades nuevas, en ≥3 sesiones espaciadas.
+
+##### U03.L03 — La sílaba fuerte (SL · Au Or · 6–8 min)
+- **Objetivo:** oír qué sílaba suena más fuerte y notar que puede cambiar el significado.
+- **Previo:** U02 (vocales), U03.L01. La sílaba se presenta de forma intuitiva («the beats of a word»); su definición formal es de U04.
+- **Concepto principal:** acento de palabra percibido (F22, percepción).
+- **Explicación:** «In every Spanish word with two or more beats, one beat is stronger. It's a bit louder and longer, and the pitch often changes. Sometimes it's the only difference between two words: *papa* (potato) and *papá* (dad).» Se anuncia que en U04 se aprende a predecirla desde la escritura.
+- **Ejemplos:** *papa / papá*, *mamá*, *casa*, *café*, *sábado*; *término / termino / terminó* (solo escuchar).
+- **Vocabulario:** N (receptivo, con imagen): *papa, café, sábado*; R: *papá, mamá, casa*.
+- **Errores frecuentes:** acentuar como en inglés palabras parecidas (*chocolate*, *hotel*); no percibir la diferencia *papa/papá*.
+- **Práctica guiada:** escuchar y tocar el «golpe» fuerte; palmear la palabra (GU).
+- **Práctica independiente:** escribir la palabra oída subrayando o escribiendo en mayúsculas la sílaba fuerte (*ca-FÉ*) (TS sobre audio; cuenta para F22 percepción).
+- **Aplicación:** en una cocina ilustrada, oír «¿Dónde está la papa?» y «¿Dónde está papá?» y señalar a quién o qué se busca (OM + explicación).
+- **Evidencia:** TS (cuenta); LV (práctica).
+- **Dominio:** identificar la sílaba fuerte de palabras nuevas de 2–3 sílabas con ≥85 % de acierto, en ≥3 sesiones espaciadas.
+
+##### U03.L04 — El ritmo del español y las palabras que se unen (SL · Au Or · 6–8 min)
+- **Objetivo:** percibir el ritmo regular del español y reconocer palabras conocidas cuando se unen en la frase.
+- **Previo:** U03.L03.
+- **Concepto principal:** ritmo silábico (F30, introducción); enlace y resilabificación (F29).
+- **Explicación:** «Spanish sounds like a steady drum: each beat takes about the same time, and weak vowels stay clear. English squeezes weak syllables. Spanish also links words: *los otros* sounds like *lo-so-tros*, *mis amigos* like *mi-sa-mi-gos*. That's why it's hard to hear where one word ends.»
+- **Ejemplos:** *chocolate*, *Guadalajara*; *los otros*, *mis amigos*, *un amigo*, *¿Qué es esto?* (exposición).
+- **Vocabulario:** N (receptivo): *los, mis, un* (solo como partes de la frase; se estudian en U07–U08); R: *amigo*.
+- **Errores frecuentes:** comerse vocales átonas; separar cada palabra con pausas al hablar; no reconocer *amigos* dentro de *mis amigos*.
+- **Práctica guiada:** escuchar una frase lenta y normal y contar las palabras (CC); repetir con el ritmo (O2).
+- **Práctica independiente:** escribir la frase corta oída, separando bien las palabras (DI de frases de 2–3 palabras conocidas).
+- **Aplicación:** reconocer *mis amigos* y *un café* en un audio breve de cafetería.
+- **Evidencia:** DI (cuenta para F29 receptivo).
+- **Dominio:** objetivo esencial solo en recepción: escribir correctamente frases de 2–3 palabras conocidas con enlace, ≥3 sesiones espaciadas. El ritmo producido es práctica.
+
+##### U03.L05 — ¿Pregunta o afirmación? La entonación (SL · Au Or Le · 7–9 min)
+- **Objetivo:** distinguir por la entonación afirmaciones, preguntas y exclamaciones cortas.
+- **Previo:** U03.L03–L04.
+- **Concepto principal:** entonación (F28).
+- **Explicación:** «The same words can be a statement or a question. *Es café.* (It's coffee.) *¿Es café?* (Is it coffee?) In yes/no questions the voice usually goes up at the end. In questions with *qué, dónde, cómo*, it usually goes down, like a statement. Exclamations are stronger. In writing, Spanish marks questions and exclamations at the start too: *¿…?* *¡…!*» Se presenta como tendencia, no regla absoluta; la entonación del centro de México puede tener una subida y bajada final característica que se reconoce más adelante (F31, A2) [V].
+- **Ejemplos:** *Es café. / ¿Es café? / ¡Es café!*; *¿Qué es?*; *¡Hola!*; *¿Hay agua?* (exposición).
+- **Vocabulario:** N (receptivo): *es*, *¿qué es?*, *hay* (bloques de exposición; M1 modificado: no se analizan aquí).
+- **Errores frecuentes:** pensar que sin palabra interrogativa no puede haber pregunta (en inglés se necesita *is it…?*); olvidar el signo de apertura.
+- **Práctica guiada:** escuchar y clasificar (afirmación, pregunta, exclamación) (OM); repetir con la misma melodía (O2).
+- **Práctica independiente:** escuchar y escribir la frase con sus signos (*¿Es café?*) (DI, los signos cuentan porque son el objetivo, M5).
+- **Aplicación:** en una cafetería: un cliente dice *¿Es café?* y el mesero *Sí, es café.* El estudiante escribe quién pregunta y quién responde.
+- **Evidencia:** OM (práctica); DI con signos (cuenta para F28 receptivo y F26).
+- **Dominio:** escribir con los signos correctos frases oídas nuevas en ≥85 % de los casos, ≥3 sesiones espaciadas.
+
+##### U03.L06 — ¿Mande? Pedir que repitan (PE · Au Or In · 6–8 min)
+- **Objetivo:** pedir repetición o más lentitud con fórmulas adecuadas, y entender cuándo usarlas.
+- **Previo:** U03.L05 (entonación de pregunta).
+- **Concepto principal:** pedir repetición (P04).
+- **Explicación:** «When you don't understand, ask. In Mexico, *¿Mande?* is a very common and polite way to say "Sorry?" or "Pardon?". *¿Cómo?* also works. *Otra vez, por favor* (again, please) and *Más despacio, por favor* (slower, please) are useful everywhere.» Nota cultural: *¿mande?* también es la respuesta cortés cuando alguien te llama por tu nombre; es muy mexicana y se oye menos en otros países [V]. *¿Qué?* sola puede sonar brusca en algunos contextos.
+- **Ejemplos:** —*Son cuarenta y cinco.* —*¿Mande?* —*Cuarenta y cinco pesos.*; —*¡Lupe!* —*¿Mande?*
+- **Vocabulario:** N (productivo como bloques): *¿Mande?*, *¿Cómo?*, *Otra vez, por favor*, *Más despacio, por favor*; N (receptivo): *por favor* (se analiza en U06).
+- **Errores frecuentes:** usar *¿Qué?* con desconocidos en un contexto formal; quedarse callado sin pedir ayuda.
+- **Práctica guiada:** en un diálogo con un vendedor que habla rápido, elegir la fórmula (OM) y luego escribirla con modelo (GU).
+- **Práctica independiente:** escribir sin opciones qué dice en tres situaciones (no entendió un precio; habla muy rápido; lo llaman por su nombre) (TS).
+- **Aplicación:** escenario breve (ES escrito, primer escenario del producto): en un puesto, el vendedor dice un precio rápido; el estudiante pide repetición y luego más despacio. Turnos escritos; turno oral opcional (práctica).
+- **Evidencia:** TS, EC escrito (cuentan); oral (práctica).
+- **Dominio:** usar sin ayuda la fórmula adecuada en situaciones nuevas, ≥3 sesiones espaciadas, con ≥2 tipos de actividad (TS y EC).
+
+##### U03.L07 — Saludos del día en distintas voces (PE · Au Le · 6–8 min)
+- **Objetivo:** reconocer al oído los saludos del día y una respuesta habitual.
+- **Previo:** U03.L02, U03.L05.
+- **Concepto principal:** saludos según la hora (P01, reconocimiento).
+- **Explicación:** *Buenos días* (por la mañana, hasta el mediodía o la hora de la comida), *buenas tardes* (hasta que oscurece), *buenas noches* (al llegar o al despedirse de noche). En México también se oye *buen día* [V]. *Hola* sirve siempre, y se combina: *Hola, buenas tardes.* Respuesta habitual a *¿Cómo estás?*: *Bien, gracias.* Se explica que *buenos días* está en plural por costumbre, sin análisis gramatical.
+- **Ejemplos:** audios de una señora mayor, un joven, una niña y un hombre del norte (reconocimiento) saludando en distintos momentos.
+- **Vocabulario:** N (receptivo → productivo en U06): *buenos días, buenas tardes, buenas noches, buen día, ¿cómo estás?, bien, gracias*.
+- **Errores frecuentes:** decir *buenas noches* por la tarde; confundir *buenas tardes* y *buenas noches* por el horario de su país.
+- **Práctica guiada:** escuchar un saludo y elegir la hora del día ilustrada (OM).
+- **Práctica independiente:** escuchar y escribir el saludo (DI); dada una hora y una escena, escribir el saludo adecuado (TS).
+- **Aplicación:** reconocer los saludos en un audio de mercado por la mañana.
+- **Evidencia:** DI, TS (cuentan).
+- **Dominio:** escribir el saludo oído y elegir sin opciones el adecuado a una hora nueva, ≥3 sesiones espaciadas. La producción oral de los saludos se consolida en U06 y U15.
+
+##### U03.L08 — Decirlo con claridad (SL · Or Au · 6–8 min)
+- **Objetivo:** decir palabras y saludos conocidos de forma comprensible, revisando la propia grabación.
+- **Previo:** U03.L01–L07.
+- **Concepto principal:** pronunciación inicial inteligible (F01, F06, F12, F22 en producción).
+- **Explicación:** «The goal is to be understood, not to sound like a native speaker. Check four things: steady vowels, no puff on *p, t, k*, a quick tap for single *r*, and the strong beat in the right place.» Lista visible de esos cuatro focos.
+- **Ejemplos:** *Hola, buenos días*; *Un café, por favor* (exposición, el estudiante lo dice como bloque); *Gracias*; *Mucho gusto*.
+- **Vocabulario:** R: saludos; N (bloque de exposición): *un café, por favor*.
+- **Errores frecuentes:** «Grah-see-ass» con vocales inglesas; *por favor* con *r* inglesa; acento en *GRA-cias* correcto pero *por FA-vor* desplazado a *POR fa-vor*.
+- **Práctica guiada:** escuchar, repetir y comparar su grabación con el modelo usando la lista de cuatro focos (O2, autoevaluación).
+- **Práctica independiente:** leer en voz alta palabras y saludos nuevos solo desde la escritura (LV); responder oralmente a un saludo grabado (O4).
+- **Aplicación:** saludar al llegar a una cafetería ilustrada y pedir *un café, por favor* (O4, práctica).
+- **Evidencia:** LV, DV (práctica, M6). Autoevaluación registrada como práctica.
+- **Dominio:** U03-o6 es práctica hasta validar la voz. Criterio oral definido: un oyente mexicano (o el sistema validado) entiende ≥4 de 5 palabras o saludos a la primera.
+
+##### U03.L09 — Comprobación de la Unidad 3 (CP · Au Es · 7–9 min)
+- **Objetivo:** reunir evidencia independiente de U03-o1 a U03-o5.
+- **Previo:** U03.L01–L08, con al menos un día desde L08.
+- **Concepto principal:** ninguno nuevo.
+- **Explicación:** ninguna.
+- **Ejemplos:** voces y palabras no usadas en las lecciones.
+- **Vocabulario:** R.
+- **Errores frecuentes:** etiquetas `sonoridad-pb`, `acento-posicion`, `signos-apertura`, `saludo-hora`.
+- **Práctica guiada:** ninguna.
+- **Práctica independiente:** dictado de pares; escribir la sílaba fuerte; escribir frases oídas con signos; escribir el saludo adecuado; escribir qué diría si no entiende.
+- **Aplicación:** un audio breve de llegada a una tiendita: el estudiante escribe el saludo que oye y responde por escrito.
+- **Evidencia:** DI, TS, EC escrito (cuentan); grabación opcional (práctica).
+- **Dominio:** aporta una evidencia espaciada.
+
+#### F. Vocabulario
+| Grupo | Palabras y expresiones | Productivo / receptivo |
+|---|---|---|
+| Saludos | *hola, buenos días, buenas tardes, buenas noches, buen día* | Receptivo (nivel 3) en U03; productivo (nivel 4–5) en U06 |
+| Respuesta | *¿cómo estás? — bien, gracias* | Receptivo |
+| Reparación | *¿mande?, ¿cómo?, otra vez, por favor, más despacio, por favor* | **Productivo** (nivel 4) |
+| Palabras de pares | *pan, beso, goma, ola, papa, café, sábado* | Receptivo (1–2) |
+| Bloques de exposición | *es, ¿qué es?, hay, un café, por favor, mis amigos* | Exposición (se analizan en U07–U12) |
+
+Combinaciones: *Hola, buenas tardes*; *Más despacio, por favor*; *Bien, gracias*. Uso real: tiendita, mercado, cafetería, llamada por el nombre.
+
+#### G. Explicaciones y ejemplos: notas para la redacción
+- La entonación se enseña como **tendencia** (las preguntas con interrogativo suelen bajar); no como regla absoluta [F/V].
+- Los pares mínimos deben ser palabras reales y frecuentes; la lista final la valida un especialista [V].
+- *Mande*: explicar su doble uso (respuesta al ser llamado; pedir repetición) y su registro (cortés, cotidiano, muy mexicano) [V].
+- *Buen día*: frecuente en México, también en otros países; no sustituye a *buenos días* [V].
+
+#### H. Ejercicios y práctica
+| Tipo | Actividades |
+|---|---|
+| Reconocimiento | Pares por elección; clasificar entonación; voces distintas |
+| Comprensión | Homófonos en contexto; quién pregunta y quién responde |
+| Recuperación | Dictado de palabras, frases y saludos |
+| Construcción | Escribir frases con signos; elegir sin opciones la fórmula de reparación |
+| Aplicación | Escenario del vendedor rápido; tiendita; cafetería |
+| Producción independiente | Responder a un saludo grabado (O4, práctica); pedir repetición en situaciones nuevas (escrito, cuenta) |
+
+#### I. Práctica auditiva y oral
+Escuchar: voces variadas (edad, género, una voz del norte para reconocimiento) a velocidad lenta y normal · distinguir sonidos: sonoridad, vocales, *r/rr* · reconocer palabras en frase y con enlace · repetir con propósito: cuatro focos de pronunciación con autoevaluación (O2) · leer en voz alta palabras nuevas (LV) · responder a saludos (O4) · construir: fórmulas de reparación (O3) · hablar de forma independiente: aún no se exige (U06, U14).
+
+#### J. Repaso
+- **Recupera de U01–U02:** vocales, sonoridad (*p/b*), *r/rr*, seseo y *h* (homófonos), signos *¿ ¡* vistos como forma en U01 (ahora con función).
+- **Vuelve después:** acento oído → reglas de la tilde (U04); entonación → preguntas (U11), lectura en voz alta (U05); *¿Mande?* y saludos → U06 (cortesía), U13 (diálogos), U15 (registro); ritmo y enlace → lectura de frases (U05.L08) y escucha (U13).
+
+#### K. Evaluación
+| Tipo | Cómo se comprueba |
+|---|---|
+| Reconocimiento | Pares por elección; clasificar entonación (práctica) |
+| Comprensión | TM de homófonos en contexto; escribir quién pregunta (cuentan) |
+| Producción | Dictado con signos; fórmulas de reparación por escrito; escenario escrito (cuentan). Oral: práctica (M6) |
+
+#### L. Criterios de dominio
+- **Esenciales:** U03-o1 (≥90 % en pares al dictado), U03-o2 (≥85 % de palabras conocidas en voces nuevas), U03-o4 (signos correctos en frases oídas), U03-o5 (reparación sin ayuda).
+- **Complementarios:** U03-o3 en palabras de tres o más sílabas (se completa en U04).
+- **En paralelo:** U03-o6 (pronunciación inteligible, práctica M6); ritmo producido.
+- **Refuerzo:** si el estudiante no reconoce palabras conocidas en voces nuevas (<70 %), se ofrece escucha extra a velocidad lenta, marcada como ayuda, y se le recomienda volver a U03.L02.
+
+#### Verificación de la Unidad 3
+| Sección de la Tarjeta 05 | Resultado | Corrección hecha |
+|---|---|---|
+| 3 A–L | Completas; 9 lecciones | — |
+| 2 (contenidos de la Unidad 3) | Discriminación, identificación de sonidos, reconocimiento de palabras, pronunciación inicial, acento de palabra, ritmo, entonación, distintos hablantes: todos con lección | — |
+| 4.1 | 1–10 presentes; transferencia con voces nuevas | — |
+| 5 | Sin gramática; *es, hay, ¿qué es?* como bloques de exposición | Se añadió la nota de que se analizan en U07–U12 |
+| 6, 11.3 | Entonación como tendencia; homófonos explicados por seseo y *h* | Se suavizó «las preguntas con *qué* bajan» a «suelen bajar» |
+| 7, 11.6 | Saludos: receptivo aquí, productivo en U06; reparación productiva | — |
+| 8, 11.2 | Primer escenario (ES) del producto; *mande* desde Pre-A1 | — |
+| 9 | Oral como práctica; criterios orales definidos para cuando se valide la voz | — |
+| 10 | *mande*, *buen día*, voz del norte marcados [V] | — |
+| 11.1 | Se nota que las palabras se unen al hablar (enlace) | — |
+| 11.4 | Aspiración, ritmo acentual del inglés: útiles, prescindibles | — |
+| 11.5 | O1, O2, O3, O4 (responder a saludo) | — |
+| 11.7 | Un concepto por lección | — |
+| 11.8 | Voces, velocidades y frases nuevas | — |
+| 11.9 | Pre-A1 de «Comprensión auditiva general» (palabras y frases muy cortas, lentas, con apoyo) | — |
+
+---
