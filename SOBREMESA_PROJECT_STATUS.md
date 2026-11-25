@@ -357,6 +357,30 @@ design changed.
   review of the pharmacy texts.
 - Native audio recordings (D1).
 
+## Mexican Spanish content pass (roadmap item 8, November 25, 2026)
+
+The full change list and the decisions are in
+[`docs/SOBREMESA_PASE_ESPANOL_MEXICANO.md`](docs/SOBREMESA_PASE_ESPANOL_MEXICANO.md).
+
+- **What was reviewed:** all 6,697 cards, read card by card in four
+  independent passes, plus an automated search for Spain-default words.
+- **What was found:** the cards were already largely Mexican. The remaining
+  Spain defaults were mostly in the seven original decks:
+  - *almuerzo* glossed as "lunch";
+  - *billete* and *ascensor*;
+  - *bocadillo*, *café solo* and *cortado*;
+  - *todo recto* and *gira a la derecha*;
+  - a trip to Cádiz.
+- **What changed:** 44 cards (81 field edits). The headword changed on 8
+  of them: *boleto redondo*, *todo derecho*, *elevador*, *jitomates*,
+  *¿Te paso a recoger?*, *por si las dudas*, *medio tiempo* and *contrato
+  por tiempo indeterminado*. The rest are examples and notes. No card id
+  changed, so saved progress is unaffected.
+- **New check:** `tests/unit/mexican-spanish.test.ts` fails if any card
+  uses a Spain-default word without a label (Tarjeta 02 S7, acceptance b).
+- **Decisions for Addie:** MX1 to MX7 in the document, plus the four
+  pronunciation choices from N5 (recommendation: keep all four as they are).
+
 ## Audio blueprint (roadmap item 9 groundwork, November 25, 2026)
 
 [`docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md`](docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md)
