@@ -601,7 +601,7 @@ The app stays small. Each screen has one purpose and one obvious main action.
 | **Journal** | Write | New entry |
 | **Settings** | Session length, tú/usted, audio speed, interface language, account, privacy | — |
 
-Navigation: Home, Vocabulary, Progress, Journal, plus the account menu. Review has no screen of its own; it lives inside lessons and the next step. The tutor opens from scenarios and the journal, not as a separate destination.
+Navigation (updated 25 Nov 2026 to Addie's decision PD4, Tarjeta 02 §5): three tabs, **Explore** (Home as *Inicio*, the path as *Tu camino*, Vocabulary as *Vocabulario*) · **Journal** · **Me** (Progress and Settings, including the account). The screens in the table are unchanged; only their grouping is. Review has no screen of its own; it lives inside lessons and the next step. The tutor opens from scenarios and the journal, not as a separate destination.
 
 ### 12.2 Experience rules
 
