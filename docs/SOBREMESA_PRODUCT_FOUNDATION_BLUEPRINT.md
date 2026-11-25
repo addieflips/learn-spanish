@@ -979,3 +979,86 @@ All additive. [Approved rule: Blueprint §13.3; R2]
 ### 12.5 Needs further investigation
 
 Audio provider and storage (R15, R16); AI provider and costs (R17); speech-recognition service (R18); illustration generation tool and licence (FQ8); a corpus for Mexican word frequency (map §15.2); privacy requirements by learner country (R27); whether any PR #12 code is worth carrying into item 12 (FQ1).
+
+---
+
+## 13. Development roadmap
+
+*Phase 9. The approved roadmap is Blueprint §14 (Phases 0–4, items 1–31) and it is already under way. This section does not replace it (X8): it checks it against Tarjeta 04.5's stages, records what is done, recommends a first release, and lists what each stage needs.*
+
+### 13.1 Prerequisites (Step 9.1)
+
+| Must exist first | Before | Why | Status |
+|---|---|---|---|
+| Product definition | Interface implementation | Screens follow the product, not the other way round | **This document** (needs approval) + Blueprint (approved) |
+| Educational architecture | Full curriculum | Defines levels, courses, units, objectives, concepts | Approved (Blueprint §2; map §1; CU1) |
+| Curriculum map | Lesson production | Lessons are written for a unit, objective and concepts | Approved (Tarjeta 04); per-card mapping is item 10 |
+| Methodology and lesson architecture | Lesson player and lessons | Profiles, steps, support removal | Methodology approved (Tarjeta 03); lesson-architecture blueprint before item 12 |
+| Mastery requirements | Progress tracking | Progress only reads evidence | Approved rule (Blueprint §7.3); assessment blueprint before item 11 |
+| Information architecture | Final navigation | Three tabs and routes | Approved (PD4); detailed here (section 9) |
+| Audio | Pre-A1 lessons | Sounds cannot be taught without it | Decided (D1); provider not chosen (R15, R16) |
+| Curriculum + evidence + scenarios + journal | AI tutor | The tutor must know what was taught and shown | Approved order (C4) |
+| Validated speech recognition | Speaking evidence | M6 | Not started |
+| Tests and CI | Everything else | Everything must be verifiable | **Done** (PR #11) |
+| Specialist validation of Pre-A1 sounds, register labels, grammar-to-level assignment | Publishing that content | Map §15.1 (high priority) | Not arranged [Open → FQ10] |
+
+### 13.2 Stages (Step 9.2)
+
+Tarjeta 04.5's thirteen stages, mapped to Blueprint §14 items. "Done" means merged to `main` and verified in this task.
+
+| # | Card stage | Blueprint items | Status (25 Nov 2026) |
+|---|---|---|---|
+| 1 | Product foundation | Tarjeta 00, Blueprint, Tarjeta 02, **this document** | Done except this document (Needs review) |
+| 2 | Educational architecture | Blueprint §2–4; Tarjeta 03 | Done (approved) |
+| 3 | Curriculum development | Tarjeta 04 (map); item 10 (curriculum as data, every card mapped); item 21, 28, 29 (A2–C2 detail) | Map done; item 10 pending; B1–C2 lesson detail deferred to each phase |
+| 4 | Lesson architecture | Lesson-architecture blueprint; item 12 | Pending (blueprint written before item 12) |
+| 5 | Learning activities and assessments | Items 14 (production, checking), 18–20, 22, 23 | Pending |
+| 6 | Progress and mastery systems | Items 1 (honest progress, **done**), 11 (evidence model), 16 (review v2), 17 (struggle help) | Item 1 done; 11, 16, 17 pending |
+| 7 | Platform information architecture | PD4; item 13 (home = one step, decks to *Vocabulario*) | Decided; item 13 pending |
+| 8 | Visual design system | Interface-design blueprint and illustration style guide (with item 12); warm palette (**done**, PR #11) | Partly done |
+| 9 | Technical architecture | Tarjeta 02 (approved); items 6–7 (**done**); R-decisions | Mostly done; R1–R28 decided item by item |
+| 10 | Initial platform development | Items 9, 12, 13, 15 | Pending |
+| 11 | Content integration | Items 8 (Mexican pass), 10 (mapping), 15, 21; audio and illustration production | Pending |
+| 12 | Testing and refinement | Every item (CI); unit/level checks (23); item 31 | Continuous |
+| 13 | Future expansion | Phase 3 (24–28) and Phase 4 (29–31) | Later |
+
+Phase 0 status [Verified]: items 1, 2, 3 and 5 done in PR #11; **item 4 (rate limits and security headers) not done** (Netlify deploy shows no header rules). Phase 1: item 6 done (43 unit + 16 browser tests in CI, card-id freeze, pronunciation check); item 7 done for study pages (the home page still receives all 294 deck summaries); items 8–11 pending.
+
+### 13.3 What belongs in the first release
+
+[Recommendation → FQ9] The Blueprint's Phase 2 "done when" (Pre-A1 to end of A2 entirely through lessons) is a large step. A smaller first release lets real learners use the lesson product sooner, without skipping any dependency or approved rule.
+
+| Release | Contents (Blueprint items) | A learner can… | Why this cut |
+|---|---|---|---|
+| **Release 1: Foundations and A1** | Finish Phase 0 (4) · Phase 1 (8, 9, 10, 11) · Phase 2 items 12 (lesson player + Pre-A1), 13 (one next step, three tabs), 14 (production and tolerant checking), 15 (A1), 16 (review v2), 17 (struggle help); listening and reading **inside** A1 lessons as activities | start from zero (or skip Foundations by check), learn sounds and spelling with real audio, complete A1 through lessons, see honest *Lo entiendo / Lo uso* progress, study decks optionally | It is the smallest product that matches the approved vision end to end (lesson-first, honest evidence, audio, one next step). Nothing in it depends on later items |
+| **Release 2: Everyday life** | Items 18 (listening, full), 19 (graded reading), 20 (speaking step 1), 21 (A2, then B1), 22 (scenarios), 23 (unit checks and placement) | reach the end of A2 (Blueprint Phase 2 "done when"), then B1 | Completes Blueprint Phase 2 |
+| **Release 3: Personal practice** | Phase 3: 24 (settings, privacy, export, delete), 25 (journal), 26 (AI tutor), 27 (checked speech), 28 (B2) | write a journal, talk with a grounded tutor, get speaking evidence | Needs privacy, consent and provider decisions first |
+| **Later** | Phase 4: 29 (C1–C2), 30 (regional varieties), 31 (finer review model, refinements) | reach C1–C2 | Content-heavy; depends on data from earlier releases |
+
+**Waits on purpose** [Approved: Blueprint §14; C4; M6]: AI tutor, checked speech, journal (before settings and privacy exist), C1–C2, games (blueprint not written), extensive-reading library, grammar reference pages.
+
+**Recommended next three steps after this document is approved** [Recommendation]:
+1. Phase 0 item 4 (rate limits and security headers): small, independent, protects the live site.
+2. Item 8 (Mexican content pass on remaining Spain-default cards): independent of everything else; ids kept.
+3. The audio-system Level 3 blueprint and decisions R15/R16 (voice provider and storage), so item 9 can start; in parallel, decisions R11, R1 and R7 for items 10–11.
+
+### 13.4 Dependencies and risks by stage (Step 9.3)
+
+| Stage | Required decisions | Required documents | Depends on | Possible conflicts | Technical risks | Educational risks | Needs approval |
+|---|---|---|---|---|---|---|---|
+| **Finish Phase 0** (item 4) | Rate-limit thresholds [L] | — | — | None | Blocking legitimate users if limits too low | — | No (implementation detail) |
+| **Mexican content pass** (8) | Which variant to teach where two are common (e.g. *coche/carro*) | Spain-default list (audits) | — | Pronunciation decisions still open (N5) | Changing text without changing ids | Over-correcting valid pan-Hispanic words | Addie confirms the list |
+| **Audio** (9) | R15 voice provider, R16 storage; native speakers for Pre-A1 (D1) | Audio-system blueprint | 6 | PR #12 browser speech (X2) | Cost; regeneration when text changes | Robotic or non-Mexican voices; wrong minimal pairs | R15, R16 |
+| **Curriculum data** (10) | R11 ids = card ids; specialist check of grammar-to-level | Curriculum blueprint for Pre-A1 and A1 in full (map gives most of it) | 6, 7 | X10 (skills per unit) | Mapping 6,697 cards by hand is long; duplicates | Mis-levelled items; missing Pre-A1 content | R11, FQ10 |
+| **Evidence model** (11) | R1 tables, R7 read vs copy | Assessment and mastery blueprint (incl. M3 rubrics plan, FQ4) | 10 | PD3 vs card states (X4) | Event table growth; transaction bugs | Thresholds too strict or too lax | R1, R7, FQ4 |
+| **Lesson player + Pre-A1** (12) | R3 `lesson_progress`; D2 and D3 already decided; illustration tool (FQ8) | Lesson-architecture and interface-design blueprints; illustration style guide | 9, 10, 11 | PR #12 player (FQ1) | Resume across devices; offline save failures | Lessons too long; explanation-before-practice gaps | R3, FQ1, FQ8 |
+| **One next step, three tabs** (13) | — (PD4 decided) | Section 9 of this document | 12 | Blueprint §12.1 text (X1) | Redirects for `/progreso` and bookmarks | Learners losing the deck library they know | No |
+| **Production + checking** (14) | Variant lists; M5 | Vocabulary and grammar blueprints (partly) | 12 | — | False negatives on valid answers | Accepting errors that matter, or punishing slips | No |
+| **A1 units** (15) | — | Vocabulary and grammar blueprints | 12, 14 | — | Content volume | Using Primer paso sentences before grammar is taught | No |
+| **Review v2 + struggle help** (16, 17) | Struggle threshold, review cap (starting values) | Adaptive-engine blueprint | 11, 14 | — | Reading two strength sources (R7) | Review crowding out new learning | No |
+| **Listening, reading, speaking step 1** (18–20) | Recording privacy (stays on device) | Listening and speaking blueprints | 9, 12 | — | Microphone permissions across browsers | Texts above 95% coverage | Recording consent wording |
+| **A2–B1, scenarios, checks, placement** (21–23) | M3 rubric design; check thresholds | Assessment blueprint (rubrics); specialist validation | 14–19 | — | — | Mis-calibrated checks show false levels | Rubrics (FQ10) |
+| **Settings, privacy, journal** (24–25) | R4, R6, R9, R13, R24, R27 | Journal blueprint; privacy notice | 14, 24 | — | Sensitive personal data | Journal feedback that rewrites the learner's voice | R4, R6, R9, R13 |
+| **AI tutor** (26) | R5, R17 provider, costs | AI-tutor blueprint; evaluation set | 10, 11, 22, 25 | — | Cost, latency, outages | Invented rules, off-level language, wrong corrections of regional Spanish | R5, R17 |
+| **Checked speech** (27) | R18 | Speaking blueprint | 20 | — | Accuracy on learner accents | Marking valid pronunciations wrong | R18; lifts M6 |
+| **B2–C2, varieties** (28–30) | CU5 applied; specialist reviewers | Curriculum blueprints per level | Phases 2–3 | — | Content volume | Stereotyped regional content; offensive material | Each level's curriculum |
