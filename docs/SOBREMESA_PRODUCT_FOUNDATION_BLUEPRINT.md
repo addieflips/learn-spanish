@@ -663,3 +663,105 @@ Tarjeta 04.5 names five states. The approved model already has seven stages (int
 | **Overall proficiency** | What they can do, per skill | Can-do objectives met (with evidence and rubrics), level per skill (CU3); speaking "practice" until M6 lifts | Me → *Progreso* headline | **Yes** |
 
 **Rules.** No raw numbers by default; no percentages or grades on lessons; carried-over card progress is never shown as earned mastery; nothing ever says progress was "lost". Streaks pause and never reset. [Approved: Blueprint §7.5, §12.2; Addie 24 Nov]
+
+---
+
+## 9. Platform information architecture
+
+*Phase 6. Starts from the approved three tabs (PD4) and Tarjeta 02's screen list; adds responsibilities and boundaries.*
+
+### 9.1 The three areas at a glance
+
+| Tab | Its one job | Contains | Main action | Source |
+|---|---|---|---|---|
+| **Explore** | Learn: know what to do next and find anything to learn | *Inicio* (next step), *Tu camino* (path), *Vocabulario* (word bank and decks) | Continue / Start | PD4; Tarjeta 02 §5 |
+| **Journal** | Write: use Spanish for your own life | Entries, prompts, saved words and phrases | Write | PD4; Blueprint §10.3 |
+| **Me** | Understand yourself as a learner and set things up | *Progreso*, *Ajustes* (preferences, account, privacy) | — (read) | PD4; Tarjeta 02 §5 |
+
+Not destinations (approved): **review** (lives in lessons and the next step) and the **AI tutor** (opens from scenarios and journal entries). [Approved: Blueprint §12.1; PD4]
+
+### 9.2 Explore
+
+*Step 6.1.*
+
+**Inicio** (default screen, `/`)
+- One recommended next step, large and obvious, with its length ("about 6 minutes"). Chosen in order: unfinished lesson → short review if due and not done recently → struggle help → next lesson on the path. [Approved: Blueprint §4.4]
+- Below it, quietly: current unit and course with its can-do goal; one calm line of study days; a small "Today I have 5 minutes" link (section 2.3); links to *Tu camino* and *Vocabulario*.
+- Nothing else. No grid of decks, no list of reviews, no dashboard. [Approved: Tarjeta 00 §9]
+
+**Tu camino** (`/camino`)
+- Levels (with "Foundations (before A1)" first) → courses (named milestones) → units (can-do goals) → lessons, each with a quiet status (not started / in progress / done) and the recommended one marked.
+- Any lesson opens; nothing is locked (M2). Content not built yet says "In preparation" with no link. [Approved: Tarjeta 02 §6]
+- Professional track shown as a second path only when a work goal is set (CU4).
+- [Recommendation] **Topics and real-world situations**: a simple filter on *Tu camino* ("Food", "Getting around", "Health", "Work"…) that lists the units and scenarios on that topic, at or below the learner's level first. This answers "Topics and real-world learning experiences" without a new page.
+
+**Vocabulario** (`/vocabulario`, decks at `/estudiar/$deckSlug`)
+- The word bank: search (accent-insensitive), decks by topic and old level label, review strength per deck. Deck study remains as today (flip and multiple choice), never counting toward mastery. [Approved: A-P3; Blueprint §5.5]
+- [Recommendation] Later, the place for optional supplemental material that is not on the path: grammar reference pages (FQ5) and the extensive-reading shelf (M4). No new tab.
+
+**Lesson player** (`/leccion/$lessonId`) — full screen, no tabs, *Leave* saves. Scenario → tutor panel (Phase 3).
+
+**Pre-A1 skip check** (`/ubicacion`) — reached from the welcome flow or from *Tu camino*'s Foundations heading. [Approved: D3]
+
+### 9.3 Journal
+
+*Step 6.2.* The approved journal is a private place to write about your own life with the Spanish you know. [Approved: Blueprint §10.3; Tarjeta 02 §15] Tarjeta 04.5's suggestions, judged against "do not make it a productivity tool":
+
+| Card suggestion | Decision | Why | Status |
+|---|---|---|---|
+| **Writing practice** | Core. Prompted entries tied to the current unit ("Describe your kitchen using *hay* and three new words") and free entries, no word count or daily requirement | The reason the journal exists | Approved |
+| **Reflections** | Part of free entries; prompts may ask for one in Spanish at the learner's level | Same entry type, no new feature | Recommendation |
+| **Personal learning notes** | Allowed in free entries (any language); only Spanish target-item use produces evidence. No separate notes tool, folders or tags | Avoids building a note app | Recommendation |
+| **New words and expressions** | A single **Saved** list inside Journal: words or phrases the learner saves from a lesson, a reading, or a journal correction. The learner decides whether each joins their review. Max one list, no folders | Tarjeta 02 §15 already proposes "new words proposed for the personal bank; the learner decides" | Recommendation (extends approved) |
+| **Saved learning moments** | Same **Saved** list can hold an example sentence or a short explanation the learner bookmarks from a lesson | One list covers both; no second feature | Recommendation |
+| **Personal progress observations** | A monthly "How your writing has grown" note (average length, new structures used, recurring errors fading), read-only | Tarjeta 02 §15 "Evolución" | Approved (Tarjeta 02) |
+| Feedback | Optional and gentle: local checks (accents, ¿ ¡, capitals) first; AI feedback with explicit consent once the tutor exists; never rewrites the learner's voice | Blueprint §10.3 | Approved |
+| Privacy | Private by default; exportable and deletable; never shared or used to train models; AI use needs revocable consent | Blueprint §10.3; R6, R24 | Approved / R-decisions open |
+
+Journal screens: list (by date, with search) → entry (write, autosave, versions, ask for feedback) → empty state "Your first entry" with a prompt. Built in Phase 3 (item 25). [Approved: Tarjeta 02 §6, §15]
+
+### 9.4 Me
+
+*Step 6.3.*
+
+**Progreso** (`/yo/progreso`; `/progreso` redirects)
+
+| Card item | What Me shows | Status |
+|---|---|---|
+| **Current proficiency** | Headline: level per skill ("Reading A2 · Listening A2 · Writing A1 · Speaking: practice") | Approved (CU3, M6) |
+| **Learning progress** | Can-do statements met per level and unit; words and structures *Lo entiendo* / *Lo uso*; "Still strong" (retention) | Approved (Blueprint §7.5; Tarjeta 02 §14) |
+| **Learning goals** | The learner's reason (optional) and session length; [Recommendation] an optional personal target expressed as a can-do ("Order food in Spanish by March"), never a daily quota | Session length approved; personal target is a Recommendation |
+| **Time spent learning** | Weekly time and study days, small and secondary | Recommendation (section 8.3) |
+| **Achievements** | **Milestones earned by evidence**: completing Foundations, each course check, each level per skill. Shown as a short, warm timeline ("You can now order food and pay in a fonda"). No badges for streaks, time or taps; no points; no leaderboards | Recommendation (resolves X5) |
+| **Review recommendations** | No review list (review has no screen). At most one plain line: "A few words from *En el mercado* will come back in your next lessons." | Recommendation, consistent with Blueprint §8.5, §12.1 |
+| Detail | Per unit and per concept on request; review strength only in *Vocabulario* | Approved (Tarjeta 02 §14.1) |
+
+**Ajustes** (`/yo/ajustes`)
+- Preferences: session length; tú/usted; audio speed; interface language (Spanish option from A2, D2); optional reminder (off by default); reduced motion. [Approved: Blueprint §12.1; Tarjeta 02 §6]
+- Account and privacy: sign in / out; ask before merging anonymous progress (R13, open); export data; delete account; AI, journal and voice consents (R6, open); privacy notice. [Approved scope; R-decisions open]
+
+### 9.5 Navigation hierarchy
+
+*Step 6.4.*
+
+```
+Explore ─┬─ Inicio (/) ............................... next step ── opens → Lesson
+         ├─ Tu camino (/camino) → level → course → unit → Lesson (/leccion/$id)
+         │                                               └─ Scenario → tutor panel (Phase 3)
+         ├─ Vocabulario (/vocabulario) → Deck (/estudiar/$deckSlug)
+         └─ Pre-A1 check (/ubicacion), optional
+Journal ─┬─ List (/journal) → Entry (/journal/$id) → tutor feedback panel (Phase 3, with consent)
+         └─ New entry (/journal/nueva)
+Me ──────┬─ Progreso (/yo/progreso)
+         └─ Ajustes (/yo/ajustes)
+Welcome (/bienvenida) .......... first visit only
+```
+[Approved: Tarjeta 02 §5.2] Route names are a plan, not built.
+
+**Rules** [Approved: Tarjeta 02 §5.2 unless marked]
+1. **Three tabs**: bottom bar on phones (touch targets ≥44 px), top header on desktop. No other menus. The account entry point is inside Me, not a separate menu. [Recommendation: Tarjeta 02 keeps "account" in Me → Ajustes]
+2. **At most three taps** from a tab to any lesson (Tab → unit → lesson); one tap from Inicio. [Recommendation]
+3. **Lessons are full screen** with tabs hidden and one *Leave* button that saves. Back from a lesson returns where the learner came from, with list position restored.
+4. **One way to each place.** No duplicate links to the same screen from the same view; no separate "Review", "Practice" or "Grammar" destinations. [Recommendation, from feature discipline]
+5. **Shortcuts**: "Continue" on Inicio; "Write about this" from a lesson summary into the journal with a prompt; keyboard keys (1–4, space, Enter) in activities.
+6. Interface words: tabs stay *Explore · Journal · Me* in English as Addie named them; core Spanish words fixed (D2).
