@@ -356,3 +356,22 @@ design changed.
   central-Mexican usage and register, assessment thresholds, and a health
   review of the pharmacy texts.
 - Native audio recordings (D1).
+
+## Audio blueprint (roadmap item 9 groundwork, November 25, 2026)
+
+[`docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md`](docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md)
+is a proposal and documentation only.
+
+- **What's in it:** the audio system (manifest, text-for-the-voice,
+  validator, format, player), a comparison of voice services for R15 and of
+  storage for R16, a 50-sentence listening test, and a plan for the native
+  Pre-A1 recordings.
+- **Size and cost:** the 6,697 cards are 421,153 characters. A full pass with
+  normal and slow versions costs about 24 US dollars with Azure or Polly.
+- **Recommendations:**
+  - Azure AI Speech Mexican neural voices, confirmed only after Addie hears
+    the 50-sentence test;
+  - Bunny.net for storage;
+  - native recordings from at least four central-Mexico voices plus a
+    child's voice, under a written commercial-rights contract.
+- **Decisions for Addie:** AU1 to AU6.
