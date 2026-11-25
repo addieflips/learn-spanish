@@ -152,3 +152,15 @@ test("unknown decks and addresses get a helpful page", async ({ page }) => {
   await page.goto("/no/such/page");
   await expect(page.getByRole("heading", { name: "Nothing at this address" })).toBeVisible();
 });
+
+test("pages are served with security headers (decision R21)", async ({ request }) => {
+  const response = await request.get("/");
+  const headers = response.headers();
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  // The dev server sends the policy as report-only; production enforces it.
+  const csp = headers["content-security-policy"] ?? headers["content-security-policy-report-only"];
+  expect(csp).toContain("frame-ancestors 'none'");
+  expect(csp).toContain("object-src 'none'");
+});

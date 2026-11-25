@@ -10,6 +10,7 @@ export const FRIENDLY_ERRORS = {
   search: "Search isn't working just now.",
   signIn: "We couldn't connect your account.",
   signOut: "We couldn't finish signing you out.",
+  rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 
 export type FriendlyErrorKey = keyof typeof FRIENDLY_ERRORS;

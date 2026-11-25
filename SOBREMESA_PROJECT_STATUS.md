@@ -79,6 +79,27 @@ The README's "Editing content" section now states the respelling rules.
   new guide (a phone number): it wraps inside the card, with no horizontal
   scrolling.
 
+### Rate limits and security headers (Phase 0 item 4, decision R21)
+
+- **Rate limits** live in the database (table `rate_limits`, fixed windows).
+  Starting limits, in `src/server/rate-limit.server.ts`:
+  - 60 answers a minute per learner;
+  - 600 answers a minute per IP address (a school or office shares one);
+  - 30 new learners an hour per IP;
+  - 20 sign-ins every 10 minutes per IP;
+  - 10 progress resets an hour per learner.
+
+  Going over returns HTTP 429 with "You're going a little fast. Wait a minute
+  and try again; nothing was lost." Old windows are pruned after a day.
+- **Security headers** on every page: Content-Security-Policy (allowing only
+  this site, Google Fonts and Firebase sign-in), X-Frame-Options DENY,
+  nosniff, Referrer-Policy, Permissions-Policy (microphone for this site only)
+  and HSTS. The CSP is set by request middleware (`src/start.ts`), enforced
+  in production and report-only in development; the others are also in
+  `netlify.toml`.
+- If a real learner is ever blocked, raise the number in `LIMITS`; no
+  migration is needed.
+
 ### Still incomplete
 
 - **No audio.** A written respelling cannot teach the softer *b* between
@@ -223,7 +244,6 @@ request.
   flashcards, neither of which counts, so nothing can be mastered until the
   evidence model (Phase 1 item 11) and production activities (Phase 2) exist.
   `recall_days` and `review_events.counted` are a start on that evidence.
-- **Rate limits and security headers** (Phase 0 item 4) are not done.
 - **Session length** choice (short / standard / long) is not done; sessions
   are still 12 cards.
 - The home page still receives the details of all 294 decks (about 55 KB
