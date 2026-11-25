@@ -95,3 +95,18 @@ test("resets are limited per learner", async () => {
   for (let i = 0; i < LIMITS.resetsPerLearner.max; i++) await resetProgressData();
   await expect(resetProgressData()).rejects.toBeInstanceOf(RateLimitError);
 });
+
+test("old windows are pruned by the request's clock, never the current window", async () => {
+  const limit = { max: 5, windowSeconds: 60 };
+  const now = new Date("2026-11-25T12:00:10Z");
+  await hit("t:old", limit, new Date("2026-11-23T12:00:10Z"));
+  const random = vi.spyOn(Math, "random").mockReturnValue(0); // always prune
+  try {
+    expect(await hit("t:p", limit, now)).toBe(1);
+    expect(await hit("t:p", limit, now)).toBe(2); // the current window survives the prune
+    const old = await tdb.db.query(`SELECT count(*)::int AS n FROM rate_limits WHERE bucket = 't:old'`);
+    expect(old.rows[0].n).toBe(0);
+  } finally {
+    random.mockRestore();
+  }
+});
