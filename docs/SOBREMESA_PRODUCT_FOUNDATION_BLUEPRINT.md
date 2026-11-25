@@ -686,7 +686,7 @@ Not destinations (approved): **review** (lives in lessons and the next step) and
 
 **Inicio** (default screen, `/`)
 - One recommended next step, large and obvious, with its length ("about 6 minutes"). Chosen in order: unfinished lesson → short review if due and not done recently → struggle help → next lesson on the path. [Approved: Blueprint §4.4]
-- Below it, quietly: current unit and course with its can-do goal; one calm line of study days; a small "Today I have 5 minutes" link (section 2.3); links to *Tu camino* and *Vocabulario*.
+- Below it, quietly: current unit and course with its can-do goal (Tarjeta 02 §6); [Recommendation] one calm line of study days (today's home page already shows it, PR #11) and a small "Today I have 5 minutes" link (section 2.3); links to *Tu camino* and *Vocabulario*.
 - Nothing else. No grid of decks, no list of reviews, no dashboard. [Approved: Tarjeta 00 §9]
 
 **Tu camino** (`/camino`)
@@ -759,7 +759,7 @@ Welcome (/bienvenida) .......... first visit only
 [Approved: Tarjeta 02 §5.2] Route names are a plan, not built.
 
 **Rules** [Approved: Tarjeta 02 §5.2 unless marked]
-1. **Three tabs**: bottom bar on phones (touch targets ≥44 px), top header on desktop. No other menus. The account entry point is inside Me, not a separate menu. [Recommendation: Tarjeta 02 keeps "account" in Me → Ajustes]
+1. **Three tabs**: bottom bar on phones (touch targets ≥44 px), top header on desktop. No other menus. Account and sign-in live in Me → Ajustes, not in a separate menu (Tarjeta 02 §5.1).
 2. **At most three taps** from a tab to any lesson (Tab → unit → lesson); one tap from Inicio. [Recommendation]
 3. **Lessons are full screen** with tabs hidden and one *Leave* button that saves. Back from a lesson returns where the learner came from, with list position restored.
 4. **One way to each place.** No duplicate links to the same screen from the same view; no separate "Review", "Practice" or "Grammar" destinations. [Recommendation, from feature discipline]
