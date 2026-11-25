@@ -478,3 +478,255 @@ Primera unidad: no hay conocimientos anteriores que recuperar. Lo que vuelve des
 | 11.9 (MCER) | Habilidad de preparación; se relaciona con «Control ortográfico» (deletrear datos personales, nivel A1) | — |
 
 ---
+
+### Unidad 2 — Vocales y sonidos de las consonantes
+
+**Curso PA.1 · Pre-A1 · 10 lecciones + comprobación**
+
+#### A. Propósito de la unidad
+El estudiante aprende **qué sonido representa cada letra o dígrafo** en el español mexicano, y los patrones que deciden ese sonido (*c* delante de *a, o, u* frente a *e, i*; *g* y *gu*; *r* y *rr*). Entiende, con palabras sencillas, que una **letra** (grafema) y un **sonido que distingue palabras** (fonema) no siempre coinciden uno a uno. Es la base de toda la lectura en voz alta, del dictado y de la comprensión auditiva. Sin ella, el estudiante leería el español con las reglas del inglés.
+
+#### B. Resultados de aprendizaje
+- **U02-o1** pronunciar las cinco vocales de forma breve y estable, y distinguirlas al oído en palabras que solo cambian una vocal;
+- **U02-o2** decir qué sonido representa cada letra y dígrafo en una palabra escrita, aplicando los patrones *c/qu/k*, *g/gu/gü/j*, *r/rr*, *c/s/z*, *y/ll*, *b/v*, *h*, *ch*, *ñ* y *x*;
+- **U02-o3** escribir la letra correcta para un sonido cuando la ortografía es predecible (*ca/que/qui*, *ga/gue/gui*, *r/rr*) y saber cuándo no lo es (*b/v*, *s/c/z*, *y/ll*, *j/g*, *h*), y que esas se aprenden palabra por palabra;
+- **U02-o4** explicar con un ejemplo la diferencia entre letra y sonido;
+- **U02-o5** producir los sonidos de forma comprensible, sin aspirar *p, t, k* y con la *r* simple entre vocales (práctica, M6).
+
+#### C. Requisitos previos
+U01: nombres de las letras y dígrafos (U01-o2, U01-o3) y la idea de que nombre ≠ sonido (F43).
+
+#### D. Conceptos nuevos
+| Tipo | Conceptos |
+|---|---|
+| **Conocimiento lingüístico** | Vocales puras (F01); letra/grafema y sonido/fonema (F45, nuevo); consonantes parecidas al inglés (F05, F08); *p t k* no aspiradas (F06); /k/ con *c, qu, k* (F07); *b = v* y su versión suave (F09); *d* y *g* suaves (F10, F11); *r/rr* (F12); /x/ con *j, ge, gi* (F13); *h* muda (F14); *ll = y* (F15); *ñ* (F16); seseo *c(e,i), z, s* (F17); *x* y *tl* (F18, F19); *gu/gü* (F11) |
+| **Habilidades** | Discriminar sonidos parecidos; asociar sonido y escritura en ambas direcciones; producir sonidos de forma inteligible |
+| **Funciones comunicativas** | Reconocer y repetir palabras útiles que ilustran cada sonido (*hola, gracias, por favor, agua, café, tacos*); pedir repetición con *¿Mande?* (exposición, se practica en U03) |
+
+#### E. Lecciones
+
+##### U02.L01 — Las cinco vocales (SL · Au Or · 6–8 min)
+- **Objetivo:** oír y producir *a, e, i, o, u* breves y estables.
+- **Previo:** U01.L02 (nombres de vocales).
+- **Concepto principal:** vocales puras (F01).
+- **Explicación:** «Spanish has only five vowel sounds, and each is short and steady. Your mouth doesn't slide at the end, as it does in English *day* or *go*. Unstressed vowels keep their sound too: *chocolate* has four clear vowels.» Posición de labios y lengua con ilustración. Aquí la vocal se oye y se dice; su relación con la tilde vendrá en U04.
+- **Ejemplos:** *a* (*agua*), *e* (*mesa*), *i* (*sí*), *o* (*hola*), *u* (*uno*); *ojo*, *oso*, *uva*, *ala*.
+- **Vocabulario:** N (receptivo, con imagen): *agua, uno, ojo, oso, uva*; R: *hola*, *mesa* (exposición), *sí*.
+- **Errores frecuentes:** diptongar *e* y *o* (*meisa*, *hou-la*); reducir vocales átonas a una vocal neutra (*chocolate* → «chákəlet»); pronunciar *u* como «yu».
+- **Práctica guiada:** escuchar y señalar la vocal; repetir vocales y palabras con modelo y grabación comparada (O2, práctica).
+- **Práctica independiente:** dictado de la vocal en sílabas (*ma, me, mi…*) (DI).
+- **Aplicación:** reconocer *hola* y *sí* dichos por dos personas en una escena de mercado.
+- **Evidencia:** DI (cuenta para F01 receptivo); LV (práctica).
+- **Dominio:** U02-o1 receptivo: escribir la vocal oída con ≥90 % de acierto en sílabas y palabras nuevas, en ≥3 sesiones espaciadas.
+
+##### U02.L02 — *mesa, misa, masa*: cuando cambia una vocal (SL · Au Es · 5–7 min)
+- **Objetivo:** distinguir palabras que solo cambian una vocal.
+- **Previo:** U02.L01.
+- **Concepto principal:** las vocales distinguen palabras (F01, pares mínimos).
+- **Explicación:** «Changing one vowel changes the word.» Se usan palabras con imagen, aunque sus consonantes aún no se hayan estudiado: el objetivo es la vocal.
+- **Ejemplos:** *mesa / misa / masa*; *peso / piso / paso / puso*; *casa / cosa*; *taco / toco*.
+- **Vocabulario:** N (receptivo, con imagen): *mesa, masa, piso, casa, cosa, taco*.
+- **Errores frecuentes:** oír *e* e *i* como la misma vocal (frecuente si la lengua materna tiene más o menos vocales); escribir *pisu* por influencia de otras lenguas.
+- **Práctica guiada:** escuchar dos palabras y decir si son iguales o distintas (OM); escuchar y elegir imagen (OM).
+- **Práctica independiente:** dictado de las palabras del par, sin opciones (DI).
+- **Aplicación:** en una escena de cocina, escuchar *la mesa* o *la masa* y escribir cuál se pide.
+- **Evidencia:** OM (práctica); DI (cuenta, «discriminación»).
+- **Dominio:** escribir sin error ≥90 % de palabras de pares vocálicos nuevos al dictado, en ≥3 sesiones espaciadas.
+
+##### U02.L03 — Letras y sonidos no siempre son uno a uno (SL · Le Au · 5–7 min)
+- **Objetivo:** explicar la diferencia entre una letra escrita y un sonido que distingue palabras, con ejemplos.
+- **Previo:** U01.L04 (F43), U02.L01–L02.
+- **Concepto principal:** grafema y fonema (F45, nuevo).
+- **Explicación:** «A *letter* (or pair of letters) is what you write. A *sound* is what changes the meaning when you say it: *mesa* and *misa* differ in one sound. Linguists call the written unit a *grapheme* and the meaning-changing sound a *phoneme*. You don't need the terms; you need the idea.» Tres casos: (1) una letra, dos sonidos: *c* en *casa* / *cena*; (2) un sonido, varias escrituras: el sonido de *casa*, *queso*, *kilo*; (3) una letra sin sonido: *h*. Mensaje clave: el español es muy regular **leyendo** (casi siempre se sabe cómo suena lo escrito) y menos regular **escribiendo** (a veces un sonido tiene dos escrituras).
+- **Ejemplos:** *casa / queso / kilo*; *Beto / Vero*; *hola*.
+- **Vocabulario:** R: *casa, queso, hola*; N (receptivo): *kilo*.
+- **Errores frecuentes:** pensar que *b* y *v* «deben» sonar distinto porque se escriben distinto; pensar que cada letra tiene un solo sonido.
+- **Práctica guiada:** clasificar palabras oídas por su primer sonido (no por su letra) (GU).
+- **Práctica independiente:** escribir dos maneras de escribir el sonido de *casa* (TS); explicar con sus palabras por qué *Beto* y *Vero* empiezan igual (respuesta abierta, en inglés o en español; CC con retroalimentación).
+- **Aplicación:** ninguna comunicativa; prepara L05–L10.
+- **Evidencia:** TS (cuenta para F45, conceptual).
+- **Dominio:** U02-o4: ante palabras nuevas, identifica sin ayuda un caso de «misma letra, sonido distinto» y uno de «mismo sonido, letra distinta», en ≥2 sesiones espaciadas (se recoge también en L11).
+
+##### U02.L04 — Consonantes que ya casi conoces: *m, n, l, s, f, ch, y* (SL · Au Or Le · 6–8 min)
+- **Objetivo:** leer y decir sílabas con *m, n, l, s, f, ch* y *y* consonante.
+- **Previo:** U02.L01.
+- **Concepto principal:** consonantes cercanas al inglés (F05, F08; F15 solo *y* inicial).
+- **Explicación:** suenan parecido al inglés, con dos matices: la *l* es siempre «clara» (como en *leaf*, nunca como en *full*); la *y* delante de vocal suena parecido a la *y* de *yes*, a veces un poco más fuerte, y varía entre hablantes [V]. *Ch* suena como en *church*. Se introduce la idea de **sílaba** como «consonante + vocal» de forma intuitiva (se formaliza en U04).
+- **Ejemplos:** *mamá, mano, luna, sol, foto, chile, mucho, yo, ayuda*.
+- **Vocabulario:** N (receptivo, con imagen): *mamá, mano, luna, sol, chile, yo*; funcional: *mucho gusto* (exposición en audio).
+- **Errores frecuentes:** *l* oscura al final de sílaba (*sol* como «soul»); *s* entre vocales sonorizada como *z* inglesa (*casa* → «caza» con /z/) [frecuente en hablantes de inglés].
+- **Práctica guiada:** leer sílabas con audio (*ma me mi mo mu*, *la le li*…); repetir (O2).
+- **Práctica independiente:** dictado de sílabas y palabras de dos sílabas con estas letras (DI).
+- **Aplicación:** reconocer *mucho gusto* en un diálogo de presentación ilustrado.
+- **Evidencia:** DI (cuenta); LV (práctica).
+- **Dominio:** escribir correctamente al dictado sílabas y palabras nuevas con estas consonantes, en ≥3 sesiones espaciadas.
+
+##### U02.L05 — *p, t, k* sin aire; el sonido de *casa* con *c, qu, k* (SL · Au Or Le Es · 7–9 min)
+- **Objetivo:** producir *p, t, k* sin soplo de aire y escribir el sonido /k/ con *c, qu* o *k* según la vocal.
+- **Previo:** U01.L05 (dígrafo *qu*), U02.L03.
+- **Concepto principal:** /k/ y su escritura (F07); oclusivas sordas no aspiradas (F06).
+- **Explicación:** «In English, *p, t, k* at the start of a word come with a puff of air. In Spanish they don't. Hold a tissue in front of your mouth: it shouldn't move on *papá*.» La *t* se hace con la lengua tocando los dientes de arriba. Escritura de /k/: *ca, co, cu* y *c* + consonante (*clase*); *que, qui* (la *u* no suena); *k* en pocas palabras, casi siempre de origen extranjero (*kilo, karate*). Es un patrón **predecible**.
+- **Ejemplos:** *papá, taco, tomate, casa, cosa, Cuba, queso, quince, kilo*.
+- **Vocabulario:** N (receptivo, con imagen): *papá, tomate, queso, kilo*; R: *taco, casa*. Nota mexicana: en México se dice *jitomate* para el tomate rojo y *tomate* (o *tomate verde*) para el verde [V: confirmar por región]; se presenta en U06.
+- **Errores frecuentes:** aspirar *p, t, k*; escribir *qeso*, *cilo*, *kasa*; pronunciar la *u* de *queso*.
+- **Práctica guiada:** escuchar pares hablante nativo / pronunciación aspirada y decir cuál suena «española» (OM); completar *__eso*, *__asa* con *c* o *qu* (GU).
+- **Práctica independiente:** dictado de palabras nuevas con /k/ (*quema, cuna, coco, kiosco*) (DI).
+- **Aplicación:** en un puesto de tacos ilustrado, escribir lo que se pide: *taco, queso*.
+- **Evidencia:** DI (cuenta para F07); LV y grabación comparada (práctica, F06).
+- **Dominio:** F07: ≥90 % de acierto al escribir /k/ en palabras nuevas, ≥3 sesiones espaciadas. F06: práctica (M6); el criterio oral queda definido para cuando la voz se valide: «sin aspiración perceptible en ≥4 de 5 palabras».
+
+##### U02.L06 — *b* y *v* suenan igual; *d* y *g* suaves (SL · Au Or · 7–9 min)
+- **Objetivo:** pronunciar *b* y *v* con el mismo sonido y reconocer las versiones suaves de *b/v, d, g* entre vocales.
+- **Previo:** U02.L03.
+- **Concepto principal:** *b = v* (F09); *d* y *g* oclusivas y suaves (F10, F11).
+- **Explicación:** «*B* and *v* are the same sound in Spanish. *Vaca* and *baca* sound identical. The English *v* sound doesn't exist in Spanish.» Al principio de una frase o después de *m/n*, *b/v* se pronuncia con los labios cerrados (*vamos*, *un vaso*); entre vocales, los labios casi se tocan pero dejan pasar el aire (*uva*, *Cuba*). Lo mismo ocurre con *d* (*dos* frente a *nada*, donde suena parecido a *th* de *this*) y con *g* (*gato* frente a *agua*). La versión suave **no cambia el significado**: es la manera natural de decirlas. No se exige producir las versiones suaves; se pide reconocerlas y no usar la *v* inglesa [F; V para la presentación de alófonos a principiantes].
+- **Ejemplos:** *vaso / beso*, *uva*, *Cuba*, *dos / nada / todo*, *gato / agua / amigo*.
+- **Vocabulario:** N (receptivo, con imagen): *vaso, beso, dos, nada, gato, amigo*; R: *agua, uva*.
+- **Errores frecuentes:** *v* labiodental inglesa en *vaso*; *d* inglesa (alveolar, fuerte) en *nada*; creer que la versión suave es otra letra al escribir (*nada* escrita «naza» o «natha»).
+- **Práctica guiada:** escuchar *vaso* dicho por cinco voces y comprobar que *b* y *v* no se distinguen; repetir (O2).
+- **Práctica independiente:** dictado con *d* y *g* entre vocales (*nado, lago, todo, mago*) (DI). Para *b/v* el dictado solo usa palabras ya vistas, porque la letra no se puede deducir del sonido (U02-o3).
+- **Aplicación:** en una escena, un mesero ofrece *un vaso de agua*: reconocerlo al oír.
+- **Evidencia:** DI (cuenta para F10, F11 en escritura); LV (práctica para F09).
+- **Dominio:** escribir *d* y *g* correctamente en palabras nuevas al dictado; F09 en producción queda como práctica.
+
+##### U02.L07 — *r* y *rr*: *pero* y *perro* (SL · Au Or Es · 7–9 min)
+- **Objetivo:** distinguir al oír la *r* simple de la múltiple y escribirlas en el lugar correcto.
+- **Previo:** U01.L05 (dígrafo *rr*), U02.L01.
+- **Concepto principal:** vibrante simple y múltiple (F12).
+- **Explicación:** la *r* simple es un toque rápido de la lengua detrás de los dientes, parecido a la *tt* de *butter* en inglés de Estados Unidos. La múltiple son varios toques. Escritura: suena múltiple la *r* al principio de palabra (*rosa*), después de *n, l, s* (*Enrique*, *alrededor*, *Israel*) y la *rr* (solo entre vocales: *perro*). En los demás casos suena simple (*pero, tres, comer*). Es un patrón predecible. Se dice explícitamente: «The trilled *rr* can take weeks or months. Keep going; it won't stop you from moving on.» [F: Tarjeta 04, F12]
+- **Ejemplos:** *pero / perro*, *caro / carro*, *coro / corro*; *rosa, Roma, Enrique, tres, comer*.
+- **Vocabulario:** N (receptivo, con imagen): *perro, carro, rosa, tres*; R: *pero* (exposición). Nota: en México *carro* es la palabra habitual para el automóvil (*coche* también se entiende) [V].
+- **Errores frecuentes:** *r* inglesa retrofleja; pronunciar como múltiple la *r* de *pero*; escribir *rr* al principio de palabra (*rrosa*).
+- **Práctica guiada:** pares mínimos por elección (OM, audio nativo D1); ejercicio de articulación (*butter → pero*).
+- **Práctica independiente:** dictado de pares y de palabras nuevas con *r/rr* (*barro, cara, ratón, honra*) (DI).
+- **Aplicación:** en una escena de calle: *¡Cuidado con el perro!* (reconocimiento).
+- **Evidencia:** DI (cuenta); LV (práctica).
+- **Dominio:** escribir *r/rr* correctamente en ≥90 % de palabras nuevas al dictado, ≥3 sesiones espaciadas. La producción de la *rr* nunca es esencial.
+
+##### U02.L08 — *c, s, z*; *g, j*; *gue, gui, güe, güi* (SL · Au Le Es · 8–10 min)
+- **Objetivo:** leer correctamente *ce, ci, z, s*, *ge, gi, j*, *gue, gui, güe, güi*, y saber qué parte de su escritura es predecible.
+- **Previo:** U02.L03, U02.L05.
+- **Concepto principal:** seseo (F17); /x/ (F13); *g* con *u* y *ü* (F11).
+- **Explicación:** (1) En México, *s*, *z* y *c* delante de *e, i* suenan igual: /s/ (*casa*, *zapato*, *cena*). En gran parte de España *z* y *ce, ci* se pronuncian distinto; los dos usos son correctos y se aprenden a reconocer más adelante (B2) [F; Tarjeta 04, F35]. Escribir *s*, *c* o *z* se aprende por palabra. (2) *j* y *g* delante de *e, i* suenan como una *h* fuerte, desde el fondo de la boca (*jugo, gente, gigante*). En el centro de México se oye más fuerte que en otras regiones [V]. (3) Para tener el sonido de *gato* delante de *e, i*, se escribe *gu* y la *u* no suena (*guerra, guitarra*). Si la *u* sí debe sonar, lleva diéresis: *pingüino, bilingüe* (palabras poco frecuentes; solo reconocer).
+- **Ejemplos:** *sopa, zapato, cena, cine*; *jugo, ajo, gente, Gina*; *gato, guerra, guitarra, agua, pingüino*.
+- **Vocabulario:** N (receptivo, con imagen): *sopa, zapato, jugo, gente, guitarra*; R: *agua*. Nota mexicana: *jugo* (no *zumo*) [F/V].
+- **Errores frecuentes:** pronunciar *z* como /z/ inglesa; pronunciar *j* como la *j* inglesa (*jugo* → «dʒugo»); leer *gente* con /g/; pronunciar la *u* de *guitarra*.
+- **Práctica guiada:** clasificar palabras escritas según su primer sonido (/s/, /x/, /g/) (GU).
+- **Práctica independiente:** leer y escribir el sonido (no la letra) de palabras nuevas; dictado con *ga/gue/gui/ge/gi/ja* donde la escritura es predecible (*gota, guiso, gema* solo si ya vista…) (DI).
+- **Aplicación:** leer el letrero ilustrado de una juguería: *Jugos y licuados*.
+- **Evidencia:** DI (cuenta para F11, F13 en lectura y escritura predecible); TS de clasificación.
+- **Dominio:** leer y transcribir correctamente el sonido de estas grafías en palabras nuevas; escribir *gue/gui* correctamente; ≥3 sesiones espaciadas.
+
+##### U02.L09 — *h* muda, *ll* y *y*, *ñ*, *y* como vocal, *w* (SL · Au Or Le · 7–9 min)
+- **Objetivo:** leer sin error *h, ll, y, ñ*, y saber cuándo la *y* es vocal.
+- **Previo:** U02.L03–L04.
+- **Concepto principal:** *h* muda (F14); yeísmo (F15); *ñ* (F16).
+- **Explicación:** (1) La *h* no suena (*hola, hoy, ahora*). Excepciones en algunas palabras de otras lenguas (*hámster*), y en el dígrafo *ch*. (2) En México *ll* y *y* suenan igual (*llave, yo, calle, mayo*). Su escritura se aprende por palabra. (3) La *ñ* es un sonido propio, parecido a *ny* en *canyon*, pero en una sola sílaba (*ni-ño*, no «nin-yo»). (4) La *y* sola o al final de palabra suena como la vocal *i*: *y* «and», *hoy, muy, rey*. (5) La *w* aparece en préstamos y suena /w/ o /gu/ (*wifi*, *Washington*) [V: realizaciones frecuentes en México].
+- **Ejemplos:** *hola, hoy, ahora, llave, calle, yo, mayo, niño, año, mañana, muy, hoy, wifi*.
+- **Vocabulario:** N (receptivo, con imagen): *calle, año, mañana, hoy, muy*; R: *hola, llave, niño, yo*.
+- **Errores frecuentes:** pronunciar la *h*; pronunciar *ll* como /l/ (*calle* → «cal-le»); *ñ* como *n*; leer *hoy* como «hoi-ye».
+- **Práctica guiada:** leer palabras con audio de apoyo; marcar las letras que no suenan.
+- **Práctica independiente:** leer en voz alta (LV, práctica) y escribir al dictado palabras con *ñ* y *h* ya vistas, y palabras nuevas con *ñ* (DI).
+- **Aplicación:** reconocer *hoy*, *mañana* y *hola* en un audio de mensaje de voz sencillo con imagen de apoyo.
+- **Evidencia:** DI (cuenta para F16; F14 y F15 en palabras vistas).
+- **Dominio:** leer sin pronunciar la *h*, con *ll/y* iguales y *ñ* correcta (práctica oral); escribir *ñ* en palabras nuevas al dictado (cuenta).
+
+##### U02.L10 — La *x* y el *tl* de México (SL · Au Le · 6–8 min)
+- **Objetivo:** leer correctamente las palabras mexicanas más comunes con *x* y *tl*.
+- **Previo:** U02.L08 (sonido /x/), U02.L09.
+- **Concepto principal:** *x* con varios sonidos (F18); *tl* (F19).
+- **Explicación:** la *x* casi siempre suena /ks/ (*taxi, éxito*). En algunos nombres de México que vienen del náhuatl u otras lenguas indígenas, o de la ortografía antigua, suena distinto: como *j* en *México, Oaxaca, Xalapa* (también escrito *Jalapa*); como *s* en *Xochimilco*; como *sh* en algunos nombres (*Xola*, nombres mayas como *Xcaret*). No hay una regla única: estas palabras se aprenden una a una. El grupo *tl* (*Tlaxcala, tlapalería, Mazatlán*) se pronuncia junto, en la misma sílaba, a diferencia de muchas otras variedades [F/V: validar con fonetista y especialista en nahuatlismos].
+- **Ejemplos:** *taxi, examen, México, Oaxaca, Xalapa, Xochimilco, Tlaxcala, Mazatlán, tlapalería*.
+- **Vocabulario:** N (receptivo): *taxi*, topónimos mexicanos; nota: *tlapalería* «ferretería pequeña, mexicano» [V].
+- **Errores frecuentes:** pronunciar *México* con /ks/; separar *t-l* con una vocal añadida («Talaxcala»).
+- **Práctica guiada:** escuchar y repetir topónimos (O2); emparejar audio y nombre en un mapa ilustrado (OM).
+- **Práctica independiente:** transcribir el sonido de la *x* en palabras vistas (TS); leer en voz alta (LV, práctica).
+- **Aplicación:** leer en voz alta un letrero de autobuses: *México – Oaxaca – Xalapa* (práctica).
+- **Evidencia:** TS (cuenta para F18 en palabras estudiadas); LV (práctica).
+- **Dominio:** objetivo **complementario**: leer correctamente *México, Oaxaca, Xochimilco, taxi* y dos topónimos con *tl* sin apoyo de audio. Los demás topónimos se siguen aprendiendo en paralelo.
+
+##### U02.L11 — Comprobación de la Unidad 2 (CP · Au Le Es · 8–10 min)
+- **Objetivo:** reunir evidencia independiente de U02-o1 a U02-o4 (U02-o5 como práctica).
+- **Previo:** U02.L01–L10, con al menos un día desde L10.
+- **Concepto principal:** ninguno nuevo.
+- **Explicación:** ninguna.
+- **Ejemplos:** palabras reales no vistas y sílabas sin significado (para probar la decodificación sin memoria léxica).
+- **Vocabulario:** R.
+- **Errores frecuentes:** se etiquetan (`vocal-e-i`, `qu-c`, `gu-g`, `r-rr`, `h-pronunciada`, `x-mexico`).
+- **Práctica guiada:** ninguna.
+- **Práctica independiente:** dictado de sílabas y palabras nuevas con patrones predecibles; escribir el sonido de grafías en palabras nuevas; explicar un caso de letra ≠ sonido (abierto); leer en voz alta cinco palabras (práctica).
+- **Aplicación:** escuchar a dos personas presentarse con nombres que contienen *j, g, ll, ñ, x* y escribir los nombres.
+- **Evidencia:** DI, TS (cuentan); LV (práctica).
+- **Dominio:** aporta una evidencia espaciada; no declara dominio por sí sola.
+
+#### F. Vocabulario
+La unidad no tiene un tema: las palabras **ilustran sonidos**. Se eligen palabras frecuentes, concretas e ilustrables que reaparecen con significado en U05 y U06, para que la alfabetización ya construya vocabulario.
+
+| Grupo | Palabras | Profundidad en U02 | Dónde vuelve |
+|---|---|---|---|
+| Casa y objetos | *mesa, casa, llave, vaso, taza* (U05) | 1–2 | U05, U06 |
+| Comida y bebida | *agua, jugo, taco, queso, sopa, tomate, chile, uva* | 1–2 | U06 (con artículo), U13 (fonda) |
+| Personas | *mamá, papá, amigo, niño, gente* | 1–2 | U06, U08 |
+| Animales | *gato, perro, oso, pingüino* | 1 | U06 |
+| Tiempo | *hoy, mañana, año* | 1 | U06 |
+| Funcional | *hola, sí, mucho gusto*, *¿mande?* (exposición) | 1–2 | U03, U06, U15 |
+| Topónimos | *México, Oaxaca, Xalapa, Xochimilco, Tlaxcala* | 1 | U05, U15 |
+
+Pronunciación: cada palabra tiene audio de dos voces mexicanas. Uso real: letreros, menús y nombres de lugares de las escenas.
+
+#### G. Explicaciones y ejemplos: notas para la redacción
+- **Predecible frente a no predecible.** La explicación central de la unidad: leer el español es casi totalmente predecible; escribirlo lo es en *c/qu*, *g/gu*, *r/rr*, pero no en *b/v*, *s/c/z*, *y/ll*, *g/j* (delante de *e, i*) ni *h*. No se enseñan «reglas» de *b/v* en Pre-A1 (las que circulan tienen muchas excepciones); se aprende por palabra (F38) [D].
+- **Alófonos.** Las versiones suaves de *b, d, g* se presentan para reconocerlas y evitar la transferencia del inglés, no como objetivo de producción [V].
+- **Variación.** Lo que varía en México (fuerza de la *j*, realización de la *y*, *d* final de *usted, ciudad*, que a menudo se debilita) se señala como variación, no como regla [V]. La pronunciación de España (/θ/) se nombra solo para que el estudiante sepa que existe.
+- **Sin exigencia de acento nativo:** el criterio es la inteligibilidad (Tarjeta 05 §6).
+
+#### H. Ejercicios y práctica
+| Tipo | Actividades |
+|---|---|
+| Reconocimiento | Señalar la vocal oída; pares mínimos por elección; clasificar por sonido |
+| Comprensión | Explicar por qué *Beto* y *Vero* empiezan igual; qué letra no suena en *hola* |
+| Recuperación | Dictado de sílabas y palabras; escribir el sonido de una grafía |
+| Construcción | Completar palabras con *c/qu*, *g/gu*, *r/rr*; escribir palabras nuevas desde su sonido |
+| Aplicación | Pedido en el puesto de tacos; letrero de juguería; nombres de personas en una presentación |
+| Producción independiente | Decir palabras nuevas solo desde la escritura (práctica, M6); escribir palabras nuevas al dictado |
+
+#### I. Práctica auditiva y oral
+Escuchar (audio nativo para cada sonido, D1) · distinguir sonidos (pares vocálicos, *r/rr*, *p/b* aspirada) · reconocer palabras (escenas) · repetir con propósito: cada repetición tiene un foco (vocal sin deslizar, *p* sin aire, toque de la *r*) y se graba y compara (O2) · leer en voz alta palabras nuevas (LV) · responder: ninguna respuesta libre todavía · construir y hablar de forma independiente: no se exige (U03).
+
+#### J. Repaso
+- **Recupera de U01:** nombres de letras (cada sonido se presenta junto al nombre de su letra), dígrafos *ch, ll, rr, qu, gu* (ahora con su sonido), nombre ≠ sonido (se amplía a grafema/fonema).
+- **Vuelve después:** vocales en U03 (ritmo, átonas plenas) y U04 (diptongos); patrones *c/qu*, *g/gu*, *r/rr* en U05 (escritura); escritura por palabra (*b/v*, *s/c/z*) en U05.L04 y en cada palabra nueva del curso; *x* y *tl* en U05 (lugares) y U15 (variación).
+
+#### K. Evaluación
+| Tipo | Cómo se comprueba |
+|---|---|
+| Reconocimiento | Pares mínimos y clasificación por elección (práctica) |
+| Comprensión | Explicación abierta de letra ≠ sonido; transcribir el sonido de una grafía en palabras nuevas (cuentan) |
+| Producción | Dictado de palabras y sílabas nuevas (cuenta); lectura en voz alta (práctica, M6) |
+
+#### L. Criterios de dominio
+- **Esenciales:** U02-o1 receptivo (vocales al dictado ≥90 %), U02-o2 en lectura (leer el sonido de cada grafía), U02-o3 en patrones predecibles (*c/qu*, *g/gu*, *r/rr*), U02-o4.
+- **Complementarios:** topónimos con *x* y *tl* (L10); producción de las versiones suaves de *b, d, g*.
+- **En paralelo:** la *rr* producida; la ausencia de aspiración en *p, t, k* (práctica, M6); la ortografía de *b/v, s/c/z, y/ll, h* (por palabra, durante todo el curso).
+- **Refuerzo:** confusión *e/i* o *r/rr* persistente (≥3 errores en 2 sesiones) activa una explicación alternativa (articulación con imagen) y práctica breve de pares mínimos.
+
+#### Verificación de la Unidad 2
+| Sección de la Tarjeta 05 | Resultado | Corrección hecha |
+|---|---|---|
+| 3 A–L | Completas; 11 lecciones con 14 campos | — |
+| 2 (contenidos de la Unidad 2) | Vocales, consonantes, dígrafos, sonidos difíciles, correspondencias, grafema/fonema, sonidos parecidos, C/S/Z, G/J, G/GU/GÜ, R/RR, QU, Y/LL, B/V, H, CH, Ñ, X, variación mexicana: todos tienen lección | Se añadió *y* como vocal y *w* (L09), que faltaban en el primer borrador |
+| 4.1 | Pasos 1–10 presentes; transferencia (9) con palabras y pseudopalabras nuevas en L11 | — |
+| 5 | Sin gramática | — |
+| 6, 11.3 | Patrones exactos (cuándo *r* es múltiple, *gu/gü*, *qu*); convención ortográfica separada de realización regional; nada presentado como regla absoluta | Se corrigió la regla de *r* múltiple para incluir *l, s* (*alrededor, Israel*) |
+| 7, 11.6 | Palabras ilustradoras frecuentes que vuelven con significado | Se añadió la tabla «Dónde vuelve» |
+| 8, 11.2 | *mucho gusto*, *hola*, *¿mande?*, letreros y nombres mexicanos | — |
+| 9 | Distingue práctica (OM, LV) y evidencia (DI, TS) | — |
+| 10 | *jitomate*, *carro*, *jugo*, *tlapalería*, *x* mexicana marcados [V] | — |
+| 11.1 | Grafema/fonema accesible | — |
+| 11.4 | Comparaciones con el inglés útiles (aspiración, *v*, *l* oscura) y prescindibles | — |
+| 11.5 | O1–O2; producción como práctica | — |
+| 11.7 | Un concepto principal por lección; L08 agrupa tres patrones relacionados | L08 dividida en tres bloques internos con comprobación entre ellos; si las pruebas con usuarios muestran sobrecarga, se separa en dos lecciones [P] |
+| 11.8 | Palabras nuevas y pseudopalabras en dictado | — |
+| 11.9 | Preparación; contribuye a «Control fonológico» y «Control ortográfico» A1 | — |
+
+---
