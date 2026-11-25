@@ -119,6 +119,7 @@ Newest last. Keep adding to this.
 | 2026-11-25 | What happens to PR #12 (supersedes "merge once done") | **FQ1 (a): close PR #12 without merging; keep this branch as reference for roadmap item 12** (lesson player + Pre-A1). It conflicted with 10 approved decisions. PR #12 closed; branch kept, not deleted. |
 | 2026-11-25 | Tarjeta 05 (Pre-A1 and A1 master curriculum): "Unit 1 and 2 should be done but can you work on this and check" | Units 1–2 checked (5 fixes). Units 3–15, sections 6–16 and the 29-point quality check written: 169 lessons in 4 courses. Documentation only. PR #18, waiting for the owner's approval; Tarjeta 04 §2–3 stay in force until then. |
 | 2026-11-25 | Where to put the Tarjeta 05 work | Owner chose: copy the prototype to `claude/pr12-lesson-prototype-reference`, reset `claude/jolly-hypatia-6ze9v8` to `main`, add the curriculum, open a PR. |
+| 2026-11-25 | PR #18 deploy preview fails: `migration "20261124160000_mastery_evidence" has been modified after being applied` | Cause: the reused branch's preview database still records PR #12's `20261124160000_create_lesson_attempts`. Production is unaffected. **Owner chose option 1: leave the preview red and merge when approved.** Never "revert" `mastery_evidence` to fix a preview: it is applied in production. Lesson: never reuse a branch name whose previews ran migrations. |
 
 ## 4. Open questions (ask; don't guess)
 
