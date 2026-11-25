@@ -3,7 +3,8 @@
 > **Status, 25 Nov 2026: this branch is a closed reference, not the product.**
 > The owner approved Tarjeta 04.5 decision **FQ1** ("close PR #12 and keep the
 > branch as reference for item 12"). This map describes the Tarjeta 03
-> prototype on branch `claude/jolly-hypatia-6ze9v8`. It is frozen at the
+> prototype, kept on branch `claude/pr12-lesson-prototype-reference` (moved
+> there on 25 Nov so `claude/jolly-hypatia-6ze9v8` could carry Tarjeta 05). It is frozen at the
 > 24 Nov state of `main` and does **not** include later `main` work (PR #11,
 > #13, #14, #15). For the product's current direction, read `main`:
 > `docs/README.md`, `docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md` (Tarjeta
@@ -116,6 +117,8 @@ Newest last. Keep adding to this.
 | 2026-11-24 | Header on small phones | With three menu items, the wordmark is hidden below 460px. The logo icon stays and is labelled "Sobremesa, inicio". |
 | 2026-11-25 | Tarjeta 03 methodology, Tarjeta 04 curriculum, Tarjeta 04.5 foundation blueprint (written in other sessions, merged to `main` as PRs #13, #14, #15) | Approved by the owner: Tarjeta 03 with M1, M2, M3, M6; Tarjeta 04 with CU1–CU5; Tarjeta 04.5 with FQ0–FQ11 and design direction FD1 (practice-first, not flashcards; the current look may change freely). PR #11 was also merged. |
 | 2026-11-25 | What happens to PR #12 (supersedes "merge once done") | **FQ1 (a): close PR #12 without merging; keep this branch as reference for roadmap item 12** (lesson player + Pre-A1). It conflicted with 10 approved decisions. PR #12 closed; branch kept, not deleted. |
+| 2026-11-25 | Tarjeta 05 (Pre-A1 and A1 master curriculum): "Unit 1 and 2 should be done but can you work on this and check" | Units 1–2 checked (5 fixes). Units 3–15, sections 6–16 and the 29-point quality check written: 169 lessons in 4 courses. Documentation only. PR #18, waiting for the owner's approval; Tarjeta 04 §2–3 stay in force until then. |
+| 2026-11-25 | Where to put the Tarjeta 05 work | Owner chose: copy the prototype to `claude/pr12-lesson-prototype-reference`, reset `claude/jolly-hypatia-6ze9v8` to `main`, add the curriculum, open a PR. |
 
 ## 4. Open questions (ask; don't guess)
 
