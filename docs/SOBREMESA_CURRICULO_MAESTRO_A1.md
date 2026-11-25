@@ -2,7 +2,7 @@
 
 **Tarjeta 05 · Documento de Nivel 3 (currículo detallado)**
 **Fecha:** 25 de noviembre de 2026
-**Estado:** en redacción, unidad por unidad. Pendiente de aprobación de Addie. Solo documentación: no cambia código, base de datos, arquitectura, pantallas ni identidad visual.
+**Estado: DOCUMENTO PARCIAL. No está completo.** Contiene las secciones 0–1 y las Unidades 1–2. Las Unidades 3–15, las secciones transversales 6–16 y el control de calidad de la Tarjeta 05 §12 **no están escritos todavía**: Addie pausó el trabajo después de la Unidad 2 (25/11/2026) y pidió integrar esta parte. Las entradas del contenido marcadas «pendiente» no existen aún, y las referencias a esas secciones desde las secciones 0–2 apuntan a contenido futuro. **Mientras el documento sea parcial, las secciones 2 y 3 de la Tarjeta 04 siguen vigentes** para todo lo que aquí no está escrito; la sustitución descrita en C1 solo ocurrirá cuando el documento esté completo y aprobado. Solo documentación: no cambia código, base de datos, arquitectura, pantallas ni identidad visual.
 **Documentos superiores:** Tarjeta 00 (`docs/TARJETA_00.md`), Master Product Blueprint (`docs/MASTER_PRODUCT_BLUEPRINT.md`), Tarjeta 02 (`docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md`), Tarjeta 03 (`docs/SOBREMESA_METODOLOGIA_DE_APRENDIZAJE.md`), Tarjeta 04 (`docs/SOBREMESA_MAPA_CURRICULAR.md` y `docs/SOBREMESA_DEPENDENCIAS_CURRICULARES.md`), Tarjeta 04.5 (`docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md`).
 
 ## Cómo leer este documento
@@ -29,33 +29,33 @@ No contiene pantallas, guiones definitivos de audio, juegos ni conversaciones de
 - [2. Etapa 1 · Curso PA.1 — Sonidos y escritura (Pre-A1)](#2-etapa-1--curso-pa1--sonidos-y-escritura-pre-a1)
   - [Unidad 1 — Alfabeto y escritura en español](#unidad-1--alfabeto-y-escritura-en-español)
   - [Unidad 2 — Vocales y sonidos de las consonantes](#unidad-2--vocales-y-sonidos-de-las-consonantes)
-  - [Unidad 3 — Pronunciación y reconocimiento auditivo](#unidad-3--pronunciación-y-reconocimiento-auditivo)
-  - [Unidad 4 — Sílabas, acentuación y tildes](#unidad-4--sílabas-acentuación-y-tildes)
-  - [Unidad 5 — Lectura y escritura de palabras sencillas](#unidad-5--lectura-y-escritura-de-palabras-sencillas)
-- [3. Etapa 2 · Curso PA.2 — Cómo se construye el lenguaje (Pre-A1)](#3-etapa-2--curso-pa2--cómo-se-construye-el-lenguaje-pre-a1)
-  - [Unidad 6 — Vocabulario cotidiano fundamental](#unidad-6--vocabulario-cotidiano-fundamental)
-  - [Unidad 7 — Categorías y estructura de las palabras](#unidad-7--categorías-y-estructura-de-las-palabras)
-  - [Unidad 8 — Artículos, sustantivos, género y número](#unidad-8--artículos-sustantivos-género-y-número)
-  - [Unidad 9 — Adjetivos y concordancia](#unidad-9--adjetivos-y-concordancia)
-- [4. Etapa 3 · Curso A1.1 — Construir oraciones (A1, transición)](#4-etapa-3--curso-a11--construir-oraciones-a1-transición)
-  - [Unidad 10 — Verbos, infinitivos y pronombres básicos](#unidad-10--verbos-infinitivos-y-pronombres-básicos)
-  - [Unidad 11 — Patrones gramaticales fundamentales](#unidad-11--patrones-gramaticales-fundamentales)
-  - [Unidad 12 — Construcción guiada de frases y oraciones](#unidad-12--construcción-guiada-de-frases-y-oraciones)
-- [5. Etapa 4 · Curso A1.2 — El español en la vida diaria (A1)](#5-etapa-4--curso-a12--el-español-en-la-vida-diaria-a1)
-  - [Unidad 13 — Comprensión auditiva y lectura cotidiana](#unidad-13--comprensión-auditiva-y-lectura-cotidiana)
-  - [Unidad 14 — Expresión oral y escrita básica](#unidad-14--expresión-oral-y-escrita-básica)
-  - [Unidad 15 — Español mexicano cotidiano y contexto cultural](#unidad-15--español-mexicano-cotidiano-y-contexto-cultural)
-- [6. Progresión pedagógica](#6-progresión-pedagógica)
-- [7. Progresión gramatical](#7-progresión-gramatical)
-- [8. Pronunciación y lectoescritura a lo largo del curso](#8-pronunciación-y-lectoescritura-a-lo-largo-del-curso)
-- [9. Vocabulario: adquisición, recuperación y retención](#9-vocabulario-adquisición-recuperación-y-retención)
-- [10. Comunicación y progresión oral](#10-comunicación-y-progresión-oral)
-- [11. Evaluación y dominio](#11-evaluación-y-dominio)
-- [12. Español mexicano y validación lingüística](#12-español-mexicano-y-validación-lingüística)
-- [13. Alineación con el MCER](#13-alineación-con-el-mcer)
-- [14. Correspondencia con la Tarjeta 04](#14-correspondencia-con-la-tarjeta-04)
-- [15. Control de calidad](#15-control-de-calidad)
-- [16. Revisión especializada, decisiones pendientes y limitaciones](#16-revisión-especializada-decisiones-pendientes-y-limitaciones)
+  - [Unidad 3 — Pronunciación y reconocimiento auditivo](#unidad-3--pronunciación-y-reconocimiento-auditivo) — *pendiente*
+  - [Unidad 4 — Sílabas, acentuación y tildes](#unidad-4--sílabas-acentuación-y-tildes) — *pendiente*
+  - [Unidad 5 — Lectura y escritura de palabras sencillas](#unidad-5--lectura-y-escritura-de-palabras-sencillas) — *pendiente*
+- [3. Etapa 2 · Curso PA.2 — Cómo se construye el lenguaje (Pre-A1)](#3-etapa-2--curso-pa2--cómo-se-construye-el-lenguaje-pre-a1) — *pendiente*
+  - [Unidad 6 — Vocabulario cotidiano fundamental](#unidad-6--vocabulario-cotidiano-fundamental) — *pendiente*
+  - [Unidad 7 — Categorías y estructura de las palabras](#unidad-7--categorías-y-estructura-de-las-palabras) — *pendiente*
+  - [Unidad 8 — Artículos, sustantivos, género y número](#unidad-8--artículos-sustantivos-género-y-número) — *pendiente*
+  - [Unidad 9 — Adjetivos y concordancia](#unidad-9--adjetivos-y-concordancia) — *pendiente*
+- [4. Etapa 3 · Curso A1.1 — Construir oraciones (A1, transición)](#4-etapa-3--curso-a11--construir-oraciones-a1-transición) — *pendiente*
+  - [Unidad 10 — Verbos, infinitivos y pronombres básicos](#unidad-10--verbos-infinitivos-y-pronombres-básicos) — *pendiente*
+  - [Unidad 11 — Patrones gramaticales fundamentales](#unidad-11--patrones-gramaticales-fundamentales) — *pendiente*
+  - [Unidad 12 — Construcción guiada de frases y oraciones](#unidad-12--construcción-guiada-de-frases-y-oraciones) — *pendiente*
+- [5. Etapa 4 · Curso A1.2 — El español en la vida diaria (A1)](#5-etapa-4--curso-a12--el-español-en-la-vida-diaria-a1) — *pendiente*
+  - [Unidad 13 — Comprensión auditiva y lectura cotidiana](#unidad-13--comprensión-auditiva-y-lectura-cotidiana) — *pendiente*
+  - [Unidad 14 — Expresión oral y escrita básica](#unidad-14--expresión-oral-y-escrita-básica) — *pendiente*
+  - [Unidad 15 — Español mexicano cotidiano y contexto cultural](#unidad-15--español-mexicano-cotidiano-y-contexto-cultural) — *pendiente*
+- [6. Progresión pedagógica](#6-progresión-pedagógica) — *pendiente*
+- [7. Progresión gramatical](#7-progresión-gramatical) — *pendiente*
+- [8. Pronunciación y lectoescritura a lo largo del curso](#8-pronunciación-y-lectoescritura-a-lo-largo-del-curso) — *pendiente*
+- [9. Vocabulario: adquisición, recuperación y retención](#9-vocabulario-adquisición-recuperación-y-retención) — *pendiente*
+- [10. Comunicación y progresión oral](#10-comunicación-y-progresión-oral) — *pendiente*
+- [11. Evaluación y dominio](#11-evaluación-y-dominio) — *pendiente*
+- [12. Español mexicano y validación lingüística](#12-español-mexicano-y-validación-lingüística) — *pendiente*
+- [13. Alineación con el MCER](#13-alineación-con-el-mcer) — *pendiente*
+- [14. Correspondencia con la Tarjeta 04](#14-correspondencia-con-la-tarjeta-04) — *pendiente*
+- [15. Control de calidad](#15-control-de-calidad) — *pendiente*
+- [16. Revisión especializada, decisiones pendientes y limitaciones](#16-revisión-especializada-decisiones-pendientes-y-limitaciones) — *pendiente*
 
 ---
 
