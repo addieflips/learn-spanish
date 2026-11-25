@@ -12,14 +12,14 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 | Sentidos (conceptos) | 6672 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
 | Formas (género, artículo, plural, verbo) | 2637 |
-| Ejemplos | 6681 |
+| Ejemplos | 8017 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
-| Colocaciones | 10 |
+| Colocaciones | 354 |
 | Grupos pedagógicos | 10 |
 | Enlaces con lecciones de la Tarjeta 05 | 1527 |
 | Errores | 0 |
-| Avisos | 267 |
+| Avisos | 175 |
 
 ## 2. Cobertura de los campos
 
@@ -29,11 +29,11 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 |---|---|---|
 | Nivel MCER asignado (desde el currículo) | 676 | 10 % |
 | Categoría | 6603 | 99 % |
-| Definición en español | 8 | 0 % |
+| Definición en español | 676 | 10 % |
 | IPA | 2 | 0 % |
 | Sílaba tónica | 3627 | 55 % |
-| Dos ejemplos o más | 7 | 0 % |
-| Colocaciones | 6 | 0 % |
+| Dos ejemplos o más | 675 | 10 % |
+| Colocaciones | 243 | 4 % |
 | Situación | 96 | 1 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
@@ -113,7 +113,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 168 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 76 |
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
@@ -122,69 +122,69 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
 
-### El ejemplo no muestra la palabra (168)
+### El ejemplo no muestra la palabra (76)
 
-- `colores-rojo` «rojo» no aparece en «¿Me pasas la salsa roja?»
-- `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
-- `animales-pez` «pez» no aparece en «Hay peces de colores en el arrecife.»
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
 - `ciudad-supermercado` «supermercado» no aparece en «Paso al súper por leche.»
-- `verbos-accion-soltar` «soltar» no aparece en «¡No sueltes la mano de tu hermanito!»
-- `verbos-accion-apretar` «apretar» no aparece en «Aprieta el botón verde para abrir.»
+- `verbos-accion-usar` «usar» no aparece en «¿Usas lentes para leer?»
 - `naturaleza-volcan` «volcán» no aparece en «Desde Puebla se ve el Popocatépetl.»
 - `basico-verbos-comunes-1-haber` «haber» no aparece en «Hemos comido tacos en ese puesto muchas veces.»
-- `basico-verbos-comunes-1-acostarse` «acostarse» no aparece en «Los niños se acuestan temprano entre semana.»
-- `basico-verbos-comunes-1-vestirse` «vestirse» no aparece en «Vístete rápido, que ya vamos tarde.»
-- `basico-verbos-comunes-1-sentarse` «sentarse» no aparece en «Siéntese, por favor, el doctor ya la va a atender.»
-- `basico-verbos-comunes-1-jugar` «jugar» no aparece en «Los niños juegan futbol en la calle todas las tardes.»
 - `basico-verbos-comunes-1-morir` «morir» no aparece en «Mi abuelo murió hace dos años, en diciembre.»
-- `basico-verbos-comunes-1-sonreir` «sonreír» no aparece en «La enfermera sonrió para tranquilizar al niño.»
-- `basico-verbos-comunes-1-volver` «volver» no aparece en «Vuelvo en diez minutos, voy por el pan.»
 - `basico-verbos-comunes-1-seguir` «seguir» no aparece en «Siga derecho dos cuadras y ahí está la farmacia.»
-- `basico-verbos-comunes-1-empezar` «empezar» no aparece en «La clase empieza a las ocho en punto.»
-- `basico-verbos-comunes-2-costar` «costar» no aparece en «¿Cuánto cuesta el kilo de tortillas?»
-- `basico-verbos-comunes-2-recordar` «recordar» no aparece en «¿Recuerdas el nombre del mesero de ayer?»
-- `basico-verbos-comunes-2-acordarse` «acordarse» no aparece en «No me acuerdo dónde dejé el boleto.»
-- `basico-verbos-comunes-2-sentir` «sentir» no aparece en «Siento un dolor aquí, en el lado derecho.»
-- `basico-verbos-comunes-2-sentirse` «sentirse» no aparece en «¿Cómo te sientes hoy? ¿Ya se te quitó la fiebre?»
 - `basico-verbos-comunes-2-amar` «amar» no aparece en «Amo a mi familia más que a nada en el mundo.»
-- `basico-verbos-comunes-2-contar` «contar» no aparece en «Cuéntame cómo te fue en la entrevista.»
-- `basico-verbos-comunes-3-cerrar` «cerrar» no aparece en «Cierra bien la puerta cuando salgas, por favor.»
-- `basico-verbos-comunes-3-despertar` «despertar» no aparece en «Me despierto a las seis para ir al trabajo.»
-- `basico-verbos-comunes-3-despedirse` «despedirse» no aparece en «Ya me despido, mañana tengo que madrugar.»
 - `basico-verbos-comunes-3-agradecer` «agradecer» no aparece en «Le agradezco mucho su paciencia, señora.»
-- `basico-adjetivos-1-frio` «frío» no aparece en «La sopa ya está fría, ¿la calentamos?»
-- `basico-adjetivos-2-caro` «caro» no aparece en «Las fresas están muy caras en esta temporada.»
-- `basico-adjetivos-2-seco` «seco» no aparece en «La ropa ya está seca, hay que doblarla.»
-- `basico-sentimientos-tener-miedo` «tener miedo» no aparece en «Mi hijo tiene miedo de dormir con la luz apagada.»
-- `basico-sentimientos-tener-ganas-de` «tener ganas de» no aparece en «¿Tienes ganas de ir al cine esta noche?»
-- `basico-sentimientos-tener-sed` «tener sed» no aparece en «Los albañiles tienen sed; llévales agua fresca, por favor.»
-- `basico-sentimientos-tener-sueno` «tener sueño» no aparece en «La niña ya tiene sueño; vamos a acostarla.»
-- `basico-sentimientos-tener-razon` «tener razón» no aparece en «Tienes razón, la tienda cierra a las ocho.»
-- `verbos-ser` «ser» no aparece en «Soy profesora de música.»
+- `basico-salud-911` «911» no aparece en «Hubo un choque en la esquina, llama al 911.»
 - `verbos-ir` «ir» no aparece en «Voy a llamarte esta noche.»
-- `verbos-querer` «querer» no aparece en «Quiero aprender más rápido.»
-- `verbos-poder` «poder» no aparece en «¿Puedes repetirlo más despacio?»
-- `verbos-saber` «saber» no aparece en «No sé cómo se dice eso.»
-- `verbos-decir` «decir» no aparece en «¿Cómo se dice "spoon" en español?»
-- `verbos-venir` «venir» no aparece en «¿Vienes con nosotros?»
-- `verbos-ver` «ver» no aparece en «Nos vemos el jueves.»
-- `verbos-dar` «dar» no aparece en «Me da igual, elige tú.»
-- `verbos-conocer` «conocer» no aparece en «No conozco Guanajuato, ¿vale la pena?»
-- `verbos-pensar` «pensar» no aparece en «Pienso que va a llover.»
-- `verbos-oir` «oír» no aparece en «No te oigo bien, hay mucho ruido.»
-- `verbos-dormir` «dormir» no aparece en «Duermo mejor con la ventana abierta.»
-- `verbos-almorzar` «almorzar» no aparece en «Los sábados almuerzo chilaquiles.»
-- `verbos-comenzar` «comenzar» no aparece en «Comienzo un trabajo nuevo el lunes.»
-- `verbos-perder` «perder» no aparece en «Siempre pierdo los lentes.»
-- `verbos-mentir` «mentir» no aparece en «No te miento, la vi ayer.»
-- `verbos-servir` «servir» no aparece en «Yo sirvo el café, tú siéntate.»
-- `verbos-mover` «mover» no aparece en «¿Me ayudas? No muevo este sillón yo sola.»
-- `verbos-volar` «volar» no aparece en «Vuelo a Mérida el viernes.»
-- `verbos-reir` «reír» no aparece en «Siempre me río con tus historias.»
-- `verbos-encontrar` «encontrar» no aparece en «No encuentro mi celular.»
+- `verbos-caer` «caer» no aparece en «Tu amiga me cae muy bien.»
 - `verbos-tener-que` «tener que» no aparece en «Tengo que irme, mañana entro temprano.»
-- … y 108 más.
+- `verbos-mas-adquirir` «adquirir» no aparece en «La empresa adquiere equipo nuevo cada año.»
+- `verbos-mas-dirigir` «dirigir» no aparece en «Dirijo un equipo de seis personas.»
+- `verbos-mas-distinguir` «distinguir» no aparece en «No distingo entre los dos gemelos.»
+- `medio-mas-verbos-1-contar-con` «contar con» no aparece en «Cuenta conmigo para la mudanza del sábado.»
+- `medio-mas-verbos-1-darse-cuenta` «darse cuenta» no aparece en «Me di cuenta de que olvidé mi cartera en casa.»
+- `medio-mas-verbos-1-mantener` «mantener» no aparece en «Mi papá mantuvo a toda la familia con su taller.»
+- `medio-mas-verbos-2-obtener` «obtener» no aparece en «Obtuvo su licencia de manejo la semana pasada.»
+- `medio-mas-verbos-2-oler` «oler» no aparece en «Huele a pan recién hecho en toda la casa.»
+- `medio-mas-verbos-2-prestar-atencion` «prestar atención» no aparece en «Presta atención a las instrucciones del médico.»
+- `medio-mas-verbos-2-detener` «detener» no aparece en «La policía detuvo al conductor por ir a exceso de velocidad.»
+- `medio-mas-verbos-2-equivocarse` «equivocarse» no aparece en «Perdón, creo que me equivoqué de número.»
+- `medio-mas-verbos-3-hacer-caso` «hacer caso» no aparece en «No le hagas caso a tu primo, solo está bromeando.»
+- `medio-mas-verbos-3-huir` «huir» no aparece en «El ladrón huyó corriendo cuando escuchó la sirena de la patrulla.»
+- `medio-mas-verbos-3-reconocer` «reconocer» no aparece en «Casi no te reconozco con el pelo tan corto.»
+- `medio-mas-verbos-3-tropezar` «tropezar» no aparece en «Me tropecé en la banqueta y se me cayeron las bolsas del mandado.»
+- `medio-expresiones-con-tener-hacer-y-dar-tener-exito` «tener éxito» no aparece en «Su taquería tuvo mucho éxito desde el primer mes.»
+- `medio-expresiones-con-tener-hacer-y-dar-hacer-cola` «hacer cola» no aparece en «Hicimos cola dos horas para entrar al concierto.»
+- `medio-expresiones-con-tener-hacer-y-dar-echarle-ganas` «echarle ganas» no aparece en «Échale ganas al examen, tú puedes.»
+- `medio-expresiones-con-tener-hacer-y-dar-hacer-las-paces` «hacer las paces» no aparece en «Después de dos semanas sin hablarse, hicieron las paces.»
+- `medio-expresiones-con-tener-hacer-y-dar-dar-a-luz` «dar a luz» no aparece en «Mi cuñada dio a luz a una niña anoche.»
+- `medio-expresiones-con-tener-hacer-y-dar-darse-prisa` «darse prisa» no aparece en «Date prisa, que el camión pasa en cinco minutos.»
+- `medio-falsos-amigos-introducir` «introducir» no aparece en «Introduzca su tarjeta y espere las instrucciones.»
+- `medio-verbos-de-la-vida-diaria-mandar-un-mensaje` «mandar un mensaje» no aparece en «Mándame un mensaje cuando llegues a tu casa.»
+- `medio-verbos-de-la-vida-diaria-contestar-el-telefono` «contestar el teléfono» no aparece en «Nadie contestó el teléfono en la clínica esta mañana.»
+- `local-palabras-casuales-hacer-el-oso` «hacer el oso» no aparece en «Hice el oso: le dije «mamá» a la maestra.»
+- `extra-verbos-1-bostezar` «bostezar» no aparece en «Bostecé toda la junta porque dormí mal.»
+- `extra-verbos-2-componer` «componer» no aparece en «¿Ya te compusieron la lavadora o sigue descompuesta?»
+- `extra-verbos-2-desconocer` «desconocer» no aparece en «Desconozco el motivo de la cancelación, señora.»
+- `extra-verbos-3-permanecer` «permanecer» no aparece en «Permanezca en la línea, un asesor le atenderá.»
+- `extra-verbos-3-perseguir` «perseguir» no aparece en «El perro persiguió al gato por toda la casa.»
+- `extra-verbos-4-rascar` «rascar» no aparece en «No te rasques la picadura, se te va a infectar.»
+- `extra-verbos-4-utilizar` «utilizar» no aparece en «No utilice el elevador en caso de incendio.»
+- `avanzado-modismos-estar-en-las-nubes` «estar en las nubes» no aparece en «Perdón, no te escuché; estaba en las nubes.»
+- `avanzado-modismos-ponerse-las-pilas` «ponerse las pilas» no aparece en «Si quieres pasar el examen, tienes que ponerte las pilas.»
+- `avanzado-modismos-echar-la-mano` «echar la mano» no aparece en «¿Me echas la mano con las bolsas del mercado?»
+- `avanzado-modismos-dar-el-avion` «dar el avión» no aparece en «Le pedí ayuda a mi hermano y nomás me dio el avión.»
+- `avanzado-modismos-hacerse-bolas` «hacerse bolas» no aparece en «Me hice bolas con las fechas y llegué un día antes.»
+- `avanzado-modismos-hacerse-el-tonto` «hacerse el tonto» no aparece en «No te hagas el tonto, tú rompiste el vaso.»
+- `avanzado-modismos-tomar-el-pelo` «tomar el pelo» no aparece en «¿En serio ganaste la rifa o me estás tomando el pelo?»
+- `avanzado-modismos-costar-un-ojo-de-la-cara` «costar un ojo de la cara» no aparece en «Las colegiaturas de esa escuela cuestan un ojo de la cara.»
+- `avanzado-modismos-estar-hasta-el-gorro` «estar hasta el gorro» no aparece en «Ya estoy hasta el gorro del tráfico de esta ciudad.»
+- `avanzado-modismos-meter-la-pata` «meter la pata» no aparece en «Metí la pata y le conté a Ana de su fiesta sorpresa.»
+- `avanzado-modismos-no-tener-pelos-en-la-lengua` «no tener pelos en la lengua» no aparece en «Mi abuela no tiene pelos en la lengua; dice lo que piensa.»
+- `avanzado-modismos-ser-pan-comido` «ser pan comido» no aparece en «El examen de manejo fue pan comido.»
+- `avanzado-modismos-llover-sobre-mojado` «llover sobre mojado» no aparece en «Perdí el trabajo y luego se enfermó mi mamá: llueve sobre mojado.»
+- `avanzado-modismos-dar-en-el-clavo` «dar en el clavo» no aparece en «Diste en el clavo con el regalo; le encantó.»
+- `avanzado-modismos-estar-como-pez-en-el-agua` «estar como pez en el agua» no aparece en «En la cocina mi papá está como pez en el agua.»
+- … y 16 más.
 
 ### Sentido sin categoría (50)
 

@@ -24,6 +24,7 @@ import { ENRICHED, COURSE_LINK_OVERRIDES } from "./enriched";
 import { SITUATIONS } from "./groups";
 import { NEW_ENTRIES_SOURCE } from "./data/new-entries";
 import { SKIP_REASONS, TERM_LINKS, TERM_SKIPS } from "./data/curriculum-decisions";
+import { LEVEL_ENRICHMENT } from "./data/level-enrichment";
 import curriculumTerms from "./data/curriculum-terms.json";
 import {
   CEFR_LEVELS,
@@ -245,6 +246,30 @@ export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
     if (term in TERM_LINKS) add("valor-invalido", `«${term}» está a la vez enlazado y omitido`);
   }
 
+  // Pre-A1/A1 enrichment (data/level-enrichment.ts) -------------------------
+  // Checked for drafts too, so problems show up before review.
+  for (const [id, item] of Object.entries(LEVEL_ENRICHMENT)) {
+    const m = c.meaningsById.get(id);
+    if (!m) {
+      add("referencia-rota", `Enriquecimiento para ${id}, que no existe`);
+      continue;
+    }
+    if (!STATUS.has(item.status)) add("valor-invalido", `Estado «${item.status}» en el enriquecimiento`, id);
+    if (PUBLISHABLE_STATUSES.includes(item.status) && !item.review?.by) add("publicacion", "Enriquecimiento publicado sin revisión registrada", id);
+    const words = item.definitionEs.split(/\s+/).length;
+    if (words > 16) add("definicion-compleja", `${words} palabras en la definición nueva`, id);
+    if (fold(item.definitionEs).includes(fold(withoutArticle(m.es))) && withoutArticle(m.es).length > 3) {
+      add("definicion-compleja", `La definición usa la palabra que define: «${item.definitionEs}»`, id);
+    }
+    for (const ex of item.examples) {
+      if (!PUBLISHABLE_STATUSES.includes(item.status) && m.pos !== "frase" && !showsWord(m, ex.es)) {
+        add("ejemplo-sin-palabra", `«${withoutArticle(m.es)}» no aparece en «${ex.es}» (borrador)`, id);
+      }
+      if (!/[.!?…»]$/.test(ex.es.trim())) add("signos", `Ejemplo sin puntuación final: «${ex.es}»`, id);
+      if (count(ex.es, "¿") !== count(ex.es, "?") || count(ex.es, "¡") !== count(ex.es, "!")) add("signos", `¿? o ¡! sin pareja: «${ex.es}»`, id);
+    }
+  }
+
   // Aliases -----------------------------------------------------------------
   for (const [from, to] of c.aliases) {
     if (!c.meaningsById.has(from)) add("referencia-rota", `Alias desde un sentido que no existe: ${from}`);
@@ -349,19 +374,69 @@ function count(text: string, ch: string): number {
  */
 function showsWord(m: VocabularyMeaning, example: string): boolean {
   const ex = fold(example);
+  const exWords = new Set(ex.split(/[^a-zñü]+/).filter(Boolean));
   const parts = m.es.split(/\s*\/\s*/).map((p) => fold(withoutArticle(p)));
   return parts.some((part) => {
     const words = part.split(" ").filter((w) => w.length > 2);
     if (!words.length) return ex.includes(part);
-    return words.every((w) => ex.includes(stem(w, m.pos)));
+    return words.every((w) =>
+      stems(w, m.pos).some(({ text, whole }) =>
+        // Short noun and adjective stems match the stem plus a short ending
+        // (mal → mala, malos; never maleta); irregular forms (es, va) match whole words.
+        whole
+          ? exWords.has(text)
+          : text.length <= 3 && m.pos !== "verbo"
+            ? [...exWords].some((x) => x.startsWith(text) && x.length <= text.length + 2)
+            : ex.includes(text),
+      ),
+    );
   });
 }
 
-function stem(word: string, pos: VocabularyMeaning["pos"]): string {
-  let s = word;
-  if (pos === "verbo") s = s.replace(/(ar|er|ir)(se)?$/, "");
-  else if (s.length > 4) s = s.replace(/(es|s|a|o|e)$/, "");
-  return s.length >= 3 ? s : word.slice(0, 3);
+/** Present-tense forms of common irregular verbs (folded), so «soy» shows «ser». */
+const IRREGULAR: Record<string, string[]> = {
+  ser: ["soy", "eres", "es", "somos", "son", "sea"],
+  ir: ["voy", "vas", "va", "vamos", "van", "vaya"],
+  ver: ["veo", "ves", "ve", "vemos", "ven"],
+  dar: ["doy", "das", "da", "damos", "dan", "de"],
+  estar: ["estoy", "esta", "estan"],
+  haber: ["hay", "ha", "han"],
+  saber: ["se", "sabe"],
+  tener: ["tengo", "tien"],
+  venir: ["vengo", "vien"],
+  decir: ["digo", "dic", "dig"],
+  hacer: ["hago", "hac"],
+  poner: ["pongo", "pon"],
+  salir: ["salgo", "sal"],
+  traer: ["traigo", "trae"],
+  oir: ["oigo", "oy"],
+  conocer: ["conozco"],
+  leer: ["leo", "lee", "lees", "leemos", "leen"],
+  creer: ["creo", "cree", "crees", "creemos", "creen"],
+  reir: ["rio", "rie", "ries", "reimos", "rien"],
+};
+
+/** Stems that count as the word: gender, number and, for verbs, stem changes and irregular forms. */
+function stems(word: string, pos: VocabularyMeaning["pos"]): { text: string; whole: boolean }[] {
+  const out: { text: string; whole: boolean }[] = [];
+  if (pos === "verbo") {
+    const inf = word.endsWith("se") ? word.slice(0, -2) : word;
+    let s = inf.replace(/(ar|er|ir)$/, "");
+    if (s.length < 3) s = inf; // ser, ir, ver, dar: the infinitive itself
+    out.push({ text: s, whole: false });
+    // e → ie / i, o → ue, u → ue in the last vowel of the stem (prefiero, pido, duermo, juego).
+    const last = Math.max(s.lastIndexOf("e"), s.lastIndexOf("o"), s.lastIndexOf("u"));
+    if (last >= 0 && s !== inf) {
+      for (const c of s[last] === "e" ? ["ie", "i"] : ["ue"]) out.push({ text: s.slice(0, last) + c + s.slice(last + 1), whole: false });
+    }
+    for (const form of IRREGULAR[inf] ?? []) out.push({ text: form, whole: form.length <= 3 });
+  } else {
+    let s = word;
+    if (s.length > 3) s = s.replace(/(os|as|es|o|a|e|s)$/, "");
+    out.push({ text: s.length >= 3 ? s : word.slice(0, 3), whole: false });
+    if (word.endsWith("z")) out.push({ text: word.slice(0, -1) + "c", whole: false }); // pez → peces
+  }
+  return out;
 }
 
 /** Whether two English glosses share a content word (a cheap sameness test for duplicates). */

@@ -10,6 +10,7 @@
 import { DECKS, type Card, type Deck } from "../decks";
 import { DECK_CATEGORIES, CARD_CATEGORY_OVERRIDES, withParents } from "./categories";
 import { ENRICHED, ENTRY_ID_OVERRIDES, ALIASES, RELATIONS, COLLOCATIONS, COURSE_LINK_OVERRIDES } from "./enriched";
+import { LEVEL_ENRICHMENT } from "./data/level-enrichment";
 import { GROUPS } from "./groups";
 import { NEW_ENTRIES, NEW_ENTRIES_SOURCE, type NewEntry } from "./data/new-entries";
 import { TERM_LINKS, TERM_SKIPS, type SkipReason } from "./data/curriculum-decisions";
@@ -408,6 +409,7 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
   const variants: VocabularyRegionalVariant[] = [];
   const deckLevel = new Map<string, number>();
   const entryTypes = new Map<string, EntryType>();
+  const extraCollocations: VocabularyCollocation[] = [];
 
   for (const deck of decks) {
     if (deck.lesson) continue; // grammar drills are grammar concepts, not vocabulary
@@ -473,6 +475,18 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
       examples.push({ id: `${card.id}#1`, meaningId: card.id, es: card.example.es, en: card.example.en });
       for (const [i, ex] of (enriched?.examples ?? []).entries()) {
         examples.push({ id: `${card.id}#${i + 2}`, meaningId: card.id, ...ex });
+      }
+      // Reviewed Pre-A1/A1 enrichment; drafts never reach the catalogue.
+      const level = LEVEL_ENRICHMENT[card.id];
+      if (level && PUBLISHABLE_STATUSES.includes(level.status)) {
+        if (!meaning.definitionEs) meaning.definitionEs = level.definitionEs;
+        const start = 2 + (enriched?.examples?.length ?? 0);
+        for (const [i, ex] of level.examples.entries()) {
+          examples.push({ id: `${card.id}#${start + i}`, meaningId: card.id, ...ex });
+        }
+        for (const [i, col] of (level.collocations ?? []).entries()) {
+          extraCollocations.push({ id: `col-${card.id}-${i + 1}`, meaningId: card.id, ...col });
+        }
       }
 
       for (const form of spain) {
@@ -644,7 +658,7 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
     examples,
     variants,
     relations: RELATIONS,
-    collocations: COLLOCATIONS,
+    collocations: [...COLLOCATIONS, ...extraCollocations],
     courseLinks,
     groups: GROUPS,
     aliases,

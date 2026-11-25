@@ -431,7 +431,7 @@ separate reviewer checked each one against the standard:
 The five entries that reviewer wrote got a third reading. All 119 are
 "revisado" (reviewed), not "aprobado" (approved): specialist validation
 [V] is still pending. The report now shows 0 gaps and 0 drafts. See
-standard §13.6.
+standard §13.9.
 
 ### Tested
 
@@ -444,8 +444,8 @@ standard §13.6.
 
 ### Still to do
 
-- Field coverage: Spanish definitions, IPA, audio and images are near zero.
-  Fill them starting with Pre-A1 and A1, with review.
+- Field coverage beyond Pre-A1/A1: IPA, frequency, images and audio
+  (item 9). Pre-A1 and A1 now have definitions and examples (below).
 - Specialist validation [V] of the 119 new entries (they are reviewed, not
   approved).
 - Screens and in-lesson activities (items 12, 13, 14 and 16).
@@ -493,3 +493,33 @@ is a proposal and documentation only.
   - native recordings from at least four central-Mexico voices plus a
     child's voice, under a written commercial-rights contract.
 - **Decisions for Addie:** AU1 to AU6.
+
+## Pre-A1 and A1 definitions and examples (item 2, November 25, 2026)
+
+Branch `claude/item-2-definiciones`. Details are in the vocabulary standard
+§13.10.
+
+- **What was added:** all 668 Pre-A1/A1 senses that had no definition now
+  have:
+  - a simple Spanish definition (16 words or fewer);
+  - two new examples in different everyday contexts;
+  - frequent collocations where they exist (344 in total).
+
+  The file is `src/lib/vocabulary/data/level-enrichment.ts`. Only reviewed
+  items reach the catalogue; drafts never do.
+- **How it was reviewed:**
+  - four writers drafted the entries;
+  - two separate reviewers checked every entry: 613 passed unchanged, 55
+    were corrected (wrong sense, repeated or stiff examples, imprecise
+    definitions);
+  - a final pass rewrote 8 examples that repeated another card's.
+
+  All 668 are "revisado" (reviewed), not "aprobado" (approved): specialist
+  validation [V] is still pending.
+- **Checks:**
+  - the word-in-example check now understands gender, plural, stem changes
+    and common irregular verbs, so its warnings fell from 168 to 76;
+  - a new test fails if any new example doesn't show its word or repeats
+    another example.
+- **Report:** 0 errors and 175 warnings (was 267).
+
