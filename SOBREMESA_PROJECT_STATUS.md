@@ -280,3 +280,59 @@ request.
 - Tested: `npm test` (43 of 43 passed) and `npm run check:pronunciation` (6,697 guides, 0 problems) on `main` at `4aaaf9c`; the same commit run locally and screenshotted at 390 px and 1280 px. The live site could not be opened from the build environment; Netlify confirms production runs `4aaaf9c`. Browser tests not re-run.
 - Not verified: production database contents; sign-in and merge on the live site.
 - Decided: FQ0–FQ11 as recommended, incl. FQ1 (close PR #12, keep branch as reference) and FQ9 (Release 1 = Foundations + A1). FQ2 done: Blueprint §12.1 navigation text and older status labels updated (25 Nov). FQ1 done: PR #12 closed, branch kept as reference.
+
+---
+
+## Tarjeta 05: Pre-A1 and A1 master curriculum (November 25, 2026)
+
+`docs/SOBREMESA_CURRICULO_MAESTRO_A1.md` is now complete and **waits for
+Addie's approval**. It is documentation only: no code, database, screens or
+design changed.
+
+### What it contains
+
+- 15 units in four courses, 169 lessons, each with the 14 fields that
+  Tarjeta 05 asks for:
+  - PA.1 «Letras y sonidos», Units 1–5, 48 lessons;
+  - PA.2 «Palabras y cómo funcionan», Units 6–9, 41 lessons;
+  - A1.1 «Construir oraciones», Units 10–12, 40 lessons;
+  - A1.2 «La vida diaria en español», Units 13–15, 40 lessons.
+- Cross-cutting sections: progression and the recommended path (§6),
+  grammar (§7), pronunciation and literacy (§8), vocabulary (§9), oral
+  progression (§10), assessment (§11), Mexican Spanish and validation (§12),
+  and CEFR alignment (§13).
+- A lesson-by-lesson match with Tarjeta 04 (§14), the 29-point quality check
+  (§15), and specialist review, pending decisions and limitations (§16).
+
+### How it was checked
+
+- **Accuracy review:** each unit was reviewed by someone other than its
+  writer, split into linguistics and spelling, grammar, and pragmatics and
+  register. The review made 60 corrections in Units 3–15 and 5 in Units 1–2.
+- **Automated checks:**
+  - every lesson has all its fields;
+  - every lesson reference resolves;
+  - the recommended A1.2 path respects every lesson's prerequisites;
+  - no vulgar or excluded expressions;
+  - no real brands used as role-play settings.
+
+### Needs Addie
+
+- Approval of the document. When it is approved, it replaces Tarjeta 04
+  sections 2–3 (C1).
+- Recommendations C05-1 to C05-4 (§0.3) and C05-5 to C05-17 (§16.2):
+  - the interleaved A1.2 path;
+  - new concept codes;
+  - the reading-coverage rule;
+  - the language allowed for comprehension answers;
+  - how grammar terms are shown;
+  - a register filter on the existing decks before they feed A1 review.
+- Before A2: thresholds for the A1 level check, the writing rubric (M3) and
+  the voice-validation timeline (M6).
+
+### Still to do
+
+- Specialist validation of every item marked [V] (§16.1): phonetics,
+  central-Mexican usage and register, assessment thresholds, and a health
+  review of the pharmacy texts.
+- Native audio recordings (D1).
