@@ -357,3 +357,126 @@ These are the principles every future feature, lesson and screen is checked agai
 | E14 | **Adapt how, never what** (Tarjeta 03 P10) | Pace, examples and practice adapt; curriculum order and objectives do not | Tarjeta 00 §11; Tarjeta 03 P10 | Free exploration of any lesson (M2) |
 
 **How these are used.** When a design question comes up, check it against E1–E14 and P1–P8. A principle is a direction, not a ban: if a useful teaching method seems to break one, name the tension and decide case by case (Tarjeta 00 §17: "use professional judgement to settle minor details"). [Approved: Tarjeta 00 §17] Tarjeta 03 §9.2 holds the detailed quality checklist for lessons and materials.
+
+---
+
+## 4. Educational architecture
+
+*Phase 3, Steps 3.1 and 3.4. Architecture only; the curriculum itself is in Tarjeta 04.*
+
+### 4.1 The hierarchy
+
+The approved structure already exists (Blueprint §2.1, Tarjeta 02 §7.2, map §1.1, CU1). This section defines each term Tarjeta 04.5 asks about against it, and adds **no new layer**. [Approved structure; definitions below are a Recommendation where they go beyond the source]
+
+```
+Learning path ── the route a learner follows (main path; professional track)
+ └─ Level ─────── Pre-A1 ("Foundations") · A1 · A2 · B1 · B2 · C1 · C2       ← what the learner can do
+     └─ Course ─── named milestone inside a level, ends in a course check     ← CU1
+         └─ Unit ── real-life theme + language goal, 2–4 can-do objectives,
+            │        normally ends in a scenario and a short unit check
+            └─ Lesson ── 3–10 minutes, one profile, one main objective
+                 └─ Activity ── one interaction of a catalogue type
+                      └─ Item ── one question or prompt inside an activity
+ Concepts (sound, spelling pattern, word sense, phrase, grammar point, function, culture point)
+   are what objectives, lessons and activities point at, and what evidence is recorded against.
+```
+
+| Term (Tarjeta 04.5) | Sobremesa term | Definition | System | Learner sees it as | Source |
+|---|---|---|---|---|---|
+| **Learning path** | Path (*camino*) | An ordered route through levels and courses. There are two: the **main path** and the **professional track** (from B1). The order inside a path comes from prerequisites | 1 Curriculum | *Tu camino* | Blueprint §4.1; CU4 |
+| **Proficiency level** | Level | A band of ability with a public promise of what the learner can do in all four skills (Blueprint §3.1). Pre-A1 is Sobremesa's foundations stage, shown as "Foundations (before A1)" | 1 | Level heading; level per skill in Me | Blueprint §3.1; map §1.2; CU3 |
+| **Course** | Course (*curso*) | A named stretch of a level with one communicative purpose ("Lo que pasó") and a course check. A grouping, not a tab, purchase or gate | 1 | Milestone in *Tu camino* | CU1; map §1.1 |
+| **Unit** | Unit | A real-life theme joined to a language goal, with 2–4 can-do objectives; closes the full cycle exposure → instruction → practice → retrieval → application → communication | 1 | Section of *Tu camino* with its can-do goals | Blueprint §2.1; map §1.1, §1.5 |
+| *(not in card)* | Objective | One observable can-do statement, with the skill(s) it targets and whether it needs receptive, productive or both kinds of mastery | 1 | "I can…" lines | Blueprint §2.1, §7.3 |
+| *(not in card)* | Concept | The smallest teachable and trackable piece | 1 | Word or structure with its label (*Nuevo… Lo uso*) | Blueprint §2.1 |
+| **Lesson** | Lesson | A short, resumable sequence of activities with one profile (section 6) and a main objective serving a unit objective | 2 Teaching | A lesson card in the path; full-screen player | Blueprint §5.1; map K2 |
+| **Learning activity** | Activity | One interaction of a defined catalogue type (section 7); declares the concepts it targets and the evidence it produces | 2 → 3 | One screen in the lesson | Blueprint §5.3 |
+| **Practice exercise** | Item | One prompt inside an activity (e.g. one gap in a gap-fill). [Recommendation] Use "item" in code and docs; learners never see the word | 2 | — | Tarjeta 02 §7.2 ("ejercicio = un ítem dentro de una actividad") |
+| **Assessment** | Check (unit, course, level; Pre-A1 skip check; later placement) | A short set of *independent* activities across skills that adds evidence and confirms can-do objectives. Never locks content (M2) | 3 Measurement | "Check" at the end of a unit or course | Blueprint §7.6; map §13; M2 |
+| **Review activity** | Review | Any catalogue activity the review engine schedules for a due concept: in a lesson warm-up, inside a reading or scenario, or (when needed) a short stand-alone review | 2, scheduled by 3 | Part of a lesson; occasionally "A short review" as the next step | Blueprint §8.4 |
+
+**Relationships in one paragraph.** A path orders levels; a level groups courses; a course groups units; a unit declares objectives and owns the lessons that teach them; a lesson is made of activities; each activity points at concepts and writes evidence; evidence moves each concept through the seven stages; concept mastery plus checks decide which objectives are met; met objectives show what a learner can do at each level, per skill. Review and the next-step chooser read this whole chain. [Approved: Blueprint §2; map §14.1]
+
+**Why nothing else is added.** Tarjeta 02 rejected an extra "stage or module" layer; Tarjeta 04 added "course" only because several levels exceed 15 units (CU1). Adding "module", "lesson group" or "skill track" would add navigation without educational benefit. [Approved: Tarjeta 02 §7.2; CU1]
+
+**Words learners see vs words developers use.** Learners see: level, course, unit, lesson, check, *Tu camino*, *Vocabulario*. Developers also use: objective, concept, activity, item, profile, evidence, stage. [Recommendation]
+
+### 4.2 Where each component lives
+
+| Component | Kept as | Source |
+|---|---|---|
+| Curriculum (levels → concepts, prerequisites, roles per unit) | Versioned data in the repository, separate from interface code, validated in CI | Tarjeta 02 §7.4; Blueprint §13.2 |
+| Teaching content (lessons, activities, explanations, examples, audio and illustration links) | Data, loaded per lesson from the server | Blueprint §13.2 |
+| Evidence and learner state | Postgres; evidence append-only; state derivable from evidence | Blueprint §13.3; R1 (open) |
+| Concept ids | Permanent; existing card ids become word-sense and phrase concept ids | Blueprint §2.1; R11 (open, confirms Blueprint) |
+
+### 4.3 The four skills and what supports them
+
+*Step 3.4.* Skills are developed **inside** every unit, not in separate courses. [Approved: Blueprint §3.3; Tarjeta 03 P4, P12] The detailed per-level progression is in map §10.4; methods in Tarjeta 03 §3.10–3.13.
+
+| Skill | How Sobremesa develops it | Progression (summary) | Evidence | Source |
+|---|---|---|---|---|
+| **Listening** | Every lesson item has Mexican audio; dialogues and listening passages use known vocabulary; "listen before read" for the same text at A1–A2; support goes slow → normal → natural speed, transcript visible → on request → none | Sounds and minimal pairs (Pre-A1) → slow dialogues (A1) → normal speed (A2) → natural speech, several speakers (B1) → media and other accents (B2+) | Listening passage with open questions; dictation (receptive) | Blueprint §9.4; map §10.4; D1 |
+| **Speaking** | Repeat after audio; read aloud; scenario turns; listen–record–compare (step 1). Checked speech only after it is validated on Mexican and learner speech (step 2). Writing supports speaking meanwhile but never replaces it in progress | Sounds and greetings → short answers → telling the weekend → narrating and advising → arguing → nuance | **Practice only** until item 27 (M6) | Blueprint §9.5; M6 |
+| **Reading** | Decoding words (Pre-A1); graded texts at ~95% known words with tap-glosses (help is recorded); later an optional extensive-reading library at 98% | Labels and signs → 50–150-word texts → 200–400 → 400–800 → authentic texts → literature | Graded reading with open questions | Blueprint §10.1; M4 |
+| **Writing** | Copy and spell (Pre-A1) → type from picture/prompt → sentence tiles, then without → own sentence with a target item → messages → paragraphs and registers; journal throughout | Words → 20–80-word messages → paragraph → several paragraphs → formal and argumentative → essay | Type the Spanish; own sentence; scenario turn (written); journal entry | Blueprint §10.2; map §10.4 |
+
+**What supports the four skills**
+
+| Support | How it is integrated | Source |
+|---|---|---|
+| **Vocabulary** | Taught by word sense, in scenes, with sound, spelling, gender, collocations, register and region; tracked on an 8-level depth scale; reappears in later units; the 6,697-card bank feeds it | Blueprint §6.1; map §10.1 |
+| **Grammar** | Grammar points G00–G105 with prerequisites; example-first or rule-first by structure; practised with known vocabulary; lessons from A1 (Pre-A1 noticing only, M1) | Blueprint §6.2; map §10.2; M1 |
+| **Pronunciation and literacy** | Pre-A1 units 1–7 teach the sound system and spelling; later lessons add a short pronunciation point when a new pattern appears; respellings shown on request after Pre-A1 | Blueprint §9.3; map §10.3 (F01–F42) |
+| **Culture and pragmatics** | Culture points and pragmatic functions (P01–P20: greetings, *usted*, softening, *ahorita*, humour, irony) are concepts inside units, never a separate track | Blueprint §3.3; map §10.5 |
+| **Mexican Spanish and variation** | Every non-neutral item carries region and register; other varieties for recognition from B1 | Blueprint §3.4; map §10.6 |
+
+---
+
+## 5. Proficiency and learning path structure
+
+*Phase 3, Steps 3.2 and 3.3.*
+
+### 5.1 The paths and other learning content
+
+| Content | What it is | Sequential or free? | Where it lives | Source |
+|---|---|---|---|---|
+| **Main path** | Pre-A1 → C2, 17 courses and 100 units, ordered by prerequisites | **Recommended sequence**: the next-step chooser follows it and advances on evidence (M2). Any lesson can still be opened | Explore → *Tu camino* | Blueprint §4.1; map; M2 |
+| **Beginner path** | The start of the main path: Foundations (PA.1, 9 units) then A1.1, A1.2. Opens for new learners only when Pre-A1 content is complete; skippable by check | Sequential recommended; foundations strongly recommended for true beginners | *Tu camino* | Blueprint §14 item 12; D3 |
+| **Professional track** | PR.1 "Atención por teléfono y correo" (opens after B1.2), PR.2 "Cuentas, pedidos y reuniones" (after B2.1); 10 units | Proposed by the chooser only if a work goal is set; runs alongside the main path, not after it | *Tu camino* (when goal set); decks always in *Vocabulario* | Blueprint §3.5; CU4; map §9 |
+| **Courses for a specific skill** (e.g. "listening only") | [Recommendation] **None.** Skills are developed inside every unit (section 4.3) and shown per skill in Me. A separate skill course would duplicate the path and split evidence. The only subject course is the professional track. Reconsider only if data shows learners need targeted practice in one skill, and then as a filter on existing lessons | — | — | Blueprint §3.3; Tarjeta 03 P4 |
+| **Supplemental vocabulary** | The deck bank (294 decks), search, review strength | Free | Explore → *Vocabulario* | A-P3 |
+| **Supplemental grammar practice** | [Recommendation] Not a separate area. Grammar points are reachable from the unit that teaches them and come back through review. A "grammar reference" (one page per grammar point, read-only) can live inside *Vocabulario* later if learners need it → FQ5 | Free | — | Tarjeta 00 §10; feature discipline |
+| **Real-world and situational learning** | Every unit's scenario (fonda, market, doctor, landlord, phone call); conversations and later the tutor | Inside the path; replayable | Units in *Tu camino* | Blueprint §5.3; map §1.5 |
+| **Optional enrichment** | [Recommendation] Later and only when content exists: extensive-reading library at 98% coverage (M4); regional varieties for recognition (item 30); cultural readings tied to units | Free | *Vocabulario* or a reading shelf inside *Tu camino*; no new tab (PD4) | M4; Blueprint §14 item 30 |
+
+**Sequential vs free, as a rule.** The **chooser** is sequential (it follows prerequisites and evidence). The **learner** is free (they can open any lesson, deck or earlier unit). Requirements inside activities still follow the requirement rule, so opening an advanced lesson exposes the learner to language with support but never asks them to produce what they have not been taught. [Approved: M2; Blueprint §4.1, §4.3]
+
+[Observation] "Topics" (Tarjeta 04.5 Step 6.1) already exist as unit themes and spiral topics (food, city, work, health: map §1.5). Browsing by topic is a filter over units and decks, not a new path. [Recommendation]
+
+### 5.2 Proficiency alignment
+
+Labels come from **learning outcomes, language complexity and demonstrated skills**, never from how hard a course title or its vocabulary looks. [Approved: map §0.1 ("los descriptores del MCER no se copian…"), §13; Tarjeta 04.5 Step 3.3]
+
+| Level | Courses (map) | Can-do promise (Blueprint §3.1) | Grammar centre (Blueprint §6.2) | How it is confirmed |
+|---|---|---|---|---|
+| **Pre-A1 — Foundations** | PA.1 "Primeros sonidos, primeras palabras" (9 units) | Read aloud and write any simple word; hear and say every sound; recognise familiar words with pictures; greet, thank, say goodbye | None formally (M1) | Dictation, spelling, picture-word tasks; skip check PA.1.9.6 |
+| **A1 — Survival** | A1.1 "Mucho gusto"; A1.2 "En la ciudad" (17 units) | Introduce yourself; simple questions about people, places, food, time, numbers; order, buy, ask the way | Gender/number, articles, *ser/estar/tener/ir*, present tense, *ir a*, *gustar* | Unit and course checks; level check |
+| **A2 — Everyday life** | A2.1 "Mi rutina y mi gente"; A2.2 "Lo que pasó"; A2.3 "Resolver la vida diaria" (16) | Routines, family, past weekends, plans; shops, transport, appointments, calls; short messages | Reflexives, object pronouns, preterite, imperfect intro, commands | Same |
+| **B1 — Independent** | B1.1 "Contar historias"; B1.2 "Planes, opiniones y razones"; B1.3 "Deseos, consejos y emociones" (16) | Unprepared conversation on familiar topics; tell a story in the past; explain plans, opinions, reasons | Preterite vs imperfect, perfect, future/conditional, present subjunctive; pluperfect for recognition (CU2) | Checks plus rubrics for open objectives (M3) |
+| **B2 — Confident** | B2.1 "Argumentar y convencer"; B2.2 "Lo que habría pasado"; B2.3 "Medios, trabajo y sociedad" (17) | Natural-speed speech and TV; argue; complaints and negotiation; articles; clear emails | Imperfect subjunctive, *si* clauses, perfect tenses, passive *se*, reported speech | Checks plus rubrics |
+| **C1 — Fluent** | C1.1 "Matiz y precisión"; C1.2 "Lo implícito"; C1.3 "Textos y discursos" (15) | Flexible use for social, academic, professional purposes; implicit meaning, humour, register; long texts | Full subjunctive, register, discourse markers | Rubrics |
+| **C2 — Mastery** | C2.1 "Estilo y registro"; C2.2 "Variación y cultura profunda" (10) | Understand virtually everything; precise, stylistic, figurative expression; recognise variation | Stylistic and regional variation | Rubrics |
+
+[Approved: Blueprint §3.1, §6.2; map §1.1; CU1–CU3; M3] C2 is in the long-term scope (Tarjeta 00 §1) and planned for Phase 4. [Approved: Blueprint §14]
+
+**Alignment rules**
+
+1. **A level is reached per skill, by evidence.** The learner's displayed level in each skill changes only when that level's objectives for that skill have the evidence they declare, or after a level check. "Reading B1 · Writing A2 · Speaking: practice" is a normal profile. [Approved: M2, CU3]
+2. **Finishing lessons does not change the level.** [Approved: A-E7]
+3. **The professional track has no CEFR level of its own.** Its courses *require* B1.2 or B2.1 outcomes and use B1–B2 language for work tasks; completing it does not raise the learner's level. Its decks' old "Profesional" label is a topic, not a level. [Approved: Blueprint §3.5; map §9, K9]
+4. **Old deck labels are not CEFR levels.** Primer paso ≈ A1, Segundo ≈ A1–A2, Tercero ≈ A2–B1, Cuarto ≈ B1–B2 (some C1) are approximate, and every card is assigned to a unit and concept item by item in item 10. [Approved: Blueprint §3.5; map §17.2.2]
+5. **Pre-A1 is not certified.** Completing Foundations means "can read, write and say simple Spanish words and greet", not "has CEFR Pre-A1". [Approved: map §1.2]
+6. **CEFR descriptors are used for intention, not copied**, and level promises are verified by a specialist before publishing. [Approved: map §0.1, §15.1, §17.2.3]
+
+[Observation] Specialist validation of level assignments (map §15.1: "Asignación de puntos gramaticales a niveles", priority high, before item 10) is approved as a requirement but not yet arranged. It is a dependency in section 13.
