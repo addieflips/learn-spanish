@@ -171,8 +171,8 @@ None of these is resolved silently here. Each has a recommendation; the ones tha
 | **X6** | Tarjeta 04.5 Phase 3.1 lists nine terms (learning paths, proficiency levels, courses, units, lessons, activities, practice exercises, assessments, review activities) | Card vs Blueprint §2, map §1.1, Tarjeta 02 §7.2 | Reuse the approved hierarchy and define each card term against it; add no new layer (section 4) |
 | **X7** | `SOBREMESA_PROJECT_STATUS.md` still lists PR #11's choices (*Arraigado*, racha = study days, multiple choice stops at *Asentado*) as "Decisions for Addie" and Tarjeta 02 as "Needs review", though both PRs are merged | Status file vs merge history | [Assumption] Merging means Addie accepted them (project memory says so). [Recommendation] Update the status file's labels when this PR is reviewed → FQ2 |
 | **X8** | Tarjeta 04.5 Phase 9 proposes a 13-stage order that starts with product foundation and reaches "initial platform development" at stage 10; the approved Blueprint §14 is already under way (PR #11 delivered Phase 0 items 1–3 and 5 and Phase 1 items 6–7; Phase 0 item 4, rate limits and security headers, is still pending) | Card vs Blueprint §14 | Keep Blueprint §14 as the roadmap and map the card's stages onto it rather than restart (section 13) |
-| **X10** | How many skills each unit must cover. Blueprint §3.3 and Tarjeta 02 §7.3 (validator): objectives in **all four** skills. Tarjeta 04 map §10.4: objectives in **at least three** | Blueprint §3.3, Tarjeta 02 §7.3 vs map §10.4 | The higher level wins (Tarjeta 00 §13): every unit touches all four skills, but a unit may have can-do *objectives* (with evidence) in three and a lighter practice activity in the fourth, usually speaking while M6 applies. That reading satisfies both texts. → FQ3 |
 | **X9** | Tarjeta 00 §8 lets multiple choice give comprehension evidence; Addie decided it never counts | Tarjeta 00 §8 vs Addie 24 Nov | Already settled (C1, M9): Addie's stricter rule stands |
+| **X10** | How many skills each unit must cover. Blueprint §3.3 and Tarjeta 02 §7.3 (validator): objectives in **all four** skills. Tarjeta 04 map §10.4: objectives in **at least three** | Blueprint §3.3, Tarjeta 02 §7.3 vs map §10.4 | The higher level wins (Tarjeta 00 §13): every unit touches all four skills, but a unit may have can-do *objectives* (with evidence) in three and a lighter practice activity in the fourth, usually speaking while M6 applies. That reading satisfies both texts. → FQ3 |
 
 No conflict was found that would change an approved decision.
 
@@ -1062,3 +1062,60 @@ Phase 0 status [Verified]: items 1, 2, 3 and 5 done in PR #11; **item 4 (rate li
 | **AI tutor** (26) | R5, R17 provider, costs | AI-tutor blueprint; evaluation set | 10, 11, 22, 25 | — | Cost, latency, outages | Invented rules, off-level language, wrong corrections of regional Spanish | R5, R17 |
 | **Checked speech** (27) | R18 | Speaking blueprint | 20 | — | Accuracy on learner accents | Marking valid pronunciations wrong | R18; lifts M6 |
 | **B2–C2, varieties** (28–30) | CU5 applied; specialist reviewers | Curriculum blueprints per level | Phases 2–3 | — | Content volume | Stereotyped regional content; offensive material | Each level's curriculum |
+
+---
+
+## 14. Unresolved questions and decisions requiring approval
+
+*Phase 10. Every open item in this document, in one place. Recommended answers are what this document assumes until Addie decides; none of them blocks approving the document itself.*
+
+### 14.1 New decisions from this document
+
+| # | Question | Options | Recommendation | Why | Blocks |
+|---|---|---|---|---|---|
+| **FQ0** | Approve this blueprint and its place in the hierarchy | (a) Level 2 companion: the single consolidated entry point, subordinate to Tarjeta 00 and the Blueprint, citing them; (b) replace the Blueprint; (c) reference only | **(a)** | Keeps one source of truth per topic; future tasks open this first and follow its links | Next assignment |
+| **FQ1** | What happens to open PR #12 | (a) Close it and keep the branch as reference for item 12; (b) salvage parts now; (c) merge as is | **(a)** | It conflicts with 10 approved decisions (X2) and predates audio, curriculum and evidence; its content can still be reviewed as drafts | Item 12 |
+| **FQ2** | Small documentation fixes | Update Blueprint §12.1 to the three tabs (X1); update `SOBREMESA_PROJECT_STATUS.md` labels for PR #11 choices and Tarjeta 02 (X7) | **Do both** in a tiny docs PR after approval | Stops future readers following superseded text | Nothing |
+| **FQ3** | Skills per unit (X10) | All four as objectives; three as objectives plus the fourth as practice; three | **All four present; objectives with evidence in at least three; the fourth (usually speaking, while M6 applies) as practice** | Satisfies Blueprint §3.3 and map §10.4 together | Item 10 validator |
+| **FQ4** | Tarjeta 04.5's five states (X4) | Map onto the seven stages (section 8.1), keep four learner labels, show retention as "Still strong"; or add a fifth visible label | **Map; no new label** | Avoids a fourth vocabulary for the same thing; PD3 stays a standing recommendation | Item 11 |
+| **FQ5** | Grammar reference pages (section 5.1) | Read-only page per grammar point in *Vocabulario*, later; or none | **Later, only if learners ask** | Useful for review without a new destination; not needed for release 1 | Nothing now |
+| **FQ6** | Glossary of grammatical terms per level in the curriculum data, so the validator flags a term used before it is explained (section 6.4) | Yes / no | **Yes**, at item 10 | Enforces "no unexplained terminology" automatically | Item 10 |
+| **FQ7** | Add "error correction" to the activity catalogue (section 7.2) | Add as proposed (choosing the error = recognition; typing the fix = productive evidence for the target concept); or leave out | **Add** | Targets transfer errors explicitly; PR #12 already prototyped it | Item 14 |
+| **FQ8** | Illustration generation tool, licence and review step (section 10.3) | Choose during the illustration style guide | **Decide in the style guide before item 12**; every image reviewed for cultural accuracy and artefacts | Approved direction (generated) needs a concrete process | Item 12 |
+| **FQ9** | Release cut (section 13.3) | Release 1 = Foundations + A1 through lessons; or wait for the full Blueprint Phase 2 | **Release 1 as proposed** | Smallest release that is fully lesson-first and honest | Planning only |
+| **FQ10** | Arrange specialist validation (map §15.1 high priority) | Who reviews Pre-A1 sounds and recordings, register labels, grammar-to-level, checks and rubrics, and when | **Find a Mexican-Spanish phonetician / ELE teacher before items 9–10** | Required before publishing that content | Items 9, 10, 12, 23 |
+| **FQ11** | The smaller recommendations in this document | Topic filter on *Tu camino* (9.2); one *Saved* list in Journal (9.3); achievements = evidence milestones, no badges or points (9.4); time spent shown weekly and small (8.3); no single-skill courses (5.1); "Today I have 5 minutes" link (2.3); at most three taps to a lesson (9.5); translation used only for short contrast sentences (7.2); motion ≤200 ms (10.2); palette tuning (10.1) | **Approve as a set**, or name any to change | Each solves a named problem without a new destination or system | Their build items |
+
+### 14.2 Decisions carried from earlier documents (still open)
+
+| Id | Decision | Source | When it is needed |
+|---|---|---|---|
+| PD3 | Five learning states ↔ seven stages | Tarjeta 02 §13.1 | Item 11 (see FQ4) |
+| M4, M5, M7, M8 | Coverage 95/98%; accents when they are the objective; log interleaving; keep stage order | Tarjeta 03 §11 | Standing recommendations; confirm when convenient |
+| R1, R3–R7, R9–R28 | Technical decisions (tables, read vs copy, ids, time zone, merge on sign-in, providers, privacy) | Tarjeta 02 §21 | Each at its build item (section 13.4) |
+| N5 | Pronunciation guides: *pijama*, *mexica*, *gmail*, case number reading | `SOBREMESA_PROJECT_STATUS.md` | With item 8 |
+
+### 14.3 Unknowns that need checking, not deciding
+
+- How many real learners and how much saved progress exist in the production database (not inspected). Matters for items 11 and 24.
+- Firebase sign-in, real saving and progress merge on the live site were never verified from the build environment (audit §27). A manual check by Addie, or a browser session with access, closes this.
+- Browser (e2e) tests were not re-run in this task; they passed in CI on PR #11.
+- External references (CEFR 2001/2020, PCIC, RAE *Ortografía*) were cited by the map without being consulted in that task (map §17.2.3); still to be verified by a specialist.
+
+### 14.4 Completion check (Tarjeta 04.5 completion criteria)
+
+| Criterion | Where | Status |
+|---|---|---|
+| Product identity clearly defined | §1, §0.4 | Completed (Needs review) |
+| Educational structure established | §4, §5 | Completed (Needs review) |
+| Lesson experience defined | §6 | Completed (Needs review) |
+| Practice and mastery systems specified | §7, §8 | Completed (Needs review) |
+| Navigation and platform organisation established | §9 | Completed (Needs review) |
+| Visual direction documented | §10 | Completed (Needs review) |
+| Existing website evaluated against the intended product | §11 | Completed; live site checked through Netlify and the same commit run locally (11.1) |
+| Reusable and replaceable components identified | §11.3, §11.4, §12 | Completed (Needs review) |
+| Realistic development roadmap | §13 | Completed (Needs review) |
+| All unresolved decisions documented | §14 | Completed |
+| Nothing implemented | — | Confirmed: only this document, `docs/README.md` and `SOBREMESA_PROJECT_STATUS.md` changed; no code, content, database, design or deploy |
+
+**Next assignment:** not started. It waits for Addie's review of this document (Tarjeta 04.5 final instruction).
