@@ -765,3 +765,63 @@ Welcome (/bienvenida) .......... first visit only
 4. **One way to each place.** No duplicate links to the same screen from the same view; no separate "Review", "Practice" or "Grammar" destinations. [Recommendation, from feature discipline]
 5. **Shortcuts**: "Continue" on Inicio; "Write about this" from a lesson summary into the journal with a prompt; keyboard keys (1–4, space, Enter) in activities.
 6. Interface words: tabs stay *Explore · Journal · Me* in English as Addie named them; core Spanish words fixed (D2).
+
+---
+
+## 10. Visual and interaction principles
+
+*Phase 7. Direction only: no page is redesigned here. The interface-design and illustration style guide (Level 3) is written before item 12.*
+
+### 10.1 Visual identity
+
+| Quality (Tarjeta 04.5) | What it means in Sobremesa | Source |
+|---|---|---|
+| Warm, cozy, welcoming | Paper-and-ink feel; warm cream backgrounds; illustrated scenes of lived-in Mexican places | Tarjeta 00 §12; A-V1 |
+| Premium / sophisticated | Restraint: generous but not oversized spacing, one serif display face with a clean sans for reading, few colours per screen, careful detail in illustrations | Permanent rules §5 ("sophisticated") |
+| Playful without being childish | Charm lives in the illustrations and small human touches (a cat on a café chair), not in cartoon UI, mascots, confetti or bouncy motion | Tarjeta 00 §12; permanent rules §5 |
+| Professional without feeling corporate | No stock icons-in-circles, no blue-grey SaaS dashboards, no KPI tiles | Permanent rules §5 |
+| Visually interesting, not overwhelming | One illustration per screen at most; text and the main action always win | Tarjeta 00 §12; C3 |
+
+**Palette** [Approved: Tarjeta 00 §12; Blueprint §12.4]: cream, beige, terracotta, brown, sage green, grey-blue (dusty blue), soft gold; soft hand-drawn outlines.
+
+[Verified] Today's tokens in `src/styles.css`: *paper* `#f4ece0`, *paper-deep*, *card* `#fcf7ef`, *ink* `#241c15` and two softer inks, *rule*, *terracotta* `#bf4f39`, *azulejo* `#2f5d78` (grey-blue), *marigold* `#c98b1c` (gold), *olive* `#64743d` (nearest to sage), *clay* `#a25e3b` (brown), *plum* `#7c3d58`, *sea* `#2b726b`, and three *night* tokens left from the retired dark theme. Fonts: Fraunces (display), Instrument Sans (text), Spline Sans Mono.
+
+[Observation] The palette mostly fits. Gaps against the approved palette: no true **sage** (olive is darker and greener), *marigold* is brighter than "soft gold", and *plum* and *sea* are outside it (the Blueprint already asked for them to be reviewed). The *night* tokens are unused after PR #11's warm study screen. [Recommendation] Settle these in the interface-design blueprint: add a sage and a softer gold, retire *plum*, *sea* and *night* only once no deck accent or screen uses them (check before removing). Nothing changes now.
+
+### 10.2 Interface principles
+
+| Prioritise | In practice | Source |
+|---|---|---|
+| Clear visual hierarchy | One main action per screen, visually obvious; secondary actions as quiet text links | Permanent rules §5.1–2; Blueprint §12.1 |
+| Simple navigation | Three tabs; full-screen lessons; at most three taps to a lesson (section 9.5) | PD4 |
+| Readable typography | Body text ≥16 px, comfortable line length (~60–75 characters), Spanish text marked `lang="es"`, text resizable to 200% | Blueprint §12.5 |
+| Comfortable spacing | One spacing scale used everywhere; content breathes, but no giant buttons | Permanent rules §5 |
+| Consistent components | One set of buttons, inputs, activity frames, feedback messages, empty/loading/error states (friendly error component from P0-2 exists) | Permanent rules §5.3; Tarjeta 02 §6 |
+| Meaningful illustrations | Section 10.3 | Blueprint §12.4 |
+| Clear learning instructions | Every activity starts with one plain instruction line, in English at early levels (D2), with Spanish instructions taught as words (*Escucha, Repite*) from the first lesson | Blueprint §12.2; map PA.1.1.1 |
+| Appropriate feedback | Calm colour plus words plus icon for right/wrong (never colour alone); a short reason on misses; no red failure screens, lives or "game over" | Blueprint §5.4, §12.2, §12.5 |
+| Accessible interaction | WCAG 2.2 AA; keyboard use throughout (existing 1–4, space, Enter); screen-reader labels; captions or transcripts for all audio; focus visible; reduced motion honoured; touch targets ≥44 px | Blueprint §12.5; Tarjeta 02 §5.2 |
+
+**Avoid** [Approved: permanent rules §5; Tarjeta 00 §12; Addie 24 Nov]: oversized buttons everywhere; card-inside-card layouts and more than a few containers per screen; busy dashboards; neon; generic corporate design; excessive gamification (points, leaderboards, streak flames, confetti); childish elements (mascots, bubbly fonts); unnecessary animation; **flashcard-first layouts** (no deck grid as the home screen; the flip card lives only in *Vocabulario*).
+
+**Motion**: subtle transitions only (fades and short slides, ≤200 ms), none when reduced motion is requested; no animated rewards. [Approved: Blueprint §12.4; ≤200 ms is a Recommendation]
+
+**Responsive**: every screen checked at 320, 375 and 1280 px with no horizontal scrolling (already tested this way in PR #11). [Approved: Tarjeta 02 §23.2]
+
+### 10.3 How illustrations support learning
+
+Illustrations are fully coloured, detailed miniature storybook scenes (cafés, bookshops, markets, streets, kitchens, homes) in one consistent, AI-generated style with soft hand-drawn outlines. Every illustration has a job and alt text. [Approved: Tarjeta 00 §12; Blueprint §12.4; Addie 24 Nov]
+
+| Where | Job | Value | Priority |
+|---|---|---|---|
+| **Vocabulary scenes** (PE lessons) | Show 6–10 words in a place where they belong (a *fonda* counter, a *tianguis* stall); tapping an object plays its word | **Educational**: meaning without translation, context, collocation | First (with item 12) |
+| **Everyday situations** (scenarios, dialogues) | Set who is speaking, where, and how formal it is (an elder at a counter → *usted*) | **Educational**: register and pragmatics | First |
+| **Cultural contexts** | Show what a *quinceañera*, a *mercado*, a *combi* look like | **Educational and emotional** | With the units that teach them |
+| **Course and unit introductions** | One scene per course that the unit art lives inside, so the path feels like a small world growing | **Emotional and orienting**: makes the path concrete and calm | Second |
+| **Learning environments** (Inicio, empty states, welcome) | A quiet scene behind the next step; a warm empty state ("Your first entry") | **Emotional**: welcome, not decoration on every screen | Second |
+| **Progress milestones** | A small illustration when Foundations, a course or a level is reached | **Emotional**: marks real achievement, consistent with milestones in section 9.4 | Third |
+| **Pre-A1 sounds** | Mouth-position diagrams for vowels and *r/rr* only if a phonetician confirms they help | Educational, to be validated | Investigate → map §15.1 |
+
+**Limits.** An illustration never replaces the explanation, never carries information only visually (alt text and text equivalents), never shows a cultural stereotype (validated with the cultural reviewer, map §15.2), and never competes with the main action. Scenes for picturable concrete words only; abstract words get examples, not pictures. [Approved: Blueprint §6.1, §12.4; map §15]
+
+[Open → FQ8] AI-generated illustrations need a consistent style, licence clarity, and a review step for cultural accuracy and odd details (hands, text in images). The generation tool and the review process are not chosen; the illustration style guide must settle them before item 12.
