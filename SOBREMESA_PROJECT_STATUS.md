@@ -235,7 +235,7 @@ request.
   (blueprint Phase 1 item 9 and Phase 3).
 - The CI workflow will run for the first time on this pull request.
 
-### Decisions for Addie
+### Decisions (accepted by Addie when PR #11 was merged, 25 Nov 2026)
 
 1. **New name for the top review-strength box: *Arraigado*** ("rooted"),
    replacing *Dominado*, since deck study can no longer claim mastery. Easy to
@@ -250,13 +250,13 @@ request.
 
 ## Tarjeta 02 — product requirements and architecture (November 24, 2026)
 
-**Status:** Needs review. Documents only; no code, database, sign-in, infrastructure or design changed.
+**Status:** Approved and merged (PR #10, 24 Nov 2026). Documents only; no code, database, sign-in, infrastructure or design changed.
 
 - `docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md` (Spanish): learner journeys, navigation and screens, the curriculum, vocabulary, grammar, pronunciation, four-skill, tutor, review and mastery, progress, journal, personalisation, content, security and privacy requirements; one specification sheet per system (S1–S19) with testable acceptance criteria; existing vs recommended architecture; decisions needing approval (R1–R28, PD3–PD4); dependencies mapped to Blueprint section 14.
 - `docs/SOBREMESA_DIAGRAMA_ARQUITECTURA.md`: Mermaid diagrams (overall architecture, student–tutor–curriculum, learning → evidence → progress, data model, build dependencies), with existing and proposed parts styled differently.
 - Tested: nothing to run. The Mermaid diagrams were checked by reading only; rendering them in a browser was not possible in this environment.
 - Decided by Addie (24 Nov): PD4, the blueprint's screens are grouped into three tabs, Explore · Journal · Me.
-- Needs Addie's decision: PD3 (mapping the card's five learning states to the blueprint's seven stages), then each [A] decision when its build item starts.
+- PD3 remains a standing recommendation (Tarjeta 04.5 FQ4 approved mapping the five states onto the seven stages with no new learner label); each [A] decision is taken when its build item starts.
 
 ---
 
@@ -279,4 +279,4 @@ request.
 - Done phase by phase; each phase re-checked against every step of the card before the next.
 - Tested: `npm test` (43 of 43 passed) and `npm run check:pronunciation` (6,697 guides, 0 problems) on `main` at `4aaaf9c`; the same commit run locally and screenshotted at 390 px and 1280 px. The live site could not be opened from the build environment; Netlify confirms production runs `4aaaf9c`. Browser tests not re-run.
 - Not verified: production database contents; sign-in and merge on the live site.
-- Decided: FQ0–FQ11 as recommended, incl. FQ1 (close PR #12, keep branch as reference) and FQ9 (Release 1 = Foundations + A1). Follow-up from FQ2: small docs PR to update Blueprint §12.1 navigation text and older status labels.
+- Decided: FQ0–FQ11 as recommended, incl. FQ1 (close PR #12, keep branch as reference) and FQ9 (Release 1 = Foundations + A1). FQ2 done: Blueprint §12.1 navigation text and older status labels updated (25 Nov). FQ1 done: PR #12 closed, branch kept as reference.
