@@ -786,7 +786,7 @@ Welcome (/bienvenida) .......... first visit only
 
 [Verified] Today's tokens in `src/styles.css`: *paper* `#f4ece0`, *paper-deep*, *card* `#fcf7ef`, *ink* `#241c15` and two softer inks, *rule*, *terracotta* `#bf4f39`, *azulejo* `#2f5d78` (grey-blue), *marigold* `#c98b1c` (gold), *olive* `#64743d` (nearest to sage), *clay* `#a25e3b` (brown), *plum* `#7c3d58`, *sea* `#2b726b`, and three *night* tokens left from the retired dark theme. Fonts: Fraunces (display), Instrument Sans (text), Spline Sans Mono.
 
-[Observation] The palette mostly fits. Gaps against the approved palette: no true **sage** (olive is darker and greener), *marigold* is brighter than "soft gold", and *plum* and *sea* are outside it (the Blueprint already asked for them to be reviewed). The *night* tokens are unused after PR #11's warm study screen. [Recommendation] Settle these in the interface-design blueprint: add a sage and a softer gold, retire *plum*, *sea* and *night* only once no deck accent or screen uses them (check before removing). Nothing changes now.
+[Observation] The palette mostly fits. Gaps against the approved palette: no true **sage** (olive is darker and greener), *marigold* is brighter than "soft gold", and *plum* and *sea* are outside it (the Blueprint already asked for them to be reviewed). [Verified] *plum* and *sea* are still used as deck accent colours in several deck files (e.g. `src/lib/decks-upcoming-avanzado.ts`); the *night* tokens are defined but no longer referenced anywhere in `src/`. [Recommendation] Settle these in the interface-design blueprint: add a sage and a softer gold; move the decks that use *plum* and *sea* to palette accents before retiring those two; remove the *night* tokens. Nothing changes now.
 
 ### 10.2 Interface principles
 
