@@ -20,16 +20,9 @@ const NAV = [
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const dark = pathname.startsWith("/estudiar");
 
   return (
-    <header
-      className={
-        dark
-          ? "sticky top-0 z-50 border-b border-night-line bg-night/90 text-paper backdrop-blur"
-          : "sticky top-0 z-50 border-b border-rule bg-paper/85 text-ink backdrop-blur"
-      }
-    >
+    <header className="sticky top-0 z-50 border-b border-rule bg-paper/85 text-ink backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:gap-6 sm:px-8">
         <Link to="/" className="group flex min-w-0 items-baseline gap-2 sm:gap-2.5">
           <Mark className="h-[22px] w-[22px] shrink-0 translate-y-[3px] text-terracotta transition-transform duration-500 group-hover:rotate-[-6deg]" />
@@ -44,13 +37,7 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 className={`rounded-full px-2.5 py-1.5 text-[0.88rem] transition-colors duration-200 sm:px-3.5 sm:text-[0.9rem] ${
-                  active
-                    ? dark
-                      ? "bg-night-raised text-paper"
-                      : "bg-ink text-paper"
-                    : dark
-                      ? "text-paper/65 hover:text-paper"
-                      : "text-ink-soft hover:text-ink"
+                  active ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -58,7 +45,7 @@ export function SiteHeader() {
             );
           })}
           <span className="ml-1 sm:ml-2">
-            <AccountMenu dark={dark} />
+            <AccountMenu />
           </span>
         </nav>
       </div>

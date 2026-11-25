@@ -1,5 +1,5 @@
 /**
- * A thin bar: solid = mastered, outlined = seen but not yet mastered, faint = unseen.
+ * A thin bar: solid = top review strength, outlined = seen, faint = unseen.
  * Scales to any card count, unlike a row of pips.
  */
 export function ProgressBar({
@@ -29,7 +29,7 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={filled}
-      aria-label={`${filled} of ${total} mastered`}
+      aria-label={`${filled} of ${total} at top review strength`}
       className={`relative w-full overflow-hidden rounded-full ${className}`}
       style={{ height, backgroundColor: trackColor }}
     >

@@ -1,13 +1,18 @@
 # Sobremesa — learn Spanish
 
-A Mexican Spanish flashcard app with spaced repetition. More than 6,000 words,
-phrases, sentences and grammar drills in nearly 300 decks, arranged in five levels from
-first greetings to workplace Spanish, and studied as flashcards or multiple
-choice. Each answer
-moves a card between six boxes (*Nuevo → Frágil → Asentado → Familiar →
-Sólido → Dominado*) that rest from 10 minutes up to 40 days, so the words you
-keep forgetting come back first. It also tracks a daily streak, accuracy and
-a four-week activity grid.
+Sobremesa is becoming a lesson-centred Mexican Spanish course (see
+`docs/MASTER_PRODUCT_BLUEPRINT.md`). Today it has more than 6,000 words,
+phrases, sentences and grammar drills in nearly 300 decks, arranged in five
+levels from first greetings to workplace Spanish, studied as flashcards or
+multiple choice. Each answer sets a card's **review strength**, one of six
+boxes (*Nuevo → Frágil → Asentado → Familiar → Sólido → Arraigado*) that
+rest from 10 minutes up to 40 days, so the words you keep forgetting come back
+first. Cards move up only when they come back due; multiple choice can lift a
+card only to *Asentado*; the top box needs recall on at least three different
+days. Review strength is not mastery: mastery will come from lessons.
+
+It also tracks a racha (study days, which pauses on a break and never resets),
+accuracy and a four-week activity grid in the learner's own time zone.
 
 Live at https://comfy-taffy-91a5b3.netlify.app (Netlify project `comfy-taffy-91a5b3`).
 
@@ -19,19 +24,31 @@ Built with React, TanStack Start, Vite, Tailwind CSS and Netlify Database (Postg
 src/
   routes/
     __root.tsx               Page shell: fonts, header, footer
-    index.tsx                Home: stats and the seven decks
+    index.tsx                Home: stats, the recommended deck, all decks
     estudiar.$deckSlug.tsx   Study session (flashcards / multiple choice)
     progreso.tsx             Progress page
-  components/                Header, footer, tile pattern, progress pips
+  components/                Header, footer, error screens, lesson panel, tile pattern
   lib/
-    decks.ts                 All deck and card content
-    scheduling.ts            Box rules and rest intervals
+    decks*.ts                All deck and card content (server only, see below)
+    levels.ts                Level names and accents (safe for the browser)
+    scheduling.ts            Review-strength rules and rest intervals
+    dates.ts                 Learner-local dates and the racha
+    errors.ts                Plain-language error messages
   server/
     functions.ts             Server functions the pages call
     progress.server.ts       Database queries (server only)
+    catalog.server.ts        What each page may see of the curriculum
+    errors.server.ts         Friendly errors; details go to the server log
   styles.css                 Theme colours, type and animations
 netlify/database/migrations/ Database tables (applied by Netlify on deploy)
+tests/                       Unit, database and browser tests (see Testing)
+scripts/                     Bundle, pronunciation and local-database helpers
 ```
+
+**Deck content never goes to the browser.** Only files under `src/server/`
+may import `~/lib/decks`. Pages receive the deck details and the session's
+cards from server functions. `npm run check:bundle` fails if card content
+leaks back into the browser bundle.
 
 ## Running it locally
 
@@ -40,13 +57,24 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The Netlify Vite plugin runs a local database,
-but migrations aren't applied to it automatically. Apply them once with the
-Netlify CLI while `npm run dev` is running:
+Open http://localhost:3000. `npm run dev` first applies any new migrations
+to the local database in `.netlify/db` (or run `npm run db:migrate` with the
+dev server stopped).
 
-```bash
-npx netlify-cli database migrations apply
-```
+## Testing
+
+| Command | What it checks |
+|---|---|
+| `npm test` | Unit tests (scheduling, racha, errors, content, pronunciation guides) and database tests that run the real server code against an in-memory Postgres with every migration applied |
+| `npm run test:e2e` | Browser tests against the real dev server and a throwaway database, on a phone-sized and a desktop-sized screen |
+| `npm run check:bundle` | After `npm run build`: no card content and no oversized script in the browser bundle |
+| `npm run check:pronunciation` | Pronunciation guides follow the Mexican Spanish respelling rules |
+| `npm run check` | All of the above plus the type check and build |
+
+The same checks run on every pull request (`.github/workflows/ci.yml`).
+`tests/fixtures/card-ids.json` freezes every card id that has shipped: a test
+fails if one disappears, because saved progress is keyed by id. New cards
+don't need adding there.
 
 ## Editing content
 

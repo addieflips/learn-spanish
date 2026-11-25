@@ -12,11 +12,13 @@ type Mode = "signin" | "signup" | "reset";
  * signed in. Signing in links this browser to the account on the server, so
  * progress follows the account to any device.
  */
-export function AccountMenu({ dark }: { dark: boolean }) {
+export function AccountMenu() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  /** Signed in with Firebase, but the server could not link this browser's progress. */
+  const [linkFailed, setLinkFailed] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const linkedUid = useRef<string | null>(null);
 
@@ -35,9 +37,12 @@ export function AccountMenu({ dark }: { dark: boolean }) {
           linkedUid.current = next.uid;
           try {
             const result = await linkAccount({ data: { idToken: await next.getIdToken() } });
+            setLinkFailed(false);
             if (result.switched) await router.invalidate();
-          } catch {
+          } catch (error) {
+            console.error("[sobremesa] linking the account failed", error);
             linkedUid.current = null;
+            setLinkFailed(true);
           }
         }
       });
@@ -59,9 +64,21 @@ export function AccountMenu({ dark }: { dark: boolean }) {
     await router.invalidate();
   }
 
-  const buttonClass = dark
-    ? "whitespace-nowrap rounded-full border border-night-line px-2.5 py-1.5 text-[0.88rem] sm:text-[0.9rem] text-paper/80 transition-colors hover:border-paper/40 hover:text-paper sm:px-3.5"
-    : "whitespace-nowrap rounded-full border border-rule px-2.5 py-1.5 text-[0.88rem] sm:text-[0.9rem] text-ink-soft transition-colors hover:border-ink-faint hover:text-ink sm:px-3.5";
+  async function retryLink() {
+    if (!user) return;
+    try {
+      const result = await linkAccount({ data: { idToken: await user.getIdToken() } });
+      linkedUid.current = user.uid;
+      setLinkFailed(false);
+      if (result.switched) await router.invalidate();
+    } catch (error) {
+      console.error("[sobremesa] linking the account failed", error);
+      setLinkFailed(true);
+    }
+  }
+
+  const buttonClass =
+    "whitespace-nowrap rounded-full border border-rule px-2.5 py-1.5 text-[0.88rem] sm:text-[0.9rem] text-ink-soft transition-colors hover:border-ink-faint hover:text-ink sm:px-3.5";
 
   if (!ready) return <span className="inline-block h-8 w-9 sm:w-[72px]" aria-hidden="true" />;
 
@@ -92,13 +109,14 @@ export function AccountMenu({ dark }: { dark: boolean }) {
         type="button"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        aria-label={`Account: ${label}`}
+        aria-label={`Account: ${label}${linkFailed ? " (progress not connected)" : ""}`}
         onClick={() => setMenuOpen((open) => !open)}
-        className={`flex h-8 w-8 items-center justify-center rounded-full text-[0.85rem] font-medium ${
-          dark ? "bg-paper text-ink" : "bg-ink text-paper"
-        }`}
+        className="relative flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[0.85rem] font-medium text-paper"
       >
         {label.trim().charAt(0).toUpperCase()}
+        {linkFailed ? (
+          <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border border-paper bg-terracotta" />
+        ) : null}
       </button>
       {menuOpen ? (
         <div
@@ -107,7 +125,24 @@ export function AccountMenu({ dark }: { dark: boolean }) {
         >
           <p className="eyebrow text-ink-faint">Signed in</p>
           <p className="mt-1 truncate text-[0.92rem]">{user.email ?? label}</p>
-          <p className="mt-2 text-[0.82rem] text-ink-soft">Your progress is saved to this account on every device.</p>
+          {linkFailed ? (
+            <div role="alert" className="mt-2 rounded-[3px] border border-terracotta/40 bg-terracotta/10 px-3 py-2">
+              <p className="text-[0.82rem] text-ink">
+                You're signed in, but we couldn't connect your progress to this account yet. Answers still save to
+                this browser.
+              </p>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => void retryLink()}
+                className="mt-2 text-[0.82rem] text-terracotta underline underline-offset-4"
+              >
+                Try again
+              </button>
+            </div>
+          ) : (
+            <p className="mt-2 text-[0.82rem] text-ink-soft">Your progress is saved to this account on every device.</p>
+          )}
           <button
             type="button"
             role="menuitem"
