@@ -1,0 +1,9674 @@
+[
+ {
+  "lesson": "U01.L01",
+  "term": "hola",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L01",
+  "term": "me llamo…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L01",
+  "term": "letra",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L01",
+  "term": "alfabeto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L04",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L04",
+  "term": "casa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L04",
+  "term": "gato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L05",
+  "term": "chocolate",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L05",
+  "term": "llave",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L05",
+  "term": "perro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L05",
+  "term": "queso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L05",
+  "term": "guitarra",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L06",
+  "term": "México",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L08",
+  "term": "mañana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L08",
+  "term": "niño",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L09",
+  "term": "Me llamo…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U01.L09",
+  "term": "¿Cómo se escribe?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U01.L09",
+  "term": "¿Cómo te llamas?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U01.L09",
+  "term": "¿Cómo se llama?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "agua",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "uno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "ojo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "oso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "uva",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "mesa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L01",
+  "term": "sí",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L02",
+  "term": "mesa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L02",
+  "term": "masa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L02",
+  "term": "piso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L02",
+  "term": "casa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L02",
+  "term": "cosa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L02",
+  "term": "taco",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L03",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L03",
+  "term": "queso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L03",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L03",
+  "term": "kilo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "mamá",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "mano",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "luna",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "sol",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "chile",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "yo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L04",
+  "term": "mucho gusto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L05",
+  "term": "papá",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L05",
+  "term": "tomate",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L05",
+  "term": "queso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L05",
+  "term": "kilo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L05",
+  "term": "taco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L05",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "vaso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "beso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "dos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "nada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "gato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "amigo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L06",
+  "term": "uva",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L07",
+  "term": "perro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L07",
+  "term": "carro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L07",
+  "term": "rosa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L07",
+  "term": "tres",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L07",
+  "term": "pero",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L08",
+  "term": "sopa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L08",
+  "term": "zapato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L08",
+  "term": "jugo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L08",
+  "term": "gente",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L08",
+  "term": "guitarra",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L08",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "calle",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "año",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "mañana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "hoy",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "muy",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "llave",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "niño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L09",
+  "term": "yo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L10",
+  "term": "taxi",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U02.L10",
+  "term": "tlapalería",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "gato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "perro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "taco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "queso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "jugo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "sopa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "mesa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "llave",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "chocolate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "hoy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "niño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "amigo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "mamá",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "papá",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "uva",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "chile",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "un",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "la",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "el",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "de",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "y",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L01",
+  "term": "no",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "peso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "dos pesos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "beso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "paso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "tos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "dos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "tía",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "día",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "gol",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "goma",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "borrador",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "coma",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "col",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "vaso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "pero",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "perro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "caro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "carro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L02",
+  "term": "mesa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "papa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "papa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "patata",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "sábana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "papá",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "mamá",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "tomate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "amigo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "chocolate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "México",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L03",
+  "term": "sílaba tónica",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "amigo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "uva",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "vaso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "otros",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "esto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "mis",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "los",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "las",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "el",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L04",
+  "term": "un",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "Es…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "¿Es…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "Hay…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "¿Hay…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "café",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "sí",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "¿Cómo te llamas?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L05",
+  "term": "¿Cómo se escribe?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "¿Mande?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "¿Cómo?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "Otra vez",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "por favor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "Más despacio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "por favor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "No entiendo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "¿Perdón?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L06",
+  "term": "¿Cómo se escribe?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "buenos días",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "buenas tardes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "buenas noches",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "¿qué tal?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "¡buenas!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "buen día",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "Bien",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "¿y tú?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U03.L07",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "sílaba",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "sílaba abierta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "sílaba cerrada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "sol",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "pan",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "árbol",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L01",
+  "term": "lápiz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L02",
+  "term": "mango",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L02",
+  "term": "tortilla",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L02",
+  "term": "libro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L02",
+  "term": "leche",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L02",
+  "term": "noche",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "diptongo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "vocal abierta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "vocal cerrada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "aire",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "ciudad",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "bueno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "auto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "hoy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "muy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "gracias",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L03",
+  "term": "¡Cuidado!",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "hiato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "río",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "país",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "maíz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "teatro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "día",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L04",
+  "term": "tía",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "sílaba tónica",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "sílaba átona",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "reloj",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "plátano",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "sábado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "teléfono",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "café",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "árbol",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "lápiz",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L05",
+  "term": "México",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "aguda",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "llana (grave)",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "esdrújula",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "llana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "grave",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "Toluca",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "Durango",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "Morelos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "Veracruz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "Monterrey",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "hospital",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "animal",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L06",
+  "term": "doctor",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "López",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "Pérez",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "Martínez",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "González",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "Hernández",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "Gómez",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "camión",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "azúcar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "fácil",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L07",
+  "term": "jamón",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "té",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "tú",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "tu",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "él",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "mi",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "para mí",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "si",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "sí",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "el",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "te",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "café",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L08",
+  "term": "por favor",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L09",
+  "term": "signos de interrogación",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L09",
+  "term": "signos de exclamación",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U04.L09",
+  "term": "¿dónde?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L01",
+  "term": "luna",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L01",
+  "term": "mano",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L01",
+  "term": "pelo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L01",
+  "term": "foto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L01",
+  "term": "cama",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "plato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "libro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "fruta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "flor",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "grande",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "tres",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "el plato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "el libro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "la fruta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "tres",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L02",
+  "term": "chocolate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "cuchara",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "teléfono",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "camión",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "plátano",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "queso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "guitarra",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L03",
+  "term": "perro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "llave",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "vaso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "uva",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "zapato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "sopa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "jugo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "gente",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "hoy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "taza",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "verde",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "calle",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "hermano",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L04",
+  "term": "hijo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L05",
+  "term": "¡Hola!",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L05",
+  "term": "¿Cómo te llamas?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L05",
+  "term": "¿Cómo se escribe?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L05",
+  "term": "¿Mande?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "entrada",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "salida",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "baño",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "abierto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "cerrado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "empuje",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "jale",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "prohibido fumar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "sanitarios",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "damas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L07",
+  "term": "caballeros",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "¿Dónde está…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "el baño",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "la salida",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "hay",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "es",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "buenas tardes",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "más despacio",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U05.L08",
+  "term": "por favor",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "gracias",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "muchas gracias",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "de nada",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "por favor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "con permiso",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "disculpe",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "perdón",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "pase",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "adelante",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "propio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "aquí tiene",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "disculpa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "baño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L01",
+  "term": "¿Dónde está…?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "¿Cómo te llamas?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "¿Cómo se llama?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Mucho gusto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Igualmente",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "¿Cómo estás?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "¿Cómo está?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Bien",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "gracias. ¿Y tú?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "¿Y usted?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Adiós",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Hasta luego",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Nos vemos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Que le vaya bien",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Que te vaya bien",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Hasta mañana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "El gusto es mío",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "ustedes",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "¿Qué onda?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Me llamo…",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Buenos días",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Buenas tardes",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L02",
+  "term": "Buenas noches",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el señor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la señora",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el niño",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la niña",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el amigo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la amiga",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la mamá",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el papá",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el hermano",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la hermana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la familia",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el muchacho",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la muchacha",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el hijo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la hija",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "el abuelo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "la abuela",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "los papás",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "don",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "doña",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "¿Quién es?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L03",
+  "term": "-o/-a",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L04",
+  "term": "¿Cuántos…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L04",
+  "term": "¿Cuántas…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L04",
+  "term": "un",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L04",
+  "term": "una",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "rojo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "azul",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "verde",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "amarillo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "blanco",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "negro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "café",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "el celular",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "las llaves",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "la mochila",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "el libro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "la pluma",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "el lápiz",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "la cartera",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "la computadora",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "¿De qué color es?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "gris",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "rosa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "morado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "naranja",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "llave",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L05",
+  "term": "libro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el café",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el agua",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el jugo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el pan",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "la leche",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "la taza",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el vaso",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el plato",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "la tortilla",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "la cuenta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "pan dulce",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "café de olla",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "¿Algo más?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "el mesero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "la mesera",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "jugo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "taza",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "vaso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "plato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "gracias",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L06",
+  "term": "por favor",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "la fruta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el jitomate",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el aguacate",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "los frijoles",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el chile",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el plátano",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "la manzana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el limón",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el kilo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el tomate (verde)",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "medio kilo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "el puesto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "la verdura",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "chile",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "uva",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "fruta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L07",
+  "term": "plátano",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la casa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "el cuarto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la cocina",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "el baño",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la cama",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la mesa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la silla",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la puerta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la ventana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "hay",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la recámara",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "la sala",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "¿Hay…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "mesa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "baño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L08",
+  "term": "cama",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la tienda",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el mercado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la escuela",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el parque",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el banco",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la farmacia",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la calle",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el perro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el gato",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el pájaro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el caballo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la vaca",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el pez",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la tiendita",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el carro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el camión",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el rancho",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el barrio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "el pescado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "la banca",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "gato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "perro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "calle",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L09",
+  "term": "camión",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "el día",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "lunes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "martes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "miércoles",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "jueves",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "viernes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "sábado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "domingo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "hoy",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "mañana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "la mañana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "la tarde",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "la noche",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "¿Qué día es hoy? — Hoy es…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "ayer",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "el fin de semana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "la semana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "hoy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L10",
+  "term": "hasta mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "comer",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "tomar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "dormir",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "trabajar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "estudiar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "hablar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "leer",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "escribir",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "beber",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "caminar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "escuchar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "vivir",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "la música",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "café",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "tacos",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "libro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "computadora",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "banco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "tienda",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "parque",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U06.L11",
+  "term": "cama",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "gato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "perro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "vaca",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "niña",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "negro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "blanco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "comer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "dormir",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "leer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "come",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "duerme",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L01",
+  "term": "lee",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L02",
+  "term": "el amor",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L02",
+  "term": "el trabajo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L02",
+  "term": "trabajar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L03",
+  "term": "ser",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L03",
+  "term": "estar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L03",
+  "term": "Es…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L03",
+  "term": "¿Cómo estás?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L04",
+  "term": "grande",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L04",
+  "term": "chico",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L04",
+  "term": "bonito",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L05",
+  "term": "el",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L05",
+  "term": "la",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L05",
+  "term": "un",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L05",
+  "term": "una",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L06",
+  "term": "yo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L06",
+  "term": "tú",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L06",
+  "term": "usted",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L06",
+  "term": "él",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U07.L06",
+  "term": "ella",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "hoy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "muy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "bien",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "aquí",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "allá",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "mal",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L07",
+  "term": "ahí",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L08",
+  "term": "en",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L08",
+  "term": "de",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L08",
+  "term": "con",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L08",
+  "term": "a",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U07.L08",
+  "term": "para",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U07.L09",
+  "term": "y",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L09",
+  "term": "o",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L09",
+  "term": "pero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U07.L10",
+  "term": "caminan",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L01",
+  "term": "la ciudad",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L01",
+  "term": "el país",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L01",
+  "term": "nombre propio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L02",
+  "term": "sol",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L02",
+  "term": "luna",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L02",
+  "term": "masculino",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L02",
+  "term": "femenino",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L03",
+  "term": "la lección",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L03",
+  "term": "la canción",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L03",
+  "term": "la luz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L03",
+  "term": "la ciudad",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "día",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "mano",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "foto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "agua",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "el mapa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "el problema",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "la moto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "fría",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "el agua fría",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L04",
+  "term": "el águila",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "estudiante",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "cantante",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "el hombre",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "la mujer",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "la persona",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "el doctor",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L05",
+  "term": "la doctora",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L06",
+  "term": "singular",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L06",
+  "term": "plural",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L06",
+  "term": "el frijol",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L06",
+  "term": "los frijoles",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L07",
+  "term": "los",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L07",
+  "term": "las",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L07",
+  "term": "¿Dónde están…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L07",
+  "term": "¿Dónde está…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L08",
+  "term": "unos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L08",
+  "term": "unas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L09",
+  "term": "concordancia",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U08.L09",
+  "term": "aguas frescas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L01",
+  "term": "grande",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L01",
+  "term": "chico",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L01",
+  "term": "bonito",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L01",
+  "term": "barato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L01",
+  "term": "¿Cómo es?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "rojo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "blanco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "negro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "amarillo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "bonito",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "chico",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "barato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "carro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L02",
+  "term": "zapato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "feliz",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "fácil",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "difícil",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "grande",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "verde",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "azul",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L03",
+  "term": "café",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "mucho",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "mucha",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "muchos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "muchas; poco",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "poca",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "pocos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "pocas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "buen",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "mal",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "gran",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "bueno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L04",
+  "term": "malo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "nuevo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "viejo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "feo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "caro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "alto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "bajo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "bueno",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "malo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "rico",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "mayor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "joven",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "pequeño",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "largo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "grande",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "chico",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "bonito",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "barato",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "fácil",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L05",
+  "term": "difícil",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U09.L06",
+  "term": "son",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "yo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "tú",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "usted",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "él",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "ella",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "Ud.",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "¿Cómo estás?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "¿Cómo está?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "señor",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "señora",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "amigo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "niño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "bien",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L01",
+  "term": "gracias",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "nosotros",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "nosotras",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "ustedes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "ellos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "ellas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "Uds.",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "vosotros",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "vosotras",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L02",
+  "term": "¿Cómo están?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "te llamas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "se llama",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "nos llamamos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "se llaman",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "mi nombre es",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "me llamo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "¿cómo?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "mucho gusto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L03",
+  "term": "igualmente",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "infinitivo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "raíz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "terminación",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "cocinar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "comprar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "vender",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L04",
+  "term": "abrir",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L05",
+  "term": "español",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L05",
+  "term": "inglés",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L05",
+  "term": "música",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L05",
+  "term": "conjugar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L05",
+  "term": "-ar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L05",
+  "term": "los sábados",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L06",
+  "term": "sujeto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "aprender",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "vender",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "abrir",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "comer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "beber",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "leer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "escribir",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L07",
+  "term": "vivir",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "ser",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "maestro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "maestra",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "doctor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "doctora",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "enfermero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "enfermera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "mesero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "mesera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "ingeniero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "ingeniera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "estudiante",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "México",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "mexicano",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "Estados Unidos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "estadounidense",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "Canadá",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "canadiense",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "¿De dónde eres?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L08",
+  "term": "¿De dónde es usted?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "estar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "cansado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "contento",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "ocupado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "enfermo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "triste",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "en casa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "aquí",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "allá",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "bien",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "mal",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L09",
+  "term": "muy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L10",
+  "term": "¡Está rico!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L11",
+  "term": "tener",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L11",
+  "term": "años",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L11",
+  "term": "tener",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L12",
+  "term": "ir",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L12",
+  "term": "al",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L12",
+  "term": "¿Adónde…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L12",
+  "term": "¡Vamos!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "querer",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "hacer",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "la tarea",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "¿Puedo…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "¿Puedo pasar?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "Sí",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "claro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "poder",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "Pase",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "Te quiero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U10.L13",
+  "term": "taco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L01",
+  "term": "sujeto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L01",
+  "term": "predicado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L02",
+  "term": "llegar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L02",
+  "term": "llega",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L02",
+  "term": "el camión",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L03",
+  "term": "no",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L03",
+  "term": "nunca",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L03",
+  "term": "nada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L03",
+  "term": "No… nada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L03",
+  "term": "No… nunca",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L03",
+  "term": "la carne",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L04",
+  "term": "¿verdad?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L04",
+  "term": "¿no?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L04",
+  "term": "abierto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L04",
+  "term": "cerrado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L04",
+  "term": "el hijo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L04",
+  "term": "la hija",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "qué",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "quién",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "quiénes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "dónde",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "cuándo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "cómo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "cuánto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "a",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "os",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "as",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "por qué",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "porque",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "¿De dónde…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "¿Con quién…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L05",
+  "term": "¿Cuál es…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L06",
+  "term": "el número (de teléfono)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L06",
+  "term": "¿Cuántos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L06",
+  "term": "Cuántas…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L06",
+  "term": "el peso",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L06",
+  "term": "los pesos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L06",
+  "term": "¿Cuál es tu número?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "hay",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "no hay",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "¿hay…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "mucho",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "mucha",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "muchos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "muchas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "por aquí",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L07",
+  "term": "la colonia",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "sobre",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "debajo de",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "al lado de",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "enfrente de",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "cerca de",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "lejos de",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "del",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "el centro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "la esquina",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "arriba de",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "abajo de",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "encima de",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "frente a",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "detrás de",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "entre",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L08",
+  "term": "la iglesia",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L09",
+  "term": "la tiendita",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L09",
+  "term": "al fondo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L09",
+  "term": "el cajero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L10",
+  "term": "tener … años",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L10",
+  "term": "¿Cuántos años…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L10",
+  "term": "¿De quién es",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L10",
+  "term": "son…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L10",
+  "term": "de",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "mi(s)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "tu(s)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "su(s)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "nuestro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "a",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "os",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "as",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "de él",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "de ella",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "de usted",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "de ellos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "de ustedes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "el esposo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "la esposa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L11",
+  "term": "vuestro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "porque",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "también",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "e",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "i-",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "hi-",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "u",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "o-",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "ho-",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "y",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "o",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U11.L12",
+  "term": "pero",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "delgado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "de estatura mediana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "el pelo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "los ojos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "corto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "largo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "chino",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "lacio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "usar lentes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "simpático",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "amable",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "trabajador",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "serio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "divertido",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "tímido",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "inteligente",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "muy",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "un poco",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "güero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "moreno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "chaparro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "gordito",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "platicador",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "la barba",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "güero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "moreno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "Chaparro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "gordito",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "alto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "bajo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "joven",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L02",
+  "term": "mayor",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "la hora",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "¿Qué hora es?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "Es la una",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "Son las…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "y cuarto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "y media",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "menos cuarto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "un cuarto para…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "cinco",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "diez para…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "¿A qué hora…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "a la",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "a las",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "de la mañana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "de la tarde",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "de la noche",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "de… a…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "el mediodía",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "la clase",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "¿Qué horas son?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "la medianoche",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "en punto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L03",
+  "term": "la reunión",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "desayunar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "llegar (a)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "regresar (a)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "cenar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "manejar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "tomar el camión",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "tomar el metro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "el desayuno",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "la comida",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "la cena",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "el trabajo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "el compañero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "la compañera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "todos los días",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "normalmente",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "primero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "después",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "duermo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "dormir",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "me levanto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "me baño",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "luego",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "trabajar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "estudiar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "comer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "leer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "escuchar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "caminar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "ir",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L04",
+  "term": "hacer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "necesitar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "tener que",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "algo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "descansar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "comprar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "el boleto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "el examen",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "la ayuda",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "tener",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L05",
+  "term": "poder",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "gustar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "gusta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "gustan",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "me",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "te",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "le",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "nos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L06",
+  "term": "les",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "a mí",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "a ti",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "tampoco",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "encantar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "me encanta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "me encantan",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "preferir",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "prefiero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "prefieres",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "prefiere",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "bailar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "cantar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "nadar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "viajar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "la música",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "el futbol",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "las películas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "también",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L07",
+  "term": "gustar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "ir a",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "el fin de semana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "la próxima semana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "hoy en la noche",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "mañana en la mañana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "¡Vamos a…!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "la playa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L08",
+  "term": "salir",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "querer",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "poder",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "¿Puedes…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "¿Puedo…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "¿Me puede ayudar?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "aprender",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "pasar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "tener que",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L09",
+  "term": "viajar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L10",
+  "term": "el tráfico",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L10",
+  "term": "el jefe",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L10",
+  "term": "la jefa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U12.L12",
+  "term": "¡Saludos!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "esposo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "esposa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "enfermero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "a",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "mi nombre es…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "me dicen…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "videollamada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "me llamo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "soy de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "vivo en",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L01",
+  "term": "tengo… años",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "pelo lacio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "pelo chino",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "barba",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "bigote",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "delgado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "a",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "alto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "bajo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "güero",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "moreno",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "simpático",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "lentes",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "pelo largo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "corto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L02",
+  "term": "negro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "nombre completo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "apellido paterno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "materno",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "celular",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "correo electrónico",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "domicilio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "firma",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "¿cuál?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "arroba",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "punto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "guion bajo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L03",
+  "term": "¿Me da su…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "la fecha",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "el cumpleaños",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "¿A cuántos estamos?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "confirma",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "colonia",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "hoy",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "mañana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L04",
+  "term": "la tarde",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "el horario",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "de… a…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "la cita",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "el consultorio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "la salida",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "con destino a",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "el andén",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "habla…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "un cuarto para…",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "cinco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "diez para…",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "abierto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L05",
+  "term": "cerrado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "se levanta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "se duerme",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "pan dulce",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "primero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "después",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "luego",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "en la noche",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "la tele",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "ve",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "ver",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "trabajar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "desayunar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "comer",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "cenar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "tomar el camión",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "el metro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "llegar",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L06",
+  "term": "salir",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "agua de jamaica",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "comida corrida",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "guisado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "el mesero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "la mesera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "sopa",
+  "role": "recicla",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "tortillas",
+  "role": "recicla",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "la cuenta",
+  "role": "recicla",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "¿Qué va a querer?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "¿y de tomar?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "el postre",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "pollo en mole",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "arroz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "horchata",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L07",
+  "term": "joven",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "cien",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "ciento",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "doscientos… novecientos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "mil",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "el ticket",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "el total",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "el efectivo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "el cambio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "los centavos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "¿Cuánto le debo?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "la propina",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "IVA",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "¿Cuánto es?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L08",
+  "term": "la cuenta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "el elote",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "los nopales",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "la cebolla",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "la papa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "el cilantro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "medio kilo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "un cuarto (de kilo)",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "la pieza",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "jitomate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "aguacate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "chile",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "plátano",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "limón",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L09",
+  "term": "kilo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "siga derecho",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "dé vuelta a la derecha",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "izquierda",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "cruce la calle",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "camine",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "a dos cuadras",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "en la esquina",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "a mano derecha",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "la parada del camión",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "la estación del metro",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "el zócalo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "la avenida",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "el banco",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "la farmacia",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "el mercado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "el parque",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "la iglesia",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "enfrente de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "al lado de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "cerca de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "lejos de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L10",
+  "term": "la tiendita",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "la sala",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el comedor",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "la recámara",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el patio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el refri",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el depa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "amueblado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "incluye",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "al mes",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "informes",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el piso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "se renta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "se vende",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "favor de…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "la cocina",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el baño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "el cuarto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "la cama",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L11",
+  "term": "la puerta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "¿Te late?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "sale",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "va",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "los boletos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "entradas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "las palomitas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "la película",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "la entrada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "lleven",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "avísenme",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "q",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "xq",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "tmb",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "vamos",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "nos vemos",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "tengo que",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L12",
+  "term": "no puedo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "el clima",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "hace calor",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "frío",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "sol",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "viento",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "fresco",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "llueve",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "está nublado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "la lluvia",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "grados",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "máxima",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "el paraguas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "la sombrilla",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "el suéter",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "la chamarra",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "la tableta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "cada… horas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "el dolor de cabeza",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "de estómago",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "la fiebre",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "tome",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "no tome",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U13.L13",
+  "term": "No se deje al alcance de los niños",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "me llamo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "soy de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "vivo en",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "mucho gusto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "igualmente",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "mi correo es…",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "arroba",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "punto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "encantado",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "encantada",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "¿Y usted?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "¿Y tú?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "quiero inscribirme a…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "¿En qué le puedo ayudar?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "tome asiento",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L01",
+  "term": "el taller",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "¿Quién es…?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "los papás",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "el esposo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la esposa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la pareja",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "el novio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la novia",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "el primo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la prima",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "el tío",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la tía",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "mayor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "menor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "mi hermano mayor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "nuestro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "nuestra",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "el sobrino",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la sobrina",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "los nietos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L02",
+  "term": "la mascota",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "alto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "bajo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "delgado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "simpático",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "trabajador",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "el pelo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "los ojos",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "largo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "corto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "lacio",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "chino",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "barba",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "bigote",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "lentes",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "serio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "seria",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "amable",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "platicador",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "platicadora",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "joven",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "mayor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "canoso",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "canosa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "gafas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L03",
+  "term": "lentes",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la casa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el cuarto",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la cocina",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el baño",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la cama",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la mesa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la silla",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la puerta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la ventana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la sala",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la recámara",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el patio",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el refri",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el depa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "al lado de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "enfrente de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "cerca de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "lejos de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "sobre",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "debajo de",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el sillón",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el escritorio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la estufa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "el clóset",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "la escalera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "chico",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L04",
+  "term": "pequeño",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "nunca",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "normalmente",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "siempre",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "a veces",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "en la mañana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "en la tarde",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "en la noche",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "descansar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "el gimnasio",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "los fines de semana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L05",
+  "term": "como a las…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "¿Me da…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "¿Me trae…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "Quisiera…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "¿Qué hay de comer?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "para llevar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "para comer aquí",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "más",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "¿Me pasas…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "tú",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "comida corrida",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "sopa",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "guisado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "tortillas",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "agua de jamaica",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "la cuenta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "el mesero",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "la mesera",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "joven",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "¿Algo más?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "Ahorita se lo traigo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L06",
+  "term": "¿Me regala…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "¿Qué guisados hay?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "¿Pica?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "¿Y de tomar?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "sin",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "sin carne",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "sin chile",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "con",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "Aquí tiene",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "la propina",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "la tinga",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "las calabacitas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "los chiles rellenos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "la sopa de fideo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "el arroz",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "de postre",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L07",
+  "term": "¡Provecho!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "este",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "esta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "estos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "estas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "ese",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "esa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "esos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "esas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "esto",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "eso",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "¿A cómo…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "medio kilo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "un cuarto (de kilo)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "la pieza",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "a diez la pieza",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "Es todo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "gracias",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "elote",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "jitomate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "chile",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "aguacate",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "nopales",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "cebolla",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "plátano",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "limón",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "manzana",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "¿Algo más?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "aquel",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "aquella",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "la piña",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "la guayaba",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "¡Pásele!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "¿Qué le damos?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "güera",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L08",
+  "term": "güero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "siga derecho",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "dé vuelta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "la cuadra",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "la esquina",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "la parada del camión",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "el metro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "¿Me puede decir…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "¿Sabe dónde está…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "por aquí",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "¿Está lejos? ¿Está cerca?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "a la derecha",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "a la izquierda",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "(todo) derecho",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "el cajero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "mire",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "ándele",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "usted",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "ándale",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L09",
+  "term": "como a cinco minutos",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¿Quieres…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¿Vamos a",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "al…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¡Claro!",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¿A qué hora?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "Nos vemos en…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "No puedo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "tengo que…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¿Otro día?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¡Qué lástima!",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¿Y si…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¡Sale!",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¡Va!",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "voy a",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "tengo que",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "puedo",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "el cine",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "la película",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "los boletos",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L10",
+  "term": "¿Te late?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la chamarra",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "el suéter",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la playera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la camisa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "el pantalón",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la falda",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "el vestido",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "los zapatos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "los tenis",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "las sandalias",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la gorra",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "el impermeable",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "el paraguas",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la sombrilla",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "tener frío",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "tener calor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "tener hambre",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "tener sed",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "tener sueño",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "hace calor",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "frío",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "sol",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "llueve",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "está nublado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "los shorts",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "la bufanda",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "los guantes",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "traer puesto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L11",
+  "term": "¿Qué traes puesto?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la cabeza",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "el estómago",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la garganta",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la espalda",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la muela",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "los ojos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "el oído",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "los pies",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la mano",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "el brazo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la pierna",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "me duele(n)",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "tengo gripa",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "tengo tos",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "tengo fiebre",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "¿Tiene algo para…?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la pastilla",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la tableta",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "cada… horas",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "¿Desde cuándo?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "desde ayer",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "el dolor de…",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la panza",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "la oreja",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L12",
+  "term": "el oído",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "primero",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "después",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "luego",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "los fines de semana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "quiero aprender…",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "¿Platicamos?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "platicar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "el intercambio de idiomas",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "el perfil",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "jubilado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U14.L13",
+  "term": "jubilada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "hola",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "buenos días",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "buenas tardes",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "buenas noches",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "¿qué tal?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "bien",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "muy bien",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "mal",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "cansado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "contento",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "ocupado",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "aquí nomás",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "ahí la llevo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "don",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L01",
+  "term": "doña",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "que le vaya bien",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "que te vaya bien",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "igualmente",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "cuídese",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "cuídate",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "usted también",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "tú también",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "¡provecho!",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "hasta mañana",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "con permiso",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "gracias",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "de nada",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "nos vemos",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "hasta luego",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "¿mande?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "a usted",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "gracias",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "pásele",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "adelante",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "propio",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "¿me regala…?",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "bye",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L02",
+  "term": "bai",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "disculpe",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "joven",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "señorita",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "señora",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "señor",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "don",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "doña",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "oiga",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "güero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "güera",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "güerito",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "güerita",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "jefe",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "amigo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "amiga",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "seño",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "marchante",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L03",
+  "term": "marchanta",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "puedes hablarme de tú",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "¿nos hablamos de tú?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "ustedes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "tú",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "usted",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "háblame de tú",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "licenciado",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "licenciada",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "ingeniero",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "ingeniera",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L04",
+  "term": "vosotros",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "carro",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "celular",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "computadora",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "camión",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "departamento",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "recámara",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "refrigerador",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "jugo",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "lentes",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "playera",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "chamarra",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "platicar",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "cuadra",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "alberca",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "popote",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "depa",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "refri",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "chamba",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "lana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L05",
+  "term": "¡qué padre!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L06",
+  "term": "¡qué padre!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L06",
+  "term": "sale",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L06",
+  "term": "¿te late?",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L06",
+  "term": "va",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "ahorita",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "al rato",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "luego",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "luego luego",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "ahorita no",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "marcar",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "¿Como a qué hora?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "¿A qué hora exactamente?",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "Ahorita no",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "gracias",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L07",
+  "term": "Nos vemos al rato",
+  "role": "introduce",
+  "depth": "productivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "entre semana",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "el Grito",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "las fiestas patrias",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "la ofrenda",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "el cempasúchil",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "el pan de muerto",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "la comida",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "la comida corrida",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "el tianguis",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "el camión",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "el metro",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "¡provecho!",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L08",
+  "term": "la fonda",
+  "role": "recicla",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "troca",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "lonche",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "¡ira!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "¡bomba!",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "coche",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "zumo",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "móvil",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "ordenador",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "vosotros",
+  "role": "introduce",
+  "depth": "receptivo"
+ },
+ {
+  "lesson": "U15.L09",
+  "term": "queréis",
+  "role": "introduce",
+  "depth": "receptivo"
+ }
+]

@@ -1,0 +1,387 @@
+// Quality checks for the vocabulary catalogue (Tarjeta 06 §9).
+//
+// Two severities:
+//   - "error": the data is broken or breaks a rule that is never a judgement
+//     call (unknown ids, impossible values, a draft used in a lesson, an
+//     article that contradicts the gender). CI fails on any error.
+//   - "aviso": something a person should look at (a likely duplicate, a
+//     Spain-default word, an example that does not show the word). Automated
+//     checks find candidates; people decide (Tarjeta 06 §9: "las decisiones
+//     lingüísticas importantes deben poder revisarse y aprobarse por una persona").
+//     Warnings go to the vocabulary report, not to CI.
+import { CATEGORIES_BY_ID } from "./categories";
+import {
+  CONTRAST_DECK,
+  FEMININE_WITH_EL,
+  fold,
+  normalize,
+  regularPlural,
+  withoutArticle,
+  type CurriculumTerm,
+  type VocabularyCatalogue,
+} from "./catalog";
+import { ENRICHED, COURSE_LINK_OVERRIDES } from "./enriched";
+import { SITUATIONS } from "./groups";
+import { NEW_ENTRIES_SOURCE } from "./data/new-entries";
+import { SKIP_REASONS, TERM_LINKS, TERM_SKIPS } from "./data/curriculum-decisions";
+import curriculumTerms from "./data/curriculum-terms.json";
+import {
+  CEFR_LEVELS,
+  CONTENT_STATUSES,
+  MEXICAN_USES,
+  PARTS_OF_SPEECH,
+  PUBLISHABLE_STATUSES,
+  REGISTERS,
+  RELATION_TYPES,
+  VARIETIES,
+  type VocabularyMeaning,
+} from "./types";
+
+export type Severity = "error" | "aviso";
+
+export interface Issue {
+  severity: Severity;
+  /** Short check code, e.g. "articulo-genero". */
+  check: string;
+  /** The sense, entry or reference the issue is about. */
+  id?: string;
+  message: string;
+}
+
+/** What each check looks for, for the report. */
+export const CHECKS: Record<string, { severity: Severity; area: string; description: string }> = {
+  "id-duplicado": { severity: "error", area: "Duplicados", description: "Dos sentidos o dos entradas con el mismo id" },
+  "valor-invalido": { severity: "error", area: "Estructura", description: "Un campo con un valor fuera de su lista (nivel, registro, estado…)" },
+  "referencia-rota": { severity: "error", area: "Estructura", description: "Un id que no existe (categoría, situación, sentido, lección)" },
+  "publicacion": { severity: "error", area: "Contenido pedagógico", description: "Un borrador o un elemento archivado usado en una lección o un grupo; un «aprobado» sin revisor" },
+  "articulo-genero": { severity: "error", area: "Gramática", description: "El artículo contradice el género" },
+  "registro": { severity: "error", area: "Español mexicano", description: "Lo vulgar solo puede ser receptivo y desde C1; lo receptivo no puede pedirse en producción" },
+  "nivel-sin-fuente": { severity: "error", area: "Contenido pedagógico", description: "Un nivel MCER asignado sin decir de dónde viene" },
+  "signos": { severity: "error", area: "Gramática", description: "¿? o ¡! sin pareja en un ejemplo" },
+  "entrada-nueva": { severity: "error", area: "Duplicados", description: "Una entrada nueva que repite un sentido existente, con un id sin «v-» o publicada sin revisión" },
+  "duplicado-probable": { severity: "aviso", area: "Duplicados", description: "La misma palabra con la misma categoría gramatical en dos sentidos que no están declarados como alias" },
+  "genero-dudoso": { severity: "aviso", area: "Gramática", description: "Terminación que no suele ir con ese género (puede ser una excepción real)" },
+  "plural-dudoso": { severity: "aviso", area: "Gramática", description: "Plural distinto del que dan las reglas" },
+  "variante-de-espana": { severity: "aviso", area: "Español mexicano", description: "Palabra habitual en España y poco natural en México, sin etiqueta regional" },
+  "vosotros": { severity: "aviso", area: "Español mexicano", description: "Formas de vosotros en un ejemplo que no está etiquetado como de España" },
+  "ejemplo-sin-palabra": { severity: "aviso", area: "Contenido pedagógico", description: "El ejemplo no muestra la palabra" },
+  "ejemplo-repetido": { severity: "aviso", area: "Contenido pedagógico", description: "El mismo ejemplo en varios sentidos" },
+  "traduccion": { severity: "aviso", area: "Traducciones", description: "Traducción igual al español o verbo sin «to»" },
+  "sin-categoria": { severity: "aviso", area: "Organización", description: "Sentido sin categoría" },
+  "definicion-compleja": { severity: "aviso", area: "Contenido pedagógico", description: "Definición demasiado larga para el nivel" },
+  "grupo-pobre": { severity: "aviso", area: "Organización", description: "Grupo o sección con muy pocas palabras" },
+  "enlace-ambiguo": { severity: "aviso", area: "Integración con cursos", description: "Una palabra de una lección coincide con varios sentidos: una persona debe elegir" },
+};
+
+const STATUS = new Set<string>(CONTENT_STATUSES);
+const LEVELS = new Set<string>(CEFR_LEVELS);
+const POS = new Set<string>(PARTS_OF_SPEECH);
+const REG = new Set<string>(REGISTERS);
+const VAR = new Set<string>(VARIETIES);
+const MXU = new Set<string>(MEXICAN_USES);
+const REL = new Set<string>(RELATION_TYPES);
+const SITUATION_IDS = new Set(SITUATIONS.map((s) => s.id));
+
+/** Masculine nouns in -a and feminine nouns in -o that are correct. */
+const MASCULINE_IN_A = new Set([
+  "día", "mapa", "problema", "sistema", "programa", "idioma", "tema", "clima", "planeta", "sofá", "papá",
+  "drama", "poema", "esquema", "dilema", "fantasma", "panorama", "cometa", "tranvía", "diploma", "lema",
+  "síntoma", "enigma", "dogma", "aroma", "pijama", "piyama", "guardia", "policía", "cura", "atleta", "artista",
+]);
+const FEMININE_IN_O = new Set(["mano", "foto", "moto", "radio", "libido", "modelo", "testigo", "soprano", "seño", "macro"]);
+
+/**
+ * Words that are the everyday choice in Spain but sound foreign in Mexico,
+ * with the Mexican word. Only the clear cases; each warning is for a person
+ * to confirm (Tarjeta 04 §10.6: Spain usage is accepted, never the default).
+ */
+const SPAIN_DEFAULT: Record<string, string> = {
+  coche: "carro",
+  ordenador: "computadora",
+  zumo: "jugo",
+  móvil: "celular",
+  billete: "boleto",
+  ascensor: "elevador",
+  gafas: "lentes",
+  patata: "papa",
+  melocotón: "durazno",
+  nevera: "refrigerador",
+  aparcar: "estacionar",
+  camarero: "mesero",
+  vale: "sale / está bien",
+  guay: "padre / chido",
+  tiza: "gis",
+  zapatillas: "tenis",
+  aseo: "baño",
+  coger: "tomar / agarrar",
+  conducir: "manejar",
+};
+
+// The pronoun "os" and the vosotros verb endings (habláis, coméis); "-ís" is
+// left out because it also ends ordinary words (país, maíz).
+const VOSOTROS = /(?<![\p{L}])(vosotros|vosotras|os)(?![\p{L}])|\p{L}+(?<!s)(?:áis|éis)(?![\p{L}])/iu; // not dieciséis
+
+export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
+  const issues: Issue[] = [];
+  const add = (check: string, message: string, id?: string) =>
+    issues.push({ severity: CHECKS[check].severity, check, message, ...(id ? { id } : {}) });
+
+  // Ids ---------------------------------------------------------------------
+  const seen = new Set<string>();
+  for (const m of c.meanings) {
+    if (seen.has(m.id)) add("id-duplicado", `Sentido repetido: ${m.id}`, m.id);
+    seen.add(m.id);
+  }
+  const seenEntries = new Set<string>();
+  for (const e of c.entries) {
+    if (seenEntries.has(e.id)) add("id-duplicado", `Entrada repetida: ${e.id}`, e.id);
+    seenEntries.add(e.id);
+    if (!STATUS.has(e.status)) add("valor-invalido", `Estado «${e.status}»`, e.id);
+    for (const id of e.meaningIds) if (!c.meaningsById.has(id)) add("referencia-rota", `La entrada cita ${id}`, e.id);
+  }
+
+  // Each sense --------------------------------------------------------------
+  const linkedProductive = new Set(c.courseLinks.filter((l) => l.depth === "productivo").map((l) => l.meaningId));
+  for (const m of c.meanings) {
+    checkMeaning(m, add, linkedProductive.has(m.id));
+  }
+
+  // Forms -------------------------------------------------------------------
+  for (const f of c.forms) {
+    const m = c.meaningsById.get(f.meaningId);
+    if (!m) {
+      add("referencia-rota", `Forma de un sentido que no existe: ${f.meaningId}`);
+      continue;
+    }
+    const head = f.singular ?? withoutArticle(m.es);
+    if (f.articleDef === "la" || f.articleDef === "las") {
+      if (f.gender && f.gender !== "femenino") add("articulo-genero", `«${f.articleDef} ${head}» marcado como ${f.gender}`, m.id);
+    }
+    if (f.articleDef === "los" && f.gender === "femenino") add("articulo-genero", `«los ${head}» marcado como femenino`, m.id);
+    if (f.articleDef === "el" && f.gender === "femenino" && !FEMININE_WITH_EL.has(head.split(" ")[0])) {
+      add("articulo-genero", `«el ${head}» marcado como femenino`, m.id);
+    }
+    if (f.singular && f.gender) {
+      // In a compound (el fin de semana, el agua fresca) the first word carries the gender.
+      const w = f.singular.split(" ")[0];
+      if (f.gender === "masculino" && /a$/.test(w) && !MASCULINE_IN_A.has(w) && !/(ista|día|grama|sistema|digma)$/.test(w)) {
+        add("genero-dudoso", `«el ${w}»: masculino terminado en -a`, m.id);
+      }
+      if (f.gender === "femenino" && /o$/.test(w) && !FEMININE_IN_O.has(w)) {
+        add("genero-dudoso", `«la ${w}»: femenino terminado en -o`, m.id);
+      }
+    }
+    if (f.singular && f.plural) {
+      const expected = regularPlural(f.singular);
+      if (expected && expected !== f.plural) add("plural-dudoso", `${f.singular} → ${f.plural} (la regla da ${expected})`, m.id);
+    }
+  }
+
+  // Examples ----------------------------------------------------------------
+  const exampleCount = new Map<string, string[]>();
+  for (const ex of c.examples) {
+    const m = c.meaningsById.get(ex.meaningId);
+    if (!m) {
+      add("referencia-rota", `Ejemplo de un sentido que no existe: ${ex.id}`);
+      continue;
+    }
+    if (count(ex.es, "¿") !== count(ex.es, "?") || count(ex.es, "¡") !== count(ex.es, "!")) {
+      add("signos", `«${ex.es}»`, m.id);
+    }
+    if (ex.situationId && !SITUATION_IDS.has(ex.situationId)) add("referencia-rota", `Situación «${ex.situationId}»`, ex.id);
+    const spain = m.regions.includes("es-ES");
+    if (!spain && VOSOTROS.test(ex.es) && !/\b(vosotros|vosotras)\b/i.test(m.es)) add("vosotros", `«${ex.es}»`, m.id);
+    if (m.pos !== "frase" && !showsWord(m, ex.es)) add("ejemplo-sin-palabra", `«${withoutArticle(m.es)}» no aparece en «${ex.es}»`, m.id);
+    const key = normalize(ex.es);
+    exampleCount.set(key, [...(exampleCount.get(key) ?? []), m.id]);
+  }
+  for (const [text, ids] of exampleCount) {
+    const distinct = [...new Set(ids)].filter((id) => !c.aliases.has(id));
+    if (distinct.length > 1) add("ejemplo-repetido", `«${text}» en ${distinct.join(", ")}`, distinct[0]);
+  }
+
+  // Duplicates --------------------------------------------------------------
+  const byKey = new Map<string, VocabularyMeaning[]>();
+  for (const m of c.meanings) {
+    if (c.aliases.has(m.id) || m.source.deckSlug === CONTRAST_DECK) continue;
+    for (const part of m.es.split(/\s*\/\s*/)) {
+      const key = `${fold(withoutArticle(part))}|${m.pos}`;
+      const list = byKey.get(key) ?? [];
+      if (!list.includes(m)) byKey.set(key, [...list, m]);
+    }
+  }
+  for (const [key, list] of byKey) {
+    if (list.length < 2) continue;
+    // Different English means probably different senses (café/coffee, café/brown share no POS anyway).
+    const sameMeaning = list.filter((m) => overlap(m.en, list[0].en));
+    if (sameMeaning.length > 1) {
+      add("duplicado-probable", `«${key.split("|")[0]}»: ${sameMeaning.map((m) => `${m.id} (${m.en})`).join(" · ")}`, sameMeaning[0].id);
+    }
+  }
+
+  // New entries ---------------------------------------------------------------
+  const existingKeys = new Map<string, string>();
+  for (const m of c.meanings) {
+    if (m.source.deckSlug === NEW_ENTRIES_SOURCE) continue;
+    for (const part of m.es.split(/\s*\/\s*/)) existingKeys.set(`${fold(withoutArticle(part))}|${m.pos}`, m.id);
+  }
+  for (const m of c.meanings) {
+    if (m.source.deckSlug !== NEW_ENTRIES_SOURCE) continue;
+    if (!m.id.startsWith("v-")) add("entrada-nueva", `El id de una entrada nueva empieza con «v-»: ${m.id}`, m.id);
+    const dup = existingKeys.get(`${fold(withoutArticle(m.es))}|${m.pos}`);
+    if (dup) add("entrada-nueva", `«${m.es}» ya existe como ${dup}: declárala como alias o enlázala, no la dupliques`, m.id);
+    if (PUBLISHABLE_STATUSES.includes(m.status) && !m.review?.by) add("entrada-nueva", "Publicada sin revisión registrada", m.id);
+  }
+
+  // Curriculum decisions -----------------------------------------------------
+  const termSet = new Set((curriculumTerms as CurriculumTerm[]).map((t) => t.term));
+  for (const [term, id] of Object.entries(TERM_LINKS)) {
+    if (!termSet.has(term)) add("referencia-rota", `Enlace de término que ninguna lección nombra: «${term}»`);
+    if (!c.meaningsById.has(id)) add("referencia-rota", `«${term}» enlazado a ${id}, que no existe`);
+  }
+  for (const [term, reason] of Object.entries(TERM_SKIPS)) {
+    if (!termSet.has(term)) add("referencia-rota", `Término omitido que ninguna lección nombra: «${term}»`);
+    if (!(reason in SKIP_REASONS)) add("valor-invalido", `Razón «${reason}» para «${term}»`);
+    if (term in TERM_LINKS) add("valor-invalido", `«${term}» está a la vez enlazado y omitido`);
+  }
+
+  // Aliases -----------------------------------------------------------------
+  for (const [from, to] of c.aliases) {
+    if (!c.meaningsById.has(from)) add("referencia-rota", `Alias desde un sentido que no existe: ${from}`);
+    if (!c.meaningsById.has(to)) add("referencia-rota", `Alias hacia un sentido que no existe: ${to}`, from);
+    if (c.aliases.has(to)) add("referencia-rota", `Alias en cadena: ${from} → ${to} → ${c.aliases.get(to)}`, from);
+  }
+
+  // Curated data ------------------------------------------------------------
+  for (const id of Object.keys(ENRICHED)) if (!c.meaningsById.has(id)) add("referencia-rota", `Ampliación de un sentido que no existe: ${id}`);
+  for (const r of c.relations) {
+    if (!REL.has(r.type)) add("valor-invalido", `Relación «${r.type}»`, r.from);
+    for (const id of [r.from, r.to]) if (!c.meaningsById.has(id)) add("referencia-rota", `Relación con ${id}`, r.from);
+  }
+  for (const col of c.collocations) {
+    for (const id of [col.meaningId, ...(col.withMeaningIds ?? [])]) {
+      if (!c.meaningsById.has(id)) add("referencia-rota", `Colocación «${col.es}» cita ${id}`, col.id);
+    }
+  }
+  for (const v of c.variants) if (!VAR.has(v.variety)) add("valor-invalido", `Variedad «${v.variety}»`, v.meaningId);
+
+  // Groups ------------------------------------------------------------------
+  for (const g of c.groups) {
+    if (g.situationId && !SITUATION_IDS.has(g.situationId)) add("referencia-rota", `Situación «${g.situationId}»`, g.id);
+    const total = g.sections.reduce((n, s) => n + s.meaningIds.length, 0);
+    if (total < 6) add("grupo-pobre", `«${g.titleEs}» tiene ${total} palabras`, g.id);
+    for (const s of g.sections) {
+      if (!s.meaningIds.length) add("grupo-pobre", `«${g.titleEs}»: sección «${s.kind}» vacía`, g.id);
+      for (const id of s.meaningIds) {
+        const m = c.meaningsById.get(id);
+        if (!m) add("referencia-rota", `«${g.titleEs}» cita ${id}`, g.id);
+        else if (!PUBLISHABLE_STATUSES.includes(m.status)) add("publicacion", `«${g.titleEs}» usa ${id} (${m.status})`, g.id);
+      }
+    }
+  }
+
+  // Course links ------------------------------------------------------------
+  const lessons = new Set((curriculumTerms as CurriculumTerm[]).map((t) => t.lesson));
+  const termKeys = new Set((curriculumTerms as CurriculumTerm[]).map((t) => `${t.lesson}|${t.term}`));
+  for (const key of Object.keys(COURSE_LINK_OVERRIDES)) {
+    if (!termKeys.has(key)) add("referencia-rota", `Elección manual para un término que la lección no tiene: ${key}`);
+    const target = COURSE_LINK_OVERRIDES[key];
+    if (target && !c.meaningsById.has(target)) add("referencia-rota", `Elección manual hacia ${target}`, key);
+  }
+  for (const link of c.courseLinks) {
+    const m = c.meaningsById.get(link.meaningId);
+    if (!m) {
+      add("referencia-rota", `Enlace a un sentido que no existe: ${link.meaningId}`);
+      continue;
+    }
+    if (link.lesson && !lessons.has(link.lesson)) add("referencia-rota", `Lección ${link.lesson}`, m.id);
+    if (!PUBLISHABLE_STATUSES.includes(m.status)) add("publicacion", `${link.lesson} usa ${m.id} (${m.status})`, m.id);
+    if (link.needsReview) add("enlace-ambiguo", `${link.lesson} «${m.es}»: elegido ${m.id}`, m.id);
+  }
+
+  return issues;
+}
+
+function checkMeaning(m: VocabularyMeaning, add: (check: string, message: string, id?: string) => void, productive: boolean) {
+  if (!POS.has(m.pos)) add("valor-invalido", `Categoría gramatical «${m.pos}» (tipo de tarjeta «${m.source.kind}»)`, m.id);
+  if (m.level !== null && !LEVELS.has(m.level)) add("valor-invalido", `Nivel «${m.level}»`, m.id);
+  if (m.level !== null && m.levelSource === "pendiente") add("nivel-sin-fuente", `Nivel ${m.level} sin fuente`, m.id);
+  if (!REG.has(m.register)) add("valor-invalido", `Registro «${m.register}»`, m.id);
+  if (!MXU.has(m.mexicanUse)) add("valor-invalido", `Uso en México «${m.mexicanUse}»`, m.id);
+  if (!STATUS.has(m.status)) add("valor-invalido", `Estado «${m.status}»`, m.id);
+  for (const r of m.regions) if (!VAR.has(r)) add("valor-invalido", `Variedad «${r}»`, m.id);
+  for (const id of m.categoryIds) if (!CATEGORIES_BY_ID.has(id)) add("referencia-rota", `Categoría «${id}»`, m.id);
+  for (const id of m.situationIds) if (!SITUATION_IDS.has(id)) add("referencia-rota", `Situación «${id}»`, m.id);
+  if (!m.categoryIds.length) add("sin-categoria", `«${m.es}» (${m.source.deckSlug})`, m.id);
+  if (m.status === "aprobado" && !m.review?.by) add("publicacion", "Aprobado sin revisor", m.id);
+
+  if (m.register === "vulgar") {
+    const late = m.level === "C1" || m.level === "C2";
+    if (!m.receptiveOnly || !late) add("registro", "Vulgar: solo receptivo y desde C1", m.id);
+  }
+  if (m.receptiveOnly && productive) add("registro", "Receptivo solo, pero una lección lo pide en producción", m.id);
+
+  const head = fold(withoutArticle(m.es));
+  for (const [spain, mexico] of Object.entries(SPAIN_DEFAULT)) {
+    if (head === fold(spain) && !m.regions.includes("es-ES")) add("variante-de-espana", `«${m.es}»: en México se dice «${mexico}»`, m.id);
+  }
+
+  // Loanwords and cognates (hospital, mole) are legitimate translations for nouns.
+  if (normalize(m.en) === normalize(m.es) && !["frase", "sustantivo"].includes(m.pos)) {
+    add("traduccion", `Traducción igual al español: «${m.en}»`, m.id);
+  }
+  if (m.pos === "verbo" && !/^to\b/i.test(m.en.trim()) && !/\s/.test(withoutArticle(m.es))) {
+    add("traduccion", `Verbo sin «to»: «${m.en}»`, m.id);
+  }
+  if (m.definitionEs && (m.level === "Pre-A1" || m.level === "A1") && m.definitionEs.split(/\s+/).length > 16) {
+    add("definicion-compleja", `${m.definitionEs.split(/\s+/).length} palabras para ${m.level}`, m.id);
+  }
+}
+
+function count(text: string, ch: string): number {
+  return text.split(ch).length - 1;
+}
+
+/**
+ * Whether an example shows the word. Compares stems, so inflected forms count
+ * (pagar → pago, mesa → mesas, rojo → roja); a stem change (soltar → suelto)
+ * or a different word (súper for supermercado) is left for a person to judge.
+ */
+function showsWord(m: VocabularyMeaning, example: string): boolean {
+  const ex = fold(example);
+  const parts = m.es.split(/\s*\/\s*/).map((p) => fold(withoutArticle(p)));
+  return parts.some((part) => {
+    const words = part.split(" ").filter((w) => w.length > 2);
+    if (!words.length) return ex.includes(part);
+    return words.every((w) => ex.includes(stem(w, m.pos)));
+  });
+}
+
+function stem(word: string, pos: VocabularyMeaning["pos"]): string {
+  let s = word;
+  if (pos === "verbo") s = s.replace(/(ar|er|ir)(se)?$/, "");
+  else if (s.length > 4) s = s.replace(/(es|s|a|o|e)$/, "");
+  return s.length >= 3 ? s : word.slice(0, 3);
+}
+
+/** Whether two English glosses share a content word (a cheap sameness test for duplicates). */
+function overlap(a: string, b: string): boolean {
+  const words = (s: string) =>
+    new Set(
+      normalize(s)
+        .split(/[\s/;,]+/)
+        .filter((w) => w.length > 2 && !["the", "and", "for", "you", "your", "with", "one"].includes(w)),
+    );
+  const wa = words(a);
+  for (const w of words(b)) if (wa.has(w)) return true;
+  return false;
+}
+
+/** Issues grouped by check, most severe first. */
+export function summarize(issues: Issue[]): { check: string; severity: Severity; count: number; examples: Issue[] }[] {
+  const by = new Map<string, Issue[]>();
+  for (const i of issues) by.set(i.check, [...(by.get(i.check) ?? []), i]);
+  return [...by.entries()]
+    .map(([check, list]) => ({ check, severity: list[0].severity, count: list.length, examples: list.slice(0, 8) }))
+    .sort((a, b) => Number(a.severity === "aviso") - Number(b.severity === "aviso") || b.count - a.count);
+}

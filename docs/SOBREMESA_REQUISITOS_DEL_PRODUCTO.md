@@ -960,6 +960,7 @@ Ninguna de estas decisiones se ejecuta con este documento. Clasificación: **[A]
 - **Alternativas:** columnas nuevas en `card_progress` (mezcla tarjeta y concepto, impide más de una dirección); calcular todo al vuelo desde eventos (lento).
 - **Si no se hace:** el dominio sigue sin ser confiable y el tutor no tiene base.
 - **Aprobación:** Addie, antes de la migración de P1-5.
+- **Decidido por Addie el 25/11/2026** (al aprobar la Tarjeta 06): se crean las dos tablas, aditivas, en la migración `20261125160000_evidence_and_concept_state`. Ver `docs/SOBREMESA_ESTANDAR_DE_VOCABULARIO.md`.
 
 **R2. No eliminar, renombrar ni cambiar el tipo de ninguna tabla o columna existente** [A, como regla]
 - **Motivo y beneficio:** proteger el progreso y la evidencia de todas las personas.
@@ -1008,6 +1009,7 @@ Ninguna de estas decisiones se ejecuta con este documento. Clasificación: **[A]
 - **Alternativas:** copiar `card_progress` a `concept_state` con una migración de datos (más simple a largo plazo, pero es una migración de información).
 - **Si no se hace:** se pierde la historia de repaso o hay que migrar.
 - **Aprobación:** Addie elige entre lectura y copia.
+- **Decidido por Addie el 25/11/2026: lectura, sin copiar.** `card_progress` no cambia; se lee como fuerza de repaso receptiva inicial y nunca como dominio.
 
 **R8. Cambiar cómo se calcula la racha (pausa)** [ya aprobada por Addie el 24/11]
 - Se implementa en P0-3 con las columnas existentes. Se incluye solo para dejar constancia.
@@ -1035,6 +1037,7 @@ Ninguna de estas decisiones se ejecuta con este documento. Clasificación: **[A]
 - **Alternativas:** ids nuevos con tabla de equivalencias (más complejo).
 - **Si no se hace:** riesgo de progreso huérfano (T4).
 - **Aprobación:** Addie (confirma lo que el blueprint ya propone).
+- **Decidido por Addie el 25/11/2026.** Los ids de entrada del vocabulario también son permanentes (`tests/fixtures/entry-ids.json`).
 
 **R12. Guardar la zona horaria del estudiante** [A]
 - **Motivo y beneficio:** «hoy» correcto para rachas y actividad (E6).

@@ -1,7 +1,7 @@
 // Rate limits on the write endpoints (decision R21, audit P0-4), against a
 // real Postgres: the counter, the per-learner and per-network limits, and the
 // friendly 429 the page sees.
-import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { cookieJar, newBrowser, requestHeaders, responseStatus } from "../helpers/setup";
 import { startTestDatabase, type TestDatabase } from "../helpers/test-db";
 import { FRIENDLY_ERRORS } from "~/lib/errors";
@@ -19,6 +19,13 @@ afterAll(async () => {
 beforeEach(async () => {
   await tdb.clear();
   newBrowser();
+  // Windows are fixed clock windows: a run that crossed a minute or hour
+  // boundary would start a fresh window and never reach the limit. Only Date
+  // is frozen, mid-window, so timers and the database keep working.
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-01T15:20:30Z") });
+});
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 const answer = () => recordReviewData({ cardId: "saludos-buenos-dias", rating: "good", mode: "flip", localDate: "2026-11-25" });

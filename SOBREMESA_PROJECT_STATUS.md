@@ -305,8 +305,9 @@ request.
 
 ## Tarjeta 05: Pre-A1 and A1 master curriculum (November 25, 2026)
 
-`docs/SOBREMESA_CURRICULO_MAESTRO_A1.md` is now complete and **waits for
-Addie's approval**. It is documentation only: no code, database, screens or
+`docs/SOBREMESA_CURRICULO_MAESTRO_A1.md` is complete and was **approved by
+Addie on 25 November 2026**, with all recommendations C05-1 to C05-17. It now
+replaces Tarjeta 04 sections 2–3. It is documentation only: no code, database, screens or
 design changed.
 
 ### What it contains
@@ -336,18 +337,13 @@ design changed.
   - no vulgar or excluded expressions;
   - no real brands used as role-play settings.
 
-### Needs Addie
+### Decided
 
-- Approval of the document. When it is approved, it replaces Tarjeta 04
-  sections 2–3 (C1).
-- Recommendations C05-1 to C05-4 (§0.3) and C05-5 to C05-17 (§16.2):
-  - the interleaved A1.2 path;
-  - new concept codes;
-  - the reading-coverage rule;
-  - the language allowed for comprehension answers;
-  - how grammar terms are shown;
-  - a register filter on the existing decks before they feed A1 review.
-- Before A2: thresholds for the A1 level check, the writing rubric (M3) and
+- Approved by Addie on 25 Nov 2026, with C05-1 to C05-17.
+
+### Before A2
+
+- thresholds for the A1 level check, the writing rubric (M3) and
   the voice-validation timeline (M6).
 
 ### Still to do
@@ -356,6 +352,104 @@ design changed.
   central-Mexican usage and register, assessment thresholds, and a health
   review of the pharmacy texts.
 - Native audio recordings (D1).
+
+---
+
+## Tarjeta 06: vocabulary system (November 25, 2026)
+
+Branch `claude/tarjeta-06-vocabulario`. Addie chose the scope "foundations
+now": data model, standard, organisation, mastery tracking and review logic as
+tested server code, and quality checks in CI. The screens come with the
+roadmap items that build them (12 lesson player, 13 home and *Vocabulario*,
+14 production checking, 16 review v2).
+
+### Decisions (Addie, 25 Nov 2026)
+
+- **R1:** `evidence_events` and `concept_state` are created, as one new
+  additive migration. They hold the learner side of Tarjeta 06
+  (StudentVocabularyProgress, VocabularyLearningEvent,
+  VocabularyReviewSchedule) and will hold grammar and sounds too.
+- **R7, read option:** `card_progress` is read as the starting receptive
+  review strength. It is never copied and never counts as mastery.
+- **R11:** concept id = card id, permanent. Entry ids are permanent too.
+
+### What was built
+
+- **Content model** (`src/lib/vocabulary/`), in the repository as typed data:
+  - entries, senses, forms, examples, audio, images, categories, relations,
+    collocations, regional variants, course links, situations and groups;
+  - all 6,697 cards mapped with their ids unchanged: 6,553 senses in 6,535
+    entries, and 144 grammar drills left to grammar;
+  - 19 duplicates stored as aliases of one concept.
+- **Organisation:**
+  - 24 categories (the 20 required plus 4) and 68 subcategories;
+  - 10 situation groups, including Tarjeta 06's kitchen example;
+  - 8 fully worked example entries.
+- **Curriculum links:**
+  - 1,527 links to Tarjeta 05 lessons, extracted with
+    `scripts/extract-curriculum-vocabulary.mjs`;
+  - CEFR levels set only from the curriculum, never guessed: 676 senses so
+    far;
+  - the 395 curriculum terms that had no entry are resolved (see below).
+- **Mastery and review:**
+  - receptive and productive mastery computed from evidence, using the
+    Blueprint §7.3 rule; losing mastery per §7.4, with no reset;
+  - the Tarjeta 06 states mapped to Nuevo / Practicando / Lo entiendo / Lo
+    uso;
+  - a review schedule and selector: a capacity cap and no backlog, the weaker
+    direction first, varied activities, confused pairs together.
+- **Server:** `src/server/evidence.server.ts` records evidence and reads
+  state; reset and sign-in merge include the new tables. No endpoint is
+  exposed yet.
+- **Quality:**
+  - 20 checks: errors fail CI; warnings go to
+    `docs/SOBREMESA_INFORME_DE_VOCABULARIO.md`;
+  - today: 0 errors and 267 warnings for review (Spain-default words for the
+    item 8 pass, examples that don't show the word, 50 unclassified senses,
+    and others).
+
+### The 395 curriculum gaps (added 25 Nov)
+
+Every curriculum term with no entry now has a decision, recorded in
+`src/lib/vocabulary/data/curriculum-decisions.ts`:
+
+- **115 terms are linked to an existing sense.** These are conjugated
+  forms, usted forms with the same sense, and variants.
+- **75 terms are marked as not vocabulary,** each with its reason (85 uses
+  in the lessons): grammar, metalanguage, names, fragments, Spain forms that
+  are only recognised, and sound illustrations.
+- **119 Mexican words and chunks are new entries** in
+  `src/lib/vocabulary/data/new-entries.ts`.
+
+**How the new entries were reviewed.** One writer drafted them, then a
+separate reviewer checked each one against the standard:
+
+- 17 were corrected;
+- 1 duplicate was removed;
+- 3 decisions were changed.
+
+The five entries that reviewer wrote got a third reading. All 119 are
+"revisado" (reviewed), not "aprobado" (approved): specialist validation
+[V] is still pending. The report now shows 0 gaps and 0 drafts. See
+standard §13.6.
+
+### Tested
+
+- Type check passes.
+- 106 unit and database tests pass, 63 of them new. The database tests run
+  on PGlite with every migration.
+- The production build and the bundle check pass: no card content reaches
+  the browser.
+- All 6,697 pronunciation guides pass.
+
+### Still to do
+
+- Field coverage: Spanish definitions, IPA, audio and images are near zero.
+  Fill them starting with Pre-A1 and A1, with review.
+- Specialist validation [V] of the 119 new entries (they are reviewed, not
+  approved).
+- Screens and in-lesson activities (items 12, 13, 14 and 16).
+- Specialist validation of every item marked [V].
 
 ## Mexican Spanish content pass (roadmap item 8, November 25, 2026)
 
