@@ -2,7 +2,7 @@
 
 **Tarjeta 05 · Documento de Nivel 3 (currículo detallado)**
 **Fecha:** 25 de noviembre de 2026
-**Estado: completo; pendiente de aprobación de Addie.** Contiene las Unidades 1–15 (169 lecciones en cuatro cursos), las secciones transversales 6–13, la correspondencia con la Tarjeta 04 (§14), el control de calidad de la Tarjeta 05 §12 (§15) y las decisiones pendientes (§16). Las Unidades 1–2 se escribieron primero; Addie pausó el trabajo después de la Unidad 2 y pidió completarlo el 25/11/2026. **Hasta que Addie lo apruebe, las secciones 2 y 3 de la Tarjeta 04 siguen vigentes**; la sustitución descrita en C1 ocurre con la aprobación. Solo documentación: no cambia código, base de datos, arquitectura, pantallas ni identidad visual.
+**Estado: aprobado por Addie el 25 de noviembre de 2026**, con todas las recomendaciones (C05-1 a C05-17, §0.3 y §16.2). Contiene las Unidades 1–15 (169 lecciones en cuatro cursos), las secciones transversales 6–13, la correspondencia con la Tarjeta 04 (§14), el control de calidad de la Tarjeta 05 §12 (§15) y las decisiones (§16). Con esta aprobación, **este documento sustituye las secciones 2 y 3 de la Tarjeta 04** (C1); el resto de la Tarjeta 04 no cambia. Solo documentación: no cambia código, base de datos, arquitectura, pantallas ni identidad visual.
 **Documentos superiores:** Tarjeta 00 (`docs/TARJETA_00.md`), Master Product Blueprint (`docs/MASTER_PRODUCT_BLUEPRINT.md`), Tarjeta 02 (`docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md`), Tarjeta 03 (`docs/SOBREMESA_METODOLOGIA_DE_APRENDIZAJE.md`), Tarjeta 04 (`docs/SOBREMESA_MAPA_CURRICULAR.md` y `docs/SOBREMESA_DEPENDENCIAS_CURRICULARES.md`), Tarjeta 04.5 (`docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md`).
 
 ## Cómo leer este documento
@@ -100,10 +100,10 @@ La Tarjeta 05 pide identificar y resolver estas diferencias **antes** de cambiar
 | Id | Decisión | Estado |
 |---|---|---|
 | **C05-M1** | Modificación de M1 (ver C2) | **Decidido por Addie, 25/11** |
-| C05-1 | Las 15 unidades como estructura; cuatro cursos (C1) | Recomendación vigente; se aplica mientras Addie no indique otra cosa |
-| C05-2 | Unidades 10–12 etiquetadas como A1 (C3) | Recomendación vigente |
-| C05-3 | Orden alfabeto → sonidos (C4) | Recomendación vigente |
-| C05-4 | Funciones mexicanas desde la Unidad 1 (C5) | Recomendación vigente |
+| C05-1 | Las 15 unidades como estructura; cuatro cursos (C1) | **Decidido por Addie, 25/11** |
+| C05-2 | Unidades 10–12 etiquetadas como A1 (C3) | **Decidido por Addie, 25/11** |
+| C05-3 | Orden alfabeto → sonidos (C4) | **Decidido por Addie, 25/11** |
+| C05-4 | Funciones mexicanas desde la Unidad 1 (C5) | **Decidido por Addie, 25/11** |
 
 Las recomendaciones que se añadieron al completar el documento (C05-5 a C05-17) y las decisiones que deben aprobarse antes de A2 están en la sección 16.
 
@@ -6656,27 +6656,27 @@ Cada unidad marca con [V] los puntos concretos. Esta tabla los agrupa por especi
 
 | Id | Asunto | Recomendación | Estado |
 |---|---|---|---|
-| C05-5 | **Camino intercalado de A1.2** (§6.4): las lecciones de U13 (comprender) y U14 (producir) alternan por situación | Aprobarlo. La numeración de las unidades no cambia | Recomendación vigente |
-| C05-6 | **Códigos nuevos** F46–F47 y G106–G122 (§7.3) | Aprobarlos. Son códigos de documento; los identificadores permanentes los asigna el currículo en TypeScript | Recomendación vigente |
-| C05-7 | **Cobertura de vocabulario en textos (M4)**: cómo contar las palabras que se enseñan justo antes de leer | Como máximo 6–8 palabras preenseñadas por texto; el resto, hasta un 5 %, con glosa | Recomendación vigente |
-| C05-8 | **Idioma de las respuestas** en las preguntas abiertas de comprensión (AU, LG) de A1 | Se acepta inglés o español, porque se mide la comprensión, no la escritura | Recomendación vigente |
-| C05-9 | **Metalenguaje** | Se muestra el término en inglés con el español visible (*noun / sustantivo*). Ninguna evidencia exige el término (§7.6) | Recomendación vigente |
-| C05-10 | **Umbrales y calibración**: ≥90 % en dictados, ≥85 % al oír la sílaba tónica, ≥80 % en oraciones propias; modos de U09.L08; dos partes de U12.L13; umbrales, intervalo y rúbrica de U15.L12 | Usar los valores del documento como iniciales y calibrarlos con los primeros datos (Tarjeta 04 §17) | Pendiente de datos |
-| C05-11 | **Lecciones con carga alta** (U02.L08, U04.L06, U06.L05) | Mantener una lección con bloques internos. Dividirla si las pruebas con usuarios muestran sobrecarga | Pendiente de pruebas |
-| C05-12 | **Fórmulas fijas que contienen un mandato** (*cuídese, cuídate*, *pásele*, *siga derecho*) | Se producen solo como fórmulas de despedida o se reconocen como bloques (G28). El mandato como gramática sigue en A2 (G43) | Recomendación vigente |
-| C05-13 | **Transformación «hoy → mañana»** (presente → *ir a*) | Opcional en A1.2, dentro del repertorio. No hace falta para cumplir los objetivos | Abierta |
-| C05-14 | **Mazos existentes como fuente de repaso** (§9). El mazo `mexico` y algunos mazos `local-*` contienen expresiones que Addie excluyó de A1 | Antes de que un mazo alimente el repaso de A1, filtrar por etiqueta de registro: solo entra lo que este documento enseña o expone en A1. Los identificadores de las tarjetas no cambian | Recomendación vigente |
-| C05-15 | **Reaparición del vocabulario tardío.** Ropa, clima y salud (U13.L13, U14.L11–L12) solo reaparecen en U15.L10–L12 dentro de A1, y la Tarjeta 04 §12.2 pide reaparición en al menos dos unidades posteriores | Añadir estas palabras al calentamiento de repaso de U15, y contar como segunda reaparición las unidades de A2 que las retoman: la ropa en A2.3.1 (devoluciones, *la talla, no me queda*) y la salud en A2.3.4 (servicios, doctor). Para el clima no hay una unidad de A2 identificada [P] | Recomendación vigente |
+| C05-5 | **Camino intercalado de A1.2** (§6.4): las lecciones de U13 (comprender) y U14 (producir) alternan por situación | Aprobarlo. La numeración de las unidades no cambia | **Decidido por Addie, 25/11** |
+| C05-6 | **Códigos nuevos** F46–F47 y G106–G122 (§7.3) | Aprobarlos. Son códigos de documento; los identificadores permanentes los asigna el currículo en TypeScript | **Decidido por Addie, 25/11** |
+| C05-7 | **Cobertura de vocabulario en textos (M4)**: cómo contar las palabras que se enseñan justo antes de leer | Como máximo 6–8 palabras preenseñadas por texto; el resto, hasta un 5 %, con glosa | **Decidido por Addie, 25/11** |
+| C05-8 | **Idioma de las respuestas** en las preguntas abiertas de comprensión (AU, LG) de A1 | Se acepta inglés o español, porque se mide la comprensión, no la escritura | **Decidido por Addie, 25/11** |
+| C05-9 | **Metalenguaje** | Se muestra el término en inglés con el español visible (*noun / sustantivo*). Ninguna evidencia exige el término (§7.6) | **Decidido por Addie, 25/11** |
+| C05-10 | **Umbrales y calibración**: ≥90 % en dictados, ≥85 % al oír la sílaba tónica, ≥80 % en oraciones propias; modos de U09.L08; dos partes de U12.L13; umbrales, intervalo y rúbrica de U15.L12 | Usar los valores del documento como iniciales y calibrarlos con los primeros datos (Tarjeta 04 §17) | **Decidido por Addie, 25/11** (valores iniciales; pendiente de datos) |
+| C05-11 | **Lecciones con carga alta** (U02.L08, U04.L06, U06.L05) | Mantener una lección con bloques internos. Dividirla si las pruebas con usuarios muestran sobrecarga | **Decidido por Addie, 25/11** (valores iniciales; pendiente de pruebas) |
+| C05-12 | **Fórmulas fijas que contienen un mandato** (*cuídese, cuídate*, *pásele*, *siga derecho*) | Se producen solo como fórmulas de despedida o se reconocen como bloques (G28). El mandato como gramática sigue en A2 (G43) | **Decidido por Addie, 25/11** |
+| C05-13 | **Transformación «hoy → mañana»** (presente → *ir a*) | Opcional en A1.2, dentro del repertorio. No hace falta para cumplir los objetivos | **Decidido por Addie, 25/11** |
+| C05-14 | **Mazos existentes como fuente de repaso** (§9). El mazo `mexico` y algunos mazos `local-*` contienen expresiones que Addie excluyó de A1 | Antes de que un mazo alimente el repaso de A1, filtrar por etiqueta de registro: solo entra lo que este documento enseña o expone en A1. Los identificadores de las tarjetas no cambian | **Decidido por Addie, 25/11** |
+| C05-15 | **Reaparición del vocabulario tardío.** Ropa, clima y salud (U13.L13, U14.L11–L12) solo reaparecen en U15.L10–L12 dentro de A1, y la Tarjeta 04 §12.2 pide reaparición en al menos dos unidades posteriores | Añadir estas palabras al calentamiento de repaso de U15, y contar como segunda reaparición las unidades de A2 que las retoman: la ropa en A2.3.1 (devoluciones, *la talla, no me queda*) y la salud en A2.3.4 (servicios, doctor). Para el clima no hay una unidad de A2 identificada [P] | **Decidido por Addie, 25/11** |
 
-| C05-16 | **Práctica continua de F06 y F13.** *p, t, k* sin aspiración y /x/ no tienen práctica explícita después de U03 | Incluir *p, t, k* y *j* entre los focos de repetición de las palabras productivas de U06, U13 y U14 (*taco, tortilla, jitomate, ojos, jugo*) y en la lectura en voz alta de U15 (práctica, M6) | Recomendación vigente |
-| C05-17 | **Evidencia «Pre-A1 gramatical» y dominio en A1** | No entra en los ≥3 éxitos del dominio gramatical de A1: sirve para que A1 pueda exigir producción (regla de exigencia), y el dominio se reúne con evidencia de A1 (§7.5) | Recomendación vigente |
+| C05-16 | **Práctica continua de F06 y F13.** *p, t, k* sin aspiración y /x/ no tienen práctica explícita después de U03 | Incluir *p, t, k* y *j* entre los focos de repetición de las palabras productivas de U06, U13 y U14 (*taco, tortilla, jitomate, ojos, jugo*) y en la lectura en voz alta de U15 (práctica, M6) | **Decidido por Addie, 25/11** |
+| C05-17 | **Evidencia «Pre-A1 gramatical» y dominio en A1** | No entra en los ≥3 éxitos del dominio gramatical de A1: sirve para que A1 pueda exigir producción (regla de exigencia), y el dominio se reúne con evidencia de A1 (§7.5) | **Decidido por Addie, 25/11** |
 
-Ninguna de estas decisiones cambia un documento superior.
+Addie aprobó todas estas recomendaciones el 25 de noviembre de 2026. Ninguna cambia un documento superior.
 
 ### 16.3 Decisiones que deben aprobarse antes de empezar A2
 
-1. **Aprobación de este documento** y, con ella, la sustitución de las secciones 2 y 3 de la Tarjeta 04 (C1). Mientras tanto siguen vigentes.
-2. Las recomendaciones **C05-1 a C05-4** (§0.3) y **C05-5 a C05-9 y C05-14 a C05-17** (§16.2).
+1. ~~**Aprobación de este documento**~~ **Hecho:** Addie lo aprobó el 25/11/2026; sustituye las secciones 2 y 3 de la Tarjeta 04 (C1).
+2. ~~Las recomendaciones C05-1 a C05-17~~ **Hecho:** aprobadas por Addie el 25/11/2026.
 3. **La comprobación de nivel A1 (U15.L12)**: umbrales por habilidad, intervalo para repetirla y rúbrica de escritura A1 (M3). De ella depende cuándo el camino recomienda A2 (M2).
 4. **La lista de prerrequisitos que A2 da por hechos** (Tarjeta 04 §3.O: G01–G12, G15, G16, G17, G20). Hay que confirmar que siguen siendo los mismos con la nueva distribución (§14.3). Todos se enseñan y se evalúan antes de U15.L12. Además, A2 recibe G14, G23 y G27, que ahora se enseñan antes, en A1.1.
 5. **Contenido que A1 solo expone y A2 enseña**: reflexivos (G31), pasado (G35–G36), mandatos (G43), *a* personal (G48), doble negación (G45) y *qué/cuál*. A2 debe retomarlos sin suponer que ya se practicaron.

@@ -18,6 +18,7 @@ import {
   type StudyDeck,
 } from "./catalog.server";
 import { db as getDatabase } from "./db.server";
+import { clearEvidence, mergeEvidence } from "./evidence.server";
 import {
   MAX_BOX,
   SESSION_SIZE,
@@ -464,6 +465,7 @@ export async function resetProgressData(): Promise<{ ok: true }> {
       await client.query("BEGIN");
       await client.query(`DELETE FROM card_progress WHERE learner_id = $1`, [learnerId]);
       await client.query(`DELETE FROM review_events WHERE learner_id = $1`, [learnerId]);
+      await clearEvidence(client, learnerId);
       await client.query(
         `UPDATE learners SET streak_days = 0, longest_streak_days = 0, last_studied_on = NULL WHERE id = $1`,
         [learnerId],
@@ -533,6 +535,8 @@ async function mergeLearner(sourceId: string, targetId: string) {
       [sourceId, targetId],
     );
     await client.query(`UPDATE review_events SET learner_id = $2 WHERE learner_id = $1`, [sourceId, targetId]);
+    // Lesson evidence and concept state: every event moves; mastery is recomputed.
+    await mergeEvidence(client, sourceId, targetId);
     // Anything left (the merged duplicates) goes with the old learner.
     await client.query(`DELETE FROM learners WHERE id = $1`, [sourceId]);
     await client.query("COMMIT");
