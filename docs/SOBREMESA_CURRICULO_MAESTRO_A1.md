@@ -612,7 +612,7 @@ U01: nombres de las letras y dígrafos (U01-o2, U01-o3) y la idea de que nombre 
 - **Vocabulario:** N (receptivo, con imagen): *sopa, zapato, jugo, gente, guitarra*; R: *agua*. Nota mexicana: *jugo* (no *zumo*) [F/V].
 - **Errores frecuentes:** pronunciar *z* como /z/ inglesa; pronunciar *j* como la *j* inglesa (*jugo* → «dʒugo»); leer *gente* con /g/; pronunciar la *u* de *guitarra*.
 - **Práctica guiada:** clasificar palabras escritas según su primer sonido (/s/, /x/, /g/) (GU).
-- **Práctica independiente:** leer y escribir el sonido (no la letra) de palabras nuevas; dictado con *ga/gue/gui/ge/gi/ja* donde la escritura es predecible (*gota, guiso, gema* solo si ya vista…) (DI).
+- **Práctica independiente:** leer y escribir el sonido (no la letra) de palabras nuevas; dictado de palabras nuevas con /g/ delante de *e, i* y de *a, o, u*, donde la escritura es predecible (*gota, guiso, guerra, ganso*). Las palabras con /x/ solo se dictan si ya se vieron, porque *j* o *g* delante de *e, i* no se deduce del sonido (DI).
 - **Aplicación:** leer el letrero ilustrado de una juguería: *Jugos y licuados*.
 - **Evidencia:** DI (cuenta para F11, F13 en lectura y escritura predecible); TS de clasificación.
 - **Dominio:** leer y transcribir correctamente el sonido de estas grafías en palabras nuevas; escribir *gue/gui* correctamente; ≥3 sesiones espaciadas.
@@ -622,7 +622,7 @@ U01: nombres de las letras y dígrafos (U01-o2, U01-o3) y la idea de que nombre 
 - **Previo:** U02.L03–L04.
 - **Concepto principal:** *h* muda (F14); yeísmo (F15); *ñ* (F16).
 - **Explicación:** (1) La *h* no suena (*hola, hoy, ahora*). Excepciones en algunas palabras de otras lenguas (*hámster*), y en el dígrafo *ch*. (2) En México *ll* y *y* suenan igual (*llave, yo, calle, mayo*). Su escritura se aprende por palabra. (3) La *ñ* es un sonido propio, parecido a *ny* en *canyon*, pero en una sola sílaba (*ni-ño*, no «nin-yo»). (4) La *y* sola o al final de palabra suena como la vocal *i*: *y* «and», *hoy, muy, rey*. (5) La *w* aparece en préstamos y suena /w/ o /gu/ (*wifi*, *Washington*) [V: realizaciones frecuentes en México].
-- **Ejemplos:** *hola, hoy, ahora, llave, calle, yo, mayo, niño, año, mañana, muy, hoy, wifi*.
+- **Ejemplos:** *hola, hoy, ahora, llave, calle, yo, mayo, niño, año, mañana, muy, wifi*.
 - **Vocabulario:** N (receptivo, con imagen): *calle, año, mañana, hoy, muy*; R: *hola, llave, niño, yo*.
 - **Errores frecuentes:** pronunciar la *h*; pronunciar *ll* como /l/ (*calle* → «cal-le»); *ñ* como *n*; leer *hoy* como «hoi-ye».
 - **Práctica guiada:** leer palabras con audio de apoyo; marcar las letras que no suenan.
