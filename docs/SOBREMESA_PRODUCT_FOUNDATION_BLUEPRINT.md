@@ -1,0 +1,207 @@
+# Sobremesa — Product Foundation and Learning Experience Blueprint (Tarjeta 04.5)
+
+**Status:** Needs review. Proposed by Claude for Addie's approval. Nothing in this document is approved until Addie says so; the decisions it *quotes* were approved earlier and are marked with their source.
+**Date:** 25 November 2026
+**Code reviewed:** `main` at `4aaaf9c` (after PR #14), plus the open, unmerged PR #12 for comparison.
+**Type:** planning and specification only. No code, content, database, design or deploy was changed.
+
+## How to read this document
+
+This is the one place a future task can open to know what Sobremesa is, how learning works in it, how it is organised, what the current site is worth, and what gets built in which order. It does **not** replace the documents it consolidates: where it repeats them, the original wins; where it adds something new, it says so and asks for approval.
+
+Every statement carries one of these labels:
+
+| Label | Meaning |
+|---|---|
+| **[Approved]** | Decided by Addie, with the source (document section or decision id) |
+| **[Verified]** | Checked in the code, the repository, or the live deploy during this task |
+| **[Observation]** | Something noticed while reviewing; a fact about the documents or code, not a decision |
+| **[Recommendation]** | Proposed here; not approved |
+| **[Assumption]** | Taken as true without being able to check it |
+| **[Open → FQn]** | Needs Addie's decision; listed in section 14 |
+
+Decision ids used across the project: D1–D3 (Master Blueprint), PD1–PD4 and R1–R28 (Tarjeta 02), M1–M9 (Tarjeta 03), K1–K9 and CU1–CU5 (Tarjeta 04), C1–C6 (Tarjeta 00 reconciliation). This document adds **FQ1…** for its own open questions.
+
+## Contents
+
+0. [Project foundation summary (Phase 1)](#0-project-foundation-summary)
+1. [Product definition](#1-product-definition)
+2. [Target student and learning experience](#2-target-student-and-learning-experience)
+3. [Educational philosophy](#3-educational-philosophy)
+4. [Educational architecture](#4-educational-architecture)
+5. [Proficiency and learning path structure](#5-proficiency-and-learning-path-structure)
+6. [Lesson architecture](#6-lesson-architecture)
+7. [Practice and activity framework](#7-practice-and-activity-framework)
+8. [Review and mastery framework](#8-review-and-mastery-framework)
+9. [Platform information architecture](#9-platform-information-architecture)
+10. [Visual and interaction principles](#10-visual-and-interaction-principles)
+11. [Existing website audit](#11-existing-website-audit)
+12. [Technical reuse recommendations](#12-technical-reuse-recommendations)
+13. [Development roadmap](#13-development-roadmap)
+14. [Unresolved questions and decisions requiring approval](#14-unresolved-questions-and-decisions-requiring-approval)
+
+---
+
+## 0. Project foundation summary
+
+*Phase 1 deliverable: what already exists, which source governs, and the established vision.*
+
+### 0.1 Documents reviewed (Step 1.1)
+
+All were read in full or by section for this task. "Latest version" means the version on `main` at `4aaaf9c`.
+
+| Card | Document | Level (Tarjeta 00 §13) | Status | What it governs |
+|---|---|---|---|---|
+| Permanent rules | Project instructions: "Sobremesa — Permanent project rules" and the English "Card 00" | 1 (earlier form) | In force; not in the repo [Verified] | Vision, one area at a time, completeness, design rules, learner-experience rules, feature discipline |
+| **Tarjeta 00** | `docs/TARJETA_00.md` (Spanish, authoritative) and `docs/TARJETA_00.en.md` | 1 | Merged, PR #6 [Verified] | Pre-A1 to C2, seven-stage progression, three educational systems, Mexican Spanish, prerequisites, receptive vs productive mastery, review, AI limits, visual identity, document hierarchy, priority rule |
+| Tarjeta 00 reconciliation | `docs/TARJETA_00_RECONCILIATION.md` | 1 (companion) | Merged, PR #6; C4 decided by Addie [Verified] | How Tarjeta 00 fits the English rules and the first audit (C1–C6) |
+| **Tarjeta 01** | `SOBREMESA_PROJECT_AUDIT.md` (English, Card 00 audit) | 4 | Merged, PR #4; all its decisions answered by Addie on 24 Nov [Verified] | State of the app on 24 Nov; Addie's product direction (§12) and decisions (§14) |
+| **Tarjeta 01** | `SOBREMESA_AUDITORIA_DEL_PROYECTO.md` (Spanish) | 4 | Merged and approved, PR #7 [Verified] | Full audit with codes E1–E9, T1–T12, P0–P4 roadmap |
+| Master Product Blueprint | `docs/MASTER_PRODUCT_BLUEPRINT.md` | 2 | Approved in full 24 Nov, PRs #8 and #9, with D1–D3 [Verified] | Whole product: vision, three systems, curriculum, path, lessons, activities, mastery, review, audio, reading/writing/journal, AI tutor, experience, data, build phases (§14) |
+| **Tarjeta 02** | `docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md` and `docs/SOBREMESA_DIAGRAMA_ARQUITECTURA.md` | 2 (how the blueprint is built) | Merged, PR #10; PD4 decided; PD3 and R1–R28 open until their build item [Verified] | Journeys, navigation and screens, system sheets S1–S19, data model, decisions needing approval |
+| Phase 0 fixes | Code plus `SOBREMESA_PROJECT_STATUS.md` | 4 | Merged, PR #11 (25 Nov) [Verified] | Honest progress, pausing racha, friendly errors, per-page content, warm study screen, 43 unit + 16 browser tests, CI |
+| Pronunciation guides | Content plus `scripts/check-pronunciation.mjs` | 4 | Merged, PR #5 [Verified] | 1,698 respellings fixed to Mexican rules |
+| **Tarjeta 03** | `docs/SOBREMESA_METODOLOGIA_DE_APRENDIZAJE.md` | 3 | Approved 25 Nov, PR #13, with M1, M2, M3, M6; M4, M5, M7–M9 standing recommendations [Verified] | 12 principles, 11 teaching stages, 7 lesson profiles, 17 methods, progression by level, pitfalls, quality checklist |
+| **Tarjeta 04** | `docs/SOBREMESA_MAPA_CURRICULAR.md` and `docs/SOBREMESA_DEPENDENCIAS_CURRICULARES.md` | 3 | Approved 25 Nov, PR #14, with CU1–CU5 [Verified] | Level → course → unit → lesson map Pre-A1 to C2 (17 courses, 100 units) plus professional track; grammar G00–G105, phonology F01–F42, pragmatics P01–P20; evaluation; specialist validation |
+| Documentation index | `docs/README.md` | — | Merged [Verified] | Four-level hierarchy |
+| *Not approved* | **PR #12** (open, unmerged, 24 Nov): a lesson player with 20 lessons, `/repaso`, `/tarjetas`, browser speech, a `lesson_attempts` migration, `CLAUDE.md` "project map" and `docs/METODOLOGIA.md` | — | On hold; its own `CLAUDE.md` lists 10 conflicts with approved decisions and waits for Addie [Verified] | Nothing until Addie decides (see 0.3, X2) |
+
+Card numbering note [Observation]: Tarjeta 04.5 calls Tarjeta 04 "CEFR alignment and proficiency structure". In the repository Tarjeta 04 is the curriculum map and dependencies, which contains that alignment (map §1.2, §13). Same document, different name.
+
+### 0.2 Source of truth (Step 1.2)
+
+When two sources disagree, the order is Tarjeta 00 → Master Blueprint (with Tarjeta 02 as its "how") → Level 3 blueprints (Tarjetas 03, 04) → implementation. Addie's explicit decisions apply at the level of the document they were recorded in, and a later decision wins over an earlier one at the same level. [Approved: Tarjeta 00 §13, §17]
+
+Tarjeta 04.5 asks for five categories. Each item below is listed once, in its category, with its source.
+
+#### 1. Approved product requirements
+
+| # | Requirement | Source |
+|---|---|---|
+| A-P1 | A complete Spanish platform from zero to independent communication, Pre-A1 to C2, Mexican Spanish by default | Tarjeta 00 §1; Blueprint §1.1 |
+| A-P2 | Lessons are the centre, not cards. The existing cards become the vocabulary and sentence bank lessons draw from | Addie 24 Nov (audit §12); Blueprint P1 |
+| A-P3 | Word decks stay openable from a secondary area (*Vocabulario*) | Addie 24 Nov (audit §14.4) |
+| A-P4 | The app manages the learning: one recommended next step; the learner never manages a review queue or picks from hundreds of decks | Tarjeta 00 §9; Blueprint P2, §4.4 |
+| A-P5 | Navigation is three tabs: **Explore** (Inicio, Tu camino, Vocabulario) · **Journal** · **Me** (Progreso, Ajustes). Review and the tutor are not destinations | PD4 (Addie 24 Nov); Tarjeta 02 §5 |
+| A-P6 | Courses are named milestones inside a level with a course check; no new tab | CU1 (Addie 25 Nov) |
+| A-P7 | Professional track runs alongside the main path from B1 and is proposed only when the learner states a work goal; its decks stay open in *Vocabulario* | Blueprint §3.5; CU4 |
+| A-P8 | Interface in English for beginners with fixed Spanish words for core ideas (*Nuevo, Practicando, Lo entiendo, Lo uso, Vocabulario, Sobremesa*); optional Spanish interface from A2 | D2 |
+| A-P9 | A short optional check lets someone who already reads Spanish skip Pre-A1; existing learners are never forced back through it | D3; Blueprint §4.5 |
+| A-P10 | Streak pauses, never resets; shown as total study days | Addie 24 Nov (R8); "study days" form merged in PR #11 (see X7) |
+| A-P11 | Pause and resume anywhere, on any device; session length short / standard / long | Tarjeta 00 §9; Blueprint §4.4, §4.7 |
+| A-P12 | No notifications by default; no guilt wording; no growing backlog | Blueprint §8.5, §12.2 |
+| A-P13 | Journal is private by default, exportable and deletable, never used to train models | Blueprint §10.3 |
+| A-P14 | The AI tutor is built only after the curriculum, evidence model and scenarios (and the journal) exist; it never sets the path | Addie 24 Nov (C4); Blueprint §11, §14 |
+| A-P15 | Build order is Blueprint §14 (Phases 0–4, items 1–31); audio is the first new capability after Phase 0 | Blueprint §14; Addie 24 Nov |
+| A-P16 | Keep the current stack (TanStack Start, React, TypeScript, Tailwind, Netlify, Netlify Database, Firebase sign-in); card ids are permanent; database changes are additive only | Blueprint §13; Tarjeta 00 §14 |
+
+#### 2. Approved educational requirements
+
+| # | Requirement | Source |
+|---|---|---|
+| A-E1 | Pre-A1 is its own foundation stage (sounds, letters, syllables, reading and writing words, first words, social formulas), shown as "Foundations (before A1)", not a CEFR certification | Tarjeta 00 §3; Blueprint §3.2; map §1.2 |
+| A-E2 | Three systems kept separate: what is taught (curriculum), how it is taught (lessons, activities), how learning is measured (evidence, mastery) | Tarjeta 00 §5; Blueprint §2 |
+| A-E3 | Seven stages per concept: introduction, comprehension, recognition, guided practice, independent retrieval, contextual application, demonstrated mastery | Tarjeta 00 §2; Blueprint §4.2 |
+| A-E4 | Requirement rule: expose anything level-appropriate; require recognition only of what was introduced; require production only of concepts at stage 4+ with prerequisites at stage 3+ | Blueprint §4.3 |
+| A-E5 | Multiple choice, matching, picture choice, self-graded flashcards and anything answered with help never count toward any mastery | Addie 24 Nov; M9; Blueprint §5.3 |
+| A-E6 | Mastery is judged separately for understanding (receptive) and producing (productive); it needs ≥3 independent successes on ≥3 days spanning ≥7 days, from ≥2 activity types, last attempt correct | Tarjeta 00 §8; Blueprint §7.3 |
+| A-E7 | Completing a lesson or unit is never mastery; a finished unit shows *Practicando* | Tarjeta 00 §5; map §1.5 |
+| A-E8 | When a learner struggles, look for the missing prerequisite first; never just repeat the question | Tarjeta 00 §7; Blueprint §4.6 |
+| A-E9 | Review returns concepts through varied activities, readings and scenarios; it supports the curriculum and is never a flashcard queue | Tarjeta 00 §10; Blueprint §8 |
+| A-E10 | Pre-A1 grammar is noticing plus one-line notes; grammar lessons start in A1 | M1 |
+| A-E11 | The recommended path advances on evidence; nothing is ever locked | M2 |
+| A-E12 | Open skill objectives (arguing, irony) are judged by CEFR-based rubrics; until rubrics exist they show "not yet assessed" | M3 |
+| A-E13 | Speaking is shown as practice, without mastery, until checked speech is validated (Phase 3, item 27) | M6 |
+| A-E14 | Level is shown per skill ("Reading B1 · Writing A2 · Speaking: practice") | CU3 |
+| A-E15 | Pluperfect: recognised in B1, produced in B2 | CU2 |
+| A-E16 | *Albur* and swearing: recognition only, in C1 | CU5 |
+| A-E17 | Mexican Spanish default (central Mexican model); regional items labelled; other varieties for recognition from B1; valid regional Spanish never marked wrong | Tarjeta 00 §6; Blueprint §3.4 |
+| A-E18 | Audio: native recordings for Pre-A1 sounds and minimal pairs; high-quality Mexican synthetic voices for the rest, produced ahead of time and checked by ear | D1; Blueprint §9.2 |
+| A-E19 | Curriculum structure: Level → Course → Unit (2–4 can-do objectives, normally ending in a scenario and a short check) → Lesson (3–10 min, one profile) → objective → concepts | Blueprint §2.1; map §1.1; CU1 |
+| A-E20 | Seven lesson profiles: sound and letter, words in a scene, grammar, comprehension, scenario, integrated review, check | Tarjeta 03 §2.2; map §1.4 |
+
+#### 3. Approved visual and design preferences
+
+| # | Preference | Source |
+|---|---|---|
+| A-V1 | Cozy, warm, inviting, sophisticated, colourful, detailed, approachable; inspired by miniature storybook worlds | Permanent rules §5; Tarjeta 00 §12 |
+| A-V2 | Palette: cream, beige, terracotta, brown, sage, grey-blue (dusty blue), soft (muted) gold; soft hand-drawn outlines | Tarjeta 00 §12; Card 00 |
+| A-V3 | Fully coloured, detailed miniature-world illustrations of cafés, bookshops, markets, Mexican streets and homes; every illustration has a teaching or contextual job | Tarjeta 00 §12; Blueprint §12.4 |
+| A-V4 | Illustrations are AI-generated, in one consistent style; style guide set with the first lesson-player work | Addie 24 Nov (audit §14.5); Blueprint §12.4 |
+| A-V5 | Warm paper palette everywhere; the dark study theme is retired | Addie 24 Nov; done in PR #11 |
+| A-V6 | Avoid: childish, corporate, neon, excessive gradients, heavy animation, oversized buttons, cluttered dashboards, too many cards on one screen | Permanent rules §5; Tarjeta 00 §12 |
+| A-V7 | "Diseños saturados" read as overloaded layouts, not as forbidding full colour | C3 (reconciliation) |
+| A-V8 | Accessibility target WCAG 2.2 AA; `lang="es"` on Spanish; reduced motion respected | Blueprint §12.5 |
+
+#### 4. Proposed recommendations not yet approved
+
+| # | Item | Where | Note |
+|---|---|---|---|
+| N1 | PD3: mapping of Tarjeta 02's five learning states to the seven stages | Tarjeta 02 §13.1 | Standing recommendation, applied until Addie says otherwise |
+| N2 | M4 (95% coverage with glosses, 98% for extensive reading), M5 (accents count when they are the objective), M7 (log interleaving), M8 (keep blueprint stage order) | Tarjeta 03 §11 | Standing recommendations |
+| N3 | R1–R28 technical decisions (evidence tables, `lesson_progress`, journal tables, consents, voice provider, ask-before-merge on sign-in, etc.) | Tarjeta 02 §21 | Each is decided when its build item starts; R8 is already approved |
+| N4 | Starting values: session lengths, struggle threshold (3 misses in 2 sessions), review cap, mastery rule numbers, reading coverage | Blueprint "Starting values to tune" | Approved as *starting values* only; tuned with data |
+| N5 | Pronunciation-guide choices: *pijama*, *mexica*, *gmail*, case number 48217 | `SOBREMESA_PROJECT_STATUS.md` | Still listed as decisions for Addie |
+| N6 | Everything in PR #12 (content, routes, scoring, browser speech) | PR #12 | Not approved; on hold |
+| N7 | Everything this document marks [Recommendation] | Here | Not approved |
+
+#### 5. Existing prototype functionality (useful or not)
+
+Summarised here; evaluated in section 11. [Verified on `main` at `4aaaf9c`, from the audits, `SOBREMESA_PROJECT_STATUS.md` and the code]
+
+- Deck library home page with search and filters; 6,697 cards in 294 decks across five deck levels (Primer, Segundo, Tercer, Cuarto paso, Profesional); nine grammar rule panels.
+- Deck study screen (flip cards and multiple choice), warm palette, keyboard shortcuts.
+- Six-box Leitner scheduler with honest rules from PR #11 (no promotion on re-runs, multiple choice capped at *Asentado*, top box *Arraigado* needs recall on 3 days).
+- Progress page (`/progreso`) showing review strength, study days, weekly activity.
+- Postgres (Netlify Database) progress tables; anonymous learner cookie; optional Firebase sign-in with progress merge.
+- Friendly error screens; per-page content loading; 43 unit and 16 browser tests in CI; pronunciation check.
+- Not on `main`: PR #12's lesson player and 20 lessons (open, on hold).
+
+### 0.3 Conflicts and items needing clarification (Step 1.2)
+
+None of these is resolved silently here. Each has a recommendation; the ones that need Addie are in section 14.
+
+| # | Conflict | Sources | Recommendation |
+|---|---|---|---|
+| **X1** | Blueprint §12.1 still lists navigation as Home, Vocabulary, Progress, Journal + account menu | Blueprint §12.1 vs PD4 | Already decided by PD4 (later, same level). Treat §12.1 as superseded; this document uses PD4. Tarjeta 02 §24.1 already asked for the blueprint text to be updated. [Recommendation] Make that one-paragraph edit with this PR's approval → FQ2 |
+| **X2** | PR #12 implements a lesson-first app that conflicts with approved decisions in 10 places (its own `CLAUDE.md` lists them: nav, a `/repaso` review screen, routes, numeric grades, single-score lesson pass, unapproved `lesson_attempts` table, browser speech instead of D1 audio, build order, Spanish stage labels, automatic progress merge). It also adds a second methodology doc (`docs/METODOLOGIA.md`) and a `CLAUDE.md` decision log outside the docs hierarchy | PR #12 vs PD4, Blueprint §5–§14, D1, D2, R1, R13 | Do not treat PR #12 as the product. Treat its lesson content and player as **material to evaluate** in section 11 (Investigate). Addie decides whether to close it, keep it as a reference branch, or salvage parts → FQ1 |
+| **X3** | Tarjeta 04.5 says not to assume the prototype's structure, flashcards, navigation or design are kept; the Blueprint §1.5 says "keeps everything that works, including every card id and every learner's saved progress" | Tarjeta 04.5 vs Blueprint §1.5, Tarjeta 00 §14 | Not a real conflict. **Data is kept** (card ids, saved progress, history: Tarjeta 00 §14 protects them). **Structure and experience are not assumed**: each is judged in section 11 against the intended product. No change needed |
+| **X4** | Tarjeta 04.5 Phase 5 names five states (Exposure, Practice, Developing, Demonstrated mastery, Retained mastery). Approved documents already have seven evidence stages, Tarjeta 02's five states (PD3, not approved) and four learner labels | Tarjeta 04.5 vs Blueprint §4.2, §7.5; PD3 | Map them onto the seven stages rather than create a fourth vocabulary (done in section 8) → FQ4 |
+| **X5** | Tarjeta 04.5 Phase 6.3 lists "Achievements" under Me | Card vs Blueprint §1.3 (points are not success), permanent rules (no excessive gamification) | Achievements = can-do milestones earned by evidence (course and level checks), not badges or points (section 9) |
+| **X6** | Tarjeta 04.5 Phase 3.1 lists nine terms (learning paths, proficiency levels, courses, units, lessons, activities, practice exercises, assessments, review activities) | Card vs Blueprint §2, map §1.1, Tarjeta 02 §7.2 | Reuse the approved hierarchy and define each card term against it; add no new layer (section 4) |
+| **X7** | `SOBREMESA_PROJECT_STATUS.md` still lists PR #11's choices (*Arraigado*, racha = study days, multiple choice stops at *Asentado*) as "Decisions for Addie" and Tarjeta 02 as "Needs review", though both PRs are merged | Status file vs merge history | [Assumption] Merging means Addie accepted them (project memory says so). [Recommendation] Update the status file's labels when this PR is reviewed → FQ2 |
+| **X8** | Tarjeta 04.5 Phase 9 proposes a 13-stage order that starts with product foundation and reaches "initial platform development" at stage 10; the approved Blueprint §14 is already under way (PR #11 delivered Phase 0 items 1–3 and 5 and Phase 1 items 6–7; Phase 0 item 4, rate limits and security headers, is still pending) | Card vs Blueprint §14 | Keep Blueprint §14 as the roadmap and map the card's stages onto it rather than restart (section 13) |
+| **X9** | Tarjeta 00 §8 lets multiple choice give comprehension evidence; Addie decided it never counts | Tarjeta 00 §8 vs Addie 24 Nov | Already settled (C1, M9): Addie's stricter rule stands |
+
+No conflict was found that would change an approved decision.
+
+### 0.4 The established vision (Step 1.3)
+
+*A summary of what the approved documents already say. Nothing here is new.*
+
+**What Sobremesa is.** A complete, structured Spanish course for adults that takes a learner from no Spanish at all (including not knowing how Spanish sounds or is spelled) to understanding, thinking and communicating independently in Mexican Spanish, across Pre-A1 to C2. Its centre is short guided lessons organised by a real curriculum; practice, review, reading, listening, writing, conversation and a journal all serve that curriculum. [Approved: Tarjeta 00 §1; Blueprint §1.1, P1]
+
+**Who it is for.** Adults with long working days and short, irregular study windows; people who find it hard to concentrate or get overwhelmed; people who miss days or weeks and need to come back without guilt; people who want real Mexican Spanish for family, partners, friends, travel, work or living in Mexico. [Approved: Blueprint §1.2; permanent rules §6]
+
+**What problem it solves.** Common apps reward streaks, points and card-flipping, punish missed days, and cannot tell whether someone can actually use what they saw. Structured courses demand rigid schedules. Sobremesa gives a structured path with real evidence of learning, on the learner's own schedule. [Approved: Tarjeta 02 §2]
+
+**What makes its learning different.**
+1. A full curriculum with prerequisites, not word lists; nothing is required before it is taught.
+2. Foundations first: sounds, letters and reading before sentence building.
+3. Mastery from evidence, judged separately for understanding and producing, over spaced time; multiple choice and lesson completion never count.
+4. Mexican Spanish by default, with variation labelled and never marked wrong.
+5. The app manages the learning: one next step, review folded into lessons, help that looks for the missing prerequisite.
+6. A cozy illustrated storybook world that gives language a context.
+7. Later, an AI tutor that is grounded in the curriculum and the learner's real evidence.
+[Approved: Tarjeta 02 §2; Blueprint §1.4]
+
+**What the student should experience.** Calm, warm and clear. Open the app and see one thing to do. A short lesson that teaches before it tests, with pictures and real Mexican audio, practice that gradually removes support, and a quick honest wrap-up. Leave at any point and pick up where they stopped. Come back after weeks to a gentle refresh, not a pile of overdue reviews. See progress as things they can now do, understand and use. [Approved: Tarjeta 00 §9; Blueprint §4, §12.2]
+
+**What Sobremesa must not become.** [Approved: Addie 24 Nov; Tarjeta 00 §9–§12; permanent rules §5, §12]
+- A flashcard or deck app, or an endless vocabulary drill.
+- An app driven by points, streak pressure, leaderboards or time-in-app.
+- A place that marks lesson completion or multiple choice as mastery.
+- A dashboard-heavy, cluttered, neon, childish or corporate interface.
+- A tool that makes the learner manage their own curriculum or review queue.
+- An AI chatbot that invents its own lessons or grammar.
+- A collection of features added because other apps have them.
