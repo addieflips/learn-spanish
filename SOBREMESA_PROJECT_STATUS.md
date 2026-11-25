@@ -245,3 +245,15 @@ request.
    consistency measure.
 3. **Multiple choice stops at *Asentado*** (box 2, a 3-day rest). A higher
    or lower cap is a one-line change.
+
+---
+
+## Tarjeta 02 — product requirements and architecture (November 24, 2026)
+
+**Status:** Needs review. Documents only; no code, database, sign-in, infrastructure or design changed.
+
+- `docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md` (Spanish): learner journeys, navigation and screens, the curriculum, vocabulary, grammar, pronunciation, four-skill, tutor, review and mastery, progress, journal, personalisation, content, security and privacy requirements; one specification sheet per system (S1–S19) with testable acceptance criteria; existing vs recommended architecture; decisions needing approval (R1–R28, PD3–PD4); dependencies mapped to Blueprint section 14.
+- `docs/SOBREMESA_DIAGRAMA_ARQUITECTURA.md`: Mermaid diagrams (overall architecture, student–tutor–curriculum, learning → evidence → progress, data model, build dependencies), with existing and proposed parts styled differently.
+- Tested: nothing to run. The Mermaid diagrams were checked by reading only; rendering them in a browser was not possible in this environment.
+- Decided by Addie (24 Nov): PD4, the blueprint's screens are grouped into three tabs, Explore · Journal · Me.
+- Needs Addie's decision: PD3 (mapping the card's five learning states to the blueprint's seven stages), then each [A] decision when its build item starts.
