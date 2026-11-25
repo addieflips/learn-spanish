@@ -1,5 +1,15 @@
 # Sobremesa — project map
 
+> **Status, 25 Nov 2026: this branch is a closed reference, not the product.**
+> The owner approved Tarjeta 04.5 decision **FQ1** ("close PR #12 and keep the
+> branch as reference for item 12"). This map describes the Tarjeta 03
+> prototype on branch `claude/jolly-hypatia-6ze9v8`. It is frozen at the
+> 24 Nov state of `main` and does **not** include later `main` work (PR #11,
+> #13, #14, #15). For the product's current direction, read `main`:
+> `docs/README.md`, `docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md` (Tarjeta
+> 04.5) and `SOBREMESA_PROJECT_STATUS.md`. Its lessons, player and validator
+> are draft material to evaluate when the lesson player (roadmap item 12) starts.
+
 **Read this before every decision.** It records what has been decided, why,
 how the app is built, and every route a learner can take. When a question
 comes up:
@@ -104,6 +114,8 @@ Newest last. Keep adding to this.
 | 2026-11-24 | "Merge once done" (Tarjeta 03 work) | PR #12 opened. **Held before merging:** merging `main` brought in Tarjeta 00, the Blueprint and Tarjeta 02, which conflict with parts of the work (see Open questions). Waiting for the owner's decision. |
 | 2026-11-24 | Lesson pronunciation guides | Must follow `scripts/check-pronunciation.mjs` (b for v, no bare vowels, seseo, h for j). The check now also covers lesson vocabulary and speaking steps. |
 | 2026-11-24 | Header on small phones | With three menu items, the wordmark is hidden below 460px. The logo icon stays and is labelled "Sobremesa, inicio". |
+| 2026-11-25 | Tarjeta 03 methodology, Tarjeta 04 curriculum, Tarjeta 04.5 foundation blueprint (written in other sessions, merged to `main` as PRs #13, #14, #15) | Approved by the owner: Tarjeta 03 with M1, M2, M3, M6; Tarjeta 04 with CU1–CU5; Tarjeta 04.5 with FQ0–FQ11 and design direction FD1 (practice-first, not flashcards; the current look may change freely). PR #11 was also merged. |
+| 2026-11-25 | What happens to PR #12 (supersedes "merge once done") | **FQ1 (a): close PR #12 without merging; keep this branch as reference for roadmap item 12** (lesson player + Pre-A1). It conflicted with 10 approved decisions. PR #12 closed; branch kept, not deleted. |
 
 ## 4. Open questions (ask; don't guess)
 
@@ -125,34 +137,14 @@ Newest last. Keep adding to this.
   deploy, and lesson saving is untested against it. Locally there's no
   database, so lesson saves show "No se pudo guardar" and `/progreso` errors
   (its activity query always hits the database; same on `main`).
-- **Tarjeta 04** is on hold until the owner finishes it (see the decision log).
-- **Tarjeta 03 implementation vs approved Tarjeta 02 and Blueprint decisions**
-  (found when `main` was merged in on 2026-11-24; PR #12 is on hold until
-  the owner decides). Conflicts:
-  1. Navigation is **Explore · Journal · Me** (PD4), with a bottom tab bar on
-     mobile. The branch uses Aprender · Repaso · Progreso.
-  2. **Review has no screen of its own** (Blueprint §12.1). The branch adds `/repaso`.
-  3. Routes: Explore → Inicio `/` (the next step), Tu camino `/camino`,
-     Vocabulario `/vocabulario`. The branch puts the path at `/` and the
-     decks at `/tarjetas`.
-  4. The lesson summary has **no numeric grade**. The branch shows percentages.
-  5. Mastery means **repeated success in spaced reviews**, receptive and
-     productive separately. The branch passes a lesson on a single 70%
-     evaluation.
-  6. **Evidence tables (R1, R7) need approval.** The branch adds a
-     `lesson_attempts` migration.
-  7. Audio: **browser speech synthesis was rejected** (Tarjeta 02 §audio; D1
-     calls for native recordings for Pre-A1 and pre-generated neural es-MX
-     voices). The branch uses browser speech.
-  8. **Build order** (Blueprint §14): tests and CI, then server-loaded content,
-     then audio, then the lesson engine. The branch builds the lesson engine first.
-  9. Interface language (D2): English, with fixed Spanish words for key ideas.
-     The branch uses Spanish stage labels.
-  10. Sign-in must **ask before merging** anonymous progress (R13). The current
-      code merges automatically.
-- **PR #11** (another session: honest progress, pausing racha, study screen,
-  tests) overlaps with PR #12 on `/progreso` and the study screen. Decide the
-  merge order.
+- **Resolved 25 Nov by FQ1:** the 10 conflicts between this prototype and
+  approved decisions (navigation Explore · Journal · Me, no `/repaso` screen,
+  `/camino` and `/vocabulario` routes, no numeric grade, mastery by repeated
+  spaced success, unapproved `lesson_attempts` table, browser speech instead of
+  D1 audio, build order, D2 English interface, R13 ask before merging
+  progress). The branch is closed as a reference instead of being changed.
+- Tarjeta 04 is no longer on hold: it was approved and is on `main`. PR #11
+  was merged, so the merge-order question is gone.
 
 ## 5. How the app is built
 
