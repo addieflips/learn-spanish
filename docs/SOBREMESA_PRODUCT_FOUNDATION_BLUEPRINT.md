@@ -555,3 +555,111 @@ Every explanation and example must meet these. The column on the right is how ea
 | No unnatural English-shaped translations | Teach the Mexican way of saying it (*¿Me da…?*, *Tengo 25 años*), name the English-transfer error explicitly (*Soy 25 años*), and use translation only where it helps (section 7) | Checklist; error tags for transfer errors | Tarjeta 03 §2.3; Blueprint §5.4 |
 
 [Approved unless marked: Tarjeta 03 §9.1–9.2 is the full quality checklist every lesson PR must pass.]
+
+---
+
+## 7. Practice and activity framework
+
+*Phase 5, Step 5.1.*
+
+### 7.1 Rule for every activity
+
+An activity type exists only if it has (1) a stated educational purpose, (2) the skill it works, (3) the stage of evidence it produces, (4) whether that evidence is receptive or productive, and (5) whether it can count toward mastery. The Blueprint §5.3 catalogue is the contract between teaching and measurement; this section checks Tarjeta 04.5's list against it. [Approved: Tarjeta 00 §4; Blueprint §5.3]
+
+### 7.2 The formats
+
+Codes are the evidence codes from map §1.4. "Counts" means it can count toward mastery when answered without help.
+
+| Format (Tarjeta 04.5) | Educational purpose | Use it when | Skill | Stage / code | Counts? | Status |
+|---|---|---|---|---|---|---|
+| **Multiple choice** | Introduce, check understanding, practise recognition cheaply | Right after introducing new items; quick comprehension checks | Reading or listening | 3 · OM | **Never** (Addie; M9) | Approved |
+| **Matching** | Link form and meaning; notice a set of new items | Words in a scene; sound–spelling pairs | Reading/listening | 3 · OM | **Never** | Approved |
+| **Fill in the blank** | Practise a form in context | *With a word bank:* guided practice. *Typed, no bank:* independent recall in context | Writing | Bank: 4 · GU. Typed: 5 · TS | Bank: no. Typed: **yes**, productive | Approved (Blueprint §5.3 "word bank gap-fill"; "type the Spanish") |
+| **Sentence construction** | Build word order and agreement | *Tiles:* guided. *Free (no tiles):* independent | Writing | Tiles: 4 · GU. Free: 6 · OP | Tiles: no. Free: **yes**, productive | Approved |
+| **Translation (when useful)** | Check meaning precisely; expose transfer errors | Short sentences at A1–B1 where a contrast with English is the point (*Tengo 25 años*); never long texts; never as the main practice | Reading (ES→EN) or writing (EN→ES) | 5 · TM or TS | **Yes** (receptive or productive) | Approved (Blueprint §5.2 step 5 "translate a short sentence"); limits are a Recommendation |
+| **Listening comprehension** | Understand speech in context | CO lessons, scenarios, review | Listening | 6 · AU (open questions); listen-and-choose is 3 · OM | AU **yes**, receptive; choose **no** | Approved |
+| **Reading comprehension** | Understand texts in context | CO lessons; graded readings | Reading | 6 · LG (open questions) | **Yes**, receptive | Approved |
+| **Dictation** | Connect sound and spelling; careful listening | From Pre-A1 (letters, words) to sentences | Listening + writing | 5 · DI | **Yes**, receptive and productive | Approved |
+| **Pronunciation practice** | Perceive and produce sounds | SL lessons; any new sound pattern | Speaking | 4 (repeat after audio) / 5 · LV (read aloud) | **Practice only** until checked speech (M6) | Approved |
+| **Spoken responses** | Produce language orally in real time | Scenario turns; "say it" prompts | Speaking | 5 · DV / 6 · EC | **Practice only** until item 27 (M6) | Approved |
+| **Written responses** | Produce own language | Own sentence (A2+), messages, paragraphs, journal | Writing | 6 · OP / JO | **Yes**, productive | Approved |
+| **Conversational scenarios** | Achieve a goal in a realistic exchange | End of each unit; review in context | Interaction (listening/reading + writing; speaking as practice) | 6 · EC | **Yes** for written turns (receptive for understanding the other side, productive for own turn) | Approved |
+| **Error correction** | Notice and fix typical errors, especially transfer errors and agreement | After a concept has been practised (stage 4+); never before the concept is taught | Writing | *Choose the error:* 3 · OM. *Type the corrected sentence:* 5 · TS for the target concept | Choose: no. Typed fix: **yes**, productive, for the target concept only | **Recommendation** (not in the Blueprint catalogue) → FQ7 |
+| **Contextual vocabulary exercises** | Use a word in its natural context and collocation | Words in a scene; review | Reading/writing | Choose in context: 3 · OM. Type in context: 5 · TS. Own sentence: 6 · OP | As per the underlying format | Approved (they are the formats above applied to vocabulary) |
+| *(Blueprint, not in card)* Type the meaning | Recall meaning without options | Review; vocabulary | Reading | 5 · TM | **Yes**, receptive | Approved |
+| *(Blueprint)* Self-graded flashcard | Optional deck study | *Vocabulario* only | — | Review strength only | **Never** (a self-report, not observed) | Approved |
+| *(map)* Skill rubric | Judge open objectives (argue, narrate, irony) | Course and level checks, B1+ | Any | 6–7 · RB | **Yes** once rubrics exist; before that "not yet assessed" (M3) | Approved |
+
+**Help changes the evidence.** Any answer given with a hint, translation, word bank, slowed or replayed audio, gloss, or a model to copy is recorded as stage 4, whatever the format. [Approved: Tarjeta 00 §8; Blueprint §5.3]
+
+**Games.** A game is a *format* wrapped around one of the activities above and tied to an objective; its evidence is that of the underlying activity, and games never decide curriculum order. Designed in a later Level 3 blueprint. [Approved: map K3, §14.3]
+
+**Variety is not a goal.** The engine picks the format that fits the objective and the concept's weaker skill, and prefers a different format from last time for review. No format is used just to vary the screen. [Approved: Blueprint §8.4; Tarjeta 00 §4]
+
+### 7.3 Checking answers
+
+[Approved: Blueprint §5.4, §10.2; M5; Tarjeta 03 §3.15]
+- Accent and capitalisation slips accepted with a gentle note, **except** when spelling or accents are the objective (Pre-A1 spelling; accent lessons; formal writing B2+, M5).
+- Valid forms from any major variety accepted, with a note if not Mexican.
+- Free writing checked first for the target items only; full feedback on free writing arrives with the AI tutor.
+- Each miss gets a short reason at the learner's level and an error tag.
+
+---
+
+## 8. Review and mastery framework
+
+*Phase 5, Steps 5.2–5.4.*
+
+### 8.1 From exposure to retained mastery
+
+Tarjeta 04.5 names five states. The approved model already has seven stages (internal), four learner labels (visible) and, as a standing recommendation, Tarjeta 02's five states (PD3). This section **maps** the card's five onto the seven stages instead of creating a fourth vocabulary. [Recommendation → FQ4]
+
+| Card state | Means | Internal stages (Blueprint §4.2) | What moves a concept here | Learner sees | PD3 state |
+|---|---|---|---|---|---|
+| **Exposure** | Has met it | 1 Introduction, 2 Comprehension | Seen in a scene, dialogue, explanation or reading; passed the quick understanding question | *Nuevo* | Introducido |
+| **Practice** | Has worked with it, with options or help | 3 Recognition, 4 Guided practice | Multiple choice, matching, word bank, tiles, any answer with help | *Practicando* | En desarrollo |
+| **Developing** | Partial independent understanding or use | 5 Independent retrieval, 6 Contextual application, **mastery rule not yet met** | Some independent successes, but not yet ≥3 on ≥3 days spanning ≥7 days from ≥2 activity types | *Practicando* | En práctica |
+| **Demonstrated mastery** | Can apply it independently | 7 Demonstrated mastery, judged **separately** receptive / productive | Mastery rule met (A-E6) | *Lo entiendo* (receptive) · *Lo uso* (productive) | Demostrado |
+| **Retained mastery** | Still holds after time | 7 **plus** retention evidence | A correct independent answer after a gap of ≥14 days | Same label; counted under "Still strong" in Me → *Progreso* | — (Tarjeta 02 §13.2 "Retención") |
+| *(PD3 only)* Needs reinforcement | Mastered, then failed later; or marked as a struggle | Back to 6 (never to zero) | Independent miss after mastery; struggle rule | *Practicando* with "let's review it", no failure tone | Necesita refuerzo |
+
+[Approved: Blueprint §4.2, §7.2–7.5, §8.6; Tarjeta 02 §13.1–13.2] The "Still strong" wording is a Recommendation.
+
+**Hard rules (all approved).**
+- Viewing an explanation or completing a lesson = Exposure or Practice, never mastery. [Tarjeta 00 §5]
+- Multiple choice alone never moves a concept past stage 3. [Addie; M9]
+- Immediate re-runs in the same session are practice; they never count as spaced successes. [Blueprint §7.1]
+- Existing card progress carries over as review strength and recognition evidence, never as mastery. [Blueprint §4.5]
+- Speaking evidence is practice until checked speech is validated. [M6]
+- Not every concept needs productive mastery; each objective says which kind it needs (many B2–C2 words are receptive only). [Blueprint §7.3]
+
+### 8.2 The review system
+
+*Step 5.3.* [Approved: Tarjeta 00 §10; Blueprint §8; Tarjeta 02 §13.4]
+
+| Card consideration | How Sobremesa does it |
+|---|---|
+| **Spaced repetition** | Concepts (not cards) are scheduled, separately for receptive and productive strength, starting from today's six intervals (10 min, 1, 3, 7, 16, 40 days) so existing progress keeps its meaning |
+| **Adaptive schedules** | Independent success lengthens the interval; success with help keeps it about the same; a miss shortens it; receptive intervals grow faster than productive. A finer model may replace the six steps later, reading existing data |
+| **Review based on demonstrated difficulty** | Error tags and repeated misses raise priority; three misses across two sessions trigger struggle help (weakest prerequisite first, then a different explanation) |
+| **Reintroduction in new contexts** | Due concepts return as a different activity type, in the weaker skill, inside readings, listening passages and scenarios; the curriculum guarantees each concept reappears in later units (map §12.2) |
+| **Long-term retention checks** | A mastered concept answered independently after ≥14 days is retention evidence; level checks look at retention, not only first mastery |
+| **Revisit without restarting** | Any lesson can be replayed (replays are practice); decks in *Vocabulario*; unit content stays reachable; nothing resets |
+| **Never the whole experience** | Most review is folded into lesson warm-ups; a capped number of review items per session matched to session length; a stand-alone review is the next step only when needed; after a break, items are reprioritised, never shown as a backlog |
+
+### 8.3 Progress measurement
+
+*Step 5.4.* Each measure answers a different question. Only the last four are **learning evidence**. [Approved: Blueprint §1.3, §7.5; Tarjeta 02 §14]
+
+| Measure | What it tells the learner | How it is measured | Where shown | Is it learning evidence? |
+|---|---|---|---|---|
+| **Time spent learning** | How much time they have put in | Active time in lessons and review [Recommendation: shown as a weekly total, not a target] | Me → *Progreso*, small | **No** |
+| **Study days** (the paused streak) | Consistency, without pressure | Days with any study, counted by the learner's local date; pauses, never resets; "this week: n of 7 days" | Me; one calm line on Inicio | **No** |
+| **Lessons completed** | Where they are in the path | `lesson_progress` | *Tu camino* | **No** |
+| **Skills practised** | Which skills they have worked on recently | Activities per skill | Me → *Progreso* | **No** (practice, not evidence) |
+| **Concepts understood** | What they understand | Receptive mastery (*Lo entiendo*) | Me → *Progreso*; per unit | **Yes** |
+| **Concepts mastered for use** | What they can produce | Productive mastery (*Lo uso*) | Me → *Progreso*; per unit | **Yes** |
+| **Long-term retention** | What has stuck | Retention evidence (≥14 days) | Me → *Progreso* ("Still strong") | **Yes** |
+| **Overall proficiency** | What they can do, per skill | Can-do objectives met (with evidence and rubrics), level per skill (CU3); speaking "practice" until M6 lifts | Me → *Progreso* headline | **Yes** |
+
+**Rules.** No raw numbers by default; no percentages or grades on lessons; carried-over card progress is never shown as earned mastery; nothing ever says progress was "lost". Streaks pause and never reset. [Approved: Blueprint §7.5, §12.2; Addie 24 Nov]
