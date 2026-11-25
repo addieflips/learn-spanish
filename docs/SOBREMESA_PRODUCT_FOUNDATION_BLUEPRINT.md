@@ -825,3 +825,157 @@ Illustrations are fully coloured, detailed miniature storybook scenes (cafés, b
 **Limits.** An illustration never replaces the explanation, never carries information only visually (alt text and text equivalents), never shows a cultural stereotype (validated with the cultural reviewer, map §15.2), and never competes with the main action. Scenes for picturable concrete words only; abstract words get examples, not pictures. [Approved: Blueprint §6.1, §12.4; map §15]
 
 [Open → FQ8] AI-generated illustrations need a consistent style, licence clarity, and a review step for cultural accuracy and odd details (hands, text in images). The generation tool and the review process are not chosen; the illustration style guide must settle them before item 12.
+
+---
+
+## 11. Existing website audit
+
+*Phase 8, Steps 8.1–8.3. The site is judged against sections 1–10, not the other way round. This audit reuses the two approved audits (PR #4, PR #7) and `SOBREMESA_PROJECT_STATUS.md`, and re-verifies what has changed since.*
+
+### 11.1 What was inspected, and how
+
+| Source | Access | Result |
+|---|---|---|
+| Live site `comfy-taffy-91a5b3.netlify.app` | **Not reachable from this sandbox** (connection refused by the network proxy) | Checked through Netlify instead: the current production deploy (25 Nov 2026, 13:46 UTC) is built from `main` at `4aaaf9c`, the same commit reviewed here. No pending database migrations [Verified] |
+| Same commit run locally | `npm ci`, `npm run dev` with the local database, browser screenshots at 390 px and 1280 px of `/`, `/estudiar/saludos`, `/progreso` | Home, study and progress pages render as described below [Verified] |
+| Tests | `npm test`; `npm run check:pronunciation` | **43 of 43 unit and database tests passed**; 6,697 pronunciation guides, 0 problems [Verified, 25 Nov]. Browser (e2e) tests were not re-run here; they passed in CI on PR #11 |
+| Source code | All routes, components, server modules, scheduling, migrations | Read [Verified] |
+| Content | Deck files (`src/lib/decks*.ts`) | Searched for known Spain-default items; sampled [Verified] |
+| Approved audits and status file | Read in full or by section | Reused; findings re-checked where code changed |
+| PR #12 (unmerged) | Branch `claude/jolly-hypatia-6ze9v8` read via git | Reviewed for reuse (11.4) [Verified]; **not run** |
+| Netlify Database contents (real learners' data) | Not accessed | How many learners and how much progress exists is **unknown** [Open] |
+
+### 11.2 What exists today (Step 8.1)
+
+[Verified at `4aaaf9c` unless marked]
+
+| Area | What exists |
+|---|---|
+| **Features** | Deck library with search and level filters; deck study (12-card sessions, flip cards or multiple choice, keyboard shortcuts, grammar rule panel on 9 decks); progress page; optional sign-in; friendly error and not-found screens |
+| **Content** | 6,697 cards in 294 decks, five deck levels (Primer paso 51 decks / 761 cards … Profesional); each card has `id`, `es`, `en`, `say` (respelling), `kind`, optional `article`, `note`, `example`; 9 grammar decks with rule panels (144 drill cards); Mexican-corrected respellings (PR #5) |
+| **Navigation** | Header with *Mazos* and *Progreso* plus account button; 4 routes: `/`, `/estudiar/$deckSlug`, `/progreso`, root |
+| **Lessons / decks** | No lessons on `main`. Decks are the only unit of study |
+| **Data model** | Postgres tables `learners`, `card_progress` (box, due date, counts, `recall_days`, `last_recall_on`), `review_events` (answer log, `counted`), `accounts`; additive migrations only |
+| **Review** | Six-box Leitner scheduler (10 min, 1, 3, 7, 16, 40 days): due cards first, then new; re-runs are practice; multiple choice capped at *Asentado*; top box *Arraigado* needs recall on 3 different days |
+| **Progress** | Study days (paused streak), "this week n of 7", review-strength distribution, accuracy, four-week activity grid by local date, hardest words; explicit "not mastery" wording |
+| **Visual components** | Warm paper palette and tokens (section 10.1), Fraunces + Instrument Sans, azulejo tile pattern, card fan on the home hero, `ProgressBar`, `ErrorScreen`, `LessonPanel`, unused `Pips` [Verified: not imported anywhere] |
+| **Technical** | TanStack Start + React 19 + TypeScript strict, Vite 8, Tailwind 4, Netlify (one server function), Netlify Database, Firebase Auth (client) + `jose` (server token check), Vitest + Playwright, CI workflow; content loaded per page from the server (bundle ~94 KB compressed) |
+| **Not present** | Curriculum model, Pre-A1, lessons, audio, production activities, evidence model, reading, listening, speaking, journal, settings, AI tutor, illustrations, session-length choice, rate limits and security headers (Phase 0 item 4) |
+
+**How the current home page reads** [Verified, screenshot]: the headline is "Spanish, one card at a time", followed by "6,697 Mexican Spanish words and phrases in 294 decks… drilled with flashcards and multiple choice". That is accurate for the prototype and is the clearest sign that the site is **flashcard-first**, the opposite of the approved product (P1).
+
+### 11.3 Classification of components (Step 8.2)
+
+Categories as in Tarjeta 04.5: **Keep**, **Adapt**, **Replace**, **Remove**, **Investigate**. All are recommendations; nothing is changed by this document.
+
+| Component | Class | Reason | Becomes / next step | When |
+|---|---|---|---|---|
+| Card ids and learners' saved progress (`card_progress`, `review_events`, `learners`, `accounts`) | **Keep** | Protected by Tarjeta 00 §14; ids become concept ids (R11) | Review strength and recognition evidence, never mastery | Always |
+| Stack (TanStack Start, React, TS, Tailwind, Netlify, Netlify Database, Firebase) | **Keep** | Works, tested, approved (Blueprint §13.1) | — | — |
+| Tests, CI, card-id freeze, pronunciation check, bundle check | **Keep** | Foundation for every later item | Extend with curriculum validator | Item 6 onward |
+| Server-side, per-page content loading | **Keep** | Required pattern (Blueprint §13.2) | Same pattern for lessons | Done |
+| Friendly error screens, error references in logs | **Keep** | Approved (P0-2) | Shared by every new screen | Done |
+| Paused streak (study days), local-date activity | **Keep** | Approved decision implemented | Shown in Me | Done |
+| Palette tokens and fonts | **Keep**, with tuning | Fit the approved direction (section 10.1) | Add sage and soft gold; review plum, sea; remove night | Interface-design blueprint |
+| Respellings (`say`) | **Keep** as support | Accurate to Mexican rules; Tarjeta 00 wants spelling learned, so shown on request after Pre-A1 | Support under audio, not a substitute | Item 9, 12 |
+| Keyboard shortcuts, `lang="es"` marking | **Keep** | Accessibility | Carry into the lesson player | Item 12 |
+| **Deck library as home page** (`/`) | **Replace** | Flashcard-first; conflicts with P1, P2 and "one next step" | Home becomes Explore → *Inicio*; the library moves to *Vocabulario* | Item 13 |
+| Home hero copy ("one card at a time…") | **Replace** | Describes a flashcard app | Copy for the lesson product, written with item 13 | Item 13 |
+| Deck study screen (flip / multiple choice) | **Adapt** | Useful optional self-study; already honest about review strength | Deck study inside *Vocabulario*; never counts toward mastery | Item 13 |
+| Leitner scheduler (`scheduling.ts`) | **Adapt** | Sound starting point; schedules cards, not concepts | Review engine v2 schedules concepts, receptive and productive, through varied activities | Item 16 |
+| `LessonPanel` grammar rule panels | **Adapt** | Real explanations, but attached to drill decks | Explanation steps in A1 grammar lessons | Items 12, 15 |
+| Grammar drill decks (144 cards) | **Adapt** | Useful items; drill-only format | Items for GR lessons and review | Item 15 |
+| Progress page (`/progreso`) | **Adapt** | Honest, but card-based (boxes, hardest cards) | Me → *Progreso* with can-do statements, *Lo entiendo / Lo uso*, level per skill; box view moves to *Vocabulario* | Item 11 onward |
+| Header navigation (*Mazos*, *Progreso*) | **Replace** | Not the approved three tabs | Explore · Journal · Me | Item 13 |
+| Account menu dialog, automatic merge of anonymous progress on sign-in | **Adapt** | Works, but merges without asking (shared-computer risk, audit §17) | Moves into Me → Ajustes; ask before merging (R13, open) | Item 24 |
+| Deck levels in `levels.ts` (Primer … Profesional) | **Adapt** | Old labels are not CEFR levels (section 5.2 rule 4) | Kept as deck labels in *Vocabulario*; the path uses CEFR levels and courses | Item 10 |
+| Azulejo tile pattern, card-fan hero art | **Adapt** | Pleasant motif, but decorative; the approved direction is illustrated scenes | Tile pattern as a quiet accent at most; card fan retired with the hero | Item 12–13 |
+| Search (accent-insensitive) | **Keep** | Useful in *Vocabulario* | — | — |
+| `Pips` component | **Remove** | Unused leftover (audit; verified not imported) | — | Any clean-up PR |
+| *night* colour tokens | **Remove** | Dark theme retired; tokens unreferenced | — | Interface-design work |
+| "Extra pass" in deck sessions | **Keep** as practice | Already recorded as practice only | — | — |
+| Rate limits and security headers | **Investigate → build** | Phase 0 item 4 not done; Netlify deploy shows "no header rules processed" [Verified] | Small dedicated PR | Before wider launch |
+| Anonymous learner rows (no account) | **Investigate** | Growth and retention policy unknown (R10); real data not inspected | Measure, then decide | With item 24 |
+| PR #12 lesson player and 20 lessons | **Investigate** | See 11.4 | Addie's decision (FQ1) | Before item 12 |
+
+### 11.4 PR #12 (unmerged) as source material
+
+[Verified by reading the branch; not run] PR #12 adds a lesson player with 14 step types, 20 lessons (3 Pre-A1, 6 A1, 3 A2, 3 B1, 2 B2, 2 C1, 1 professional), a `/repaso` mixed-review page, flashcards moved to `/tarjetas`, browser speech synthesis and recognition (`src/lib/speech.ts`), a `lesson_attempts` table, a lesson-writing spec, a JSON validator, and a `CLAUDE.md` decision log.
+
+| Part | Fit with the approved foundation | Recommendation |
+|---|---|---|
+| Lesson player and step components | Same idea as item 12, but built before audio, curriculum and evidence; lessons are 10–25 minutes (approved: 3–10); a lesson "passes" on one 70% score; shows percentages | **Investigate**: may be reused as code reference when item 12 starts; not merged as is |
+| 20 lessons' content | Not mapped to the Tarjeta 04 ids, units or profiles; written before the map existed; objectives in Spanish from A1 (approved D2: English for early-level instructions) | **Investigate**: individual explanations, dialogues and exercises can be checked against map units and reused as drafts after linguistic review |
+| `fix` step (error correction) | Matches the error-correction format proposed in 7.2 | Supports FQ7 |
+| Browser speech (Web Speech API) | Conflicts with D1 (pre-generated Mexican audio; native recordings for Pre-A1); voice quality depends on the device | **Replace** with the item 9 audio pipeline |
+| `/repaso`, `/tarjetas`, Aprender · Repaso · Progreso navigation | Conflicts with PD4 and "review has no screen" | **Replace** |
+| `lesson_attempts` migration | Needs R1/R3 approval; would duplicate the planned evidence tables | **Do not merge** |
+| `CLAUDE.md` and `docs/METODOLOGIA.md` | Second decision log and second methodology outside the docs hierarchy; the approved methodology is Tarjeta 03 | **Remove** from consideration, or fold any unique decisions into `docs/` |
+
+### 11.5 Existing educational content (Step 8.3)
+
+The existing content is evaluated **as a bank**, not as the curriculum. [Approved: Blueprint P1, §6.1; Tarjeta 04.5 "Do not assume that existing decks should become the official course curriculum"]
+
+| Criterion | Finding | Source |
+|---|---|---|
+| **Accuracy** | Generally accurate; respellings now pass the Mexican-rules check on all 6,697 cards; one typo fixed in PR #5 | Status file; [Verified] check passes |
+| **Mexican localisation** | Mostly Mexican, but Spain-default items remain: *almuerzo* glossed "lunch", *billete* "ticket" (Mexico: *boleto*), *ascensor* "lift / elevator" (Mexico: *elevador*) in `src/lib/decks.ts` [Verified]. The Mexican content pass (item 8) has not started | Audits; Blueprint §6.1 |
+| **Naturalness** | Example sentences are mostly natural and situated (e.g. "Buenos días, ¿ya está abierta la panadería?"); no systematic review by a native editor yet | Sample [Verified]; map §15.2 |
+| **Proficiency level** | Deck levels are topic difficulty labels, not CEFR; Primer paso contains sentence cards that use grammar not yet taught (audit: 17 with preterite) | Audit §12; Blueprint §3.5 |
+| **Educational value** | High as a vocabulary and sentence bank (word senses, examples, notes, gender); low as instruction (no explanation except 9 rule panels, no sequence, no production) | Audits |
+| **Duplication** | Some words appear in more than one deck; word senses are already separate concepts (*café* coffee / brown) | Audit §21; Blueprint §6.1 |
+| **Missing context** | No audio, no illustrations; many cards have only one example | Audits |
+| **Structured instruction** | Usable as items inside lessons after mapping each card to a unit and concept (item 10); the 1,253 full-sentence cards become reading and listening exposure until their grammar is taught | Blueprint §6.1, §10.1 |
+| **Supplemental practice** | Directly usable today as optional deck study in *Vocabulario* | A-P3 |
+| **Gaps** | Pre-A1 (sounds, letters, syllables) has no content; C1–C2 almost none; no reading passages, dialogues or listening material | Map §17.2.2 |
+
+Approximate deck-to-CEFR mapping stays as in Blueprint §3.5 until item 10 assigns every card; professional decks feed the PR track (map §9).
+
+---
+
+## 12. Technical reuse recommendations
+
+*Phase 8, Step 8.4. No technical change is made here.*
+
+### 12.1 Can the current foundation support the product?
+
+**Yes, by extension rather than rebuild.** [Recommendation, consistent with Blueprint §13.1 and Tarjeta 02 §1] The stack already has server functions, a relational database with additive migrations, sign-in, per-page server loading, tests and CI. Every system the product needs (curriculum data, lesson engine, evidence, review engine, audio, journal, tutor) can be added beside the current code. A rebuild would gain nothing educationally and would risk learners' progress and card ids.
+
+### 12.2 Reuse map
+
+| Need (sections 4–9) | Reuse | Modify | Build new | Source |
+|---|---|---|---|---|
+| Curriculum data (levels → concepts, prerequisites, roles) | TypeScript content pattern; card ids as concept ids | Add a unit/concept mapping to each card (item 10) | `src/content/` curriculum files and a validator in CI | Tarjeta 02 §7.4; R11 |
+| Lesson engine | Study screen patterns (keyboard, progress bar, feedback), `LessonPanel` text | — | Lesson player with profiles and activity types; `lesson_progress` (R3) | Blueprint §5; item 12 |
+| Evidence and mastery | `review_events` as history; `recall_days` as a start | Read `card_progress` as initial review strength (R7) | `evidence_events`, `concept_state` (R1) | Tarjeta 02 §13.5 |
+| Review engine | Leitner intervals and due logic | Schedule concepts, two directions, varied activities, caps | Struggle detection, error tags | Blueprint §8; item 16 |
+| Next-step chooser | Home "up next" deck logic (concept only) | — | Chooser over lessons, review and remediation | Blueprint §4.4; item 13 |
+| Audio | `say` respellings as text source | — | Audio pipeline, storage on CDN, player with slow/replay (R15, R16) | D1; item 9 |
+| Navigation | Header component, route files | Header → three tabs; `/progreso` → `/yo/progreso` redirect | `/camino`, `/vocabulario`, `/journal`, `/yo/*`, `/bienvenida`, `/ubicacion` | PD4; Tarjeta 02 §5 |
+| Accounts | Firebase + `accounts` table | Ask before merge (R13) | Export and delete (R9); consents (R6) | Item 24 |
+| Journal, tutor | — | — | Tables (R4, R5), consent, AI provider (R17) | Items 25–26 |
+
+### 12.3 Data structures that must change
+
+All additive. [Approved rule: Blueprint §13.3; R2]
+- New: curriculum data files (repository, not database).
+- New tables (each needs its R-approval): `evidence_events`, `concept_state` (R1), `lesson_progress` (R3), journal (R4), preferences and tutor (R5), `consents` (R6).
+- Existing tables unchanged; `card_progress.box` keeps meaning "review strength".
+
+### 12.4 Technical limitations and migration challenges
+
+| Risk | Why it matters | Mitigation |
+|---|---|---|
+| Card ids are long, topic-based strings | Become permanent concept ids (R11), including unclear ones | Accept, with `retired` / `replacedBy` aliases (Tarjeta 02 §7.5) |
+| A word in several decks (duplicates) | Two card ids for one concept would split evidence | Item 10 chooses one canonical id and aliases the others; progress read from both |
+| Two sources of review strength during transition (R7) | Bugs if one is forgotten | One read function; tests |
+| Existing learners' history has no "help" flag and no activity type | Cannot be upgraded into mastery evidence | Counts only as recognition/review strength (Blueprint §4.5) |
+| Real learner data volume unknown | Affects migration timing and anonymous-row policy | Measure before items 11 and 24 [Open] |
+| Content size (6,697 cards today; audio and images later) | Bundle and storage | Already server-loaded; media on CDN by id |
+| Speech recognition quality for Mexican Spanish and learner accents | Blocks speaking evidence | M6 until validated (item 27) |
+| Firebase sign-in tested only partly in this environment | Audit §27 "not verified" items (real saving, sign-in, merge on live) | Manual test on the live site by Addie or a browser session with access [Open] |
+| No security headers or rate limits yet | Abuse of write endpoints | Phase 0 item 4 before any wider launch |
+
+### 12.5 Needs further investigation
+
+Audio provider and storage (R15, R16); AI provider and costs (R17); speech-recognition service (R18); illustration generation tool and licence (FQ8); a corpus for Mexican word frequency (map §15.2); privacy requirements by learner country (R27); whether any PR #12 code is worth carrying into item 12 (FQ1).
