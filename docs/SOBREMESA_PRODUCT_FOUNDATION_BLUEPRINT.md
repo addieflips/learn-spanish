@@ -480,3 +480,78 @@ Labels come from **learning outcomes, language complexity and demonstrated skill
 6. **CEFR descriptors are used for intention, not copied**, and level promises are verified by a specialist before publishing. [Approved: map §0.1, §15.1, §17.2.3]
 
 [Observation] Specialist validation of level assignments (map §15.1: "Asignación de puntos gramaticales a niveles", priority high, before item 10) is approved as a requirement but not yet arranged. It is a dependency in section 13.
+
+---
+
+## 6. Lesson architecture
+
+*Phase 4. Defines what a lesson is and how it is shaped. The lesson-architecture Level 3 blueprint (written before item 12) turns this into exact screens and data.*
+
+### 6.1 What a lesson is
+
+A lesson is **3–10 minutes**, serves **one main objective** (sometimes up to three), belongs to one unit, uses **one profile**, introduces new language through **one route only** (new sound, or new words, or new grammar: never two at once), and can be **paused after any activity**. A standard session is one or two lessons; a long session chains more; a short session may be one lesson or a short review. [Approved: Blueprint §5.1; Tarjeta 03 §5.2, §9.2; map §1.5 rule 1]
+
+### 6.2 Standard lesson structure
+
+Tarjeta 04.5's nine components map onto the Blueprint's approved steps 0–7. One card component, "Learning check", is split because the approved documents separate an in-lesson understanding check (teaching) from mastery assessment (days later).
+
+| Card component | Blueprint step (§5.2) | What happens | Required? | Evidence stage |
+|---|---|---|---|---|
+| *(warm-up, not in card)* | 0. Warm-up | 2–4 due items related to today's topic, in varied activity types | **Required when items are due**; skipped when nothing is due or in the first lessons of Pre-A1 | 5–6 (spaced) |
+| 1. Introduction | 1. Introduce | One line: "Today you'll learn to…" (the can-do goal), then the language in context: illustrated scene, short dialogue with audio | **Required** (the goal line always; the scene can be a sound demo in Pre-A1) | 1 |
+| 2. Explanation | 1. Introduce | Short explanation, example-first or rule-first by structure (Tarjeta 03 §2.3), in English at early levels (D2) | **Adapted**: required for grammar and sound lessons; one-line notes only in word lessons; brief reminder only in scenarios | 1 |
+| 3. Examples | 1. Introduce | Natural Mexican examples with audio, showing the contrast that matters | **Required** for any new concept | 1 |
+| 4. Recognition | 2. Understand + 3. Recognise | A quick comprehension question, then noticing and picking out the new items (matching, picture choice, listen and choose) | **Required** in teaching lessons; skipped in checks and scenarios | 2–3 |
+| 5. Guided practice | 4. Guided practice | Use with support: word bank, tiles, model, repeat after audio; support removed as evidence comes in (Tarjeta 03 §2.4) | **Required** before any independent activity on a new concept | 4 |
+| 6. Independent practice | 5. Independent | Type or say it, answer without options, short translation when useful | **Required**: at least one stage 5 or 6 activity in every lesson with new content (Pre-A1 exposure lessons excepted, justified) | 5 |
+| 7. Real-world application | 6. Apply | Short reading or listening, a scenario line, write your own sentence | **Required at unit level** (every unit has a real situation); in most lessons as one short activity | 6 |
+| 8a. Learning check (understanding) | 2. Understand | "Did the explanation land?": a quick question right after it | **Required** after any explanation | 2 |
+| 8b. Learning check (mastery) | — (unit, course, level checks) | Independent activities **days later** | Not in the same lesson; unit check closes each unit | 6–7 |
+| 9. Review recommendation | 7. Wrap-up | One screen: what was learned; what comes back and roughly when; "Write about this" | **Required** (no score, no percentage) | — |
+
+[Approved: Blueprint §5.2; Tarjeta 03 §2.1, §2.5, §9.1 C7; map §13.3 rule 5] The split of component 8 is a clarification of approved text, not a change. [Recommendation]
+
+**Rules that apply to every lesson** [Approved: Tarjeta 03 §2.3, §9.2; Blueprint §5.4]
+- Never an explanation without practice, never practice that needs a rule not yet explained.
+- Help is always available on request and recorded as help (stage 4).
+- Multiple choice is used to introduce or check, never as the only practice of a concept.
+- At least two skills inside the lesson; all four across the unit (X10).
+- Feedback with a short reason on every miss; deferred and limited correction in scenarios.
+
+### 6.3 Lesson types
+
+Not every lesson follows the same format. The approved documents define **seven lesson profiles** (Tarjeta 03 §2.2; map §1.4). Tarjeta 04.5 lists ten lesson types; each maps onto a profile or a unit-level pattern, so **no new profile is needed**. [Recommendation, based on approved profiles]
+
+| Card lesson type | Sobremesa profile | Typical shape | Skips | Source |
+|---|---|---|---|---|
+| **Pronunciation** | **SL** Sound and letter | Hear it → see the spelling → compare with English → say it → tell apart (minimal pairs) → dictation / read aloud | Scenario | Tarjeta 03 §2.2; Blueprint §9.3 |
+| **Vocabulary** | **PE** Words in a scene | Illustrated scene with 6–10 words or phrases and audio → understand → recognise → guided → type/say without help → use in a line | Long explanations (one-line gender/usage notes only) | Tarjeta 03 §2.2; Blueprint §6.1 |
+| **Grammar** | **GR** Grammar | Example-first or rule-first → examples → noticing → guided practice with known words → independent → apply in a sentence | Scenario in the first lesson of a point | Tarjeta 03 §2.2–2.3 |
+| **Listening** | **CO** Comprehension (audio) | Pre-listening goal → listen (with support levels) → gist question → detail questions (open) → notice useful language | Explanation (only if needed) | Tarjeta 03 §2.2; map §10.4 |
+| **Reading** | **CO** Comprehension (text) | At A1–A2 listen first, then read the same text; glosses on tap; meaning questions, not word-spotting | Same | Blueprint §10.1; map §10.4 |
+| **Speaking** | **SL** (sounds) and **ES** Scenario (spoken turns); repeat and record–compare in any profile | Practice only until M6 is lifted; in scenarios spoken turns are optional, typed turns give evidence | — | M6; Blueprint §9.5 |
+| **Writing** | Inside **PE**, **GR** and **ES** (type the Spanish, own sentence, message); **journal** prompt at the end of a unit | Progresses from words to paragraphs by level (section 4.3) | — | Blueprint §10.2 |
+| **Conversational practice** | **ES** Scenario | Goal ("order lunch for two") → a scripted conversation with turns the learner writes (later says) → deferred feedback (later, the AI tutor can take the other side within the curriculum, Phase 3) | Explanations | Tarjeta 03 §2.2; map §1.4 |
+| **Cultural learning** | Culture and pragmatic points **inside** PE, CO and ES (e.g. *usted* with an elder, *ahorita*) | Never a stand-alone cultural lesson track | — | Blueprint §3.3; map §10.5 |
+| **Integrated (multi-skill)** | **ES** Scenario and **RI** Integrated review; the unit check (**CP**) | Read or listen, then respond in writing or speech using the unit's language | New language | Tarjeta 03 §2.2, §5.2 |
+| *(not in card)* | **CP** Check | Independent activities across skills, no help, days after teaching | Explanations, guided practice | Map §13 |
+
+**How a unit is usually built** [Approved: map §1.5; Tarjeta 03 §2.6]: words in a scene (PE) and/or a sound point (SL) → grammar (GR) → comprehension (CO) → scenario (ES) → short check (CP), with integrated review (RI) where the unit recycles earlier material. At least half the language in a scenario comes from earlier units.
+
+### 6.4 Instructional expectations
+
+Every explanation and example must meet these. The column on the right is how each is enforced, so it does not depend on memory.
+
+| Expectation (Tarjeta 04.5 Step 4.3) | Rule in Sobremesa | Enforced by | Source |
+|---|---|---|---|
+| Understandable at the learner's level | Explanations short, in plain English at Pre-A1–A2 (D2), moving gradually into Spanish as levels rise; ≥95% known words in texts and audio | Lesson review checklist; coverage check in the content validator [Recommendation: add coverage to the validator at item 10] | D2; Blueprint §12.3; M4; Tarjeta 03 §9.2 |
+| New concepts introduced progressively | One route of novelty per lesson; requirement rule; prerequisites in the graph | Curriculum validator in CI | Map §1.5; Tarjeta 02 §7.4 |
+| No unexplained grammatical terms | A term ("noun", "conjugate", "subjunctive") is explained the first time it appears, with an example, or avoided. [Recommendation] Keep a short glossary of terms per level in the curriculum data so the validator can flag a term used before it is introduced → FQ6 | Validator (proposed); checklist | Tarjeta 00 §2; Tarjeta 03 §9.2 |
+| Natural examples | Examples are things Mexicans actually say in that situation; reviewed by a native speaker for naturalness before publishing | Specialist validation (map §15.2) | Tarjeta 00 §6; map §15 |
+| Explain why language works the way it does | Every explanation gives the reason or pattern, not only the form ("*la mesa*: most nouns ending in *-a* are feminine"); every wrong-answer feedback gives a reason | Checklist; feedback reasons required per activity (Tarjeta 03 C8) | Blueprint §5.4; Tarjeta 03 §9.1 |
+| Formal vs informal | *tú / usted / ustedes* taught from A1 with when to use each; every non-neutral word carries a register label; the learner's tú/usted preference adapts examples (later) | Register field required for non-neutral concepts (validator) | Blueprint §3.4; Tarjeta 02 §7.3; map §10.5–10.6 |
+| Mexican Spanish first | Central Mexican model for vocabulary, pronunciation, usage; *ustedes* only | Mexican content pass (item 8); review | Blueprint §3.4 |
+| Regional variation identified | Region label on every regional item; other varieties for recognition from B1; valid forms accepted with a note | Validator; answer checker accepts listed variants | Blueprint §3.4; map §10.6 |
+| No unnatural English-shaped translations | Teach the Mexican way of saying it (*¿Me da…?*, *Tengo 25 años*), name the English-transfer error explicitly (*Soy 25 años*), and use translation only where it helps (section 7) | Checklist; error tags for transfer errors | Tarjeta 03 §2.3; Blueprint §5.4 |
+
+[Approved unless marked: Tarjeta 03 §9.1–9.2 is the full quality checklist every lesson PR must pass.]
