@@ -273,10 +273,10 @@ request.
 
 ## Tarjeta 04.5 — product foundation and learning experience blueprint (November 25, 2026)
 
-**Status:** Needs review. Documents only; no code, content, database, design or deploy changed.
+**Status:** Approved by Addie on November 25, 2026 (FQ0–FQ11 as recommended; FD1: the current look may be changed freely and the main design is practice-first, not flashcards). Documents only; no code, content, database, design or deploy changed.
 
 - `docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md` (English): project foundation summary and source-of-truth register (approved product, educational and visual requirements; unapproved recommendations; prototype functionality; conflicts X1–X10), product definition, target student and experience, educational philosophy, educational architecture, learning paths and CEFR alignment, lesson architecture, activity framework, review and mastery, information architecture (Explore · Journal · Me), visual and interaction principles, audit of the current site with keep / adapt / replace / remove / investigate classification, technical reuse, roadmap mapped onto Blueprint §14 with a proposed first release, and open decisions FQ0–FQ11.
 - Done phase by phase; each phase re-checked against every step of the card before the next.
 - Tested: `npm test` (43 of 43 passed) and `npm run check:pronunciation` (6,697 guides, 0 problems) on `main` at `4aaaf9c`; the same commit run locally and screenshotted at 390 px and 1280 px. The live site could not be opened from the build environment; Netlify confirms production runs `4aaaf9c`. Browser tests not re-run.
 - Not verified: production database contents; sign-in and merge on the live site.
-- Needs Addie's decision: FQ0–FQ11 (section 14 of the document), above all FQ0 (approve the document) and FQ1 (what to do with open PR #12).
+- Decided: FQ0–FQ11 as recommended, incl. FQ1 (close PR #12, keep branch as reference) and FQ9 (Release 1 = Foundations + A1). Follow-up from FQ2: small docs PR to update Blueprint §12.1 navigation text and older status labels.

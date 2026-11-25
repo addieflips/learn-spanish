@@ -1,6 +1,6 @@
 # Sobremesa — Product Foundation and Learning Experience Blueprint (Tarjeta 04.5)
 
-**Status:** Needs review. Proposed by Claude for Addie's approval. Nothing in this document is approved until Addie says so; the decisions it *quotes* were approved earlier and are marked with their source.
+**Status:** **Approved by Addie, 25 November 2026**, as is, including all recommended answers to FQ0–FQ11 (section 14). Addie added a design direction on approval (FD1, below). The decisions it *quotes* from earlier documents keep their original sources.
 **Date:** 25 November 2026
 **Code reviewed:** `main` at `4aaaf9c` (after PR #14), plus the open, unmerged PR #12 for comparison.
 **Type:** planning and specification only. No code, content, database, design or deploy was changed.
@@ -21,6 +21,12 @@ Every statement carries one of these labels:
 | **[Open → FQn]** | Needs Addie's decision; listed in section 14 |
 
 Decision ids used across the project: D1–D3 (Master Blueprint), PD1–PD4 and R1–R28 (Tarjeta 02), M1–M9 (Tarjeta 03), K1–K9 and CU1–CU5 (Tarjeta 04), C1–C6 (Tarjeta 00 reconciliation). This document adds **FQ1…** for its own open questions.
+
+### Design direction added on approval (FD1)
+
+> "don't be scared to change how it looks like right now as I don't want the main design to be flashcards but more of something then can practice with." (Addie, 25 Nov 2026)
+
+**FD1 · Decided (Addie, 25 Nov 2026):** the current site's look and layout carry **no weight** when building the new experience. Future work may change them freely. The main design must be built around **practising** (lessons, activities, scenarios, reading, listening, writing), never around flashcards. Flashcard-first layouts (deck grid as home, card-flip as the main interaction, card-fan hero art, "one card at a time" copy) are **not retained**. Flip cards survive only as optional deck study inside *Vocabulario*. What stays protected is data, not looks: card ids, learners' saved progress and history (Tarjeta 00 §14). Applied in sections 10.2 and 11.3.
 
 ## Contents
 
@@ -802,6 +808,8 @@ Welcome (/bienvenida) .......... first visit only
 | Appropriate feedback | Calm colour plus words plus icon for right/wrong (never colour alone); a short reason on misses; no red failure screens, lives or "game over" | Blueprint §5.4, §12.2, §12.5 |
 | Accessible interaction | WCAG 2.2 AA; keyboard use throughout (existing 1–4, space, Enter); screen-reader labels; captions or transcripts for all audio; focus visible; reduced motion honoured; touch targets ≥44 px | Blueprint §12.5; Tarjeta 02 §5.2 |
 
+**Practice-first, not card-first (FD1).** Every main screen is designed around doing something with Spanish; the current site's appearance is not a constraint and may be changed freely. [Approved: Addie 25 Nov]
+
 **Avoid** [Approved: permanent rules §5; Tarjeta 00 §12; Addie 24 Nov]: oversized buttons everywhere; card-inside-card layouts and more than a few containers per screen; busy dashboards; neon; generic corporate design; excessive gamification (points, leaderboards, streak flames, confetti); childish elements (mascots, bubbly fonts); unnecessary animation; **flashcard-first layouts** (no deck grid as the home screen; the flip card lives only in *Vocabulario*).
 
 **Motion**: subtle transitions only (fades and short slides, ≤200 ms), none when reduced motion is requested; no animated rewards. [Approved: Blueprint §12.4; ≤200 ms is a Recommendation]
@@ -879,17 +887,17 @@ Categories as in Tarjeta 04.5: **Keep**, **Adapt**, **Replace**, **Remove**, **I
 | Palette tokens and fonts | **Keep**, with tuning | Fit the approved direction (section 10.1) | Add sage and soft gold; review plum, sea; remove night | Interface-design blueprint |
 | Respellings (`say`) | **Keep** as support | Accurate to Mexican rules; Tarjeta 00 wants spelling learned, so shown on request after Pre-A1 | Support under audio, not a substitute | Item 9, 12 |
 | Keyboard shortcuts, `lang="es"` marking | **Keep** | Accessibility | Carry into the lesson player | Item 12 |
-| **Deck library as home page** (`/`) | **Replace** | Flashcard-first; conflicts with P1, P2 and "one next step" | Home becomes Explore → *Inicio*; the library moves to *Vocabulario* | Item 13 |
-| Home hero copy ("one card at a time…") | **Replace** | Describes a flashcard app | Copy for the lesson product, written with item 13 | Item 13 |
-| Deck study screen (flip / multiple choice) | **Adapt** | Useful optional self-study; already honest about review strength | Deck study inside *Vocabulario*; never counts toward mastery | Item 13 |
+| **Deck library as home page** (`/`) | **Replace** (FD1: approved; look may be changed freely) | Flashcard-first; conflicts with P1, P2 and "one next step" | Home becomes Explore → *Inicio*; the library moves to *Vocabulario* | Item 13 |
+| Home hero copy ("one card at a time…") | **Replace** (FD1: approved; look may be changed freely) | Describes a flashcard app | Copy for the lesson product, written with item 13 | Item 13 |
+| Deck study screen (flip / multiple choice) | **Adapt**, secondary only (FD1) | Useful optional self-study; already honest about review strength | Deck study inside *Vocabulario*; never counts toward mastery | Item 13 |
 | Leitner scheduler (`scheduling.ts`) | **Adapt** | Sound starting point; schedules cards, not concepts | Review engine v2 schedules concepts, receptive and productive, through varied activities | Item 16 |
 | `LessonPanel` grammar rule panels | **Adapt** | Real explanations, but attached to drill decks | Explanation steps in A1 grammar lessons | Items 12, 15 |
 | Grammar drill decks (144 cards) | **Adapt** | Useful items; drill-only format | Items for GR lessons and review | Item 15 |
 | Progress page (`/progreso`) | **Adapt** | Honest, but card-based (boxes, hardest cards) | Me → *Progreso* with can-do statements, *Lo entiendo / Lo uso*, level per skill; box view moves to *Vocabulario* | Item 11 onward |
-| Header navigation (*Mazos*, *Progreso*) | **Replace** | Not the approved three tabs | Explore · Journal · Me | Item 13 |
+| Header navigation (*Mazos*, *Progreso*) | **Replace** (FD1: approved; look may be changed freely) | Not the approved three tabs | Explore · Journal · Me | Item 13 |
 | Account menu dialog, automatic merge of anonymous progress on sign-in | **Adapt** | Works, but merges without asking (shared-computer risk, audit §17) | Moves into Me → Ajustes; ask before merging (R13, open) | Item 24 |
 | Deck levels in `levels.ts` (Primer … Profesional) | **Adapt** | Old labels are not CEFR levels (section 5.2 rule 4) | Kept as deck labels in *Vocabulario*; the path uses CEFR levels and courses | Item 10 |
-| Azulejo tile pattern, card-fan hero art | **Adapt** | Pleasant motif, but decorative; the approved direction is illustrated scenes | Tile pattern as a quiet accent at most; card fan retired with the hero | Item 12–13 |
+| Azulejo tile pattern, card-fan hero art | **Adapt** (card fan: **Replace**, FD1) | Pleasant motif, but decorative; the approved direction is illustrated scenes | Tile pattern as a quiet accent at most; card fan retired with the hero | Item 12–13 |
 | Search (accent-insensitive) | **Keep** | Useful in *Vocabulario* | — | — |
 | `Pips` component | **Remove** | Unused leftover (audit; verified not imported) | — | Any clean-up PR |
 | *night* colour tokens | **Remove** | Dark theme retired; tokens unreferenced | — | Interface-design work |
@@ -1067,6 +1075,8 @@ Phase 0 status [Verified]: items 1, 2, 3 and 5 done in PR #11; **item 4 (rate li
 
 ## 14. Unresolved questions and decisions requiring approval
 
+**All FQ0–FQ11 approved by Addie on 25 November 2026 with the recommended answers** ("approve"). The tables below keep the options for the record.
+
 *Phase 10. Every open item in this document, in one place. Recommended answers are what this document assumes until Addie decides; none of them blocks approving the document itself.*
 
 ### 14.1 New decisions from this document
@@ -1106,15 +1116,15 @@ Phase 0 status [Verified]: items 1, 2, 3 and 5 done in PR #11; **item 4 (rate li
 
 | Criterion | Where | Status |
 |---|---|---|
-| Product identity clearly defined | §1, §0.4 | Completed (Needs review) |
-| Educational structure established | §4, §5 | Completed (Needs review) |
-| Lesson experience defined | §6 | Completed (Needs review) |
-| Practice and mastery systems specified | §7, §8 | Completed (Needs review) |
-| Navigation and platform organisation established | §9 | Completed (Needs review) |
-| Visual direction documented | §10 | Completed (Needs review) |
+| Product identity clearly defined | §1, §0.4 | Completed (Approved 25 Nov) |
+| Educational structure established | §4, §5 | Completed (Approved 25 Nov) |
+| Lesson experience defined | §6 | Completed (Approved 25 Nov) |
+| Practice and mastery systems specified | §7, §8 | Completed (Approved 25 Nov) |
+| Navigation and platform organisation established | §9 | Completed (Approved 25 Nov) |
+| Visual direction documented | §10 | Completed (Approved 25 Nov) |
 | Existing website evaluated against the intended product | §11 | Completed; live site checked through Netlify and the same commit run locally (11.1) |
-| Reusable and replaceable components identified | §11.3, §11.4, §12 | Completed (Needs review) |
-| Realistic development roadmap | §13 | Completed (Needs review) |
+| Reusable and replaceable components identified | §11.3, §11.4, §12 | Completed (Approved 25 Nov) |
+| Realistic development roadmap | §13 | Completed (Approved 25 Nov) |
 | All unresolved decisions documented | §14 | Completed |
 | Nothing implemented | — | Confirmed: only this document, `docs/README.md` and `SOBREMESA_PROJECT_STATUS.md` changed; no code, content, database, design or deploy |
 
