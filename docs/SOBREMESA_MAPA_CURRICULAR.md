@@ -2,7 +2,7 @@
 
 **Tarjeta 04 · Documento de Nivel 3 (currículo)**
 **Fecha:** 25 de noviembre de 2026
-**Estado:** propuesta para revisión de Addie. Solo documentación: no cambia código, base de datos, arquitectura, autenticación, infraestructura, pantallas ni identidad visual.
+**Estado:** aprobado por Addie el 25 de noviembre de 2026, con las decisiones CU1–CU5 (sección 17.1). Solo documentación: no cambia código, base de datos, arquitectura, autenticación, infraestructura, pantallas ni identidad visual.
 **Documento complementario:** [`SOBREMESA_DEPENDENCIAS_CURRICULARES.md`](SOBREMESA_DEPENDENCIAS_CURRICULARES.md) (grafo de dependencias, prerrequisitos, secuencia recomendada, contenidos paralelos y puntos de validación). Este documento dice **qué se enseña y en qué orden general**; el complementario dice **qué depende de qué**. No se repiten.
 
 ## Cómo leer este documento
@@ -2047,16 +2047,18 @@ Revisión hecha con la lista de la tarjeta. Un componente se marca **completo** 
 
 ## 17. Decisiones pendientes y limitaciones
 
-### 17.1 Decisiones para Addie [P]
-| # | Decisión | Recomendación |
-|---|---|---|
-| **CU1** | Adoptar «curso» como agrupación con nombre y comprobación de curso, sin pestaña nueva (K1) | Sí. Es una agrupación de datos, no cambia la navegación de PD4 |
-| **CU2** | Pluscuamperfecto: reconocimiento en B1 y producción en B2 (K7) | Sí. Respeta el blueprint y la regla de exigencia |
-| **CU3** | Mostrar el nivel por habilidad («Lectura B1 · Escritura A2 · Habla: práctica») | Sí. Es la consecuencia de M2, M3 y M6 |
-| **CU4** | Recorrido profesional visible solo si el estudiante declara un objetivo laboral | Sí, con acceso abierto desde *Vocabulario* como hoy |
-| **CU5** | Albur y malas palabras: solo reconocimiento en C1, sin producción | Sí |
+### 17.1 Decisiones de Addie
+Addie aprobó las cinco recomendaciones el 25 de noviembre de 2026.
 
-Ninguna cambia una decisión aprobada. Mientras Addie no indique otra cosa, se aplican como recomendaciones vigentes.
+| # | Decisión | Decidido |
+|---|---|---|
+| **CU1** · Decidido (Addie, 25/11) | Adoptar «curso» como agrupación con nombre y comprobación de curso, sin pestaña nueva (K1) | Sí. Es una agrupación de datos, no cambia la navegación de PD4 |
+| **CU2** · Decidido (Addie, 25/11) | Pluscuamperfecto: reconocimiento en B1 y producción en B2 (K7) | Sí. Respeta el blueprint y la regla de exigencia |
+| **CU3** · Decidido (Addie, 25/11) | Mostrar el nivel por habilidad («Lectura B1 · Escritura A2 · Habla: práctica») | Sí. Es la consecuencia de M2, M3 y M6 |
+| **CU4** · Decidido (Addie, 25/11) | Recorrido profesional visible solo si el estudiante declara un objetivo laboral | Sí, con acceso abierto desde *Vocabulario* como hoy |
+| **CU5** · Decidido (Addie, 25/11) | Albur y malas palabras: solo reconocimiento en C1, sin producción | Sí |
+
+Ninguna cambia una decisión aprobada anteriormente.
 
 ### 17.2 Limitaciones declaradas
 1. **Detalle de lecciones B1–C2 y del recorrido profesional.** El detalle completo por lección se escribe en el blueprint curricular de cada fase. No se presenta como terminado.

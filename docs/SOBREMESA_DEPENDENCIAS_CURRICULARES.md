@@ -2,7 +2,7 @@
 
 **Tarjeta 04 · Documento de Nivel 3 (currículo), complementario de [`SOBREMESA_MAPA_CURRICULAR.md`](SOBREMESA_MAPA_CURRICULAR.md)**
 **Fecha:** 25 de noviembre de 2026
-**Estado:** propuesta para revisión de Addie. Solo documentación.
+**Estado:** aprobado por Addie el 25 de noviembre de 2026 junto con el mapa curricular (decisiones CU1–CU5). Solo documentación.
 
 El mapa curricular dice **qué se enseña y dónde**. Este documento dice **qué depende de qué**: el tipo de cada relación, qué evidencia hace falta antes de exigir un concepto, la secuencia recomendada, lo que puede ir en paralelo y dónde se valida. Los códigos (`G`, `F`, `P`, unidades `A1.2.3`) son los del mapa. Cuando este documento y el mapa difieran sobre una relación, manda este.
 
