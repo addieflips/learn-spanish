@@ -257,3 +257,14 @@ request.
 - Tested: nothing to run. The Mermaid diagrams were checked by reading only; rendering them in a browser was not possible in this environment.
 - Decided by Addie (24 Nov): PD4, the blueprint's screens are grouped into three tabs, Explore · Journal · Me.
 - Needs Addie's decision: PD3 (mapping the card's five learning states to the blueprint's seven stages), then each [A] decision when its build item starts.
+
+---
+
+## Tarjeta 04 — curriculum map Pre-A1 → C2 (November 25, 2026)
+
+**Status:** Needs review. Documents only; no code, database, sign-in, infrastructure or design changed.
+
+- `docs/SOBREMESA_MAPA_CURRICULAR.md` (Spanish): levels → courses → units → lessons → objectives for Pre-A1 to C2 plus the professional track (17 courses and 100 units on the main path, 2 courses and 10 units in the professional track). Pre-A1, A1 and A2 have every lesson with all seven fields; B1–B2 lessons have objective, concepts, skills and evidence; C1–C2 and the professional track have lesson sequences, with full detail left to each phase's curriculum blueprint. Per-level template A–O; vocabulary map with an 8-level depth scale; grammar map G00–G105; pronunciation and literacy map F01–F42; four skills; conversation and pragmatics P01–P20; Mexican Spanish in five variation categories; evaluation; what lessons, games and the AI tutor need from the curriculum; specialist validation table; quality check.
+- `docs/SOBREMESA_DEPENDENCIAS_CURRICULARES.md` (Spanish): Mermaid dependency graphs with four relation types (mandatory, recommended, parallel, later reinforcement), prerequisites per concept, roles per unit, recommended sequence, parallel content, validation points.
+- Tested: nothing to run. Codes and ids were cross-checked with a script; the Mermaid graphs were checked by reading only.
+- Needs Addie's decision: CU1–CU5 (adopt "course" as a grouping with a course check and no new tab; pluperfect recognised in B1 and produced in B2; show level per skill; professional track shown when a work goal is set; albur and swearing for recognition only).
