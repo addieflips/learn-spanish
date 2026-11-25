@@ -1,7 +1,7 @@
 # Sobremesa — Metodología de aprendizaje (Tarjeta 03)
 
 **Fecha:** 25 de noviembre de 2026
-**Estado:** propuesta para aprobación de Addie. Solo documentación: no cambia código, base de datos, arquitectura, autenticación, infraestructura, pantallas ni identidad visual.
+**Estado:** aprobado por Addie el 25 de noviembre de 2026, con las decisiones M1, M2, M3 y M6 (sección 11). M4, M5 y M7–M9 quedan como recomendaciones vigentes hasta que Addie indique otra cosa. Solo documentación: no cambia código, base de datos, arquitectura, autenticación, infraestructura, pantallas ni identidad visual.
 **Lugar en la documentación:** documento especializado (Nivel 3) del **Sistema 2, cómo se enseña** (Tarjeta 00 §5; blueprint §2.2). También fija los criterios pedagógicos que conectan la enseñanza con el Sistema 3 (cómo se mide), sin cambiar la regla de dominio del blueprint §7.3.
 **Respeta, en este orden:** [Tarjeta 00](TARJETA_00.md) (Nivel 1) → [Master Product Blueprint](MASTER_PRODUCT_BLUEPRINT.md) (Nivel 2, aprobado completo el 24/11) → [Requisitos del producto, Tarjeta 02](SOBREMESA_REQUISITOS_DEL_PRODUCTO.md) → [auditoría aprobada](../SOBREMESA_AUDITORIA_DEL_PROYECTO.md).
 
@@ -386,7 +386,7 @@ Las longitudes son orientativas para el currículo; no son reglas fijas. [D]
 
 **D. Experiencias.** Notar formas en un diálogo; explicación con ejemplos; procesamiento de input; completar con banco; ordenar fichas; transformar (presente → pasado); traducir una oración corta; escribir una oración propia con la estructura; escenario que necesita la estructura; corregir un texto con errores frecuentes (B1+).
 
-**E. Progresión.** Pre-A1: ninguna gramática formal; notar *el/la*, *es*, *hay* como bloques (blueprint §6.2; ver M1). A1–A2: un punto a la vez, explicaciones breves, mucha práctica guiada. B1–B2: contrastes, gramática para narrar, opinar y argumentar; menos ayuda. C1–C2: gramática del discurso, registro, estilo, variación; análisis de textos auténticos.
+**E. Progresión.** Pre-A1: ninguna gramática formal; notar *el/la*, *es*, *hay* como bloques (blueprint §6.2; decisión M1). A1–A2: un punto a la vez, explicaciones breves, mucha práctica guiada. B1–B2: contrastes, gramática para narrar, opinar y argumentar; menos ayuda. C1–C2: gramática del discurso, registro, estilo, variación; análisis de textos auténticos.
 
 **F. Medición.** Receptiva: entender el significado que aporta la estructura en lectura o audio sin opciones. Productiva: producirla correctamente en oraciones propias y en contexto, con varias palabras distintas, según la regla del blueprint §7.3. Los `error_tag` muestran si el error persiste. [D]
 
@@ -768,7 +768,7 @@ No cambia solo la dificultad del contenido. Cambian **cómo se enseña, cómo se
 - **Alfabeto y relación letra-sonido** con las nueve unidades del blueprint §3.2: vocales, alfabeto (mayúsculas, minúsculas, *ñ*, *ch* y *ll* como dígrafos), consonantes parecidas y distintas, sílabas y acento, leer palabras, escribir palabras, primeras palabras con imágenes, expresiones sociales.
 - **Formación de palabras inicial:** notar *el/la* y *-o/-a*, plural *-s* en las palabras con imagen (sin exigir reglas).
 - **Comprensión de instrucciones sencillas:** las instrucciones de actividad en español se introducen como bloques fijos con icono y traducción (*Escucha, Repite, Escribe, Elige*), y se retira la traducción cuando se reconocen.
-- **Primeras estructuras** como bloques: *Me llamo…, Es…, Hay…, ¿Qué es?* (sin análisis; ver M1).
+- **Primeras estructuras** como bloques: *Me llamo…, Es…, Hay…, ¿Qué es?* (sin análisis; decisión M1).
 - **Comprensión auditiva elemental:** distinguir sonidos y reconocer palabras conocidas.
 - **Producción oral muy guiada:** repetir sonidos, sílabas, palabras y saludos; grabar y comparar.
 - **Lectura y escritura inicial:** decodificar palabras desconocidas; dictado; tildes y *¿ ¡*.
@@ -934,7 +934,7 @@ Los ejemplos ilustran la metodología; el contenido y la secuencia reales los fi
 
 **Retirada de ayudas.** Se parte de ejemplos anotados → ejemplos sin anotar → textos nuevos → producción propia sin modelos.
 
-**Evidencia del progreso.** Rúbrica de adecuación pragmática y registro aplicada a los textos y conversaciones (requiere M3 y M6), interpretación correcta de implícitos en textos y audios nuevos, y retención en una comprobación semanas después. No se mide por «conceptos dominados» sino por el objetivo de habilidad.
+**Evidencia del progreso.** Rúbrica de adecuación pragmática y registro aplicada a los textos y conversaciones (decisiones M3 y M6; requiere las rúbricas y el evaluador validado), interpretación correcta de implícitos en textos y audios nuevos, y retención en una comprobación semanas después. No se mide por «conceptos dominados» sino por el objetivo de habilidad.
 
 ---
 
@@ -1210,16 +1210,16 @@ Ninguna teoría explica todo el aprendizaje de una lengua. Sobremesa combina enf
 
 ## 11. Contradicciones y decisiones pendientes
 
-No encontré contradicciones con la Tarjeta 00, el blueprint ni la Tarjeta 02 que obliguen a cambiar nada aprobado. Sí encontré **puntos que la Tarjeta 03 pide y que los documentos superiores no definen todavía, o que pueden leerse de dos maneras**. Para cada uno doy una recomendación; ninguna se aplica hasta que Addie la apruebe. Las marcadas con ★ necesitan una respuesta antes de escribir el currículo (Tarjeta 04).
+No encontré contradicciones con la Tarjeta 00, el blueprint ni la Tarjeta 02 que obliguen a cambiar nada aprobado. Sí encontré **puntos que la Tarjeta 03 pide y que los documentos superiores no definen todavía, o que pueden leerse de dos maneras**. **Addie aprobó M1, M2, M3 y M6 el 25 de noviembre de 2026** (marcadas «Decidido»); son las que el currículo (Tarjeta 04) necesitaba. Las demás son recomendaciones vigentes: se aplican mientras Addie no indique otra cosa, y ninguna cambia un documento superior.
 
-| # | Punto | Qué dicen los documentos | Recomendación |
+| # | Punto | Qué dicen los documentos | Decisión o recomendación |
 |---|---|---|---|
-| **M1** ★ | **Gramática en Pre-A1** | La Tarjeta 03 pide «primeras estructuras gramaticales» y «formación de palabras» en Pre-A1; el blueprint §6.2 dice que en Pre-A1 no se enseña gramática formal, solo notar *el/la*, *es*, *hay* como bloques. La Tarjeta 00 §2 pone género, número y artículos entre los fundamentos | **Notar y notas breves, sin exigir producción.** En Pre-A1, notas de una línea sobre *el/la*, *-o/-a* y *-s* al presentar palabras con imagen, y bloques fijos (*Me llamo…, Es…, Hay…*). La gramática como lección, con práctica y evidencia, empieza en A1. Así se cumplen las dos lecturas sin cambiar el blueprint |
-| **M2** ★ | **Qué significa «avanzar de nivel»** | La Tarjeta 03 prohíbe avanzar de nivel sin evidencia (error 20); el blueprint §7.6 dice que las comprobaciones nunca bloquean contenido | **El camino recomendado avanza; nada se bloquea.** El selector del siguiente paso pasa a las unidades del nivel siguiente cuando los objetivos del nivel actual tienen la evidencia que declaran, o tras la comprobación de nivel. El estudiante puede abrir lecciones de cualquier nivel por su cuenta, pero el nivel mostrado en su progreso cambia solo con evidencia |
-| **M3** ★ | **Dominio de una habilidad** (no de un concepto) | El blueprint §7.3 define el dominio por concepto; los objetivos de B2–C2 (argumentar, captar ironía) no se miden bien con conceptos | **Rúbricas por objetivo basadas en los descriptores del MCER**, aplicadas en las comprobaciones de unidad y nivel. Se definen en el blueprint de evaluación. Hasta que existan, los objetivos de habilidad abiertos se marcan como «sin evaluar» y no se muestran como cumplidos |
+| **M1** · Decidido (Addie, 25/11) | **Gramática en Pre-A1** | La Tarjeta 03 pide «primeras estructuras gramaticales» y «formación de palabras» en Pre-A1; el blueprint §6.2 dice que en Pre-A1 no se enseña gramática formal, solo notar *el/la*, *es*, *hay* como bloques. La Tarjeta 00 §2 pone género, número y artículos entre los fundamentos | **Notar y notas breves, sin exigir producción.** En Pre-A1, notas de una línea sobre *el/la*, *-o/-a* y *-s* al presentar palabras con imagen, y bloques fijos (*Me llamo…, Es…, Hay…*). La gramática como lección, con práctica y evidencia, empieza en A1. Así se cumplen las dos lecturas sin cambiar el blueprint |
+| **M2** · Decidido (Addie, 25/11) | **Qué significa «avanzar de nivel»** | La Tarjeta 03 prohíbe avanzar de nivel sin evidencia (error 20); el blueprint §7.6 dice que las comprobaciones nunca bloquean contenido | **El camino recomendado avanza; nada se bloquea.** El selector del siguiente paso pasa a las unidades del nivel siguiente cuando los objetivos del nivel actual tienen la evidencia que declaran, o tras la comprobación de nivel. El estudiante puede abrir lecciones de cualquier nivel por su cuenta, pero el nivel mostrado en su progreso cambia solo con evidencia |
+| **M3** · Decidido (Addie, 25/11) | **Dominio de una habilidad** (no de un concepto) | El blueprint §7.3 define el dominio por concepto; los objetivos de B2–C2 (argumentar, captar ironía) no se miden bien con conceptos | **Rúbricas por objetivo basadas en los descriptores del MCER**, aplicadas en las comprobaciones de unidad y nivel. Se definen en el blueprint de evaluación. Hasta que existan, los objetivos de habilidad abiertos se marcan como «sin evaluar» y no se muestran como cumplidos |
 | M4 | **Cobertura léxica para lectura amplia** | El blueprint §10.1 y la Tarjeta 02 fijan 95 % con glosas | **Mantener 95 % para lecturas de lección con glosas y añadir 98 % para lectura amplia sin glosas** (biblioteca opcional). Es una ampliación, no un cambio |
 | M5 | **Tildes y ortografía después de Pre-A1** | El blueprint §5.4 acepta tildes olvidadas con nota excepto en ortografía de Pre-A1 | **Contarlas también cuando son el objetivo de la lección** (lecciones de acentuación en A1–A2, y escritura formal en B2+). En el resto, aceptar con nota como hoy |
-| **M6** ★ | **Expresión oral sin evidencia hasta validar la voz** | El blueprint §9.5 no da evidencia oral hasta validar el reconocimiento; las promesas de nivel incluyen hablar | **Mostrar la expresión oral como «práctica» sin dominio hasta la Fase 3 (ítem 27)**, y decirlo con claridad en la pantalla de progreso. No sustituir con evidencia escrita. Cuando haya comprobación, usar los criterios del método 3.11 |
+| **M6** · Decidido (Addie, 25/11) | **Expresión oral sin evidencia hasta validar la voz** | El blueprint §9.5 no da evidencia oral hasta validar el reconocimiento; las promesas de nivel incluyen hablar | **Mostrar la expresión oral como «práctica» sin dominio hasta la Fase 3 (ítem 27)**, y decirlo con claridad en la pantalla de progreso. No sustituir con evidencia escrita. Cuando haya comprobación, usar los criterios del método 3.11 |
 | M7 | **Peso de la práctica intercalada en la evidencia** | Nada definido | Registrar si una actividad era intercalada; que el blueprint de evaluación decida si un éxito intercalado vale más. No cambia la regla actual |
 | M8 | **Orden reconocimiento → comprensión** | La sección 6 de la Tarjeta 03 lista reconocimiento antes de comprensión; el blueprint §4.2 pone comprensión (etapa 2) antes que reconocimiento (etapa 3) | **Mantener las etapas del blueprint** y tratar las seis capacidades de la sección 7 como dimensiones, no como orden. No requiere decisión salvo que Addie prefiera otra cosa |
 | M9 | **Opción múltiple y dominio receptivo** | La Tarjeta 00 §8 solo impide que la opción múltiple otorgue dominio productivo; Addie decidió que no cuente para ningún dominio | **Se mantiene la decisión de Addie** (más estricta). Se documenta para que nadie lo «corrija» leyendo solo la Tarjeta 00 |
@@ -1241,4 +1241,4 @@ No encontré contradicciones con la Tarjeta 00, el blueprint ni la Tarjeta 02 qu
 | Tutor de IA | Métodos 3.14, 3.15, 3.16; errores 15 y 29; límites de la evidencia del tutor |
 | Revisión de contenido (PR de lecciones) | Lista de verificación 9.2 |
 
-Este documento se actualiza cuando Addie decida M1–M9, y cuando los datos reales de los estudiantes permitan calibrar los valores iniciales.
+Este documento se actualiza si Addie cambia alguna recomendación vigente (M4, M5, M7–M9) y cuando los datos reales de los estudiantes permitan calibrar los valores iniciales.
