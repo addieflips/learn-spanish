@@ -50,7 +50,11 @@ export async function hit(bucket: string, limit: Limit, now: Date = new Date()):
     ON CONFLICT (bucket, window_start) DO UPDATE SET count = rate_limits.count + 1
     RETURNING count`;
   // Now and then, drop windows older than a day so the table stays small.
-  if (Math.random() < 0.01) await getDatabase().sql`DELETE FROM rate_limits WHERE window_start < now() - interval '1 day'`;
+  // Measured from `now`, the same clock as the window, never the database's.
+  if (Math.random() < 0.01) {
+    const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    await getDatabase().sql`DELETE FROM rate_limits WHERE window_start < ${dayAgo}`;
+  }
   if (row.count > limit.max) {
     throw new RateLimitError(Math.ceil((windowStart.getTime() + windowMs - now.getTime()) / 1000));
   }
