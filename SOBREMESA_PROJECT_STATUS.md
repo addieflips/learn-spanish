@@ -79,6 +79,27 @@ The README's "Editing content" section now states the respelling rules.
   new guide (a phone number): it wraps inside the card, with no horizontal
   scrolling.
 
+### Rate limits and security headers (Phase 0 item 4, decision R21)
+
+- **Rate limits** live in the database (table `rate_limits`, fixed windows).
+  Starting limits, in `src/server/rate-limit.server.ts`:
+  - 60 answers a minute per learner;
+  - 600 answers a minute per IP address (a school or office shares one);
+  - 30 new learners an hour per IP;
+  - 20 sign-ins every 10 minutes per IP;
+  - 10 progress resets an hour per learner.
+
+  Going over returns HTTP 429 with "You're going a little fast. Wait a minute
+  and try again; nothing was lost." Old windows are pruned after a day.
+- **Security headers** on every page: Content-Security-Policy (allowing only
+  this site, Google Fonts and Firebase sign-in), X-Frame-Options DENY,
+  nosniff, Referrer-Policy, Permissions-Policy (microphone for this site only)
+  and HSTS. The CSP is set by request middleware (`src/start.ts`), enforced
+  in production and report-only in development; the others are also in
+  `netlify.toml`.
+- If a real learner is ever blocked, raise the number in `LIMITS`; no
+  migration is needed.
+
 ### Still incomplete
 
 - **No audio.** A written respelling cannot teach the softer *b* between
@@ -223,7 +244,6 @@ request.
   flashcards, neither of which counts, so nothing can be mastered until the
   evidence model (Phase 1 item 11) and production activities (Phase 2) exist.
   `recall_days` and `review_events.counted` are a start on that evidence.
-- **Rate limits and security headers** (Phase 0 item 4) are not done.
 - **Session length** choice (short / standard / long) is not done; sessions
   are still 12 cards.
 - The home page still receives the details of all 294 decks (about 55 KB
@@ -360,3 +380,22 @@ The full change list and the decisions are in
   uses a Spain-default word without a label (Tarjeta 02 S7, acceptance b).
 - **Decisions for Addie:** MX1 to MX7 in the document, plus the four
   pronunciation choices from N5 (recommendation: keep all four as they are).
+
+## Audio blueprint (roadmap item 9 groundwork, November 25, 2026)
+
+[`docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md`](docs/SOBREMESA_BLUEPRINT_DE_AUDIO.md)
+is a proposal and documentation only.
+
+- **What's in it:** the audio system (manifest, text-for-the-voice,
+  validator, format, player), a comparison of voice services for R15 and of
+  storage for R16, a 50-sentence listening test, and a plan for the native
+  Pre-A1 recordings.
+- **Size and cost:** the 6,697 cards are 421,153 characters. A full pass with
+  normal and slow versions costs about 24 US dollars with Azure or Polly.
+- **Recommendations:**
+  - Azure AI Speech Mexican neural voices, confirmed only after Addie hears
+    the 50-sentence test;
+  - Bunny.net for storage;
+  - native recordings from at least four central-Mexico voices plus a
+    child's voice, under a written commercial-rights contract.
+- **Decisions for Addie:** AU1 to AU6.

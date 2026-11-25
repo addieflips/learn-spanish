@@ -13,3 +13,16 @@
 # secret. Safe-list that one value; scanning stays on for everything else.
 [build.environment]
   SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyCntsJ2OLqcqFujnBd1EyDLRfYVzZNpo0U"
+
+# Security headers for files served straight from the CDN (scripts, styles,
+# images). Pages and server functions get the same headers, including the
+# Content Security Policy, from the request middleware in src/start.ts
+# (decision R21). Keep the two in step: src/lib/security-headers.ts.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
