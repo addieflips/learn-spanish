@@ -171,6 +171,7 @@ None of these is resolved silently here. Each has a recommendation; the ones tha
 | **X6** | Tarjeta 04.5 Phase 3.1 lists nine terms (learning paths, proficiency levels, courses, units, lessons, activities, practice exercises, assessments, review activities) | Card vs Blueprint §2, map §1.1, Tarjeta 02 §7.2 | Reuse the approved hierarchy and define each card term against it; add no new layer (section 4) |
 | **X7** | `SOBREMESA_PROJECT_STATUS.md` still lists PR #11's choices (*Arraigado*, racha = study days, multiple choice stops at *Asentado*) as "Decisions for Addie" and Tarjeta 02 as "Needs review", though both PRs are merged | Status file vs merge history | [Assumption] Merging means Addie accepted them (project memory says so). [Recommendation] Update the status file's labels when this PR is reviewed → FQ2 |
 | **X8** | Tarjeta 04.5 Phase 9 proposes a 13-stage order that starts with product foundation and reaches "initial platform development" at stage 10; the approved Blueprint §14 is already under way (PR #11 delivered Phase 0 items 1–3 and 5 and Phase 1 items 6–7; Phase 0 item 4, rate limits and security headers, is still pending) | Card vs Blueprint §14 | Keep Blueprint §14 as the roadmap and map the card's stages onto it rather than restart (section 13) |
+| **X10** | How many skills each unit must cover. Blueprint §3.3 and Tarjeta 02 §7.3 (validator): objectives in **all four** skills. Tarjeta 04 map §10.4: objectives in **at least three** | Blueprint §3.3, Tarjeta 02 §7.3 vs map §10.4 | The higher level wins (Tarjeta 00 §13): every unit touches all four skills, but a unit may have can-do *objectives* (with evidence) in three and a lighter practice activity in the fourth, usually speaking while M6 applies. That reading satisfies both texts. → FQ3 |
 | **X9** | Tarjeta 00 §8 lets multiple choice give comprehension evidence; Addie decided it never counts | Tarjeta 00 §8 vs Addie 24 Nov | Already settled (C1, M9): Addie's stricter rule stands |
 
 No conflict was found that would change an approved decision.
@@ -205,3 +206,154 @@ No conflict was found that would change an approved decision.
 - A tool that makes the learner manage their own curriculum or review queue.
 - An AI chatbot that invents its own lessons or grammar.
 - A collection of features added because other apps have them.
+
+---
+
+## 1. Product definition
+
+*Phase 2, Step 2.1.*
+
+### 1.1 Identity
+
+**Sobremesa is a complete Spanish-learning platform, not a collection of decks.** It teaches Mexican Spanish from first sounds to independent, nuanced communication (Pre-A1 to C2) through a structured curriculum, short guided lessons, comprehension of real language, practice that moves from supported to independent, and use in realistic situations. [Approved: Tarjeta 00 §1; Blueprint §1.1, P1]
+
+The learner should gradually become able to **understand** Spanish they hear and read, **construct** their own sentences from patterns they understand, and **use** Spanish on their own in real situations. Each of those is measured, separately, by evidence. [Approved: Tarjeta 00 §1, §8]
+
+### 1.2 The product in one picture
+
+```
+                         ┌──────────── THE CURRICULUM (what is taught) ────────────┐
+                         │ Levels Pre-A1…C2 → Courses → Units → Lessons → Concepts │
+                         └───────────────────────────┬─────────────────────────────┘
+                                                     │ sets the goals
+  ┌──────────────────────── TEACHING (how it is taught) ─────────────────────────────┐
+  │ Lessons: explain → examples → recognise → guided → independent → apply → wrap-up │
+  │ Reading · Listening · Writing · Speaking practice · Scenarios · Journal          │
+  └───────────────────────────────────┬──────────────────────────────────────────────┘
+                                      │ every attempt writes evidence
+  ┌──────────────────────── MEASUREMENT (how learning is measured) ──────────────────┐
+  │ Evidence → 7 stages → receptive and productive mastery → retention → can-do      │
+  └───────────────────────────────────┬──────────────────────────────────────────────┘
+                                      │ read by
+           Next-step chooser · Review engine · Progress (Me) · later the AI tutor
+```
+[Approved: Tarjeta 00 §5; Blueprint §2]
+
+### 1.3 What each learning tool is for
+
+Flashcards, quizzes and spaced repetition are **tools inside the product**, not its definition. [Approved: Addie 24 Nov; Blueprint P1]
+
+| Tool | Its job in Sobremesa | What it is not |
+|---|---|---|
+| Lessons | The main way anything new is taught | A deck or a card sequence |
+| Curriculum path (*Tu camino*) | The recommended order, based on prerequisites | A locked ladder (M2) |
+| Activities (typing, dictation, reading, listening, scenarios…) | Practice and evidence | Variety for its own sake |
+| Multiple choice, matching, picture choice | Introduce, check understanding, practise recognition | Evidence of mastery (never counts) |
+| Spaced review | Bring learned concepts back, in varied forms, before they fade | A queue the learner manages, or a backlog |
+| Word decks (*Vocabulario*) | Optional self-study of the vocabulary bank | The path, or proof of learning |
+| Journal | Personal writing with the Spanish the learner knows | A productivity or note-taking app |
+| Checks (unit, course, level) | Confirm can-do statements with independent evidence | Gates that lock content |
+| AI tutor (later) | Conversation, explanation and feedback inside the curriculum | A source of curriculum or grammar rules |
+
+### 1.4 Product principles
+
+The Blueprint's eight principles (P1–P8) remain the test for every product decision; this document adds none. [Approved: Blueprint §1.4]
+
+| # | Principle |
+|---|---|
+| P1 | Lessons are the centre, not cards |
+| P2 | The app manages the learning |
+| P3 | Foundations first |
+| P4 | Evidence, not completion |
+| P5 | Mexican by default, variation labelled |
+| P6 | Calm, never punishing |
+| P7 | Simple outside, complete inside |
+| P8 | Every feature solves a learning problem |
+
+### 1.5 Scope
+
+| In scope (long term) | Out of scope |
+|---|---|
+| Pre-A1 to C2 main path; professional track from B1 (CU4) | Other target languages; teaching English |
+| Four skills plus vocabulary, grammar, pronunciation, culture and pragmatics | Live human classes or marketplaces |
+| Mexican Spanish production; other varieties for recognition from B1 | Production of *vosotros* or *vos* (Blueprint §3.4) |
+| Journal; AI tutor; checked speech once validated | Social feeds, leaderboards, public profiles |
+| Web app (phone and desktop) | Native mobile apps [Assumption: not requested anywhere; revisit only if Addie asks] |
+| Optional gentle reminder set up by the learner | Default or guilt-based notifications |
+
+---
+
+## 2. Target student and learning experience
+
+*Phase 2, Step 2.3.*
+
+### 2.1 The student
+
+[Approved: Blueprint §1.2; permanent rules §6]
+
+- An adult, often English-speaking, studying in short, irregular windows (5–30 minutes).
+- May find it hard to concentrate or be overwhelmed by too many choices.
+- Misses days or weeks and needs to return without guilt.
+- Wants real Mexican Spanish for family, a partner, friends, travel, work or living in Mexico.
+- Starts anywhere from "I can't pronounce the alphabet" to "I read Spanish but can't speak it".
+
+[Observation] Tarjeta 03 and Tarjeta 04 describe learner difficulties mainly for English speakers (map §17.2.5). Sobremesa's explanations at Pre-A1–A2 are written in English (D2), so the realistic first audience is English speakers. Other first languages are not excluded but not specifically supported.
+
+### 2.2 The experience, step by step
+
+Each step says what the student sees and does, and which approved source sets it. Screen names follow PD4. Nothing here is a screen design.
+
+| # | Moment | What happens | Source |
+|---|---|---|---|
+| 1 | **Arriving for the first time** | A short welcome (at most three screens, skippable) says what Sobremesa is: lessons, real Mexican Spanish, no pressure. No account needed to start; signing in is offered, never required | Tarjeta 02 journey A |
+| 2 | **Finding a starting point** | One question: "Starting from zero" or "I already read some Spanish". The second offers the short Pre-A1 skip check (D3); later a placement check can place higher (item 23). Skipped concepts are "assumed known", not mastered; if gaps show up later, the missing lesson is offered | D3; Blueprint §4.5 |
+| 3 | **Minimal preferences** | Session length (short ≈5, standard ≈15, long ≈30 min) and, optionally, why they are learning (a work goal opens the professional track from B1, CU4). Everything else has sensible defaults and lives in Me → Ajustes | Tarjeta 02 journey A; CU4 |
+| 4 | **Starting** | Lands on Explore → Inicio with one recommended first lesson, in under two minutes from arrival | Tarjeta 02 journey A |
+| 5 | **Discovering courses** | Explore → *Tu camino* shows levels as "Foundations (before A1)", A1…C2, each with its named courses (e.g. A2.2 "Lo que pasó") and units with can-do goals. Any lesson can be opened; the recommended one is marked. Levels without content say "In preparation", never a fake link | Tarjeta 02 §6; CU1; M2 |
+| 6 | **Beginning a lesson** | One tap on *Continue/Start*. The lesson is full screen without tabs: a one-line goal, then one activity at a time with "4 of 9" progress and a *Leave* button that saves | Blueprint §5; Tarjeta 02 §5.2 |
+| 7 | **Learning inside the lesson** | Meet the language in an illustrated scene or dialogue with audio; a short explanation when needed; recognise; practise with support; answer without support; use it in a short reading, listening, scenario line or own sentence; a calm wrap-up (section 6) | Blueprint §5.2 |
+| 8 | **Practising** | Practice is part of each lesson and of the unit's scenario; support (word bank, slowed audio, hints) is always available on request and recorded honestly as "with help" | Blueprint §5.3; Tarjeta 03 §2.4 |
+| 9 | **Reviewing** | Mostly invisible: due concepts return in the next lesson's warm-up and inside readings and scenarios, in a different activity type each time. A short stand-alone review is the next step only when needed. Never "312 reviews due" | Blueprint §4.4, §8 |
+| 10 | **Getting feedback** | Every wrong answer gets a short reason at the learner's level; accent slips and valid regional forms are accepted with a note (except where spelling or accents are the objective, M5) | Blueprint §5.4 |
+| 11 | **Finishing a lesson** | A one-screen summary: what was learned, what will come back and roughly when. No score or percentage. Offers "Write about this" (journal) and the next step | Tarjeta 02 §6 |
+| 12 | **Seeing progress** | Me → *Progreso*: can-do statements reached; words and structures understood (*Lo entiendo*) and usable (*Lo uso*); level per skill; total study days. Speaking shows "practice" until checked speech exists (M6) | Blueprint §7.5; CU3; M6 |
+| 13 | **Exploring freely** | *Vocabulario* holds the word decks and search; earlier lessons can be replayed; nothing is locked | A-P3; M2 |
+| 14 | **Pausing** | Leave at any activity; the position is saved on the server and resumes on any device | Blueprint §4.7 |
+| 15 | **Returning after a break** | Inicio says "Continue: [lesson], activity 4 of 9". After 14+ days, a 2–3 minute gentle refresh of what was last learned comes first. The streak is paused, not lost; nothing says items were "forgotten" | Tarjeta 02 journey C; Blueprint §4.7, §8.5 |
+| 16 | **Struggling** | After repeated misses on a concept, a 2–3 minute refresher on its weakest prerequisite, then a fresh activity; or a different explanation of the concept itself | Blueprint §4.6 |
+
+The tone throughout is approachable, organised and encouraging: plain instructions, one main action per screen, nothing that reads as failure. [Approved: Tarjeta 00 §9; Blueprint §12.2]
+
+### 2.3 Gaps in the approved experience
+
+[Recommendation] Two points the approved documents leave thin, filled here without changing anything approved:
+
+1. **"Why am I learning?" is optional and used only for the professional track and for example topics.** It never changes the curriculum order (Tarjeta 03 principle 10).
+2. **"Today I have 5 minutes"** (Tarjeta 02 journey C) is offered on Inicio as a small secondary link, so a learner can shorten a single day without changing their setting.
+
+---
+
+## 3. Educational philosophy
+
+*Phase 2, Step 2.2.*
+
+These are the principles every future feature, lesson and screen is checked against. They come from Tarjeta 00 and Tarjeta 03's twelve principles; the right-hand column says what keeps each one from becoming a rigid restriction.
+
+| # | Principle (Tarjeta 04.5 wording) | What it means in Sobremesa | Source | What it does *not* forbid |
+|---|---|---|---|---|
+| E1 | **Understanding before memorisation** | Concepts are explained and understood (stage 2) before they are drilled; examples show why the form works | Tarjeta 00 §2; Tarjeta 03 P2, P3 | Memorising useful fixed chunks early (*¿Me da…?*, *Me llamo…*) before their grammar is taught (M1, K8) |
+| E2 | **Meaningful instruction before testing** | Nothing is checked before it is taught; checks happen days after teaching | Tarjeta 00 §7; map §13.3.5 | A quick comprehension question right after an explanation (that is teaching, not testing) |
+| E3 | **Gradual progression to independent communication** | Seven stages; requirement rule (A-E4); support is removed by evidence, not by time | Tarjeta 00 §2; Blueprint §4.2–4.3; Tarjeta 03 §2.4 | Exposure to language above the learner's level, with support |
+| E4 | **Repeated exposure in different contexts** | Concepts reappear in at least two later units and come back in a different activity, text or skill each time; topics spiral across levels | Tarjeta 03 P8; map §12.2 | Short, focused repetition inside one lesson |
+| E5 | **Practical Spanish learners can use** | Every unit ends in a real Mexican situation; objectives are observable can-do statements | Tarjeta 03 P11; Blueprint §2.1 | Explicit grammar knowledge, which supports use |
+| E6 | **Balanced four skills** | Every unit covers listening, reading, speaking and writing (speaking as practice until M6 is lifted) and its scenario integrates them; progress shown per skill; skills may move at different speeds (see X10) | Blueprint §3.3; Tarjeta 03 P12; map §10.4; CU3 | Units weighted toward one skill when the objective needs it |
+| E7 | **Grammar taught clearly and usably** | Example-first or rule-first depending on the structure (Tarjeta 03 §2.3); explanations in plain English at early levels; practised with known vocabulary; always followed by practice | Tarjeta 03 §2.3, P3 | Grammatical terms, once explained |
+| E8 | **Vocabulary through context and application** | Words are taught in illustrated scenes and dialogues, with sound, spelling, gender and use, then practised across activity types; early levels lead with words | Tarjeta 00 §2; Blueprint §6.1 | Optional deck study in *Vocabulario* |
+| E9 | **Review reinforces, never replaces, instruction** | Review is scheduled by evidence, capped per session, folded into lessons | Tarjeta 00 §10; Blueprint §8 | A short stand-alone review when many items are due |
+| E10 | **Progress from demonstrated understanding** | Mastery from independent, spaced, varied evidence; completion, time, multiple choice and self-grading never count | Tarjeta 00 §8; Blueprint §7 | Showing lessons completed and study days as plain information |
+| E11 | **Consistency without punishment** | Streak pauses, never resets; gentle return after breaks; no guilt wording or default notifications | Addie 24 Nov; Blueprint §12.2 | A calm count of study days, an opt-in reminder |
+| E12 | **Foundations first** (from Tarjeta 00, not in the card's list) | Sounds, letters, syllables and reading before sentence building | Tarjeta 00 §3 | The Pre-A1 skip check (D3) |
+| E13 | **Errors are information** (Tarjeta 03 P7) | Every error gets a reason and an error tag that feeds review and struggle help | Tarjeta 03 P7 | Accepting minor slips with a note |
+| E14 | **Adapt how, never what** (Tarjeta 03 P10) | Pace, examples and practice adapt; curriculum order and objectives do not | Tarjeta 00 §11; Tarjeta 03 P10 | Free exploration of any lesson (M2) |
+
+**How these are used.** When a design question comes up, check it against E1–E14 and P1–P8. A principle is a direction, not a ban: if a useful teaching method seems to break one, name the tension and decide case by case (Tarjeta 00 §17: "use professional judgement to settle minor details"). [Approved: Tarjeta 00 §17] Tarjeta 03 §9.2 holds the detailed quality checklist for lessons and materials.
