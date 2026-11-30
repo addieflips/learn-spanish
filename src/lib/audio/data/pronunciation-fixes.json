@@ -1,0 +1,4 @@
+{
+  "about": "SSML that replaces a line's text when the voice says it wrong. Keys are exact guion texts. Use <phoneme alphabet=\"ipa\" ph=\"…\">text</phoneme> or <break time=\"…\"/>. Changing a fix makes that clip be generated again (as a draft).",
+  "fixes": {}
+}

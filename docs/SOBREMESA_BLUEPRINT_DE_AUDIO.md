@@ -2,7 +2,11 @@
 
 **Nivel 3, blueprint especializado** (Tarjeta 00 §13). Desarrolla el Master Product Blueprint §9 y la Tarjeta 02 S9, sin contradecirlos. Prepara el ítem 9 de la hoja de ruta (*Audio pipeline*) y las decisiones **R15** (servicio de voces y grabaciones) y **R16** (almacenamiento).
 
-**Estado:** propuesta. Espera la aprobación de Addie, 25/11/2026. Es solo documentación: no hay código, ni base de datos, ni pantallas nuevas.
+**Estado:** propuesta del 25/11/2026, con una decisión tomada el 30/11/2026:
+
+- **AU1 decidido (Addie, 30/11/2026):** Azure AI Speech, voces neurales es-MX, plan Standard S0. Addie pidió voces generadas por IA **también para los sonidos de Pre-A1** en lugar de grabaciones nativas, así que esta decisión sustituye por ahora la parte de grabaciones de D1 y AU2. Cada clip lo revisa una persona antes de servirse (§8).
+- **Implementado (rama del ítem 9):** manifiesto en `src/lib/audio/data/manifest.json` (no en `content/audio/`, para que solo lo importe el servidor), guion generado desde las lecciones, script de generación en GitHub Actions, script de revisión, reproductor y versión de lectura.
+- **Pendientes:** AU3 (por ahora los archivos se sirven desde el propio sitio, en `public/audio/`), la prueba de 50 frases y la configuración de la cuenta de Azure.
 
 **Leyenda.** **[Decidido]** ya aprobado en otro documento. **[Recomendación]** propuesta de este documento. **[Sin confirmar]** dato que no se pudo verificar en la página oficial del proveedor (ver §11).
 

@@ -55,8 +55,8 @@ describe("Unit 1 content", () => {
     }
   });
 
-  test("audio-planned activities are not recorded as dictation until audio exists", () => {
-    for (const { a } of activities) if (isGraded(a) && a.audioPlanned) expect(a.activityType, a.id).not.toBe("DI");
+  test("the written version of a listening activity is never recorded as dictation", () => {
+    for (const { a } of activities) if (isGraded(a) && a.listen) expect(a.activityType, a.id).not.toBe("DI");
   });
 
   test("every answer key passes its own grader", () => {

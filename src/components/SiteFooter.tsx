@@ -23,6 +23,9 @@ export function SiteFooter() {
             Your progress
           </Link>
           <p className="eyebrow mt-3 text-ink-faint">Progress saved to this browser, or your account when signed in</p>
+          <p className="max-w-xs text-[0.78rem] text-ink-faint sm:text-right">
+            Lesson audio uses computer-generated Mexican Spanish voices, checked by ear before learners hear it.
+          </p>
         </div>
       </div>
     </footer>
