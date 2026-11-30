@@ -1,14 +1,17 @@
 // Evidence and concept state (decision R1; Tarjeta 02 §13; Tarjeta 06 §4, §6).
 // Server-only. Learner ids are passed in explicitly so the lesson player,
-// review and tests can all call these the same way; no HTTP endpoint exposes
-// them yet (the lesson player, roadmap item 12, will).
+// review and tests can all call these the same way. The lesson player
+// (lessons.server.ts) records through recordEvidenceIn, inside its own
+// transaction.
 //
 // Each recorded attempt, in one transaction:
 //   1. stores the evidence event;
 //   2. recomputes that concept's mastery in that direction from all its events
 //      (so a rule change can be replayed over the history);
 //   3. moves the review schedule one step (review.ts).
-import { conceptIdFor, vocabularyCatalogue } from "~/lib/vocabulary/catalog";
+import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
+import type { ConceptKind } from "~/lib/curriculum/types";
+import { conceptIdFor as vocabularyConceptIdFor, vocabularyCatalogue } from "~/lib/vocabulary/catalog";
 import {
   ACTIVITY_TYPES,
   directionState,
@@ -26,8 +29,18 @@ import { db as getDatabase } from "./db.server";
 /** A connection checked out of the pool, for work inside a transaction. */
 type PoolClient = Awaited<ReturnType<ReturnType<typeof getDatabase>["pool"]["connect"]>>;
 
+/** A curriculum concept (F02…) keeps its id; a vocabulary alias is stored under its primary sense. */
+function conceptIdFor(id: string): string {
+  return CURRICULUM_CONCEPTS_BY_ID.has(id) ? id : vocabularyConceptIdFor(id);
+}
+
+/** lexico for vocabulary senses; the curriculum's own kind for F/G/P concepts. */
+export function conceptKindFor(id: string): ConceptKind {
+  return CURRICULUM_CONCEPTS_BY_ID.get(id)?.kind ?? "lexico";
+}
+
 export interface EvidenceInput {
-  /** A sense id (card id). An alias is stored under its primary sense. */
+  /** A sense id (card id) or a curriculum concept code (F02). An alias is stored under its primary sense. */
   conceptId: string;
   direction: Direction;
   activityType: string;
@@ -51,8 +64,9 @@ export class EvidenceError extends Error {}
 
 /** Checks an input before anything is written. Throws EvidenceError. */
 export function validateEvidence(input: EvidenceInput): void {
-  const catalogue = vocabularyCatalogue();
-  if (!catalogue.meaningsById.has(input.conceptId)) throw new EvidenceError(`Unknown concept: ${input.conceptId}`);
+  if (!CURRICULUM_CONCEPTS_BY_ID.has(input.conceptId) && !vocabularyCatalogue().meaningsById.has(input.conceptId)) {
+    throw new EvidenceError(`Unknown concept: ${input.conceptId}`);
+  }
   const type = ACTIVITY_TYPES[input.activityType];
   if (!type) throw new EvidenceError(`Unknown activity type: ${input.activityType}`);
   if (input.direction !== "receptiva" && input.direction !== "productiva") throw new EvidenceError("Unknown direction");
@@ -113,59 +127,11 @@ interface StateRow {
 /** Records one attempt and updates the concept state. Returns the new state. */
 export async function recordEvidence(learnerId: string, input: EvidenceInput, options: Options = {}): Promise<DirectionState> {
   validateEvidence(input);
-  const conceptId = conceptIdFor(input.conceptId);
-  const at = input.at ?? new Date();
   const client = await getDatabase().pool.connect();
   try {
     await client.query("BEGIN");
     await client.query(`INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [learnerId]);
-    const stage = ACTIVITY_TYPES[input.activityType].stage;
-    await client.query(
-      `INSERT INTO evidence_events
-         (learner_id, concept_id, concept_kind, direction, skill, activity_type, stage, result, help_used,
-          error_tag, response_ms, confidence, lesson_id, activity_id, content_version, local_day, created_at)
-       VALUES ($1, $2, 'lexico', $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
-      [
-        learnerId,
-        conceptId,
-        input.direction,
-        input.skill ?? null,
-        input.activityType,
-        stage,
-        input.result,
-        input.helpUsed ?? false,
-        input.errorTag ?? null,
-        input.responseMs ?? null,
-        input.confidence ?? null,
-        input.lessonId ?? null,
-        input.activityId ?? null,
-        input.contentVersion ?? null,
-        input.localDay,
-        at,
-      ],
-    );
-    // Lock the row so two answers at once cannot both read the old schedule.
-    const current = await client.query<StateRow>(
-      `SELECT * FROM concept_state WHERE learner_id = $1 AND concept_id = $2 AND direction = $3 FOR UPDATE`,
-      [learnerId, conceptId, input.direction],
-    );
-    let schedule: Schedule | null = current.rows[0]?.due_at
-      ? { strength: current.rows[0].review_strength, dueAt: new Date(current.rows[0].due_at) }
-      : null;
-    if (!schedule && input.direction === "receptiva") schedule = await carriedOverSchedule(client, learnerId, conceptId);
-
-    const event: EvidenceEvent = {
-      conceptId,
-      direction: input.direction,
-      activityType: input.activityType,
-      result: input.result,
-      independent: !input.helpUsed,
-      localDay: input.localDay,
-      createdAt: at,
-    };
-    const next = nextSchedule(schedule, event, at);
-    const state = await computeDirectionState(client, learnerId, conceptId, input.direction, options);
-    await writeState(client, learnerId, conceptId, state, next, input.activityType);
+    const state = await recordEvidenceIn(client, learnerId, input, options);
     await client.query("COMMIT");
     return state;
   } catch (error) {
@@ -174,6 +140,74 @@ export async function recordEvidence(learnerId: string, input: EvidenceInput, op
   } finally {
     client.release();
   }
+}
+
+/**
+ * The same, inside the caller's transaction (the learner row must exist).
+ * The lesson player uses this so the evidence and the saved lesson position
+ * are written together or not at all.
+ */
+export async function recordEvidenceIn(
+  client: PoolClient,
+  learnerId: string,
+  input: EvidenceInput,
+  options: Options = {},
+): Promise<DirectionState> {
+  validateEvidence(input);
+  const conceptId = conceptIdFor(input.conceptId);
+  const kind = conceptKindFor(conceptId);
+  const at = input.at ?? new Date();
+  const stage = ACTIVITY_TYPES[input.activityType].stage;
+  await client.query(
+    `INSERT INTO evidence_events
+       (learner_id, concept_id, concept_kind, direction, skill, activity_type, stage, result, help_used,
+        error_tag, response_ms, confidence, lesson_id, activity_id, content_version, local_day, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)`,
+    [
+      learnerId,
+      conceptId,
+      kind,
+      input.direction,
+      input.skill ?? null,
+      input.activityType,
+      stage,
+      input.result,
+      input.helpUsed ?? false,
+      input.errorTag ?? null,
+      input.responseMs ?? null,
+      input.confidence ?? null,
+      input.lessonId ?? null,
+      input.activityId ?? null,
+      input.contentVersion ?? null,
+      input.localDay,
+      at,
+    ],
+  );
+  // Lock the row so two answers at once cannot both read the old schedule.
+  const current = await client.query<StateRow>(
+    `SELECT * FROM concept_state WHERE learner_id = $1 AND concept_id = $2 AND direction = $3 FOR UPDATE`,
+    [learnerId, conceptId, input.direction],
+  );
+  let schedule: Schedule | null = current.rows[0]?.due_at
+    ? { strength: current.rows[0].review_strength, dueAt: new Date(current.rows[0].due_at) }
+    : null;
+  if (!schedule && input.direction === "receptiva" && kind === "lexico") {
+    schedule = await carriedOverSchedule(client, learnerId, conceptId);
+  }
+
+  const event: EvidenceEvent = {
+    conceptId,
+    direction: input.direction,
+    activityType: input.activityType,
+    result: input.result,
+    independent: !input.helpUsed,
+    localDay: input.localDay,
+    createdAt: at,
+  };
+  const next = nextSchedule(schedule, event, at);
+  const state = await computeDirectionState(client, learnerId, conceptId, input.direction, options);
+  await writeState(client, learnerId, conceptId, state, next, input.activityType);
+  return state;
 }
 
 async function computeDirectionState(
@@ -205,8 +239,8 @@ async function writeState(
     `INSERT INTO concept_state
        (learner_id, concept_id, direction, state, stage, review_strength, due_at, mastered_at, needs_reinforcement,
         retained, exposures, attempts, correct, incorrect, success_days, last_activity_type, first_seen_at,
-        last_seen_at, updated_at)
-     VALUES ($1, $2, $3, $4, $5, COALESCE($6::smallint, 0), $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, now())
+        last_seen_at, updated_at, concept_kind)
+     VALUES ($1, $2, $3, $4, $5, COALESCE($6::smallint, 0), $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, now(), $19)
      ON CONFLICT (learner_id, concept_id, direction) DO UPDATE SET
        state = EXCLUDED.state,
        stage = EXCLUDED.stage,
@@ -243,6 +277,7 @@ async function writeState(
       lastActivityType,
       s.firstSeenAt,
       s.lastSeenAt,
+      conceptKindFor(conceptId),
     ],
   );
 }

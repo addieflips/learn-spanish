@@ -118,7 +118,7 @@ El vocabulario es una parte grande de todos los niveles (Tarjeta 00 §2, «Desar
 | Tablas `evidence_events` y `concept_state` | Implementado (migración aditiva) y probado con PGlite | — |
 | Cálculo de estados, dominio, olvido y retención (`mastery.ts`) | Implementado y probado | — |
 | Programación y selección del repaso (`review.ts`) | Implementado y probado | Ítem 16 lo conecta a las sesiones |
-| Registro y lectura de evidencia en el servidor (`evidence.server.ts`) | Implementado y probado; **sin endpoint** | Ítem 12 (reproductor de lecciones) |
+| Registro y lectura de evidencia en el servidor (`evidence.server.ts`) | Implementado y probado; lo usa el reproductor de lecciones (Unidad 1) | Ítem 12 (reproductor de lecciones) |
 | Validadores en CI e informe | Implementado | — |
 | Audio e imágenes | Solo el tipo de datos; 0 archivos | Ítem 9 (audio); guía de ilustración (ítem 12) |
 | Pantalla *Vocabulario* dentro de *Explore* | No existe | Ítem 13 (PD4) |

@@ -26,10 +26,13 @@ src/
     __root.tsx               Page shell: fonts, header, footer
     index.tsx                Home: stats, the recommended deck, all decks
     estudiar.$deckSlug.tsx   Study session (flashcards / multiple choice)
+    unidad.$unitSlug.tsx     A unit's lessons and the recommended next one
+    leccion.$lessonSlug.tsx  The lesson player (full screen, resumes where you left off)
     progreso.tsx             Progress page
   components/                Header, footer, error screens, lesson panel, tile pattern
   lib/
     decks*.ts                All deck and card content (server only, see below)
+    curriculum/              Lessons as data (server only): types, Unit 1, letter names, grading
     levels.ts                Level names and accents (safe for the browser)
     scheduling.ts            Review-strength rules and rest intervals
     dates.ts                 Learner-local dates and the racha
@@ -37,6 +40,7 @@ src/
   server/
     functions.ts             Server functions the pages call
     progress.server.ts       Database queries (server only)
+    lessons.server.ts        Lesson engine: grading, evidence, saved position
     catalog.server.ts        What each page may see of the curriculum
     errors.server.ts         Friendly errors; details go to the server log
   styles.css                 Theme colours, type and animations
@@ -49,6 +53,27 @@ scripts/                     Bundle, pronunciation and local-database helpers
 may import `~/lib/decks`. Pages receive the deck details and the session's
 cards from server functions. `npm run check:bundle` fails if card content
 leaks back into the browser bundle.
+
+## Lessons
+
+Lessons live in `src/lib/curriculum/units/` as data, following
+`docs/SOBREMESA_CURRICULO_MAESTRO_A1.md`. Only Unit 1 (10 lessons) is built so far.
+
+- **Answers stay on the server.** Pages get each lesson without its answers;
+  `lessons.server.ts` grades every answer. `npm run check:bundle` fails if
+  lesson content reaches the browser.
+- **One evidence event per answer**, in the same transaction that saves the
+  learner's position (`lesson_progress`). Leaving after any activity loses
+  nothing, and the lesson reopens at the same activity on any device signed in
+  to the same account.
+- **What counts toward mastery** is decided only by `src/lib/vocabulary/mastery.ts`:
+  multiple choice, word banks, copying a model and anything answered with a
+  hint are recorded as practice and never count.
+- **Activity ids are permanent.** Add new ids instead of renaming; bump a
+  lesson's `version` when its activities change.
+- **No audio yet.** Listening steps are shown in writing (`audioPlanned`) and
+  recorded as what the learner did (reading), not as dictation. Browser speech
+  is never used (decision D1).
 
 ## Running it locally
 

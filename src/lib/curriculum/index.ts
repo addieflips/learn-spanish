@@ -1,0 +1,15 @@
+// The lesson curriculum built so far. Server-only: import from src/server or
+// tests, never from a page (answers live here).
+import type { Lesson, Unit } from "./types";
+import { UNIT_01 } from "./units/unit-01";
+
+export const UNITS: Unit[] = [UNIT_01];
+
+export const UNITS_BY_SLUG = new Map(UNITS.map((u) => [u.slug, u]));
+
+export const LESSONS: { lesson: Lesson; unit: Unit; index: number }[] = UNITS.flatMap((unit) =>
+  unit.lessons.map((lesson, index) => ({ lesson, unit, index })),
+);
+
+export const LESSONS_BY_SLUG = new Map(LESSONS.map((l) => [l.lesson.slug, l]));
+export const LESSONS_BY_ID = new Map(LESSONS.map((l) => [l.lesson.id, l]));
