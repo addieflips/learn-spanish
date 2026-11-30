@@ -1,158 +1,210 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "@tanstack/react-router";
 import type { User } from "firebase/auth";
 import { authErrorMessage, loadAuth } from "~/lib/firebase-client";
 import { AUTH_ENABLED } from "~/lib/firebase-config";
 import { signIn as linkAccount, signOut as unlinkAccount } from "~/server/functions";
 
+// Account and sign-in. Per the Foundation blueprint §9.5 rule 1, the account
+// lives in Me → Ajustes, not in a header menu; the provider below keeps the
+// account linked on every page.
+
 type Mode = "signin" | "signup" | "reset";
 
+interface AccountState {
+  /** Sign-in is configured for this site. */
+  enabled: boolean;
+  /** Firebase has said whether someone is signed in. */
+  ready: boolean;
+  user: User | null;
+  /** Signed in with Firebase, but the server could not link this browser's progress. */
+  linkFailed: boolean;
+  retryLink: () => Promise<void>;
+  signOut: () => Promise<void>;
+}
+
+const AccountContext = createContext<AccountState>({
+  enabled: false,
+  ready: false,
+  user: null,
+  linkFailed: false,
+  retryLink: async () => {},
+  signOut: async () => {},
+});
+
+export const useAccount = () => useContext(AccountContext);
+
 /**
- * Header control: "Sign in" when signed out, the account's initial when
- * signed in. Signing in links this browser to the account on the server, so
- * progress follows the account to any device.
+ * Keeps the server pointed at the signed-in account on every page (not only
+ * on Me → Ajustes): signing in links this browser to the account, so progress
+ * follows the account to any device.
  */
-export function AccountMenu() {
+export function AccountProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  /** Signed in with Firebase, but the server could not link this browser's progress. */
   const [linkFailed, setLinkFailed] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const linkedUid = useRef<string | null>(null);
 
   useEffect(() => {
     if (!AUTH_ENABLED) return;
     let unsubscribe = () => {};
     let cancelled = false;
-    void loadAuth().then(async (auth) => {
-      const { onAuthStateChanged } = await import("firebase/auth");
-      if (cancelled) return;
-      unsubscribe = onAuthStateChanged(auth, async (next) => {
-        setUser(next);
-        setReady(true);
-        // Make sure the server points this browser at the account once per page load.
-        if (next && linkedUid.current !== next.uid) {
-          linkedUid.current = next.uid;
-          try {
-            const result = await linkAccount({ data: { idToken: await next.getIdToken() } });
-            setLinkFailed(false);
-            if (result.switched) await router.invalidate();
-          } catch (error) {
-            console.error("[sobremesa] linking the account failed", error);
-            linkedUid.current = null;
-            setLinkFailed(true);
+    void loadAuth()
+      .then(async (auth) => {
+        const { onAuthStateChanged } = await import("firebase/auth");
+        if (cancelled) return;
+        unsubscribe = onAuthStateChanged(auth, async (next) => {
+          setUser(next);
+          setReady(true);
+          // Make sure the server points this browser at the account once per page load.
+          if (next && linkedUid.current !== next.uid) {
+            linkedUid.current = next.uid;
+            try {
+              const result = await linkAccount({ data: { idToken: await next.getIdToken() } });
+              setLinkFailed(false);
+              if (result.switched) await router.invalidate();
+            } catch (error) {
+              console.error("[sobremesa] linking the account failed", error);
+              linkedUid.current = null;
+              setLinkFailed(true);
+            }
           }
-        }
+        });
+      })
+      .catch((error) => {
+        // Sign-in could not load (offline, blocked script). Progress still saves to this browser.
+        console.error("[sobremesa] sign-in could not load", error);
+        if (!cancelled) setReady(true);
       });
-    });
     return () => {
       cancelled = true;
       unsubscribe();
     };
   }, [router]);
 
-  if (!AUTH_ENABLED) return null;
+  const value = useMemo<AccountState>(
+    () => ({
+      enabled: AUTH_ENABLED,
+      ready,
+      user,
+      linkFailed,
+      retryLink: async () => {
+        if (!user) return;
+        try {
+          const result = await linkAccount({ data: { idToken: await user.getIdToken() } });
+          linkedUid.current = user.uid;
+          setLinkFailed(false);
+          if (result.switched) await router.invalidate();
+        } catch (error) {
+          console.error("[sobremesa] linking the account failed", error);
+          setLinkFailed(true);
+        }
+      },
+      signOut: async () => {
+        const [{ signOut }, auth] = await Promise.all([import("firebase/auth"), loadAuth()]);
+        await signOut(auth);
+        linkedUid.current = null;
+        await unlinkAccount();
+        await router.invalidate();
+      },
+    }),
+    [ready, user, linkFailed, router],
+  );
 
-  async function handleSignOut() {
-    setMenuOpen(false);
-    const [{ signOut }, auth] = await Promise.all([import("firebase/auth"), loadAuth()]);
-    await signOut(auth);
-    linkedUid.current = null;
-    await unlinkAccount();
-    await router.invalidate();
+  return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
+}
+
+/** The account section of Me → Ajustes: sign in when signed out; who you are and sign out when signed in. */
+export function AccountPanel() {
+  const { enabled, ready, user, linkFailed, retryLink, signOut } = useAccount();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  if (!enabled) {
+    return (
+      <p className="text-ink-soft">
+        Accounts aren't switched on for this site yet. Your progress is saved to this browser.
+      </p>
+    );
   }
 
-  async function retryLink() {
-    if (!user) return;
-    try {
-      const result = await linkAccount({ data: { idToken: await user.getIdToken() } });
-      linkedUid.current = user.uid;
-      setLinkFailed(false);
-      if (result.switched) await router.invalidate();
-    } catch (error) {
-      console.error("[sobremesa] linking the account failed", error);
-      setLinkFailed(true);
-    }
+  if (!ready) {
+    return (
+      <div aria-busy="true" aria-label="Checking whether you're signed in">
+        <div className="h-4 w-48 animate-pulse rounded bg-paper-deep" />
+        <div className="mt-4 h-10 w-36 animate-pulse rounded-full bg-paper-deep/70" />
+      </div>
+    );
   }
-
-  const buttonClass =
-    "whitespace-nowrap rounded-full border border-rule px-2.5 py-1.5 text-[0.88rem] sm:text-[0.9rem] text-ink-soft transition-colors hover:border-ink-faint hover:text-ink sm:px-3.5";
-
-  if (!ready) return <span className="inline-block h-8 w-9 sm:w-[72px]" aria-hidden="true" />;
 
   if (!user) {
     return (
-      <>
+      <div>
+        <p className="font-medium text-ink">You're not signed in</p>
+        <p className="mt-1.5 max-w-lg text-ink-soft">
+          Your progress is saved to this browser. Sign in to keep it in an account, so it follows you to your phone and
+          any computer. What you've studied here comes with you.
+        </p>
         <button
           type="button"
-          aria-label="Sign in"
-          className={`${buttonClass} flex items-center`}
           onClick={() => dialogRef.current?.showModal()}
+          className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-ink px-6 py-2.5 text-paper transition-transform duration-200 hover:-translate-y-0.5"
         >
-          <svg viewBox="0 0 20 20" className="h-[17px] w-[17px] sm:hidden" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <circle cx="10" cy="7" r="3.2" />
-            <path d="M3.8 17c.9-3.1 3.3-4.8 6.2-4.8s5.3 1.7 6.2 4.8" strokeLinecap="round" />
-          </svg>
-          <span className="hidden sm:inline">Sign in</span>
+          Sign in or create an account
         </button>
         <SignInDialog dialogRef={dialogRef} />
-      </>
+      </div>
     );
   }
 
   const label = user.displayName || user.email || "Your account";
   return (
-    <div className="relative">
-      <button
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={menuOpen}
-        aria-label={`Account: ${label}${linkFailed ? " (progress not connected)" : ""}`}
-        onClick={() => setMenuOpen((open) => !open)}
-        className="relative flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[0.85rem] font-medium text-paper"
-      >
-        {label.trim().charAt(0).toUpperCase()}
-        {linkFailed ? (
-          <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border border-paper bg-terracotta" />
-        ) : null}
-      </button>
-      {menuOpen ? (
-        <div
-          role="menu"
-          className="absolute right-0 top-10 z-50 w-64 rounded-[4px] border border-rule bg-card p-4 text-ink shadow-[0_24px_40px_-24px_rgba(36,28,21,0.5)]"
-        >
-          <p className="eyebrow text-ink-faint">Signed in</p>
-          <p className="mt-1 truncate text-[0.92rem]">{user.email ?? label}</p>
-          {linkFailed ? (
-            <div role="alert" className="mt-2 rounded-[3px] border border-terracotta/40 bg-terracotta/10 px-3 py-2">
-              <p className="text-[0.82rem] text-ink">
-                You're signed in, but we couldn't connect your progress to this account yet. Answers still save to
-                this browser.
-              </p>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => void retryLink()}
-                className="mt-2 text-[0.82rem] text-terracotta underline underline-offset-4"
-              >
-                Try again
-              </button>
-            </div>
-          ) : (
-            <p className="mt-2 text-[0.82rem] text-ink-soft">Your progress is saved to this account on every device.</p>
-          )}
+    <div>
+      <p className="eyebrow text-ink-faint">Signed in as</p>
+      <p className="mt-1 break-all text-[1.02rem] text-ink">{user.email ?? label}</p>
+      {linkFailed ? (
+        <div role="alert" className="mt-4 max-w-lg rounded-[3px] border border-terracotta/40 bg-terracotta/10 px-4 py-3">
+          <p className="text-[0.92rem] text-ink">
+            You're signed in, but we couldn't connect your progress to this account yet. Answers still save to this
+            browser.
+          </p>
           <button
             type="button"
-            role="menuitem"
-            onClick={() => void handleSignOut()}
-            className="mt-4 w-full rounded-full border border-rule px-4 py-2 text-[0.9rem] text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
+            onClick={() => void retryLink()}
+            className="mt-2 min-h-[44px] text-[0.92rem] text-terracotta underline underline-offset-4"
           >
-            Sign out
+            Try again
           </button>
         </div>
+      ) : (
+        <p className="mt-2 text-ink-soft">Your progress is saved to this account on every device.</p>
+      )}
+      {error ? (
+        <p role="alert" className="mt-3 text-[0.9rem] text-terracotta">
+          {error}
+        </p>
       ) : null}
+      <button
+        type="button"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          setError("");
+          try {
+            await signOut();
+          } catch (e) {
+            console.error("[sobremesa] signing out failed", e);
+            setError("We couldn't sign you out just now. Please try again in a moment.");
+          } finally {
+            setBusy(false);
+          }
+        }}
+        className="mt-5 inline-flex min-h-[44px] items-center rounded-full border border-rule px-6 py-2.5 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink disabled:opacity-60"
+      >
+        {busy ? "Signing out…" : "Sign out"}
+      </button>
     </div>
   );
 }

@@ -10,6 +10,7 @@ import {
   continueLessonData,
   getLessonSessionData,
   getNextLessonData,
+  getPathData,
   getUnitOverviewData,
   restartLessonData,
   submitAnswerData,
@@ -118,7 +119,11 @@ export const getUnitOverview = createServerFn({ method: "GET" })
   .handler(({ data }) => withFriendlyErrors("unit", () => getUnitOverviewData(data.unitSlug)));
 
 export const getNextLesson = createServerFn({ method: "GET" }).handler(() =>
-  withFriendlyErrors("home", () => getNextLessonData(readLearnerId())),
+  withFriendlyErrors("inicio", () => getNextLessonData(readLearnerId())),
+);
+
+export const getPath = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("path", () => getPathData(readLearnerId())),
 );
 
 export const getLessonSession = createServerFn({ method: "GET" })

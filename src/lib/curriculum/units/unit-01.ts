@@ -1498,6 +1498,7 @@ export const UNIT_01: Unit = {
   id: "U01",
   slug: "u01",
   number: 1,
+  level: "pre-a1",
   course: "PA.1 · Letras y sonidos",
   title: "Alfabeto y escritura en español",
   english: "The alphabet and writing in Spanish",

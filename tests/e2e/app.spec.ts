@@ -23,8 +23,8 @@ async function gradeFlashcard(page: Page, label: "Missed it" | "Got it" | "Too e
   await page.getByRole("button", { name: new RegExp(`^${label}`) }).click();
 }
 
-test("home page lists the decks and the one recommended next step", async ({ page }) => {
-  await page.goto("/");
+test("Vocabulario lists the decks and the one suggested deck", async ({ page }) => {
+  await page.goto("/vocabulario");
   await expect(page.getByRole("link", { name: /Start with Saludos/ })).toBeVisible();
   await expect(page.getByText("Answer one card to begin")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Los mazos" })).toBeVisible();
@@ -32,7 +32,7 @@ test("home page lists the decks and the one recommended next step", async ({ pag
 });
 
 test("search finds decks by words inside them, without accents", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/vocabulario");
   await hydrated(page);
   await page.getByPlaceholder(/Buscar/).fill("buenos dias");
   await expect(page.getByText(/decks? match/)).toBeVisible();
@@ -56,7 +56,7 @@ test("answers save and show up on the progress page", async ({ page }) => {
   await gradeFlashcard(page, "Too easy");
   await expect(page.getByText("Card 4 of 12")).toBeVisible();
 
-  await page.goto("/progreso");
+  await page.goto("/yo/progreso");
   await expect(page.getByRole("heading", { name: /3 words in practice/ })).toBeVisible();
   await expect(page.getByText("3 answers in all", { exact: true })).toBeVisible();
   await expect(page.getByText("Today counts")).toBeVisible();
@@ -65,8 +65,8 @@ test("answers save and show up on the progress page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Words that keep escaping" })).toBeVisible();
   await expectNoSideScroll(page);
 
-  // And the home page agrees.
-  await page.goto("/");
+  // And Vocabulario agrees.
+  await page.goto("/vocabulario");
   await expect(page.getByText("Today counts")).toBeVisible();
   await expect(page.getByRole("link", { name: /Continue studying/ })).toBeVisible();
 });
@@ -92,7 +92,7 @@ test("re-running a session is practice and cannot promote cards", async ({ page 
   await expect(page.getByText("· practice")).toHaveCount(total);
 
   // Nothing reached the top review strength.
-  await page.goto("/progreso");
+  await page.goto("/yo/progreso");
   await expect(page.getByText("Top review strength, not mastery")).toBeVisible();
   await expect(page.locator("text=Arraigadas").locator("..")).toContainText("0");
 });
@@ -106,7 +106,7 @@ test("multiple choice is explained as practice and still saves", async ({ page }
   await expect(page.getByText(/¡Correcto!|Not this time/)).toBeVisible();
   await page.getByRole("button", { name: /Next card/ }).click();
   await expect(page.getByText("Card 2 of 12")).toBeVisible();
-  await page.goto("/progreso");
+  await page.goto("/yo/progreso");
   await expect(page.getByText("1 answer in all", { exact: true })).toBeVisible();
 });
 
@@ -136,7 +136,7 @@ test("a page that fails to load shows a friendly screen, not the raw error", asy
   await page.route("**/_serverFn/**", (route) =>
     route.fulfill({ status: 500, contentType: "text/plain", body: "Failed query: SELECT card_id FROM card_progress" }),
   );
-  await page.getByRole("link", { name: "See your progress" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Me" }).click();
   await expect(page.getByRole("heading", { name: "We couldn't load your progress just now." })).toBeVisible();
   await expect(page.locator("body")).not.toContainText("SELECT");
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();

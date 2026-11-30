@@ -3,6 +3,8 @@
 
 export const FRIENDLY_ERRORS = {
   home: "We couldn't load your decks just now.",
+  inicio: "We couldn't load your next step just now.",
+  path: "We couldn't load your path just now.",
   session: "We couldn't open this deck just now.",
   review: "That answer didn't save.",
   progress: "We couldn't load your progress just now.",

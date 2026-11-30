@@ -2,7 +2,8 @@
 import type { ReactNode } from "react";
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { SiteFooter } from "~/components/SiteFooter";
-import { SiteHeader } from "~/components/SiteHeader";
+import { AccountProvider } from "~/components/Account";
+import { BottomTabs, SiteHeader } from "~/components/SiteHeader";
 import appCss from "~/styles.css?url";
 
 const FONTS =
@@ -13,11 +14,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sobremesa — Spanish, a card at a time" },
+      { title: "Sobremesa — Mexican Spanish, from the first letter" },
       {
         name: "description",
         content:
-          "Learn everyday Spanish with self-graded flashcards and multiple choice rounds. Spaced repetition keeps the words you keep forgetting in front of you.",
+          "A complete course in Mexican Spanish for adults: short guided lessons from the alphabet up, one clear next step at a time, and a word bank with spaced review.",
       },
       { name: "theme-color", content: "#f4ece0" },
     ],
@@ -41,9 +42,12 @@ function RootDocument({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <div className="grain" />
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <AccountProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <BottomTabs />
+        </AccountProvider>
         <Scripts />
       </body>
     </html>
