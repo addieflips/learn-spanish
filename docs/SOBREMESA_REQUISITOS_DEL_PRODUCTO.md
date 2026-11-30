@@ -960,7 +960,7 @@ Ninguna de estas decisiones se ejecuta con este documento. Clasificación: **[A]
 - **Alternativas:** columnas nuevas en `card_progress` (mezcla tarjeta y concepto, impide más de una dirección); calcular todo al vuelo desde eventos (lento).
 - **Si no se hace:** el dominio sigue sin ser confiable y el tutor no tiene base.
 - **Aprobación:** Addie, antes de la migración de P1-5.
-- **Decidido por Addie el 25/11/2026** (al aprobar la Tarjeta 06): se crean las dos tablas, aditivas, en la migración `20261125160000_evidence_and_concept_state`. Ver `docs/SOBREMESA_ESTANDAR_DE_VOCABULARIO.md`.
+- **Decidido por Addie el 25/11/2026** (al aprobar la Tarjeta 06): se crean las dos tablas, aditivas, en la migración `20261130200000_evidence_and_concept_state`. Ver `docs/SOBREMESA_ESTANDAR_DE_VOCABULARIO.md`.
 
 **R2. No eliminar, renombrar ni cambiar el tipo de ninguna tabla o columna existente** [A, como regla]
 - **Motivo y beneficio:** proteger el progreso y la evidencia de todas las personas.

@@ -4,7 +4,7 @@
 **Fecha:** 25 de noviembre de 2026
 **Estado:** las decisiones que este documento aplica fueron **aprobadas por Addie el 25 de noviembre de 2026**: R1, R7 (opción de lectura), R11, la Tarjeta 05 con C05-1 a C05-17 y el alcance «fundamentos ahora» (sección 0.2). El documento describe **lo que está implementado** en la rama `claude/tarjeta-06-vocabulario` y se revisa con su pull request. Las cifras vienen del informe generado [`SOBREMESA_INFORME_DE_VOCABULARIO.md`](SOBREMESA_INFORME_DE_VOCABULARIO.md).
 **Documentos superiores:** Tarjeta 00 (`docs/TARJETA_00.md`), Master Product Blueprint (`docs/MASTER_PRODUCT_BLUEPRINT.md`), Tarjeta 02 (`docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md`), Tarjeta 04.5 (`docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md`). **Documentos del mismo nivel con los que se coordina:** Tarjeta 03 (`docs/SOBREMESA_METODOLOGIA_DE_APRENDIZAJE.md`), Tarjeta 04 (`docs/SOBREMESA_MAPA_CURRICULAR.md`), Tarjeta 05 (`docs/SOBREMESA_CURRICULO_MAESTRO_A1.md`).
-**Código que describe:** `src/lib/vocabulary/` (contenido, organización, validación, dominio y repaso), `src/server/evidence.server.ts` (datos del estudiante), la migración `netlify/database/migrations/20261125160000_evidence_and_concept_state/`, `scripts/extract-curriculum-vocabulary.mjs` y las pruebas `tests/unit/vocabulary*.test.ts` y `tests/db/evidence.test.ts`.
+**Código que describe:** `src/lib/vocabulary/` (contenido, organización, validación, dominio y repaso), `src/server/evidence.server.ts` (datos del estudiante), la migración `netlify/database/migrations/20261130200000_evidence_and_concept_state/`, `scripts/extract-curriculum-vocabulary.mjs` y las pruebas `tests/unit/vocabulary*.test.ts` y `tests/db/evidence.test.ts`.
 
 ## Cómo leer este documento
 
@@ -141,7 +141,7 @@ El vocabulario es una parte grande de todos los niveles (Tarjeta 00 §2, «Desar
 | `src/lib/vocabulary/mastery.ts` | Catálogo de actividades, regla de dominio, estados, etiquetas, olvido, retención |
 | `src/lib/vocabulary/review.ts` | Programación y selección del repaso |
 | `src/server/evidence.server.ts` | Registro de evidencia, lectura del estado, reinicio y fusión de estudiantes |
-| `netlify/database/migrations/20261125160000_evidence_and_concept_state/migration.sql` | Las dos tablas nuevas |
+| `netlify/database/migrations/20261130200000_evidence_and_concept_state/migration.sql` | Las dos tablas nuevas |
 | `scripts/extract-curriculum-vocabulary.mjs` | Extrae el vocabulario de las lecciones de la Tarjeta 05 |
 | `tests/fixtures/entry-ids.json` | Los 6.535 ids de entrada congelados |
 | `docs/SOBREMESA_INFORME_DE_VOCABULARIO.md` | Informe generado (cifras actuales y avisos) |
@@ -411,7 +411,7 @@ Hoy los 6.553 sentidos y las 6.535 entradas están en `revisado`. Ninguno está 
 
 ### 4.16 Registros del estudiante (R1)
 
-Viven en la base de datos (migración `20261125160000_evidence_and_concept_state`, aditiva: no cambia ninguna tabla existente). Ambas cuelgan de `learners` con borrado en cascada.
+Viven en la base de datos (migración `20261130200000_evidence_and_concept_state`, aditiva: no cambia ninguna tabla existente). Ambas cuelgan de `learners` con borrado en cascada.
 
 **`evidence_events`** — *VocabularyLearningEvent*. Una fila por intento (o exposición) sobre un concepto en una dirección. Es el registro del que se calcula el dominio, así que el estado siempre puede recalcularse si la regla cambia.
 
