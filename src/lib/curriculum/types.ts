@@ -86,6 +86,8 @@ interface Graded extends ActivityBase {
   prompt: string;
   /** Big text shown under the prompt (a letter, a spelled name). */
   cue?: string;
+  /** "say": the cue is a pronunciation guide («KEH-soh»), not Spanish text. */
+  cueKind?: "say";
   /** Painted sign or dialogue shown with the question. */
   scene?: Block;
   /** Shown after answering: why the answer is what it is. */
@@ -194,6 +196,8 @@ export interface Unit {
   title: string;
   english: string;
   purpose: string;
+  /** Shown on the unit page, e.g. which lessons wait for recorded audio. */
+  note?: string;
   lessons: Lesson[];
 }
 

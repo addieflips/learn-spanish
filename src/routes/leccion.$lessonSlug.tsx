@@ -354,6 +354,7 @@ function GradedView({
   const listening = !!activity.listen && !reading;
   const prompt = reading?.prompt ?? activity.prompt;
   const cue = reading ? reading.cue : activity.cue;
+  const cueKind = reading ? reading.cueKind : activity.cueKind;
   const counts = reading?.counts ?? activity.counts;
 
   const readInstead = async () => {
@@ -459,7 +460,14 @@ function GradedView({
           <BlockView block={activity.scene} />
         </div>
       ) : null}
-      {cue ? (
+      {cue && cueKind === "say" ? (
+        <figure className="mt-5 rounded-[4px] border border-rule bg-card px-5 py-5 text-center">
+          <p lang="en" className="display break-words text-[2rem] leading-tight tracking-wide sm:text-[2.4rem]">
+            «{cue}»
+          </p>
+          <figcaption className="mt-1 text-[0.85rem] text-ink-soft">Pronunciation guide · capitals mark the strong syllable</figcaption>
+        </figure>
+      ) : cue ? (
         <p lang="es" className="display mt-5 break-words rounded-[4px] border border-rule bg-card px-5 py-6 text-center text-[2rem] leading-tight sm:text-[2.6rem]">
           <RichText text={cue} />
         </p>

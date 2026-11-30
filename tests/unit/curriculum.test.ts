@@ -1,21 +1,45 @@
-// Lesson content (Unit 1) and grading: the content is consistent with the
-// curriculum rules, every answer key passes its own grader, and the grader
-// recognises the Unit 1 error patterns.
+// Lesson content and grading: the content is consistent with the curriculum
+// rules, every answer key passes its own grader, and the grader recognises the
+// Unit 1 error patterns.
 import { describe, expect, test } from "vitest";
 import { LESSONS, UNITS } from "~/lib/curriculum";
 import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
 import { grade, isCapitalized } from "~/lib/curriculum/grade";
 import { ALPHABET, letterForName, parseSpelling, spellWithNames } from "~/lib/curriculum/letters";
 import { isGraded, type GradedActivity } from "~/lib/curriculum/types";
+import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 
 const activities = LESSONS.flatMap(({ lesson }) => lesson.activities.map((a) => ({ lesson, a })));
 
-describe("Unit 1 content", () => {
-  test("has the ten lessons of the curriculum, in order", () => {
-    expect(UNITS[0].lessons.map((l) => l.id)).toEqual([
-      "U01.L01", "U01.L02", "U01.L03", "U01.L04", "U01.L05", "U01.L06", "U01.L07", "U01.L08", "U01.L09", "U01.L10",
-    ]);
+/** A curriculum concept (F02…) or a vocabulary card. */
+const knownConcept = (id: string) => CURRICULUM_CONCEPTS_BY_ID.has(id) || vocabularyCatalogue().meaningsById.has(id);
+
+const lessonIds = (unit: string, count: number) => Array.from({ length: count }, (_, i) => `${unit}.L${String(i + 1).padStart(2, "0")}`);
+
+describe("lesson content", () => {
+  test("units are in curriculum order, each with its lessons in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03"]);
+    expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
+    expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
+    // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
+    expect(UNITS[2].lessons.map((l) => l.id)).toEqual(["U03.L06", "U03.L07"]);
+    expect(UNITS[2].note).toMatch(/recorded Mexican voices/);
+  });
+
+  test("lesson ids, slugs and unit membership agree", () => {
+    for (const { lesson, unit } of LESSONS) {
+      expect(lesson.id.startsWith(`${unit.id}.`), lesson.id).toBe(true);
+      expect(lesson.slug).toBe(lesson.id.toLowerCase().replace(".", "-"));
+    }
+  });
+
+  test("pronunciation guides use the project's respelling (no English v, th, z or j)", () => {
+    for (const { a } of activities) {
+      if (!isGraded(a) || a.cueKind !== "say") continue;
+      expect(a.cue, a.id).toMatch(/^[A-Za-z -]+$/);
+      expect(a.cue!.toLowerCase(), a.id).not.toMatch(/v|th|z|j/);
+    }
   });
 
   test("activity ids are unique and belong to their lesson", () => {
@@ -34,9 +58,9 @@ describe("Unit 1 content", () => {
 
   test("every graded activity names a known concept, activity type and direction", () => {
     for (const { a } of activities) {
-      if (a.kind === "explain") for (const c of a.concepts) expect(CURRICULUM_CONCEPTS_BY_ID.has(c)).toBe(true);
+      if (a.kind === "explain") for (const c of a.concepts) expect(knownConcept(c), `${a.id} ${c}`).toBe(true);
       if (!isGraded(a)) continue;
-      expect(CURRICULUM_CONCEPTS_BY_ID.has(a.concept), a.id).toBe(true);
+      expect(knownConcept(a.concept), a.id).toBe(true);
       const type = ACTIVITY_TYPES[a.activityType];
       expect(type, a.id).toBeDefined();
       expect(type.directions, a.id).toContain(a.direction);

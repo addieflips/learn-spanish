@@ -148,3 +148,38 @@ test("an unknown lesson shows a friendly page", async ({ page }) => {
   await page.goto("/leccion/u09-l99");
   await expect(page.getByRole("heading", { name: "No lesson at this address" })).toBeVisible();
 });
+
+test("Unit 2: a pronunciation-guide step is spelled and recorded as writing, not dictation", async ({ page }) => {
+  await page.goto("/unidad/u02");
+  await expect(page.getByRole("heading", { name: "Vocales y sonidos de las consonantes" })).toBeVisible();
+  await expect(page.getByText("0 of 11 finished")).toBeVisible();
+  await expectNoSideScroll(page);
+
+  await page.goto("/leccion/u02-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Five vowels, five sounds" })).toBeVisible();
+  await next(page);
+  for (const [heading, key] of [[/in mesa is/, "1"], [/written «ee»/, "3"], [/starts with/, "1"]] as const) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press(key);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  // «meh» → me: the guide is shown, marked as the reading version.
+  await expect(page.getByText("«meh»")).toBeVisible();
+  await expect(page.getByText("Pronunciation guide")).toBeVisible();
+  await expect(page.getByText(/Reading version/)).toBeVisible();
+  await page.getByRole("textbox").fill("mi");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/would be «mee»/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 3 says which lessons wait for recorded audio", async ({ page }) => {
+  await page.goto("/unidad/u03");
+  await expect(page.getByRole("heading", { name: "Pronunciación y reconocimiento auditivo" })).toBeVisible();
+  await expect(page.getByText(/arrive with recorded Mexican voices/)).toBeVisible();
+  await expect(page.getByText("0 of 2 finished")).toBeVisible();
+  await expectNoSideScroll(page);
+});
