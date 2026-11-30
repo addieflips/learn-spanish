@@ -4,13 +4,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "~/components/ErrorScreen";
+import { ListenControls } from "~/components/audio/ListenControls";
 import { BlockView, Blocks } from "~/components/lesson/Blocks";
 import { RichText, plainText } from "~/components/lesson/RichText";
 import { STEP_NAMES } from "~/lib/curriculum/types";
 import { localDate } from "~/lib/dates";
+import { preloadAudio } from "~/lib/audio/player";
 import { errorRef, isOffline } from "~/lib/errors";
-import { continueLesson, getLessonSession, restartLesson, submitLessonAnswer } from "~/server/functions";
-import type { AnswerResult, LessonSession, PublicActivity } from "~/server/lessons.server";
+import { continueLesson, getLessonSession, getReadingVersion, restartLesson, submitLessonAnswer } from "~/server/functions";
+import type { AnswerResult, LessonSession, PublicActivity, ReadingVersion } from "~/server/lessons.server";
 import type { ActivityResponse } from "~/lib/curriculum/grade";
 
 export const Route = createFileRoute("/leccion/$lessonSlug")({
@@ -70,6 +72,13 @@ function Player({ session }: { session: LessonSession }) {
   useEffect(() => {
     if (index !== session.position || finished) headingRef.current?.focus();
   }, [index, finished, session.position]);
+
+  // Start downloading the audio of this activity and the next two, so it plays at once.
+  useEffect(() => {
+    preloadAudio(
+      activities.slice(index, index + 3).flatMap((a) => ("listen" in a && a.listen ? [a.listen.natural] : [])),
+    );
+  }, [activities, index]);
 
   const goNext = useCallback(() => setIndex((i) => Math.min(i + 1, activities.length - 1)), [activities.length]);
 
@@ -334,13 +343,52 @@ function GradedView({
   const shownAt = useRef(Date.now());
   const continueRef = useRef<HTMLButtonElement>(null);
 
+  // Listening version: the clip is served only when reviewed audio exists.
+  // The learner can switch to the written version at any time (or is offered
+  // it when the audio fails); that answer is then saved as reading.
+  const [reading, setReading] = useState<ReadingVersion | null>(null);
+  const [readingBusy, setReadingBusy] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
+  const [plays, setPlays] = useState(0);
+  const [audioHelp, setAudioHelp] = useState(false);
+  const listening = !!activity.listen && !reading;
+  const prompt = reading?.prompt ?? activity.prompt;
+  const cue = reading ? reading.cue : activity.cue;
+  const counts = reading?.counts ?? activity.counts;
+
+  const readInstead = async () => {
+    setReadingBusy(true);
+    setError(null);
+    try {
+      setReading(await getReadingVersion({ data: { lessonSlug, activityId: activity.id } }));
+      headingRef.current?.focus();
+    } catch (caught) {
+      setError(friendlyError(caught, "The written version"));
+    } finally {
+      setReadingBusy(false);
+    }
+  };
+
   const check = async () => {
     if (!response || busy || result) return;
+    if (listening && plays === 0) {
+      setError("Press Listen first: this one is answered from what you hear.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
       const r = await submitLessonAnswer({
-        data: { lessonSlug, activityId: activity.id, response, helpUsed, responseMs: Date.now() - shownAt.current, localDate: localDate() },
+        data: {
+          lessonSlug,
+          activityId: activity.id,
+          response,
+          helpUsed,
+          mode: listening ? "listen" : "read",
+          audioHelp: listening && audioHelp,
+          responseMs: Date.now() - shownAt.current,
+          localDate: localDate(),
+        },
       });
       setResult(r);
       onAnswered(r.correct);
@@ -365,21 +413,55 @@ function GradedView({
       }}
     >
       <ActivityHeading headingRef={headingRef}>
-        <RichText text={activity.prompt} />
+        <RichText text={prompt} />
       </ActivityHeading>
-      {activity.audioPlanned ? (
+      {activity.readingVersion ? (
         <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
-          Reading version · the listening version arrives with recorded audio
+          Reading version · the audio for this step is still being checked
         </p>
+      ) : reading ? (
+        <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
+          Reading version · saved as reading practice, not listening
+        </p>
+      ) : null}
+      {listening && activity.listen ? (
+        <div className="mt-5 rounded-[4px] border border-rule bg-card px-4 py-4 sm:px-5">
+          <ListenControls
+            clip={activity.listen}
+            disabled={!!result}
+            onPlay={({ speed, plays: n }) => {
+              setPlays(n);
+              setAudioFailed(false);
+              setError(null);
+              if (n > 1 || speed === "lenta") setAudioHelp(true);
+            }}
+            onFailed={() => setAudioFailed(true)}
+          />
+          {!result ? (
+            <p className="mt-1 text-[0.85rem] text-ink-soft">
+              Listening again or slowly is fine. The answer is then saved as practice with help.
+            </p>
+          ) : null}
+          {!result ? (
+            <button
+              type="button"
+              onClick={() => void readInstead()}
+              disabled={readingBusy}
+              className={`mt-3 text-left text-[0.88rem] underline underline-offset-4 hover:text-terracotta ${audioFailed ? "font-medium text-ink decoration-terracotta" : "text-ink-soft decoration-rule"}`}
+            >
+              {readingBusy ? "Opening the written version…" : "Can't listen right now? Read it instead"}
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {activity.scene ? (
         <div className="mt-5">
           <BlockView block={activity.scene} />
         </div>
       ) : null}
-      {activity.cue ? (
+      {cue ? (
         <p lang="es" className="display mt-5 break-words rounded-[4px] border border-rule bg-card px-5 py-6 text-center text-[2rem] leading-tight sm:text-[2.6rem]">
-          <RichText text={activity.cue} />
+          <RichText text={cue} />
         </p>
       ) : null}
 
@@ -388,7 +470,7 @@ function GradedView({
       </div>
 
       {result ? (
-        <Feedback result={result} activity={activity} helpUsed={helpUsed} />
+        <Feedback result={result} counts={counts} helpUsed={helpUsed || (listening && audioHelp)} />
       ) : null}
 
       <div className="mt-7">
@@ -411,7 +493,7 @@ function GradedView({
   );
 }
 
-function Feedback({ result, activity, helpUsed }: { result: AnswerResult; activity: Graded; helpUsed: boolean }) {
+function Feedback({ result, counts, helpUsed }: { result: AnswerResult; counts: boolean; helpUsed: boolean }) {
   return (
     <div
       className="slide-in mt-6 rounded-[4px] border bg-card px-5 py-4"
@@ -422,6 +504,11 @@ function Feedback({ result, activity, helpUsed }: { result: AnswerResult; activi
       <p className="display text-[1.35rem]" style={{ color: result.correct ? "var(--color-olive)" : "var(--color-terracotta)" }}>
         {result.correct ? "¡Muy bien!" : "Not quite"}
       </p>
+      {result.transcript ? (
+        <p className="mt-1.5 text-ink">
+          You heard: <span lang="es" className="display-italic text-[1.15rem]">{result.transcript}</span>
+        </p>
+      ) : null}
       {!result.correct ? (
         <p className="mt-1.5 text-ink">
           The answer: <span lang="es" className="display-italic text-[1.15rem]">{result.expected}</span>
@@ -438,10 +525,10 @@ function Feedback({ result, activity, helpUsed }: { result: AnswerResult; activi
       <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-faint">
         {result.countsTowardMastery
           ? "Saved as evidence · mastery needs success on several different days"
-          : !activity.counts
+          : !counts
             ? "Practice · helps you learn, doesn't count toward mastery"
             : helpUsed
-              ? "Answered with a hint · saved as guided practice"
+              ? "Answered with help · saved as guided practice"
               : "Saved · this comes back in review"}
       </p>
     </div>

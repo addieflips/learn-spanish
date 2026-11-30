@@ -71,9 +71,33 @@ Lessons live in `src/lib/curriculum/units/` as data, following
   hint are recorded as practice and never count.
 - **Activity ids are permanent.** Add new ids instead of renaming; bump a
   lesson's `version` when its activities change.
-- **No audio yet.** Listening steps are shown in writing (`audioPlanned`) and
-  recorded as what the learner did (reading), not as dictation. Browser speech
-  is never used (decision D1).
+- **Audio.** Listening steps carry a `listen` version. It is served only when a
+  *reviewed* clip of its exact text is in `src/lib/audio/data/manifest.json`,
+  and is then saved as dictation (DI, skill Au); playing again or slowly counts
+  as help. Without a reviewed clip, or when the learner chooses "Read it
+  instead", the step is the written version and is saved as reading. Browser
+  speech is never used. See "Lesson audio" below.
+
+## Lesson audio
+
+Voices are Azure AI Speech, Mexican Spanish (decision AU1, 30 Nov 2026).
+
+1. `src/lib/audio/data/guion.json` lists every line to voice. It is built from
+   the lessons: after changing a listening step, run
+   `AUDIO_GUION=1 npx vitest run tests/unit/audio.test.ts` (the tests fail
+   until it matches).
+2. The **Generate lesson audio** GitHub workflow (Actions → Run workflow, or a
+   commit message containing `[generate-audio]`) makes natural and slow MP3s
+   into `public/audio/a/` and adds them to the manifest as drafts. It needs the
+   repository secrets `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`. Locally:
+   `node scripts/generate-audio.mjs --dry-run` shows what would be made.
+3. Someone listens. `node scripts/review-audio.mjs --list` shows drafts;
+   `--by <name> --approve ref,ref` or `--reject ref --note "…"`. Only approved
+   (`revisado`) clips are served. Fix a mispronounced line with SSML in
+   `src/lib/audio/data/pronunciation-fixes.json`, then generate again.
+
+The player (`src/components/audio/ListenControls.tsx`, and `PlayButton.tsx`
+for single words) is reusable by decks and later lessons.
 
 ## Running it locally
 

@@ -10,6 +10,7 @@ import {
   continueLessonData,
   getLessonSessionData,
   getNextLessonData,
+  getReadingVersionData,
   getUnitOverviewData,
   restartLessonData,
   submitAnswerData,
@@ -132,6 +133,8 @@ export const submitLessonAnswer = createServerFn({ method: "POST" })
       activityId: string;
       response: ActivityResponse;
       helpUsed: boolean;
+      mode?: "listen" | "read";
+      audioHelp?: boolean;
       responseMs?: number;
       localDate: string;
     }) => {
@@ -147,12 +150,21 @@ export const submitLessonAnswer = createServerFn({ method: "POST" })
         activityId: data.activityId,
         response: checkResponse(data.response),
         helpUsed: data.helpUsed === true,
+        mode: data.mode === "listen" ? ("listen" as const) : ("read" as const),
+        audioHelp: data.audioHelp === true,
         responseMs,
         localDate: data.localDate,
       };
     },
   )
   .handler(({ data }) => withFriendlyErrors("lessonAnswer", () => submitAnswerData(data)));
+
+export const getReadingVersion = createServerFn({ method: "GET" })
+  .validator((data: { lessonSlug: string; activityId: string }) => {
+    if (!data || typeof data.activityId !== "string" || !ACTIVITY_ID.test(data.activityId)) throw new Error("Unknown activity");
+    return { lessonSlug: checkSlug(data.lessonSlug), activityId: data.activityId };
+  })
+  .handler(({ data }) => withFriendlyErrors("lesson", async () => getReadingVersionData(data)));
 
 export const continueLesson = createServerFn({ method: "POST" })
   .validator((data: { lessonSlug: string; activityId: string; localDate: string }) => {
