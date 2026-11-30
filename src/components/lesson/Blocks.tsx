@@ -1,6 +1,7 @@
 // Explanation blocks for the lesson player: text, examples, letter grids,
 // dialogues and painted signs. Signs are real text drawn in type (not images),
 // so they are readable by screen readers and need no illustration yet.
+import { PlayButton } from "~/components/audio/PlayButton";
 import type { Block } from "~/lib/curriculum/types";
 import { RichText } from "./RichText";
 
@@ -85,12 +86,24 @@ function LetterGrid({ block }: { block: Extract<Block, { kind: "letters" }> }) {
             </span>
             {l.names ? (
               <span className="mt-1 block">
-                <span lang="es" className="display-italic block text-[1.1rem] text-terracotta">
-                  {l.names[0]}
+                <span className="flex items-center justify-between gap-2">
+                  <span lang="es" className="display-italic block text-[1.1rem] text-terracotta">
+                    {l.names[0]}
+                  </span>
+                  {l.clips?.[0] ? <PlayButton clip={l.clips[0]} label={`Listen: ${l.names[0]}`} /> : null}
                 </span>
                 {l.names.length > 1 ? (
-                  <span lang="es" className="block text-[0.8rem] text-ink-soft">
-                    also {l.names.slice(1).join(", ")}
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.8rem] text-ink-soft">
+                    <span>also</span>
+                    {l.names.slice(1).map((name, i) => (
+                      <span key={name} className="inline-flex items-center gap-1">
+                        <span lang="es">
+                          {name}
+                          {i < l.names!.length - 2 ? "," : ""}
+                        </span>
+                        {l.clips?.[i + 1] ? <PlayButton clip={l.clips[i + 1]!} label={`Listen: ${name}`} /> : null}
+                      </span>
+                    ))}
                   </span>
                 ) : null}
                 {l.say ? <span className="mt-0.5 block font-mono text-[0.72rem] tracking-[0.04em] text-ink-faint">{l.say}</span> : null}

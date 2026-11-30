@@ -1,0 +1,433 @@
+{
+  "key": "sobremesa-audio-guion",
+  "speeds": [
+    "natural",
+    "lenta"
+  ],
+  "lines": [
+    {
+      "ref": "a",
+      "text": "a",
+      "note": "The Spanish name of the letter a, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "be",
+      "text": "be",
+      "note": "The Spanish name of the letter b, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "be-grande",
+      "text": "be grande",
+      "note": "The Spanish name of the letter b, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "be-larga",
+      "text": "be larga",
+      "note": "The Spanish name of the letter b, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "ce",
+      "text": "ce",
+      "note": "The Spanish name of the letter c, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "de",
+      "text": "de",
+      "note": "The Spanish name of the letter d, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "e",
+      "text": "e",
+      "note": "The Spanish name of the letter e, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "efe",
+      "text": "efe",
+      "note": "The Spanish name of the letter f, said on its own.",
+      "activities": [
+        "U01.L02.a01",
+        "U01.L02.a08"
+      ]
+    },
+    {
+      "ref": "ge",
+      "text": "ge",
+      "note": "The Spanish name of the letter g, said on its own.",
+      "activities": [
+        "U01.L02.a01",
+        "U01.L02.a09",
+        "U01.L10.a07"
+      ]
+    },
+    {
+      "ref": "hache",
+      "text": "hache",
+      "note": "The Spanish name of the letter h, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "i",
+      "text": "i",
+      "note": "The Spanish name of the letter i, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "jota",
+      "text": "jota",
+      "note": "The Spanish name of the letter j, said on its own.",
+      "activities": [
+        "U01.L02.a01",
+        "U01.L02.a06"
+      ]
+    },
+    {
+      "ref": "ka",
+      "text": "ka",
+      "note": "The Spanish name of the letter k, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "ele",
+      "text": "ele",
+      "note": "The Spanish name of the letter l, said on its own.",
+      "activities": [
+        "U01.L02.a01",
+        "U01.L02.a07"
+      ]
+    },
+    {
+      "ref": "eme",
+      "text": "eme",
+      "note": "The Spanish name of the letter m, said on its own.",
+      "activities": [
+        "U01.L02.a01"
+      ]
+    },
+    {
+      "ref": "be-e-te-o",
+      "text": "be, e, te, o",
+      "note": "Spelling «Beto» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L02.a12"
+      ]
+    },
+    {
+      "ref": "ge-i-ele",
+      "text": "ge, i, ele",
+      "note": "Spelling «Gil» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L02.a13"
+      ]
+    },
+    {
+      "ref": "ene",
+      "text": "ene",
+      "note": "The Spanish name of the letter n, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "eñe",
+      "text": "eñe",
+      "note": "The Spanish name of the letter ñ, said on its own.",
+      "activities": [
+        "U01.L03.a01",
+        "U01.L03.a06"
+      ]
+    },
+    {
+      "ref": "o",
+      "text": "o",
+      "note": "The Spanish name of the letter o, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "pe",
+      "text": "pe",
+      "note": "The Spanish name of the letter p, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "cu",
+      "text": "cu",
+      "note": "The Spanish name of the letter q, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "erre",
+      "text": "erre",
+      "note": "The Spanish name of the letter r, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "ese",
+      "text": "ese",
+      "note": "The Spanish name of the letter s, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "te",
+      "text": "te",
+      "note": "The Spanish name of the letter t, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "u",
+      "text": "u",
+      "note": "The Spanish name of the letter u, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "uve",
+      "text": "uve",
+      "note": "The Spanish name of the letter v, said on its own.",
+      "activities": [
+        "U01.L03.a01",
+        "U01.L03.a09",
+        "U01.L10.a05"
+      ]
+    },
+    {
+      "ref": "ve-chica",
+      "text": "ve chica",
+      "note": "The Spanish name of the letter v, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "ve-corta",
+      "text": "ve corta",
+      "note": "The Spanish name of the letter v, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "uve-doble",
+      "text": "uve doble",
+      "note": "The Spanish name of the letter w, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "doble-u",
+      "text": "doble u",
+      "note": "The Spanish name of the letter w, said on its own.",
+      "activities": [
+        "U01.L03.a01",
+        "U01.L03.a08"
+      ]
+    },
+    {
+      "ref": "doble-ve",
+      "text": "doble ve",
+      "note": "The Spanish name of the letter w, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "equis",
+      "text": "equis",
+      "note": "The Spanish name of the letter x, said on its own.",
+      "activities": [
+        "U01.L03.a01",
+        "U01.L03.a07"
+      ]
+    },
+    {
+      "ref": "ye",
+      "text": "ye",
+      "note": "The Spanish name of the letter y, said on its own.",
+      "activities": [
+        "U01.L03.a01"
+      ]
+    },
+    {
+      "ref": "i-griega",
+      "text": "i griega",
+      "note": "The Spanish name of the letter y, said on its own.",
+      "activities": [
+        "U01.L03.a01",
+        "U01.L10.a06"
+      ]
+    },
+    {
+      "ref": "zeta",
+      "text": "zeta",
+      "note": "The Spanish name of the letter z, said on its own.",
+      "activities": [
+        "U01.L03.a01",
+        "U01.L03.a10"
+      ]
+    },
+    {
+      "ref": "pe-a-ce-o",
+      "text": "pe, a, ce, o",
+      "note": "Spelling «Paco» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L03.a13"
+      ]
+    },
+    {
+      "ref": "ve-chica-e-ere-o",
+      "text": "ve chica, e, ere, o",
+      "note": "Spelling «Vero» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L03.a14"
+      ]
+    },
+    {
+      "ref": "ye-a-zeta",
+      "text": "ye, a, zeta",
+      "note": "Spelling «Yaz» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L03.a15"
+      ]
+    },
+    {
+      "ref": "chocolate",
+      "text": "chocolate",
+      "activities": [
+        "U01.L05.a06"
+      ]
+    },
+    {
+      "ref": "perro",
+      "text": "perro",
+      "activities": [
+        "U01.L05.a07"
+      ]
+    },
+    {
+      "ref": "queso",
+      "text": "queso",
+      "activities": [
+        "U01.L05.a08"
+      ]
+    },
+    {
+      "ref": "llave",
+      "text": "llave",
+      "activities": [
+        "U01.L05.a09"
+      ]
+    },
+    {
+      "ref": "eme-a-eñe-a-ene-a",
+      "text": "eme, a, eñe, a, ene, a",
+      "note": "Spelling «mañana» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L08.a05"
+      ]
+    },
+    {
+      "ref": "ene-i-eñe-o",
+      "text": "ene, i, eñe, o",
+      "note": "Spelling «niño» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L08.a06"
+      ]
+    },
+    {
+      "ref": "pe-i-eñe-a",
+      "text": "pe, i, eñe, a",
+      "note": "Spelling «piña» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L08.a07"
+      ]
+    },
+    {
+      "ref": "hache-u-ge-o",
+      "text": "hache, u, ge, o",
+      "note": "Spelling «Hugo» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L09.a05"
+      ]
+    },
+    {
+      "ref": "te-o-eñe-o",
+      "text": "te, o, eñe, o",
+      "note": "Spelling «Toño» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L09.a06"
+      ]
+    },
+    {
+      "ref": "ce-a-ere-ele-o-ese",
+      "text": "ce, a, ere, ele, o, ese",
+      "note": "Spelling «Carlos» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L09.a07"
+      ]
+    },
+    {
+      "ref": "equis-i-eme-e-ene-a",
+      "text": "equis, i, eme, e, ene, a",
+      "note": "Spelling «Ximena» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L10.a02"
+      ]
+    },
+    {
+      "ref": "ere-o-ge-e-ele-i-o",
+      "text": "ere, o, ge, e, ele, i, o",
+      "note": "Spelling «Rogelio» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L10.a03"
+      ]
+    },
+    {
+      "ref": "eme-u-eñe-o-zeta",
+      "text": "eme, u, eñe, o, zeta",
+      "note": "Spelling «Muñoz» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U01.L10.a04"
+      ]
+    }
+  ]
+}

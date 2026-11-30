@@ -14,7 +14,9 @@ const probes = ids.filter((_, i) => i % 97 === 0);
 
 // Lesson content (with its answers) must stay on the server too: each unit
 // file exports a key string that would show up if it were bundled.
-const lessonProbes = ["sobremesa-lesson-content-u01", "Pregunte por el señor Ramón"];
+// The audio manifest and recording script pair files with transcripts, so
+// they stay on the server as well.
+const lessonProbes = ["sobremesa-lesson-content-u01", "Pregunte por el señor Ramón", "sobremesa-audio-manifest", "sobremesa-audio-guion"];
 
 let failed = false;
 let total = 0;

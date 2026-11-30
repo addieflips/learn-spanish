@@ -23,7 +23,9 @@ import {
   type Unit,
   type WrapupActivity,
 } from "~/lib/curriculum/types";
+import type { PublicClip } from "~/lib/audio/manifest";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
+import { clipFor } from "./audio.server";
 import { db as getDatabase } from "./db.server";
 import { recordEvidenceIn } from "./evidence.server";
 import type { LessonProgressRow, PoolClient } from "./lesson-progress.server";
@@ -38,7 +40,13 @@ interface PublicGradedBase {
   prompt: string;
   cue?: string;
   scene?: Block;
-  audioPlanned?: boolean;
+  /**
+   * The listening version is served: play this clip. The prompt is the
+   * listening prompt and the cue is left out when it would say what is heard.
+   */
+  listen?: PublicClip;
+  /** The curriculum has a listening version, but no reviewed audio yet: shown in writing. */
+  readingVersion?: boolean;
   /** Whether an independent right answer here can count toward mastery. */
   counts: boolean;
 }
@@ -94,6 +102,10 @@ export interface AnswerResult {
   countsTowardMastery: boolean;
   /** False when the answer repeated an activity already saved in this run (e.g. a retried request). */
   recorded: boolean;
+  /** For a listening answer: what the audio said, shown once it's answered. */
+  transcript?: string;
+  /** How the answer was saved: as dictation (listened) or as the written version. */
+  recordedAs: "listening" | "reading";
 }
 
 export class LessonError extends Error {}
@@ -126,17 +138,58 @@ function countsType(activityType: string): boolean {
   return !!type && type.counts && !type.spoken;
 }
 
-export function publicActivity(a: Activity): PublicActivity {
-  if (a.kind === "explain" || a.kind === "wrapup") return a;
-  const base: PublicGradedBase = {
-    id: a.id,
-    step: a.step,
+/** The reviewed clip for an activity's listening version, or null (then it is shown in writing). */
+function listeningClip(a: GradedActivity): PublicClip | null {
+  return a.listen ? clipFor(a.listen.text) : null;
+}
+
+/** The written version of an activity: what is shown without audio. */
+export interface ReadingVersion {
+  prompt: string;
+  cue?: string;
+  counts: boolean;
+}
+
+function readingVersion(a: GradedActivity): ReadingVersion {
+  return {
     prompt: a.prompt,
     ...(a.cue ? { cue: a.cue } : {}),
-    ...(a.scene ? { scene: a.scene } : {}),
-    ...(a.audioPlanned ? { audioPlanned: true } : {}),
     counts: countsType(a.activityType) && !(a.kind === "type" && a.model),
   };
+}
+
+/** Letter grids get a reviewed clip for each name, when one exists. */
+function withLetterClips(block: Block): Block {
+  if (block.kind !== "letters" || !block.letters.some((l) => l.names)) return block;
+  const letters = block.letters.map((l) => {
+    const clips = (l.names ?? []).map((name) => clipFor(name));
+    return clips.some(Boolean) ? { ...l, clips } : l;
+  });
+  return { ...block, letters };
+}
+
+export function publicActivity(a: Activity): PublicActivity {
+  if (a.kind === "explain") return { ...a, blocks: a.blocks.map(withLetterClips) };
+  if (a.kind === "wrapup") return a;
+  const clip = listeningClip(a);
+  const base: PublicGradedBase =
+    clip && a.listen
+      ? {
+          id: a.id,
+          step: a.step,
+          prompt: a.listen.prompt,
+          ...(a.cue && a.listen.keepCue ? { cue: a.cue } : {}),
+          ...(a.scene ? { scene: a.scene } : {}),
+          listen: clip,
+          counts: countsType("DI"),
+        }
+      : {
+          id: a.id,
+          step: a.step,
+          ...readingVersion(a),
+          ...(a.scene ? { scene: a.scene } : {}),
+          ...(a.listen ? { readingVersion: true } : {}),
+        };
   switch (a.kind) {
     case "choice":
       return { ...base, kind: "choice", options: a.options };
@@ -435,6 +488,10 @@ export interface AnswerInput {
   response: ActivityResponse;
   /** The learner opened the hint (or otherwise used help) before answering. */
   helpUsed: boolean;
+  /** Answered from the audio ("listen") or from the written version ("read", the default). */
+  mode?: "listen" | "read";
+  /** Played the audio again or slowly before answering (Blueprint §5.3: that's help). */
+  audioHelp?: boolean;
   responseMs?: number;
   localDate: string;
 }
@@ -452,17 +509,22 @@ export async function submitAnswerData(input: AnswerInput): Promise<AnswerResult
   }
   await limitAnswer();
 
-  // Copying a model or opening a hint is help: the answer is guided practice.
-  const helpUsed = input.helpUsed || (activity.kind === "type" && !!activity.model);
+  // Dictation only when the learner answered from audio that is really served.
+  // If the clip was withdrawn after the page loaded, the answer is saved as the
+  // written version: evidence never claims more than what happened.
+  const listened = input.mode === "listen" && !!activity.listen && listeningClip(activity as GradedActivity) !== null;
+  // Copying a model, opening a hint, or replaying / slowing the audio is help.
+  const helpUsed = input.helpUsed || (listened && !!input.audioHelp) || (activity.kind === "type" && !!activity.model);
+  const activityType = listened ? "DI" : activity.activityType;
   const recorded = await withPosition(lesson, index, input.localDate, async (p) => {
     if (p.alreadyDone) return false;
     await recordEvidenceIn(p.client, p.learnerId, {
       conceptId: activity.concept,
       direction: activity.direction,
-      activityType: activity.activityType,
+      activityType,
       result: graded.correct ? "correcto" : "incorrecto",
       helpUsed,
-      skill: activity.skill,
+      skill: listened ? "Au" : activity.skill,
       errorTag: graded.errorTag ?? undefined,
       responseMs: input.responseMs,
       lessonId: lesson.id,
@@ -478,9 +540,19 @@ export async function submitAnswerData(input: AnswerInput): Promise<AnswerResult
     expected: graded.expected,
     feedback: graded.feedback,
     explanation: activity.explanation,
-    countsTowardMastery: graded.correct && !helpUsed && countsType(activity.activityType),
+    countsTowardMastery: graded.correct && !helpUsed && countsType(activityType),
     recorded,
+    ...(listened && activity.listen ? { transcript: activity.listen.text } : {}),
+    recordedAs: listened ? "listening" : "reading",
   };
+}
+
+/** The written version of a listening activity, for a learner who can't listen right now. */
+export function getReadingVersionData(input: { lessonSlug: string; activityId: string }): ReadingVersion {
+  const { lesson } = findLesson(input.lessonSlug);
+  const { activity } = activityAt(lesson, input.activityId);
+  if (!isGraded(activity) || !activity.listen) throw new LessonError("This activity has no listening version");
+  return readingVersion(activity);
 }
 
 /** Moves past an explanation (recorded as exposure) or the wrap-up (finishes the run). */

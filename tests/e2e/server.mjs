@@ -14,7 +14,14 @@ await db.applyMigrations(path.join(root, "netlify/database/migrations"));
 const server = spawn("npx", ["vite", "dev", "--port", port, "--strictPort"], {
   cwd: root,
   stdio: "inherit",
-  env: { ...process.env, SOBREMESA_E2E: "1", NETLIFY_DB_URL: url, NETLIFY_DB_DRIVER: "server" },
+  env: {
+    ...process.env,
+    SOBREMESA_E2E: "1",
+    NETLIFY_DB_URL: url,
+    NETLIFY_DB_DRIVER: "server",
+    // Fake reviewed audio for a few Unit 1 clips; the tests serve the files.
+    SOBREMESA_AUDIO_MANIFEST: path.join(root, "tests/fixtures/audio/manifest.json"),
+  },
 });
 
 async function shutdown() {

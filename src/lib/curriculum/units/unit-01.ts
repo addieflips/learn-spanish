@@ -6,10 +6,11 @@
 // point to them): add new ids rather than renaming.
 //
 // Audio: the curriculum's listening steps (hearing letter names, dictation)
-// need recorded Mexican voices (D1: never browser speech). Until audio exists
-// they are shown in writing, marked audioPlanned, and recorded as what the
-// learner actually did (reading a name and writing the letter: TM), not as
-// dictation (DI).
+// carry a `listen` version. It is served only once a reviewed Mexican Spanish
+// clip of its text is in content/audio/manifest.json (never browser speech),
+// and is then recorded as dictation (DI). Until then, or when the learner
+// chooses to read, the step is shown in writing and recorded as what the
+// learner actually did (reading a name and writing the letter: TM).
 import { ALPHABET } from "../letters";
 import type { Activity, Block, Lesson, TypeActivity, Unit } from "../types";
 
@@ -39,7 +40,11 @@ function nameToLetter(id: string, name: string, letter: string, extra: Partial<T
     concept: "F02",
     direction: "receptiva",
     skill: "Le",
-    audioPlanned: true,
+    listen: {
+      text: name,
+      prompt: "*Escucha* the name of a letter. *Escribe* the letter.",
+      note: `The Spanish name of the letter ${letter}, said on its own.`,
+    },
     prompt: "*Escribe* the letter with this name.",
     cue: name,
     answers: [letter],
@@ -79,7 +84,11 @@ function spelledToWord(id: string, spelling: string, word: string, extra: Partia
     concept: "F02",
     direction: "receptiva",
     skill: "Le",
-    audioPlanned: true,
+    listen: {
+      text: spelling,
+      prompt: "*Escucha*: someone spells a word for you, letter by letter. *Escribe* the word.",
+      note: `Spelling «${word}» letter by letter, with a short pause between letter names.`,
+    },
     prompt: "Someone spells a name for you. *Escribe* the name.",
     cue: spelling,
     answers: [word],
@@ -303,7 +312,7 @@ const L02: Lesson = {
         { kind: "letters", letters: letters("a", "m") },
         {
           kind: "note",
-          text: "Read each name out loud with the guide underneath. Recorded Mexican voices for every name are on their way; until then, the guide shows how it sounds.",
+          text: "Read each name out loud with the guide underneath. Where a name has a speaker button, press it to hear it said in Mexican Spanish.",
         },
       ],
     },
@@ -736,7 +745,7 @@ const L05: Lesson = {
       concept: "F04",
       direction: "productiva",
       skill: "Es",
-      audioPlanned: true,
+      listen: { text: "chocolate", prompt: "*Escucha* the word. *Escribe* the two letters that are missing.", keepCue: true },
       prompt: "*Escribe* the two letters that are missing. The word is *chocolate*.",
       cue: "__ocolate",
       answers: ["ch"],
@@ -751,7 +760,7 @@ const L05: Lesson = {
       concept: "F04",
       direction: "productiva",
       skill: "Es",
-      audioPlanned: true,
+      listen: { text: "perro", prompt: "*Escucha* the word. *Escribe* the two letters that are missing.", keepCue: true },
       prompt: "*Escribe* the two letters that are missing. The word means *dog*.",
       cue: "pe__o",
       answers: ["rr"],
@@ -767,7 +776,7 @@ const L05: Lesson = {
       concept: "F04",
       direction: "productiva",
       skill: "Es",
-      audioPlanned: true,
+      listen: { text: "queso", prompt: "*Escucha* the word. *Escribe* the two letters that are missing.", keepCue: true },
       prompt: "*Escribe* the two letters that are missing. The word means *cheese*.",
       cue: "__eso",
       answers: ["qu"],
@@ -783,7 +792,7 @@ const L05: Lesson = {
       concept: "F04",
       direction: "productiva",
       skill: "Es",
-      audioPlanned: true,
+      listen: { text: "llave", prompt: "*Escucha* the word. *Escribe* the two letters that are missing.", keepCue: true },
       prompt: "*Escribe* the two letters that are missing. The word means *key*.",
       cue: "__ave",
       answers: ["ll"],

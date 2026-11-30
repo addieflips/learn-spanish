@@ -4,6 +4,7 @@
 //
 // Text fields use a small markup: *text* marks Spanish, shown in italics and
 // tagged lang="es" for screen readers.
+import type { PublicClip } from "~/lib/audio/manifest";
 import type { Direction, Skill } from "~/lib/vocabulary/types";
 import type { PathLevelId } from "./levels";
 
@@ -38,7 +39,18 @@ export type Block =
   /** Spanish examples, each with an optional English gloss. */
   | { kind: "examples"; items: { es: string; en?: string }[] }
   /** Letters with their names, as a grid. `highlight` letters are marked. */
-  | { kind: "letters"; letters: { upper: string; lower: string; names?: string[]; say?: string }[]; highlight?: string[] }
+  | {
+      kind: "letters";
+      letters: {
+        upper: string;
+        lower: string;
+        names?: string[];
+        say?: string;
+        /** Added by the server for the page: a reviewed clip of each name (same order as names), or null. */
+        clips?: (PublicClip | null)[];
+      }[];
+      highlight?: string[];
+    }
   /** A painted sign (café, street, menu, clinic list): real text drawn in type. */
   | { kind: "sign"; style: "cafe" | "street" | "menu" | "clinic"; lines: string[]; caption: string; highlight?: string }
   /** A short dialogue. */
@@ -46,6 +58,17 @@ export type Block =
 
 // ---------------------------------------------------------------------------
 // Activities
+
+export interface ListenVersion {
+  /** Exactly what the voice says, in Spanish. Changing it makes its audio stale. */
+  text: string;
+  /** The prompt for the listening version. */
+  prompt: string;
+  /** Keep showing the cue while listening (only when the cue doesn't say what is heard). */
+  keepCue?: boolean;
+  /** A note for the voice and the reviewer (how it should sound). */
+  note?: string;
+}
 
 interface ActivityBase {
   /** Permanent id: never rename (saved progress and evidence point to it). */
@@ -68,10 +91,14 @@ interface Graded extends ActivityBase {
   /** Shown after answering: why the answer is what it is. */
   explanation: string;
   /**
-   * The activity is a listening activity in the curriculum (e.g. dictation),
-   * shown in writing until recorded audio exists (D1: never browser speech).
+   * The curriculum's listening version of this activity (e.g. dictation).
+   * It is served only when a reviewed clip of `text` exists in the audio
+   * manifest (content/audio/manifest.json); it is then recorded as dictation
+   * (DI, skill Au). Otherwise, or when the learner chooses to read instead,
+   * the activity is shown and recorded as its written version above.
+   * Never browser speech (Tarjeta 02 §9).
    */
-  audioPlanned?: boolean;
+  listen?: ListenVersion;
 }
 
 export interface ExplainActivity extends ActivityBase {
