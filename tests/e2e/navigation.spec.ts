@@ -138,10 +138,22 @@ test("lessons are full screen, with no header or tabs", async ({ page }) => {
 test("the bottom bar never covers the end of the page (phone)", async ({ page }) => {
   test.skip(!isPhone(page), "phone only");
   await page.goto("/vocabulario");
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  const footer = (await page.locator("footer").boundingBox())!;
-  const bar = (await mainNav(page).boundingBox())!;
-  expect(footer.y + footer.height).toBeLessThanOrEqual(bar.y + 1);
+  await hydrated(page);
+  // Jump (no smooth scrolling) to the very end, then measure in the same frame.
+  const gap = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, root.scrollHeight);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const footer = document.querySelector("footer")!.getBoundingClientRect();
+    // The header copy of the tabs is hidden on phones; measure the bottom bar.
+    const bar = [...document.querySelectorAll('nav[aria-label="Main"]')]
+      .find((el) => getComputedStyle(el).position === "fixed")!
+      .getBoundingClientRect();
+    return Math.round(bar.top - footer.bottom);
+  });
+  expect(gap).toBeGreaterThanOrEqual(-1);
 });
 
 test("the tabs work from the keyboard (desktop)", async ({ page }) => {
