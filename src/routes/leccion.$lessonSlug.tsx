@@ -638,7 +638,7 @@ function ChoiceInput({
   );
 }
 
-const SPECIAL = ["ñ", "á", "é", "í", "ó", "ú", "ü"];
+const SPECIAL = ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"];
 
 /** Buttons that type Spanish letters a keyboard may not have. A keyboard, not a hint. */
 function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputElement | null>; disabled: boolean }) {

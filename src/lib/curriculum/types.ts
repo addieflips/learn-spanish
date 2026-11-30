@@ -126,6 +126,13 @@ export interface TypeActivity extends Graded {
   answers: string[];
   /** Capitals matter (capital-letter lessons). Otherwise case is ignored. */
   caseSensitive?: boolean;
+  /** Final . and ! are part of the answer (punctuation lessons). Otherwise they're ignored. */
+  keepPunctuation?: boolean;
+  /**
+   * For answers with the learner's own words (their name): a regular
+   * expression the tidied answer must match. answers[0] is then an example.
+   */
+  pattern?: string;
   /** A model shown to copy: the answer then counts as guided practice. */
   model?: string;
   /** An optional hint; using it records the answer as answered with help. */

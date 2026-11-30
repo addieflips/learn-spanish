@@ -375,6 +375,7 @@ export const UNIT_03: Unit = {
   id: "U03",
   slug: "u03",
   number: 3,
+  level: "pre-a1",
   course: "PA.1 · Letras y sonidos",
   title: "Pronunciación y reconocimiento auditivo",
   english: "Pronunciation and listening",

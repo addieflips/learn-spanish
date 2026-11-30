@@ -18,113 +18,11 @@
 // (vowels, c/qu, g/gu, r/rr, ñ, d, g). Where it isn't (b/v, s/c/z, y/ll, j/g,
 // h), only words already shown in the lesson are asked, and the evidence goes
 // to that word's card, not to a spelling rule (U02-o3).
-import type { ChoiceActivity, Lesson, TypeActivity, Unit } from "../types";
+import { check, fromGuide, meaning, soundIn } from "../build";
+import type { Lesson, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_02_CONTENT_KEY = "sobremesa-lesson-content-u02";
-
-/**
- * Reading version of a dictation: the learner sees the pronunciation guide
- * and writes the Spanish spelling (TS, productive). `frame` shows part of the
- * spelling when only one sound is the objective.
- */
-function fromGuide(
-  id: string,
-  say: string,
-  word: string,
-  concept: string,
-  explanation: string,
-  extra: Partial<TypeActivity> = {},
-): TypeActivity {
-  return {
-    id,
-    kind: "type",
-    step: 5,
-    activityType: "TS",
-    concept,
-    direction: "productiva",
-    skill: "Es",
-    audioPlanned: true,
-    prompt: "This word is said like this. *Escribe* it in Spanish.",
-    cue: say,
-    cueKind: "say",
-    answers: [word],
-    placeholder: "the word",
-    explanation,
-    ...extra,
-  };
-}
-
-/** Read a written word and write the sound a letter makes in it (TM, receptive). */
-function soundIn(
-  id: string,
-  word: string,
-  letters: string,
-  answers: string[],
-  concept: string,
-  explanation: string,
-  extra: Partial<TypeActivity> = {},
-): TypeActivity {
-  return {
-    id,
-    kind: "type",
-    step: 5,
-    activityType: "TM",
-    concept,
-    direction: "receptiva",
-    skill: "Le",
-    prompt: `How does *${letters}* sound in this word? *Escribe* the sound the way the guide writes it.`,
-    cue: word,
-    answers,
-    placeholder: "the sound",
-    explanation,
-    ...extra,
-  };
-}
-
-/** Write what a word means, in English (TM, receptive) — evidence for the word's card. */
-function meaning(id: string, word: string, card: string, answers: string[], explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return {
-    id,
-    kind: "type",
-    step: 5,
-    activityType: "TM",
-    concept: card,
-    direction: "receptiva",
-    skill: "Le",
-    prompt: "*Escribe* what this word means, in English.",
-    cue: word,
-    answers,
-    placeholder: "in English",
-    explanation,
-    ...extra,
-  };
-}
-
-function check(
-  id: string,
-  concept: string,
-  prompt: string,
-  options: string[],
-  answer: number,
-  explanation: string,
-  extra: Partial<ChoiceActivity> = {},
-): ChoiceActivity {
-  return {
-    id,
-    kind: "choice",
-    step: 2,
-    activityType: "CC",
-    concept,
-    direction: "receptiva",
-    skill: "Le",
-    prompt,
-    options,
-    answer,
-    explanation,
-    ...extra,
-  };
-}
 
 // Vocabulary cards (src/lib/vocabulary): evidence for a word goes to its card.
 const CARD = {
@@ -1265,6 +1163,7 @@ export const UNIT_02: Unit = {
   id: "U02",
   slug: "u02",
   number: 2,
+  level: "pre-a1",
   course: "PA.1 · Letras y sonidos",
   title: "Vocales y sonidos de las consonantes",
   english: "Vowels and the sounds of the consonants",
