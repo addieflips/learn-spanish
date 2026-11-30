@@ -439,11 +439,11 @@ function NothingDue({ deck, counts }: { deck: StudyDeck; counts: DeckSummary }) 
         one is on its way.
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-4">
-        <Link to="/" className="rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5">
+        <Link to="/vocabulario" className="rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5">
           Pick another deck
         </Link>
         <Link
-          to="/progreso"
+          to="/yo/progreso"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
           See your progress
@@ -518,13 +518,13 @@ function SessionSummary({
           </button>
         ) : null}
         <Link
-          to="/"
+          to="/vocabulario"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
           Another deck
         </Link>
         <Link
-          to="/progreso"
+          to="/yo/progreso"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
           Progress
@@ -568,7 +568,7 @@ function DeckNotFound() {
         <h1 className="display mt-4 text-[2.8rem]">No deck by that name</h1>
         <p className="mt-4 text-ink-soft">The link may be out of date. Every deck is listed on the home page.</p>
         <Link
-          to="/"
+          to="/vocabulario"
           className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
         >
           Back to the decks

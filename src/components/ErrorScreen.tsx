@@ -40,7 +40,7 @@ export function ErrorScreen({ error, reset, area }: ErrorComponentProps & { area
           to="/"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
-          Back to the decks
+          Back to Inicio
         </Link>
       </div>
       {ref ? <p className="mt-8 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">Reference {ref}</p> : null}
@@ -54,12 +54,12 @@ export function NotFoundScreen() {
     <section className="mx-auto max-w-xl px-5 py-24 text-center sm:px-8">
       <p className="eyebrow text-terracotta">Página no encontrada</p>
       <h1 className="display mt-4 text-[2.6rem] leading-[1]">Nothing at this address</h1>
-      <p className="mx-auto mt-4 max-w-md text-ink-soft">The link may be out of date. Every deck is on the home page.</p>
+      <p className="mx-auto mt-4 max-w-md text-ink-soft">The link may be out of date. Your next step is always on Inicio, and every deck is in Vocabulario.</p>
       <Link
         to="/"
         className="mt-9 inline-block rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
       >
-        Back to the decks
+        Go to Inicio
       </Link>
     </section>
   );

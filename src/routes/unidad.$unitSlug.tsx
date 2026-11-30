@@ -2,6 +2,7 @@
 // Lessons are never locked (M2): every lesson can be opened.
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ErrorScreen } from "~/components/ErrorScreen";
+import { ExploreNav } from "~/components/SectionNav";
 import { getUnitOverview } from "~/server/functions";
 import type { LessonListItem } from "~/server/lessons.server";
 
@@ -33,6 +34,8 @@ function UnitPage() {
   const finished = lessons.filter((l) => l.status === "terminada").length;
 
   return (
+    <>
+    <ExploreNav />
     <main className="mx-auto w-full max-w-3xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
       <p className="eyebrow text-terracotta">
         {unit.course} · Unidad {unit.number}
@@ -119,6 +122,7 @@ function UnitPage() {
         </p>
       </section>
     </main>
+    </>
   );
 }
 

@@ -523,3 +523,49 @@ Branch `claude/item-2-definiciones`. Details are in the vocabulary standard
     another example.
 - **Report:** 0 errors and 175 warnings (was 267).
 
+
+---
+
+## Three-tab navigation: Explore, Journal, Me (November 30, 2026)
+
+Branch `claude/project-thread-bu8yl8`. Builds decision PD4 as laid out in the
+Foundation blueprint §9 (screens) and §9.5 (navigation rules).
+
+- **Tabs:** Explore · Journal · Me (labels in English, as decided). On phones
+  they are a bar along the bottom (targets ≥ 44 px, safe-area aware); from
+  640 px up they sit in the header. Both are one `nav` named "Main" with
+  `aria-current` on the current tab. The lesson player hides the header and
+  tabs (full screen, Leave saves). Tab rules live in `src/lib/navigation.ts`.
+- **Explore**
+  - *Inicio* (`/`): one recommended next step (the next lesson; when every
+    built lesson is finished, a short round in the deck with the most words
+    due) and a quiet "Where you are" line. No deck grid or stats.
+  - *Tu camino* (`/camino`): the seven levels with their Blueprint §3.1
+    promises; Unit 1 under Foundations with progress and "Recommended next";
+    levels without lessons say "In preparation" with no link.
+  - *Vocabulario* (`/vocabulario`): the deck bank, search, stats and "how the
+    scheduling works", moved unchanged from the old home page. Every deck
+    still opens directly at `/estudiar/$deckSlug`.
+- **Journal** (`/journal`): an honest empty state that lists what is coming
+  (Blueprint §10.3). No entries, no text box, nothing that pretends to save.
+- **Me**
+  - *Progreso* (`/yo/progreso`): the existing progress page, unchanged.
+    `/progreso` redirects (301), `/yo` redirects to Progreso.
+  - *Ajustes* (`/yo/ajustes`): the account (sign in, sign out, the "progress
+    not connected" warning with Try again). The header account menu is gone
+    (§9.5 rule 1); the account still links on every page, and Me shows a dot
+    if linking failed. Preferences are not shown until the features they
+    control exist.
+- **No data changes:** no migration; saved progress, card ids and lesson ids
+  are untouched. The Unit type gained a `level` field (code only).
+- **Tests:** unit tests for the tab rules and a database test for Tu camino;
+  a new browser suite (`tests/e2e/navigation.spec.ts`) on a phone and a
+  desktop; existing browser tests updated to the new addresses.
+- **Still open (other areas):**
+  - study days count deck answers only, not lesson answers, so Inicio does
+    not show a study-days line yet;
+  - Progreso still shows deck practice only. Lesson evidence, can-do
+    statements and per-skill levels belong to the progress-tracking work;
+  - Ajustes preferences, data export and account deletion arrive with their
+    features;
+  - the journal itself is Phase 3 (Blueprint §14 item 25).

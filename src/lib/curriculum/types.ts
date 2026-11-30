@@ -6,6 +6,7 @@
 // tagged lang="es" for screen readers.
 import type { PublicClip } from "~/lib/audio/manifest";
 import type { Direction, Skill } from "~/lib/vocabulary/types";
+import type { PathLevelId } from "./levels";
 
 export type ConceptKind = "lexico" | "gramatica" | "sonido" | "pragmatica";
 
@@ -187,6 +188,8 @@ export interface Unit {
   id: string;
   slug: string;
   number: number;
+  /** The level this unit belongs to on Tu camino. */
+  level: PathLevelId;
   course: string;
   title: string;
   english: string;

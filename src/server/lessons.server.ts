@@ -284,10 +284,56 @@ export interface NextLesson {
   unitSlug: string;
   unitNumber: number;
   unitTitle: string;
+  unitLevel: Unit["level"];
+  unitCourse: string;
   lesson: LessonListItem;
   lessonNumber: number;
   lessonsInUnit: number;
   lessonsFinished: number;
+}
+
+export interface PathUnit {
+  slug: string;
+  number: number;
+  level: Unit["level"];
+  course: string;
+  title: string;
+  english: string;
+  purpose: string;
+  lessonsTotal: number;
+  lessonsFinished: number;
+  /** True when any lesson has been started or finished. */
+  started: boolean;
+}
+
+export interface PathOverview {
+  units: PathUnit[];
+  /** The unit holding the one recommended next lesson, or null when every built lesson is finished. */
+  nextUnitSlug: string | null;
+}
+
+/** Tu camino: every built unit with the learner's progress (Foundation blueprint §9.2). */
+export async function getPathData(learnerId: string | null): Promise<PathOverview> {
+  const rows = await progressRows(learnerId);
+  let nextUnitSlug: string | null = null;
+  const units = UNITS.map((unit) => {
+    const lessons = unit.lessons.map((l) => listItem(l, rows.get(l.id)));
+    if (!nextUnitSlug && recommended(lessons)) nextUnitSlug = unit.slug;
+    const finished = lessons.filter((l) => l.status === "terminada").length;
+    return {
+      slug: unit.slug,
+      number: unit.number,
+      level: unit.level,
+      course: unit.course,
+      title: unit.title,
+      english: unit.english,
+      purpose: unit.purpose,
+      lessonsTotal: lessons.length,
+      lessonsFinished: finished,
+      started: lessons.some((l) => l.status !== "nueva"),
+    };
+  });
+  return { units, nextUnitSlug };
 }
 
 /** The one next lesson for the home page; null when every built lesson is finished. */
@@ -302,6 +348,8 @@ export async function getNextLessonData(learnerId: string | null): Promise<NextL
       unitSlug: unit.slug,
       unitNumber: unit.number,
       unitTitle: unit.title,
+      unitLevel: unit.level,
+      unitCourse: unit.course,
       lesson: lessons[index],
       lessonNumber: index + 1,
       lessonsInUnit: lessons.length,

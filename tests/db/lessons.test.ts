@@ -81,6 +81,20 @@ describe("reading lessons", () => {
     const next = await lessons.getNextLessonData(null);
     expect(next).toMatchObject({ unitNumber: 1, lessonNumber: 1, lessonsFinished: 0, lesson: { slug: "u01-l01", status: "nueva" } });
   });
+
+  test("Tu camino lists Unit 1 under Foundations, not started, as the recommended unit", async () => {
+    const path = await lessons.getPathData(null);
+    expect(path.nextUnitSlug).toBe("u01");
+    expect(path.units[0]).toMatchObject({
+      slug: "u01",
+      level: "pre-a1",
+      lessonsTotal: UNIT_01.lessons.length,
+      lessonsFinished: 0,
+      started: false,
+    });
+    // Reading creates nothing.
+    expect(cookieJar.size).toBe(0);
+  });
 });
 
 describe("answering", () => {
@@ -203,6 +217,9 @@ describe("pause and resume", () => {
 
     const next = await lessons.getNextLessonData(learner());
     expect(next).toMatchObject({ lessonNumber: 2, lessonsFinished: 1, lesson: { slug: "u01-l02" } });
+    const path = await lessons.getPathData(learner());
+    expect(path.units[0]).toMatchObject({ lessonsFinished: 1, started: true });
+    expect(path.nextUnitSlug).toBe("u01");
     const unit = await lessons.getUnitOverviewData("u01");
     expect(unit!.lessons[0]).toMatchObject({ status: "terminada", done: L01.activities.length });
     expect(unit!.nextSlug).toBe("u01-l02");
