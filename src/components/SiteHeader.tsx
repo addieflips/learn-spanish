@@ -20,6 +20,8 @@ const NAV = [
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // The lesson player is full screen with its own bar (Leave saves).
+  if (pathname.startsWith("/leccion")) return null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/85 text-ink backdrop-blur">

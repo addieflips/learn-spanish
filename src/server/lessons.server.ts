@@ -1,0 +1,472 @@
+// The lesson engine on the server (Tarjeta 02 S6; Blueprint §4.7, §5).
+//
+// - Pages receive lessons without answers (PublicLesson); answers are graded
+//   here, never in the browser.
+// - Each answered activity, in one transaction: stores exactly one evidence
+//   event (through recordEvidenceIn), moves the saved position forward, and
+//   counts the study day for the racha. Leaving after any activity loses
+//   nothing; opening the lesson again resumes at the next activity.
+// - Whether an answer counts toward mastery is decided only by the mastery
+//   rules (mastery.ts): multiple choice, word banks, copying and anything
+//   answered with a hint never count.
+import { LESSONS_BY_SLUG, UNITS, UNITS_BY_SLUG } from "~/lib/curriculum";
+import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/grade";
+import {
+  isGraded,
+  type Activity,
+  type Block,
+  type ExplainActivity,
+  type FormActivity,
+  type GradedActivity,
+  type Lesson,
+  type LessonStep,
+  type Unit,
+  type WrapupActivity,
+} from "~/lib/curriculum/types";
+import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
+import { db as getDatabase } from "./db.server";
+import { recordEvidenceIn } from "./evidence.server";
+import type { LessonProgressRow, PoolClient } from "./lesson-progress.server";
+import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
+
+// ---------------------------------------------------------------------------
+// What the page receives
+
+interface PublicGradedBase {
+  id: string;
+  step: LessonStep;
+  prompt: string;
+  cue?: string;
+  scene?: Block;
+  audioPlanned?: boolean;
+  /** Whether an independent right answer here can count toward mastery. */
+  counts: boolean;
+}
+
+export type PublicActivity =
+  | ExplainActivity
+  | WrapupActivity
+  | (PublicGradedBase & { kind: "choice"; options: string[] })
+  | (PublicGradedBase & { kind: "type"; model?: string; hint?: string; placeholder?: string; caseSensitive: boolean })
+  | (PublicGradedBase & { kind: "order"; items: string[] })
+  | (PublicGradedBase & { kind: "spell"; target?: string })
+  | (PublicGradedBase & { kind: "form"; fields: FormActivity["fields"] });
+
+export type LessonStatus = "nueva" | "en-curso" | "terminada";
+
+export interface LessonListItem {
+  slug: string;
+  id: string;
+  title: string;
+  minutes: string;
+  objective: string;
+  status: LessonStatus;
+  /** Activities done in the current run, of the total. */
+  done: number;
+  total: number;
+}
+
+export interface LessonSession {
+  unit: { slug: string; number: number; title: string };
+  lesson: { id: string; slug: string; title: string; minutes: string; objective: string; profile: string };
+  activities: PublicActivity[];
+  /** Index of the activity to show (the saved position). */
+  position: number;
+  status: LessonStatus;
+  /** Answers already given in this run (for the wrap-up after resuming). */
+  runResults: { activityId: string; correct: boolean }[];
+  /** Earlier lessons not finished yet: a gentle note, never a lock (M2). */
+  unfinishedEarlier: { slug: string; title: string }[];
+  /**
+   * For spaced checks: the learner's local day of their last answer in the
+   * lesson before. The page compares it with today and suggests waiting.
+   */
+  spacedAfterDay: string | null;
+  next: { slug: string; title: string } | null;
+}
+
+export interface AnswerResult {
+  correct: boolean;
+  expected: string;
+  feedback: string | null;
+  explanation: string;
+  /** This answer can count toward mastery (counting type, no help, correct). */
+  countsTowardMastery: boolean;
+  /** False when the answer repeated an activity already saved in this run (e.g. a retried request). */
+  recorded: boolean;
+}
+
+export class LessonError extends Error {}
+
+// ---------------------------------------------------------------------------
+// Helpers
+
+function findLesson(slug: string): { lesson: Lesson; unit: Unit; index: number } {
+  const found = LESSONS_BY_SLUG.get(slug);
+  if (!found) throw new LessonError(`Unknown lesson: ${slug}`);
+  return found;
+}
+
+/** A stable shuffle (same order on every load), never the answer order. */
+function shuffled(items: string[], seed: string): string[] {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+    const j = h % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  if (out.every((item, i) => item === items[i]) && out.length > 1) out.push(out.shift()!);
+  return out;
+}
+
+function countsType(activityType: string): boolean {
+  const type = ACTIVITY_TYPES[activityType];
+  return !!type && type.counts && !type.spoken;
+}
+
+export function publicActivity(a: Activity): PublicActivity {
+  if (a.kind === "explain" || a.kind === "wrapup") return a;
+  const base: PublicGradedBase = {
+    id: a.id,
+    step: a.step,
+    prompt: a.prompt,
+    ...(a.cue ? { cue: a.cue } : {}),
+    ...(a.scene ? { scene: a.scene } : {}),
+    ...(a.audioPlanned ? { audioPlanned: true } : {}),
+    counts: countsType(a.activityType) && !(a.kind === "type" && a.model),
+  };
+  switch (a.kind) {
+    case "choice":
+      return { ...base, kind: "choice", options: a.options };
+    case "type":
+      return {
+        ...base,
+        kind: "type",
+        caseSensitive: !!a.caseSensitive,
+        ...(a.model ? { model: a.model } : {}),
+        ...(a.hint ? { hint: a.hint } : {}),
+        ...(a.placeholder ? { placeholder: a.placeholder } : {}),
+      };
+    case "order":
+      return { ...base, kind: "order", items: shuffled(a.items, a.id) };
+    case "spell":
+      return { ...base, kind: "spell", ...(a.target ? { target: a.target } : {}) };
+    case "form":
+      return { ...base, kind: "form", fields: a.fields };
+  }
+}
+
+/** Position from a saved row: the index of the next activity, or null when the run is finished. */
+function savedIndex(lesson: Lesson, row: LessonProgressRow | undefined): number | null {
+  if (!row) return 0;
+  if (row.current_activity === null) return null;
+  const i = lesson.activities.findIndex((a) => a.id === row.current_activity);
+  // The lesson changed and that activity is gone: start the run again.
+  return i >= 0 ? i : 0;
+}
+
+function statusOf(row: LessonProgressRow | undefined): LessonStatus {
+  if (!row) return "nueva";
+  return row.status === "terminada" ? "terminada" : "en-curso";
+}
+
+async function progressRows(learnerId: string | null): Promise<Map<string, LessonProgressRow>> {
+  if (!learnerId) return new Map();
+  const rows = await getDatabase().sql<LessonProgressRow>`
+    SELECT * FROM lesson_progress WHERE learner_id = ${learnerId}`;
+  return new Map(rows.map((r) => [r.lesson_id, r]));
+}
+
+function listItem(lesson: Lesson, row: LessonProgressRow | undefined): LessonListItem {
+  const index = savedIndex(lesson, row);
+  return {
+    slug: lesson.slug,
+    id: lesson.id,
+    title: lesson.title,
+    minutes: lesson.minutes,
+    objective: lesson.objective,
+    status: statusOf(row),
+    done: index === null ? lesson.activities.length : index,
+    total: lesson.activities.length,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Reading
+
+export interface UnitOverview {
+  unit: { slug: string; number: number; course: string; title: string; english: string; purpose: string };
+  lessons: LessonListItem[];
+  /** The one recommended next lesson (Blueprint §4.4), or null when all are finished. */
+  nextSlug: string | null;
+}
+
+/** The recommended lesson: the first unfinished one, in order. */
+function recommended(lessons: LessonListItem[]): string | null {
+  return lessons.find((l) => l.status !== "terminada")?.slug ?? null;
+}
+
+export async function getUnitOverviewData(unitSlug: string): Promise<UnitOverview | null> {
+  const unit = UNITS_BY_SLUG.get(unitSlug);
+  if (!unit) return null;
+  const rows = await progressRows(readLearnerId());
+  const lessons = unit.lessons.map((l) => listItem(l, rows.get(l.id)));
+  return {
+    unit: {
+      slug: unit.slug,
+      number: unit.number,
+      course: unit.course,
+      title: unit.title,
+      english: unit.english,
+      purpose: unit.purpose,
+    },
+    lessons,
+    nextSlug: recommended(lessons),
+  };
+}
+
+export interface NextLesson {
+  unitSlug: string;
+  unitNumber: number;
+  unitTitle: string;
+  lesson: LessonListItem;
+  lessonNumber: number;
+  lessonsInUnit: number;
+  lessonsFinished: number;
+}
+
+/** The one next lesson for the home page; null when every built lesson is finished. */
+export async function getNextLessonData(learnerId: string | null): Promise<NextLesson | null> {
+  const rows = await progressRows(learnerId);
+  for (const unit of UNITS) {
+    const lessons = unit.lessons.map((l) => listItem(l, rows.get(l.id)));
+    const slug = recommended(lessons);
+    if (!slug) continue;
+    const index = lessons.findIndex((l) => l.slug === slug);
+    return {
+      unitSlug: unit.slug,
+      unitNumber: unit.number,
+      unitTitle: unit.title,
+      lesson: lessons[index],
+      lessonNumber: index + 1,
+      lessonsInUnit: lessons.length,
+      lessonsFinished: lessons.filter((l) => l.status === "terminada").length,
+    };
+  }
+  return null;
+}
+
+export async function getLessonSessionData(slug: string): Promise<LessonSession | null> {
+  const found = LESSONS_BY_SLUG.get(slug);
+  if (!found) return null;
+  const { lesson, unit, index } = found;
+  const learnerId = readLearnerId();
+  const rows = await progressRows(learnerId);
+  const row = rows.get(lesson.id);
+  const position = savedIndex(lesson, row);
+
+  let runResults: LessonSession["runResults"] = [];
+  if (learnerId && row && position !== null && position > 0) {
+    // One result per activity: the first answer recorded in this run.
+    const events = await getDatabase().sql<{ activity_id: string; correct: boolean }>`
+      SELECT DISTINCT ON (activity_id) activity_id, (result = 'correcto') AS correct
+        FROM evidence_events
+       WHERE learner_id = ${learnerId} AND lesson_id = ${lesson.id}
+         AND created_at >= ${row.run_started_at} AND result <> 'visto'
+       ORDER BY activity_id, created_at`;
+    runResults = events.map((e) => ({ activityId: e.activity_id, correct: e.correct }));
+  }
+
+  const earlier = unit.lessons.slice(0, index);
+  const required = new Set(lesson.after ?? []);
+  const unfinishedEarlier = earlier
+    .filter((l) => required.has(l.id) && rows.get(l.id)?.status !== "terminada")
+    .map((l) => ({ slug: l.slug, title: l.title }));
+
+  let spacedAfterDay: string | null = null;
+  if (lesson.spacedDays && learnerId && index > 0) {
+    const previous = unit.lessons[index - 1];
+    const [last] = await getDatabase().sql<{ day: string | null }>`
+      SELECT to_char(max(local_day), 'YYYY-MM-DD') AS day FROM evidence_events
+       WHERE learner_id = ${learnerId} AND lesson_id = ${previous.id}`;
+    spacedAfterDay = last?.day ?? null;
+  }
+
+  const nextLesson = unit.lessons[index + 1];
+  return {
+    unit: { slug: unit.slug, number: unit.number, title: unit.title },
+    lesson: {
+      id: lesson.id,
+      slug: lesson.slug,
+      title: lesson.title,
+      minutes: lesson.minutes,
+      objective: lesson.objective,
+      profile: lesson.profile,
+    },
+    activities: lesson.activities.map(publicActivity),
+    // A finished run opens on its wrap-up; "do it again" starts a new run.
+    position: position ?? lesson.activities.length - 1,
+    status: statusOf(row),
+    runResults,
+    unfinishedEarlier,
+    spacedAfterDay,
+    next: nextLesson ? { slug: nextLesson.slug, title: nextLesson.title } : null,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Writing
+
+interface Position {
+  client: PoolClient;
+  learnerId: string;
+  lesson: Lesson;
+  index: number;
+  /** True when this activity was already done in the current run. */
+  alreadyDone: boolean;
+}
+
+/** Opens a transaction, locks the learner's row for this lesson, and works out whether the activity is new. */
+async function withPosition<T>(lesson: Lesson, activityIndex: number, localDate: string, work: (p: Position) => Promise<T>): Promise<T> {
+  const learnerId = ensureLearnerId();
+  const client = await getDatabase().pool.connect();
+  try {
+    await client.query("BEGIN");
+    await markStudyDay(client, learnerId, localDate);
+    const current = await client.query<LessonProgressRow>(
+      `SELECT * FROM lesson_progress WHERE learner_id = $1 AND lesson_id = $2 FOR UPDATE`,
+      [learnerId, lesson.id],
+    );
+    const saved = savedIndex(lesson, current.rows[0]);
+    // Behind the saved position (a retried request, or an older tab): grade it,
+    // but don't record it twice or move the position back.
+    const alreadyDone = saved === null || activityIndex < saved;
+    const result = await work({ client, learnerId, lesson, index: activityIndex, alreadyDone });
+    if (!alreadyDone) await saveAfter(client, learnerId, lesson, activityIndex);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+/** Saves the position after finishing activity `index`; finishing the last one completes the run. */
+async function saveAfter(client: PoolClient, learnerId: string, lesson: Lesson, index: number) {
+  const next = lesson.activities[index + 1]?.id ?? null;
+  const finished = next === null;
+  await client.query(
+    `INSERT INTO lesson_progress
+       (learner_id, lesson_id, status, current_activity, content_version, completed_at, times_completed)
+     VALUES ($1, $2, CASE WHEN $5 THEN 'terminada' ELSE 'en-curso' END, $3, $4,
+             CASE WHEN $5 THEN now() END, CASE WHEN $5 THEN 1 ELSE 0 END)
+     ON CONFLICT (learner_id, lesson_id) DO UPDATE SET
+       current_activity = EXCLUDED.current_activity,
+       content_version = EXCLUDED.content_version,
+       status = CASE WHEN $5 THEN 'terminada' ELSE lesson_progress.status END,
+       completed_at = CASE WHEN $5 THEN COALESCE(lesson_progress.completed_at, now()) ELSE lesson_progress.completed_at END,
+       times_completed = lesson_progress.times_completed + CASE WHEN $5 THEN 1 ELSE 0 END,
+       updated_at = now()`,
+    [learnerId, lesson.id, next, lesson.version, finished],
+  );
+}
+
+function activityAt(lesson: Lesson, activityId: string): { activity: Activity; index: number } {
+  const index = lesson.activities.findIndex((a) => a.id === activityId);
+  if (index < 0) throw new LessonError(`Unknown activity: ${activityId}`);
+  return { activity: lesson.activities[index], index };
+}
+
+export interface AnswerInput {
+  lessonSlug: string;
+  activityId: string;
+  response: ActivityResponse;
+  /** The learner opened the hint (or otherwise used help) before answering. */
+  helpUsed: boolean;
+  responseMs?: number;
+  localDate: string;
+}
+
+export async function submitAnswerData(input: AnswerInput): Promise<AnswerResult> {
+  const { lesson } = findLesson(input.lessonSlug);
+  const { activity, index } = activityAt(lesson, input.activityId);
+  if (!isGraded(activity)) throw new LessonError("This activity has no answer");
+  let graded;
+  try {
+    graded = grade(activity as GradedActivity, input.response);
+  } catch (error) {
+    if (error instanceof ResponseError) throw new LessonError(error.message);
+    throw error;
+  }
+  await limitAnswer();
+
+  // Copying a model or opening a hint is help: the answer is guided practice.
+  const helpUsed = input.helpUsed || (activity.kind === "type" && !!activity.model);
+  const recorded = await withPosition(lesson, index, input.localDate, async (p) => {
+    if (p.alreadyDone) return false;
+    await recordEvidenceIn(p.client, p.learnerId, {
+      conceptId: activity.concept,
+      direction: activity.direction,
+      activityType: activity.activityType,
+      result: graded.correct ? "correcto" : "incorrecto",
+      helpUsed,
+      skill: activity.skill,
+      errorTag: graded.errorTag ?? undefined,
+      responseMs: input.responseMs,
+      lessonId: lesson.id,
+      activityId: activity.id,
+      contentVersion: lesson.version,
+      localDay: input.localDate,
+    });
+    return true;
+  });
+
+  return {
+    correct: graded.correct,
+    expected: graded.expected,
+    feedback: graded.feedback,
+    explanation: activity.explanation,
+    countsTowardMastery: graded.correct && !helpUsed && countsType(activity.activityType),
+    recorded,
+  };
+}
+
+/** Moves past an explanation (recorded as exposure) or the wrap-up (finishes the run). */
+export async function continueLessonData(input: { lessonSlug: string; activityId: string; localDate: string }): Promise<{ finished: boolean }> {
+  const { lesson } = findLesson(input.lessonSlug);
+  const { activity, index } = activityAt(lesson, input.activityId);
+  if (isGraded(activity)) throw new LessonError("This activity needs an answer");
+  await withPosition(lesson, index, input.localDate, async (p) => {
+    if (p.alreadyDone || activity.kind !== "explain") return;
+    for (const concept of activity.concepts) {
+      await recordEvidenceIn(p.client, p.learnerId, {
+        conceptId: concept,
+        direction: "receptiva",
+        activityType: "EX",
+        result: "visto",
+        lessonId: lesson.id,
+        activityId: activity.id,
+        contentVersion: lesson.version,
+        localDay: input.localDate,
+      });
+    }
+  });
+  return { finished: index === lesson.activities.length - 1 };
+}
+
+/** Starts a finished (or unfinished) lesson again from the first activity. Finishing is kept. */
+export async function restartLessonData(input: { lessonSlug: string }): Promise<{ ok: true }> {
+  const { lesson } = findLesson(input.lessonSlug);
+  const learnerId = readLearnerId();
+  if (!learnerId) return { ok: true };
+  await getDatabase().sql`
+    UPDATE lesson_progress
+       SET current_activity = ${lesson.activities[0].id}, content_version = ${lesson.version},
+           run_started_at = now(), updated_at = now()
+     WHERE learner_id = ${learnerId} AND lesson_id = ${lesson.id}`;
+  return { ok: true };
+}

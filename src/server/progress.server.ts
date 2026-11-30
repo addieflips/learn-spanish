@@ -19,6 +19,7 @@ import {
 } from "./catalog.server";
 import { db as getDatabase } from "./db.server";
 import { clearEvidence, mergeEvidence } from "./evidence.server";
+import { clearLessonProgress, mergeLessonProgress } from "./lesson-progress.server";
 import { LIMITS, clientIp, hit } from "./rate-limit.server";
 import {
   MAX_BOX,
@@ -36,7 +37,7 @@ const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 // ---------------------------------------------------------------------------
 // Learner identity: an anonymous id kept in a cookie, one per browser.
 
-function readLearnerId(): string | null {
+export function readLearnerId(): string | null {
   const id = getCookie(LEARNER_COOKIE);
   return id && /^[a-zA-Z0-9-]{8,64}$/.test(id) ? id : null;
 }
@@ -51,12 +52,47 @@ function writeLearnerCookie(id: string) {
   });
 }
 
-function ensureLearnerId(): string {
+export function ensureLearnerId(): string {
   const existing = readLearnerId();
   const id = existing ?? crypto.randomUUID();
   // Refresh on every write so the cookie never quietly expires on a regular.
   writeLearnerCookie(id);
   return id;
+}
+
+/**
+ * Rate limits (R21) for one answer, from decks or lessons: answers per learner
+ * and per network, and how many new anonymous learners one network can create
+ * (each first answer makes a row). Throws RateLimitError.
+ */
+export async function limitAnswer() {
+  const ip = clientIp();
+  const existing = readLearnerId();
+  if (existing) await hit(`answers:learner:${existing}`, LIMITS.answersPerLearner);
+  else if (ip !== "unknown") await hit(`new-learner:ip:${ip}`, LIMITS.newLearnersPerIp);
+  if (ip !== "unknown") await hit(`answers:ip:${ip}`, LIMITS.answersPerIp);
+}
+
+type Client = Awaited<ReturnType<ReturnType<typeof getDatabase>["pool"]["connect"]>>;
+
+/**
+ * Creates the learner on their first answer and counts the day for the racha.
+ * last_studied_on and streak_days count study days; a gap never resets them
+ * (the racha pauses instead). Inside the caller's transaction.
+ */
+export async function markStudyDay(client: Client, learnerId: string, localDate: string) {
+  await client.query(`INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [learnerId]);
+  await client.query(
+    `UPDATE learners
+        SET streak_days = CASE WHEN last_studied_on IS NULL OR last_studied_on < $2::date
+                               THEN streak_days + 1 ELSE streak_days END,
+            longest_streak_days = GREATEST(longest_streak_days,
+              CASE WHEN last_studied_on IS NULL OR last_studied_on < $2::date
+                   THEN streak_days + 1 ELSE streak_days END),
+            last_studied_on = GREATEST(last_studied_on, $2::date)
+      WHERE id = $1`,
+    [learnerId, localDate],
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -298,14 +334,7 @@ export async function recordReviewData(input: {
   const card = CARDS_BY_ID.get(input.cardId);
   if (!card) throw new Error(`Unknown card: ${input.cardId}`);
 
-  // Rate limits (R21): answers per learner and per network, and how many new
-  // anonymous learners one network can create (each first answer makes a row).
-  const ip = clientIp();
-  const existing = readLearnerId();
-  if (existing) await hit(`answers:learner:${existing}`, LIMITS.answersPerLearner);
-  else if (ip !== "unknown") await hit(`new-learner:ip:${ip}`, LIMITS.newLearnersPerIp);
-  if (ip !== "unknown") await hit(`answers:ip:${ip}`, LIMITS.answersPerIp);
-
+  await limitAnswer();
   const learnerId = ensureLearnerId();
   const correct = input.rating !== "again";
   const client = await getDatabase().pool.connect();
@@ -315,18 +344,7 @@ export async function recordReviewData(input: {
 
     // Create the learner on first answer. last_studied_on and streak_days
     // count study days; a gap never resets them (the racha pauses instead).
-    await client.query(`INSERT INTO learners (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [learnerId]);
-    await client.query(
-      `UPDATE learners
-          SET streak_days = CASE WHEN last_studied_on IS NULL OR last_studied_on < $2::date
-                                 THEN streak_days + 1 ELSE streak_days END,
-              longest_streak_days = GREATEST(longest_streak_days,
-                CASE WHEN last_studied_on IS NULL OR last_studied_on < $2::date
-                     THEN streak_days + 1 ELSE streak_days END),
-              last_studied_on = GREATEST(last_studied_on, $2::date)
-        WHERE id = $1`,
-      [learnerId, input.localDate],
-    );
+    await markStudyDay(client, learnerId, input.localDate);
 
     const current = await client.query<{
       box: number;
@@ -476,6 +494,7 @@ export async function resetProgressData(): Promise<{ ok: true }> {
       await client.query(`DELETE FROM card_progress WHERE learner_id = $1`, [learnerId]);
       await client.query(`DELETE FROM review_events WHERE learner_id = $1`, [learnerId]);
       await clearEvidence(client, learnerId);
+      await clearLessonProgress(client, learnerId);
       await client.query(
         `UPDATE learners SET streak_days = 0, longest_streak_days = 0, last_studied_on = NULL WHERE id = $1`,
         [learnerId],
@@ -547,6 +566,8 @@ async function mergeLearner(sourceId: string, targetId: string) {
     await client.query(`UPDATE review_events SET learner_id = $2 WHERE learner_id = $1`, [sourceId, targetId]);
     // Lesson evidence and concept state: every event moves; mastery is recomputed.
     await mergeEvidence(client, sourceId, targetId);
+    // Lesson positions: the most recent save wins (R3); finishing is never lost.
+    await mergeLessonProgress(client, sourceId, targetId);
     // Anything left (the merged duplicates) goes with the old learner.
     await client.query(`DELETE FROM learners WHERE id = $1`, [sourceId]);
     await client.query("COMMIT");

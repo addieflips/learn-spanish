@@ -1,0 +1,150 @@
+// The lesson player in a real browser: start a lesson, leave mid-way, open it
+// on "another device" (a new browser with the same learner cookie) and
+// continue at the same activity, then finish it.
+import { expect, test, type Page } from "@playwright/test";
+
+const PAPER = "rgb(244, 236, 224)";
+
+async function hydrated(page: Page) {
+  await page.waitForFunction(() => {
+    const root = document.querySelector("main");
+    return Boolean(root && Object.keys(root).some((k) => k.startsWith("__react")));
+  });
+}
+
+async function expectNoSideScroll(page: Page) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+}
+
+async function next(page: Page) {
+  await page.getByRole("button", { name: /^(Continue|Saving)/ }).click();
+}
+
+test("home and the unit page point to the first lesson", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Start lesson 1/ })).toBeVisible();
+  await page.goto("/unidad/u01");
+  await expect(page.getByRole("heading", { name: "Alfabeto y escritura en español" })).toBeVisible();
+  await expect(page.getByText("0 of 10 finished")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("a lesson pauses and resumes on another device, then finishes", async ({ page, browser }) => {
+  await page.goto("/leccion/u01-l01");
+  await hydrated(page);
+  // Full screen, warm paper, no site header.
+  expect(await page.locator("main").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(PAPER);
+  await expect(page.getByRole("link", { name: /Leave the lesson/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hola. Me llamo Lupe." })).toBeVisible();
+  await expectNoSideScroll(page);
+  await next(page);
+
+  // A wrong answer gets the right one and a reason.
+  await expect(page.getByRole("heading", { name: /How many letters/ })).toBeVisible();
+  await page.getByText("26", { exact: true }).click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/26 is English/)).toBeVisible();
+  await expect(page.getByText(/doesn't count toward mastery/)).toBeVisible();
+  await next(page);
+
+  // Multiple choice by keyboard.
+  await expect(page.getByRole("heading", { name: /Which of these letters/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+
+  // Leave: everything so far is saved.
+  await expect(page.getByRole("heading", { name: "The ñ is not decoration" })).toBeVisible();
+  await page.getByRole("link", { name: /Leave the lesson/ }).click();
+  await expect(page.getByText("Pick up where you left off")).toBeVisible();
+
+  // Another device with the same learner.
+  const cookies = await page.context().cookies();
+  const other = await browser.newContext();
+  await other.addCookies(cookies);
+  const page2 = await other.newPage();
+  await page2.goto("/leccion/u01-l01");
+  await hydrated(page2);
+  await expect(page2.getByText("Welcome back")).toBeVisible();
+  await expect(page2.getByRole("heading", { name: "The ñ is not decoration" })).toBeVisible();
+  await next(page2);
+
+  await page2.getByText("it's a different word").click();
+  await page2.getByRole("button", { name: "Check" }).click();
+  await next(page2);
+
+  // Typing ñ with the on-screen key; the answer counts as evidence.
+  await expect(page2.getByText("m  n  _  o  p")).toBeVisible();
+  await page2.getByRole("button", { name: "Type ñ" }).click();
+  await page2.getByRole("button", { name: "Check" }).click();
+  await expect(page2.getByText(/Saved as evidence/)).toBeVisible();
+  await next(page2);
+
+  await page2.getByPlaceholder("one letter").fill("d");
+  await page2.keyboard.press("Enter");
+  await expect(page2.getByText("¡Muy bien!")).toBeVisible();
+  await page2.keyboard.press("Enter");
+
+  await page2.getByPlaceholder("one letter").fill("y");
+  await page2.getByRole("button", { name: "Check" }).click();
+  await next(page2);
+
+  await page2.getByText("twice").click();
+  await page2.getByRole("button", { name: "Check" }).click();
+  await next(page2);
+
+  await expect(page2.getByRole("heading", { name: "Lo que aprendiste" })).toBeVisible();
+  await page2.getByRole("button", { name: "Finish the lesson" }).click();
+  await expect(page2.getByText("Lección terminada")).toBeVisible();
+  await expect(page2.getByRole("link", { name: /Next: Los nombres de las letras/ })).toBeVisible();
+  await expectNoSideScroll(page2);
+
+  await page2.goto("/unidad/u01");
+  await expect(page2.getByText("1 of 10 finished")).toBeVisible();
+  await expect(page2.getByRole("heading", { name: "Los nombres de las letras: de la A a la M" })).toBeVisible();
+  await other.close();
+});
+
+test("spelling a name with Mexican letter names", async ({ page }) => {
+  await page.goto("/leccion/u01-l09");
+  await hydrated(page);
+  // A gentle note, not a lock: earlier lessons aren't finished.
+  await expect(page.getByText(/Starting here is fine too/)).toBeVisible();
+  // Answer through to the spelling activities.
+  const pick = async (heading: RegExp, option: string) => {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await next(page);
+  };
+  await next(page);
+  await pick(/What does ¿Cómo se escribe\? mean/, "How do you spell it?");
+  await pick(/Complete the conversation/, "Me llamo");
+  await expect(page.getByText("Ele, u, pe, e.")).toBeVisible();
+  await pick(/Complete the conversation/, "¿Cómo se escribe?");
+  for (const name of ["Hugo", "Toño", "Carlos"]) {
+    await page.getByPlaceholder("the name").fill(name);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  // Own name: the spelling must match it.
+  await page.getByPlaceholder("your first name").fill("Ana");
+  await page.getByPlaceholder("ve chica, a, ele…").fill("a, ene, a");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  // Javier, with ve chica.
+  await page.getByPlaceholder("ve chica, a, ele…").fill("jota, a, ve chica, i, e, ere");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("an unknown lesson shows a friendly page", async ({ page }) => {
+  await page.goto("/leccion/u09-l99");
+  await expect(page.getByRole("heading", { name: "No lesson at this address" })).toBeVisible();
+});

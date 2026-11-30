@@ -8,11 +8,15 @@ import { rachaHint, rachaStatus, useLocalToday } from "~/lib/dates";
 import { LEVELS, type Level } from "~/lib/levels";
 import { SESSION_SIZE } from "~/lib/scheduling";
 import type { DeckInfo } from "~/server/catalog.server";
-import { getHome, searchDecks } from "~/server/functions";
+import { getHome, getNextLesson, searchDecks } from "~/server/functions";
+import type { NextLesson } from "~/server/lessons.server";
 import type { DeckSummary } from "~/server/progress.server";
 
 export const Route = createFileRoute("/")({
-  loader: () => getHome(),
+  loader: async () => {
+    const [home, nextLesson] = await Promise.all([getHome(), getNextLesson()]);
+    return { ...home, nextLesson };
+  },
   component: HomePage,
   pendingComponent: HomePending,
   errorComponent: (props) => <ErrorScreen {...props} area="home" />,
@@ -239,6 +243,47 @@ function FilterChip({
   );
 }
 
+/** The lesson path's one next step (Blueprint §4.4). Decks stay available below. */
+function LessonInvite({ next }: { next: NextLesson }) {
+  const started = next.lessonsFinished > 0 || next.lesson.status === "en-curso";
+  return (
+    <section className="mx-auto mb-10 max-w-6xl px-5 sm:px-8" aria-labelledby="lesson-invite">
+      <div className="flex flex-col gap-5 rounded-[4px] border border-rule bg-card px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div className="min-w-0">
+          <p id="lesson-invite" className="eyebrow text-olive">
+            Lecciones · Unidad {next.unitNumber}, <span lang="es">{next.unitTitle}</span>
+          </p>
+          <h2 lang="es" className="display mt-2 text-[1.7rem] leading-tight sm:text-[2rem]">
+            {next.lesson.title}
+          </h2>
+          <p className="mt-1.5 text-[0.95rem] text-ink-soft">
+            {started
+              ? `Lesson ${next.lessonNumber} of ${next.lessonsInUnit} · ${next.lessonsFinished} finished`
+              : "New to Spanish? Start at the very beginning: the letters, their names and spelling your name."}
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+          <Link
+            to="/leccion/$lessonSlug"
+            params={{ lessonSlug: next.lesson.slug }}
+            className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            {next.lesson.status === "en-curso" ? "Continue the lesson" : started ? "Next lesson" : "Start lesson 1"} · {next.lesson.minutes} min
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            to="/unidad/$unitSlug"
+            params={{ unitSlug: next.unitSlug }}
+            className="text-center text-[0.88rem] text-ink-soft underline decoration-rule underline-offset-4 hover:text-terracotta"
+          >
+            All lessons in this unit
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Stat({ label, value, unit, hint }: { label: string; value: number; unit: string; hint: string }) {
   return (
     <div>
@@ -349,6 +394,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {data.nextLesson ? <LessonInvite next={data.nextLesson} /> : null}
 
       <section className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative overflow-hidden rounded-[4px] bg-ink px-6 py-7 text-paper sm:px-10">

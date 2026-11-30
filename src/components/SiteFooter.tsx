@@ -2,7 +2,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  if (pathname.startsWith("/estudiar")) return null;
+  // Study screens and lessons are full screen (Foundation blueprint: the lesson player has no tabs).
+  if (pathname.startsWith("/estudiar") || pathname.startsWith("/leccion")) return null;
 
   return (
     <footer className="mt-24 border-t border-rule">

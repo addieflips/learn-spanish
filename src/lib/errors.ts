@@ -10,6 +10,9 @@ export const FRIENDLY_ERRORS = {
   search: "Search isn't working just now.",
   signIn: "We couldn't connect your account.",
   signOut: "We couldn't finish signing you out.",
+  unit: "We couldn't open this unit just now.",
+  lesson: "We couldn't open this lesson just now.",
+  lessonAnswer: "That answer didn't save.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 

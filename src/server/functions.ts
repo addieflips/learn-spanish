@@ -4,11 +4,21 @@
 // reaches the page as a plain message and the details stay in the server log.
 import { createServerFn } from "@tanstack/react-start";
 import type { Rating, StudyMode } from "~/lib/scheduling";
+import type { ActivityResponse } from "~/lib/curriculum/grade";
 import { withFriendlyErrors } from "./errors.server";
+import {
+  continueLessonData,
+  getLessonSessionData,
+  getNextLessonData,
+  getUnitOverviewData,
+  restartLessonData,
+  submitAnswerData,
+} from "./lessons.server";
 import {
   getDeckSessionData,
   getHomeData,
   getProgressData,
+  readLearnerId,
   recordReviewData,
   resetProgressData,
   searchDeckData,
@@ -63,3 +73,95 @@ export const signIn = createServerFn({ method: "POST" })
   .handler(({ data }) => withFriendlyErrors("signIn", () => signInData(data.idToken)));
 
 export const signOut = createServerFn({ method: "POST" }).handler(() => withFriendlyErrors("signOut", signOutData));
+
+// ---------------------------------------------------------------------------
+// Lessons
+
+const SLUG = /^[a-z0-9-]{1,40}$/;
+const ACTIVITY_ID = /^[A-Za-z0-9.]{1,40}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function checkSlug(value: unknown): string {
+  if (typeof value !== "string" || !SLUG.test(value)) throw new Error("Unknown lesson");
+  return value;
+}
+
+function checkResponse(value: unknown): ActivityResponse {
+  if (!value || typeof value !== "object") throw new Error("Missing answer");
+  const r = value as Record<string, unknown>;
+  const text = (v: unknown, max = 200) => typeof v === "string" && v.length <= max;
+  switch (r.kind) {
+    case "choice":
+      if (typeof r.choice !== "number" || !Number.isInteger(r.choice)) break;
+      return { kind: "choice", choice: r.choice };
+    case "type":
+      if (!text(r.text)) break;
+      return { kind: "type", text: r.text as string };
+    case "order":
+      if (!Array.isArray(r.items) || r.items.length > 12 || !r.items.every((i) => text(i, 80))) break;
+      return { kind: "order", items: r.items as string[] };
+    case "spell":
+      if (!text(r.spelling) || (r.word !== undefined && !text(r.word, 60))) break;
+      return { kind: "spell", spelling: r.spelling as string, ...(r.word !== undefined ? { word: r.word as string } : {}) };
+    case "form": {
+      const values = r.values as Record<string, unknown> | undefined;
+      if (!values || typeof values !== "object" || Object.keys(values).length > 6) break;
+      if (!Object.values(values).every((v) => text(v, 80))) break;
+      return { kind: "form", values: values as Record<string, string> };
+    }
+  }
+  throw new Error("Bad answer");
+}
+
+export const getUnitOverview = createServerFn({ method: "GET" })
+  .validator((data: { unitSlug: string }) => ({ unitSlug: checkSlug(data?.unitSlug) }))
+  .handler(({ data }) => withFriendlyErrors("unit", () => getUnitOverviewData(data.unitSlug)));
+
+export const getNextLesson = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("home", () => getNextLessonData(readLearnerId())),
+);
+
+export const getLessonSession = createServerFn({ method: "GET" })
+  .validator((data: { lessonSlug: string }) => ({ lessonSlug: checkSlug(data?.lessonSlug) }))
+  .handler(({ data }) => withFriendlyErrors("lesson", () => getLessonSessionData(data.lessonSlug)));
+
+export const submitLessonAnswer = createServerFn({ method: "POST" })
+  .validator(
+    (data: {
+      lessonSlug: string;
+      activityId: string;
+      response: ActivityResponse;
+      helpUsed: boolean;
+      responseMs?: number;
+      localDate: string;
+    }) => {
+      if (!data) throw new Error("Missing answer");
+      if (typeof data.activityId !== "string" || !ACTIVITY_ID.test(data.activityId)) throw new Error("Unknown activity");
+      if (typeof data.localDate !== "string" || !DATE.test(data.localDate)) throw new Error("Bad date");
+      const responseMs =
+        typeof data.responseMs === "number" && Number.isFinite(data.responseMs) && data.responseMs >= 0
+          ? Math.min(Math.round(data.responseMs), 3_600_000)
+          : undefined;
+      return {
+        lessonSlug: checkSlug(data.lessonSlug),
+        activityId: data.activityId,
+        response: checkResponse(data.response),
+        helpUsed: data.helpUsed === true,
+        responseMs,
+        localDate: data.localDate,
+      };
+    },
+  )
+  .handler(({ data }) => withFriendlyErrors("lessonAnswer", () => submitAnswerData(data)));
+
+export const continueLesson = createServerFn({ method: "POST" })
+  .validator((data: { lessonSlug: string; activityId: string; localDate: string }) => {
+    if (!data || typeof data.activityId !== "string" || !ACTIVITY_ID.test(data.activityId)) throw new Error("Unknown activity");
+    if (typeof data.localDate !== "string" || !DATE.test(data.localDate)) throw new Error("Bad date");
+    return { lessonSlug: checkSlug(data.lessonSlug), activityId: data.activityId, localDate: data.localDate };
+  })
+  .handler(({ data }) => withFriendlyErrors("lessonAnswer", () => continueLessonData(data)));
+
+export const restartLesson = createServerFn({ method: "POST" })
+  .validator((data: { lessonSlug: string }) => ({ lessonSlug: checkSlug(data?.lessonSlug) }))
+  .handler(({ data }) => withFriendlyErrors("lesson", () => restartLessonData(data)));

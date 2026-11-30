@@ -12,6 +12,10 @@ const ids = JSON.parse(readFileSync(path.join(root, "tests/fixtures/card-ids.jso
 // A spread of card ids from across the curriculum.
 const probes = ids.filter((_, i) => i % 97 === 0);
 
+// Lesson content (with its answers) must stay on the server too: each unit
+// file exports a key string that would show up if it were bundled.
+const lessonProbes = ["sobremesa-lesson-content-u01", "Pregunte por el señor Ramón"];
+
 let failed = false;
 let total = 0;
 for (const file of readdirSync(assets)) {
@@ -26,6 +30,11 @@ for (const file of readdirSync(assets)) {
   const text = readFileSync(full, "utf8");
   // Minifiers may quote strings with ", ' or `.
   const leaked = probes.filter((id) => ['"', "'", "`"].some((q) => text.includes(`${q}${id}${q}`)));
+  const lessonLeak = lessonProbes.find((probe) => text.includes(probe));
+  if (lessonLeak) {
+    console.error(`✗ ${file} contains lesson content ("${lessonLeak}")`);
+    failed = true;
+  }
   if (leaked.length > 0) {
     console.error(`✗ ${file} contains card content (e.g. ${leaked.slice(0, 3).join(", ")})`);
     failed = true;
@@ -33,4 +42,4 @@ for (const file of readdirSync(assets)) {
 }
 console.log(`Browser scripts: ${(total / 1024).toFixed(0)} KB in total.`);
 if (failed) process.exit(1);
-console.log("✓ No card content in the browser bundle and every script is under the limit.");
+console.log("✓ No card or lesson content in the browser bundle and every script is under the limit.");
