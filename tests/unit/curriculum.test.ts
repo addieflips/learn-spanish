@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -28,6 +28,7 @@ describe("lesson content", () => {
     expect(UNITS[3].lessons.map((l) => l.id)).toEqual(lessonIds("U04", 10));
     expect(UNITS[4].lessons.map((l) => l.id)).toEqual(lessonIds("U05", 9));
     expect(UNITS[5].lessons.map((l) => l.id)).toEqual(lessonIds("U06", 12));
+    expect(UNITS[6].lessons.map((l) => l.id)).toEqual(lessonIds("U07", 11));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -272,5 +273,26 @@ describe("grading in Units 2–4", () => {
     const office = find("U06.L01.a11");
     expect(grade(office, { kind: "type", text: "Disculpe, ¿dónde está el baño?" }).correct).toBe(true);
     expect(grade(office, { kind: "type", text: "perdón, donde esta el baño?" }).correct).toBe(true);
+  });
+
+  test("Unit 7: a word's job counts as the term or as a description (U07-o5)", () => {
+    const cafe = find("U07.L10.a03");
+    for (const text of ["adjective", "an adjective", "adjetivo", "it describes the dog", "describes"]) {
+      expect(grade(cafe, { kind: "type", text }).correct, text).toBe(true);
+    }
+    expect(grade(cafe, { kind: "type", text: "noun" })).toMatchObject({ correct: false, errorTag: "categoria" });
+    expect(grade(cafe, { kind: "type", text: "it's not a description" }).correct).toBe(false);
+    const caminan = find("U07.L10.a07");
+    expect(grade(caminan, { kind: "type", text: "verb" }).correct).toBe(true);
+    expect(grade(caminan, { kind: "type", text: "adverb" }).correct).toBe(false);
+    const abuela = find("U07.L11.a04");
+    expect(grade(abuela, { kind: "type", text: "it names a person" }).correct).toBe(true);
+    expect(grade(abuela, { kind: "type", text: "pronoun" }).correct).toBe(false);
+  });
+
+  test("Unit 7: él needs its mark, because the mark is the point", () => {
+    const el = find("U07.L06.a06");
+    expect(grade(el, { kind: "type", text: "Él" }).correct).toBe(true);
+    expect(grade(el, { kind: "type", text: "El" })).toMatchObject({ correct: false, errorTag: "el-él" });
   });
 });

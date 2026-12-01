@@ -236,3 +236,21 @@ test("Unit 6: a word without its el/la still counts, with a note", async ({ page
   await expect(page.getByText(/Saved as evidence/)).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 7: a word's job can be answered in plain words", async ({ page }) => {
+  await page.goto("/unidad/u07");
+  await expect(page.getByRole("heading", { name: "Categorías y estructura de las palabras" })).toBeVisible();
+  await expect(page.getByText("0 of 11 finished")).toBeVisible();
+
+  await page.goto("/leccion/u07-l10");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "The jobs, all together" })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: "Words change form, and sometimes job" })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /what job does café do/ })).toBeVisible();
+  await page.getByRole("textbox").fill("it describes the dog");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
