@@ -460,7 +460,9 @@ test("Unit 13: a transcript to read, and open answers in English or Spanish", as
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("Not quite")).toBeVisible();
   await expect(page.getByText(/That's where he lives/)).toBeVisible();
-  await page.getByRole("textbox").fill("From Puebla");
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Where does Rodrigo live/ })).toBeVisible();
+  await page.getByRole("textbox").fill("in Mexico City");
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
 });
