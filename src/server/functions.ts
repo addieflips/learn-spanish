@@ -17,6 +17,13 @@ import {
   submitAnswerData,
 } from "./lessons.server";
 import {
+  getPracticeReadingVersionData,
+  getPracticeSessionData,
+  getWarmupData,
+  hasPracticeData,
+  submitPracticeAnswerData,
+} from "./practice.server";
+import {
   getDeckSessionData,
   getHomeData,
   getProgressData,
@@ -133,9 +140,16 @@ export const getPath = createServerFn({ method: "GET" }).handler(() =>
   withFriendlyErrors("path", () => getPathData(readLearnerId())),
 );
 
+// The lesson, with its warm-up (2–3 due review items) when it starts fresh.
 export const getLessonSession = createServerFn({ method: "GET" })
   .validator((data: { lessonSlug: string }) => ({ lessonSlug: checkSlug(data?.lessonSlug) }))
-  .handler(({ data }) => withFriendlyErrors("lesson", () => getLessonSessionData(data.lessonSlug)));
+  .handler(({ data }) =>
+    withFriendlyErrors("lesson", async () => {
+      const session = await getLessonSessionData(data.lessonSlug);
+      if (!session) return null;
+      return { ...session, warmup: session.position === 0 ? await getWarmupData(data.lessonSlug) : [] };
+    }),
+  );
 
 export const submitLessonAnswer = createServerFn({ method: "POST" })
   .validator(
@@ -170,6 +184,21 @@ export const submitLessonAnswer = createServerFn({ method: "POST" })
   )
   .handler(({ data }) => withFriendlyErrors("lessonAnswer", () => submitAnswerData(data)));
 
+function checkAnswerExtras(data: { localDate: string; responseMs?: number; helpUsed: boolean; mode?: string; audioHelp?: boolean }) {
+  if (typeof data.localDate !== "string" || !DATE.test(data.localDate)) throw new Error("Bad date");
+  const responseMs =
+    typeof data.responseMs === "number" && Number.isFinite(data.responseMs) && data.responseMs >= 0
+      ? Math.min(Math.round(data.responseMs), 3_600_000)
+      : undefined;
+  return {
+    helpUsed: data.helpUsed === true,
+    mode: data.mode === "listen" ? ("listen" as const) : ("read" as const),
+    audioHelp: data.audioHelp === true,
+    responseMs,
+    localDate: data.localDate,
+  };
+}
+
 export const getReadingVersion = createServerFn({ method: "GET" })
   .validator((data: { lessonSlug: string; activityId: string }) => {
     if (!data || typeof data.activityId !== "string" || !ACTIVITY_ID.test(data.activityId)) throw new Error("Unknown activity");
@@ -188,3 +217,37 @@ export const continueLesson = createServerFn({ method: "POST" })
 export const restartLesson = createServerFn({ method: "POST" })
   .validator((data: { lessonSlug: string }) => ({ lessonSlug: checkSlug(data?.lessonSlug) }))
   .handler(({ data }) => withFriendlyErrors("lesson", () => restartLessonData(data)));
+
+// ---------------------------------------------------------------------------
+// Typed review (warm-up and practice rounds)
+
+export const getPracticeSession = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("practice", () => getPracticeSessionData()),
+);
+
+export const hasPractice = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("inicio", () => hasPracticeData()));
+
+export const submitPracticeAnswer = createServerFn({ method: "POST" })
+  .validator(
+    (data: {
+      ref: string;
+      response: ActivityResponse;
+      helpUsed: boolean;
+      mode?: "listen" | "read";
+      audioHelp?: boolean;
+      responseMs?: number;
+      localDate: string;
+    }) => {
+      if (!data) throw new Error("Missing answer");
+      if (typeof data.ref !== "string" || !ACTIVITY_ID.test(data.ref)) throw new Error("Unknown activity");
+      return { ref: data.ref, response: checkResponse(data.response), ...checkAnswerExtras(data) };
+    },
+  )
+  .handler(({ data }) => withFriendlyErrors("practiceAnswer", () => submitPracticeAnswerData(data)));
+
+export const getPracticeReadingVersion = createServerFn({ method: "GET" })
+  .validator((data: { ref: string }) => {
+    if (!data || typeof data.ref !== "string" || !ACTIVITY_ID.test(data.ref)) throw new Error("Unknown activity");
+    return { ref: data.ref };
+  })
+  .handler(({ data }) => withFriendlyErrors("practice", async () => getPracticeReadingVersionData(data)));

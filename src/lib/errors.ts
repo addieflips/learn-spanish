@@ -15,6 +15,8 @@ export const FRIENDLY_ERRORS = {
   unit: "We couldn't open this unit just now.",
   lesson: "We couldn't open this lesson just now.",
   lessonAnswer: "That answer didn't save.",
+  practice: "We couldn't open your review just now.",
+  practiceAnswer: "That answer didn't save.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 

@@ -203,14 +203,15 @@ async function loadProgressRows(learnerId: string): Promise<ProgressRow[]> {
 
 async function loadStreak(learnerId: string | null): Promise<StreakInfo> {
   if (!learnerId) return { studyDays: 0, lastStudiedOn: null, recent: [] };
-  // A study day is any day with deck practice or lesson work (answers or explanations
-  // read). The count per day is answers given: deck reviews plus lesson answers.
+  // A study day is any day with deck practice, lesson work (answers or explanations
+  // read) or typed review (answers with an activity id and no lesson id). The count
+  // per day is answers given: deck reviews plus lesson and review answers.
   const rows = await getDatabase().sql<{ day: string; reviews: number; total: number }>`
     WITH activity AS (
       SELECT reviewed_on AS day, 1 AS answers FROM review_events WHERE learner_id = ${learnerId}
       UNION ALL
       SELECT local_day AS day, CASE WHEN result = 'visto' THEN 0 ELSE 1 END AS answers
-      FROM evidence_events WHERE learner_id = ${learnerId} AND lesson_id IS NOT NULL
+      FROM evidence_events WHERE learner_id = ${learnerId} AND (lesson_id IS NOT NULL OR activity_id IS NOT NULL)
     )
     SELECT to_char(day, 'YYYY-MM-DD') AS day, sum(answers)::int AS reviews, count(*) OVER ()::int AS total
     FROM activity
