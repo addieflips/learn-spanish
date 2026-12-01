@@ -641,7 +641,7 @@ function ChoiceInput({
 const SPECIAL = ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"];
 
 /** Buttons that type Spanish letters a keyboard may not have. A keyboard, not a hint. */
-function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputElement | null>; disabled: boolean }) {
+function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>; disabled: boolean }) {
   const [upper, setUpper] = useState(false);
   const insert = (ch: string) => {
     const input = target.current;
@@ -650,7 +650,8 @@ function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputEl
     const end = input.selectionEnd ?? input.value.length;
     const value = input.value.slice(0, start) + ch + input.value.slice(end);
     // Let React see the change.
-    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
     setter?.call(input, value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.focus();
@@ -704,9 +705,14 @@ function TypeInput({
   const [text, setText] = useState("");
   const [hintOpen, setHintOpen] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
+  const areaRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
-  }, []);
+    (activity.long ? areaRef : ref).current?.focus({ preventScroll: true });
+  }, [activity.long]);
+  const change = (value: string) => {
+    setText(value);
+    onChange(value.trim() ? { kind: "type", text: value } : null);
+  };
   return (
     <div>
       {activity.model ? (
@@ -716,25 +722,42 @@ function TypeInput({
       ) : null}
       <label className="block">
         <span className="sr-only">Your answer</span>
-        <input
-          ref={ref}
-          lang="es"
-          value={text}
-          disabled={disabled}
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          placeholder={activity.placeholder ?? "your answer"}
-          maxLength={200}
-          onChange={(e) => {
-            setText(e.target.value);
-            onChange(e.target.value.trim() ? { kind: "type", text: e.target.value } : null);
-          }}
-          className={inputClass}
-        />
+        {activity.long ? (
+          // A short text: several sentences, up to 600 characters.
+          <textarea
+            ref={areaRef}
+            lang="es"
+            value={text}
+            disabled={disabled}
+            autoComplete="off"
+            autoCapitalize="sentences"
+            autoCorrect="off"
+            spellCheck={false}
+            rows={6}
+            placeholder={activity.placeholder ?? "your text"}
+            maxLength={600}
+            onChange={(e) => change(e.target.value)}
+            className={`${inputClass} resize-y leading-relaxed`}
+          />
+        ) : (
+          <input
+            ref={ref}
+            lang="es"
+            value={text}
+            disabled={disabled}
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            placeholder={activity.placeholder ?? "your answer"}
+            maxLength={200}
+            onChange={(e) => change(e.target.value)}
+            className={inputClass}
+          />
+        )}
       </label>
-      <SpecialKeys target={ref} disabled={disabled} />
+      {activity.long ? <p className="mt-1 text-right text-[0.85rem] text-ink-faint">{text.trim() ? text.trim().split(/\s+/).length : 0} words</p> : null}
+      <SpecialKeys target={activity.long ? areaRef : ref} disabled={disabled} />
       {activity.hint ? (
         <div className="mt-3">
           {hintOpen ? (

@@ -57,7 +57,7 @@ export type PublicActivity =
   | ExplainActivity
   | WrapupActivity
   | (PublicGradedBase & { kind: "choice"; options: string[] })
-  | (PublicGradedBase & { kind: "type"; model?: string; hint?: string; placeholder?: string; caseSensitive: boolean })
+  | (PublicGradedBase & { kind: "type"; model?: string; hint?: string; placeholder?: string; caseSensitive: boolean; long?: boolean })
   | (PublicGradedBase & { kind: "order"; items: string[] })
   | (PublicGradedBase & { kind: "spell"; target?: string })
   | (PublicGradedBase & { kind: "form"; fields: FormActivity["fields"] });
@@ -205,6 +205,7 @@ export function publicActivity(a: Activity): PublicActivity {
         ...(a.model ? { model: a.model } : {}),
         ...(a.hint ? { hint: a.hint } : {}),
         ...(a.placeholder ? { placeholder: a.placeholder } : {}),
+        ...(a.long ? { long: true } : {}),
       };
     case "order":
       return { ...base, kind: "order", items: shuffled(a.items, a.id) };

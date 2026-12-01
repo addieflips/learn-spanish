@@ -147,6 +147,8 @@ export interface TypeActivity extends Graded {
    */
   accepted?: { answer: string; feedback: string; tag?: string }[];
   placeholder?: string;
+  /** A short text (a first Journal text, a longer message): a text box, up to 600 characters. */
+  long?: boolean;
 }
 
 /** Put items in order by tapping them (guided: the items are given). */
