@@ -1300,7 +1300,8 @@
       "text": "el celular",
       "note": "«el celular», clearly, as a word on its own.",
       "activities": [
-        "U06.L05.a10"
+        "U06.L05.a10",
+        "U08.L02.a08"
       ]
     },
     {
@@ -1332,7 +1333,8 @@
       "text": "el agua",
       "note": "«el agua», clearly, as a word on its own.",
       "activities": [
-        "U06.L06.a07"
+        "U06.L06.a07",
+        "U08.L04.a11"
       ]
     },
     {
@@ -1348,7 +1350,8 @@
       "text": "la leche",
       "note": "«la leche», clearly, as a word on its own.",
       "activities": [
-        "U06.L06.a09"
+        "U06.L06.a09",
+        "U08.L03.a08"
       ]
     },
     {
@@ -1447,7 +1450,8 @@
       "note": "«la cocina», clearly, as a word on its own.",
       "activities": [
         "U06.L08.a05",
-        "U07.L11.a12"
+        "U07.L11.a12",
+        "U08.L02.a10"
       ]
     },
     {
@@ -1463,7 +1467,8 @@
       "text": "la silla",
       "note": "«la silla», clearly, as a word on its own.",
       "activities": [
-        "U06.L08.a07"
+        "U06.L08.a07",
+        "U08.L02.a07"
       ]
     },
     {
@@ -1520,7 +1525,8 @@
       "text": "el parque",
       "note": "«el parque», clearly, as a word on its own.",
       "activities": [
-        "U06.L09.a07"
+        "U06.L09.a07",
+        "U08.L03.a09"
       ]
     },
     {
@@ -1577,6 +1583,112 @@
       "note": "«la llave», clearly, as a word on its own.",
       "activities": [
         "U06.L12.a08"
+      ]
+    },
+    {
+      "ref": "lupe-vive-en-oaxaca",
+      "text": "Lupe vive en Oaxaca.",
+      "note": "A short statement.",
+      "activities": [
+        "U08.L01.a04"
+      ]
+    },
+    {
+      "ref": "el-lunes-hay-escuela",
+      "text": "El lunes hay escuela.",
+      "note": "A short statement.",
+      "activities": [
+        "U08.L01.a05"
+      ]
+    },
+    {
+      "ref": "el-plato",
+      "text": "el plato",
+      "note": "«el plato», clearly.",
+      "activities": [
+        "U08.L02.a06"
+      ]
+    },
+    {
+      "ref": "la-luna",
+      "text": "la luna",
+      "note": "«la luna», clearly.",
+      "activities": [
+        "U08.L02.a09"
+      ]
+    },
+    {
+      "ref": "el-día",
+      "text": "el día",
+      "note": "«el día», clearly.",
+      "activities": [
+        "U08.L04.a06",
+        "U08.L10.a05"
+      ]
+    },
+    {
+      "ref": "la-mano",
+      "text": "la mano",
+      "note": "«la mano», clearly.",
+      "activities": [
+        "U08.L04.a07",
+        "U08.L10.a06"
+      ]
+    },
+    {
+      "ref": "el-mapa",
+      "text": "el mapa",
+      "note": "«el mapa», clearly.",
+      "activities": [
+        "U08.L04.a08"
+      ]
+    },
+    {
+      "ref": "la-foto",
+      "text": "la foto",
+      "note": "«la foto», clearly.",
+      "activities": [
+        "U08.L04.a09"
+      ]
+    },
+    {
+      "ref": "el-problema",
+      "text": "el problema",
+      "note": "«el problema», clearly.",
+      "activities": [
+        "U08.L04.a10"
+      ]
+    },
+    {
+      "ref": "la-señora",
+      "text": "la señora",
+      "note": "«la señora», clearly.",
+      "activities": [
+        "U08.L05.a09"
+      ]
+    },
+    {
+      "ref": "tres-limones",
+      "text": "tres limones",
+      "note": "A shopping-list item.",
+      "activities": [
+        "U08.L06.a12"
+      ]
+    },
+    {
+      "ref": "la-flor",
+      "text": "la flor",
+      "note": "«la flor», clearly.",
+      "activities": [
+        "U08.L10.a04"
+      ]
+    },
+    {
+      "ref": "beto-vive-en-mérida",
+      "text": "Beto vive en Mérida.",
+      "note": "A short statement.",
+      "activities": [
+        "U08.L10.a11"
       ]
     }
   ]

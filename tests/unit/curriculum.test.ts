@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -29,6 +29,7 @@ describe("lesson content", () => {
     expect(UNITS[4].lessons.map((l) => l.id)).toEqual(lessonIds("U05", 9));
     expect(UNITS[5].lessons.map((l) => l.id)).toEqual(lessonIds("U06", 12));
     expect(UNITS[6].lessons.map((l) => l.id)).toEqual(lessonIds("U07", 11));
+    expect(UNITS[7].lessons.map((l) => l.id)).toEqual(lessonIds("U08", 10));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -294,5 +295,25 @@ describe("grading in Units 2–4", () => {
     const el = find("U07.L06.a06");
     expect(grade(el, { kind: "type", text: "Él" }).correct).toBe(true);
     expect(grade(el, { kind: "type", text: "El" })).toMatchObject({ correct: false, errorTag: "el-él" });
+  });
+
+  test("Unit 8: the article is now the objective, so a wrong one is wrong", () => {
+    const dia = find("U08.L04.a06");
+    expect(grade(dia, { kind: "type", text: "el día" }).correct).toBe(true);
+    expect(grade(dia, { kind: "type", text: "el dia" })).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(grade(dia, { kind: "type", text: "la día" })).toMatchObject({ correct: false, errorTag: "excepcion-dia-mano" });
+    expect(grade(find("U08.L04.a08"), { kind: "type", text: "la mapa" })).toMatchObject({ correct: false, errorTag: "articulo-concordancia" });
+    expect(grade(dia, { kind: "type", text: "día" })).toMatchObject({ correct: false, errorTag: "articulo-omitido" });
+    expect(grade(find("U08.L04.a11"), { kind: "type", text: "la agua" })).toMatchObject({ correct: false, errorTag: "el-agua" });
+  });
+
+  test("Unit 8: plurals, with the mark on limones pointed out, not marked wrong", () => {
+    const limon = find("U08.L06.a05");
+    expect(grade(limon, { kind: "type", text: "los limones" }).correct).toBe(true);
+    expect(grade(limon, { kind: "type", text: "limones" }).correct).toBe(true);
+    expect(grade(limon, { kind: "type", text: "los limónes" })).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(grade(limon, { kind: "type", text: "los limóns" })).toMatchObject({ correct: false, errorTag: "plural-consonante" });
+    expect(grade(find("U08.L06.a07"), { kind: "type", text: "los pezes" })).toMatchObject({ correct: false, errorTag: "plural-z" });
+    expect(grade(find("U08.L05.a10"), { kind: "type", text: "el papa" })).toMatchObject({ correct: false, errorTag: "tilde-papa" });
   });
 });

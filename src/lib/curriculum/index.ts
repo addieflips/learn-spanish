@@ -8,8 +8,9 @@ import { UNIT_04 } from "./units/unit-04";
 import { UNIT_05 } from "./units/unit-05";
 import { UNIT_06 } from "./units/unit-06";
 import { UNIT_07 } from "./units/unit-07";
+import { UNIT_08 } from "./units/unit-08";
 
-export const UNITS: Unit[] = [UNIT_01, UNIT_02, UNIT_03, UNIT_04, UNIT_05, UNIT_06, UNIT_07];
+export const UNITS: Unit[] = [UNIT_01, UNIT_02, UNIT_03, UNIT_04, UNIT_05, UNIT_06, UNIT_07, UNIT_08];
 
 export const UNITS_BY_SLUG = new Map(UNITS.map((u) => [u.slug, u]));
 

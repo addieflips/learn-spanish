@@ -254,3 +254,29 @@ test("Unit 7: a word's job can be answered in plain words", async ({ page }) => 
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 8: the article is the objective now", async ({ page }) => {
+  await page.goto("/unidad/u08");
+  await expect(page.getByRole("heading", { name: "Artículos, sustantivos, género y número" })).toBeVisible();
+  await expect(page.getByText("0 of 10 finished")).toBeVisible();
+
+  await page.goto("/leccion/u08-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "A few very common exceptions" })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: "El agua is feminine" })).toBeVisible();
+  await next(page);
+  for (const heading of [/strong syllable is A/, /strong syllable is BUE/, /Which is right/]) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press("1");
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByRole("heading", { name: /The day/ })).toBeVisible();
+  await page.getByRole("textbox").fill("la día");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/think of/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
