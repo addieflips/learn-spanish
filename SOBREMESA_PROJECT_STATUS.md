@@ -6,6 +6,58 @@ sections rather than rewriting someone else's.
 
 ---
 
+## Typed review and the lesson warm-up (December 1, 2026)
+
+Blueprint §5.2 step 0 and §8 (Phase 1 item 16, first part): review that
+brings learned material back through typed activities, not cards.
+
+### What was built
+
+- **Practice bank.** Every lesson activity answered by typing, with no model
+  to copy, that can count toward mastery (type the Spanish, type the meaning,
+  reading questions, scenario turns, own sentences): about 1,350 activities
+  from Units 1–15. Never multiple choice, word banks, copying, spoken answers
+  or long texts. Steps that lean on the one before («Same message…», «Now…»)
+  stay in their lesson.
+- **Only what the learner has reached.** Finished lessons, and the steps
+  already done in a lesson in progress. Review never previews a lesson.
+- **Varied.** A due concept comes back through a different activity type than
+  last time where there's one, then a different context (activity).
+- **Lesson warm-up.** A lesson started fresh opens with 2–3 due items (the
+  concepts the lesson builds on first, never its own steps), with "Skip to
+  the lesson". No warm-up when fewer than 2 are due, when the lesson is being
+  resumed, or within an hour of other review answers.
+- **Repaso (/repaso).** A full-screen round of up to 8 items: due items first
+  (ranked, never a backlog after a break), then extra practice on concepts not
+  mastered yet. "Another round" for a longer session. Linked from Inicio, and
+  it is the next step on Inicio once every built lesson is finished.
+- **Evidence.** Each answer is graded on the server and stored as one evidence
+  event with its activity id and no lesson id. Mastery rules are unchanged: a
+  right independent answer counts like in a lesson, a hint makes it practice
+  with help, answering before a concept is due leaves its schedule alone, a
+  miss brings it back sooner. Review answers are study days for the racha.
+  Lesson positions are never moved by review.
+- No database migration. The lesson player's answer screens moved into a
+  shared component (src/components/lesson/Graded.tsx) used by both.
+
+### Tested
+
+New database tests (tests/db/practice.test.ts, 17) and browser tests on phone
+and desktop (tests/e2e/review.spec.ts); the full unit, database and browser
+suites, typecheck, build and bundle check pass.
+
+### Still incomplete
+
+- Review uses only typed activities that already exist in lessons; reading or
+  listening passages built for review, and sentence-writing prompts generated
+  per concept, come later. Listening review waits for audio.
+- Spoken practice: none yet; it stays practice-only (M6) when it arrives.
+- Session length setting (short/standard/long) is not built; rounds are 8.
+- Per-skill Logrado / Todavía no display and saving texts (Journal) are not
+  part of this work.
+
+---
+
 ## Pronunciation guides (November 24, 2026)
 
 Every card has a `say` field: an English-reader respelling of the Spanish,

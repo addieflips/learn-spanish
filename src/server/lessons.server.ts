@@ -135,13 +135,13 @@ function shuffled(items: string[], seed: string): string[] {
   return out;
 }
 
-function countsType(activityType: string): boolean {
+export function countsType(activityType: string): boolean {
   const type = ACTIVITY_TYPES[activityType];
   return !!type && type.counts && !type.spoken;
 }
 
 /** The reviewed clip for an activity's listening version, or null (then it is shown in writing). */
-function listeningClip(a: GradedActivity): PublicClip | null {
+export function listeningClip(a: GradedActivity): PublicClip | null {
   return a.listen ? clipFor(a.listen.text) : null;
 }
 
@@ -153,7 +153,7 @@ export interface ReadingVersion {
   counts: boolean;
 }
 
-function readingVersion(a: GradedActivity): ReadingVersion {
+export function readingVersion(a: GradedActivity): ReadingVersion {
   return {
     prompt: a.prompt,
     ...(a.cue ? { cue: a.cue } : {}),

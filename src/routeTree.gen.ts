@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CaminoRouteImport } from './routes/camino'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as ProgresoRouteImport } from './routes/progreso'
+import { Route as RepasoRouteImport } from './routes/repaso'
 import { Route as VocabularioRouteImport } from './routes/vocabulario'
 import { Route as EstudiarDeckSlugRouteImport } from './routes/estudiar.$deckSlug'
 import { Route as LeccionLessonSlugRouteImport } from './routes/leccion.$lessonSlug'
@@ -39,6 +40,11 @@ const JournalRoute = JournalRouteImport.update({
 const ProgresoRoute = ProgresoRouteImport.update({
   id: '/progreso',
   path: '/progreso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepasoRoute = RepasoRouteImport.update({
+  id: '/repaso',
+  path: '/repaso',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VocabularioRoute = VocabularioRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/camino': typeof CaminoRoute
   '/journal': typeof JournalRoute
   '/progreso': typeof ProgresoRoute
+  '/repaso': typeof RepasoRoute
   '/vocabulario': typeof VocabularioRoute
   '/estudiar/$deckSlug': typeof EstudiarDeckSlugRoute
   '/leccion/$lessonSlug': typeof LeccionLessonSlugRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/camino': typeof CaminoRoute
   '/journal': typeof JournalRoute
   '/progreso': typeof ProgresoRoute
+  '/repaso': typeof RepasoRoute
   '/vocabulario': typeof VocabularioRoute
   '/estudiar/$deckSlug': typeof EstudiarDeckSlugRoute
   '/leccion/$lessonSlug': typeof LeccionLessonSlugRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/camino': typeof CaminoRoute
   '/journal': typeof JournalRoute
   '/progreso': typeof ProgresoRoute
+  '/repaso': typeof RepasoRoute
   '/vocabulario': typeof VocabularioRoute
   '/estudiar/$deckSlug': typeof EstudiarDeckSlugRoute
   '/leccion/$lessonSlug': typeof LeccionLessonSlugRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/camino'
     | '/journal'
     | '/progreso'
+    | '/repaso'
     | '/vocabulario'
     | '/estudiar/$deckSlug'
     | '/leccion/$lessonSlug'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/camino'
     | '/journal'
     | '/progreso'
+    | '/repaso'
     | '/vocabulario'
     | '/estudiar/$deckSlug'
     | '/leccion/$lessonSlug'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/camino'
     | '/journal'
     | '/progreso'
+    | '/repaso'
     | '/vocabulario'
     | '/estudiar/$deckSlug'
     | '/leccion/$lessonSlug'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   CaminoRoute: typeof CaminoRoute
   JournalRoute: typeof JournalRoute
   ProgresoRoute: typeof ProgresoRoute
+  RepasoRoute: typeof RepasoRoute
   VocabularioRoute: typeof VocabularioRoute
   EstudiarDeckSlugRoute: typeof EstudiarDeckSlugRoute
   LeccionLessonSlugRoute: typeof LeccionLessonSlugRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/progreso'
       fullPath: '/progreso'
       preLoaderRoute: typeof ProgresoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repaso': {
+      id: '/repaso'
+      path: '/repaso'
+      fullPath: '/repaso'
+      preLoaderRoute: typeof RepasoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vocabulario': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaminoRoute: CaminoRoute,
   JournalRoute: JournalRoute,
   ProgresoRoute: ProgresoRoute,
+  RepasoRoute: RepasoRoute,
   VocabularioRoute: VocabularioRoute,
   EstudiarDeckSlugRoute: EstudiarDeckSlugRoute,
   LeccionLessonSlugRoute: LeccionLessonSlugRoute,

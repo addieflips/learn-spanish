@@ -5,7 +5,7 @@ import { ProgressBar } from "~/components/ProgressBar";
 import { ExploreNav } from "~/components/SectionNav";
 import { PATH_LEVELS } from "~/lib/curriculum/levels";
 import { pickNextDeck } from "~/lib/next-deck";
-import { getHome, getNextLesson } from "~/server/functions";
+import { getHome, getNextLesson, hasPractice } from "~/server/functions";
 import type { NextLesson } from "~/server/lessons.server";
 
 // Explore → Inicio (Foundation blueprint §9.2): one recommended next step and
@@ -13,14 +13,17 @@ import type { NextLesson } from "~/server/lessons.server";
 export const Route = createFileRoute("/")({
   loader: async () => {
     const nextLesson = await getNextLesson();
-    if (nextLesson) return { nextLesson, practice: null };
-    // Every built lesson is finished: the next step is keeping words fresh.
+    if (nextLesson) return { nextLesson, practice: null, review: false };
+    // Every built lesson is finished: the next step is typed review of what the
+    // lessons taught, or, with nothing to review, keeping words fresh in a deck.
+    if (await hasPractice()) return { nextLesson: null, practice: null, review: true };
     const home = await getHome();
     const summaries = new Map(home.summaries.map((d) => [d.slug, d]));
     const deck = pickNextDeck(home.decks, summaries, home.cardsSeen);
     const summary = summaries.get(deck.slug);
     return {
       nextLesson: null,
+      review: false,
       practice: { slug: deck.slug, title: deck.title, english: deck.english, due: summary?.due ?? 0 },
     };
   },
@@ -107,8 +110,34 @@ function PracticeCard({ practice }: { practice: { slug: string; title: string; e
   );
 }
 
+function ReviewCard() {
+  return (
+    <article
+      aria-labelledby="next-step-title"
+      className="relative overflow-hidden rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-10 sm:py-9"
+    >
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-azulejo" />
+      <p className="eyebrow text-azulejo">Every lesson ready so far is finished</p>
+      <h2 id="next-step-title" lang="es" className="display mt-3 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
+        Repaso
+      </h2>
+      <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
+        The next unit is in preparation. Until it's ready, a short round of typed review brings back what your lessons taught, in a new
+        way each time, so it stays with you.
+      </p>
+      <Link
+        to="/repaso"
+        className="letterpress mt-7 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1.02rem] text-paper transition-transform duration-200 hover:-translate-y-0.5"
+      >
+        Start a review · 5 min
+        <span aria-hidden="true">→</span>
+      </Link>
+    </article>
+  );
+}
+
 function InicioPage() {
-  const { nextLesson, practice } = Route.useLoaderData();
+  const { nextLesson, practice, review } = Route.useLoaderData();
 
   return (
     <main>
@@ -134,7 +163,13 @@ function InicioPage() {
                 : "Carry on where you left off."}
           </p>
           <div className="mt-8">
-            {nextLesson ? <NextLessonCard next={nextLesson} /> : practice ? <PracticeCard practice={practice} /> : null}
+            {nextLesson ? (
+              <NextLessonCard next={nextLesson} />
+            ) : review ? (
+              <ReviewCard />
+            ) : practice ? (
+              <PracticeCard practice={practice} />
+            ) : null}
           </div>
         </div>
       </section>
@@ -179,6 +214,13 @@ function InicioPage() {
                 See the whole path <span aria-hidden="true">→</span>
               </Link>
             </li>
+            {nextLesson ? (
+              <li>
+                <Link to="/repaso" className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-soft hover:text-terracotta">
+                  Review what you've learned <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link to="/vocabulario" className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-soft hover:text-terracotta">
                 Practise words in Vocabulario <span aria-hidden="true">→</span>

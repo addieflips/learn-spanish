@@ -30,7 +30,7 @@ import { db as getDatabase } from "./db.server";
 type PoolClient = Awaited<ReturnType<ReturnType<typeof getDatabase>["pool"]["connect"]>>;
 
 /** A curriculum concept (F02…) keeps its id; a vocabulary alias is stored under its primary sense. */
-function conceptIdFor(id: string): string {
+export function conceptIdFor(id: string): string {
   return CURRICULUM_CONCEPTS_BY_ID.has(id) ? id : vocabularyConceptIdFor(id);
 }
 

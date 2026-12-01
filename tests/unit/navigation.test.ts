@@ -52,6 +52,7 @@ describe("Explore sections", () => {
 describe("full-screen lessons", () => {
   it("hide the header and tabs only in the lesson player", () => {
     expect(hidesNavigation("/leccion/u01-l01")).toBe(true);
+    expect(hidesNavigation("/repaso")).toBe(true);
     expect(hidesNavigation("/estudiar/saludos")).toBe(false);
     expect(hidesNavigation("/")).toBe(false);
   });

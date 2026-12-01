@@ -1,6 +1,7 @@
 // Starts the app for the browser tests: a throwaway in-memory Postgres with
 // every migration applied, then the normal dev server pointed at it.
 import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { NetlifyDB } from "@netlify/database-dev";
 
@@ -10,6 +11,8 @@ const port = process.env.E2E_PORT ?? "3100";
 const db = new NetlifyDB({ logger: () => {} });
 const url = await db.start();
 await db.applyMigrations(path.join(root, "netlify/database/migrations"));
+// Tests that need saved progress from days ago (review, warm-up) seed it here.
+writeFileSync(path.join(root, "tests/e2e/.db-url"), url);
 
 const server = spawn("npx", ["vite", "dev", "--port", port, "--strictPort"], {
   cwd: root,
