@@ -24,6 +24,8 @@ export const LIMITS = {
   newLearnersPerIp: { max: 30, windowSeconds: 3600 },
   /** Sign-in attempts from one network. */
   signInsPerIp: { max: 20, windowSeconds: 600 },
+  /** Journal saves by one learner: autosave sends one every few seconds while typing. */
+  journalWritesPerLearner: { max: 60, windowSeconds: 60 },
   /** Progress resets by one learner. */
   resetsPerLearner: { max: 10, windowSeconds: 3600 },
 } as const satisfies Record<string, Limit>;

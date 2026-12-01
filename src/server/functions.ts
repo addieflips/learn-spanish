@@ -16,6 +16,18 @@ import {
   restartLessonData,
   submitAnswerData,
 } from "./lessons.server";
+import {
+  JournalError,
+  deleteEntryData,
+  discardDraftData,
+  exportJournalData,
+  getEntryData,
+  getJournalData,
+  getPromptData,
+  saveDraftData,
+  saveEntryData,
+} from "./journal.server";
+import { MAX_ENTRY_CHARS } from "./journal-store.server";
 import { loadPlacement } from "./placement-result.server";
 import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerData } from "./placement.server";
 import {
@@ -278,3 +290,73 @@ export const submitPlacementAnswer = createServerFn({ method: "POST" })
 export const restartPlacement = createServerFn({ method: "POST" }).handler(() =>
   withFriendlyErrors("placement", () => restartPlacementData()),
 );
+
+// ---------------------------------------------------------------------------
+// Journal (R4). Private: every handler reads and writes only the learner's own
+// entries (journal.server.ts filters by the cookie's learner id).
+
+const ENTRY_ID = /^[0-9a-f-]{36}$/;
+const PROMPT_ID = /^J\.U\d{2}$/;
+
+function checkEntryId(value: unknown): string {
+  if (typeof value !== "string" || !ENTRY_ID.test(value)) throw new JournalError("This entry isn't here.");
+  return value;
+}
+
+function checkJournalText(data: { id?: unknown; text?: unknown; promptId?: unknown } | undefined) {
+  if (!data || typeof data.text !== "string") throw new JournalError("Missing text");
+  // A little room over the limit so the server can say why, not just refuse.
+  if (data.text.length > MAX_ENTRY_CHARS + 200) throw new JournalError(`An entry can be up to ${MAX_ENTRY_CHARS} characters.`);
+  return {
+    id: data.id == null ? null : checkEntryId(data.id),
+    text: data.text,
+    promptId: typeof data.promptId === "string" && PROMPT_ID.test(data.promptId) ? data.promptId : null,
+  };
+}
+
+/** Errors the learner can act on ("Write something first") pass through; others become friendly. */
+async function journalAction<T>(key: "journal" | "journalSave", action: () => Promise<T>): Promise<T> {
+  try {
+    return await action();
+  } catch (error) {
+    if (error instanceof JournalError) {
+      const plain = new Error(error.message);
+      plain.stack = undefined;
+      throw plain;
+    }
+    return withFriendlyErrors(key, () => {
+      throw error;
+    });
+  }
+}
+
+export const getJournal = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("journal", getJournalData));
+
+export const getJournalEntry = createServerFn({ method: "GET" })
+  .validator((data: { id: string }) => {
+    // A malformed id is just an entry that isn't here.
+    return { id: typeof data?.id === "string" && ENTRY_ID.test(data.id) ? data.id : null };
+  })
+  .handler(({ data }) => withFriendlyErrors("journal", async () => (data.id ? getEntryData(data.id) : null)));
+
+export const getJournalPrompt = createServerFn({ method: "GET" })
+  .validator((data: { promptId: string }) => ({ promptId: typeof data?.promptId === "string" && PROMPT_ID.test(data.promptId) ? data.promptId : null }))
+  .handler(({ data }) => withFriendlyErrors("journal", async () => (data.promptId ? getPromptData(data.promptId) : null)));
+
+export const saveJournalDraft = createServerFn({ method: "POST" })
+  .validator((data: { id: string | null; text: string; promptId: string | null }) => checkJournalText(data))
+  .handler(({ data }) => journalAction("journalSave", () => saveDraftData(data)));
+
+export const saveJournalEntry = createServerFn({ method: "POST" })
+  .validator((data: { id: string | null; text: string; promptId: string | null }) => checkJournalText(data))
+  .handler(({ data }) => journalAction("journalSave", () => saveEntryData(data)));
+
+export const discardJournalDraft = createServerFn({ method: "POST" })
+  .validator((data: { id: string }) => ({ id: checkEntryId(data?.id) }))
+  .handler(({ data }) => journalAction("journalSave", () => discardDraftData(data)));
+
+export const deleteJournalEntry = createServerFn({ method: "POST" })
+  .validator((data: { id: string }) => ({ id: checkEntryId(data?.id) }))
+  .handler(({ data }) => journalAction("journalSave", () => deleteEntryData(data)));
+
+export const exportJournal = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("journal", exportJournalData));

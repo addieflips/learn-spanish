@@ -2,6 +2,7 @@
 // lesson warm-up and practice rounds). The page passes in how an answer is
 // saved; grading always happens on the server.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { ListenControls } from "~/components/audio/ListenControls";
 import { BlockView } from "~/components/lesson/Blocks";
 import { RichText, plainText } from "~/components/lesson/RichText";
@@ -295,6 +296,20 @@ function Feedback({ result, counts, helpUsed }: { result: AnswerResult; counts: 
       <p className="mt-1.5 text-[0.95rem] text-ink-soft">
         <RichText text={result.explanation} />
       </p>
+      {result.journalEntryId ? (
+        <p className="mt-3 text-[0.95rem] text-ink">
+          Your text is saved in your journal.{" "}
+          <Link
+            to="/journal/$entryId"
+            params={{ entryId: result.journalEntryId }}
+            target="_blank"
+            className="underline decoration-rule underline-offset-4 hover:text-terracotta"
+          >
+            Open it
+          </Link>{" "}
+          any time to read it again or keep working on it.
+        </p>
+      ) : null}
       <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-faint">
         {result.countsTowardMastery
           ? "Saved as evidence · mastery needs success on several different days"
@@ -406,7 +421,7 @@ function ChoiceInput({
 const SPECIAL = ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"];
 
 /** Buttons that type Spanish letters a keyboard may not have. A keyboard, not a hint. */
-function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>; disabled: boolean }) {
+export function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>; disabled: boolean }) {
   const [upper, setUpper] = useState(false);
   const insert = (ch: string) => {
     const input = target.current;

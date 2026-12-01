@@ -29,6 +29,7 @@ import { clipFor } from "./audio.server";
 import { loadPlacement, type Placement } from "./placement-result.server";
 import { db as getDatabase } from "./db.server";
 import { recordEvidenceIn } from "./evidence.server";
+import { saveLessonTextIn } from "./journal-store.server";
 import type { LessonProgressRow, PoolClient } from "./lesson-progress.server";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
 
@@ -109,6 +110,8 @@ export interface AnswerResult {
   transcript?: string;
   /** How the answer was saved: as dictation (listened) or as the written version. */
   recordedAs: "listening" | "reading";
+  /** A Journal task's text, kept in the Journal as this entry. */
+  journalEntryId?: string;
 }
 
 export class LessonError extends Error {}
@@ -538,8 +541,19 @@ export async function submitAnswerData(input: AnswerInput): Promise<AnswerResult
   // Copying a model, opening a hint, or replaying / slowing the audio is help.
   const helpUsed = input.helpUsed || (listened && !!input.audioHelp) || (activity.kind === "type" && !!activity.model);
   const activityType = listened ? "DI" : activity.activityType;
+  let journalEntryId = null as string | null;
   const recorded = await withPosition(lesson, index, input.localDate, async (p) => {
     if (p.alreadyDone) return false;
+    // A Journal task's text lands in the Journal (Blueprint §10.3), right or
+    // not: it's the learner's writing. A copy of the lesson's model isn't.
+    if (activity.activityType === "JO" && input.response.kind === "type" && graded.errorTag !== "copia-modelo") {
+      journalEntryId = await saveLessonTextIn(p.client, p.learnerId, {
+        lessonId: lesson.id,
+        activityId: activity.id,
+        prompt: activity.prompt,
+        text: input.response.text,
+      });
+    }
     await recordEvidenceIn(p.client, p.learnerId, {
       conceptId: activity.concept,
       direction: activity.direction,
@@ -566,6 +580,7 @@ export async function submitAnswerData(input: AnswerInput): Promise<AnswerResult
     recorded,
     ...(listened && activity.listen ? { transcript: activity.listen.text } : {}),
     recordedAs: listened ? "listening" : "reading",
+    ...(journalEntryId ? { journalEntryId } : {}),
   };
 }
 
