@@ -139,6 +139,13 @@ export interface TypeActivity extends Graded {
   hint?: string;
   /** Feedback for particular wrong answers (compared like answers). */
   wrong?: { answer: string; feedback: string; tag?: string }[];
+  /**
+   * Answers that count as correct but get a note: a valid regional variant
+   * (*tomate*, *banana*), or a slip the curriculum tags without taking the
+   * word's evidence away (a wrong *el/la* before Unit 8, a missing accent mark
+   * in written recall, M5). Compared like answers.
+   */
+  accepted?: { answer: string; feedback: string; tag?: string }[];
   placeholder?: string;
 }
 

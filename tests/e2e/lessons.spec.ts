@@ -209,3 +209,30 @@ test("lesson work shows on Progreso as a study day, unit by unit", async ({ page
   await expect(page.getByText("Acierto")).toHaveCount(0);
   await expectNoSideScroll(page);
 });
+
+test("Unit 6: a word without its el/la still counts, with a note", async ({ page }) => {
+  await page.goto("/unidad/u06");
+  await expect(page.getByRole("heading", { name: "Vocabulario cotidiano fundamental" })).toBeVisible();
+  await expect(page.getByText("0 of 12 finished")).toBeVisible();
+
+  await page.goto("/leccion/u06-l08");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lupe's house on a video call" })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: "Hay: there is, there are" })).toBeVisible();
+  await next(page);
+  for (const heading of [/Hay dos sillas/, /Which is right/]) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press("1");
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByRole("heading", { name: /The kitchen/ })).toBeVisible();
+  await page.getByRole("textbox").fill("cocina");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expect(page.getByText(/Learn it with its article/)).toBeVisible();
+  await expect(page.getByText(/Saved as evidence/)).toBeVisible();
+  await expectNoSideScroll(page);
+});

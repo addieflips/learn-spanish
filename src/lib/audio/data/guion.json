@@ -768,7 +768,8 @@
       "text": "cuatro",
       "note": "The word «cuatro» said on its own, clearly.",
       "activities": [
-        "U04.L03.a09"
+        "U04.L03.a09",
+        "U06.L04.a10"
       ]
     },
     {
@@ -1193,6 +1194,386 @@
       "note": "The word «Perú» said on its own, clearly.",
       "activities": [
         "U05.L09.a13"
+      ]
+    },
+    {
+      "ref": "la-mamá",
+      "text": "la mamá",
+      "note": "«la mamá», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a05"
+      ]
+    },
+    {
+      "ref": "el-hermano",
+      "text": "el hermano",
+      "note": "«el hermano», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a06"
+      ]
+    },
+    {
+      "ref": "la-hermana",
+      "text": "la hermana",
+      "note": "«la hermana», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a07",
+        "U06.L12.a07"
+      ]
+    },
+    {
+      "ref": "la-niña",
+      "text": "la niña",
+      "note": "«la niña», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a08"
+      ]
+    },
+    {
+      "ref": "el-amigo",
+      "text": "el amigo",
+      "note": "«el amigo», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a09"
+      ]
+    },
+    {
+      "ref": "la-familia",
+      "text": "la familia",
+      "note": "«la familia», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a10"
+      ]
+    },
+    {
+      "ref": "el-señor",
+      "text": "el señor",
+      "note": "«el señor», clearly, as a word on its own.",
+      "activities": [
+        "U06.L03.a11"
+      ]
+    },
+    {
+      "ref": "cinco",
+      "text": "cinco",
+      "note": "The number «cinco» on its own.",
+      "activities": [
+        "U06.L04.a05"
+      ]
+    },
+    {
+      "ref": "nueve",
+      "text": "nueve",
+      "note": "The number «nueve» on its own.",
+      "activities": [
+        "U06.L04.a06"
+      ]
+    },
+    {
+      "ref": "diez",
+      "text": "diez",
+      "note": "The number «diez» on its own.",
+      "activities": [
+        "U06.L04.a07",
+        "U06.L12.a12"
+      ]
+    },
+    {
+      "ref": "seis",
+      "text": "seis",
+      "note": "The number «seis» on its own.",
+      "activities": [
+        "U06.L04.a08"
+      ]
+    },
+    {
+      "ref": "siete",
+      "text": "siete",
+      "note": "The number «siete» on its own.",
+      "activities": [
+        "U06.L04.a09",
+        "U06.L12.a11"
+      ]
+    },
+    {
+      "ref": "el-celular",
+      "text": "el celular",
+      "note": "«el celular», clearly, as a word on its own.",
+      "activities": [
+        "U06.L05.a10"
+      ]
+    },
+    {
+      "ref": "la-mochila",
+      "text": "la mochila",
+      "note": "«la mochila», clearly, as a word on its own.",
+      "activities": [
+        "U06.L05.a11"
+      ]
+    },
+    {
+      "ref": "el-lápiz",
+      "text": "el lápiz",
+      "note": "«el lápiz», clearly, as a word on its own.",
+      "activities": [
+        "U06.L05.a12"
+      ]
+    },
+    {
+      "ref": "el-café",
+      "text": "el café",
+      "note": "«el café», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a06"
+      ]
+    },
+    {
+      "ref": "el-agua",
+      "text": "el agua",
+      "note": "«el agua», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a07"
+      ]
+    },
+    {
+      "ref": "el-jugo",
+      "text": "el jugo",
+      "note": "«el jugo», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a08"
+      ]
+    },
+    {
+      "ref": "la-leche",
+      "text": "la leche",
+      "note": "«la leche», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a09"
+      ]
+    },
+    {
+      "ref": "el-pan",
+      "text": "el pan",
+      "note": "«el pan», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a10"
+      ]
+    },
+    {
+      "ref": "la-taza",
+      "text": "la taza",
+      "note": "«la taza», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a11"
+      ]
+    },
+    {
+      "ref": "el-vaso",
+      "text": "el vaso",
+      "note": "«el vaso», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a12",
+        "U06.L12.a06"
+      ]
+    },
+    {
+      "ref": "la-cuenta",
+      "text": "la cuenta",
+      "note": "«la cuenta», clearly, as a word on its own.",
+      "activities": [
+        "U06.L06.a13"
+      ]
+    },
+    {
+      "ref": "el-jitomate",
+      "text": "el jitomate",
+      "note": "«el jitomate», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a05"
+      ]
+    },
+    {
+      "ref": "el-aguacate",
+      "text": "el aguacate",
+      "note": "«el aguacate», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a06"
+      ]
+    },
+    {
+      "ref": "el-limón",
+      "text": "el limón",
+      "note": "«el limón», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a07"
+      ]
+    },
+    {
+      "ref": "el-plátano",
+      "text": "el plátano",
+      "note": "«el plátano», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a08"
+      ]
+    },
+    {
+      "ref": "la-manzana",
+      "text": "la manzana",
+      "note": "«la manzana», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a09"
+      ]
+    },
+    {
+      "ref": "los-frijoles",
+      "text": "los frijoles",
+      "note": "«los frijoles», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a10"
+      ]
+    },
+    {
+      "ref": "la-fruta",
+      "text": "la fruta",
+      "note": "«la fruta», clearly, as a word on its own.",
+      "activities": [
+        "U06.L07.a11"
+      ]
+    },
+    {
+      "ref": "la-cocina",
+      "text": "la cocina",
+      "note": "«la cocina», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a05"
+      ]
+    },
+    {
+      "ref": "la-cama",
+      "text": "la cama",
+      "note": "«la cama», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a06"
+      ]
+    },
+    {
+      "ref": "la-silla",
+      "text": "la silla",
+      "note": "«la silla», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a07"
+      ]
+    },
+    {
+      "ref": "la-puerta",
+      "text": "la puerta",
+      "note": "«la puerta», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a08"
+      ]
+    },
+    {
+      "ref": "la-ventana",
+      "text": "la ventana",
+      "note": "«la ventana», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a09"
+      ]
+    },
+    {
+      "ref": "el-cuarto",
+      "text": "el cuarto",
+      "note": "«el cuarto», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a10"
+      ]
+    },
+    {
+      "ref": "la-mesa",
+      "text": "la mesa",
+      "note": "«la mesa», clearly, as a word on its own.",
+      "activities": [
+        "U06.L08.a11"
+      ]
+    },
+    {
+      "ref": "la-tienda",
+      "text": "la tienda",
+      "note": "«la tienda», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a05"
+      ]
+    },
+    {
+      "ref": "la-escuela",
+      "text": "la escuela",
+      "note": "«la escuela», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a06"
+      ]
+    },
+    {
+      "ref": "el-parque",
+      "text": "el parque",
+      "note": "«el parque», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a07"
+      ]
+    },
+    {
+      "ref": "la-farmacia",
+      "text": "la farmacia",
+      "note": "«la farmacia», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a08"
+      ]
+    },
+    {
+      "ref": "la-calle",
+      "text": "la calle",
+      "note": "«la calle», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a09"
+      ]
+    },
+    {
+      "ref": "el-perro",
+      "text": "el perro",
+      "note": "«el perro», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a10"
+      ]
+    },
+    {
+      "ref": "el-pájaro",
+      "text": "el pájaro",
+      "note": "«el pájaro», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a11"
+      ]
+    },
+    {
+      "ref": "el-caballo",
+      "text": "el caballo",
+      "note": "«el caballo», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a12"
+      ]
+    },
+    {
+      "ref": "el-pez",
+      "text": "el pez",
+      "note": "«el pez», clearly, as a word on its own.",
+      "activities": [
+        "U06.L09.a13"
+      ]
+    },
+    {
+      "ref": "la-llave",
+      "text": "la llave",
+      "note": "«la llave», clearly, as a word on its own.",
+      "activities": [
+        "U06.L12.a08"
       ]
     }
   ]

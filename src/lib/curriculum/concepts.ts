@@ -35,11 +35,15 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "F28", kind: "sonido", name: "Melody: questions and statements" },
   { id: "F29", kind: "sonido", name: "Linking words in speech" },
   { id: "F38", kind: "sonido", name: "Spellings learned word by word (b/v, s/c/z, y/ll, g/j, h)" },
+  { id: "F41", kind: "sonido", name: "Capitals only for names: days of the week in lower case" },
+  { id: "F42", kind: "sonido", name: "Numbers in figures and in words" },
   { id: "F43", kind: "sonido", name: "A letter's name is not its sound" },
   { id: "F44", kind: "sonido", name: "Alphabetical order (ñ after n; ch and ll inside c and l)" },
   { id: "F45", kind: "sonido", name: "Letters and sounds: grapheme and phoneme" },
   { id: "F46", kind: "sonido", name: "Open and closed syllables" },
   { id: "P01", kind: "pragmatica", name: "Greetings for the time of day and the relationship" },
+  { id: "P02", kind: "pragmatica", name: "Tú or usted: choosing in clear situations" },
+  { id: "P03", kind: "pragmatica", name: "Courtesy: gracias, por favor, con permiso, disculpe, perdón" },
   { id: "P04", kind: "pragmatica", name: "Asking someone to repeat (¿Mande?, ¿Cómo?, ¿Perdón?)" },
 ];
 
