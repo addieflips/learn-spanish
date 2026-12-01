@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -37,6 +37,7 @@ describe("lesson content", () => {
     expect(UNITS[12].lessons.map((l) => l.id)).toEqual(lessonIds("U13", 14));
     expect(UNITS[13].lessons.map((l) => l.id)).toEqual(lessonIds("U14", 14));
     expect(UNITS[14].lessons.map((l) => l.id)).toEqual(lessonIds("U15", 12));
+    expect(UNITS[15].lessons.map((l) => l.id)).toEqual(lessonIds("U16", 9));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -661,5 +662,48 @@ describe("grading in Units 2–4", () => {
     expect(g("U15.L12.a10", host.replace("¿Tienen wifi", "¿Tienes wifi")).correct).toBe(false);
     expect(g("U15.L12.a12", "Soy Kim Lee, mi teléfono es 55 9876 5432.").correct).toBe(true);
     expect(g("U15.L12.a13", "No puedo, tengo que estudiar. ¿Y si vamos el domingo?").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 16", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reflexive verbs: the pronoun, its person and its place", () => {
+    expect(g("U16.L01.a05", "levanto")).toMatchObject({ correct: false, errorTag: "reflexivo-sin-pronombre" });
+    expect(g("U16.L01.a06", "me ducho")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U16.L01.a06", "me bano")).toMatchObject({ correct: false, errorTag: "letra-enie" });
+    expect(g("U16.L01.a07", "me lavo mis dientes")).toMatchObject({ correct: true, errorTag: "posesivo-con-ropa" });
+    expect(g("U16.L01.a14", "Me despierto a las 6. Me levanto, me baño, me visto y me voy al trabajo.").correct).toBe(true);
+    expect(g("U16.L01.a14", "Despierto a las 6. Levanto, me baño, me visto y me voy.").correct).toBe(false);
+    expect(g("U16.L02.a07", "se levantamos")).toMatchObject({ correct: false, errorTag: "reflexivo-concordancia" });
+    expect(g("U16.L02.a12", "Me levanto a las seis y mis hijos se levantan a las siete.").correct).toBe(true);
+    expect(g("U16.L02.a12", "Me levanto a las seis y nosotros se levantamos a las siete.").correct).toBe(false);
+    expect(g("U16.L03.a05", "Voy me a bañar")).toMatchObject({ correct: false, errorTag: "pronombre-en-medio" });
+    expect(g("U16.L03.a05", "Me voy a bañarme")).toMatchObject({ correct: false, errorTag: "pronombre-duplicado" });
+    expect(g("U16.L03.a10", "Mañana me voy a levantar tarde y voy a bañarme con calma.").correct).toBe(true);
+    expect(g("U16.L03.a10", "Mañana voy me a levantar tarde y me voy a bañarme.").correct).toBe(false);
+    expect(g("U16.L04.a09", "Me pongo mi chamarra")).toMatchObject({ correct: true, errorTag: "posesivo-con-ropa" });
+    expect(g("U16.L04.a13", "Hace mucho frío. Tienes que ponerte una chamarra y una bufanda.").correct).toBe(true);
+  });
+
+  test("frequency, -mente, comprehension and the Journal text", () => {
+    expect(g("U16.L05.a07", "No desayuno nunca").correct).toBe(true);
+    expect(g("U16.L05.a07", "Nunca no desayuno")).toMatchObject({ correct: false, errorTag: "nunca-no-antepuesto" });
+    expect(g("U16.L05.a10", "No tomo café nunca.").correct).toBe(true);
+    expect(g("U16.L05.a10", "Nunca no tomo café.").correct).toBe(false);
+    expect(g("U16.L05.a11", "Casi nunca cocino. Voy al cine dos veces al mes.").correct).toBe(true);
+    expect(g("U16.L06.a03", "tranquilomente")).toMatchObject({ correct: false, errorTag: "mente-desde-masculino" });
+    expect(g("U16.L06.a04", "facilmente")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U16.L06.a09", "Mi papá maneja muy despacio.").correct).toBe(true);
+    expect(g("U16.L07.a04", "at 4 in the afternoon").correct).toBe(true);
+    expect(g("U16.L07.a04", "4 in the morning").correct).toBe(false);
+    expect(g("U16.L08.a03", "¿A qué hora te bañas?").correct).toBe(true);
+    expect(g("U16.L08.a03", "¿A qué hora se baña?")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    const day =
+      "Entre semana me levanto a las seis y media. Me baño, me visto y siempre desayuno con mis hijos. Me voy a la oficina a las ocho. A veces como con mis compañeros y casi nunca regreso tarde. En la noche cocino, leo un rato y me acuesto a las once. Lo que más me gusta es el desayuno con mis hijos.";
+    expect(g("U16.L08.a08", day).correct).toBe(true);
+    expect(g("U16.L08.a08", day.replace(/siempre |A veces |casi nunca /g, "")).correct).toBe(false);
+    expect(g("U16.L09.a12", "La abuela se despierta a las seis todos los días. Lleva a los nietos a la escuela de lunes a viernes. Va al mercado dos veces a la semana. Se acuesta a las nueve.").correct).toBe(true);
   });
 });

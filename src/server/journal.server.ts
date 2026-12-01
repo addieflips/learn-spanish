@@ -8,7 +8,7 @@ import { db as getDatabase } from "./db.server";
 import { LIMITS, clientIp, hit } from "./rate-limit.server";
 import { ensureLearnerId, readLearnerId } from "./progress.server";
 import { getNextLessonData } from "./lessons.server";
-import { JOURNAL_PROMPTS_BY_ID, promptsUpTo, type JournalPrompt } from "~/lib/curriculum/journal-prompts";
+import { JOURNAL_PROMPTS, JOURNAL_PROMPTS_BY_ID, promptsUpTo, type JournalPrompt } from "~/lib/curriculum/journal-prompts";
 import { LESSONS_BY_ID } from "~/lib/curriculum";
 import { MAX_ENTRY_CHARS, addVersion, cleanText } from "./journal-store.server";
 
@@ -100,7 +100,7 @@ async function limitWrite() {
 async function currentUnitId(learnerId: string | null): Promise<string | null> {
   const next = await getNextLessonData(learnerId);
   if (next) return `U${String(next.unitNumber).padStart(2, "0")}`;
-  return learnerId ? "U15" : null;
+  return learnerId ? (JOURNAL_PROMPTS.at(-1)?.unit ?? null) : null;
 }
 
 export async function getJournalData(): Promise<JournalData> {
