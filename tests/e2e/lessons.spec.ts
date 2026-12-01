@@ -311,3 +311,32 @@ test("Unit 9: adjectives, with a regional word kept right", async ({ page }) => 
   await expect(page.getByText(/Right in Spain/)).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 10: tú or usted, and the accent mark on él", async ({ page }) => {
+  await page.goto("/unidad/u10");
+  await expect(page.getByRole("heading", { name: "Verbos, infinitivos y pronombres básicos" })).toBeVisible();
+  await expect(page.getByText("0 of 14 finished")).toBeVisible();
+
+  await page.goto("/leccion/u10-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /Who: yo, tú, usted/ })).toBeVisible();
+  await next(page);
+  for (const [heading, key] of [[/girl of about eight/, "1"], [/man you don't know/, "1"], [/waiter/, "1"], [/Your brother/, "2"], [/doctor at the clinic/, "1"], [/Luis/, "1"]] as const) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press(key);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByRole("heading", { name: /Talking about Lupe/ })).toBeVisible();
+  await page.getByRole("textbox").fill("ella");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Mr. Ramírez/ })).toBeVisible();
+  await page.getByRole("textbox").fill("el");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/takes the accent mark/)).toBeVisible();
+  await expectNoSideScroll(page);
+});

@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -31,6 +31,7 @@ describe("lesson content", () => {
     expect(UNITS[6].lessons.map((l) => l.id)).toEqual(lessonIds("U07", 11));
     expect(UNITS[7].lessons.map((l) => l.id)).toEqual(lessonIds("U08", 10));
     expect(UNITS[8].lessons.map((l) => l.id)).toEqual(lessonIds("U09", 8));
+    expect(UNITS[9].lessons.map((l) => l.id)).toEqual(lessonIds("U10", 14));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -329,5 +330,34 @@ describe("grading in Units 2–4", () => {
     expect(grade(find("U09.L05.a12"), { kind: "type", text: "el tío alto" }).correct).toBe(true);
     expect(grade(find("U09.L05.a12"), { kind: "type", text: "el señor grande" })).toMatchObject({ correct: false, errorTag: "grande-alto" });
     expect(grade(find("U09.L06.a09"), { kind: "type", text: "Mi cuarto es pequeño, pero bonito." }).correct).toBe(true);
+  });
+  test("Unit 10: tú/usted, marks that matter, and forms by analogy", () => {
+    const tu = find("U10.L01.a10");
+    expect(grade(tu, { kind: "type", text: "tú" }).correct).toBe(true);
+    expect(grade(tu, { kind: "type", text: "tu" })).toMatchObject({ correct: false, errorTag: "tilde-tu" });
+    const teacher = find("U10.L01.a11");
+    expect(grade(teacher, { kind: "type", text: "¿Cómo está usted?" }).correct).toBe(true);
+    expect(grade(teacher, { kind: "type", text: "Cómo está usted?" })).toMatchObject({ correct: true, errorTag: "signos" });
+    expect(grade(teacher, { kind: "type", text: "¿Cómo estás, usted?" })).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(grade(find("U10.L09.a07"), { kind: "type", text: "esta" })).toMatchObject({ correct: false, errorTag: "tilde-esta" });
+    expect(grade(find("U10.L07.a03"), { kind: "choice", choice: 1 })).toMatchObject({ correct: false, errorTag: "terminacion-grupo" });
+    expect(grade(find("U10.L14.a07"), { kind: "type", text: "subimos" }).correct).toBe(true);
+  });
+
+  test("Unit 10: ser/estar, professions, al, and Mexican home", () => {
+    expect(grade(find("U10.L08.a08"), { kind: "type", text: "Rosa es una doctora." })).toMatchObject({ correct: false, errorTag: "articulo-profesion" });
+    const nat = find("U10.L08.a10");
+    expect(grade(nat, { kind: "type", text: "Es mexicana." }).correct).toBe(true);
+    expect(grade(nat, { kind: "type", text: "Es Mexicana." })).toMatchObject({ correct: false, errorTag: "nacionalidad-mayuscula" });
+    expect(grade(find("U10.L10.a11"), { kind: "type", text: "es" })).toMatchObject({ correct: false, errorTag: "ser-estar" });
+    expect(grade(find("U10.L12.a08"), { kind: "type", text: "Luis va a el banco." })).toMatchObject({ correct: false, errorTag: "al-contraccion" });
+    expect(grade(find("U10.L12.a10"), { kind: "type", text: "Vamos a la casa." })).toMatchObject({ correct: true, errorTag: "variante" });
+    const sat = find("U10.L12.a13");
+    expect(grade(sat, { kind: "type", text: "El sábado voy al parque." }).correct).toBe(true);
+    expect(grade(sat, { kind: "type", text: "El sábado voy a el parque." })).toMatchObject({ correct: false, errorTag: "al-contraccion" });
+    const friend = find("U10.L09.a14");
+    expect(grade(friend, { kind: "type", text: "Estoy en casa. Estoy cansada. ¿Y tú?" }).correct).toBe(true);
+    expect(grade(find("U10.L13.a15"), { kind: "type", text: "Quiero un café y dos tacos, por favor." }).correct).toBe(true);
+    expect(grade(find("U10.L13.a11"), { kind: "type", text: "Quiero un jugo." })).toMatchObject({ correct: false, errorTag: "por-favor" });
   });
 });
