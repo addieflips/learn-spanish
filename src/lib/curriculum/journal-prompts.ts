@@ -159,6 +159,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*quiero, prefiero, puedo, vuelvo* (the boot)", "*es que…* and *¿y si mejor…?*", "*salgo, traigo, hago*"],
     placeholder: "Este fin de semana quiero…",
   },
+  {
+    id: "J.U18",
+    unit: "U18",
+    title: "Ahora mismo",
+    prompt: "Right now, as you write: where are you, what are you doing, and what are the people around you doing? Then say what you usually do at this time.",
+    tryToUse: ["*estoy / está / están* + *-ando, -iendo*", "*leyendo, durmiendo, diciendo*", "The simple present for what you usually do"],
+    placeholder: "Ahora mismo estoy…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

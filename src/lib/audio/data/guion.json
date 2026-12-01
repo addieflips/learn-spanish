@@ -2140,6 +2140,38 @@
       "activities": [
         "U17.L08.a15"
       ]
+    },
+    {
+      "ref": "de-parte-de-quién",
+      "text": "¿De parte de quién?",
+      "note": "«¿De parte de quién?», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U18.L03.a08"
+      ]
+    },
+    {
+      "ref": "habla-sam-está-ana",
+      "text": "Habla Sam. ¿Está Ana?",
+      "note": "«Habla Sam. ¿Está Ana?», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U18.L03.a09"
+      ]
+    },
+    {
+      "ref": "cincuenta-y-cinco-treinta-y-uno-veinte-cuarenta-y-cuatro-setenta-y-ocho",
+      "text": "cincuenta y cinco, treinta y uno, veinte, cuarenta y cuatro, setenta y ocho",
+      "note": "«cincuenta y cinco, treinta y uno, veinte, cuarenta y cuatro, setenta y ocho», in pairs, as numbers are said on the phone in Mexico.",
+      "activities": [
+        "U18.L05.a05"
+      ]
+    },
+    {
+      "ref": "cincuenta-y-cinco-cuarenta-y-dos-diez-ochenta-y-ocho-treinta-y-seis",
+      "text": "cincuenta y cinco, cuarenta y dos, diez, ochenta y ocho, treinta y seis",
+      "note": "«cincuenta y cinco, cuarenta y dos, diez, ochenta y ocho, treinta y seis», in pairs, as numbers are said on the phone in Mexico.",
+      "activities": [
+        "U18.L07.a04"
+      ]
     }
   ]
 }
