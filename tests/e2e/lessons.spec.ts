@@ -280,3 +280,34 @@ test("Unit 8: the article is the objective now", async ({ page }) => {
   await expect(page.getByText(/think of/)).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 9: adjectives, with a regional word kept right", async ({ page }) => {
+  await page.goto("/unidad/u09");
+  await expect(page.getByRole("heading", { name: "Adjetivos y concordancia" })).toBeVisible();
+  await expect(page.getByText("0 of 8 finished")).toBeVisible();
+
+  await page.goto("/leccion/u09-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Three backpacks" })).toBeVisible();
+  await next(page);
+  for (const heading of [/which word says what the cat is like/, /describes…/]) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press("1");
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  for (const [heading, answer] of [[/the pencil is yellow/, "amarillo"], [/the book is green/, "verde"]] as const) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.getByRole("textbox").fill(answer);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByRole("heading", { name: /the dog is brown/ })).toBeVisible();
+  await page.getByRole("textbox").fill("marrón");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expect(page.getByText(/Right in Spain/)).toBeVisible();
+  await expectNoSideScroll(page);
+});

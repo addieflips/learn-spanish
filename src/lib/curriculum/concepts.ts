@@ -44,6 +44,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G01", kind: "gramatica", name: "Gender: every noun is masculine or feminine" },
   { id: "G02", kind: "gramatica", name: "Number: singular and plural" },
   { id: "G03", kind: "gramatica", name: "Articles: el, la, los, las, un, una, unos, unas" },
+  { id: "G04", kind: "gramatica", name: "Agreement of adjectives with the noun (gender and number)" },
+  { id: "G120", kind: "gramatica", name: "Adjective position" },
   { id: "G106", kind: "gramatica", name: "Nouns: words that name" },
   { id: "G107", kind: "gramatica", name: "Verbs and their dictionary form (-ar, -er, -ir)" },
   { id: "G108", kind: "gramatica", name: "Adjectives: words that describe" },

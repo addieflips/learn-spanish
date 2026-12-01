@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -30,6 +30,7 @@ describe("lesson content", () => {
     expect(UNITS[5].lessons.map((l) => l.id)).toEqual(lessonIds("U06", 12));
     expect(UNITS[6].lessons.map((l) => l.id)).toEqual(lessonIds("U07", 11));
     expect(UNITS[7].lessons.map((l) => l.id)).toEqual(lessonIds("U08", 10));
+    expect(UNITS[8].lessons.map((l) => l.id)).toEqual(lessonIds("U09", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -315,5 +316,18 @@ describe("grading in Units 2–4", () => {
     expect(grade(limon, { kind: "type", text: "los limóns" })).toMatchObject({ correct: false, errorTag: "plural-consonante" });
     expect(grade(find("U08.L06.a07"), { kind: "type", text: "los pezes" })).toMatchObject({ correct: false, errorTag: "plural-z" });
     expect(grade(find("U08.L05.a10"), { kind: "type", text: "el papa" })).toMatchObject({ correct: false, errorTag: "tilde-papa" });
+  });
+  test("Unit 9: adjectives agree, sit after the noun, and regional words stay right", () => {
+    const apples = find("U09.L02.a07");
+    expect(grade(apples, { kind: "type", text: "las manzanas rojas" }).correct).toBe(true);
+    expect(grade(apples, { kind: "type", text: "las manzanas rojos" })).toMatchObject({ correct: false, errorTag: "concordancia-genero" });
+    expect(grade(apples, { kind: "type", text: "las manzanas roja" })).toMatchObject({ correct: false, errorTag: "concordancia-numero" });
+    expect(grade(find("U09.L01.a07"), { kind: "type", text: "la verde mochila" })).toMatchObject({ correct: false, errorTag: "posicion-adj" });
+    expect(grade(find("U09.L01.a06"), { kind: "type", text: "marrón" })).toMatchObject({ correct: true, errorTag: "variante" });
+    expect(grade(find("U09.L03.a05"), { kind: "type", text: "unos niños felizes" })).toMatchObject({ correct: false, errorTag: "plural-z" });
+    expect(grade(find("U09.L05.a08"), { kind: "type", text: "un buen café" }).correct).toBe(true);
+    expect(grade(find("U09.L05.a12"), { kind: "type", text: "el tío alto" }).correct).toBe(true);
+    expect(grade(find("U09.L05.a12"), { kind: "type", text: "el señor grande" })).toMatchObject({ correct: false, errorTag: "grande-alto" });
+    expect(grade(find("U09.L06.a09"), { kind: "type", text: "Mi cuarto es pequeño, pero bonito." }).correct).toBe(true);
   });
 });
