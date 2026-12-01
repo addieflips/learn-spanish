@@ -6,6 +6,59 @@ sections rather than rewriting someone else's.
 
 ---
 
+## AI tutor Phase A: your data and the tutor's foundation (December 1, 2026)
+
+Addie approved the tutor plan (https://claude.ai/artifact/Uce9j3PGh5A2bbRLoxXMLJ)
+on Dec 1: Claude Opus 5.5 (`claude-opus-5-5`), a $25 monthly spend cap set in
+the Claude Console, learner opt-in before any text is sent, and tutor messages
+deleted after 90 days. Phase A builds everything that needs no API key and
+makes no AI call.
+
+### What was built
+
+- **Your data (Me → Settings → Tus datos).** "Download all my data" saves one
+  JSON file with everything stored about the learner (account email, study
+  days, lessons, evidence, cards, journal with versions, preferences, consents
+  and all tutor tables). "Delete everything…" asks the learner to type
+  *borrar*, then deletes the learner row (every table cascades), their
+  rate-limit rows and the cookie, and removes the Firebase sign-in (or signs
+  out if Firebase refuses). Blueprint item 24 requires this before the tutor.
+- **Consents** (`consents` table, kinds `tutor` and `journal_feedback`):
+  stored, merged on sign-in (the latest choice wins), exported and deleted.
+  The switch itself appears with the tutor in Phase B, so there is no
+  placeholder control now.
+- **Tutor tables** (`tutor_sessions`, `tutor_messages` with `expires_at` =
+  90 days, `tutor_memory` capped at 1,200 characters, `tutor_usage` for
+  tokens and cost). All additive migrations. `src/server/tutor/store.server.ts`
+  holds sessions, messages, memory, usage, daily limits (40 tutor turns and
+  10 journal feedbacks per learner per day) and the sign-in merge.
+- **Daily cleanup**: `netlify/functions/tutor-cleanup.mts` deletes expired
+  tutor messages every day.
+- **Privacy guard** (`src/lib/tutor/privacy.ts`): masks email addresses and
+  refuses to send anything containing the learner id, email, Firebase id or IP.
+- **Context builder** (`src/server/tutor/context.server.ts`): what the tutor
+  will know, all from the structured curriculum and real progress: level,
+  current unit, concepts and words taught, recurring error tags (twice in 30
+  days, regional variants excluded), skill results and the memory summary.
+- **Evaluation set** (`src/lib/tutor/eval-cases.ts`): 160 cases in 8
+  categories (real errors, valid Mexican and regional variants, untaught
+  grammar, restraint, off-level requests, grounding, off-topic, prompt
+  injection). A unit test checks every correction it demands is an error tag
+  the curriculum already uses at or before the learner's unit.
+
+### Tested
+
+Typecheck, all 313 unit and database tests (19 new), the build and bundle
+check, and the e2e specs for lessons and your data on phone and desktop.
+
+### Still to do
+
+- Phase B needs the API key in Netlify first (plan section 6). It brings the
+  first AI calls: the eval runner, journal feedback with the opt-in switch,
+  and the updated Journal privacy note (it says entries are never sent to an
+  AI service, true until Phase B).
+- Phases C and D (scenes, explanations) follow the plan.
+
 ## A1 level check: «Logrado / Todavía no» skill by skill (December 1, 2026)
 
 Curriculum §11.3 (U15.L12), CU3 (per-skill levels), M2 (nothing locked), M6,

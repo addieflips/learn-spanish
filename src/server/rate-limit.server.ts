@@ -28,6 +28,14 @@ export const LIMITS = {
   journalWritesPerLearner: { max: 60, windowSeconds: 60 },
   /** Preference changes by one learner (session length). */
   preferenceWritesPerLearner: { max: 30, windowSeconds: 60 },
+  /** AI tutor turns by one learner per day (approved with the tutor plan, 1 Dec 2026). */
+  tutorTurnsPerLearner: { max: 40, windowSeconds: 86400 },
+  /** AI feedback on Journal entries by one learner per day. */
+  journalFeedbackPerLearner: { max: 10, windowSeconds: 86400 },
+  /** Consent changes by one learner. */
+  consentWritesPerLearner: { max: 30, windowSeconds: 60 },
+  /** Full data downloads by one learner (each reads every table). */
+  exportsPerLearner: { max: 10, windowSeconds: 3600 },
   /** Progress resets by one learner. */
   resetsPerLearner: { max: 10, windowSeconds: 3600 },
 } as const satisfies Record<string, Limit>;

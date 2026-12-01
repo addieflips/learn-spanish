@@ -32,6 +32,7 @@ import { loadSessionLength, saveSessionLength } from "./preferences.server";
 import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
 import { loadLevelCheck } from "./level-check.server";
+import { deleteAllData, exportAllData, isConsentKind, loadConsents, setConsent as saveConsent, type ConsentKind } from "./my-data.server";
 import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerData } from "./placement.server";
 import {
   getPracticeReadingVersionData,
@@ -386,3 +387,28 @@ export const deleteJournalEntry = createServerFn({ method: "POST" })
   .handler(({ data }) => journalAction("journalSave", () => deleteEntryData(data)));
 
 export const exportJournal = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("journal", exportJournalData));
+
+// ---------------------------------------------------------------------------
+// Your data (Blueprint item 24; R6): permissions, download everything, delete everything.
+
+export const getConsents = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("settings", () => loadConsents(readLearnerId())),
+);
+
+export const setConsent = createServerFn({ method: "POST" })
+  .validator((data: { kind: ConsentKind; granted: boolean }) => {
+    if (!isConsentKind(data?.kind) || typeof data.granted !== "boolean") throw new Error("Bad consent");
+    return data;
+  })
+  .handler(({ data }) => withFriendlyErrors("consent", () => saveConsent(ensureLearnerId(), data.kind, data.granted)));
+
+export const exportMyData = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("myData", async () => ({ json: JSON.stringify(await exportAllData(readLearnerId()), null, 2) })),
+);
+
+export const deleteMyData = createServerFn({ method: "POST" })
+  .validator((data: { confirm: string }) => {
+    if (data?.confirm !== "borrar") throw new Error("Not confirmed");
+    return data;
+  })
+  .handler(() => withFriendlyErrors("deleteData", () => deleteAllData(readLearnerId())));

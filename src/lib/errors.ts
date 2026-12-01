@@ -23,6 +23,9 @@ export const FRIENDLY_ERRORS = {
   journalSave: "That didn't save.",
   preferences: "That setting didn't save. Try again in a moment.",
   settings: "We couldn't load your settings just now.",
+  myData: "We couldn't prepare your data just now. Nothing was changed.",
+  deleteData: "We couldn't delete your data just now, so nothing was deleted.",
+  consent: "That choice didn't save. Try again in a moment.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 

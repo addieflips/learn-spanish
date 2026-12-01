@@ -21,6 +21,11 @@ interface AccountState {
   linkFailed: boolean;
   retryLink: () => Promise<void>;
   signOut: () => Promise<void>;
+  /**
+   * After "delete everything": removes the Firebase sign-in record if the
+   * browser may (a recent sign-in), otherwise just signs out.
+   */
+  forgetSignIn: () => Promise<"none" | "deleted" | "signed-out">;
 }
 
 const AccountContext = createContext<AccountState>({
@@ -30,6 +35,7 @@ const AccountContext = createContext<AccountState>({
   linkFailed: false,
   retryLink: async () => {},
   signOut: async () => {},
+  forgetSignIn: async () => "none",
 });
 
 export const useAccount = () => useContext(AccountContext);
@@ -107,6 +113,20 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         linkedUid.current = null;
         await unlinkAccount();
         await router.invalidate();
+      },
+      forgetSignIn: async () => {
+        if (!AUTH_ENABLED || !user) return "none";
+        const [{ deleteUser, signOut }, auth] = await Promise.all([import("firebase/auth"), loadAuth()]);
+        linkedUid.current = null;
+        try {
+          await deleteUser(user);
+          return "deleted";
+        } catch (error) {
+          // Firebase only lets a browser delete a sign-in made recently; otherwise sign out.
+          console.warn("[sobremesa] the sign-in record could not be deleted from this browser", error);
+          await signOut(auth);
+          return "signed-out";
+        }
       },
     }),
     [ready, user, linkFailed, router],
