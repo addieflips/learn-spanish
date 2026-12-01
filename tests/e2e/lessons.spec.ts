@@ -369,3 +369,70 @@ test("Unit 11: a question word needs its accent mark", async ({ page }) => {
   await expect(page.getByText(/question words take an accent mark/)).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 12: telling the time, and a first text written in a text box", async ({ page }) => {
+  await page.goto("/unidad/u12");
+  await expect(page.getByRole("heading", { name: "Construcción guiada de frases y oraciones" })).toBeVisible();
+  await expect(page.getByText("0 of 13 finished")).toBeVisible();
+
+  await page.goto("/leccion/u12-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /Es la una, son las dos/ })).toBeVisible();
+  await next(page);
+  for (const heading of [/1:00/, /3:00/, /cuarto para las tres/, /A qué hora es la clase/]) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press("1");
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByText("4:15", { exact: true })).toBeVisible();
+  await page.getByRole("textbox").fill("Son las cuatro y cuarto.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByText("1:30", { exact: true })).toBeVisible();
+  await page.getByRole("textbox").fill("Son la una y media.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/One o'clock is singular/)).toBeVisible();
+
+  await page.goto("/leccion/u12-l12");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /Your first text/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Where does the comma go/ })).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await next(page);
+  const words = page.getByRole("group", { name: "Words to place" });
+  for (const item of ["¡Hola!", "Me llamo Sam y soy de Canadá.", "Tengo treinta y dos años.", "Vivo en Querétaro."]) {
+    await words.getByRole("button", { name: item, exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  for (const sentence of [
+    "Me llamo Dana y soy de Oregón.",
+    "Tengo veintiocho años.",
+    "Vivo en Oaxaca.",
+    "Trabajo en un café.",
+    "Me gusta cocinar porque es divertido.",
+    "Los domingos camino en el parque.",
+  ]) {
+    await page.getByRole("textbox").fill(sentence);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByRole("heading", { name: /Now your whole text/ })).toBeVisible();
+  const box = page.locator("textarea");
+  await expect(box).toBeVisible();
+  await box.fill(
+    "¡Hola! Me llamo Dana y soy de Oregón.\nTengo veintiocho años. Vivo en Oaxaca con mi novio en un depa pequeño. Trabajo en un café. Me gusta mucho cocinar, pero no me gusta lavar los platos. Los domingos camino en el parque. ¡Saludos!",
+  );
+  await expect(page.getByText("43 words")).toBeVisible();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});

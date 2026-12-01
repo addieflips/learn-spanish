@@ -58,14 +58,16 @@ export const group = (feedback: string) => ({ feedback, tag: "terminacion-grupo"
 export const agree = (feedback: string) => ({ feedback, tag: "concordancia-adj" });
 
 const VERB_FORMS = {
-  yo: "trabajo|estudio|camino|como|leo|escribo|voy|hablo|tomo|escucho|cocino|compro|vendo|aprendo|hago|tengo|estoy|soy|vivo|bebo|quiero|puedo|abro",
-  el: "habla|toma|trabaja|estudia|camina|escucha|cocina|compra|come|bebe|lee|escribe|vive|aprende|vende|abre|es|está|esta|tiene|va|quiere|puede|hace|se llama",
-  ellos: "hablan|toman|trabajan|estudian|caminan|escuchan|cocinan|compran|comen|beben|leen|escriben|viven|aprenden|venden|abren|son|están|estan|tienen|van|quieren|pueden|hacen|se llaman",
+  yo: "trabajo|estudio|camino|como|leo|escribo|voy|hablo|tomo|escucho|cocino|compro|vendo|aprendo|hago|tengo|estoy|soy|vivo|bebo|quiero|puedo|abro|desayuno|llego|regreso|ceno|manejo|duermo|necesito|prefiero|descanso|bailo",
+  el: "habla|toma|trabaja|estudia|camina|escucha|cocina|compra|come|bebe|lee|escribe|vive|aprende|vende|abre|desayuna|llega|regresa|cena|maneja|necesita|prefiere|descansa|baila|es|está|esta|tiene|va|quiere|puede|hace|se llama",
+  ellos: "hablan|toman|trabajan|estudian|caminan|escuchan|cocinan|compran|comen|beben|leen|escriben|viven|aprenden|venden|abren|desayunan|llegan|regresan|cenan|manejan|necesitan|prefieren|descansan|bailan|son|están|estan|tienen|van|quieren|pueden|hacen|se llaman",
 };
 /** Present forms of the verbs taught in Unit 10, for patterns: (trabajo|estudio|…). */
 export const YO = `(${VERB_FORMS.yo})`;
 export const EL = `(${VERB_FORMS.el})`;
 export const ELLOS = `(${VERB_FORMS.ellos})`;
+/** A dictionary form (infinitive), for patterns after voy a, tengo que, quiero… */
+export const INF = `(ir|${W}(ar|er|ir))`;
 export const NUMBER = "(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\\d+)";
 
 const bare = (text: string) => text.normalize("NFD").replace(/([aeiouAEIOU])\u0301/g, "$1").normalize("NFC");

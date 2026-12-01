@@ -1177,7 +1177,8 @@
       "text": "carreta",
       "note": "The word «carreta» said on its own, clearly.",
       "activities": [
-        "U05.L09.a11"
+        "U05.L09.a11",
+        "U12.L13.a03"
       ]
     },
     {
@@ -1826,6 +1827,62 @@
       "note": "The number «veintiséis» on its own.",
       "activities": [
         "U11.L13.a03"
+      ]
+    },
+    {
+      "ref": "son-las-cuatro-y-cuarto",
+      "text": "Son las cuatro y cuarto.",
+      "note": "«Son las cuatro y cuarto.», said as an answer to «¿Qué hora es?».",
+      "activities": [
+        "U12.L03.a06"
+      ]
+    },
+    {
+      "ref": "es-la-una-y-media",
+      "text": "Es la una y media.",
+      "note": "«Es la una y media.», said as an answer to «¿Qué hora es?».",
+      "activities": [
+        "U12.L03.a07"
+      ]
+    },
+    {
+      "ref": "es-un-cuarto-para-las-tres",
+      "text": "Es un cuarto para las tres.",
+      "note": "«Es un cuarto para las tres.», said as an answer to «¿Qué hora es?».",
+      "activities": [
+        "U12.L03.a08"
+      ]
+    },
+    {
+      "ref": "son-cinco-para-las-ocho",
+      "text": "Son cinco para las ocho.",
+      "note": "«Son cinco para las ocho.», said as an answer to «¿Qué hora es?».",
+      "activities": [
+        "U12.L03.a09"
+      ]
+    },
+    {
+      "ref": "son-las-nueve-de-la-noche",
+      "text": "Son las nueve de la noche.",
+      "note": "«Son las nueve de la noche.», said as an answer to «¿Qué hora es?».",
+      "activities": [
+        "U12.L03.a10"
+      ]
+    },
+    {
+      "ref": "quiosco",
+      "text": "quiosco",
+      "note": "The word «quiosco» said on its own, clearly.",
+      "activities": [
+        "U12.L13.a02"
+      ]
+    },
+    {
+      "ref": "son-diez-para-las-cinco",
+      "text": "Son diez para las cinco.",
+      "note": "«Son diez para las cinco.», said as an answer to «¿Qué hora es?».",
+      "activities": [
+        "U12.L13.a08"
       ]
     }
   ]

@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -33,6 +33,7 @@ describe("lesson content", () => {
     expect(UNITS[8].lessons.map((l) => l.id)).toEqual(lessonIds("U09", 8));
     expect(UNITS[9].lessons.map((l) => l.id)).toEqual(lessonIds("U10", 14));
     expect(UNITS[10].lessons.map((l) => l.id)).toEqual(lessonIds("U11", 13));
+    expect(UNITS[11].lessons.map((l) => l.id)).toEqual(lessonIds("U12", 13));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -387,5 +388,69 @@ describe("grading in Units 2–4", () => {
     expect(grade(find("U11.L11.a08"), { kind: "type", text: "Nuestro casa es chica." })).toMatchObject({ correct: false, errorTag: "posesivo-concordancia" });
     expect(grade(find("U11.L12.a09"), { kind: "type", text: "Mi hermana habla español y inglés." })).toMatchObject({ correct: true, errorTag: "y-e" });
     expect(grade(find("U11.L06.a09"), { kind: "type", text: "setenta y siete" })).toMatchObject({ correct: false, errorTag: "sesenta-setenta" });
+  });
+  test("Unit 12: own sentences, time, gustar and plans", () => {
+    const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+    // Time: the Mexican «para» form and «menos cuarto» are both right.
+    expect(g("U12.L03.a08", "Es un cuarto para las tres.").correct).toBe(true);
+    expect(g("U12.L03.a08", "Son las tres menos cuarto.").correct).toBe(true);
+    expect(g("U12.L03.a08", "Son las tres y cuarto.")).toMatchObject({ correct: false, errorTag: "hora-para" });
+    expect(g("U12.L03.a07", "Son la una y media.")).toMatchObject({ correct: false, errorTag: "hora-es-son" });
+    expect(g("U12.L03.a13", "Trabajo a las nueve de la mañana.").correct).toBe(true);
+    expect(g("U12.L03.a13", "Trabajo en las nueve.")).toMatchObject({ correct: false, errorTag: "hora-a" });
+    // Describing people: ser for what someone is like, tener for features.
+    expect(g("U12.L02.a13", "Mi tía es baja y tiene el pelo largo.").correct).toBe(true);
+    expect(g("U12.L02.a13", "Mi hermano es pelo corto.")).toMatchObject({ correct: false, errorTag: "ser-tener" });
+    expect(g("U12.L02.a14", "Es muy divertida, pero un poco seria.").correct).toBe(true);
+    expect(g("U12.L02.a10", "Usa gafas.")).toMatchObject({ correct: true, errorTag: "variante" });
+    // Gustar: the thing liked decides gusta or gustan.
+    expect(g("U12.L06.a12", "Me gustan los perros.").correct).toBe(true);
+    expect(g("U12.L06.a12", "Me gusta nadar.").correct).toBe(true);
+    expect(g("U12.L06.a12", "Me gusta los tacos.")).toMatchObject({ correct: false, errorTag: "gustar-concordancia" });
+    expect(g("U12.L06.a12", "Me gusta las películas.").correct).toBe(false);
+    expect(g("U12.L06.a13", "Me no gusta el tráfico.")).toMatchObject({ correct: false, errorTag: "no-posicion" });
+    expect(g("U12.L07.a07", "A mí también.")).toMatchObject({ correct: false, errorTag: "tambien-tampoco" });
+    expect(g("U12.L07.a06", "A mi también.")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U12.L07.a12", "A mí también, porque es divertido.").correct).toBe(true);
+    expect(g("U12.L07.a12", "A mí tampoco, porque es aburrido.").correct).toBe(false);
+    // Needs, obligations and plans: the second verb stays in its dictionary form.
+    expect(g("U12.L05.a12", "El lunes tengo que llamar a mi jefe.").correct).toBe(true);
+    expect(g("U12.L05.a12", "El jueves tengo ir al banco.")).toMatchObject({ correct: false, errorTag: "tener-que-sin-que" });
+    expect(g("U12.L05.a13", "Necesito a comprar fruta.")).toMatchObject({ correct: false, errorTag: "necesitar-a" });
+    expect(g("U12.L08.a12", "Hoy en la noche voy a cocinar.").correct).toBe(true);
+    expect(g("U12.L08.a12", "Hoy en la noche voy cenar.")).toMatchObject({ correct: false, errorTag: "ir-a-sin-a" });
+    expect(g("U12.L08.a12", "Hoy en la noche voy a ceno.")).toMatchObject({ correct: false, errorTag: "infinitivo" });
+    expect(g("U12.L09.a11", "Quiero ir pero no puedo, tengo que trabajar.").correct).toBe(true);
+    // Own questions keep the question word's mark.
+    expect(g("U12.L10.a10", "¿Dónde trabajas?").correct).toBe(true);
+    expect(g("U12.L10.a10", "¿Donde trabajas?").correct).toBe(false);
+    expect(g("U12.L10.a10", "¿Te gusta el café?").correct).toBe(false);
+    // Transformations change every part.
+    expect(g("U12.L11.a11", "A ella no le gusta los mercados.")).toMatchObject({ correct: false, errorTag: "gustar-concordancia" });
+    expect(g("U12.L11.a15", "El sábado mi esposo y yo vamos a hacer una comida en mi casa.")).toMatchObject({ correct: true, errorTag: "posesivo-persona" });
+  });
+
+  test("Unit 12: the first text is the learner's own", () => {
+    const text = find("U12.L12.a10");
+    expect(text.kind === "type" && text.long).toBe(true);
+    const mine =
+      "¡Hola! Me llamo Dana y soy de Oregón. Tengo veintiocho años. Vivo en Oaxaca con mi novio en un depa pequeño. Trabajo en un café. Me gusta mucho cocinar, pero no me gusta lavar los platos. Los domingos camino en el parque. ¡Saludos!";
+    expect(grade(text, { kind: "type", text: mine }).correct).toBe(true);
+    // Line breaks between sentences are fine.
+    expect(grade(text, { kind: "type", text: mine.replace(/\. /g, ".\n") }).correct).toBe(true);
+    const sam =
+      "¡Hola! Me llamo Sam y soy de Canadá. Tengo treinta y dos años. Vivo en un depa chico en Querétaro con mi esposa y nuestro gato. Trabajo en una escuela. En la tarde estudio español porque me gusta mucho. Los sábados voy al mercado. ¡Saludos!";
+    expect(grade(text, { kind: "type", text: sam })).toMatchObject({ correct: false, errorTag: "copia-modelo" });
+    expect(grade(text, { kind: "type", text: "¡Hola! Me llamo Dana. ¡Saludos!" }).correct).toBe(false);
+    expect(grade(find("U12.L12.a07"), { kind: "type", text: "Trabajo en una escuela." })).toMatchObject({ correct: false, errorTag: "copia-modelo" });
+    expect(grade(find("U12.L12.a07"), { kind: "type", text: "Trabajo en una tienda de ropa." }).correct).toBe(true);
+    // Longer than a one-line answer, but not unbounded.
+    expect(() => grade(text, { kind: "type", text: "a ".repeat(400) })).toThrow();
+    expect(() => grade(find("U12.L12.a07"), { kind: "type", text: "a".repeat(300) })).toThrow();
+    const reply = find("U12.L13.a15");
+    const message =
+      "¡Hola, Lupe! Soy Dana, del número 10. Trabajo en un café de ocho a cuatro. En la tarde estudio español. El sábado voy a ir al mercado con mi novio. ¿Tienes hijos? ¿Dónde hay una buena panadería?";
+    expect(grade(reply, { kind: "type", text: message }).correct).toBe(true);
+    expect(grade(reply, { kind: "type", text: message.replace("¿Dónde", "¿Donde") }).correct).toBe(false);
   });
 });
