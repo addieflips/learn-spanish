@@ -466,3 +466,37 @@ test("Unit 13: a transcript to read, and open answers in English or Spanish", as
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
 });
+
+test("Unit 14: tú or usted, checked in the learner's own questions", async ({ page }) => {
+  await page.goto("/unidad/u14");
+  await expect(page.getByRole("heading", { name: "Expresión oral y escrita básica" })).toBeVisible();
+  await expect(page.getByText("0 of 14 finished")).toBeVisible();
+
+  await page.goto("/leccion/u14-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /Your answers stay; your questions change/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /En qué le puedo ayudar/ })).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /where she's from/ })).toBeVisible();
+  const words = page.getByRole("group", { name: "Words to place" });
+  for (const item of ["¿De", "dónde", "es", "usted?"]) {
+    await words.getByRole("button", { name: item, exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /ask her name/ })).toBeVisible();
+  await page.getByRole("textbox").fill("¿Cómo te llamas?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/That's for a friend/)).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /ask where they're from/ })).toBeVisible();
+  await page.getByRole("textbox").fill("¿De dónde eres?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+});

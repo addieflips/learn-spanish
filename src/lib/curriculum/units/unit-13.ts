@@ -16,7 +16,7 @@
 // numbers to 1,000 and the eight fonda words.
 import { check, meaning, pick, say } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
-import { TEXT, W, build, wrapup, write } from "./a1";
+import { TEXT, W, build, read, wrapup, write } from "./a1";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_13_CONTENT_KEY = "sobremesa-lesson-content-u13";
@@ -108,37 +108,6 @@ export const UNIT_13_CARDS: readonly string[] = Object.values(CARD);
 
 // ---------------------------------------------------------------------------
 // Local builders
-
-/** Accent marks and ñ optional in a plain key: «mexico» also matches «México». Keys use only letters, spaces, |, ( ) and \d. */
-const loose = (key: string) =>
-  key.replace(/a/g, "[aá]").replace(/e/g, "[eé]").replace(/i/g, "[ií]").replace(/o/g, "[oó]").replace(/u/g, "[uúü]").replace(/n/g, "[nñ]");
-
-type ReadExtra = Partial<TypeActivity> & { not?: string };
-
-/**
- * An open question on a text or a transcript (LG, receptive). Learners may
- * answer in English or Spanish, in a word or a short phrase: every key must
- * appear, and `not` (an answer that picks the wrong detail) must not.
- */
-function read(id: string, concept: string, prompt: string, scene: Block, keys: string[], model: string, explanation: string, extra: ReadExtra = {}): TypeActivity {
-  const { not, ...rest } = extra;
-  return {
-    id,
-    kind: "type",
-    step: 6,
-    activityType: "LG",
-    concept,
-    direction: "receptiva",
-    skill: "Le",
-    prompt,
-    scene,
-    answers: [model],
-    pattern: `^${keys.map((k) => `(?=.*(${loose(k)}))`).join("")}${not ? `(?!.*(${loose(not)}))` : ""}.{1,160}$`,
-    placeholder: "in English or Spanish",
-    explanation,
-    ...rest,
-  };
-}
 
 /**
  * Data said in words (a phone, an email, a price, a time), written as
