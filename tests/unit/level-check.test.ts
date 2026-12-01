@@ -1,0 +1,69 @@
+// The A1 level check (U15.L12) reports skill by skill with the 80 % pass mark:
+// its parts match the lesson, no counted item is multiple choice (M9), and the
+// result rules work for one run and across retakes.
+import { describe, expect, test } from "vitest";
+import { LESSONS } from "~/lib/curriculum";
+import { A1_LEVEL_CHECK, levelCheckFor, levelCheckFromEvents, levelCheckFromRun } from "~/lib/curriculum/level-check";
+import { isGraded } from "~/lib/curriculum/types";
+
+const lesson = LESSONS.find((l) => l.lesson.id === "U15.L12")!.lesson;
+const graded = lesson.activities.filter(isGraded);
+const run = (wrong: string[] = []) =>
+  A1_LEVEL_CHECK.parts.flatMap((p) => p.items).map((activityId) => ({ activityId, correct: !wrong.includes(activityId) }));
+const byPart = (results: { id: string; achieved: boolean | null }[]) => Object.fromEntries(results.map((r) => [r.id, r.achieved]));
+
+describe("A1 level check content", () => {
+  test("every graded activity of U15.L12 counts for exactly one skill", () => {
+    const counted = A1_LEVEL_CHECK.parts.flatMap((p) => p.items);
+    expect(new Set(counted).size).toBe(counted.length);
+    expect([...counted].sort()).toEqual(graded.map((a) => a.id).sort());
+  });
+
+  test("no counted item is multiple choice (M9)", () => {
+    for (const a of graded) expect(a.kind, a.id).not.toBe("choice");
+  });
+
+  test("reading 7 items, writing 2, interaction 4; listening and speaking don't count yet", () => {
+    expect(A1_LEVEL_CHECK.parts.map((p) => [p.id, p.items.length])).toEqual([
+      ["lectura", 7],
+      ["escritura", 2],
+      ["interaccion", 4],
+    ]);
+    expect(A1_LEVEL_CHECK.pending.map((p) => p.english)).toEqual(["Listening", "Speaking"]);
+    expect(levelCheckFor("U15.L12")).toBe(A1_LEVEL_CHECK);
+    expect(levelCheckFor("U15.L11")).toBeUndefined();
+  });
+});
+
+describe("A1 level check result", () => {
+  test("all right: every counted skill Logrado", () => {
+    expect(byPart(levelCheckFromRun(A1_LEVEL_CHECK, run()))).toEqual({ lectura: true, escritura: true, interaccion: true });
+  });
+
+  test("80 %: one reading miss is still Logrado (6 of 7), two is not", () => {
+    expect(byPart(levelCheckFromRun(A1_LEVEL_CHECK, run(["U15.L12.a03"]))).lectura).toBe(true);
+    expect(byPart(levelCheckFromRun(A1_LEVEL_CHECK, run(["U15.L12.a03", "U15.L12.a07"]))).lectura).toBe(false);
+  });
+
+  test("small parts need every item: one miss in writing or interaction is Todavía no, the others unaffected", () => {
+    const r = byPart(levelCheckFromRun(A1_LEVEL_CHECK, run(["U15.L12.a10", "U15.L12.a13"])));
+    expect(r).toEqual({ lectura: true, escritura: false, interaccion: false });
+  });
+
+  test("a part with an unanswered item has no result yet", () => {
+    const partial = run().filter((r) => r.activityId !== "U15.L12.a14");
+    const r = levelCheckFromRun(A1_LEVEL_CHECK, partial);
+    expect(byPart(r).interaccion).toBeNull();
+    expect(r.find((p) => p.id === "lectura")).toMatchObject({ correct: 7, total: 7, achieved: true });
+  });
+
+  test("across runs the latest settled attempt counts per skill", () => {
+    const ev = (wrong: string[]) => run(wrong).map((r) => ({ activity_id: r.activityId, correct: r.correct }));
+    // First run: writing missed. Retake: writing right, but interaction stops after its first (wrong) answer.
+    const retake = ev([]).filter((e) => e.activity_id <= "U15.L12.a11").map((e) => (e.activity_id === "U15.L12.a11" ? { ...e, correct: false } : e));
+    const r = byPart(levelCheckFromEvents(A1_LEVEL_CHECK, [...ev(["U15.L12.a09"]), ...retake]));
+    expect(r).toEqual({ lectura: true, escritura: true, interaccion: false });
+    // Never taken: no result.
+    expect(byPart(levelCheckFromEvents(A1_LEVEL_CHECK, []))).toEqual({ lectura: null, escritura: null, interaccion: null });
+  });
+});

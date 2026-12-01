@@ -18,6 +18,9 @@
 import { fromGuide, say } from "./build";
 import type { TypeActivity } from "./types";
 
+/** Course-mode threshold (U09.L08 §Dominio), the same in skip mode: shared with the A1 level check. */
+export { PASS_SHARE, partAchieved, partSettled } from "./checks";
+
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const PLACEMENT_CONTENT_KEY = "sobremesa-placement-content-pa";
 
@@ -25,8 +28,6 @@ export const PLACEMENT_CONTENT_KEY = "sobremesa-placement-content-pa";
 export const PLACEMENT_ID = "PA.SALTO";
 /** Bump when items change in a way that should restart saved places. */
 export const PLACEMENT_VERSION = "1";
-/** Course-mode threshold (U09.L08 §Dominio), the same in skip mode. */
-export const PASS_SHARE = 0.8;
 
 export interface PlacementPart {
   /** b1…b6, permanent. */
@@ -284,17 +285,3 @@ export const PLACEMENT_PARTS: PlacementPart[] = [
 export const PLACEMENT_ITEMS: { item: TypeActivity; part: PlacementPart; partIndex: number }[] = PLACEMENT_PARTS.flatMap((part, partIndex) =>
   part.items.map((item) => ({ item, part, partIndex })),
 );
-
-/**
- * Whether a part's result can no longer change: either it can't reach the
- * threshold any more, or it has reached it whatever the rest.
- */
-export function partSettled(total: number, answered: number, correct: number): boolean {
-  if (answered >= total) return true;
-  const remaining = total - answered;
-  return correct + remaining < PASS_SHARE * total || correct >= PASS_SHARE * total;
-}
-
-export function partAchieved(total: number, correct: number): boolean {
-  return correct >= PASS_SHARE * total;
-}

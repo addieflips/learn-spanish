@@ -31,6 +31,7 @@ import { MAX_ENTRY_CHARS } from "./journal-store.server";
 import { loadSessionLength, saveSessionLength } from "./preferences.server";
 import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
+import { loadLevelCheck } from "./level-check.server";
 import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerData } from "./placement.server";
 import {
   getPracticeReadingVersionData,
@@ -87,8 +88,9 @@ export const recordReview = createServerFn({ method: "POST" })
 // decks, and which lessons are finished, unit by unit.
 export const getProgress = createServerFn({ method: "GET" }).handler(() =>
   withFriendlyErrors("progress", async () => {
-    const [progress, path] = await Promise.all([getProgressData(), getPathData(readLearnerId())]);
-    return { ...progress, lessons: path };
+    const learnerId = readLearnerId();
+    const [progress, path, levelCheck] = await Promise.all([getProgressData(), getPathData(learnerId), loadLevelCheck(learnerId)]);
+    return { ...progress, lessons: path, levelCheck };
   }),
 );
 

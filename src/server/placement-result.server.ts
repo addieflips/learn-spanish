@@ -7,7 +7,8 @@
 // the result can always be recomputed. For each part the latest complete
 // attempt counts (a retake that stopped halfway keeps the earlier result for
 // the parts it didn't reach).
-import { PLACEMENT_ID, PLACEMENT_PARTS, partAchieved, partSettled } from "~/lib/curriculum/placement";
+import { latestSettledAttempt } from "~/lib/curriculum/checks";
+import { PLACEMENT_ID, PLACEMENT_PARTS } from "~/lib/curriculum/placement";
 import { db as getDatabase } from "./db.server";
 import type { LessonProgressRow } from "./lesson-progress.server";
 
@@ -43,26 +44,16 @@ export interface PlacementEvent {
 
 /** Pure: per part, the latest attempt whose result is settled. Events in time order. */
 export function summarizeParts(events: PlacementEvent[]): PlacementPartResult[] {
-  return PLACEMENT_PARTS.map((part) => {
-    const ids = part.items.map((i) => i.id);
-    const total = ids.length;
-    const attempts: Map<string, boolean>[] = [];
-    for (const e of events) {
-      const at = ids.indexOf(e.activity_id);
-      if (at < 0) continue;
-      // Every attempt at a part starts with its first item (later items can be skipped, never the first).
-      if (at === 0) attempts.push(new Map());
-      const current = attempts.at(-1);
-      if (current && !current.has(e.activity_id)) current.set(e.activity_id, e.correct);
-    }
-    const base = { id: part.id, title: part.title, english: part.english, units: part.units, total };
-    for (let i = attempts.length - 1; i >= 0; i--) {
-      const answered = attempts[i].size;
-      const correct = [...attempts[i].values()].filter(Boolean).length;
-      if (partSettled(total, answered, correct)) return { ...base, answered, correct, achieved: partAchieved(total, correct) };
-    }
-    return { ...base, answered: 0, correct: 0, achieved: null };
-  });
+  return PLACEMENT_PARTS.map((part) => ({
+    id: part.id,
+    title: part.title,
+    english: part.english,
+    units: part.units,
+    ...latestSettledAttempt(
+      part.items.map((i) => i.id),
+      events,
+    ),
+  }));
 }
 
 /** Pure: units assumed when every part covering them was achieved. */

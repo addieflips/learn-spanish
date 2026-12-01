@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
 import { ErrorScreen } from "~/components/ErrorScreen";
+import { LevelCheckResult } from "~/components/LevelCheckResult";
 import { MeNav } from "~/components/SectionNav";
 import { ProgressBar } from "~/components/ProgressBar";
 import { accentColor } from "~/lib/accent";
@@ -353,6 +354,25 @@ function ProgressPage() {
           </section>
 
           <LessonUnits units={data.lessons.units} />
+
+          {data.levelCheck ? (
+            <div className="border-b border-rule py-10">
+              <LevelCheckResult
+                level={data.levelCheck.level}
+                parts={data.levelCheck.parts}
+                pending={data.levelCheck.pending}
+                headingId="level-check-heading"
+                title={`Comprobación de nivel ${data.levelCheck.level}`}
+              />
+              <Link
+                to="/leccion/$lessonSlug"
+                params={{ lessonSlug: data.levelCheck.lessonSlug }}
+                className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-terracotta hover:underline"
+              >
+                Open the check →
+              </Link>
+            </div>
+          ) : null}
 
           <section className="grid grid-cols-1 gap-x-12 gap-y-12 py-12 md:grid-cols-2">
             {practised ? (
