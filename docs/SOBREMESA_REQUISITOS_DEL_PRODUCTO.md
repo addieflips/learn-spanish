@@ -675,8 +675,8 @@ Cada ficha sigue los 11 apartados de la Tarjeta 02, §17. Para no repetir, los a
 6. **Funcionales:** valores por defecto sensatos; los cambios se aplican de inmediato.
 7. **No funcionales:** lectura en la misma consulta que el inicio.
 8. **Aceptación:** (a) elegir «corta» hace que la sesión siguiente dure 5 ± 2 minutos en una prueba guiada; (b) elegir *usted* cambia los ejemplos de registro en la siguiente lección; (c) las preferencias se conservan al cambiar de dispositivo con la misma cuenta.
-9. **Estado:** *Inexistente* (solo «Reset progress»).
-10. **Pendiente:** todo (P3-2; la duración de sesión puede llegar antes con P0-3).
+9. **Estado:** *Parcial*: duración de sesión hecha (1 dic 2026, tabla `learner_preferences`, Inicio y Ajustes); lo demás *Inexistente*.
+10. **Pendiente:** tú/usted, velocidad del audio, idioma de interfaz, movimiento; elegir la duración en la bienvenida (P3-2).
 11. **Decisiones:** R5 (tabla), R12.
 
 ### S4. Currículo
