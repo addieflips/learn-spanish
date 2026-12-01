@@ -40,6 +40,7 @@ import {
   type PublicActivity,
   type ReadingVersion,
 } from "./lessons.server";
+import { loadPlacement } from "./placement-result.server";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
 
 export const WARMUP_SIZE = 3;
@@ -287,8 +288,9 @@ function extraItems(view: LearnerView, capacity: number, now: Date, skip: Set<st
   return items;
 }
 
-function firstUnfinished(progress: Map<string, LessonProgressRow>): { slug: string; title: string } | null {
-  const found = LESSONS.find(({ lesson }) => progress.get(lesson.id)?.status !== "terminada");
+/** The first unfinished lesson, passing over units placed out of with the check to skip Pre-A1. */
+function firstUnfinished(progress: Map<string, LessonProgressRow>, assumed: string[] = []): { slug: string; title: string } | null {
+  const found = LESSONS.find(({ lesson, unit }) => !assumed.includes(unit.id) && progress.get(lesson.id)?.status !== "terminada");
   return found ? { slug: found.lesson.slug, title: found.lesson.title } : null;
 }
 
@@ -299,14 +301,14 @@ function firstUnfinished(progress: Map<string, LessonProgressRow>): { slug: stri
 export async function getPracticeSessionData(now: Date = new Date()): Promise<PracticeSession> {
   const learnerId = readLearnerId();
   if (!learnerId) return { items: [], hasMaterial: false, nextLesson: firstUnfinished(new Map()) };
-  const view = await learnerView(learnerId);
+  const [view, placement] = await Promise.all([learnerView(learnerId), loadPlacement(learnerId)]);
   const due = dueItems(view, PRACTICE_SIZE, now, new Set());
   const used = new Set(due.items.map((i) => i.ref));
   const extra = extraItems(view, PRACTICE_SIZE - due.items.length, now, due.concepts, used);
   return {
     items: [...due.items, ...extra],
     hasMaterial: view.reached.size > 0,
-    nextLesson: firstUnfinished(view.progress),
+    nextLesson: firstUnfinished(view.progress, placement.assumedUnits),
   };
 }
 

@@ -193,7 +193,13 @@ function LessonUnits({ units }: { units: PathUnit[] }) {
               <p className="text-[0.85rem] text-ink-soft sm:text-right">
                 {unit.lessonsFinished} of {unit.lessonsTotal} {unit.lessonsTotal === 1 ? "lesson" : "lessons"} finished
                 <span className="block text-ink-faint">
-                  {unit.lessonsFinished === unit.lessonsTotal ? "all done" : unit.started ? "under way" : "not started"}
+                  {unit.lessonsFinished === unit.lessonsTotal
+                    ? "all done"
+                    : unit.assumed
+                      ? "placed out by your check"
+                      : unit.started
+                        ? "under way"
+                        : "not started"}
                 </span>
               </p>
             </Link>
