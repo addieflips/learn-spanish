@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -38,6 +38,7 @@ describe("lesson content", () => {
     expect(UNITS[13].lessons.map((l) => l.id)).toEqual(lessonIds("U14", 14));
     expect(UNITS[14].lessons.map((l) => l.id)).toEqual(lessonIds("U15", 12));
     expect(UNITS[15].lessons.map((l) => l.id)).toEqual(lessonIds("U16", 9));
+    expect(UNITS[16].lessons.map((l) => l.id)).toEqual(lessonIds("U17", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -707,3 +708,37 @@ describe("grading in Unit 16", () => {
     expect(g("U16.L09.a12", "La abuela se despierta a las seis todos los días. Lleva a los nietos a la escuela de lunes a viernes. Va al mercado dos veces a la semana. Se acuesta a las nueve.").correct).toBe(true);
   });
 });
+
+describe("grading in Unit 17", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("irregular yo forms and the three boots", () => {
+    expect(g("U17.L01.a04", "salo")).toMatchObject({ correct: false, errorTag: "yo-irregular-regularizado" });
+    expect(g("U17.L01.a09", "pongas")).toMatchObject({ correct: false, errorTag: "go-en-otras-personas" });
+    expect(g("U17.L01.a11", "Salgo de la oficina a las seis.").correct).toBe(true);
+    expect(g("U17.L01.a11", "Salgo la casa a las ocho.")).toMatchObject({ correct: false, errorTag: "salir-de" });
+    expect(g("U17.L01.a13", "Siempre traigo mi comida y salgo a las cinco.").correct).toBe(true);
+    expect(g("U17.L01.a13", "Siempre trao mi comida y salgo a las cinco.").correct).toBe(false);
+    expect(g("U17.L02.a07", "quieremos")).toMatchObject({ correct: false, errorTag: "bota-nosotros" });
+    expect(g("U17.L02.a11", "Mis papás y yo queremos comprar una casa.").correct).toBe(true);
+    expect(g("U17.L02.a11", "Mis papás y yo quieremos comprar una casa.").correct).toBe(false);
+    expect(g("U17.L03.a04", "podes")).toMatchObject({ correct: false, errorTag: "sin-cambio-de-raiz" });
+    expect(g("U17.L03.a12", "Sí puedo, pero vuelvo temprano.").correct).toBe(true);
+    expect(g("U17.L04.a12", "Yo pido sopa y ellos piden enchiladas.").correct).toBe(true);
+    expect(g("U17.L05.a04", "cueme")).toMatchObject({ correct: false, errorTag: "cambio-de-mas" });
+    expect(g("U17.L05.a13", "Los martes hago ejercicio, quiero estar bien y duermo ocho horas.").correct).toBe(true);
+  });
+
+  test("plans: understanding a polite no, and giving one", () => {
+    expect(g("U17.L06.a06", "On Sunday, early").correct).toBe(true);
+    expect(g("U17.L06.a06", "Saturday").correct).toBe(false);
+    expect(g("U17.L06.a08", "the best")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+    expect(g("U17.L07.a03", "Es que el sábado tengo clase.").correct).toBe(true);
+    expect(g("U17.L07.a03", "No.")).toMatchObject({ correct: false, errorTag: "rechazo-sin-razon" });
+    expect(g("U17.L07.a04", "¿Y si mejor el domingo a las cinco?").correct).toBe(true);
+    expect(g("U17.L08.a13", "Gracias, pero es que trabajo el sábado. ¿Y si mejor el domingo?").correct).toBe(true);
+    expect(g("U17.L08.a13", "No puedo.")).toMatchObject({ correct: false, errorTag: "rechazo-sin-razon" });
+  });
+});
+

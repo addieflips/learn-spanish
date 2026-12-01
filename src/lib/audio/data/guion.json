@@ -2108,6 +2108,38 @@
       "activities": [
         "U16.L09.a14"
       ]
+    },
+    {
+      "ref": "los-viernes-salgo-con-mis-amigos",
+      "text": "Los viernes salgo con mis amigos.",
+      "note": "«Los viernes salgo con mis amigos.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U17.L01.a12"
+      ]
+    },
+    {
+      "ref": "mi-abuela-dice-que-hace-frío",
+      "text": "Mi abuela dice que hace frío.",
+      "note": "«Mi abuela dice que hace frío.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U17.L04.a13"
+      ]
+    },
+    {
+      "ref": "salgo-de-la-oficina-a-las-seis-y-vuelvo-a-casa-a-las-siete",
+      "text": "Salgo de la oficina a las seis y vuelvo a casa a las siete.",
+      "note": "«Salgo de la oficina a las seis y vuelvo a casa a las siete.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U17.L08.a14"
+      ]
+    },
+    {
+      "ref": "mis-hijos-prefieren-jugar-en-el-parque",
+      "text": "Mis hijos prefieren jugar en el parque.",
+      "note": "«Mis hijos prefieren jugar en el parque.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U17.L08.a15"
+      ]
     }
   ]
 }
