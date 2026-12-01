@@ -1755,6 +1755,78 @@
       "activities": [
         "U10.L07.a12"
       ]
+    },
+    {
+      "ref": "de-dónde-es-usted",
+      "text": "¿De dónde es usted?",
+      "note": "Natural pace; the voice falls at the end.",
+      "activities": [
+        "U11.L05.a12"
+      ]
+    },
+    {
+      "ref": "catorce",
+      "text": "catorce",
+      "note": "The number «catorce» on its own.",
+      "activities": [
+        "U11.L06.a06"
+      ]
+    },
+    {
+      "ref": "veintidós",
+      "text": "veintidós",
+      "note": "The number «veintidós» on its own.",
+      "activities": [
+        "U11.L06.a07"
+      ]
+    },
+    {
+      "ref": "cuarenta-y-cinco",
+      "text": "cuarenta y cinco",
+      "note": "The number «cuarenta y cinco» on its own.",
+      "activities": [
+        "U11.L06.a08"
+      ]
+    },
+    {
+      "ref": "sesenta-y-siete",
+      "text": "sesenta y siete",
+      "note": "The number «sesenta y siete» on its own.",
+      "activities": [
+        "U11.L06.a09"
+      ]
+    },
+    {
+      "ref": "cien",
+      "text": "cien",
+      "note": "The number «cien» on its own.",
+      "activities": [
+        "U11.L06.a10"
+      ]
+    },
+    {
+      "ref": "setenta-y-ocho",
+      "text": "setenta y ocho",
+      "note": "The number «setenta y ocho» on its own.",
+      "activities": [
+        "U11.L06.a13"
+      ]
+    },
+    {
+      "ref": "setenta-y-seis",
+      "text": "setenta y seis",
+      "note": "The number «setenta y seis» on its own.",
+      "activities": [
+        "U11.L13.a02"
+      ]
+    },
+    {
+      "ref": "veintiséis",
+      "text": "veintiséis",
+      "note": "The number «veintiséis» on its own.",
+      "activities": [
+        "U11.L13.a03"
+      ]
     }
   ]
 }

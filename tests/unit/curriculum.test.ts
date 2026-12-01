@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -32,6 +32,7 @@ describe("lesson content", () => {
     expect(UNITS[7].lessons.map((l) => l.id)).toEqual(lessonIds("U08", 10));
     expect(UNITS[8].lessons.map((l) => l.id)).toEqual(lessonIds("U09", 8));
     expect(UNITS[9].lessons.map((l) => l.id)).toEqual(lessonIds("U10", 14));
+    expect(UNITS[10].lessons.map((l) => l.id)).toEqual(lessonIds("U11", 13));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -359,5 +360,32 @@ describe("grading in Units 2–4", () => {
     expect(grade(friend, { kind: "type", text: "Estoy en casa. Estoy cansada. ¿Y tú?" }).correct).toBe(true);
     expect(grade(find("U10.L13.a15"), { kind: "type", text: "Quiero un café y dos tacos, por favor." }).correct).toBe(true);
     expect(grade(find("U10.L13.a11"), { kind: "type", text: "Quiero un jugo." })).toMatchObject({ correct: false, errorTag: "por-favor" });
+  });
+  test("Unit 11: question words keep their mark, and por qué asks", () => {
+    const where = find("U11.L05.a08");
+    expect(grade(where, { kind: "type", text: "¿Dónde vives?" }).correct).toBe(true);
+    expect(grade(where, { kind: "type", text: "Dónde vives?" })).toMatchObject({ correct: true, errorTag: "signos" });
+    expect(grade(where, { kind: "type", text: "¿Donde vives?" })).toMatchObject({ correct: false, errorTag: "tilde-interrogativo" });
+    expect(grade(where, { kind: "type", text: "Donde vives" })).toMatchObject({ correct: false, errorTag: "tilde-interrogativo" });
+    expect(grade(where, { kind: "type", text: "¿Dónde tú vives?" })).toMatchObject({ correct: false, errorTag: "orden-pregunta" });
+    expect(grade(find("U11.L05.a10"), { kind: "type", text: "¿Porque estudias?" })).toMatchObject({ correct: false, errorTag: "por-que-porque" });
+    const own = find("U11.L05.a13");
+    expect(grade(own, { kind: "type", text: "¿Cuántos hermanos tienes?" }).correct).toBe(true);
+    expect(grade(own, { kind: "type", text: "¿Cuantos hermanos tienes?" }).correct).toBe(false);
+  });
+
+  test("Unit 11: no, hay or está, del, and possessives", () => {
+    expect(grade(find("U11.L03.a07"), { kind: "type", text: "No mi hermano tiene carro." })).toMatchObject({ correct: false, errorTag: "no-posicion" });
+    expect(grade(find("U11.L03.a09"), { kind: "type", text: "No, hablo francés." })).toMatchObject({ correct: false, errorTag: "no-respuesta" });
+    expect(grade(find("U11.L09.a06"), { kind: "type", text: "Hay el baño allá." })).toMatchObject({ correct: false, errorTag: "hay-esta" });
+    const hay = find("U11.L07.a11");
+    expect(grade(hay, { kind: "type", text: "¿Hay wifi?" }).correct).toBe(true);
+    expect(grade(hay, { kind: "type", text: "¿Hay el baño?" }).correct).toBe(false);
+    expect(grade(find("U11.L08.a08"), { kind: "type", text: "La farmacia está al lado de el banco." })).toMatchObject({ correct: false, errorTag: "de-el" });
+    expect(grade(find("U11.L08.a06"), { kind: "type", text: "El gato está abajo de la silla." })).toMatchObject({ correct: true, errorTag: "variante" });
+    expect(grade(find("U11.L10.a06"), { kind: "type", text: "Tengo veintiuno años." })).toMatchObject({ correct: false, errorTag: "veintiun" });
+    expect(grade(find("U11.L11.a08"), { kind: "type", text: "Nuestro casa es chica." })).toMatchObject({ correct: false, errorTag: "posesivo-concordancia" });
+    expect(grade(find("U11.L12.a09"), { kind: "type", text: "Mi hermana habla español y inglés." })).toMatchObject({ correct: true, errorTag: "y-e" });
+    expect(grade(find("U11.L06.a09"), { kind: "type", text: "setenta y siete" })).toMatchObject({ correct: false, errorTag: "sesenta-setenta" });
   });
 });

@@ -10,8 +10,9 @@
 // irregulars are learned as forms with concrete uses (stem changes are A2).
 // Listening steps that need a voice («oír…») are written as reading until
 // reviewed clips exist; a few sentences carry a dictation version.
-import { check, pick, say } from "../build";
-import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
+import { check, pick } from "../build";
+import type { Lesson, Unit } from "../types";
+import { NUMBER, STATE, W, WORDS, agree, build, form, group, irregular, own, serEstar, subjectVerb, tuUsted, turn, wrapup, write } from "./a1";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_10_CONTENT_KEY = "sobremesa-lesson-content-u10";
@@ -83,58 +84,8 @@ const CARD = {
 export const UNIT_10_CARDS: readonly string[] = Object.values(CARD);
 
 // ---------------------------------------------------------------------------
-// Builders
+// Builders: see ./a1.ts
 
-/** Letters for a learner's own words in a pattern (names, places, things). */
-const W = "[a-záéíóúñü'-]+";
-const WORDS = `${W}( ${W})*`;
-const STATE = "(muy |un poco )?(bien|mal|cansad[oa]|content[oa]|ocupad[oa]|enferm[oa]|triste|feliz)";
-
-/** The same questions without their opening ¿ (or closing ?), accepted with a note. */
-function signs(answers: string[]): NonNullable<TypeActivity["accepted"]> {
-  const out: NonNullable<TypeActivity["accepted"]> = [];
-  for (const a of answers) {
-    if (!a.includes("¿")) continue;
-    const feedback = `Right. Spanish questions open with *¿* and close with *?*: *${a}*`;
-    for (const v of [a.replace(/¿/g, ""), a.replace(/\?/g, ""), a.replace(/[¿?]/g, "")]) {
-      if (!answers.includes(v) && !out.some((o) => o.answer === v)) out.push({ answer: v, feedback, tag: "signos" });
-    }
-  }
-  return out;
-}
-
-/** Write a form or a sentence without options (TS: counts for its concept). */
-function write(id: string, concept: string, prompt: string, answers: string[], explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return say(id, prompt, answers, concept, explanation, { ...extra, accepted: [...signs(answers), ...(extra.accepted ?? [])] });
-}
-
-/** Conjugate one verb for one person (TS). */
-function form(id: string, concept: string, verb: string, english: string, person: string, answer: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return write(id, concept, `*${verb}* (${english}), with *${person}*: *escribe* the form.`, [answer], explanation, { placeholder: "la forma", ...extra });
-}
-
-/** One's own sentence (OP), checked by a pattern; answers[0] is a model. */
-function own(id: string, concept: string, prompt: string, model: string, pattern: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return write(id, concept, prompt, [model], explanation, { step: 6, activityType: "OP", pattern, placeholder: "tu frase", ...extra });
-}
-
-/** A written turn in a scene (EC), checked by a pattern; answers[0] is a model. */
-function turn(id: string, concept: string, prompt: string, model: string, pattern: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return write(id, concept, prompt, [model], explanation, { step: 6, activityType: "EC", skill: "In", pattern, placeholder: "lo que escribes", ...extra });
-}
-
-function build(id: string, concept: string, prompt: string, items: string[], explanation: string): OrderActivity {
-  return { id, kind: "order", step: 4, activityType: "GU", concept, direction: "productiva", skill: "Es", prompt, items, explanation };
-}
-
-const wrapup = (id: string, learned: string[], comesBack: string[]) => ({ id, kind: "wrapup" as const, step: 7 as const, learned, comesBack });
-
-const tuUsted = (feedback: string) => ({ feedback, tag: "tu-usted" });
-const subjectVerb = (feedback: string) => ({ feedback, tag: "sujeto-verbo" });
-const serEstar = (feedback: string) => ({ feedback, tag: "ser-estar" });
-const irregular = (feedback: string) => ({ feedback, tag: "irregular-forma" });
-const group = (feedback: string) => ({ feedback, tag: "terminacion-grupo" });
-const agree = (feedback: string) => ({ feedback, tag: "concordancia-adj" });
 
 // ---------------------------------------------------------------------------
 // U10.L01
@@ -1053,8 +1004,6 @@ const L10: Lesson = {
 
 // ---------------------------------------------------------------------------
 // U10.L11
-
-const NUMBER = "(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\\d+)";
 
 const L11: Lesson = {
   id: "U10.L11",

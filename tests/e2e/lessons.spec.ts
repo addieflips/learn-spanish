@@ -340,3 +340,32 @@ test("Unit 10: tú or usted, and the accent mark on él", async ({ page }) => {
   await expect(page.getByText(/takes the accent mark/)).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 11: a question word needs its accent mark", async ({ page }) => {
+  await page.goto("/unidad/u11");
+  await expect(page.getByRole("heading", { name: "Patrones gramaticales fundamentales" })).toBeVisible();
+  await expect(page.getByText("0 of 13 finished")).toBeVisible();
+
+  await page.goto("/leccion/u11-l05");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /Question word, then the verb/ })).toBeVisible();
+  await next(page);
+  for (const heading of [/What was the question/, /vives\? —En Querétaro/, /Which is right/, /estudias español/, /hermanas tienes/]) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await page.keyboard.press("1");
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await expect(page.getByRole("heading", { name: /Me llamo Rosa/ })).toBeVisible();
+  await page.getByRole("textbox").fill("¿Cómo te llamas?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /colonia Roma/ })).toBeVisible();
+  await page.getByRole("textbox").fill("¿Donde vives?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/question words take an accent mark/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
