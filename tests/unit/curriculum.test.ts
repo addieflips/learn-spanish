@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -35,6 +35,7 @@ describe("lesson content", () => {
     expect(UNITS[10].lessons.map((l) => l.id)).toEqual(lessonIds("U11", 13));
     expect(UNITS[11].lessons.map((l) => l.id)).toEqual(lessonIds("U12", 13));
     expect(UNITS[12].lessons.map((l) => l.id)).toEqual(lessonIds("U13", 14));
+    expect(UNITS[13].lessons.map((l) => l.id)).toEqual(lessonIds("U14", 14));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -509,5 +510,74 @@ describe("grading in Units 2–4", () => {
     const check = u13.find(({ lesson }) => lesson.id === "U13.L14")!.lesson;
     expect(check.spacedDays).toBe(1);
     expect(check.activities.length).toBeLessThanOrEqual(16);
+  });
+  test("Unit 14: own sentences count for the target element", () => {
+    const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+    // tú or usted, kept in one question.
+    expect(g("U14.L01.a06", "¿A qué te dedicas?").correct).toBe(true);
+    expect(g("U14.L01.a06", "¿Dónde trabaja?")).toMatchObject({ correct: false });
+    expect(g("U14.L01.a07", "¿De dónde es usted?").correct).toBe(true);
+    expect(g("U14.L01.a07", "¿De dónde eres?").correct).toBe(false);
+    expect(g("U14.L01.a09", "Tengo 45 años.").correct).toBe(true);
+    expect(g("U14.L01.a09", "Soy treinta años.")).toMatchObject({ correct: false, errorTag: "ser-tener" });
+    // Possessives agree with the people.
+    expect(g("U14.L02.a09", "Este es mi hermano Leo. Tiene treinta años.").correct).toBe(true);
+    expect(g("U14.L02.a09", "Mis hermana se llama Ana.")).toMatchObject({ correct: false, errorTag: "posesivo-numero" });
+    expect(g("U14.L02.a10", "Mis abuelos viven en Oaxaca.").correct).toBe(true);
+    // Descriptions: agreement and the features that tell people apart.
+    expect(g("U14.L03.a09", "Mi prima es alta, usa lentes y tiene el pelo corto y chino.").correct).toBe(true);
+    expect(g("U14.L03.a09", "Es alta y usa lentes.")).toMatchObject({ correct: false, errorTag: "rasgo-distintivo" });
+    expect(g("U14.L03.a11", "Mi mamá es baja y muy platicadora. Tiene el pelo negro y usa lentes.").correct).toBe(true);
+    expect(g("U14.L03.a11", "Mi mamá es baja. Tiene el pelo negra.").correct).toBe(false);
+    // Hay and está.
+    expect(g("U14.L04.a10", "En la cocina hay una estufa.").correct).toBe(true);
+    expect(g("U14.L04.a10", "Hay el sillón en la sala.")).toMatchObject({ correct: false, errorTag: "hay-esta" });
+    expect(g("U14.L04.a11", "El clóset está en la recámara grande.").correct).toBe(true);
+    expect(g("U14.L04.a11", "Está una estufa en la cocina.")).toMatchObject({ correct: false, errorTag: "hay-esta" });
+    const message =
+      "¡Hola, Leo! Mi casa es grande. Hay tres recámaras, dos baños y una cocina. Tu recámara está arriba, al lado del baño. En la sala hay un sillón y en el patio hay una mesa. El súper está cerca. ¡Te espero el sábado!";
+    expect(g("U14.L04.a12", message).correct).toBe(true);
+    expect(g("U14.L04.a12", message.replace("En la sala hay un sillón y en el patio hay una mesa.", "En la sala tengo un sillón.")).correct).toBe(false);
+    // Questions with tú, answers with yo.
+    expect(g("U14.L05.a06", "¿A qué hora te levantas?").correct).toBe(true);
+    expect(g("U14.L05.a06", "¿Qué hora comes?")).toMatchObject({ correct: false, errorTag: "hora-a" });
+    expect(g("U14.L05.a08", "¿Dónde tú trabajas?")).toMatchObject({ correct: true, errorTag: "orden-pregunta" });
+    expect(g("U14.L05.a11", "Hago la comida y veo películas.").correct).toBe(true);
+    expect(g("U14.L05.a11", "Descansas y lees.")).toMatchObject({ correct: false, errorTag: "pregunta-persona" });
+    // Polite orders.
+    expect(g("U14.L06.a09", "¿Me da una sopa de fideo y un agua de horchata?").correct).toBe(true);
+    expect(g("U14.L06.a09", "¿Puedo tener una sopa de fideo y un agua de horchata?")).toMatchObject({ correct: false, errorTag: "pedir-calco" });
+    expect(g("U14.L07.a09", "Quisiera una comida corrida con calabacitas y un agua de horchata.").correct).toBe(true);
+    expect(g("U14.L07.a09", "Una comida corrida con tinga y un agua de jamaica, por favor.")).toMatchObject({ correct: false, errorTag: "restriccion" });
+    // Demonstratives.
+    expect(g("U14.L08.a09", "Un kilo de esos jitomates, por favor.").correct).toBe(true);
+    expect(g("U14.L08.a09", "¿Me da un kilo de esas jitomates, por favor?")).toMatchObject({ correct: false, errorTag: "demostrativo-concordancia" });
+    // Asking the way, inviting, saying no.
+    expect(g("U14.L09.a06", "Perdón, señora, ¿sabe dónde está la parada del camión?").correct).toBe(true);
+    expect(g("U14.L09.a06", "Disculpa, ¿me puedes decir dónde está la parada?")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U14.L10.a08", "No puedo, tengo que estudiar. ¿Otro día?").correct).toBe(true);
+    expect(g("U14.L10.a08", "No.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+    expect(g("U14.L10.a08", "No puedo porque tengo trabajar. ¿El sábado?")).toMatchObject({ correct: false, errorTag: "tener-que-sin-que" });
+    // Weather, clothes, what hurts.
+    expect(g("U14.L11.a08", "Estoy frío.")).toMatchObject({ correct: false, errorTag: "tener-frio" });
+    expect(g("U14.L11.a11", "Llueve mucho y el señor tiene frío.").correct).toBe(true);
+    expect(g("U14.L11.a13", "Para Toluca necesito una chamarra negro, un suéter, unas playeras, unos tenis y un paraguas porque hace frío.")).toMatchObject({ correct: false });
+    expect(g("U14.L12.a10", "Me duele los pies.")).toMatchObject({ correct: false, errorTag: "doler-concordancia" });
+    expect(g("U14.L12.a08", "Me duele mi garganta.")).toMatchObject({ correct: true, errorTag: "articulo-cuerpo" });
+    expect(g("U14.L12.a07", "Tengo gripe.")).toMatchObject({ correct: true, errorTag: "variante" });
+  });
+
+  test("Unit 14: texts about yourself need connectors, yo verbs, gustar and a plan", () => {
+    const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+    const profile =
+      "Hola, soy Dana y soy de Oregón, pero vivo en Oaxaca. Trabajo en un café en el centro. Normalmente me levanto temprano y primero camino con mi perro. Después desayuno con mi novio. Me encantan los mercados y también me gusta cocinar mole. Los domingos leo en el parque. Quiero aprender a bailar salsa porque voy a una boda en marzo. ¿Platicamos?";
+    expect(g("U14.L13.a08", profile).correct).toBe(true);
+    expect(g("U14.L13.a08", profile.replace("Me encantan los mercados", "Me encanta los mercados")).correct).toBe(false);
+    expect(g("U14.L13.a08", profile.replace("Quiero aprender a bailar salsa porque voy a una boda en marzo.", "Me gusta la salsa.")).correct).toBe(false);
+    expect(g("U14.L13.a08", "Hola, soy Dana. Vivo en Oaxaca. ¿Platicamos?").correct).toBe(false);
+    expect(g("U14.L14.a14", profile).correct).toBe(true);
+    expect(g("U14.L14.a02", "Buenos días, señora. Me llamo Dana. ¿De dónde es usted?").correct).toBe(true);
+    expect(g("U14.L14.a02", "Buenos días. Me llamo Dana. ¿De dónde eres?").correct).toBe(false);
+    expect(g("U14.L14.a09", "¿Me da cuatro conchas, por favor?")).toMatchObject({ correct: false, errorTag: "presupuesto" });
   });
 });

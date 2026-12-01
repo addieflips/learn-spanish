@@ -2,7 +2,7 @@
 // one's own sentences checked by a pattern, scene turns, and the error tags
 // the curriculum lists. Server-only, like the units that use them.
 import { say } from "../build";
-import type { OrderActivity, TypeActivity } from "../types";
+import type { Block, OrderActivity, TypeActivity } from "../types";
 
 // Builders
 
@@ -95,4 +95,38 @@ export function marked(answers: string[]): { answer: string; feedback: string; t
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Comprehension (Unit 13 on)
+
+/** Accent marks and ñ optional in a plain key: «mexico» also matches «México». Keys use only letters, spaces, |, ( ) and \d. */
+export const loose = (key: string) =>
+  key.replace(/a/g, "[aá]").replace(/e/g, "[eé]").replace(/i/g, "[ií]").replace(/o/g, "[oó]").replace(/u/g, "[uúü]").replace(/n/g, "[nñ]");
+
+export type ReadExtra = Partial<TypeActivity> & { not?: string };
+
+/**
+ * An open question on a text or a transcript (LG, receptive). Learners may
+ * answer in English or Spanish, in a word or a short phrase: every key must
+ * appear, and `not` (an answer that picks the wrong detail) must not.
+ */
+export function read(id: string, concept: string, prompt: string, scene: Block, keys: string[], model: string, explanation: string, extra: ReadExtra = {}): TypeActivity {
+  const { not, ...rest } = extra;
+  return {
+    id,
+    kind: "type",
+    step: 6,
+    activityType: "LG",
+    concept,
+    direction: "receptiva",
+    skill: "Le",
+    prompt,
+    scene,
+    answers: [model],
+    pattern: `^${keys.map((k) => `(?=.*(${loose(k)}))`).join("")}${not ? `(?!.*(${loose(not)}))` : ""}.{1,160}$`,
+    placeholder: "in English or Spanish",
+    explanation,
+    ...rest,
+  };
 }

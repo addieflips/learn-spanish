@@ -94,6 +94,9 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "P10", kind: "pragmatica", name: "Everyday reactions among friends (sale, va, ¿te late?)" },
   { id: "P03", kind: "pragmatica", name: "Courtesy: gracias, por favor, con permiso, disculpe, perdón" },
   { id: "P04", kind: "pragmatica", name: "Asking someone to repeat (¿Mande?, ¿Cómo?, ¿Perdón?)" },
+  { id: "P05", kind: "pragmatica", name: "Asking for things politely: ¿Me da…?, ¿Me trae…?, Quisiera…" },
+  { id: "G19", kind: "gramatica", name: "Demonstratives: este, ese and their forms; esto, eso" },
+  { id: "G26", kind: "gramatica", name: "Doler like gustar: me duele, me duelen" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));
