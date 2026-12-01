@@ -14,7 +14,7 @@
 // tutor exist, the first text (L12) counts through what rules can check.
 import { check, fromGuide, meaning, pick } from "../build";
 import type { Lesson, TypeActivity, Unit } from "../types";
-import { INF, NUMBER, W, WORDS, YO, agree, build, form, irregular, marked, own, serEstar, subjectVerb, tuUsted, turn, wrapup, write } from "./a1";
+import { INF, NUMBER, TEXT, W, WORDS, YO, ac, agree, build, form, irregular, marked, own, serEstar, subjectVerb, tuUsted, turn, words, wrapup, write } from "./a1";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_12_CONTENT_KEY = "sobremesa-lesson-content-u12";
@@ -72,14 +72,6 @@ export const UNIT_12_CARDS: readonly string[] = Object.values(CARD);
 // ---------------------------------------------------------------------------
 // Pattern snippets and local builders
 
-/** A word in a learner's text: letters, digits (ages, times) or an apostrophe. */
-const T = "[a-záéíóúñü0-9:'-]+";
-/** A short text: words, with commas, full stops, ¿? and ¡! between them. */
-const TEXT = `[¡¿]?${T}([,.:;!?]* [¡¿]?${T})*[?!.]*`;
-/** At least n words. */
-const words = (n: number) => `(?=(\\S+ ){${n - 1}})`;
-/** Accent marks optional in a literal: *también* also matches *tambien*. */
-const ac = (s: string) => s.replace(/á/g, "[aá]").replace(/é/g, "[eé]").replace(/í/g, "[ií]").replace(/ó/g, "[oó]").replace(/ú/g, "[uú]");
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Rejects a sentence the learner has seen (Tarjeta 05 §11.8: copying a model is not evidence). */
 const notCopy = (...seen: string[]) => `(?!(${seen.map((s) => ac(esc(s.replace(/[.!]+$/, "")))).join("|")})$)`;
