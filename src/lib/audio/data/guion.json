@@ -1739,6 +1739,22 @@
       "activities": [
         "U09.L08.a04"
       ]
+    },
+    {
+      "ref": "vivimos-en-méxico",
+      "text": "Vivimos en México.",
+      "note": "Natural pace, clear *-imos*.",
+      "activities": [
+        "U10.L07.a11"
+      ]
+    },
+    {
+      "ref": "venden-fruta-en-el-mercado",
+      "text": "Venden fruta en el mercado.",
+      "note": "Natural pace.",
+      "activities": [
+        "U10.L07.a12"
+      ]
     }
   ]
 }

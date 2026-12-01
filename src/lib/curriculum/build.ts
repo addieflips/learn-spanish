@@ -194,6 +194,7 @@ export function say(
 ): TypeActivity {
   const noted = extra.accepted ?? [];
   const all = extra.answers ?? answers;
+  const wrongs = new Set((extra.wrong ?? []).map((w) => w.answer.toLocaleLowerCase("es")));
   return {
     id,
     kind: "type",
@@ -207,7 +208,8 @@ export function say(
     explanation,
     ...extra,
     answers: all,
-    accepted: [...noted, ...withoutMarks(all, noted)],
+    // A form listed as wrong (*tu* for the pronoun *tú*) keeps its feedback.
+    accepted: [...noted, ...withoutMarks(all, noted).filter((a) => !wrongs.has(a.answer.toLocaleLowerCase("es")))],
   };
 }
 
