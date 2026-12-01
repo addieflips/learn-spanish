@@ -500,3 +500,34 @@ test("Unit 14: tú or usted, checked in the learner's own questions", async ({ p
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
 });
+
+test("Unit 15: answer and ask back, in the right register", async ({ page }) => {
+  await page.goto("/unidad/u15");
+  await expect(page.getByRole("heading", { name: "Español mexicano cotidiano y contexto cultural" })).toBeVisible();
+  await expect(page.getByText("0 of 12 finished")).toBeVisible();
+
+  await page.goto("/leccion/u15-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /A greeting, not a health check/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /passes you in the hallway/ })).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Aquí nomás/ })).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Doña Carmen, your older neighbour/ })).toBeVisible();
+  await page.getByRole("textbox").fill("Bien, gracias, ¿y tú?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/With an older neighbour/)).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Your friend Toño/ })).toBeVisible();
+  await page.getByRole("textbox").fill("Aquí nomás, ¿y tú?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+});

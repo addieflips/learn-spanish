@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -36,6 +36,7 @@ describe("lesson content", () => {
     expect(UNITS[11].lessons.map((l) => l.id)).toEqual(lessonIds("U12", 13));
     expect(UNITS[12].lessons.map((l) => l.id)).toEqual(lessonIds("U13", 14));
     expect(UNITS[13].lessons.map((l) => l.id)).toEqual(lessonIds("U14", 14));
+    expect(UNITS[14].lessons.map((l) => l.id)).toEqual(lessonIds("U15", 12));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -579,5 +580,86 @@ describe("grading in Units 2–4", () => {
     expect(g("U14.L14.a02", "Buenos días, señora. Me llamo Dana. ¿De dónde es usted?").correct).toBe(true);
     expect(g("U14.L14.a02", "Buenos días. Me llamo Dana. ¿De dónde eres?").correct).toBe(false);
     expect(g("U14.L14.a09", "¿Me da cuatro conchas, por favor?")).toMatchObject({ correct: false, errorTag: "presupuesto" });
+  });
+
+  test("Unit 15: greetings, courtesy pairs, register and vague time words", () => {
+    const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+    // Answer and ask back, in the right register.
+    expect(g("U15.L01.a04", "Muy bien, gracias. ¿Y usted?").correct).toBe(true);
+    expect(g("U15.L01.a04", "Bien, gracias, ¿y tú?")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U15.L01.a04", "Bien, gracias.")).toMatchObject({ correct: false, errorTag: "pregunta-de-vuelta" });
+    expect(g("U15.L01.a05", "Aquí nomás, ¿y tú?").correct).toBe(true);
+    expect(g("U15.L01.a06", "she's getting by").correct).toBe(true);
+    expect(g("U15.L01.a06", "very well").correct).toBe(false);
+    expect(g("U15.L01.a09", "Buenos días, doña Carmen. Muy bien, ¿y usted? Voy a la tiendita por tortillas.").correct).toBe(true);
+    expect(g("U15.L01.a09", "Buenas noches, doña Carmen. Bien, gracias, ¿y usted? Voy a la tiendita.")).toMatchObject({ correct: false, errorTag: "saludo-hora" });
+    expect(g("U15.L01.a10", "¿Por qué? ¿Dormiste mal?").correct).toBe(true);
+    // Courtesy pairs and moments.
+    expect(g("U15.L02.a04", "Disculpe")).toMatchObject({ correct: true, errorTag: "formula-cortesia" });
+    expect(g("U15.L02.a06", "De nada.")).toMatchObject({ correct: false, errorTag: "formula-cortesia" });
+    expect(g("U15.L02.a08", "Cuídese mucho, señora.").correct).toBe(true);
+    expect(g("U15.L02.a08", "Que te vaya bien.")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U15.L02.a11", "Con permiso, ¡buen provecho!").correct).toBe(true);
+    expect(g("U15.L02.a11", "Con permiso.")).toMatchObject({ correct: false, errorTag: "formula-cortesia" });
+    // Calling people.
+    expect(g("U15.L03.a05", "Buenos días, señora Lupe.")).toMatchObject({ correct: true, errorTag: "vocativo" });
+    expect(g("U15.L03.a06", "Buenas tardes, doña García.")).toMatchObject({ correct: false, errorTag: "vocativo" });
+    expect(g("U15.L03.a08", "Disculpe, señor, ¿sabe dónde hay una farmacia?").correct).toBe(true);
+    expect(g("U15.L03.a08", "Joven, ¿dónde está el metro?")).toMatchObject({ correct: false, errorTag: "vocativo" });
+    // Tú, usted, ustedes; Spain's vosotros accepted with a note.
+    expect(g("U15.L04.a06", "¿Queréis algo de tomar?")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U15.L04.a09", "¿Ustedes buscan un hotel en Oaxaca?").correct).toBe(true);
+    expect(g("U15.L04.a09", "¿Usted quiere viajar?")).toMatchObject({ correct: false, errorTag: "registro-mezclado" });
+    expect(g("U15.L04.a10", "¡Sale! ¿Y tú vives cerca de la agencia?").correct).toBe(true);
+    expect(g("U15.L04.a10", "Gracias. ¿Y usted dónde vive?")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    // Neutral or colloquial.
+    expect(g("U15.L05.a03", "money").correct).toBe(true);
+    expect(g("U15.L05.a03", "wool").correct).toBe(false);
+    expect(g("U15.L05.a05", "father").correct).toBe(false);
+    expect(g("U15.L05.a07", "la piscina")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U15.L05.a11", "Buenas tardes. Me interesa mucho. ¿Incluye el agua y la luz?").correct).toBe(true);
+    expect(g("U15.L05.a11", "¡Qué padre! ¿Cuándo puedo ver el depa?")).toMatchObject({ correct: false, errorTag: "registro-coloquial" });
+    expect(g("U15.L06.a05", "OK, deal").correct).toBe(true);
+    expect(g("U15.L06.a05", "he leaves").correct).toBe(false);
+    expect(g("U15.L06.a10", "Buenos días, licenciado.").correct).toBe(true);
+    expect(g("U15.L06.a10", "¿Qué onda, jefe?")).toMatchObject({ correct: false, errorTag: "registro-coloquial" });
+    expect(g("U15.L06.a12", "De acuerdo, nos vemos.").correct).toBe(true);
+    // Ahorita, al rato, luego.
+    expect(g("U15.L07.a05", "later, he doesn't know when").correct).toBe(true);
+    expect(g("U15.L07.a07", "¿En cuánto llegas?").correct).toBe(true);
+    expect(g("U15.L07.a07", "Ok, te espero.")).toMatchObject({ correct: false, errorTag: "ahorita-literal" });
+    expect(g("U15.L07.a09", "No, gracias, joven.").correct).toBe(true);
+    expect(g("U15.L07.a11", "later").correct).toBe(false);
+  });
+
+  test("Unit 15: customs, variation, the day in the city and the A1 check", () => {
+    const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+    expect(g("U15.L08.a07", "fotos, flores y pan").correct).toBe(true);
+    expect(g("U15.L08.a07", "photos and flowers").correct).toBe(false);
+    expect(g("U15.L08.a10", "En mi familia cenamos a las siete. En mi país no hay tianguis.").correct).toBe(true);
+    expect(g("U15.L09.a06", "coche")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U15.L09.a11", "¡Claro! ¿A qué hora salen ustedes?").correct).toBe(true);
+    expect(g("U15.L09.a11", "¡Sí! ¿Vosotros a qué hora vais?")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    const reply =
+      "¡Hola, Beto! ¿Qué tal? Gracias por la invitación. El domingo sí puedo ir al partido, pero llego como a las cuatro y media porque trabajo en la mañana. Normalmente los fines de semana camino en el parque y leo mucho. Me gustan los tacos de pastor y también me gusta mucho el futbol. Después del partido vamos a comer tacos, ¿no? Yo invito los refrescos. ¡Nos vemos el domingo!";
+    expect(g("U15.L10.a09", reply).correct).toBe(true);
+    expect(g("U15.L10.a09", reply.replace("Me gustan los tacos", "Me gusta los tacos")).correct).toBe(false);
+    expect(g("U15.L10.a09", reply.replace("¡Hola, Beto! ¿Qué tal? ", "Buenos días, Beto. ¿Cómo está usted? ")).correct).toBe(false);
+    expect(g("U15.L10.a09", "Hola Beto. No puedo ir. Nos vemos.")).toMatchObject({ correct: false, errorTag: "texto-corto" });
+    expect(g("U15.L11.a02", "Buenas, ¿me da un licuado de plátano, por favor?").correct).toBe(true);
+    expect(g("U15.L11.a02", "Dame un jugo de naranja.")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U15.L11.a05", "Los chiles rellenos, por favor.").correct).toBe(true);
+    expect(g("U15.L11.a11", "¿Como a qué hora, Pau?").correct).toBe(true);
+    expect(g("U15.L11.a13", "165").correct).toBe(true);
+    expect(g("U15.L12.a07", "Marisol").correct).toBe(true);
+    expect(g("U15.L12.a07", "Iván").correct).toBe(false);
+    expect(g("U15.L12.a09", "21 de octubre de 1985").correct).toBe(true);
+    expect(g("U15.L12.a09", "21 de Octubre de 1985").correct).toBe(false);
+    const host =
+      "Buenas tardes, señora Ruiz. Me llamo Kim y soy de Corea. Soy estudiante y trabajo en un café. En la mañana corro y en la noche estudio español. Me gusta mucho la comida mexicana, pero no como chile picante. ¿A qué hora comen ustedes? ¿Tienen wifi en la casa? Muchas gracias.";
+    expect(g("U15.L12.a10", host).correct).toBe(true);
+    expect(g("U15.L12.a10", host.replace("¿Tienen wifi", "¿Tienes wifi")).correct).toBe(false);
+    expect(g("U15.L12.a12", "Soy Kim Lee, mi teléfono es 55 9876 5432.").correct).toBe(true);
+    expect(g("U15.L12.a13", "No puedo, tengo que estudiar. ¿Y si vamos el domingo?").correct).toBe(true);
   });
 });

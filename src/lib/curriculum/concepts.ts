@@ -95,6 +95,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "P03", kind: "pragmatica", name: "Courtesy: gracias, por favor, con permiso, disculpe, perdón" },
   { id: "P04", kind: "pragmatica", name: "Asking someone to repeat (¿Mande?, ¿Cómo?, ¿Perdón?)" },
   { id: "P05", kind: "pragmatica", name: "Asking for things politely: ¿Me da…?, ¿Me trae…?, Quisiera…" },
+  { id: "P08", kind: "pragmatica", name: "Vague time words: ahorita, al rato, luego (and asking for a time)" },
   { id: "G19", kind: "gramatica", name: "Demonstratives: este, ese and their forms; esto, eso" },
   { id: "G26", kind: "gramatica", name: "Doler like gustar: me duele, me duelen" },
 ];
