@@ -6,6 +6,50 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 master curriculum (December 1, 2026)
+
+`docs/SOBREMESA_CURRICULO_MAESTRO_A2.md` details A2 lesson by lesson, the way
+Tarjeta 05 did Pre-A1 and A1. Documentation only: no code, database, screens or
+design changed.
+
+### What it contains
+
+- 16 units (U16–U31, numbering continues from A1) in the three Tarjeta 04
+  courses, **116 lessons**, each with the 14 fields:
+  - A2.1 «Mi rutina y mi gente», Units 16–20, 40 lessons (reflexives, stem
+    changes, irregular *yo*, progressive, phone calls, comparisons,
+    *qué/cuál*, *saber/conocer*, personal *a*);
+  - A2.2 «Lo que pasó», Units 21–25, 37 lessons (preterite regular,
+    irregular, spelling and stem changes; imperfect for habits and
+    descriptions only; years; connectors);
+  - A2.3 «Resolver la vida diaria», Units 26–31, 39 lessons (object
+    pronouns, commands and polite requests, *por/para*, indefinites,
+    requirements, notices, notes and emails, A2 level check).
+- Cross-cutting sections: path (§5), grammar (§6), pronunciation (§7),
+  vocabulary (§8), speaking and scenarios (§9), assessment (§10), Mexican
+  Spanish (§11), CEFR (§12), mapping from every Tarjeta 04 A2 lesson (§13),
+  quality check (§14), review, decisions and limits (§15).
+
+### Decisions (recommendations applied, CA2-1 to CA2-14)
+
+Units U16–U31; 116 lessons (11 two-concept lessons split, 12 new ones);
+instructions move into Spanish across A2; new codes G123–G127; weather
+returns in U23 (closes C05-15); imperfect without the preterite contrast
+(that is B1.1.1); scripted scenarios until the AI tutor; no real brands;
+A1 thresholds reused; course and level checks «Logrado / Todavía no» at
+80 %; one inference question per text; higher-level forms only as
+receptive chunks; frequent Mexican non-standard forms accepted in
+comprehension. Addie can change any of them; until then lessons follow them.
+
+### Still to do
+
+- Specialist review of every [V] item (§15.1).
+- Listening lessons count as AU only once their audio passes review (audio is
+  paused until Azure is set up); until then the script is offered as reading.
+- A2 writing rubric (M3) and calibration of thresholds.
+
+---
+
 ## AI tutor Phase A: your data and the tutor's foundation (December 1, 2026)
 
 Addie approved the tutor plan (https://claude.ai/artifact/Uce9j3PGh5A2bbRLoxXMLJ)
