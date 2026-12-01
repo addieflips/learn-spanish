@@ -143,6 +143,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*voy a / vamos a* + a verb", "*¿Quieres…?* with *tú*", "A greeting and a goodbye for a friend"],
     placeholder: "¡Hola! Este sábado…",
   },
+  {
+    id: "J.U16",
+    unit: "U16",
+    title: "Un día normal",
+    prompt: "Describe a normal weekday: when you get up, what you do in order, and what you like most about your day.",
+    tryToUse: ["Verbs with *me*: *me levanto, me baño, me voy, me acuesto*", "How often: *siempre, a veces, casi nunca*", "A time: *a las siete y media*"],
+    placeholder: "Entre semana me levanto…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

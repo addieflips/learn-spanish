@@ -2068,6 +2068,46 @@
       "activities": [
         "U13.L14.a14"
       ]
+    },
+    {
+      "ref": "me-baño-en-la-mañana",
+      "text": "Me baño en la mañana.",
+      "note": "«Me baño en la mañana.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U16.L01.a13"
+      ]
+    },
+    {
+      "ref": "cuando-llego-a-casa-me-quito-los-zapatos",
+      "text": "Cuando llego a casa, me quito los zapatos.",
+      "note": "«Cuando llego a casa, me quito los zapatos.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U16.L04.a12"
+      ]
+    },
+    {
+      "ref": "se-levanta-a-las-cuatro-de-la-tarde",
+      "text": "Se levanta a las cuatro de la tarde.",
+      "note": "«Se levanta a las cuatro de la tarde.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U16.L07.a08"
+      ]
+    },
+    {
+      "ref": "nos-levantamos-temprano-y-nos-vamos-a-las-siete",
+      "text": "Nos levantamos temprano y nos vamos a las siete.",
+      "note": "«Nos levantamos temprano y nos vamos a las siete.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U16.L09.a13"
+      ]
+    },
+    {
+      "ref": "mi-hijo-come-tranquilamente-pero-siempre-llega-a-tiempo",
+      "text": "Mi hijo come tranquilamente, pero siempre llega a tiempo.",
+      "note": "«Mi hijo come tranquilamente, pero siempre llega a tiempo.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U16.L09.a14"
+      ]
     }
   ]
 }

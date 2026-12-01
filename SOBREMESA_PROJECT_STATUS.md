@@ -6,6 +6,18 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 16, Mi rutina (December 1, 2026)
+
+The first A2 unit is built from docs/SOBREMESA_CURRICULO_MAESTRO_A2.md (Unidad 16), the same way as Units 1–15: `src/lib/curriculum/units/unit-16.ts`, 9 lessons (U16.L01–L09).
+
+- **What it teaches:** the routine as words (*me levanto, me baño, me visto*), reflexive verbs for every person (G31), the pronoun with a second verb (*me voy a bañar / voy a bañarme*), *ponerse / quitarse* with *la*, not *mi*, frequency (*siempre, a veces, nunca*, both *nunca* patterns) and adverbs in *-mente* (G46). Then a nurse's routine to understand, the flatmate scenario with the Journal text *Un día normal*, and the unit check (one day after L08).
+- **New concepts:** G31 and G46 in `concepts.ts`. New error tags for review: `reflexivo-sin-pronombre`, `reflexivo-concordancia`, `pronombre-en-medio`, `pronombre-duplicado`, `posesivo-con-ropa`, `nunca-no-antepuesto`, `mente-desde-masculino`, `letra-enie`.
+- **A2.1 language (CA2-3):** activity instructions are short Spanish blocks (*Escribe, Completa, Lee y contesta, Ordena*); explanations and feedback stay in English. The curriculum's «translation on tap» for instructions is not built: the blocks used are ones learners have seen since A1.
+- **Listening (CA2-11):** the curriculum's audios (the mother dressing her children, the survey, Rocío, the baker) are transcripts read on the page; dictations are written from an English sentence and switch to real dictation once a reviewed clip exists (the audio script `guion.json` is regenerated). Speaking stays practice (M6).
+- **Also:** Journal prompt J.U16; the Journal now falls back to the last unit's prompt instead of a fixed U15; Tu camino shows A2 with its first unit (four levels left «In preparation»).
+- **Tests:** unit tests for the key grading rules of Unit 16; an end-to-end test of the Unit 16 page and lesson 2 on phone and desktop; the Tu camino test updated.
+- **Next:** Unit 17 (*Lo que puedo y quiero*), then the rest of A2 unit by unit.
+
 ## A2 master curriculum (December 1, 2026)
 
 `docs/SOBREMESA_CURRICULO_MAESTRO_A2.md` details A2 lesson by lesson, the way

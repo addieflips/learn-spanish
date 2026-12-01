@@ -98,6 +98,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "P08", kind: "pragmatica", name: "Vague time words: ahorita, al rato, luego (and asking for a time)" },
   { id: "G19", kind: "gramatica", name: "Demonstratives: este, ese and their forms; esto, eso" },
   { id: "G26", kind: "gramatica", name: "Doler like gustar: me duele, me duelen" },
+  { id: "G31", kind: "gramatica", name: "Reflexive verbs: me levanto, te levantas, se levanta (and with an infinitive)" },
+  { id: "G46", kind: "gramatica", name: "How often and how: siempre, a veces, nunca; adverbs in -mente" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));

@@ -532,6 +532,28 @@ test("Unit 15: answer and ask back, in the right register", async ({ page }) => 
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
 });
 
+test("Unit 16: A2 opens with reflexive verbs, the pronoun matched to the person", async ({ page }) => {
+  await page.goto("/unidad/u16");
+  await expect(page.getByRole("heading", { name: "Mi rutina" })).toBeVisible();
+  await expect(page.getByText("0 of 9 finished")).toBeVisible();
+
+  await page.goto("/leccion/u16-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /When you do it to yourself/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /In which one do you wash yourself/ })).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Mi hermano ___ levanta/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/is for you. For your brother/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

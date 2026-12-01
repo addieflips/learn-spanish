@@ -91,9 +91,10 @@ test("Tu camino shows the levels, Unit 1 recommended, and unbuilt levels in prep
   const unit = page.getByRole("link", { name: /Alfabeto y escritura en español/ });
   await expect(unit).toContainText("Recommended next");
   await expect(unit).toContainText("0 of 10 lessons");
-  // A1 has its first unit; the five levels after it have no lessons yet, and say so without a link.
+  // A1 and A2 have units; the four levels after A2 have no lessons yet, and say so without a link.
   await expect(page.getByRole("link", { name: /Verbos, infinitivos y pronombres básicos/ })).toBeVisible();
-  await expect(page.getByText("In preparation", { exact: true })).toHaveCount(5);
+  await expect(page.getByRole("link", { name: /Mi rutina/ })).toBeVisible();
+  await expect(page.getByText("In preparation", { exact: true })).toHaveCount(4);
   await expectNoSideScroll(page);
 
   await hydrated(page);
