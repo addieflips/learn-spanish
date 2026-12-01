@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AccountPanel } from "~/components/Account";
 import { ErrorScreen } from "~/components/ErrorScreen";
+import { MyDataPanel } from "~/components/MyData";
 import { MeNav } from "~/components/SectionNav";
 import { SessionLengthChoice } from "~/components/SessionLengthChoice";
 import { getSessionLength } from "~/server/functions";
 
 // Me → Ajustes (Foundation blueprint §9.4). Only settings that work are shown:
-// session length and the account. Other preferences (tú/usted, audio speed)
+// session length, the account, and your data (download or delete everything). Other preferences (tú/usted, audio speed)
 // arrive with the features they control.
 export const Route = createFileRoute("/yo/ajustes")({
   loader: async () => ({ sessionLength: await getSessionLength() }),
@@ -47,6 +48,14 @@ function AjustesPage() {
           </h2>
           <p className="mb-5 mt-1 text-[0.92rem] text-ink-faint">Your account</p>
           <AccountPanel />
+        </section>
+
+        <section aria-labelledby="data-heading" className="mt-8 rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-9">
+          <h2 id="data-heading" lang="es" className="display text-[1.7rem] leading-tight">
+            Tus datos
+          </h2>
+          <p className="mb-5 mt-1 text-[0.92rem] text-ink-faint">Your data</p>
+          <MyDataPanel />
         </section>
 
         <section aria-labelledby="later-heading" className="mt-8 px-1">

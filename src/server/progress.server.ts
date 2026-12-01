@@ -21,7 +21,9 @@ import { db as getDatabase } from "./db.server";
 import { clearEvidence, mergeEvidence } from "./evidence.server";
 import { mergeJournal } from "./journal-store.server";
 import { clearLessonProgress, mergeLessonProgress } from "./lesson-progress.server";
+import { mergeConsents } from "./my-data.server";
 import { mergePreferences } from "./preferences.server";
+import { mergeTutor } from "./tutor/store.server";
 import { LIMITS, clientIp, hit } from "./rate-limit.server";
 import {
   MAX_BOX,
@@ -577,6 +579,10 @@ async function mergeLearner(sourceId: string, targetId: string) {
     await mergeJournal(client, sourceId, targetId);
     // Preferences: the more recent choice wins.
     await mergePreferences(client, sourceId, targetId);
+    // Permissions: the more recent choice wins, so a "no" is never overridden by an older "yes".
+    await mergeConsents(client, sourceId, targetId);
+    // Tutor conversations move; the more recent memory summary wins.
+    await mergeTutor(client, sourceId, targetId);
     // Anything left (the merged duplicates) goes with the old learner.
     await client.query(`DELETE FROM learners WHERE id = $1`, [sourceId]);
     await client.query("COMMIT");
