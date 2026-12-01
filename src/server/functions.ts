@@ -28,6 +28,8 @@ import {
   saveEntryData,
 } from "./journal.server";
 import { MAX_ENTRY_CHARS } from "./journal-store.server";
+import { loadSessionLength, saveSessionLength } from "./preferences.server";
+import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
 import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerData } from "./placement.server";
 import {
@@ -38,6 +40,7 @@ import {
   submitPracticeAnswerData,
 } from "./practice.server";
 import {
+  ensureLearnerId,
   getDeckSessionData,
   getHomeData,
   getProgressData,
@@ -161,7 +164,11 @@ export const getLessonSession = createServerFn({ method: "GET" })
     withFriendlyErrors("lesson", async () => {
       const session = await getLessonSessionData(data.lessonSlug);
       if (!session) return null;
-      return { ...session, warmup: session.position === 0 ? await getWarmupData(data.lessonSlug) : [] };
+      const [warmup, sessionLength] = await Promise.all([
+        session.position === 0 ? getWarmupData(data.lessonSlug) : Promise.resolve([]),
+        loadSessionLength(readLearnerId()),
+      ]);
+      return { ...session, warmup, sessionLength };
     }),
   );
 
@@ -238,6 +245,23 @@ export const restartLesson = createServerFn({ method: "POST" })
 export const getPracticeSession = createServerFn({ method: "GET" }).handler(() =>
   withFriendlyErrors("practice", () => getPracticeSessionData()),
 );
+
+// Session length (Blueprint §4.4; Tarjeta 02 S3): chosen on Inicio or in Ajustes, any time.
+export const getSessionLength = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("inicio", () => loadSessionLength(readLearnerId())),
+);
+
+export const setSessionLength = createServerFn({ method: "POST" })
+  .validator((data: { length: string }) => {
+    if (!data || !isSessionLength(data.length)) throw new Error("Unknown session length");
+    return { length: data.length };
+  })
+  .handler(({ data }) =>
+    withFriendlyErrors("preferences", () => {
+      const isNew = readLearnerId() === null;
+      return saveSessionLength(ensureLearnerId(), isNew, data.length);
+    }),
+  );
 
 export const hasPractice = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("inicio", () => hasPracticeData()));
 

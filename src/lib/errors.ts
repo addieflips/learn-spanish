@@ -21,6 +21,8 @@ export const FRIENDLY_ERRORS = {
   placementAnswer: "That answer didn't save.",
   journal: "We couldn't open your journal just now.",
   journalSave: "That didn't save.",
+  preferences: "That setting didn't save. Try again in a moment.",
+  settings: "We couldn't load your settings just now.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 

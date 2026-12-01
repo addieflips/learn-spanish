@@ -19,9 +19,11 @@
 //   Mastery is decided only by the mastery rules: a right answer counts as
 //   evidence like in a lesson, a hint makes it practice with help, and answering
 //   before a concept is due changes nothing in its schedule (review.ts).
-// - Small and capped: a warm-up is at most 3 due items and only when at least 2
-//   are due and the learner hasn't just reviewed; a practice round is 8. After a
-//   break nothing piles up: due items are ranked, never stacked (§8.5).
+// - Small and capped, matched to the learner's session length (§8.5): a
+//   warm-up is at most 2 / 3 / 4 due items (short / standard / long) and only
+//   when at least 2 are due and the learner hasn't just reviewed; a practice
+//   round is 5 / 8 / 12. After a break nothing piles up: due items are ranked,
+//   never stacked.
 import { LESSONS, LESSONS_BY_SLUG } from "~/lib/curriculum";
 import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/grade";
 import { isGraded, type Lesson, type TypeActivity, type Unit } from "~/lib/curriculum/types";
@@ -41,13 +43,17 @@ import {
   type ReadingVersion,
 } from "./lessons.server";
 import { loadPlacement } from "./placement-result.server";
+import { loadSessionLength } from "./preferences.server";
+import { DEFAULT_SESSION_LENGTH, sessionLengthInfo, type SessionLength } from "~/lib/session-length";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
 
+/** Warm-up size for the default (standard) session; short and long sessions use sessionLengthInfo(). */
 export const WARMUP_SIZE = 3;
 /** Fewer due items than this: no warm-up, straight into the lesson. */
 export const WARMUP_MIN_DUE = 2;
 /** No warm-up if the learner answered review items this recently. */
 export const WARMUP_QUIET_MINUTES = 60;
+/** Round size for the default (standard) session; short and long sessions use sessionLengthInfo(). */
 export const PRACTICE_SIZE = 8;
 /** An item seen this recently doesn't come back in the same sitting. */
 export const MIN_GAP_MINUTES = 30;
@@ -121,6 +127,8 @@ export interface PracticeSession {
   hasMaterial: boolean;
   /** The lesson to suggest when there's nothing to practise. */
   nextLesson: { slug: string; title: string } | null;
+  /** The learner's session length, which sized this round. */
+  sessionLength: SessionLength;
 }
 
 // ---------------------------------------------------------------------------
@@ -300,20 +308,22 @@ function firstUnfinished(progress: Map<string, LessonProgressRow>, assumed: stri
 /** A practice round: what's due first, then extra practice up to the round size. */
 export async function getPracticeSessionData(now: Date = new Date()): Promise<PracticeSession> {
   const learnerId = readLearnerId();
-  if (!learnerId) return { items: [], hasMaterial: false, nextLesson: firstUnfinished(new Map()) };
-  const [view, placement] = await Promise.all([learnerView(learnerId), loadPlacement(learnerId)]);
-  const due = dueItems(view, PRACTICE_SIZE, now, new Set());
+  if (!learnerId) return { items: [], hasMaterial: false, nextLesson: firstUnfinished(new Map()), sessionLength: DEFAULT_SESSION_LENGTH };
+  const [view, placement, sessionLength] = await Promise.all([learnerView(learnerId), loadPlacement(learnerId), loadSessionLength(learnerId)]);
+  const size = sessionLengthInfo(sessionLength).reviewItems;
+  const due = dueItems(view, size, now, new Set());
   const used = new Set(due.items.map((i) => i.ref));
-  const extra = extraItems(view, PRACTICE_SIZE - due.items.length, now, due.concepts, used);
+  const extra = extraItems(view, size - due.items.length, now, due.concepts, used);
   return {
     items: [...due.items, ...extra],
     hasMaterial: view.reached.size > 0,
     nextLesson: firstUnfinished(view.progress, placement.assumedUnits),
+    sessionLength,
   };
 }
 
 /**
- * The warm-up before a lesson: 2–3 due items, the ones this lesson builds on
+ * The warm-up before a lesson: 2–4 due items (by session length), the ones this lesson builds on
  * first. Empty when fewer are due, when the learner reviewed in the last
  * hour, or when the lesson is being resumed (only a fresh start warms up).
  * Never items from the lesson itself.
@@ -332,9 +342,9 @@ export async function getWarmupData(lessonSlug: string, now: Date = new Date()):
      WHERE learner_id = ${learnerId} AND lesson_id IS NULL AND activity_id IS NOT NULL
        AND created_at > ${new Date(now.getTime() - WARMUP_QUIET_MINUTES * 60000)}`;
   if (Number(recent?.n ?? 0) > 0) return [];
-  const view = await learnerView(learnerId, lesson.id);
+  const [view, sessionLength] = await Promise.all([learnerView(learnerId, lesson.id), loadSessionLength(learnerId)]);
   const focus = new Set(lesson.activities.filter(isGraded).map((a) => conceptIdFor(a.concept)));
-  const { items } = dueItems(view, WARMUP_SIZE, now, focus);
+  const { items } = dueItems(view, sessionLengthInfo(sessionLength).warmupItems, now, focus);
   return items.length >= WARMUP_MIN_DUE ? items : [];
 }
 

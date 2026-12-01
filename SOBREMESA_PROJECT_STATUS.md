@@ -6,6 +6,66 @@ sections rather than rewriting someone else's.
 
 ---
 
+## Session length: short, standard or long (December 1, 2026)
+
+Blueprint §4.4, §8.5, §12.2; Tarjeta 02 S3 (acceptance a and c); decision R5
+(preferences table). Learners with little time or concentration choose how long
+they have, and the app fits itself to it. Never a daily goal.
+
+### What was built
+
+- **The choice.** Short (about 5 minutes), standard (about 15, the default) or
+  long (about 30), the blueprint's starting values. On Inicio as a quiet
+  "Time today: 5 · 15 · 30 min" row under the one next step, and in
+  Me → Ajustes ("Tu tiempo") with what each length holds. Saving is immediate,
+  with a saved / error message; a failed save puts the old choice back.
+- **Lessons.** Once the chosen time has been used in a sitting, the player
+  offers "Un buen lugar para parar" between two steps (never mid-activity,
+  never right before the wrap-up): "Stop here" goes to Inicio with the place
+  saved; "Keep going" continues and isn't asked again that sitting. The
+  finished screen then makes "Done for now" the main button, with the next
+  lesson beside it. On Inicio, when the next lesson is longer than the time,
+  a line says you'll do part of it and can stop after any step.
+- **Review.** Repaso rounds are 5 / 8 / 12 items and lesson warm-ups at most
+  2 / 3 / 4 (still none with fewer than 2 due). The Repaso header and Inicio's
+  review card show the chosen minutes; the summary suggests stopping once the
+  time is used.
+- **The sitting** (how long you've been studying) is kept only in the browser:
+  it starts with the first lesson or review step and ends after a quiet half
+  hour. If browser storage is blocked, nothing breaks; there's just no stop
+  suggestion.
+
+### Database
+
+New table `learner_preferences` (migration 20261201190000, additive, sorts
+after every applied migration): one row per learner who chose, holding
+`session_length`. Signing in brings a signed-out choice into the account (the
+more recent choice wins); resetting progress keeps it; deleting a learner
+deletes it. Saving is rate limited (30 a minute per learner).
+
+### Tested
+
+tests/db/preferences.test.ts (10: default, saving, constraint, isolation,
+reset, sign-in merges, round and warm-up sizes per length),
+tests/unit/session-length.test.ts (6), tests/e2e/session-length.spec.ts
+(5, phone and desktop: choose on Inicio and Ajustes, keyboard, stop point once,
+stop and resume at the same step, standard not interrupted). Full unit,
+database and browser suites, typecheck, build and bundle check.
+
+### Still incomplete
+
+- One length for every day: choosing 5 minutes on Inicio stays until changed
+  (a "just for today" choice would need the learner's local date on the
+  server; not built).
+- The welcome flow that asks for it on first visit doesn't exist yet; new
+  learners get standard and see the choice on Inicio.
+- Inicio's next-step chooser doesn't yet swap a lesson for a short review on
+  short days (Blueprint §4.4 step 2); lessons simply pause part-way.
+- Per-skill «Logrado / Todavía no» for the A1 level check is not part of this:
+  it needs pass thresholds the curriculum marks as still to be set [P].
+
+---
+
 ## The Journal (December 1, 2026)
 
 Blueprint §10.3 and §14 item 25; Tarjeta 02 §15 and S16; decision R4 (tables).

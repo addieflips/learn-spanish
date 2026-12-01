@@ -1,16 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AccountPanel } from "~/components/Account";
+import { ErrorScreen } from "~/components/ErrorScreen";
 import { MeNav } from "~/components/SectionNav";
+import { SessionLengthChoice } from "~/components/SessionLengthChoice";
+import { getSessionLength } from "~/server/functions";
 
 // Me → Ajustes (Foundation blueprint §9.4). Only settings that work are shown:
-// today that is the account. Preferences (session length, tú/usted, audio
-// speed) arrive with the features they control.
+// session length and the account. Other preferences (tú/usted, audio speed)
+// arrive with the features they control.
 export const Route = createFileRoute("/yo/ajustes")({
+  loader: async () => ({ sessionLength: await getSessionLength() }),
+  staleTime: 0,
   head: () => ({ meta: [{ title: "Ajustes · Sobremesa" }] }),
   component: AjustesPage,
+  pendingComponent: AjustesPending,
+  errorComponent: (props) => <ErrorScreen {...props} area="settings" />,
 });
 
 function AjustesPage() {
+  const { sessionLength } = Route.useLoaderData();
   return (
     <>
       <MeNav />
@@ -21,7 +29,19 @@ function AjustesPage() {
         </h1>
         <p className="mt-3 text-[1.02rem] text-ink-soft">Settings</p>
 
-        <section aria-labelledby="account-heading" className="mt-10 rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-9">
+        <section aria-labelledby="length-heading" className="mt-10 rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-9">
+          <h2 id="length-heading" lang="es" className="display text-[1.7rem] leading-tight">
+            Tu tiempo
+          </h2>
+          <p className="mt-1 text-[0.92rem] text-ink-faint">Session length</p>
+          <p className="mb-5 mt-3 max-w-xl text-[0.95rem] text-ink-soft">
+            How long you usually have. Review rounds and warm-ups fit it, and lessons suggest a good place to stop when the time is up.
+            It's never a daily goal: stopping early is fine, and you can change it here or on Inicio whenever you like.
+          </p>
+          <SessionLengthChoice value={sessionLength} variant="full" />
+        </section>
+
+        <section aria-labelledby="account-heading" className="mt-8 rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-9">
           <h2 id="account-heading" lang="es" className="display text-[1.7rem] leading-tight">
             Tu cuenta
           </h2>
@@ -34,10 +54,23 @@ function AjustesPage() {
             Coming with the features they control
           </h2>
           <p className="mt-2 max-w-xl text-[0.95rem] text-ink-soft">
-            Session length, <span lang="es">tú</span> or <span lang="es">usted</span>, audio speed and an optional
-            reminder (off unless you turn it on) will appear here once the lessons and audio that use them are ready.
+            <span lang="es">Tú</span> or <span lang="es">usted</span>, audio speed and an optional reminder (off unless you turn it on)
+            will appear here once the lessons and audio that use them are ready.
           </p>
         </section>
+      </main>
+    </>
+  );
+}
+
+function AjustesPending() {
+  return (
+    <>
+      <MeNav />
+      <main aria-busy="true" aria-label="Loading your settings" className="mx-auto max-w-3xl px-5 pt-10 sm:px-8 sm:pt-14">
+        <div className="h-3 w-12 animate-pulse rounded bg-paper-deep" />
+        <div className="mt-5 h-12 w-1/2 animate-pulse rounded bg-paper-deep" />
+        <div className="mt-10 h-48 animate-pulse rounded-[4px] border border-rule bg-card" />
       </main>
     </>
   );

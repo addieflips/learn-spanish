@@ -1,11 +1,12 @@
 // Repaso: a short round of typed review (Blueprint §8). Full screen, like the
 // lesson player. What's due comes first, then extra practice with things not
-// mastered yet, up to 8 items. Each answer saves as it's given, so leaving at
+// mastered yet, up to 5, 8 or 12 items to fit the learner's session length. Each answer saves as it's given, so leaving at
 // any point loses nothing. Never a backlog count, never "you forgot".
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "~/components/ErrorScreen";
 import { ReviewItemView } from "~/components/lesson/Review";
+import { peekSitting, sessionLengthInfo, timeUsed, touchSitting } from "~/lib/session-length";
 import { getPracticeSession } from "~/server/functions";
 import type { PracticeSession } from "~/server/practice.server";
 
@@ -42,7 +43,7 @@ function RepasoPage() {
   );
 }
 
-function TopBar({ index, total }: { index: number; total: number }) {
+function TopBar({ index, total, minutes }: { index: number; total: number; minutes: number }) {
   return (
     <header className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
@@ -53,7 +54,7 @@ function TopBar({ index, total }: { index: number; total: number }) {
         >
           <span aria-hidden="true">←</span> Leave
         </Link>
-        <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-faint">About 5 minutes</p>
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-faint">About {minutes} minutes</p>
       </div>
       <div>
         <h1 lang="es" className="display text-[1.6rem] leading-tight sm:text-[1.9rem]">
@@ -95,12 +96,16 @@ function Round({ session, onAgain }: { session: PracticeSession; onAgain: () => 
   useEffect(() => {
     if (index > 0) headingRef.current?.focus();
   }, [index]);
+  // Reviewing counts as studying now: it starts or continues the sitting (session length).
+  useEffect(() => {
+    touchSitting();
+  }, [index, done]);
 
   if (done) return <Summary session={session} results={results} onAgain={onAgain} />;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-10 pt-4 sm:px-8 sm:pt-6">
-      <TopBar index={index} total={items.length} />
+      <TopBar index={index} total={items.length} minutes={sessionLengthInfo(session.sessionLength).minutes} />
       {index === 0 ? (
         <p className="mt-4 text-[0.95rem] text-ink-soft">
           Things from your lessons, coming back in a new way. Type them from memory.
@@ -129,6 +134,8 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   const right = results.filter(Boolean).length;
+  const [timeIsUp, setTimeIsUp] = useState(false);
+  useEffect(() => setTimeIsUp(timeUsed(peekSitting(), session.sessionLength)), [session.sessionLength]);
   const again = async () => {
     setLoading(true);
     try {
@@ -150,8 +157,20 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
           : ""}
         Everything is saved. What needs more work comes back sooner; what you knew comes back later, on another day.
       </p>
+      {timeIsUp ? (
+        <p className="mt-3 max-w-lg text-ink-soft">
+          That's about your {sessionLengthInfo(session.sessionLength).minutes} minutes, so this is a good place to stop.
+        </p>
+      ) : null}
       <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {session.nextLesson ? (
+        {timeIsUp ? (
+          <Link
+            to="/"
+            className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            Done for now
+          </Link>
+        ) : session.nextLesson ? (
           <Link
             to="/leccion/$lessonSlug"
             params={{ lessonSlug: session.nextLesson.slug }}
@@ -176,7 +195,7 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
           {loading ? "Finding more…" : "Another round"}
         </button>
       </div>
-      <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. A little, often, is what makes it stick.</p>
+      {timeIsUp ? null : <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. A little, often, is what makes it stick.</p>}
     </div>
   );
 }

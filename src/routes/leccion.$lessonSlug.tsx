@@ -10,6 +10,7 @@ import { RichText } from "~/components/lesson/RichText";
 import { Warmup } from "~/components/lesson/Review";
 import { STEP_NAMES } from "~/lib/curriculum/types";
 import { localDate } from "~/lib/dates";
+import { markStopOffered, peekSitting, sessionLengthInfo, shouldOfferStop, timeUsed, touchSitting, type SessionLength } from "~/lib/session-length";
 import { preloadAudio } from "~/lib/audio/player";
 import { continueLesson, getLessonSession, getReadingVersion, restartLesson, submitLessonAnswer } from "~/server/functions";
 import type { LessonSession, PublicActivity } from "~/server/lessons.server";
@@ -41,7 +42,7 @@ function LessonShell({ children }: { children: ReactNode }) {
   return <main className="min-h-dvh bg-paper text-ink">{children}</main>;
 }
 
-type LessonPageData = LessonSession & { warmup: PracticeItem[] };
+type LessonPageData = LessonSession & { warmup: PracticeItem[]; sessionLength: SessionLength };
 
 interface Result {
   activityId: string;
@@ -67,6 +68,8 @@ function Player({ session }: { session: LessonPageData }) {
   const [results, setResults] = useState<Result[]>(session.runResults);
   const [finished, setFinished] = useState(false);
   const [restarting, setRestarting] = useState(false);
+  // Once the learner's time is used, one gentle "good place to stop" between steps (never mid-activity, never twice).
+  const [stopPoint, setStopPoint] = useState(false);
   const activity = activities[index];
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -84,7 +87,21 @@ function Player({ session }: { session: LessonPageData }) {
     );
   }, [activities, index]);
 
-  const goNext = useCallback(() => setIndex((i) => Math.min(i + 1, activities.length - 1)), [activities.length]);
+  // Opening a lesson counts as studying now: it starts a sitting, or continues one.
+  useEffect(() => {
+    touchSitting();
+  }, []);
+
+  const goNext = useCallback(() => {
+    const nextIndex = Math.min(index + 1, activities.length - 1);
+    const sitting = touchSitting();
+    // Not right before the wrap-up: finishing the lesson is a better place to stop.
+    if (activities[nextIndex].kind !== "wrapup" && shouldOfferStop(sitting, session.sessionLength)) {
+      markStopOffered();
+      setStopPoint(true);
+    }
+    setIndex(nextIndex);
+  }, [activities, index, session.sessionLength]);
 
   const doAgain = async () => {
     setRestarting(true);
@@ -97,6 +114,15 @@ function Player({ session }: { session: LessonPageData }) {
   };
 
   if (finished) return <Finished session={session} results={results} onAgain={doAgain} restarting={restarting} />;
+
+  if (stopPoint) {
+    return (
+      <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-10 pt-4 sm:px-8 sm:pt-6">
+        <TopBar session={session} index={index} />
+        <StopPoint session={session} index={index} onKeepGoing={() => setStopPoint(false)} />
+      </div>
+    );
+  }
 
   if (warming) {
     return (
@@ -347,10 +373,60 @@ function WrapupView({
   );
 }
 
-function Finished({ session, results, onAgain, restarting }: { session: LessonSession; results: Result[]; onAgain: () => void; restarting: boolean }) {
+/**
+ * The learner's chosen time is up (session length): a calm pause between two
+ * steps. Their place is already saved, so stopping loses nothing; keeping
+ * going is just as easy and isn't asked again in this sitting.
+ */
+function StopPoint({ session, index, onKeepGoing }: { session: LessonPageData; index: number; onKeepGoing: () => void }) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => headingRef.current?.focus(), []);
+  const minutes = sessionLengthInfo(session.sessionLength).minutes;
+  return (
+    <section className="slide-in mt-8 flex-1" aria-labelledby="stop-heading">
+      <p className="eyebrow text-olive">Tu tiempo</p>
+      <h2 id="stop-heading" ref={headingRef} tabIndex={-1} lang="es" className="display mt-3 text-[2rem] leading-[1.05] outline-none sm:text-[2.4rem]">
+        Un buen lugar para parar.
+      </h2>
+      <p className="mt-2 text-[1.02rem] text-ink-soft">A good place to stop.</p>
+      <p className="mt-5 max-w-lg text-[1.02rem] leading-relaxed text-ink">
+        That's about your {minutes} minutes. Everything so far is saved: next time, this lesson opens at step {index + 1} of{" "}
+        {session.activities.length}, on any device.
+      </p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link
+          to="/"
+          className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          Stop here
+        </Link>
+        <button
+          type="button"
+          onClick={onKeepGoing}
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule px-6 py-3 text-ink transition-colors hover:border-ink-faint"
+        >
+          Keep going <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p className="mt-6 text-[0.88rem] text-ink-faint">
+        Keeping going is fine too; this won't ask again this time. You can change your usual time in{" "}
+        <Link to="/yo/ajustes" className="underline decoration-rule underline-offset-4 hover:text-terracotta">
+          Ajustes
+        </Link>
+        .
+      </p>
+    </section>
+  );
+}
+
+function Finished({ session, results, onAgain, restarting }: { session: LessonPageData; results: Result[]; onAgain: () => void; restarting: boolean }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   const answered = useMemo(() => results.length, [results]);
+  // When the learner's time is used, stopping becomes the main suggestion and the next lesson waits.
+  const [timeIsUp, setTimeIsUp] = useState(false);
+  useEffect(() => setTimeIsUp(timeUsed(peekSitting(), session.sessionLength)), [session.sessionLength]);
+  const minutes = sessionLengthInfo(session.sessionLength).minutes;
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-5 py-16 sm:px-8">
       <p className="eyebrow pop text-olive">Lección terminada</p>
@@ -361,12 +437,27 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonSe
         {answered ? "Saved. " : ""}Finishing a lesson isn't the same as mastering it: what you learned here comes back on other days, and
         that's what makes it stick.
       </p>
+      {timeIsUp ? (
+        <p className="mt-3 max-w-lg text-ink-soft">That's about your {minutes} minutes, so this is a good place to stop. The next lesson will be waiting.</p>
+      ) : null}
       <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {timeIsUp ? (
+          <Link
+            to="/"
+            className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            Done for now
+          </Link>
+        ) : null}
         {session.next ? (
           <Link
             to="/leccion/$lessonSlug"
             params={{ lessonSlug: session.next.slug }}
-            className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+            className={
+              timeIsUp
+                ? "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule px-6 py-3 text-ink transition-colors hover:border-ink-faint"
+                : "letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+            }
           >
             Next: <span lang="es">{session.next.title}</span> <span aria-hidden="true">→</span>
           </Link>
@@ -387,7 +478,7 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonSe
           {restarting ? "Starting…" : "Do this lesson again"}
         </button>
       </div>
-      {session.next ? (
+      {session.next && !timeIsUp ? (
         <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. Short and often beats long and rare.</p>
       ) : null}
       <p className="mt-3 text-[0.88rem] text-ink-faint">

@@ -97,7 +97,7 @@ describe("the practice bank", () => {
 describe("a practice round", () => {
   test("a new learner has nothing to review yet and is pointed to the first lesson; nothing is created", async () => {
     const session = await practice.getPracticeSessionData();
-    expect(session).toEqual({ items: [], hasMaterial: false, nextLesson: { slug: "u01-l01", title: expect.any(String) } });
+    expect(session).toEqual({ items: [], hasMaterial: false, nextLesson: { slug: "u01-l01", title: expect.any(String) }, sessionLength: "estandar" });
     expect(cookieJar.size).toBe(0);
     expect(await q(`SELECT * FROM learners`)).toHaveLength(0);
   });

@@ -3,24 +3,27 @@ import { Azulejo } from "~/components/Azulejo";
 import { ErrorScreen } from "~/components/ErrorScreen";
 import { ProgressBar } from "~/components/ProgressBar";
 import { ExploreNav } from "~/components/SectionNav";
+import { SessionLengthChoice } from "~/components/SessionLengthChoice";
 import { PATH_LEVELS } from "~/lib/curriculum/levels";
 import { pickNextDeck } from "~/lib/next-deck";
-import { getHome, getNextLesson, getPlacementStatus, hasPractice } from "~/server/functions";
+import { sessionLengthInfo, type SessionLength } from "~/lib/session-length";
+import { getHome, getNextLesson, getPlacementStatus, getSessionLength, hasPractice } from "~/server/functions";
 import type { NextLesson } from "~/server/lessons.server";
 
 // Explore → Inicio (Foundation blueprint §9.2): one recommended next step and
-// nothing else. No grid of decks, no review list, no dashboard.
+// nothing else. No grid of decks, no review list, no dashboard. The learner's
+// time for today (session length) sits quietly under it and shapes it.
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [nextLesson, placement] = await Promise.all([getNextLesson(), getPlacementStatus()]);
+    const [nextLesson, placement, sessionLength] = await Promise.all([getNextLesson(), getPlacementStatus(), getSessionLength()]);
     // While the next lesson is in Foundations and the check hasn't been
     // finished, a quiet line offers it (D3): never a second card.
     const offerCheck = !!nextLesson && nextLesson.unitLevel === "pre-a1" && placement.status !== "terminada";
     const checkInProgress = placement.inProgress;
-    if (nextLesson) return { nextLesson, practice: null, review: false, offerCheck, checkInProgress };
+    if (nextLesson) return { nextLesson, practice: null, review: false, offerCheck, checkInProgress, sessionLength };
     // Every built lesson is finished: the next step is typed review of what the
     // lessons taught, or, with nothing to review, keeping words fresh in a deck.
-    if (await hasPractice()) return { nextLesson: null, practice: null, review: true, offerCheck: false, checkInProgress: false };
+    if (await hasPractice()) return { nextLesson: null, practice: null, review: true, offerCheck: false, checkInProgress: false, sessionLength };
     const home = await getHome();
     const summaries = new Map(home.summaries.map((d) => [d.slug, d]));
     const deck = pickNextDeck(home.decks, summaries, home.cardsSeen);
@@ -30,6 +33,7 @@ export const Route = createFileRoute("/")({
       review: false,
       offerCheck: false,
       checkInProgress: false,
+      sessionLength,
       practice: { slug: deck.slug, title: deck.title, english: deck.english, due: summary?.due ?? 0 },
     };
   },
@@ -44,10 +48,21 @@ function levelLabel(id: NextLesson["unitLevel"]) {
   return level ? `${level.name} · ${level.code}` : "";
 }
 
-function NextLessonCard({ next }: { next: NextLesson }) {
+/** The shortest the rest of the lesson is likely to take ("8–10" → 8 when new; less when part-way through). */
+function minutesLeft(lesson: NextLesson["lesson"]): number {
+  const low = Number(/\d+/.exec(lesson.minutes)?.[0] ?? 0);
+  if (lesson.status !== "en-curso" || lesson.total === 0) return low;
+  return Math.max(1, Math.round((low * (lesson.total - lesson.done)) / lesson.total));
+}
+
+function NextLessonCard({ next, sessionLength }: { next: NextLesson; sessionLength: SessionLength }) {
   const inProgress = next.lesson.status === "en-curso";
   const brandNew = next.lessonsFinished === 0 && !inProgress;
   const action = inProgress ? "Continue the lesson" : brandNew ? "Start lesson 1" : "Next lesson";
+  const left = minutesLeft(next.lesson);
+  const today = sessionLengthInfo(sessionLength).minutes;
+  // Less time than the lesson needs: do part of it today, with no pressure to finish.
+  const partOnly = today + 2 < left;
 
   return (
     <article
@@ -81,6 +96,11 @@ function NextLessonCard({ next }: { next: NextLesson }) {
             : `Lesson ${next.lessonNumber} of ${next.lessonsInUnit}`}
         </p>
       </div>
+      {partOnly ? (
+        <p className="mt-5 max-w-xl text-[0.92rem] text-ink-soft">
+          With {today} minutes you'll do part of it. Stop after any step: it picks up right where you left off.
+        </p>
+      ) : null}
     </article>
   );
 }
@@ -116,7 +136,7 @@ function PracticeCard({ practice }: { practice: { slug: string; title: string; e
   );
 }
 
-function ReviewCard() {
+function ReviewCard({ sessionLength }: { sessionLength: SessionLength }) {
   return (
     <article
       aria-labelledby="next-step-title"
@@ -135,7 +155,7 @@ function ReviewCard() {
         to="/repaso"
         className="letterpress mt-7 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1.02rem] text-paper transition-transform duration-200 hover:-translate-y-0.5"
       >
-        Start a review · 5 min
+        Start a review · {sessionLengthInfo(sessionLength).minutes} min
         <span aria-hidden="true">→</span>
       </Link>
     </article>
@@ -159,7 +179,7 @@ function CheckOffer({ inProgress }: { inProgress: boolean }) {
 }
 
 function InicioPage() {
-  const { nextLesson, practice, review, offerCheck, checkInProgress } = Route.useLoaderData();
+  const { nextLesson, practice, review, offerCheck, checkInProgress, sessionLength } = Route.useLoaderData();
 
   return (
     <main>
@@ -186,13 +206,14 @@ function InicioPage() {
           </p>
           <div className="mt-8">
             {nextLesson ? (
-              <NextLessonCard next={nextLesson} />
+              <NextLessonCard next={nextLesson} sessionLength={sessionLength} />
             ) : review ? (
-              <ReviewCard />
+              <ReviewCard sessionLength={sessionLength} />
             ) : practice ? (
               <PracticeCard practice={practice} />
             ) : null}
           </div>
+          <SessionLengthChoice value={sessionLength} variant="compact" />
           {offerCheck ? <CheckOffer inProgress={checkInProgress} /> : null}
         </div>
       </section>
