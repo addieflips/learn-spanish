@@ -59,8 +59,13 @@ export const recordReview = createServerFn({ method: "POST" })
   })
   .handler(({ data }) => withFriendlyErrors("review", () => recordReviewData(data)));
 
+// Progreso shows deck practice and lessons together: review strength from the
+// decks, and which lessons are finished, unit by unit.
 export const getProgress = createServerFn({ method: "GET" }).handler(() =>
-  withFriendlyErrors("progress", getProgressData),
+  withFriendlyErrors("progress", async () => {
+    const [progress, path] = await Promise.all([getProgressData(), getPathData(readLearnerId())]);
+    return { ...progress, lessons: path };
+  }),
 );
 
 export const resetProgress = createServerFn({ method: "POST" }).handler(() =>

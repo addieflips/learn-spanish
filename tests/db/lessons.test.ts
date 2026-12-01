@@ -11,7 +11,7 @@ vi.mock("~/server/auth.server", () => ({
 }));
 
 const lessons = await import("~/server/lessons.server");
-const { resetProgressData, signInData } = await import("~/server/progress.server");
+const { resetProgressData, signInData, getProgressData, getHomeData } = await import("~/server/progress.server");
 const { UNIT_01 } = await import("~/lib/curriculum/units/unit-01");
 
 let tdb: TestDatabase;
@@ -175,6 +175,14 @@ describe("answering", () => {
     await cont("U01.L01.a01");
     const [row] = await q(`SELECT streak_days, to_char(last_studied_on, 'YYYY-MM-DD') AS day FROM learners`);
     expect(row).toEqual({ streak_days: 1, day: DAY });
+  });
+
+  test("lesson work is a study day on Inicio and Progreso, with answers counted", async () => {
+    await cont("U01.L01.a01");
+    await choose("U01.L01.a02", 1);
+    const progress = await getProgressData();
+    expect(progress.streak).toEqual({ studyDays: 1, lastStudiedOn: DAY, recent: [{ day: DAY, reviews: 1 }] });
+    expect((await getHomeData()).streak.studyDays).toBe(1);
   });
 });
 

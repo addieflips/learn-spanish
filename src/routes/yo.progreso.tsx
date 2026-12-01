@@ -10,6 +10,7 @@ import { errorRef } from "~/lib/errors";
 import { LEVELS } from "~/lib/levels";
 import { BOX_NAMES, STRONG_MIN_RECALL_DAYS, restLabel } from "~/lib/scheduling";
 import { getProgress, resetProgress } from "~/server/functions";
+import type { PathUnit } from "~/server/lessons.server";
 
 export const Route = createFileRoute("/yo/progreso")({
   loader: () => getProgress(),
@@ -66,7 +67,7 @@ function ActivityGrid({ activity }: { activity: { day: string; reviews: number }
             key={d.day}
             className="group relative aspect-square rounded-[2px]"
             style={{ backgroundColor: HEAT_COLORS[heatLevel(d.reviews, max)] }}
-            title={`${d.day} — ${d.reviews} review${d.reviews === 1 ? "" : "s"}`}
+            title={`${d.day} — ${d.reviews} answer${d.reviews === 1 ? "" : "s"}`}
           >
             {i >= activity.length - 7 ? (
               <span className="pointer-events-none absolute -bottom-5 left-0 right-0 text-center font-mono text-[0.6rem] text-ink-faint">
@@ -83,7 +84,7 @@ function ActivityGrid({ activity }: { activity: { day: string; reviews: number }
             key={c}
             className="h-2.5 w-2.5 rounded-[2px]"
             style={{ backgroundColor: c }}
-            title={i === 0 ? "no reviews" : `level ${i}`}
+            title={i === 0 ? "no answers" : `level ${i}`}
           />
         ))}
         <span>más</span>
@@ -153,6 +154,60 @@ function Figure({ label, value, suffix, note }: { label: string; value: number; 
   );
 }
 
+/** Lessons, unit by unit: how many of each unit's built lessons are finished. */
+function LessonUnits({ units }: { units: PathUnit[] }) {
+  const finished = units.reduce((n, u) => n + u.lessonsFinished, 0);
+  const total = units.reduce((n, u) => n + u.lessonsTotal, 0);
+  return (
+    <section className="border-b border-rule py-10" aria-labelledby="lessons-heading">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="lessons-heading" className="display text-[2rem]">
+          Lessons
+        </h2>
+        <p className="eyebrow text-ink-faint">
+          {finished} of {total} finished
+        </p>
+      </div>
+      <ul className="mt-5 divide-y divide-rule border-y border-rule">
+        {units.map((unit) => (
+          <li key={unit.slug}>
+            <Link
+              to="/unidad/$unitSlug"
+              params={{ unitSlug: unit.slug }}
+              className="group grid grid-cols-1 items-center gap-x-6 gap-y-2 py-4 sm:grid-cols-[1fr_150px_190px]"
+            >
+              <div>
+                <p className="eyebrow text-terracotta">Unidad {unit.number}</p>
+                <h3 lang="es" className="display mt-1 text-[1.3rem] transition-colors group-hover:text-terracotta">
+                  {unit.title}
+                </h3>
+                <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">{unit.english}</p>
+              </div>
+              <ProgressBar
+                total={unit.lessonsTotal}
+                filled={unit.lessonsFinished}
+                color="var(--color-terracotta)"
+                className="text-ink"
+                height={5}
+              />
+              <p className="text-[0.85rem] text-ink-soft sm:text-right">
+                {unit.lessonsFinished} of {unit.lessonsTotal} {unit.lessonsTotal === 1 ? "lesson" : "lessons"} finished
+                <span className="block text-ink-faint">
+                  {unit.lessonsFinished === unit.lessonsTotal ? "all done" : unit.started ? "under way" : "not started"}
+                </span>
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 max-w-2xl text-[0.82rem] text-ink-soft">
+        Finishing a lesson is not mastery. What counts is what you can do yourself: the answers you type in lessons,
+        without hints, on different days.
+      </p>
+    </section>
+  );
+}
+
 function EmptyState({ decks }: { decks: { slug: string; title: string; level: string; blurb: string; accent: Parameters<typeof accentColor>[0] }[] }) {
   return (
     <section className="py-14">
@@ -193,6 +248,12 @@ function ProgressPage() {
   const racha = rachaStatus(data.streak, today);
   const activity = useMemo(() => buildActivity(data.streak.recent, today), [data.streak.recent, today]);
   const decksBySlug = useMemo(() => new Map(data.decks.map((d) => [d.slug, d])), [data.decks]);
+  const lessonsStarted = data.lessons.units.some((u) => u.started);
+  const lessonsFinished = data.lessons.units.reduce((n, u) => n + u.lessonsFinished, 0);
+  const lessonsTotal = data.lessons.units.reduce((n, u) => n + u.lessonsTotal, 0);
+  const practised = data.reviews > 0;
+  const nothing = !practised && !lessonsStarted && data.streak.studyDays === 0;
+  const answersThisWeek = activity.slice(-7).reduce((n, d) => n + d.reviews, 0);
 
   async function eraseEverything() {
     setClearing(true);
@@ -220,11 +281,17 @@ function ProgressPage() {
         </div>
         <p className="eyebrow text-plum">Tu progreso</p>
         <h1 className="display mt-4 max-w-2xl text-[3rem] leading-[0.95] sm:text-[4rem]">
-          {data.reviews === 0 ? (
+          {nothing ? (
             <>
               Nothing recorded
               <br />
               <span className="display-italic text-plum">yet.</span>
+            </>
+          ) : !practised ? (
+            <>
+              {lessonsFinished} {lessonsFinished === 1 ? "lesson" : "lessons"}
+              <br />
+              <span className="display-italic text-plum">finished.</span>
             </>
           ) : (
             <>
@@ -235,17 +302,19 @@ function ProgressPage() {
           )}
         </h1>
         <p className="mt-5 max-w-xl text-ink-soft">
-          {data.reviews === 0
-            ? "Answer a handful of cards and this page fills in: how firmly each word is held in review, accuracy, a four-week activity grid, and the words that keep catching you out."
-            : `Out of ${data.cardsTotal.toLocaleString("en-US")} cards in the collection, ${data.cardsSeen} ${data.cardsSeen === 1 ? "has" : "have"} been shown to you at least once. Deck practice builds review strength; mastery will be measured in lessons, where you type, say and use words yourself.`}
+          {nothing
+            ? "Start a lesson or answer a handful of cards and this page fills in: lessons finished unit by unit, how firmly each word is held in review, a four-week activity grid, and the words that keep catching you out."
+            : !practised
+              ? "Your lessons are below, unit by unit. Word decks add review strength for vocabulary; that appears here once you practise a deck."
+              : `Out of ${data.cardsTotal.toLocaleString("en-US")} cards in the collection, ${data.cardsSeen} ${data.cardsSeen === 1 ? "has" : "have"} been shown to you at least once. Deck practice builds review strength; mastery will be measured in lessons, where you type, say and use words yourself.`}
         </p>
       </header>
 
-      {data.reviews === 0 ? (
+      {nothing ? (
         <EmptyState decks={data.starterDecks} />
       ) : (
         <>
-          <section className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-rule py-9 sm:grid-cols-4">
+          <section className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-rule py-9 sm:grid-cols-3 lg:grid-cols-5">
             <Figure
               label="Racha"
               value={data.streak.studyDays}
@@ -256,22 +325,47 @@ function ProgressPage() {
               label="Esta semana"
               value={racha.daysThisWeek}
               suffix="of 7 days"
-              note={`${data.reviews} ${data.reviews === 1 ? "answer" : "answers"} in all`}
+              note={`${answersThisWeek} ${answersThisWeek === 1 ? "answer" : "answers"} this week`}
             />
-            <Figure label="Acierto" value={accuracy} suffix="%" note={`${data.correct} of ${data.reviews} right`} />
             <Figure
-              label="Arraigadas"
-              value={data.cardsStrong}
-              suffix={`/ ${data.cardsTotal}`}
-              note="Top review strength, not mastery"
+              label="Lecciones"
+              value={lessonsFinished}
+              suffix={`/ ${lessonsTotal}`}
+              note="Lessons finished so far"
             />
+            {practised ? (
+              <>
+                <Figure label="Acierto" value={accuracy} suffix="%" note={`${data.correct} of ${data.reviews} deck answers right`} />
+                <Figure
+                  label="Arraigadas"
+                  value={data.cardsStrong}
+                  suffix={`/ ${data.cardsTotal}`}
+                  note="Top review strength, not mastery"
+                />
+              </>
+            ) : null}
           </section>
 
+          <LessonUnits units={data.lessons.units} />
+
           <section className="grid grid-cols-1 gap-x-12 gap-y-12 py-12 md:grid-cols-2">
-            <BoxSpread stageSpread={data.stageSpread} unseen={data.cardsTotal - data.cardsSeen} />
+            {practised ? (
+              <BoxSpread stageSpread={data.stageSpread} unseen={data.cardsTotal - data.cardsSeen} />
+            ) : (
+              <div>
+                <h3 className="display text-[1.6rem]">Word decks</h3>
+                <p className="mt-3 max-w-md text-[0.92rem] text-ink-soft">
+                  No deck practice yet. Decks are optional extra practice for vocabulary, alongside your lessons.
+                </p>
+                <Link to="/vocabulario" className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-terracotta hover:underline">
+                  Browse the word decks →
+                </Link>
+              </div>
+            )}
             <ActivityGrid activity={activity} />
           </section>
 
+          {practised ? (
           <section className="border-t border-rule pt-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="display text-[2rem]">Deck by deck</h2>
@@ -371,6 +465,7 @@ function ProgressPage() {
               })}
             </div>
           </section>
+          ) : null}
 
           {data.trickiest.length > 0 ? (
             <section className="pt-14">
