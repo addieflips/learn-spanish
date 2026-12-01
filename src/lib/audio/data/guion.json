@@ -340,22 +340,28 @@
       "ref": "perro",
       "text": "perro",
       "activities": [
-        "U01.L05.a07"
-      ]
+        "U01.L05.a07",
+        "U02.L07.a04"
+      ],
+      "note": "The word «perro» said on its own, clearly."
     },
     {
       "ref": "queso",
       "text": "queso",
       "activities": [
-        "U01.L05.a08"
-      ]
+        "U01.L05.a08",
+        "U02.L05.a09"
+      ],
+      "note": "The word «queso» said on its own, clearly."
     },
     {
       "ref": "llave",
       "text": "llave",
       "activities": [
-        "U01.L05.a09"
-      ]
+        "U01.L05.a09",
+        "U05.L04.a05"
+      ],
+      "note": "The word «llave» said on its own, clearly."
     },
     {
       "ref": "eme-a-eñe-a-ene-a",
@@ -427,6 +433,766 @@
       "note": "Spelling «Muñoz» letter by letter, with a short pause between letter names.",
       "activities": [
         "U01.L10.a04"
+      ]
+    },
+    {
+      "ref": "me",
+      "text": "me",
+      "note": "The word «me» said on its own, clearly.",
+      "activities": [
+        "U02.L01.a05"
+      ]
+    },
+    {
+      "ref": "mi",
+      "text": "mi",
+      "note": "The word «mi» said on its own, clearly.",
+      "activities": [
+        "U02.L01.a06"
+      ]
+    },
+    {
+      "ref": "mu",
+      "text": "mu",
+      "note": "The word «mu» said on its own, clearly.",
+      "activities": [
+        "U02.L01.a07"
+      ]
+    },
+    {
+      "ref": "oso",
+      "text": "oso",
+      "note": "The word «oso» said on its own, clearly.",
+      "activities": [
+        "U02.L01.a08"
+      ]
+    },
+    {
+      "ref": "ala",
+      "text": "ala",
+      "note": "The word «ala» said on its own, clearly.",
+      "activities": [
+        "U02.L01.a09"
+      ]
+    },
+    {
+      "ref": "misa",
+      "text": "misa",
+      "note": "The word «misa» said on its own, clearly.",
+      "activities": [
+        "U02.L02.a04"
+      ]
+    },
+    {
+      "ref": "paso",
+      "text": "paso",
+      "note": "The word «paso» said on its own, clearly.",
+      "activities": [
+        "U02.L02.a05"
+      ]
+    },
+    {
+      "ref": "puso",
+      "text": "puso",
+      "note": "The word «puso» said on its own, clearly.",
+      "activities": [
+        "U02.L02.a06"
+      ]
+    },
+    {
+      "ref": "toco",
+      "text": "toco",
+      "note": "The word «toco» said on its own, clearly.",
+      "activities": [
+        "U02.L02.a07"
+      ]
+    },
+    {
+      "ref": "masa",
+      "text": "masa",
+      "note": "The word «masa» said on its own, clearly.",
+      "activities": [
+        "U02.L02.a08"
+      ]
+    },
+    {
+      "ref": "mano",
+      "text": "mano",
+      "note": "The word «mano» said on its own, clearly.",
+      "activities": [
+        "U02.L04.a04"
+      ]
+    },
+    {
+      "ref": "luna",
+      "text": "luna",
+      "note": "The word «luna» said on its own, clearly.",
+      "activities": [
+        "U02.L04.a05"
+      ]
+    },
+    {
+      "ref": "foto",
+      "text": "foto",
+      "note": "The word «foto» said on its own, clearly.",
+      "activities": [
+        "U02.L04.a06"
+      ]
+    },
+    {
+      "ref": "chile",
+      "text": "chile",
+      "note": "The word «chile» said on its own, clearly.",
+      "activities": [
+        "U02.L04.a07"
+      ]
+    },
+    {
+      "ref": "mucho",
+      "text": "mucho",
+      "note": "The word «mucho» said on its own, clearly.",
+      "activities": [
+        "U02.L04.a08"
+      ]
+    },
+    {
+      "ref": "quema",
+      "text": "quema",
+      "note": "The word «quema» said on its own, clearly.",
+      "activities": [
+        "U02.L05.a05"
+      ]
+    },
+    {
+      "ref": "cuna",
+      "text": "cuna",
+      "note": "The word «cuna» said on its own, clearly.",
+      "activities": [
+        "U02.L05.a06"
+      ]
+    },
+    {
+      "ref": "coco",
+      "text": "coco",
+      "note": "The word «coco» said on its own, clearly.",
+      "activities": [
+        "U02.L05.a07"
+      ]
+    },
+    {
+      "ref": "quieto",
+      "text": "quieto",
+      "note": "The word «quieto» said on its own, clearly.",
+      "activities": [
+        "U02.L05.a08"
+      ]
+    },
+    {
+      "ref": "nado",
+      "text": "nado",
+      "note": "The word «nado» said on its own, clearly.",
+      "activities": [
+        "U02.L06.a05"
+      ]
+    },
+    {
+      "ref": "todo",
+      "text": "todo",
+      "note": "The word «todo» said on its own, clearly.",
+      "activities": [
+        "U02.L06.a06"
+      ]
+    },
+    {
+      "ref": "lago",
+      "text": "lago",
+      "note": "The word «lago» said on its own, clearly.",
+      "activities": [
+        "U02.L06.a07"
+      ]
+    },
+    {
+      "ref": "mago",
+      "text": "mago",
+      "note": "The word «mago» said on its own, clearly.",
+      "activities": [
+        "U02.L06.a08"
+      ]
+    },
+    {
+      "ref": "vaso",
+      "text": "vaso",
+      "note": "The word «vaso» said on its own, clearly.",
+      "activities": [
+        "U02.L06.a09"
+      ]
+    },
+    {
+      "ref": "cara",
+      "text": "cara",
+      "note": "The word «cara» said on its own, clearly.",
+      "activities": [
+        "U02.L07.a05"
+      ]
+    },
+    {
+      "ref": "barro",
+      "text": "barro",
+      "note": "The word «barro» said on its own, clearly.",
+      "activities": [
+        "U02.L07.a06"
+      ]
+    },
+    {
+      "ref": "rana",
+      "text": "rana",
+      "note": "The word «rana» said on its own, clearly.",
+      "activities": [
+        "U02.L07.a07"
+      ]
+    },
+    {
+      "ref": "enrique",
+      "text": "Enrique",
+      "note": "The word «Enrique» said on its own, clearly.",
+      "activities": [
+        "U02.L07.a08"
+      ]
+    },
+    {
+      "ref": "guiso",
+      "text": "guiso",
+      "note": "The word «guiso» said on its own, clearly.",
+      "activities": [
+        "U02.L08.a08"
+      ]
+    },
+    {
+      "ref": "gota",
+      "text": "gota",
+      "note": "The word «gota» said on its own, clearly.",
+      "activities": [
+        "U02.L08.a09"
+      ]
+    },
+    {
+      "ref": "guerra",
+      "text": "guerra",
+      "note": "The word «guerra» said on its own, clearly.",
+      "activities": [
+        "U02.L08.a10"
+      ]
+    },
+    {
+      "ref": "caña",
+      "text": "caña",
+      "note": "The word «caña» said on its own, clearly.",
+      "activities": [
+        "U02.L09.a06"
+      ]
+    },
+    {
+      "ref": "moño",
+      "text": "moño",
+      "note": "The word «moño» said on its own, clearly.",
+      "activities": [
+        "U02.L09.a07"
+      ]
+    },
+    {
+      "ref": "sueño",
+      "text": "sueño",
+      "note": "The word «sueño» said on its own, clearly.",
+      "activities": [
+        "U02.L09.a08"
+      ]
+    },
+    {
+      "ref": "peca",
+      "text": "peca",
+      "note": "The word «peca» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a02"
+      ]
+    },
+    {
+      "ref": "queda",
+      "text": "queda",
+      "note": "The word «queda» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a03"
+      ]
+    },
+    {
+      "ref": "miga",
+      "text": "miga",
+      "note": "The word «miga» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a04"
+      ]
+    },
+    {
+      "ref": "guisa",
+      "text": "guisa",
+      "note": "The word «guisa» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a05"
+      ]
+    },
+    {
+      "ref": "torre",
+      "text": "torre",
+      "note": "The word «torre» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a06"
+      ]
+    },
+    {
+      "ref": "risa",
+      "text": "risa",
+      "note": "The word «risa» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a07"
+      ]
+    },
+    {
+      "ref": "toño",
+      "text": "Toño",
+      "note": "The word «Toño» said on its own, clearly.",
+      "activities": [
+        "U02.L11.a08"
+      ]
+    },
+    {
+      "ref": "cuatro",
+      "text": "cuatro",
+      "note": "The word «cuatro» said on its own, clearly.",
+      "activities": [
+        "U04.L03.a09"
+      ]
+    },
+    {
+      "ref": "puerta",
+      "text": "puerta",
+      "note": "The word «puerta» said on its own, clearly.",
+      "activities": [
+        "U04.L03.a10"
+      ]
+    },
+    {
+      "ref": "claudia",
+      "text": "Claudia",
+      "note": "The word «Claudia» said on its own, clearly.",
+      "activities": [
+        "U04.L03.a11"
+      ]
+    },
+    {
+      "ref": "tío",
+      "text": "tío",
+      "note": "The word «tío» said on its own, clearly.",
+      "activities": [
+        "U04.L04.a09"
+      ]
+    },
+    {
+      "ref": "frío",
+      "text": "frío",
+      "note": "The word «frío» said on its own, clearly.",
+      "activities": [
+        "U04.L04.a10"
+      ]
+    },
+    {
+      "ref": "leer",
+      "text": "leer",
+      "note": "The word «leer» said on its own, clearly.",
+      "activities": [
+        "U04.L04.a11"
+      ]
+    },
+    {
+      "ref": "maría",
+      "text": "María",
+      "note": "The word «María» said on its own, clearly.",
+      "activities": [
+        "U04.L04.a12"
+      ]
+    },
+    {
+      "ref": "limón",
+      "text": "limón",
+      "note": "The word «limón» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a04"
+      ]
+    },
+    {
+      "ref": "útil",
+      "text": "útil",
+      "note": "The word «útil» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a05"
+      ]
+    },
+    {
+      "ref": "número",
+      "text": "número",
+      "note": "The word «número» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a06"
+      ]
+    },
+    {
+      "ref": "dedo",
+      "text": "dedo",
+      "note": "The word «dedo» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a07"
+      ]
+    },
+    {
+      "ref": "comer",
+      "text": "comer",
+      "note": "The word «comer» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a08"
+      ]
+    },
+    {
+      "ref": "pájaro",
+      "text": "pájaro",
+      "note": "The word «pájaro» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a09"
+      ]
+    },
+    {
+      "ref": "menú",
+      "text": "menú",
+      "note": "The word «menú» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a10"
+      ]
+    },
+    {
+      "ref": "lópez",
+      "text": "López",
+      "note": "The word «López» said on its own, clearly.",
+      "activities": [
+        "U04.L07.a12"
+      ]
+    },
+    {
+      "ref": "ratón",
+      "text": "ratón",
+      "note": "The word «ratón» said on its own, clearly.",
+      "activities": [
+        "U04.L10.a08"
+      ]
+    },
+    {
+      "ref": "tímido",
+      "text": "tímido",
+      "note": "The word «tímido» said on its own, clearly.",
+      "activities": [
+        "U04.L10.a09"
+      ]
+    },
+    {
+      "ref": "túnel",
+      "text": "túnel",
+      "note": "The word «túnel» said on its own, clearly.",
+      "activities": [
+        "U04.L10.a10"
+      ]
+    },
+    {
+      "ref": "pelota",
+      "text": "pelota",
+      "note": "The word «pelota» said on its own, clearly.",
+      "activities": [
+        "U04.L10.a11"
+      ]
+    },
+    {
+      "ref": "lata",
+      "text": "lata",
+      "note": "The word «lata» said on its own, clearly.",
+      "activities": [
+        "U05.L01.a04"
+      ]
+    },
+    {
+      "ref": "nudo",
+      "text": "nudo",
+      "note": "The word «nudo» said on its own, clearly.",
+      "activities": [
+        "U05.L01.a05"
+      ]
+    },
+    {
+      "ref": "tela",
+      "text": "tela",
+      "note": "The word «tela» said on its own, clearly.",
+      "activities": [
+        "U05.L01.a06"
+      ]
+    },
+    {
+      "ref": "moto",
+      "text": "moto",
+      "note": "The word «moto» said on its own, clearly.",
+      "activities": [
+        "U05.L01.a07"
+      ]
+    },
+    {
+      "ref": "trigo",
+      "text": "trigo",
+      "note": "The word «trigo» said on its own, clearly.",
+      "activities": [
+        "U05.L02.a04"
+      ]
+    },
+    {
+      "ref": "frente",
+      "text": "frente",
+      "note": "The word «frente» said on its own, clearly.",
+      "activities": [
+        "U05.L02.a05"
+      ]
+    },
+    {
+      "ref": "crema",
+      "text": "crema",
+      "note": "The word «crema» said on its own, clearly.",
+      "activities": [
+        "U05.L02.a06"
+      ]
+    },
+    {
+      "ref": "letra",
+      "text": "letra",
+      "note": "The word «letra» said on its own, clearly.",
+      "activities": [
+        "U05.L02.a07"
+      ]
+    },
+    {
+      "ref": "flaco",
+      "text": "flaco",
+      "note": "The word «flaco» said on its own, clearly.",
+      "activities": [
+        "U05.L02.a08"
+      ]
+    },
+    {
+      "ref": "manguera",
+      "text": "manguera",
+      "note": "The word «manguera» said on its own, clearly.",
+      "activities": [
+        "U05.L03.a03"
+      ]
+    },
+    {
+      "ref": "máquina",
+      "text": "máquina",
+      "note": "The word «máquina» said on its own, clearly.",
+      "activities": [
+        "U05.L03.a04"
+      ]
+    },
+    {
+      "ref": "juguete",
+      "text": "juguete",
+      "note": "The word «juguete» said on its own, clearly.",
+      "activities": [
+        "U05.L03.a05"
+      ]
+    },
+    {
+      "ref": "pera",
+      "text": "pera",
+      "note": "The word «pera» said on its own, clearly.",
+      "activities": [
+        "U05.L03.a06"
+      ]
+    },
+    {
+      "ref": "pequeño",
+      "text": "pequeño",
+      "note": "The word «pequeño» said on its own, clearly.",
+      "activities": [
+        "U05.L03.a07"
+      ]
+    },
+    {
+      "ref": "camisa",
+      "text": "camisa",
+      "note": "The word «camisa» said on its own, clearly.",
+      "activities": [
+        "U05.L03.a08"
+      ]
+    },
+    {
+      "ref": "cuchara-plátano-queso",
+      "text": "cuchara, plátano, queso",
+      "note": "A friend reading a short shopping list, with a short pause between the three items.",
+      "activities": [
+        "U05.L03.a09"
+      ]
+    },
+    {
+      "ref": "zapatos",
+      "text": "zapatos",
+      "note": "The word «zapatos» said on its own, clearly.",
+      "activities": [
+        "U05.L04.a06"
+      ]
+    },
+    {
+      "ref": "taza",
+      "text": "taza",
+      "note": "The word «taza» said on its own, clearly.",
+      "activities": [
+        "U05.L04.a07"
+      ]
+    },
+    {
+      "ref": "hijo",
+      "text": "hijo",
+      "note": "The word «hijo» said on its own, clearly.",
+      "activities": [
+        "U05.L04.a08"
+      ]
+    },
+    {
+      "ref": "querétaro",
+      "text": "Querétaro",
+      "note": "The word «Querétaro» said on its own, clearly.",
+      "activities": [
+        "U05.L06.a06"
+      ]
+    },
+    {
+      "ref": "mazatlán",
+      "text": "Mazatlán",
+      "note": "The word «Mazatlán» said on its own, clearly.",
+      "activities": [
+        "U05.L06.a07"
+      ]
+    },
+    {
+      "ref": "oaxaca",
+      "text": "Oaxaca",
+      "note": "The word «Oaxaca» said on its own, clearly.",
+      "activities": [
+        "U05.L06.a08"
+      ]
+    },
+    {
+      "ref": "tlaxcala",
+      "text": "Tlaxcala",
+      "note": "A bus-station announcement of one destination.",
+      "activities": [
+        "U05.L06.a09"
+      ]
+    },
+    {
+      "ref": "dónde-está-la-salida",
+      "text": "¿Dónde está la salida?",
+      "note": "A question with a question word: the melody falls at the end.",
+      "activities": [
+        "U05.L08.a04"
+      ]
+    },
+    {
+      "ref": "está-cerrado",
+      "text": "Está cerrado.",
+      "note": "A plain statement, falling at the end.",
+      "activities": [
+        "U05.L08.a05"
+      ]
+    },
+    {
+      "ref": "hay-baño",
+      "text": "¿Hay baño?",
+      "note": "A yes/no question: the melody rises at the end.",
+      "activities": [
+        "U05.L08.a06"
+      ]
+    },
+    {
+      "ref": "ye-o-ele-a-ene-de-a",
+      "text": "ye, o, ele, a, ene, de, a",
+      "note": "Spelling «Yolanda» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U05.L09.a02"
+      ]
+    },
+    {
+      "ref": "ge-i-ese-e-ele-a",
+      "text": "ge, i, ese, e, ele, a",
+      "note": "Spelling «Gisela» letter by letter, with a short pause between letter names.",
+      "activities": [
+        "U05.L09.a03"
+      ]
+    },
+    {
+      "ref": "fleco",
+      "text": "fleco",
+      "note": "The word «fleco» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a04"
+      ]
+    },
+    {
+      "ref": "mueca",
+      "text": "mueca",
+      "note": "The word «mueca» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a05"
+      ]
+    },
+    {
+      "ref": "flepo",
+      "text": "flepo",
+      "note": "The word «flepo» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a07"
+      ]
+    },
+    {
+      "ref": "guerrero",
+      "text": "guerrero",
+      "note": "The word «guerrero» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a08"
+      ]
+    },
+    {
+      "ref": "carreta",
+      "text": "carreta",
+      "note": "The word «carreta» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a11"
+      ]
+    },
+    {
+      "ref": "calendario",
+      "text": "calendario",
+      "note": "The word «calendario» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a12"
+      ]
+    },
+    {
+      "ref": "perú",
+      "text": "Perú",
+      "note": "The word «Perú» said on its own, clearly.",
+      "activities": [
+        "U05.L09.a13"
       ]
     }
   ]

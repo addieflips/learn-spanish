@@ -7,6 +7,10 @@ import type { ChoiceActivity, TypeActivity } from "./types";
  * and writes the Spanish spelling (TS, productive). `frame` shows part of the
  * spelling when only one sound is the objective.
  */
+/**
+ * The written version shows the pronunciation guide; the listening version
+ * (served once a reviewed clip exists) plays the word and is recorded as DI.
+ */
 export function fromGuide(
   id: string,
   say: string,
@@ -23,7 +27,7 @@ export function fromGuide(
     concept,
     direction: "productiva",
     skill: "Es",
-    audioPlanned: true,
+    listen: { text: word, prompt: "*Escucha* the word. *Escribe* it in Spanish.", note: `The word «${word}» said on its own, clearly.` },
     prompt: "This word is said like this. *Escribe* it in Spanish.",
     cue: say,
     cueKind: "say",
