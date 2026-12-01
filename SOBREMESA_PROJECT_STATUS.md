@@ -6,6 +6,49 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A1 level check: «Logrado / Todavía no» skill by skill (December 1, 2026)
+
+Curriculum §11.3 (U15.L12), CU3 (per-skill levels), M2 (nothing locked), M6,
+M9. The A1 level check already existed as a lesson; it now reports its result
+skill by skill, with no overall score.
+
+### What was built
+
+- **Pass mark: 80% per skill**, the same as the skip check (decided by the team
+  as a minor item under project rule 11; calibration with real data is still
+  [P]). Reading 6 of 7, writing 2 of 2, written interaction 4 of 4.
+- **Finished screen of U15.L12**: a "Skill by skill" list. Each counted skill
+  shows «Logrado · A1» or «Todavía no» with "x of y right"; a «Todavía no» says
+  what to reinforce and links the unit (13, 14 or 15). Listening shows that it
+  joins once reviewed audio is ready; speaking shows practice-only (M6).
+- **Me → Progreso**: "Comprobación de nivel A1" with the latest result per
+  skill, once the check has been answered at least once, and a link to it.
+- Shared rules moved to `src/lib/curriculum/checks.ts` (pass mark, early
+  settle, latest settled attempt); the skip check uses them unchanged.
+  `src/lib/curriculum/level-check.ts` holds the parts (client-safe, ids only);
+  `src/server/level-check.server.ts` recomputes the result from evidence. No
+  migration, nothing new stored.
+
+### Tested
+
+- Unit: parts cover exactly the graded activities of U15.L12, no multiple
+  choice, 80% edges (6/7 yes, 5/7 no; any miss in 2- and 4-item parts),
+  unfinished part has no result, latest attempt wins across retakes.
+- End-to-end: the whole check in a browser with one interaction answer wrong:
+  reading and writing «Logrado», interaction «Todavía no» with its link, the
+  same on Progreso, no side scroll at phone width. Full unit/db suite, build,
+  bundle check and the lesson, placement and navigation e2e specs pass.
+
+### Not done
+
+- A «Todavía no» part should be retried with a **new version** (curriculum
+  §11.3); only one version exists, so "do this lesson again" repeats it.
+- The interval before a retry is a suggestion ("a few days"), still [P].
+- The skill levels don't yet change a displayed level anywhere else (Tu camino
+  shows no per-skill level).
+
+---
+
 ## Session length: short, standard or long (December 1, 2026)
 
 Blueprint §4.4, §8.5, §12.2; Tarjeta 02 S3 (acceptance a and c); decision R5
@@ -61,8 +104,8 @@ database and browser suites, typecheck, build and bundle check.
   learners get standard and see the choice on Inicio.
 - Inicio's next-step chooser doesn't yet swap a lesson for a short review on
   short days (Blueprint §4.4 step 2); lessons simply pause part-way.
-- Per-skill «Logrado / Todavía no» for the A1 level check is not part of this:
-  it needs pass thresholds the curriculum marks as still to be set [P].
+- Per-skill «Logrado / Todavía no» for the A1 level check: built separately
+  (see its section above).
 
 ---
 

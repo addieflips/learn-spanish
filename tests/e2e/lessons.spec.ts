@@ -531,3 +531,54 @@ test("Unit 15: answer and ask back, in the right register", async ({ page }) => 
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
 });
+
+test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
+  await page.goto("/leccion/u15-l12");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /What you can do at A1, skill by skill/ })).toBeVisible();
+  await next(page);
+  const host =
+    "Buenas tardes, señora Ruiz. Me llamo Kim y soy de Corea. Soy estudiante y trabajo en un café. En la mañana corro y en la noche estudio español. Me gusta mucho la comida mexicana, pero no como chile picante. ¿A qué hora comen ustedes? ¿Tienen wifi en la casa? Muchas gracias.";
+  const answers = [
+    "jitomates y queso",
+    "a las 9",
+    "martes y jueves a las 7",
+    "450",
+    "traje, gorra y toalla",
+    "Marisol",
+    "ready",
+    "21 de octubre de 1985",
+    host,
+    "Dos camisas.", // missing the greeting and the question: interaction is «Todavía no»
+    "Soy Kim Lee, mi teléfono es 55 9876 5432.",
+    "No puedo, tengo que estudiar. ¿Y si vamos el domingo?",
+    "Va. ¿A qué hora?",
+  ];
+  for (const answer of answers) {
+    await page.getByRole("textbox").fill(answer);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText(/¡Muy bien!|Not quite/).first()).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("button", { name: "Finish the lesson" }).click();
+  await expect(page.getByText("Lección terminada")).toBeVisible();
+
+  const result = page.getByRole("region", { name: "Skill by skill" });
+  await expect(result.getByLabel("Comprensión lectora: Logrado, A1")).toBeVisible();
+  await expect(result.getByLabel("Expresión escrita: Logrado, A1")).toBeVisible();
+  await expect(result.getByLabel("Interacción escrita: Todavía no")).toBeVisible();
+  await expect(result.getByText("3 of 4 right")).toBeVisible();
+  await expect(result.getByRole("link", { name: "Unidad 15" })).toBeVisible();
+  await expect(result.getByText(/Practice for now/)).toBeVisible();
+  await expect(result.getByText(/reviewed audio is ready/)).toBeVisible();
+  await expectNoSideScroll(page);
+
+  await page.goto("/yo/progreso");
+  const saved = page.getByRole("region", { name: "Comprobación de nivel A1" });
+  await expect(saved.getByLabel("Comprensión lectora: Logrado, A1")).toBeVisible();
+  await expect(saved.getByLabel("Interacción escrita: Todavía no")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open the check/ })).toBeVisible();
+
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expectNoSideScroll(page);
+});

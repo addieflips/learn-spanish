@@ -6056,7 +6056,8 @@ Resumen de la sección L de cada unidad. Los **esenciales** deciden qué recomie
 | ≥85 % en sílaba tónica al oído | U03-o3 | [D] **Se confirma aquí**: identificar la tónica al oír tiene más variación acústica (voces, velocidad, enlace) que escribir una palabra; el 90 % se mantiene para la tónica escrita de U04 |
 | ≥80 % | Categorías en U07.L11; G01 en U08; concordancias en TS (U09); bloques 1, 2, 4 y 5 de U09.L08; verbos correctos en U12.L10; grupos nominales en U12.L12; preguntas abiertas en U13 (≥4 de 5); O4 (≥4 de 5); *derecho/derecha* (U14.L09) | [D] |
 | Refuerzo: ≥3 errores con la misma etiqueta en 2 sesiones | Todas las unidades | [D] |
-| Umbrales de cada parte de U15.L12 e intervalo para repetir | Comprobación de nivel | [P] blueprint de evaluación |
+| Umbral de cada parte de U15.L12: ≥80 % por habilidad (lectura 6 de 7, escritura 2 de 2, interacción 4 de 4), igual que la comprobación de salto | Comprobación de nivel | [D] decidido por el equipo el 1 dic 2026 (regla 11 del proyecto: decisión menor); calibración con datos pendiente [P] |
+| Intervalo para repetir una parte de U15.L12 | Comprobación de nivel | [P] blueprint de evaluación; hoy se sugiere «tras unos días de práctica» |
 | Modo salto de U09.L08 (ítems, umbral, cierre anticipado) | Comprobación de salto | [V] especialista en evaluación; [P] |
 | Umbrales de U14 | U14 §L | Iniciales [P] |
 

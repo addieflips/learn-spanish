@@ -4,10 +4,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "~/components/ErrorScreen";
+import { LevelCheckResult } from "~/components/LevelCheckResult";
 import { Blocks } from "~/components/lesson/Blocks";
 import { ActivityHeading, ErrorNote, GradedView, PrimaryButton, friendlyError } from "~/components/lesson/Graded";
 import { RichText } from "~/components/lesson/RichText";
 import { Warmup } from "~/components/lesson/Review";
+import { levelCheckFor, levelCheckFromRun } from "~/lib/curriculum/level-check";
 import { STEP_NAMES } from "~/lib/curriculum/types";
 import { localDate } from "~/lib/dates";
 import { markStopOffered, peekSitting, sessionLengthInfo, shouldOfferStop, timeUsed, touchSitting, type SessionLength } from "~/lib/session-length";
@@ -427,6 +429,8 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
   const [timeIsUp, setTimeIsUp] = useState(false);
   useEffect(() => setTimeIsUp(timeUsed(peekSitting(), session.sessionLength)), [session.sessionLength]);
   const minutes = sessionLengthInfo(session.sessionLength).minutes;
+  const check = levelCheckFor(session.lesson.id);
+  const checkParts = useMemo(() => (check ? levelCheckFromRun(check, results) : null), [check, results]);
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-5 py-16 sm:px-8">
       <p className="eyebrow pop text-olive">Lección terminada</p>
@@ -437,6 +441,11 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
         {answered ? "Saved. " : ""}Finishing a lesson isn't the same as mastering it: what you learned here comes back on other days, and
         that's what makes it stick.
       </p>
+      {check && checkParts ? (
+        <div className="mt-8">
+          <LevelCheckResult level={check.level} parts={checkParts} pending={check.pending} headingId="check-result-heading" />
+        </div>
+      ) : null}
       {timeIsUp ? (
         <p className="mt-3 max-w-lg text-ink-soft">That's about your {minutes} minutes, so this is a good place to stop. The next lesson will be waiting.</p>
       ) : null}
