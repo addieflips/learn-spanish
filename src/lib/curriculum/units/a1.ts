@@ -68,6 +68,14 @@ export const EL = `(${VERB_FORMS.el})`;
 export const ELLOS = `(${VERB_FORMS.ellos})`;
 /** A dictionary form (infinitive), for patterns after voy a, tengo que, quiero… */
 export const INF = `(ir|${W}(ar|er|ir))`;
+/** A word in a learner's text: letters, digits (ages, times) or an apostrophe. */
+export const T = "[a-záéíóúñü0-9:'-]+";
+/** A short text: words, with commas, full stops, ¿? and ¡! between them. */
+export const TEXT = `[¡¿]?${T}([,.:;!?]* [¡¿]?${T})*[?!.]*`;
+/** At least n words. */
+export const words = (n: number) => `(?=(\\S+ ){${n - 1}})`;
+/** Accent marks optional in a literal: *también* also matches *tambien*. */
+export const ac = (s: string) => s.replace(/á/g, "[aá]").replace(/é/g, "[eé]").replace(/í/g, "[ií]").replace(/ó/g, "[oó]").replace(/ú/g, "[uú]");
 export const NUMBER = "(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\\d+)";
 
 const bare = (text: string) => text.normalize("NFD").replace(/([aeiouAEIOU])\u0301/g, "$1").normalize("NFC");

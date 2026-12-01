@@ -436,3 +436,31 @@ test("Unit 12: telling the time, and a first text written in a text box", async 
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("Unit 13: a transcript to read, and open answers in English or Spanish", async ({ page }) => {
+  await page.goto("/unidad/u13");
+  await expect(page.getByRole("heading", { name: "Comprensión auditiva y lectura cotidiana" })).toBeVisible();
+  await expect(page.getByText("0 of 14 finished")).toBeVisible();
+
+  await page.goto("/leccion/u13-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /The big picture, then the details/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Who are these people/ })).toBeVisible();
+  await expect(page.getByText(/Me llamo Rodrigo Martínez/)).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Where is Rodrigo from/ })).toBeVisible();
+  await page.getByRole("textbox").fill("Ciudad de México");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/That's where he lives/)).toBeVisible();
+  await page.getByRole("textbox").fill("From Puebla");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+});

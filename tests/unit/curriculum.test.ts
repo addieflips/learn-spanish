@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -34,6 +34,7 @@ describe("lesson content", () => {
     expect(UNITS[9].lessons.map((l) => l.id)).toEqual(lessonIds("U10", 14));
     expect(UNITS[10].lessons.map((l) => l.id)).toEqual(lessonIds("U11", 13));
     expect(UNITS[11].lessons.map((l) => l.id)).toEqual(lessonIds("U12", 13));
+    expect(UNITS[12].lessons.map((l) => l.id)).toEqual(lessonIds("U13", 14));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -452,5 +453,61 @@ describe("grading in Units 2–4", () => {
       "¡Hola, Lupe! Soy Dana, del número 10. Trabajo en un café de ocho a cuatro. En la tarde estudio español. El sábado voy a ir al mercado con mi novio. ¿Tienes hijos? ¿Dónde hay una buena panadería?";
     expect(grade(reply, { kind: "type", text: message }).correct).toBe(true);
     expect(grade(reply, { kind: "type", text: message.replace("¿Dónde", "¿Donde") }).correct).toBe(false);
+  });
+  test("Unit 13: open answers in English or Spanish, data written exactly", () => {
+    const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+    // Meaning, in either language; accent marks optional in open answers.
+    expect(g("U13.L01.a04", "From Puebla").correct).toBe(true);
+    expect(g("U13.L01.a04", "de Puebla").correct).toBe(true);
+    expect(g("U13.L01.a04", "Ciudad de México")).toMatchObject({ correct: false, errorTag: "respuesta-copiada" });
+    expect(g("U13.L01.a05", "en la Ciudad de Mexico").correct).toBe(true);
+    expect(g("U13.L06.a04", "Carlos's normal workday").correct).toBe(true);
+    expect(g("U13.L06.a04", "He takes the bus.")).toMatchObject({ correct: false, errorTag: "idea-principal" });
+    expect(g("U13.L06.a14", "between 6 and 9 in the evening").correct).toBe(true);
+    expect(g("U13.L06.a14", "at 10 in the morning").correct).toBe(false);
+    // The final plan, not the first one.
+    expect(g("U13.L12.a05", "Van al cine el domingo").correct).toBe(true);
+    expect(g("U13.L12.a05", "cine el sábado")).toMatchObject({ correct: false, errorTag: "plan-final" });
+    expect(g("U13.L12.a07", "4:30 at the metro entrance").correct).toBe(true);
+    expect(g("U13.L11.a13", "A, because B says no pets and I have a cat").correct).toBe(true);
+    expect(g("U13.L11.a13", "B, because I have a cat").correct).toBe(false);
+    expect(g("U13.L10.a07", "right")).toMatchObject({ correct: false, errorTag: "derecho-derecha" });
+    expect(g("U13.L13.a09", "a las 3 de la tarde").correct).toBe(true);
+    expect(g("U13.L13.a09", "at 8").correct).toBe(false);
+    // Data: figures, dates and emails exactly.
+    expect(g("U13.L03.a07", "55 42 18 70 03").correct).toBe(true);
+    expect(g("U13.L03.a07", "5542187003").correct).toBe(true);
+    expect(g("U13.L03.a07", "55 42 18 60 03")).toMatchObject({ correct: false, errorTag: "numero-sesenta-setenta" });
+    expect(g("U13.L03.a08", "lupe_hernández@correo.mx")).toMatchObject({ correct: false, errorTag: "correo-tilde" });
+    expect(g("U13.L04.a05", "el 16 de septiembre").correct).toBe(true);
+    expect(g("U13.L04.a05", "el 16 de Septiembre")).toMatchObject({ correct: false, errorTag: "mes-mayuscula" });
+    expect(g("U13.L04.a09", "el 4 de marzo")).toMatchObject({ correct: false, errorTag: "fecha-orden-mes-dia" });
+    expect(g("U13.L04.a15", "Mi cumpleaños es el 30 de julio.").correct).toBe(true);
+    expect(g("U13.L05.a11", "11:15")).toMatchObject({ correct: false, errorTag: "hora-para" });
+    // Prices to 1,000 and the fonda words.
+    expect(g("U13.L08.a06", "ciento veinte").correct).toBe(true);
+    expect(g("U13.L08.a06", "cien veinte")).toMatchObject({ correct: false, errorTag: "cien-ciento" });
+    expect(g("U13.L08.a09", "sietecientos")).toMatchObject({ correct: false, errorTag: "centena-irregular" });
+    expect(g("U13.L08.a15", "$34").correct).toBe(true);
+    expect(g("U13.L08.a15", "134").correct).toBe(false);
+    expect(g("U13.L07.a05", "el mesero").correct).toBe(true);
+    expect(g("U13.L07.a05", "camarero")).toMatchObject({ correct: true, errorTag: "variante" });
+    expect(g("U13.L14.a03", "177")).toMatchObject({ correct: false, errorTag: "numero-sesenta-setenta" });
+    expect(g("U13.L14.a04", "Soto")).toMatchObject({ correct: false, errorTag: "apellido-orden" });
+    expect(g("U13.L14.a14", "el 8 de marzo").correct).toBe(true);
+  });
+
+  test("Unit 13: transcripts stand in for audio, honestly", () => {
+    const u13 = LESSONS.filter(({ lesson }) => lesson.id.startsWith("U13."));
+    expect(u13).toHaveLength(14);
+    for (const { lesson } of u13) {
+      for (const a of lesson.activities) {
+        // Nothing is marked as listening evidence before a reviewed clip.
+        if (a.kind === "type") expect(a.activityType).not.toBe("DI");
+      }
+    }
+    const check = u13.find(({ lesson }) => lesson.id === "U13.L14")!.lesson;
+    expect(check.spacedDays).toBe(1);
+    expect(check.activities.length).toBeLessThanOrEqual(16);
   });
 });
