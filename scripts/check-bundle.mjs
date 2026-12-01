@@ -16,7 +16,7 @@ const probes = ids.filter((_, i) => i % 97 === 0);
 // file exports a key string that would show up if it were bundled.
 // The audio manifest and recording script pair files with transcripts, so
 // they stay on the server as well.
-const lessonProbes = ["sobremesa-lesson-content-u01", "Pregunte por el señor Ramón", "sobremesa-audio-manifest", "sobremesa-audio-guion", "sobremesa-lesson-content-u02", "sobremesa-lesson-content-u03", "sobremesa-lesson-content-u04", "sobremesa-lesson-content-u05"];
+const lessonProbes = ["sobremesa-lesson-content-u01", "Pregunte por el señor Ramón", "sobremesa-audio-manifest", "sobremesa-audio-guion", "sobremesa-lesson-content-u02", "sobremesa-lesson-content-u03", "sobremesa-lesson-content-u04", "sobremesa-lesson-content-u05", "sobremesa-lesson-content-u06"];
 
 let failed = false;
 let total = 0;

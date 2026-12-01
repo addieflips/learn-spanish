@@ -69,6 +69,8 @@ export function grade(activity: GradedActivity, response: ActivityResponse): Gra
         activity.answers.some((a) => same(r.text, a, caseSensitive, keep)) ||
         (!!activity.pattern && new RegExp(activity.pattern, caseSensitive ? "u" : "iu").test(tidy(r.text, keep)));
       if (correct) return { correct, expected: activity.answers[0], feedback: null, errorTag: null };
+      const noted = activity.accepted?.find((w) => same(r.text, w.answer, caseSensitive, keep));
+      if (noted) return { correct: true, expected: activity.answers[0], feedback: noted.feedback, errorTag: noted.tag ?? null };
       const known = activity.wrong?.find((w) => same(r.text, w.answer, caseSensitive, keep));
       if (known) return { correct, expected: activity.answers[0], feedback: known.feedback, errorTag: known.tag ?? null };
       if (keep) {

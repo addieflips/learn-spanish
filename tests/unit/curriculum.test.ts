@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -27,6 +27,7 @@ describe("lesson content", () => {
     expect(UNITS[2].note).toMatch(/recorded Mexican voices/);
     expect(UNITS[3].lessons.map((l) => l.id)).toEqual(lessonIds("U04", 10));
     expect(UNITS[4].lessons.map((l) => l.id)).toEqual(lessonIds("U05", 9));
+    expect(UNITS[5].lessons.map((l) => l.id)).toEqual(lessonIds("U06", 12));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -223,5 +224,53 @@ describe("grading in Units 2–4", () => {
     for (const text of ["Más despacio, por favor", "mas despacio por favor", "¿Más despacio, por favor?"]) {
       expect(grade(slower, { kind: "type", text }).correct, text).toBe(true);
     }
+  });
+
+  test("Unit 6: a slip with el/la is tagged but the word still counts (C05-M1)", () => {
+    const mesa = find("U06.L08.a11");
+    expect(grade(mesa, { kind: "type", text: "la mesa" })).toMatchObject({ correct: true, errorTag: null, feedback: null });
+    expect(grade(mesa, { kind: "type", text: "mesa" })).toMatchObject({ correct: true, errorTag: "articulo" });
+    expect(grade(mesa, { kind: "type", text: "el mesa" })).toMatchObject({ correct: true, errorTag: "articulo" });
+    expect(grade(mesa, { kind: "type", text: "una mesa" })).toMatchObject({ correct: true, errorTag: null });
+    expect(grade(mesa, { kind: "type", text: "la silla" }).correct).toBe(false);
+  });
+
+  test("Unit 6: regional variants are accepted with a note, never marked wrong", () => {
+    expect(grade(find("U06.L07.a08"), { kind: "type", text: "la banana" })).toMatchObject({ correct: true, errorTag: "variante" });
+    expect(grade(find("U06.L07.a05"), { kind: "type", text: "el tomate" })).toMatchObject({ correct: true, errorTag: "variante" });
+    expect(grade(find("U06.L05.a08"), { kind: "type", text: "marrón" })).toMatchObject({ correct: true, errorTag: "variante" });
+    expect(grade(find("U06.L11.a06"), { kind: "type", text: "beber" })).toMatchObject({ correct: true, errorTag: "variante" });
+  });
+
+  test("Unit 6: a missing accent mark in written recall is pointed out, not marked wrong (M5)", () => {
+    const pajaro = find("U06.L09.a11");
+    expect(grade(pajaro, { kind: "type", text: "el pajaro" })).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(grade(pajaro, { kind: "type", text: "pajaro" }).correct).toBe(true);
+    expect(grade(find("U06.L10.a06"), { kind: "type", text: "miercoles" })).toMatchObject({ correct: true, errorTag: "tilde" });
+  });
+
+  test("Unit 6: days take a small letter", () => {
+    const hoy = find("U06.L10.a10");
+    expect(grade(hoy, { kind: "type", text: "Hoy es martes." }).correct).toBe(true);
+    expect(grade(hoy, { kind: "type", text: "Hoy es Martes" })).toMatchObject({ correct: false, errorTag: "dia-mayuscula" });
+    expect(grade(find("U06.L10.a09"), { kind: "type", text: "Domingo" })).toMatchObject({ correct: false, errorTag: "dia-mayuscula" });
+  });
+
+  test("Unit 6: tú and usted, and requests need por favor", () => {
+    const receptionist = find("U06.L02.a08");
+    expect(grade(receptionist, { kind: "type", text: "¿Cómo te llamas?" })).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    const back = find("U06.L02.a10");
+    expect(grade(back, { kind: "type", text: "Bien, gracias. ¿Y usted?" }).correct).toBe(true);
+    expect(grade(back, { kind: "type", text: "muy bien gracias, ¿y usted?" }).correct).toBe(true);
+    expect(grade(back, { kind: "type", text: "Bien, gracias. ¿Y tú?" })).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    const water = find("U06.L01.a08");
+    expect(grade(water, { kind: "type", text: "Un agua, por favor" }).correct).toBe(true);
+    expect(grade(water, { kind: "type", text: "Por favor, agua" }).correct).toBe(true);
+    expect(grade(water, { kind: "type", text: "Agua" })).toMatchObject({ correct: false, errorTag: "cortesia-por-favor" });
+    const kilo = find("U06.L07.a12");
+    expect(grade(kilo, { kind: "type", text: "Un kilo de jitomates, por favor" }).correct).toBe(true);
+    const office = find("U06.L01.a11");
+    expect(grade(office, { kind: "type", text: "Disculpe, ¿dónde está el baño?" }).correct).toBe(true);
+    expect(grade(office, { kind: "type", text: "perdón, donde esta el baño?" }).correct).toBe(true);
   });
 });

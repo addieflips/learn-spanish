@@ -109,3 +109,116 @@ export function check(
   };
 }
 
+// ---------------------------------------------------------------------------
+// Written recall, from Unit 6 on: words with their article, and slips the
+// curriculum tags without taking the word's evidence away.
+
+type Noted = NonNullable<TypeActivity["accepted"]>;
+
+const stripTilde = (text: string) => text.normalize("NFD").replace(/([aeiouAEIOU])\u0301/g, "$1").normalize("NFC");
+
+/**
+ * The same answers without their accent marks, accepted with a note (M5: in
+ * written recall a missing mark is pointed out, not marked wrong; dictation
+ * of studied words is where marks count).
+ */
+export function withoutMarks(answers: string[], already: Noted = []): Noted {
+  const out: Noted = [];
+  const seen = new Set([...answers, ...already.map((a) => a.answer)]);
+  for (const a of [...answers, ...already.map((x) => x.answer)]) {
+    const bare = stripTilde(a);
+    if (seen.has(bare)) continue;
+    seen.add(bare);
+    out.push({ answer: bare, feedback: `Right. Mind the accent mark: *${a}*.`, tag: "tilde" });
+  }
+  return out;
+}
+
+const OTHER_ARTICLE: Record<string, string> = { el: "la", la: "el", los: "las", las: "los" };
+const INDEFINITE: Record<string, string> = { el: "un", la: "una", los: "unos", las: "unas" };
+
+/**
+ * Write a noun in Spanish with its el/la, from its English meaning (TS,
+ * productive). Before Unit 8 the article is noticed, not graded (C05-M1):
+ * a missing or swapped article is tagged «articulo» and still counts for the
+ * word. The listening version plays the word with its article.
+ */
+export function noun(
+  id: string,
+  english: string,
+  es: string,
+  card: string,
+  explanation: string,
+  extra: Partial<TypeActivity> = {},
+): TypeActivity {
+  const [article, ...rest] = es.split(" ");
+  const bare = rest.join(" ");
+  const other = OTHER_ARTICLE[article];
+  const learn = `Learn it with its article: *${es}*.`;
+  const noted: Noted = [
+    ...(extra.accepted ?? []),
+    { answer: bare, feedback: `Right word. ${learn}`, tag: "articulo" },
+    ...(other ? [{ answer: `${other} ${bare}`, feedback: `Right word, other article: it's *${es}*. Unit 8 explains *el* and *la*.`, tag: "articulo" }] : []),
+    ...(INDEFINITE[article] ? [{ answer: `${INDEFINITE[article]} ${bare}`, feedback: `Right. In word lists, ${learn.charAt(0).toLowerCase()}${learn.slice(1)}` }] : []),
+  ];
+  const answers = [es, ...(extra.answers ?? []).filter((a) => a !== es)];
+  return {
+    id,
+    kind: "type",
+    step: 5,
+    activityType: "TS",
+    concept: card,
+    direction: "productiva",
+    skill: "Es",
+    listen: { text: es, prompt: "*Escucha*. *Escribe* the word with its *el* or *la*.", note: `«${es}», clearly, as a word on its own.` },
+    prompt: `${english} — *escribe* it in Spanish, with its *el* or *la*.`,
+    placeholder: "el… / la…",
+    explanation,
+    ...extra,
+    answers,
+    accepted: [...noted, ...withoutMarks(answers, noted)],
+  };
+}
+
+/**
+ * Write a word or phrase in Spanish for a situation or a meaning (TS,
+ * productive). A missing accent mark is accepted with a note.
+ */
+export function say(
+  id: string,
+  prompt: string,
+  answers: string[],
+  concept: string,
+  explanation: string,
+  extra: Partial<TypeActivity> = {},
+): TypeActivity {
+  const noted = extra.accepted ?? [];
+  return {
+    id,
+    kind: "type",
+    step: 5,
+    activityType: "TS",
+    concept,
+    direction: "productiva",
+    skill: "Es",
+    prompt,
+    placeholder: "en español",
+    explanation,
+    ...extra,
+    answers,
+    accepted: [...noted, ...withoutMarks(answers, noted)],
+  };
+}
+
+/** Recognise and choose (OM, practice: never counts). */
+export function pick(
+  id: string,
+  concept: string,
+  prompt: string,
+  options: string[],
+  answer: number,
+  explanation: string,
+  extra: Partial<ChoiceActivity> = {},
+): ChoiceActivity {
+  return { ...check(id, concept, prompt, options, answer, explanation, extra), step: 3, activityType: "OM", ...extra };
+}
