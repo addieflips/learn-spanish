@@ -26,6 +26,7 @@ import {
 import type { PublicClip } from "~/lib/audio/manifest";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 import { clipFor } from "./audio.server";
+import { loadPlacement, type Placement } from "./placement-result.server";
 import { db as getDatabase } from "./db.server";
 import { recordEvidenceIn } from "./evidence.server";
 import type { LessonProgressRow, PoolClient } from "./lesson-progress.server";
@@ -259,6 +260,8 @@ export interface UnitOverview {
   lessons: LessonListItem[];
   /** The one recommended next lesson (Blueprint §4.4), or null when all are finished. */
   nextSlug: string | null;
+  /** Placed out of with the check to skip Pre-A1 (D3): assumed, not mastered, still open. */
+  assumed: boolean;
 }
 
 /** The recommended lesson: the first unfinished one, in order. */
@@ -269,7 +272,8 @@ function recommended(lessons: LessonListItem[]): string | null {
 export async function getUnitOverviewData(unitSlug: string): Promise<UnitOverview | null> {
   const unit = UNITS_BY_SLUG.get(unitSlug);
   if (!unit) return null;
-  const rows = await progressRows(readLearnerId());
+  const learnerId = readLearnerId();
+  const [rows, placement] = await Promise.all([progressRows(learnerId), loadPlacement(learnerId)]);
   const lessons = unit.lessons.map((l) => listItem(l, rows.get(l.id)));
   return {
     unit: {
@@ -283,6 +287,7 @@ export async function getUnitOverviewData(unitSlug: string): Promise<UnitOvervie
     },
     lessons,
     nextSlug: recommended(lessons),
+    assumed: placement.assumedUnits.includes(unit.id),
   };
 }
 
@@ -310,21 +315,25 @@ export interface PathUnit {
   lessonsFinished: number;
   /** True when any lesson has been started or finished. */
   started: boolean;
+  /** Placed out of with the check to skip Pre-A1 (D3): skipped by the recommendation, still open. */
+  assumed: boolean;
 }
 
 export interface PathOverview {
   units: PathUnit[];
   /** The unit holding the one recommended next lesson, or null when every built lesson is finished. */
   nextUnitSlug: string | null;
+  placement: Placement;
 }
 
 /** Tu camino: every built unit with the learner's progress (Foundation blueprint §9.2). */
 export async function getPathData(learnerId: string | null): Promise<PathOverview> {
-  const rows = await progressRows(learnerId);
+  const [rows, placement] = await Promise.all([progressRows(learnerId), loadPlacement(learnerId)]);
+  const assumed = new Set(placement.assumedUnits);
   let nextUnitSlug: string | null = null;
   const units = UNITS.map((unit) => {
     const lessons = unit.lessons.map((l) => listItem(l, rows.get(l.id)));
-    if (!nextUnitSlug && recommended(lessons)) nextUnitSlug = unit.slug;
+    if (!nextUnitSlug && !assumed.has(unit.id) && recommended(lessons)) nextUnitSlug = unit.slug;
     const finished = lessons.filter((l) => l.status === "terminada").length;
     return {
       slug: unit.slug,
@@ -337,15 +346,22 @@ export async function getPathData(learnerId: string | null): Promise<PathOvervie
       lessonsTotal: lessons.length,
       lessonsFinished: finished,
       started: lessons.some((l) => l.status !== "nueva"),
+      assumed: assumed.has(unit.id),
     };
   });
-  return { units, nextUnitSlug };
+  return { units, nextUnitSlug, placement };
 }
 
-/** The one next lesson for the home page; null when every built lesson is finished. */
+/**
+ * The one next lesson for the home page; null when every built lesson is
+ * finished. Units placed out of with the check to skip Pre-A1 are passed over
+ * (they stay open; the recommendation just doesn't send the learner back).
+ */
 export async function getNextLessonData(learnerId: string | null): Promise<NextLesson | null> {
-  const rows = await progressRows(learnerId);
+  const [rows, placement] = await Promise.all([progressRows(learnerId), loadPlacement(learnerId)]);
+  const assumed = new Set(placement.assumedUnits);
   for (const unit of UNITS) {
+    if (assumed.has(unit.id)) continue;
     const lessons = unit.lessons.map((l) => listItem(l, rows.get(l.id)));
     const slug = recommended(lessons);
     if (!slug) continue;

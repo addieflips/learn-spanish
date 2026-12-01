@@ -5,18 +5,22 @@ import { ProgressBar } from "~/components/ProgressBar";
 import { ExploreNav } from "~/components/SectionNav";
 import { PATH_LEVELS } from "~/lib/curriculum/levels";
 import { pickNextDeck } from "~/lib/next-deck";
-import { getHome, getNextLesson, hasPractice } from "~/server/functions";
+import { getHome, getNextLesson, getPlacementStatus, hasPractice } from "~/server/functions";
 import type { NextLesson } from "~/server/lessons.server";
 
 // Explore → Inicio (Foundation blueprint §9.2): one recommended next step and
 // nothing else. No grid of decks, no review list, no dashboard.
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const nextLesson = await getNextLesson();
-    if (nextLesson) return { nextLesson, practice: null, review: false };
+    const [nextLesson, placement] = await Promise.all([getNextLesson(), getPlacementStatus()]);
+    // While the next lesson is in Foundations and the check hasn't been
+    // finished, a quiet line offers it (D3): never a second card.
+    const offerCheck = !!nextLesson && nextLesson.unitLevel === "pre-a1" && placement.status !== "terminada";
+    const checkInProgress = placement.inProgress;
+    if (nextLesson) return { nextLesson, practice: null, review: false, offerCheck, checkInProgress };
     // Every built lesson is finished: the next step is typed review of what the
     // lessons taught, or, with nothing to review, keeping words fresh in a deck.
-    if (await hasPractice()) return { nextLesson: null, practice: null, review: true };
+    if (await hasPractice()) return { nextLesson: null, practice: null, review: true, offerCheck: false, checkInProgress: false };
     const home = await getHome();
     const summaries = new Map(home.summaries.map((d) => [d.slug, d]));
     const deck = pickNextDeck(home.decks, summaries, home.cardsSeen);
@@ -24,6 +28,8 @@ export const Route = createFileRoute("/")({
     return {
       nextLesson: null,
       review: false,
+      offerCheck: false,
+      checkInProgress: false,
       practice: { slug: deck.slug, title: deck.title, english: deck.english, due: summary?.due ?? 0 },
     };
   },
@@ -136,8 +142,24 @@ function ReviewCard() {
   );
 }
 
+/** The check to skip Pre-A1 (D3), offered quietly under the one next step. */
+function CheckOffer({ inProgress }: { inProgress: boolean }) {
+  return (
+    <p className="mt-5 max-w-xl text-[0.95rem] text-ink-soft">
+      {inProgress ? "You started the check to skip Foundations. " : "Already read some Spanish? "}
+      <Link
+        to="/comprobacion"
+        className="inline-flex min-h-[44px] items-center gap-1 text-ink underline decoration-rule underline-offset-4 hover:text-terracotta"
+      >
+        {inProgress ? "Pick it up where you left off" : "A short check (10–12 min) can start you further along"}
+        <span aria-hidden="true">→</span>
+      </Link>
+    </p>
+  );
+}
+
 function InicioPage() {
-  const { nextLesson, practice, review } = Route.useLoaderData();
+  const { nextLesson, practice, review, offerCheck, checkInProgress } = Route.useLoaderData();
 
   return (
     <main>
@@ -171,6 +193,7 @@ function InicioPage() {
               <PracticeCard practice={practice} />
             ) : null}
           </div>
+          {offerCheck ? <CheckOffer inProgress={checkInProgress} /> : null}
         </div>
       </section>
 

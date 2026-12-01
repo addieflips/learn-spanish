@@ -4,7 +4,7 @@ import { ProgressBar } from "~/components/ProgressBar";
 import { ExploreNav } from "~/components/SectionNav";
 import { PATH_LEVELS } from "~/lib/curriculum/levels";
 import { getPath } from "~/server/functions";
-import type { PathUnit } from "~/server/lessons.server";
+import type { PathOverview, PathUnit } from "~/server/lessons.server";
 
 // Explore → Tu camino (Foundation blueprint §9.2): levels → units → lessons.
 // Nothing is locked (M2). Levels and units not built yet say so, with no link.
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/camino")({
 
 function unitStatus(unit: PathUnit) {
   if (unit.lessonsFinished === unit.lessonsTotal) return "Terminada";
+  if (unit.assumed) return "Placed out";
   if (unit.started) return "En curso";
   return "Sin empezar";
 }
@@ -67,8 +68,36 @@ function UnitRow({ unit, recommended }: { unit: PathUnit; recommended: boolean }
   );
 }
 
+/** Under Foundations: the check to skip it (D3), or what the check found. */
+function CheckNote({ placement }: { placement: PathOverview["placement"] }) {
+  const link = "inline-flex min-h-[44px] items-center gap-1 text-ink underline decoration-rule underline-offset-4 hover:text-terracotta";
+  if (placement.status === "terminada" && !placement.inProgress) {
+    const ready = placement.parts.filter((p) => p.achieved === true).length;
+    return (
+      <p className="mt-3 max-w-xl text-[0.92rem] text-ink-soft">
+        Your check: {ready} of {placement.parts.length} parts ready.{" "}
+        {placement.assumedUnits.length > 0
+          ? "Units marked Placed out are skipped when we suggest what's next, and stay open. "
+          : ""}
+        <Link to="/comprobacion" className={link}>
+          See the result <span aria-hidden="true">→</span>
+        </Link>
+      </p>
+    );
+  }
+  return (
+    <p className="mt-3 max-w-xl text-[0.92rem] text-ink-soft">
+      {placement.inProgress ? "You've started the check to skip Foundations. " : "Already read some Spanish? "}
+      <Link to="/comprobacion" className={link}>
+        {placement.inProgress ? "Pick it up where you left off" : "Take the check to skip it · 10–12 min"}
+        <span aria-hidden="true">→</span>
+      </Link>
+    </p>
+  );
+}
+
 function CaminoPage() {
-  const { units, nextUnitSlug } = Route.useLoaderData();
+  const { units, nextUnitSlug, placement } = Route.useLoaderData();
 
   return (
     <main>
@@ -98,6 +127,7 @@ function CaminoPage() {
                     <span className="text-ink">By the end, you can: </span>
                     {level.promise.charAt(0).toLowerCase() + level.promise.slice(1)}
                   </p>
+                  {level.id === "pre-a1" ? <CheckNote placement={placement} /> : null}
                 </div>
                 {levelUnits.length > 0 ? (
                   <>

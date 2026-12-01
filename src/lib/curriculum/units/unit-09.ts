@@ -7,7 +7,7 @@
 // "Pre-A1 grammar" (C05-M1): agreement (G04) and position (G120) are taught
 // and practised, but reach mastery only through use in A1. Adjectives as
 // vocabulary can reach mastery here. U09.L08 is the course-mode final check of
-// Pre-A1; its skip mode (D3, from the welcome screen) is not built yet.
+// Pre-A1; its skip mode (D3) is src/lib/curriculum/placement.ts (/comprobacion).
 import { check, fromGuide, meaning, pick, say } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
@@ -638,7 +638,8 @@ const L08: Lesson = {
       {
         step: 6,
         activityType: "EC",
-        pattern: "^(buenas tardes[.,!]? )?me llamo [A-ZÁÉÍÓÚÑ][a-záéíóúñü]+( [A-ZÁÉÍÓÚÑ][a-záéíóúñü]+)*[.,!]? mucho gusto$",
+        // Case-sensitive (capitals for the name), so the fixed words allow either case.
+        pattern: "^([Bb]uenas tardes[.,!]? )?[Mm]e llamo [A-ZÁÉÍÓÚÑ][a-záéíóúñü]+( [A-ZÁÉÍÓÚÑ][a-záéíóúñü]+)*[.,!]? [Mm]ucho gusto$",
         caseSensitive: true,
         placeholder: "Me llamo…",
       },

@@ -6,6 +6,65 @@ sections rather than rewriting someone else's.
 
 ---
 
+## The check to skip Pre-A1 (December 1, 2026)
+
+Decision D3 (Master Blueprint §4.5; Tarjeta 05 U09.L08 skip mode and §6.4):
+someone who already reads Spanish can take a short check and start further
+along. Optional, can't be failed, locks nothing (M2).
+
+### What was built
+
+- **The check (/comprobacion).** Full screen, about 10–12 minutes. The same six
+  parts as the course-mode final check of Pre-A1 (letters and sounds;
+  syllables and accent marks; reading; words; word types and agreement;
+  greetings and introductions), 3–4 items each, 20 in all, all new material.
+  Typed answers only: no options, models or hints. Content in
+  src/lib/curriculum/placement.ts (server-only).
+- **Early end.** A part stops once its result can't change (D3: «termina antes
+  si el resultado ya es claro»), so a true beginner is done in a few minutes.
+- **Result by part.** A part is achieved at the course-mode threshold, at least
+  80 % right (with 3–4 items that means all right). A unit is placed out when
+  every part covering it is achieved. Inicio, Tu camino, unit pages and Repaso
+  then skip placed-out units when they suggest the next lesson. A part not
+  achieved recommends its own units (e.g. Units 3–4 for accent marks), not
+  Unit 1. The result page always offers Unit 10 directly as well.
+- **Honest evidence.** Each answer is one ordinary evidence event (lesson id
+  PA.SALTO, its real activity type), so it feeds mastery exactly like the same
+  answer in a lesson: one success on one day, never mastery by itself. Placing
+  out writes no mastery; the units are «assumed», labelled "Placed out", and
+  stay open.
+- **Pause and resume.** The place is saved after every answer (lesson_progress
+  row PA.SALTO). Taking it again is possible; each part keeps its earlier
+  result until it is redone.
+- **Offered gently.** One quiet line under the next-lesson card on Inicio while
+  the next lesson is in Foundations and the check isn't finished, and a line
+  under Foundations on Tu camino (or the result once taken).
+- No database migration.
+- Also fixed: U09.L08 a15 (sign-up introduction) only accepted the example name
+  «Ana» because its case-sensitive pattern began in lower case; any
+  capitalised name now works.
+
+### Tested
+
+Unit tests (tests/unit/placement.test.ts: content rules, grading, threshold,
+early end, retakes), database tests (tests/db/placement.test.ts: evidence,
+resume, early end, placement, retake, reset) and browser tests on phone and
+desktop (tests/e2e/placement.spec.ts). Full unit, database and browser suites,
+typecheck, build and bundle check pass.
+
+### Still incomplete
+
+- The 80 % threshold and part length follow the curriculum but need
+  calibration by an assessment specialist [V] and Addie's approval [P].
+- No listening items yet: dictation in parts 1–2 is shown in writing until
+  reviewed audio exists; the listening part (AU) waits for audio.
+- "If a gap shows up later, the app offers the missing lesson": not built.
+  Placed-out units' words also don't enter Repaso until their lessons are
+  done (review only uses lessons the learner reached).
+- Placement above A1 (e.g. skipping A1.1) is not built; D3 covers Pre-A1 only.
+
+---
+
 ## Typed review and the lesson warm-up (December 1, 2026)
 
 Blueprint §5.2 step 0 and §8 (Phase 1 item 16, first part): review that

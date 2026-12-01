@@ -48,10 +48,10 @@ export function exploreSectionForPath(pathname: string): (typeof EXPLORE_SECTION
 }
 
 /**
- * The lesson player and review rounds are full screen with their own Leave
+ * The lesson player, review rounds and the check to skip Pre-A1 are full screen with their own Leave
  * button, so they hide the header and the tabs (§9.5 rule 3). Every other page
  * shows them.
  */
 export function hidesNavigation(pathname: string): boolean {
-  return startsWithSegment(pathname, "/leccion") || startsWithSegment(pathname, "/repaso");
+  return startsWithSegment(pathname, "/leccion") || startsWithSegment(pathname, "/repaso") || startsWithSegment(pathname, "/comprobacion");
 }

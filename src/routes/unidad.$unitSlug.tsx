@@ -29,7 +29,7 @@ const STATUS_LABEL: Record<LessonListItem["status"], string> = {
 };
 
 function UnitPage() {
-  const { unit, lessons, nextSlug } = Route.useLoaderData();
+  const { unit, lessons, nextSlug, assumed } = Route.useLoaderData();
   const next = lessons.find((l) => l.slug === nextSlug) ?? null;
   const finished = lessons.filter((l) => l.status === "terminada").length;
 
@@ -47,6 +47,12 @@ function UnitPage() {
       <p className="mt-5 max-w-xl leading-relaxed text-ink">{unit.purpose}</p>
       {unit.note ? (
         <p className="mt-4 max-w-xl border-l-2 border-marigold/70 pl-4 text-[0.95rem] leading-relaxed text-ink-soft">{unit.note}</p>
+      ) : null}
+      {assumed ? (
+        <p className="mt-4 max-w-xl border-l-2 border-olive/70 pl-4 text-[0.95rem] leading-relaxed text-ink-soft">
+          Your check showed you already know this unit, so Tu camino skips it when it suggests what's next. Every lesson here stays open
+          if you'd like a refresher; it was placed out, not marked as mastered.
+        </p>
       ) : null}
 
       {next ? (

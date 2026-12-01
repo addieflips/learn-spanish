@@ -16,6 +16,8 @@ import {
   restartLessonData,
   submitAnswerData,
 } from "./lessons.server";
+import { loadPlacement } from "./placement-result.server";
+import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerData } from "./placement.server";
 import {
   getPracticeReadingVersionData,
   getPracticeSessionData,
@@ -251,3 +253,28 @@ export const getPracticeReadingVersion = createServerFn({ method: "GET" })
     return { ref: data.ref };
   })
   .handler(({ data }) => withFriendlyErrors("practice", async () => getPracticeReadingVersionData(data)));
+
+// ---------------------------------------------------------------------------
+// The check to skip Pre-A1 (D3)
+
+/** Whether the check was taken: Inicio and Tu camino offer it gently while it hasn't been. */
+export const getPlacementStatus = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("inicio", () => loadPlacement(readLearnerId())),
+);
+
+export const getPlacementSession = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("placement", () => getPlacementSessionData()),
+);
+
+export const submitPlacementAnswer = createServerFn({ method: "POST" })
+  .validator((data: { activityId: string; response: ActivityResponse; helpUsed: boolean; responseMs?: number; localDate: string }) => {
+    if (!data) throw new Error("Missing answer");
+    if (typeof data.activityId !== "string" || !ACTIVITY_ID.test(data.activityId)) throw new Error("Unknown activity");
+    const { helpUsed, responseMs, localDate } = checkAnswerExtras(data);
+    return { activityId: data.activityId, response: checkResponse(data.response), helpUsed, responseMs, localDate };
+  })
+  .handler(({ data }) => withFriendlyErrors("placementAnswer", () => submitPlacementAnswerData(data)));
+
+export const restartPlacement = createServerFn({ method: "POST" }).handler(() =>
+  withFriendlyErrors("placement", () => restartPlacementData()),
+);

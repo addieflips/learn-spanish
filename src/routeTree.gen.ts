@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CaminoRouteImport } from './routes/camino'
+import { Route as ComprobacionRouteImport } from './routes/comprobacion'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as ProgresoRouteImport } from './routes/progreso'
 import { Route as RepasoRouteImport } from './routes/repaso'
@@ -30,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const CaminoRoute = CaminoRouteImport.update({
   id: '/camino',
   path: '/camino',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComprobacionRoute = ComprobacionRouteImport.update({
+  id: '/comprobacion',
+  path: '/comprobacion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -86,6 +92,7 @@ const YoProgresoRoute = YoProgresoRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/camino': typeof CaminoRoute
+  '/comprobacion': typeof ComprobacionRoute
   '/journal': typeof JournalRoute
   '/progreso': typeof ProgresoRoute
   '/repaso': typeof RepasoRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/camino': typeof CaminoRoute
+  '/comprobacion': typeof ComprobacionRoute
   '/journal': typeof JournalRoute
   '/progreso': typeof ProgresoRoute
   '/repaso': typeof RepasoRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/camino': typeof CaminoRoute
+  '/comprobacion': typeof ComprobacionRoute
   '/journal': typeof JournalRoute
   '/progreso': typeof ProgresoRoute
   '/repaso': typeof RepasoRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/camino'
+    | '/comprobacion'
     | '/journal'
     | '/progreso'
     | '/repaso'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/camino'
+    | '/comprobacion'
     | '/journal'
     | '/progreso'
     | '/repaso'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/camino'
+    | '/comprobacion'
     | '/journal'
     | '/progreso'
     | '/repaso'
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CaminoRoute: typeof CaminoRoute
+  ComprobacionRoute: typeof ComprobacionRoute
   JournalRoute: typeof JournalRoute
   ProgresoRoute: typeof ProgresoRoute
   RepasoRoute: typeof RepasoRoute
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/camino'
       fullPath: '/camino'
       preLoaderRoute: typeof CaminoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comprobacion': {
+      id: '/comprobacion'
+      path: '/comprobacion'
+      fullPath: '/comprobacion'
+      preLoaderRoute: typeof ComprobacionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -278,6 +298,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CaminoRoute: CaminoRoute,
+  ComprobacionRoute: ComprobacionRoute,
   JournalRoute: JournalRoute,
   ProgresoRoute: ProgresoRoute,
   RepasoRoute: RepasoRoute,
