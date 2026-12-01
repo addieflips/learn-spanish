@@ -130,3 +130,29 @@ export function read(id: string, concept: string, prompt: string, scene: Block, 
     ...rest,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Own texts and registers (Unit 14 on)
+
+/** A whole word (or phrase) inside a learner's text. */
+export const sp = (x: string) => `(^|[ ¿¡,])${x}([ ,.!?]|$)`;
+/** A word at the start of a phrase: the rest of the pattern follows after a space. */
+export const pre = (x: string) => `(^|[ ¿¡,])${x}`;
+export const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Rejects a text the learner has seen (Tarjeta 05 §11.8: copying a model is not evidence). */
+export const notCopy = (...seen: string[]) => `(?!(${seen.map((s) => ac(esc(s.replace(/[.!]+$/, "")))).join("|")})$)`;
+export const copied = (answer: string, feedback = "That's the example. *Escribe* yours, about you.") => ({ answer, feedback, tag: "copia-modelo" });
+
+/** Verb forms for tú and for usted in a question. */
+export const TU = "(vives|trabajas|eres|estudias|haces|te llamas|tienes|hablas|comes|vas|te dedicas|te gusta|te gustan|quieres|puedes|llegas|desayunas|cenas|sales|regresas|duermes|tomas|lees|caminas|descansas|cocinas|te levantas|terminas|empiezas|juegas|escuchas)";
+export const UD = "(vive|trabaja|es|estudia|hace|se llama|tiene|habla|come|va|se dedica|le gusta|le gustan|quiere|puede|usted)";
+/** Present forms with yo, wider than Unit 10's list, for learners' own texts. */
+export const YO_ANY = `(${YO.slice(1, -1)}|veo|juego|salgo|corro|nado|pinto|viajo|enseño|enseno|uso|visito|limpio|termino|empiezo|me levanto|me acuesto|me baño|platico|ayudo|preparo|toco|canto|miro|paseo|practico|cuido|llevo|sé|conozco|doy|digo|pongo|traigo|vengo|me dedico)`;
+/** A short text for the Journal (JO), checked by its target elements. */
+export function journal(id: string, concept: string, prompt: string, model: string, pattern: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
+  return { ...own(id, concept, prompt, model, pattern, explanation, { placeholder: "…", long: true, ...extra }), activityType: "JO" };
+}
+
+/** A question to someone, where tú or usted is the target (P02). */
+export const tuQuestion = `^(?=¿)(?=.*${sp(TU)})(?!.*${sp(UD)})${TEXT}$`;
+export const udQuestion = `^(?=¿)(?=.*${sp(UD)})(?!.*${sp(TU)})(?!.*${sp("(tú|tu|eres)")})${TEXT}$`;

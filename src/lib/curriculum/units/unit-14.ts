@@ -13,7 +13,7 @@
 // validated (M6), so this unit has no spoken items yet.
 import { check, pick, say } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
-import { INF, TEXT, W, YO, ac, agree, build, form, own, read, serEstar, tuUsted, turn, words, wrapup, write } from "./a1";
+import { INF, TEXT, TU, UD, W, YO_ANY, agree, build, copied, form, journal, notCopy, own, pre, read, serEstar, sp, tuQuestion, tuUsted, turn, udQuestion, words, wrapup, write } from "./a1";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_14_CONTENT_KEY = "sobremesa-lesson-content-u14";
@@ -92,20 +92,6 @@ export const UNIT_14_CARDS: readonly string[] = Object.values(CARD);
 // ---------------------------------------------------------------------------
 // Pattern snippets and local builders
 
-/** A whole word (or phrase) inside a learner's text. */
-const sp = (x: string) => `(^|[ ¿¡,])${x}([ ,.!?]|$)`;
-/** A word at the start of a phrase: the rest of the pattern follows after a space. */
-const pre = (x: string) => `(^|[ ¿¡,])${x}`;
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** Rejects a text the learner has seen (Tarjeta 05 §11.8: copying a model is not evidence). */
-const notCopy = (...seen: string[]) => `(?!(${seen.map((s) => ac(esc(s.replace(/[.!]+$/, "")))).join("|")})$)`;
-const copied = (answer: string, feedback = "That's the example. *Escribe* yours, about you.") => ({ answer, feedback, tag: "copia-modelo" });
-
-/** Verb forms for tú and for usted in a question. */
-const TU = "(vives|trabajas|eres|estudias|haces|te llamas|tienes|hablas|comes|vas|te dedicas|te gusta|te gustan|quieres|puedes|llegas|desayunas|cenas|sales|regresas|duermes|tomas|lees|caminas|descansas|cocinas|te levantas|terminas|empiezas|juegas|escuchas)";
-const UD = "(vive|trabaja|es|estudia|hace|se llama|tiene|habla|come|va|se dedica|le gusta|le gustan|quiere|puede|usted)";
-/** Present forms with yo, wider than Unit 10's list, for learners' own texts. */
-const YO_ANY = `(${YO.slice(1, -1)}|veo|juego|salgo|corro|nado|pinto|viajo|enseño|enseno|uso|visito|limpio|termino|empiezo|me levanto|me acuesto|me baño|platico|ayudo|preparo|toco|canto|miro|paseo|practico|cuido|llevo|sé|conozco|doy|digo|pongo|traigo|vengo|me dedico)`;
 const POLITE = "(me (da|trae|regala|pasa)|quisiera)";
 const HELLO = "(hola|buenos d[ií]as|buenas tardes|buenas noches|qu[eé] tal|querid[oa])";
 const BYE = "(saludos|un abrazo|hasta pronto|hasta luego|nos vemos|adi[oó]s|bye|besos|te espero|platicamos|cu[ií]date)";
@@ -123,15 +109,6 @@ const noConnector = (feedback: string) => ({ feedback, tag: "conector-ausente" }
 const serTener = (feedback: string) => ({ feedback, tag: "ser-tener" });
 const derechoDerecha = (feedback: string) => ({ feedback, tag: "derecho-derecha" });
 const tenerQue = (feedback: string) => ({ feedback, tag: "tener-que-sin-que" });
-
-/** A short text for the Journal (JO), checked by its target elements. */
-function journal(id: string, concept: string, prompt: string, model: string, pattern: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return { ...own(id, concept, prompt, model, pattern, explanation, { placeholder: "…", long: true, ...extra }), activityType: "JO" };
-}
-
-/** A question to someone, where tú or usted is the target (P02). */
-const tuQuestion = `^(?=¿)(?=.*${sp(TU)})(?!.*${sp(UD)})${TEXT}$`;
-const udQuestion = `^(?=¿)(?=.*${sp(UD)})(?!.*${sp(TU)})(?!.*${sp("(tú|tu|eres)")})${TEXT}$`;
 
 const SPEAKING_NOTE = "Say your answers aloud too: speaking is practice for now, and it will count once the voice check is ready.";
 
