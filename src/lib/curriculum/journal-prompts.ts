@@ -151,6 +151,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["Verbs with *me*: *me levanto, me baño, me voy, me acuesto*", "How often: *siempre, a veces, casi nunca*", "A time: *a las siete y media*"],
     placeholder: "Entre semana me levanto…",
   },
+  {
+    id: "J.U17",
+    unit: "U17",
+    title: "Lo que puedo y quiero",
+    prompt: "This weekend: what you want to do, what you prefer, what you can't do and why. If a friend proposes a plan, how do you answer?",
+    tryToUse: ["*quiero, prefiero, puedo, vuelvo* (the boot)", "*es que…* and *¿y si mejor…?*", "*salgo, traigo, hago*"],
+    placeholder: "Este fin de semana quiero…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

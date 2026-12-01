@@ -554,6 +554,23 @@ test("Unit 16: A2 opens with reflexive verbs, the pronoun matched to the person"
   await expectNoSideScroll(page);
 });
 
+test("Unit 17: the boot, with nosotros outside it", async ({ page }) => {
+  await page.goto("/unidad/u17");
+  await expect(page.getByRole("heading", { name: "Lo que puedo y quiero" })).toBeVisible();
+  await expect(page.getByText("0 of 8 finished")).toBeVisible();
+
+  await page.goto("/leccion/u17-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /The e → ie boot/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /ir a Oaxaca/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/is outside the boot: pensamos/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

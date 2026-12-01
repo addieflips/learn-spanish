@@ -19,6 +19,7 @@
 import { check, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, YO_ANY, build, form, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
+import { LINE, PARA, TIME, at, dictation, times } from "./a2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_16_CONTENT_KEY = "sobremesa-lesson-content-u16";
@@ -89,11 +90,6 @@ export const UNIT_16_CARDS: readonly string[] = Object.values(CARD);
 // ---------------------------------------------------------------------------
 // Pattern snippets and local builders
 
-/** A whole word or phrase in a learner's text, without consuming what follows (so it can be counted). */
-const at = (x: string) => `(^|[ ¿¡,])${x}(?=[ ,.!?]|$)`;
-/** At least n separate occurrences. */
-const times = (n: number, x: string) => `(?=(.*?${at(x)}){${n}})`;
-
 /** Regular reflexive verbs of the routine, by stem. */
 const REG = "(levant|bañ|lav|sec|pein|rasur|afeit|duch|maquill|arregl|quit)";
 /** Present forms of the routine's reflexive verbs, every person (vosotros left out: CA2, «used in Spain»). */
@@ -106,8 +102,6 @@ const REFL_YO = `me (${REG}o|despierto|visto|voy|acuesto|duermo|pongo)`;
 const NO_MISMATCH = `(?!.*${at(`se ${W}(amos|emos|imos)`)})(?!.*${at(`nos ${W}(an|en)`)})(?!.*${at(`me ${W}(amos|emos|imos)`)})`;
 /** A routine verb with yo but no *me* (*levanto a las seis*). */
 const NO_BARE = "(?!.*(^|[ ¿¡,])(?<!me )(levanto|acuesto|baño|peino)(?=[ ,.!?]|$))";
-/** A time: *a las siete, a la una, a las 6:30*. */
-const TIME = "a las? (\\d{1,2}([:.]\\d\\d)?|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)";
 /** How often. */
 const FREQ = `(siempre|casi siempre|casi nunca|nunca|a veces|muchas veces|normalmente|generalmente|todos los d[ií]as|todas las (mañanas|tardes|noches)|cada ${W}|(una|dos|tres|cuatro|cinco|seis|\\d+) (vez|veces))`;
 /** *Nunca* with a second *no* before the verb (*nunca no desayuno*, *no nunca*). */
@@ -118,11 +112,6 @@ const PRONOUN_FIRST = `(me|te|se|nos) ${LINKED} (a |que )?${W}(ar|er|ir)`;
 const PRONOUN_GLUED = `${LINKED} (a |que )?${W}(ar|er|ir)(me|te|se|nos)`;
 /** The two mistakes: the pronoun in the middle, or twice. */
 const PRONOUN_OK = `(?!.*${at(`${LINKED} (me|te|se|nos) (a |que )?${W}`)})(?!.*${at(`(me|te|se|nos) ${LINKED} (a |que )?${W}(ar|er|ir)(me|te|se|nos)`)})`;
-/** A sentence in a learner's text, long enough to be a sentence. */
-const LINE = "[¡¿]?[a-záéíóúñü0-9:'-]+([,.:;!?]* [¡¿]?[a-záéíóúñü0-9:'-]+)*[?!.]*";
-/** A few sentences (a paragraph): the same, with line breaks allowed between sentences. */
-const PARA = "[¡¿]?[a-záéíóúñü0-9:'-]+([,.:;!?]*\\s+[¡¿]?[a-záéíóúñü0-9:'-]+)*[?!.]*";
-
 const noPronoun = (feedback: string) => ({ feedback, tag: "reflexivo-sin-pronombre" });
 const mismatch = (feedback: string) => ({ feedback, tag: "reflexivo-concordancia" });
 const middle = (feedback: string) => ({ feedback, tag: "pronombre-en-medio" });
@@ -132,18 +121,6 @@ const nuncaNo = (feedback: string) => ({ feedback, tag: "nunca-no-antepuesto" })
 const fromMasculine = (feedback: string) => ({ feedback, tag: "mente-desde-masculino" });
 const stem = (feedback: string) => ({ feedback, tag: "irregular-forma" });
 const enie = (feedback: string) => ({ feedback, tag: "letra-enie" });
-
-/**
- * A dictation: written from an English sentence until a reviewed clip of the
- * Spanish exists; then it is played and recorded as dictation (DI).
- */
-function dictation(id: string, concept: string, english: string, answers: string[], explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity {
-  return write(id, concept, `*Escribe* in Spanish: «${english}»`, answers, explanation, {
-    listen: { text: answers[0], prompt: "*Escucha* and *escribe* the sentence.", note: `«${answers[0]}», at a normal pace, as one would say it at home.` },
-    placeholder: "en español",
-    ...extra,
-  });
-}
 
 const SPEAKING_NOTE = "Say your answers aloud too: speaking is practice for now, and it will count once the voice check is ready.";
 

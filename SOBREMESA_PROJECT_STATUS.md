@@ -6,6 +6,16 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 17, Lo que puedo y quiero (December 1, 2026)
+
+`src/lib/curriculum/units/unit-17.ts`, 8 lessons (U17.L01–L08), from Unidad 17 of the A2 curriculum.
+
+- **What it teaches:** verbs irregular only with *yo* (G123: *hago, pongo, salgo, traigo, doy, veo*), the three stem-change «boots» (G30: *e → ie*, *o → ue* and *jugar*, *e → i*, plus *decir* and *venir*), with *nosotros* outside the boot; *pedir* or *preguntar*. L05 mixes every pattern with regular verbs (interleaved practice, M7). L06 is a group chat making plans, to understand (polite refusals: *es que…, a lo mejor, ¿y si mejor…?*), L07 a written negotiation, L08 the unit check.
+- **New concepts:** G123 and G30. New error tags: `yo-irregular-regularizado`, `go-en-otras-personas`, `bota-nosotros`, `sin-cambio-de-raiz`, `cambio-de-mas`, `pedir-preguntar`, `rechazo-sin-razon`, `salir-de`, `ortografia-gu`, `falso-amigo`.
+- **Shared A2 builders:** `units/a2.ts` (whole-word counting in paragraphs, paragraphs, times, days, dictations that wait for reviewed audio); Unit 16 now uses it too.
+- **Also:** Journal prompt J.U17; listening as transcripts and speaking as practice, as in Unit 16. The vulgar regularised form of *pedir* is only mentioned in a note, never shown (CU5).
+- **Tests:** grading tests for Unit 17 and an end-to-end test of lesson 2 on phone and desktop.
+
 ## A2 lessons: Unit 16, Mi rutina (December 1, 2026)
 
 The first A2 unit is built from docs/SOBREMESA_CURRICULO_MAESTRO_A2.md (Unidad 16), the same way as Units 1–15: `src/lib/curriculum/units/unit-16.ts`, 9 lessons (U16.L01–L09).
