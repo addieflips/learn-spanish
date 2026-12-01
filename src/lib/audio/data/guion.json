@@ -1484,7 +1484,8 @@
       "text": "la ventana",
       "note": "«la ventana», clearly, as a word on its own.",
       "activities": [
-        "U06.L08.a09"
+        "U06.L08.a09",
+        "U09.L08.a07"
       ]
     },
     {
@@ -1689,6 +1690,54 @@
       "note": "A short statement.",
       "activities": [
         "U08.L10.a11"
+      ]
+    },
+    {
+      "ref": "las-sillas-azules",
+      "text": "las sillas azules",
+      "note": "A noun phrase; the plural -s clearly audible.",
+      "activities": [
+        "U09.L03.a04"
+      ]
+    },
+    {
+      "ref": "unos-libros-difíciles",
+      "text": "unos libros difíciles",
+      "note": "A noun phrase.",
+      "activities": [
+        "U09.L03.a06"
+      ]
+    },
+    {
+      "ref": "los-plátanos-son-baratos",
+      "text": "Los plátanos son baratos.",
+      "note": "A short description.",
+      "activities": [
+        "U09.L06.a07"
+      ]
+    },
+    {
+      "ref": "quesadilla",
+      "text": "quesadilla",
+      "note": "The word «quesadilla» said on its own, clearly.",
+      "activities": [
+        "U09.L08.a02"
+      ]
+    },
+    {
+      "ref": "jirafa",
+      "text": "jirafa",
+      "note": "The word «jirafa» said on its own, clearly.",
+      "activities": [
+        "U09.L08.a03"
+      ]
+    },
+    {
+      "ref": "cafetería",
+      "text": "cafetería",
+      "note": "The word «cafetería» said on its own, clearly.",
+      "activities": [
+        "U09.L08.a04"
       ]
     }
   ]

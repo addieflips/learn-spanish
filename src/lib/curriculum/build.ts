@@ -193,6 +193,7 @@ export function say(
   extra: Partial<TypeActivity> = {},
 ): TypeActivity {
   const noted = extra.accepted ?? [];
+  const all = extra.answers ?? answers;
   return {
     id,
     kind: "type",
@@ -205,8 +206,8 @@ export function say(
     placeholder: "en español",
     explanation,
     ...extra,
-    answers,
-    accepted: [...noted, ...withoutMarks(answers, noted)],
+    answers: all,
+    accepted: [...noted, ...withoutMarks(all, noted)],
   };
 }
 
