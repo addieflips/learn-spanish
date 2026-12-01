@@ -86,6 +86,8 @@ interface Graded extends ActivityBase {
   prompt: string;
   /** Big text shown under the prompt (a letter, a spelled name). */
   cue?: string;
+  /** "say": the cue is a pronunciation guide («KEH-soh»), not Spanish text. */
+  cueKind?: "say";
   /** Painted sign or dialogue shown with the question. */
   scene?: Block;
   /** Shown after answering: why the answer is what it is. */
@@ -124,6 +126,13 @@ export interface TypeActivity extends Graded {
   answers: string[];
   /** Capitals matter (capital-letter lessons). Otherwise case is ignored. */
   caseSensitive?: boolean;
+  /** Final . and ! are part of the answer (punctuation lessons). Otherwise they're ignored. */
+  keepPunctuation?: boolean;
+  /**
+   * For answers with the learner's own words (their name): a regular
+   * expression the tidied answer must match. answers[0] is then an example.
+   */
+  pattern?: string;
   /** A model shown to copy: the answer then counts as guided practice. */
   model?: string;
   /** An optional hint; using it records the answer as answered with help. */
@@ -194,6 +203,8 @@ export interface Unit {
   title: string;
   english: string;
   purpose: string;
+  /** Shown on the unit page, e.g. which lessons wait for recorded audio. */
+  note?: string;
   lessons: Lesson[];
 }
 

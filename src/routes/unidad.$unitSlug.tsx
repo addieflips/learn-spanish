@@ -45,6 +45,9 @@ function UnitPage() {
       </h1>
       <p className="mt-2 text-ink-soft">{unit.english}</p>
       <p className="mt-5 max-w-xl leading-relaxed text-ink">{unit.purpose}</p>
+      {unit.note ? (
+        <p className="mt-4 max-w-xl border-l-2 border-marigold/70 pl-4 text-[0.95rem] leading-relaxed text-ink-soft">{unit.note}</p>
+      ) : null}
 
       {next ? (
         <section className="mt-9 rounded-[4px] border border-rule bg-card px-5 py-5 sm:px-7" aria-labelledby="next-lesson">

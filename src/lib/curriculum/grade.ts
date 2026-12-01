@@ -24,19 +24,23 @@ export class ResponseError extends Error {}
 
 const MAX_TEXT = 200;
 
-/** Whitespace tidied; quotes and final full stops are not part of the answer. */
-function tidy(text: string): string {
-  return text
+/**
+ * Whitespace tidied; quotes are not part of the answer, and neither are final
+ * full stops and exclamation marks, unless punctuation is the objective.
+ */
+function tidy(text: string, keepPunctuation = false): string {
+  const t = text
     .normalize("NFC")
     .replace(/[“”«»"]/g, "")
     .replace(/\s+/g, " ")
     .replace(/\s*,\s*/g, ", ")
-    .replace(/[.!]+$/, "")
     .trim();
+  return keepPunctuation ? t : t.replace(/[.!]+$/, "").trim();
 }
 
-function same(a: string, b: string, caseSensitive: boolean): boolean {
-  return caseSensitive ? tidy(a) === tidy(b) : tidy(a).toLocaleLowerCase("es") === tidy(b).toLocaleLowerCase("es");
+function same(a: string, b: string, caseSensitive: boolean, keepPunctuation = false): boolean {
+  const [x, y] = [tidy(a, keepPunctuation), tidy(b, keepPunctuation)];
+  return caseSensitive ? x === y : x.toLocaleLowerCase("es") === y.toLocaleLowerCase("es");
 }
 
 export function grade(activity: GradedActivity, response: ActivityResponse): Grade {
@@ -60,10 +64,17 @@ export function grade(activity: GradedActivity, response: ActivityResponse): Gra
       const r = response as Extract<ActivityResponse, { kind: "type" }>;
       if (typeof r.text !== "string" || r.text.length > MAX_TEXT) throw new ResponseError("Bad answer");
       const caseSensitive = !!activity.caseSensitive;
-      const correct = activity.answers.some((a) => same(r.text, a, caseSensitive));
+      const keep = !!activity.keepPunctuation;
+      const correct =
+        activity.answers.some((a) => same(r.text, a, caseSensitive, keep)) ||
+        (!!activity.pattern && new RegExp(activity.pattern, caseSensitive ? "u" : "iu").test(tidy(r.text, keep)));
       if (correct) return { correct, expected: activity.answers[0], feedback: null, errorTag: null };
-      const known = activity.wrong?.find((w) => same(r.text, w.answer, caseSensitive));
+      const known = activity.wrong?.find((w) => same(r.text, w.answer, caseSensitive, keep));
       if (known) return { correct, expected: activity.answers[0], feedback: known.feedback, errorTag: known.tag ?? null };
+      if (keep) {
+        const slip = punctuationSlip(r.text, activity.answers[0]);
+        if (slip) return { correct, expected: activity.answers[0], ...slip };
+      }
       return { correct, expected: activity.answers[0], ...commonSlip(r.text, activity.answers[0], caseSensitive) };
     }
     case "order": {
@@ -174,4 +185,18 @@ function commonSlip(given: string, expected: string, caseSensitive: boolean): { 
     return { feedback: "The letters are right, but the accent mark is part of the spelling here: it stays, even on capitals.", errorTag: "tilde" };
   }
   return { feedback: null, errorTag: null };
+}
+
+/** Unit 4 punctuation slips: a missing opening sign, or a full stop after ? or !. */
+function punctuationSlip(given: string, expected: string): { feedback: string; errorTag: string } | null {
+  const g = tidy(given, true);
+  const e = tidy(expected, true);
+  if (/[?!]\.$/.test(g)) return { feedback: "No full stop after *?* or *!*: the sign already ends the sentence.", errorTag: "signo-punto" };
+  if ((e.includes("¿") && !g.includes("¿")) || (e.includes("¡") && !g.includes("¡"))) {
+    return { feedback: "Spanish opens questions with *¿* and exclamations with *¡*, where the question or exclamation starts.", errorTag: "signo-apertura" };
+  }
+  if ((e.includes("?") && !g.includes("?")) || (e.includes("!") && !g.includes("!"))) {
+    return { feedback: "The closing sign is needed too: *¿…?*, *¡…!*.", errorTag: "signo-cierre" };
+  }
+  return null;
 }

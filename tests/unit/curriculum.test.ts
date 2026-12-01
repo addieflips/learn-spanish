@@ -1,21 +1,47 @@
-// Lesson content (Unit 1) and grading: the content is consistent with the
-// curriculum rules, every answer key passes its own grader, and the grader
-// recognises the Unit 1 error patterns.
+// Lesson content and grading: the content is consistent with the curriculum
+// rules, every answer key passes its own grader, and the grader recognises the
+// Unit 1 error patterns.
 import { describe, expect, test } from "vitest";
 import { LESSONS, UNITS } from "~/lib/curriculum";
 import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
 import { grade, isCapitalized } from "~/lib/curriculum/grade";
 import { ALPHABET, letterForName, parseSpelling, spellWithNames } from "~/lib/curriculum/letters";
 import { isGraded, type GradedActivity } from "~/lib/curriculum/types";
+import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 
 const activities = LESSONS.flatMap(({ lesson }) => lesson.activities.map((a) => ({ lesson, a })));
 
-describe("Unit 1 content", () => {
-  test("has the ten lessons of the curriculum, in order", () => {
-    expect(UNITS[0].lessons.map((l) => l.id)).toEqual([
-      "U01.L01", "U01.L02", "U01.L03", "U01.L04", "U01.L05", "U01.L06", "U01.L07", "U01.L08", "U01.L09", "U01.L10",
-    ]);
+/** A curriculum concept (F02…) or a vocabulary card. */
+const knownConcept = (id: string) => CURRICULUM_CONCEPTS_BY_ID.has(id) || vocabularyCatalogue().meaningsById.has(id);
+
+const lessonIds = (unit: string, count: number) => Array.from({ length: count }, (_, i) => `${unit}.L${String(i + 1).padStart(2, "0")}`);
+
+describe("lesson content", () => {
+  test("units are in curriculum order, each with its lessons in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05"]);
+    expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
+    expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
+    // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
+    expect(UNITS[2].lessons.map((l) => l.id)).toEqual(["U03.L06", "U03.L07"]);
+    expect(UNITS[2].note).toMatch(/recorded Mexican voices/);
+    expect(UNITS[3].lessons.map((l) => l.id)).toEqual(lessonIds("U04", 10));
+    expect(UNITS[4].lessons.map((l) => l.id)).toEqual(lessonIds("U05", 9));
+  });
+
+  test("lesson ids, slugs and unit membership agree", () => {
+    for (const { lesson, unit } of LESSONS) {
+      expect(lesson.id.startsWith(`${unit.id}.`), lesson.id).toBe(true);
+      expect(lesson.slug).toBe(lesson.id.toLowerCase().replace(".", "-"));
+    }
+  });
+
+  test("pronunciation guides use the project's respelling (no English v, th, z or j)", () => {
+    for (const { a } of activities) {
+      if (!isGraded(a) || a.cueKind !== "say") continue;
+      expect(a.cue, a.id).toMatch(/^[A-Za-z ·-]+$/);
+      expect(a.cue!.toLowerCase(), a.id).not.toMatch(/v|th|z|j/);
+    }
   });
 
   test("activity ids are unique and belong to their lesson", () => {
@@ -34,9 +60,9 @@ describe("Unit 1 content", () => {
 
   test("every graded activity names a known concept, activity type and direction", () => {
     for (const { a } of activities) {
-      if (a.kind === "explain") for (const c of a.concepts) expect(CURRICULUM_CONCEPTS_BY_ID.has(c)).toBe(true);
+      if (a.kind === "explain") for (const c of a.concepts) expect(knownConcept(c), `${a.id} ${c}`).toBe(true);
       if (!isGraded(a)) continue;
-      expect(CURRICULUM_CONCEPTS_BY_ID.has(a.concept), a.id).toBe(true);
+      expect(knownConcept(a.concept), a.id).toBe(true);
       const type = ACTIVITY_TYPES[a.activityType];
       expect(type, a.id).toBeDefined();
       expect(type.directions, a.id).toContain(a.direction);
@@ -154,5 +180,48 @@ describe("grading", () => {
   test("answers that don't fit the activity are refused", () => {
     expect(() => grade(pena, { kind: "choice", choice: 0 })).toThrow();
     expect(() => grade(spellJavier, { kind: "spell", spelling: "x".repeat(300) })).toThrow();
+  });
+});
+
+describe("grading in Units 2–4", () => {
+  const find = (id: string) => LESSONS.flatMap(({ lesson }) => lesson.activities).find((a) => a.id === id) as GradedActivity;
+
+  test("a pronunciation guide answer: accents and ñ matter, case doesn't", () => {
+    expect(grade(find("U02.L09.a06"), { kind: "type", text: "cana" })).toMatchObject({ correct: false, errorTag: "ñ-omitida" });
+    expect(grade(find("U02.L11.a08"), { kind: "type", text: "toño" }).correct).toBe(true);
+    expect(grade(find("U04.L07.a04"), { kind: "type", text: "limon" })).toMatchObject({ correct: false, errorTag: "tilde-aguda" });
+  });
+
+  test("the strong syllable in capitals, with or without the accent mark on it", () => {
+    const tel = find("U04.L05.a04");
+    expect(grade(tel, { kind: "type", text: "te-LÉ-fo-no" }).correct).toBe(true);
+    expect(grade(tel, { kind: "type", text: "te-LE-fo-no" }).correct).toBe(true);
+    expect(grade(tel, { kind: "type", text: "te lé fo no" }).correct).toBe(false);
+    expect(grade(tel, { kind: "type", text: "TE-le-fo-no" }).correct).toBe(false);
+  });
+
+  test("punctuation lessons keep the final sign and catch a missing ¿ or ¡", () => {
+    const agua = find("U04.L09.a04");
+    expect(grade(agua, { kind: "type", text: "¿Es agua?" }).correct).toBe(true);
+    expect(grade(agua, { kind: "type", text: "Es agua?" })).toMatchObject({ correct: false, errorTag: "signo-apertura" });
+    expect(grade(agua, { kind: "type", text: "¿Es agua?." })).toMatchObject({ correct: false, errorTag: "signo-punto" });
+    expect(grade(agua, { kind: "type", text: "¿es agua?" }).correct).toBe(false);
+    const noches = find("U04.L09.a05");
+    expect(grade(noches, { kind: "type", text: "¡Buenas noches" })).toMatchObject({ correct: false, errorTag: "signo-cierre" });
+  });
+
+  test("an answer with the learner's own name is checked by its pattern", () => {
+    const msg = find("U05.L05.a09");
+    expect(grade(msg, { kind: "type", text: "¡Hola! Me llamo Begoña. ¿Cómo te llamas?" }).correct).toBe(true);
+    expect(grade(msg, { kind: "type", text: "¡Hola! Me llamo Ana, ¿cómo te llamas?" }).correct).toBe(true);
+    expect(grade(msg, { kind: "type", text: "Hola! Me llamo Ana. ¿Cómo te llamas?" })).toMatchObject({ correct: false, errorTag: "signo-apertura" });
+    expect(grade(msg, { kind: "type", text: "¡Hola! Me llamo Ana. ¿Como te llamas?" }).correct).toBe(false);
+  });
+
+  test("before Unit 4, ¿ and accent marks are not required in set phrases", () => {
+    const slower = find("U03.L06.a07");
+    for (const text of ["Más despacio, por favor", "mas despacio por favor", "¿Más despacio, por favor?"]) {
+      expect(grade(slower, { kind: "type", text }).correct, text).toBe(true);
+    }
   });
 });

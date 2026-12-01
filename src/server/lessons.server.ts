@@ -39,6 +39,8 @@ interface PublicGradedBase {
   step: LessonStep;
   prompt: string;
   cue?: string;
+  /** "say": the cue is a pronunciation guide, not Spanish text. */
+  cueKind?: "say";
   scene?: Block;
   /**
    * The listening version is served: play this clip. The prompt is the
@@ -147,6 +149,7 @@ function listeningClip(a: GradedActivity): PublicClip | null {
 export interface ReadingVersion {
   prompt: string;
   cue?: string;
+  cueKind?: "say";
   counts: boolean;
 }
 
@@ -154,6 +157,7 @@ function readingVersion(a: GradedActivity): ReadingVersion {
   return {
     prompt: a.prompt,
     ...(a.cue ? { cue: a.cue } : {}),
+    ...(a.cue && a.cueKind ? { cueKind: a.cueKind } : {}),
     counts: countsType(a.activityType) && !(a.kind === "type" && a.model),
   };
 }
@@ -250,7 +254,7 @@ function listItem(lesson: Lesson, row: LessonProgressRow | undefined): LessonLis
 // Reading
 
 export interface UnitOverview {
-  unit: { slug: string; number: number; course: string; title: string; english: string; purpose: string };
+  unit: { slug: string; number: number; course: string; title: string; english: string; purpose: string; note?: string };
   lessons: LessonListItem[];
   /** The one recommended next lesson (Blueprint §4.4), or null when all are finished. */
   nextSlug: string | null;
@@ -274,6 +278,7 @@ export async function getUnitOverviewData(unitSlug: string): Promise<UnitOvervie
       title: unit.title,
       english: unit.english,
       purpose: unit.purpose,
+      ...(unit.note ? { note: unit.note } : {}),
     },
     lessons,
     nextSlug: recommended(lessons),
