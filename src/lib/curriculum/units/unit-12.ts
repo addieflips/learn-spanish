@@ -10,8 +10,8 @@
 // their tag), and in L12 it rejects copying the model text. Gustar is taught
 // rule first (L06). Times accept both *menos cuarto* and the Mexican
 // *un cuarto para* [V]. Socially loaded words for people (güero, moreno,
-// chaparro, gordito) are for recognition only. Until the Journal and the
-// tutor exist, the first text (L12) counts through what rules can check.
+// chaparro, gordito) are for recognition only. The first text (L12) is
+// kept in the Journal; until the tutor exists it counts through what rules can check.
 import { check, fromGuide, meaning, pick } from "../build";
 import type { Lesson, TypeActivity, Unit } from "../types";
 import { INF, NUMBER, TEXT, W, WORDS, YO, ac, agree, build, form, irregular, marked, own, serEstar, subjectVerb, tuUsted, turn, words, wrapup, write } from "./a1";
@@ -1363,7 +1363,7 @@ const L12: Lesson = {
         "Now your whole text, without Sam's (30–50 words). Open with *¡Hola!*, close with *¡Saludos!*, and join two ideas with *y, pero* or *porque*. Then read it through with the checklist before you send it.",
         "¡Hola! Me llamo Ana y soy de Texas. Tengo cuarenta años. Vivo en Puebla con mi hija y dos perros. Soy enfermera y trabajo en un hospital. Me encanta cocinar, pero no me gusta lavar los platos. El domingo voy a visitar a mi mamá. ¡Saludos!",
         `^${notSam}${words(28)}(?!(\\S+ ){60})(?=¡?(hola|buenos d[ií]as|buenas tardes|qu[eé] tal))(?=.*(^| )(y|pero|porque) )(?=.*(^| )${YO}( |[.,!]|$))(?=.*(saludos|un abrazo|hasta pronto|hasta luego|nos vemos|adi[oó]s|bye)[!.]*$)${TEXT}$`,
-        "What counts here: a greeting and a goodbye, at least one *y / pero / porque*, verbs in the present, and your own details. Keep a copy: in Unit 14 you write a new one and compare.",
+        "What counts here: a greeting and a goodbye, at least one *y / pero / porque*, verbs in the present, and your own details. It's kept in your Journal: in Unit 14 you write a new one and can compare.",
         { wrong: [copied(SAM_TEXT, "That's Sam's text. *Escribe* yours, about you.")], placeholder: "¡Hola! …", long: true },
       ),
       activityType: "JO",
@@ -1553,6 +1553,6 @@ export const UNIT_12: Unit = {
   english: "Your own sentences",
   purpose:
     "Put the pieces together and say things about your own life: describe people, tell the time, tell your day, say what you need, like, prefer and plan, ask and answer without a script, change sentences with control, and write your first short text.",
-  note: "Times and a few questions can be heard as dictation once their recordings are reviewed; until then they're read. Your first text (Lesson 12) is checked for what rules can check: a greeting and goodbye, joining words, verbs in the present and your own details. Saving it in a Journal comes when the Journal opens.",
+  note: "Times and a few questions can be heard as dictation once their recordings are reviewed; until then they're read. Your first text (Lesson 12) is checked for what rules can check: a greeting and goodbye, joining words, verbs in the present and your own details. It's kept in your Journal, where you can read it again or keep working on it.",
   lessons: [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13],
 };

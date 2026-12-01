@@ -6,6 +6,61 @@ sections rather than rewriting someone else's.
 
 ---
 
+## The Journal (December 1, 2026)
+
+Blueprint §10.3 and §14 item 25; Tarjeta 02 §15 and S16; decision R4 (tables).
+The Journal tab is now a real, private writing space, replacing the
+"isn't open yet" page.
+
+### What was built
+
+- **Journal tab (/journal).** One main action: "Write today", with a prompt for
+  the learner's current unit (the unit of their next lesson), "Another idea"
+  (earlier units' prompts only, never later ones) and "Write freely instead".
+  Unfinished drafts, then saved entries by date, with search once there are
+  five or more. Empty state "Your first entry". No word counts, goals, streaks
+  or reminders.
+- **Prompts.** src/lib/curriculum/journal-prompts.ts, one per unit (U01–U15),
+  server-only. Pre-A1 prompts stay at word and phrase level (C05-M1); A1
+  prompts ask for sentences and short texts.
+- **Writing (/journal/nueva, /journal/$entryId).** Draft autosaves two seconds
+  after typing stops and when the tab is hidden or left; resumes on any device
+  with the same sign-in. A copy stays in the browser until the server has it,
+  and is offered back after a failed save. "Save entry" keeps a version each
+  time; earlier versions stay readable. Edit, "go back to the saved version",
+  delete (asks once, inline). Spanish letter keys as in lessons.
+- **From lessons.** Lesson Journal tasks (activity type JO: U12.L12, U14 ×4,
+  U15 ×2) save the learner's text as an entry with the task's prompt, in the
+  same transaction as the answer; a copy of the model text is not saved. The
+  lesson feedback links to it, and the lessons no longer say "keep a copy".
+  The lesson-finished screen offers "Write about it in your journal" with the
+  unit's prompt.
+- **Privacy.** Every query is filtered by the learner's own id; another
+  learner's entry id behaves like one that doesn't exist. Nothing is sent to
+  any outside service. "Download my journal" (.txt). Signing in moves entries
+  to the account; resetting progress leaves the Journal alone (it's writing,
+  not progress). Rate limit: 60 Journal saves a minute per learner.
+- **Database.** Migration 20261201160000_journal: new tables journal_entries
+  and journal_versions. Additive only; no existing table or row changes.
+
+### Tested
+
+- tests/db/journal.test.ts (16): prompts per level, drafts, save and versions,
+  discard, delete, limits, export, privacy between learners, lesson tasks
+  (incl. retried request and copied model), reset, sign-in merge. Full
+  `npm test`: 264 passed.
+- tests/e2e/journal.spec.ts on phone and desktop: empty state, write → leave →
+  resume → save → edit → versions → delete, download, failed save with the
+  text kept and restored, unknown entry, friendly load error, no side scroll.
+
+### Not built yet
+
+- Checking prompted Journal-tab entries by their target items (recording
+  evidence); today only lesson Journal tasks are checked, in the lesson.
+- The "Saved" words list (FQ11), AI feedback (needs R24 consent and the tutor),
+  monthly "how your writing has grown" summaries, account-wide data export and
+  account deletion (item 24).
+
 ## The check to skip Pre-A1 (December 1, 2026)
 
 Decision D3 (Master Blueprint §4.5; Tarjeta 05 U09.L08 skip mode and §6.4):

@@ -1,7 +1,6 @@
 // The three tabs (Explore, Journal, Me) in a real browser, on a phone and on a
 // desktop: where they sit, where they lead, that old addresses still work,
-// that lessons stay full screen, and that the Journal is honest about being
-// not built yet.
+// that lessons stay full screen. The Journal itself is in journal.spec.ts.
 import { expect, test, type Page } from "@playwright/test";
 
 async function hydrated(page: Page) {
@@ -55,10 +54,8 @@ test("the tabs lead to Journal and Me, and Me's sections work", async ({ page })
 
   await mainNav(page).getByRole("link", { name: "Journal" }).click();
   await expect(page).toHaveURL(/\/journal$/);
-  await expect(page.getByRole("heading", { name: "The journal isn't open yet" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Tu diario" })).toBeVisible();
   await expect(mainNav(page).getByRole("link", { name: "Journal" })).toHaveAttribute("aria-current", "page");
-  // Honest empty state: nothing to type into, nothing that pretends to save.
-  await expect(page.locator("main textarea, main input, main form")).toHaveCount(0);
   await expectNoSideScroll(page);
 
   await mainNav(page).getByRole("link", { name: "Me" }).click();

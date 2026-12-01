@@ -390,6 +390,17 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonSe
       {session.next ? (
         <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. Short and often beats long and rare.</p>
       ) : null}
+      <p className="mt-3 text-[0.88rem] text-ink-faint">
+        Want to use it?{" "}
+        <Link
+          to="/journal/nueva"
+          search={{ prompt: `J.U${String(session.unit.number).padStart(2, "0")}` }}
+          className="underline decoration-rule underline-offset-4 hover:text-terracotta"
+        >
+          Write about it in your journal
+        </Link>
+        , with an idea from this unit.
+      </p>
     </div>
   );
 }

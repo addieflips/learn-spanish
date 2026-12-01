@@ -1,0 +1,158 @@
+// Journal prompts (Blueprint §10.3; Tarjeta 02 §15): one per unit, using only
+// what that unit and the ones before it teach. Pre-A1 prompts stay at word
+// and phrase level (C05-M1: productive grammar starts in A1); A1 prompts ask
+// for sentences and short texts. No word counts and no daily requirement:
+// a prompt is an idea, and a free entry is always fine.
+//
+// Server-only like the rest of the curriculum: pages get prompts from the
+// journal server functions.
+
+export interface JournalPrompt {
+  /** Stable id stored with an entry, e.g. J.U06. */
+  id: string;
+  /** Unit id it belongs to, e.g. U06. */
+  unit: string;
+  /** A short Spanish title. */
+  title: string;
+  /** The idea, in English with the Spanish in *italics*. */
+  prompt: string;
+  /** Things to try using (shown as a short list, never required). */
+  tryToUse: string[];
+  /** How the text box starts out (placeholder only). */
+  placeholder: string;
+}
+
+export const JOURNAL_PROMPTS: JournalPrompt[] = [
+  {
+    id: "J.U01",
+    unit: "U01",
+    title: "Nombres",
+    prompt: "Write your name and the names of a few people close to you, each with a capital letter. If you like, spell one the Spanish way: *Ana: a, ene, a*.",
+    tryToUse: ["A capital letter at the start of each name", "*ñ* if a name has one"],
+    placeholder: "Ana, Luis…",
+  },
+  {
+    id: "J.U02",
+    unit: "U02",
+    title: "Palabras que ya puedo leer",
+    prompt: "Write some Spanish words you can read now. Words from Mexico are welcome: *taco, mole, Xochimilco*. Say each one quietly as you write it.",
+    tryToUse: ["A word with *rr*, *ll* or *ñ*", "A Mexican word with *x* or *tl*"],
+    placeholder: "taco, perro…",
+  },
+  {
+    id: "J.U03",
+    unit: "U03",
+    title: "Saludos",
+    prompt: "Write the greeting that fits right now, and the one you'd use later today: *Buenos días… Buenas noches.* Add how you'd ask someone to say it again.",
+    tryToUse: ["*buenos días, buenas tardes, buenas noches*", "*¿Mande?* or *Más despacio, por favor*"],
+    placeholder: "Buenas tardes…",
+  },
+  {
+    id: "J.U04",
+    unit: "U04",
+    title: "Palabras con tilde",
+    prompt: "Write a few words you know with an accent mark (*café, papá, México*) and a few without. Say each one and listen for the strong syllable.",
+    tryToUse: ["*á, é, í, ó, ú*", "A word whose strong syllable is the last one"],
+    placeholder: "café, mesa…",
+  },
+  {
+    id: "J.U05",
+    unit: "U05",
+    title: "Mi lista",
+    prompt: "Write a short shopping list in Spanish for this week at the market: *pan, leche, queso, tomates…*",
+    tryToUse: ["Words you've read in the lessons", "Accent marks where they go"],
+    placeholder: "pan, leche…",
+  },
+  {
+    id: "J.U06",
+    unit: "U06",
+    title: "Lo que hay a mi alrededor",
+    prompt: "Name things around you right now, each with its *el* or *la*: *la mesa, el café, la ventana…* Add a colour or a number if you know it.",
+    tryToUse: ["*el* or *la* with each word", "A colour or a number up to ten"],
+    placeholder: "la mesa…",
+  },
+  {
+    id: "J.U07",
+    unit: "U07",
+    title: "Cosas y acciones",
+    prompt: "Write some words from your day in two short lists: things (*el café, la casa*) and actions (*comer, trabajar*). Join two of them with *y*.",
+    tryToUse: ["Words that name and words of action", "*y* to join two words"],
+    placeholder: "el café y el pan…",
+  },
+  {
+    id: "J.U08",
+    unit: "U08",
+    title: "Una y muchas",
+    prompt: "Look around and write what you see, one and more than one: *una silla, dos sillas; un libro, tres libros*.",
+    tryToUse: ["*un / una*, *el / la*", "Plurals with *-s* or *-es*"],
+    placeholder: "una silla, dos sillas…",
+  },
+  {
+    id: "J.U09",
+    unit: "U09",
+    title: "¿Cómo es?",
+    prompt: "Describe a few things or places you know with a word that describes them: *la casa pequeña, el café caliente, las calles bonitas*.",
+    tryToUse: ["The describing word after the noun", "Endings that match: *-o / -a*, and *-s* for more than one"],
+    placeholder: "la casa pequeña…",
+  },
+  {
+    id: "J.U10",
+    unit: "U10",
+    title: "Yo",
+    prompt: "Write a few sentences about yourself: *Me llamo… Soy de… Vivo en… Trabajo en… Hablo…*",
+    tryToUse: ["Verbs with *yo*: *soy, vivo, trabajo, hablo, como*", "*no* before the verb for something you don't do"],
+    placeholder: "Me llamo…",
+  },
+  {
+    id: "J.U11",
+    unit: "U11",
+    title: "Mi colonia",
+    prompt: "Describe your neighbourhood (*tu colonia*) or your kitchen: what there is and where things are. *En mi colonia hay una farmacia. La tienda está cerca.*",
+    tryToUse: ["*hay* for what there is", "*está* for where something is", "*mi / mis*"],
+    placeholder: "En mi colonia hay…",
+  },
+  {
+    id: "J.U12",
+    unit: "U12",
+    title: "Te presento",
+    prompt: "Introduce yourself to someone new: who you are, where you live, what you do, something you like, and a plan. Open with *¡Hola!* and close with *¡Saludos!*",
+    tryToUse: ["*y, pero, porque* to join ideas", "*me gusta* + something you like", "*voy a* + a verb for a plan"],
+    placeholder: "¡Hola! …",
+  },
+  {
+    id: "J.U13",
+    unit: "U13",
+    title: "Un lugar que me gusta",
+    prompt: "Write to a friend about a place you like to eat or shop: where it is, what there is, and when you go. Ask them a question.",
+    tryToUse: ["*hay* and *está*", "A question with *¿ ?*: *¿Quieres ir?*"],
+    placeholder: "Me gusta…",
+  },
+  {
+    id: "J.U14",
+    unit: "U14",
+    title: "Mi fin de semana",
+    prompt: "What do you usually do at the weekend, and what do you like about it? Put things in order: *primero…, después…, luego…*",
+    tryToUse: ["Verbs with *yo*: *me levanto, como, salgo…*", "*primero, después, luego*", "*me gusta(n)*"],
+    placeholder: "Los sábados…",
+  },
+  {
+    id: "J.U15",
+    unit: "U15",
+    title: "Un plan",
+    prompt: "Write to a friend about a plan for this weekend: where you're going to go, what you're going to eat, and whether they want to come.",
+    tryToUse: ["*voy a / vamos a* + a verb", "*¿Quieres…?* with *tú*", "A greeting and a goodbye for a friend"],
+    placeholder: "¡Hola! Este sábado…",
+  },
+];
+
+export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
+
+/**
+ * The prompts a learner can be offered: their current unit's first, then the
+ * earlier ones, newest first. Never prompts from later units (Blueprint §4.3).
+ */
+export function promptsUpTo(unitId: string | null): JournalPrompt[] {
+  const index = unitId ? JOURNAL_PROMPTS.findIndex((p) => p.unit === unitId) : -1;
+  const last = index < 0 ? (unitId ? JOURNAL_PROMPTS.length - 1 : 0) : index;
+  return JOURNAL_PROMPTS.slice(0, last + 1).reverse();
+}

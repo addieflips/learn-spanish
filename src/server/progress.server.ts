@@ -19,6 +19,7 @@ import {
 } from "./catalog.server";
 import { db as getDatabase } from "./db.server";
 import { clearEvidence, mergeEvidence } from "./evidence.server";
+import { mergeJournal } from "./journal-store.server";
 import { clearLessonProgress, mergeLessonProgress } from "./lesson-progress.server";
 import { LIMITS, clientIp, hit } from "./rate-limit.server";
 import {
@@ -491,7 +492,8 @@ export async function resetProgressData(): Promise<{ ok: true }> {
     const client = await getDatabase().pool.connect();
     try {
       // Clear the learning history but keep the learner row, so a signed-in
-      // account stays linked to it. One transaction: all or nothing.
+      // account stays linked to it. One transaction: all or nothing. Journal
+      // entries are the learner's writing, not progress, so they stay.
       await client.query("BEGIN");
       await client.query(`DELETE FROM card_progress WHERE learner_id = $1`, [learnerId]);
       await client.query(`DELETE FROM review_events WHERE learner_id = $1`, [learnerId]);
@@ -570,6 +572,8 @@ async function mergeLearner(sourceId: string, targetId: string) {
     await mergeEvidence(client, sourceId, targetId);
     // Lesson positions: the most recent save wins (R3); finishing is never lost.
     await mergeLessonProgress(client, sourceId, targetId);
+    // Journal entries are the learner's own writing: every one moves, nothing is combined.
+    await mergeJournal(client, sourceId, targetId);
     // Anything left (the merged duplicates) goes with the old learner.
     await client.query(`DELETE FROM learners WHERE id = $1`, [sourceId]);
     await client.query("COMMIT");

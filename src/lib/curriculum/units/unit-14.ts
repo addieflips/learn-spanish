@@ -588,7 +588,7 @@ const L05: Lesson = {
       "Journal, «Mi día» (30–50 words): your normal day, with at least four verbs with *yo* and two time expressions (*a las…, en la tarde, los domingos…*).",
       "Normalmente me levanto a las seis y media. Desayuno café y fruta. Trabajo en una oficina de ocho a cuatro. En la tarde camino en el parque con mi perro y en la noche cocino. Los sábados voy al tianguis con mi hermana.",
       `^${notCopy(MY_DAY)}${words(28)}(?!(\\S+ ){60})(?=(.*?${sp(YO_ANY)}){4})(?=(.*?${TIME_EXPR}){2})${TEXT}$`,
-      "What counts: four *yo* verbs and two time expressions. The Journal will keep it once it opens; for now, keep a copy.",
+      "What counts: four *yo* verbs and two time expressions. It's kept in your Journal.",
       { wrong: [copied(MY_DAY, "That's the example. *Escribe* your own day.")] },
     ),
     wrapup("U14.L05.a14", ["Question word + *tú* form: *¿A qué hora comes?*; answer with *yo*: *Como a las dos.*", "*normalmente, siempre, a veces; en la mañana / tarde / noche*."], ["Next: ordering politely."]),
@@ -1252,7 +1252,7 @@ const L13: Lesson = {
       "Your profile (50–80 words): who you are, what you usually do, what you like and what you want to do. Use *y*, *pero* or *porque*, and *también* or *primero / después / luego*.",
       "Hola, me llamo Ana y soy de Texas, pero vivo en Puebla. Soy enfermera y trabajo en un hospital. En la mañana primero camino con mi perro y después desayuno. Me gusta mucho cocinar y también me gustan los mercados. Los domingos voy al tianguis con mi hija. Quiero aprender a bailar porque me encanta la música. ¿Platicamos?",
       ABOUT_ME(DIEGO_TEXT),
-      "What counts: 50–80 words; *y*, *pero / porque* and *también / primero / después / luego*; four verbs with *yo*; *me gusta(n)* right; *voy a / quiero* + infinitive. Keep a copy: it goes in the Journal once it opens.",
+      "What counts: 50–80 words; *y*, *pero / porque* and *también / primero / después / luego*; four verbs with *yo*; *me gusta(n)* right; *voy a / quiero* + infinitive. It's kept in your Journal.",
       {
         wrong: [
           copied(DIEGO_TEXT, "That's Diego's profile. *Escribe* yours."),
@@ -1374,6 +1374,6 @@ export const UNIT_14: Unit = {
   english: "Speaking and writing in everyday situations",
   purpose:
     "From understanding to producing, in the situations of Unit 13: introduce yourself and your people, describe a person and a home, ask and answer about your day, order, buy, ask the way, invite and say no kindly, talk about the weather and what hurts, and write a short text about yourself.",
-  note: "Your own sentences are checked for what rules can check (register, agreement, hay/está, polite chunks, connectors); other details are yours. Speaking is practice until the voice check is ready. Your texts aren't saved yet: the Journal comes later, so keep a copy.",
+  note: "Your own sentences are checked for what rules can check (register, agreement, hay/está, polite chunks, connectors); other details are yours. Speaking is practice until the voice check is ready. Your Journal texts are kept in your Journal.",
   lessons: [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14],
 };

@@ -824,7 +824,7 @@ const L10: Lesson = {
       "Answer Beto (60–80 words): say hi, accept or turn down the invitation with a reason, tell him what you usually do on weekends, what you like, and propose a plan. Say goodbye.",
       BETO_REPLY,
       FRIEND_MESSAGE,
-      "What counts: 60–80 words; a greeting and a goodbye for a friend; two *yo* verbs; *me gusta(n)*; *voy a / vamos a* + infinitive; *y*, *pero / porque* and *también / después / entonces*; *tú* with Beto. Keep a copy: the Journal comes later.",
+      "What counts: 60–80 words; a greeting and a goodbye for a friend; two *yo* verbs; *me gusta(n)*; *voy a / vamos a* + infinitive; *y*, *pero / porque* and *también / después / entonces*; *tú* with Beto. It's kept in your Journal.",
       {
         wrong: [
           { answer: "Hola Beto. No puedo ir. Nos vemos.", feedback: "Too short: 60–80 words, with a reason, your weekend, what you like and a plan.", tag: "texto-corto" },
@@ -1030,6 +1030,6 @@ export const UNIT_15: Unit = {
   english: "Everyday Mexican Spanish in context",
   purpose:
     "Make the system visible: greet and say goodbye like people in Mexico do, use the polite pairs, call people respectfully, choose tú, usted or ustedes, tell neutral from colloquial, understand ahorita, and see that Spanish varies without one variety being «the correct one». Then close A1 with a Saturday in the city, a day of four stations and the A1 level check.",
-  note: "Colloquial words and expressions are here to understand; using them is optional, with friends. Spain's forms are accepted with a note. Listening parts are transcripts until reviewed audio is ready, and speaking is practice. Your texts aren't saved yet: keep a copy.",
+  note: "Colloquial words and expressions are here to understand; using them is optional, with friends. Spain's forms are accepted with a note. Listening parts are transcripts until reviewed audio is ready, and speaking is practice. Your Journal texts are kept in your Journal.",
   lessons: [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12],
 };
