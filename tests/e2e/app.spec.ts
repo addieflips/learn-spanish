@@ -58,9 +58,9 @@ test("answers save and show up on the progress page", async ({ page }) => {
 
   await page.goto("/yo/progreso");
   await expect(page.getByRole("heading", { name: /3 words in practice/ })).toBeVisible();
-  await expect(page.getByText("3 answers in all", { exact: true })).toBeVisible();
+  await expect(page.getByText("3 answers this week", { exact: true })).toBeVisible();
   await expect(page.getByText("Today counts")).toBeVisible();
-  await expect(page.getByText("2 of 3 right")).toBeVisible();
+  await expect(page.getByText("2 of 3 deck answers right")).toBeVisible();
   // The missed card is listed among the words that keep escaping.
   await expect(page.getByRole("heading", { name: "Words that keep escaping" })).toBeVisible();
   await expectNoSideScroll(page);
@@ -107,7 +107,7 @@ test("multiple choice is explained as practice and still saves", async ({ page }
   await page.getByRole("button", { name: /Next card/ }).click();
   await expect(page.getByText("Card 2 of 12")).toBeVisible();
   await page.goto("/yo/progreso");
-  await expect(page.getByText("1 answer in all", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 answer this week", { exact: true })).toBeVisible();
 });
 
 test("a failed save shows a plain message, keeps the card, and hides technical details", async ({ page }) => {

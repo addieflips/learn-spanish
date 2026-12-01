@@ -183,3 +183,29 @@ test("Unit 3 says which lessons wait for recorded audio", async ({ page }) => {
   await expect(page.getByText("0 of 2 finished")).toBeVisible();
   await expectNoSideScroll(page);
 });
+
+test("lesson work shows on Progreso as a study day, unit by unit", async ({ page }) => {
+  await page.goto("/yo/progreso");
+  await expect(page.getByRole("heading", { name: /Nothing recorded/ })).toBeVisible();
+
+  await page.goto("/leccion/u01-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Hola. Me llamo Lupe." })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /How many letters/ })).toBeVisible();
+  await page.getByText("27", { exact: true }).click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+
+  await page.goto("/yo/progreso");
+  await expect(page.getByRole("heading", { name: /0 lessons finished/ })).toBeVisible();
+  await expect(page.getByText("Today counts")).toBeVisible();
+  await expect(page.getByText("1 answer this week", { exact: true })).toBeVisible();
+  const lessons = page.getByRole("region", { name: "Lessons" });
+  await expect(lessons.getByText("Alfabeto y escritura en español")).toBeVisible();
+  await expect(lessons.getByText("under way")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Browse the word decks/ })).toBeVisible();
+  // No deck figures that would read as a 0% score.
+  await expect(page.getByText("Acierto")).toHaveCount(0);
+  await expectNoSideScroll(page);
+});
