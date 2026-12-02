@@ -311,6 +311,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*¿Supiste que…? Fíjate que…*", "*según…, dicen que…*", "*pasó, fue, había, estaba…*"],
     placeholder: "¿Supiste que…?",
   },
+  {
+    id: "J.U37",
+    unit: "U37",
+    title: "Dentro de diez años",
+    prompt: "Your sure plans for next year, then how you imagine your life in ten years, and a promise to yourself.",
+    tryToUse: ["*voy a…, vamos a…*", "*viviré, tendré, haré, seré…*", "*a lo mejor…, seguramente…*"],
+    placeholder: "El próximo año voy a…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

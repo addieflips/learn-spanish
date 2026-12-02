@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 37, Lo que vendrá (December 2, 2026)
+
+`src/lib/curriculum/units/unit-37.ts`, 7 lessons (U37.L01–L07), from Unidad 37 of the B1 curriculum. First unit of course B1.2.
+
+- **L01–L02 (G55):** the regular future (accent marks count; *hablará* is not *hablara*) and the twelve frequent irregular stems. Regularised forms (*teneré, saliré*) get their own feedback (`futuro-regularizado`). *Habrán* with plural things is accepted with a note (`haber-plural`); *habrá* is the model.
+- **L03:** *ir a* or the future, as Mexico uses them: *ir a* for plans in a chat, the future for forecasts, promises and news. The other choice is accepted with a note (`ir-a-futuro`), never marked wrong; the present for a sure, near plan is accepted too.
+- **L04:** the future of probability about now (*¿Dónde estará? Estará en el tráfico*), alongside *a lo mejor, seguramente, tal vez*. Reading it as a future gets `probabilidad-literal`.
+- **L05 (CO):** a weather forecast and a humorous horoscope from a made-up magazine, both as transcripts until audio is reviewed.
+- **L06 (ES):** «Dentro de diez años», 120+ words with *ir a* twice, three futures (one irregular) and a guess, saved to the Journal; three turns with Hana.
+- **L07:** the unit check (spaced one day), with forms, a festival announcement, guesses and a message.
+- **New concept:** G55. Journal prompt J.U37.
+- **Tests:** grading tests for Unit 37, and an end-to-end test of the first lesson on phone and desktop.
+
 ## B1 lessons: Unit 36, Noticias de la colonia, and the B1.1 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-36.ts`, 4 lessons (U36.L01–L04), from Unidad 36 of the B1 curriculum. This finishes course B1.1 (Units 32–36).

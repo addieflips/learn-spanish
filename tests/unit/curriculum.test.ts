@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -58,6 +58,7 @@ describe("lesson content", () => {
     expect(UNITS[33].lessons.map((l) => l.id)).toEqual(lessonIds("U34", 6));
     expect(UNITS[34].lessons.map((l) => l.id)).toEqual(lessonIds("U35", 6));
     expect(UNITS[35].lessons.map((l) => l.id)).toEqual(lessonIds("U36", 4));
+    expect(UNITS[36].lessons.map((l) => l.id)).toEqual(lessonIds("U37", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1707,5 +1708,58 @@ describe("grading in Unit 36", () => {
       "Era viernes en la mañana y hacía un sol precioso. Hana y Lucía estaban en la central de autobuses con sus maletas y estaban muy emocionadas. Primero todo salió bien: subieron al camión y platicaron mucho. Mientras viajaban, Hana buscó su cartera en la bolsa, pero no la encontró. ¡Se le olvidó en el café de la central!\n—¿Qué voy a hacer sin dinero? —preguntó Hana.\n—Tranquila, yo te invito todo —le contestó Lucía.\nCuando llegaron a Veracruz, llovía muchísimo y el hotel estaba cerrado. De repente una señora muy amable salió de su casa y les ofreció un cuarto. Al final cenaron juntas, probaron un pescado delicioso y se rieron toda la noche. Al día siguiente Hana encontró su cartera: ¡la tenía Lucía en su maleta!";
     expect(g("U36.L04.a14", story).correct).toBe(true);
     expect(g("U36.L04.a14", story.replace("¡Se le olvidó en el café de la central!", "")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 37", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("regular future forms: the accent mark counts", () => {
+    expect(g("U37.L01.a05", "comerás").correct).toBe(true);
+    expect(g("U37.L01.a05", "comeras")).toMatchObject({ correct: false, errorTag: "futuro-tilde" });
+    expect(g("U37.L01.a06", "vivirémos")).toMatchObject({ correct: false, errorTag: "futuro-tilde" });
+    expect(g("U37.L01.a08", "llamé")).toMatchObject({ correct: false, errorTag: "futuro-sin-infinitivo" });
+    expect(g("U37.L01.a09", "El año que viene cerrarán el mercado viejo, abrirán una biblioteca, lloverá poco y llegarán más turistas.").correct).toBe(true);
+    expect(g("U37.L01.a09", "El año que viene van a cerrar el mercado y va a llover poco.").correct).toBe(false);
+  });
+
+  test("irregular stems, and habrá with plural things", () => {
+    expect(g("U37.L02.a04", "teneremos")).toMatchObject({ correct: false, errorTag: "futuro-regularizado" });
+    expect(g("U37.L02.a05", "podré").correct).toBe(true);
+    expect(g("U37.L02.a07", "habrá").correct).toBe(true);
+    expect(g("U37.L02.a07", "habrán")).toMatchObject({ correct: true, errorTag: "haber-plural" });
+    expect(g("U37.L02.a11", "Para mi fiesta haré pozole, vendrán mis amigos de la oficina, pondré luces en el patio y habrá karaoke.").correct).toBe(true);
+    expect(g("U37.L02.a11", "Para mi fiesta haceré pozole, vendrán mis amigos, pondré luces y habrá karaoke.").correct).toBe(false);
+  });
+
+  test("ir a for plans, the future for news and promises; neither is wrong", () => {
+    expect(g("U37.L03.a05", "vas a hacer").correct).toBe(true);
+    expect(g("U37.L03.a05", "harás")).toMatchObject({ correct: true, errorTag: "ir-a-futuro" });
+    expect(g("U37.L03.a06", "Veo")).toMatchObject({ correct: true, errorTag: "presente-plan" });
+    expect(g("U37.L03.a07", "va a abrir")).toMatchObject({ correct: true, errorTag: "ir-a-futuro" });
+    expect(g("U37.L03.a09", "El sábado voy a jugar futbol y en la noche vamos a ver una película en casa de Toño.").correct).toBe(true);
+    expect(g("U37.L03.a10", "Vecinos: el martes no habrá gas en la mañana. Los técnicos cambiarán el tanque del edificio.").correct).toBe(true);
+  });
+
+  test("the future of probability is about now", () => {
+    expect(g("U37.L04.a06", "Tenerá")).toMatchObject({ correct: false, errorTag: "futuro-regularizado" });
+    expect(g("U37.L04.a09", "A lo mejor se fundió un fusible.").correct).toBe(true);
+    expect(g("U37.L04.a09", "No sé.").correct).toBe(false);
+    expect(g("U37.L04.a10", "Estará en el metro sin señal. Tal vez se quedó dormido. Seguramente olvidó la cena.").correct).toBe(true);
+    expect(g("U37.L04.a10", "A lo mejor está en el metro. Tal vez se durmió. Seguramente olvidó la cena.").correct).toBe(false);
+    expect(g("U37.L07.a14", "va a estar")).toMatchObject({ correct: false, errorTag: "probabilidad-literal" });
+  });
+
+  test("reading predictions, and writing ten years ahead", () => {
+    expect(g("U37.L05.a02", "Thursday").correct).toBe(true);
+    expect(g("U37.L05.a03", "24 grados").correct).toBe(true);
+    expect(g("U37.L05.a07", "No, it's a joke").correct).toBe(true);
+    expect(g("U37.L07.a10", "It's free but you have to sign up online").correct).toBe(true);
+    const text =
+      "El próximo año voy a cambiar de trabajo porque quiero aprender cosas nuevas. También voy a tomar clases de cocina los sábados con mi hermano.\n\nEn diez años viviré en una casa pequeña en Oaxaca, con un jardín lleno de plantas y un árbol de limones. Trabajaré como maestra de inglés en una escuela pública y en las tardes daré clases particulares. Mis hijos irán a la escuela en bicicleta y los fines de semana visitaremos a mis papás en Puebla. A lo mejor tendré un gato o dos, porque me encantan los animales. Seguramente seré más tranquila y cocinaré mejor que ahora. Me prometo una cosa: nunca dejaré de aprender, y cada verano conoceré un pueblo nuevo del país.";
+    expect(g("U37.L06.a03", text).correct).toBe(true);
+    expect(g("U37.L06.a03", text.replace("A lo mejor tendré", "Tendré").replace("Seguramente seré", "Seré")).correct).toBe(false);
+    expect(g("U37.L07.a15", "¡Hola, Lucía! Este fin voy a ir a Puebla con mi familia. Vamos a visitar a mi abuela y vamos a comer mole en el mercado. El domingo regreso temprano. Te prometo que te llevaré unos camotes y te llamaré en la noche.").correct).toBe(true);
   });
 });
