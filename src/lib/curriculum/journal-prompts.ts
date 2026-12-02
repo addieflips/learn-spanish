@@ -343,6 +343,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*un lugar que…, donde…, lo que más me gusta…*", "*queda a…, llevo… años yendo*", "*te recomiendo…, yo que tú…*"],
     placeholder: "Te recomiendo…",
   },
+  {
+    id: "J.U41",
+    unit: "U41",
+    title: "El trabajo de mis sueños",
+    prompt: "Your dream job: where it would be, what you would do, who you would work with, and why it would make you happy.",
+    tryToUse: ["*sería, trabajaría, me encargaría de…*", "*un lugar donde…, lo que más me gustaría…*", "*porque…, además…*"],
+    placeholder: "El trabajo de mis sueños sería…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

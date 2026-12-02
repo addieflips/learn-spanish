@@ -935,6 +935,19 @@ test("Unit 40: the que never disappears", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 41: the B1.2 course check opens with its comprehension part", async ({ page }) => {
+  await page.goto("/unidad/u41");
+  await expect(page.getByRole("heading", { name: "Trabajo y estudios" })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u41-l05");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lo que puedes hacer al terminar B1.2", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByText(/semana laboral de cuatro días/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

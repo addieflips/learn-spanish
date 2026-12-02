@@ -456,7 +456,7 @@ const L05: Lesson = {
 // U40.L06
 
 const FAVOURITE =
-  "Te recomiendo «La Tacita», un café que queda en la esquina de Madero y Tacuba, en el centro. Es un lugar pequeño donde siempre huele a pan recién hecho. Lo que más me gusta es el café de olla, que preparan con canela y piloncillo, como el de mi abuela. La dueña, con quien platico a veces, conoce a todos sus clientes por su nombre. Es perfecto para leer o trabajar un rato, porque hay mucha luz y casi no hay ruido en las mañanas. También es barato, así que puedes ir seguido. Eso sí, yo que tú, llegaría antes de las once, ya que después se llena de turistas.";
+  "Te recomiendo «La Tacita», un café que queda en la esquina de Madero y Tacuba, en el centro. Es un lugar pequeño donde siempre huele a pan recién hecho. Lo que más me gusta es el café de olla, que preparan con canela y piloncillo, como el de mi abuela. La dueña, con quien platico a veces, conoce a todos sus clientes por su nombre. Es perfecto para leer o trabajar un rato, porque hay mucha luz y casi no hay ruido en las mañanas. También es barato, así que puedes ir seguido, y los fines de semana tocan música en vivo en el patio de atrás. Eso sí, yo que tú, llegaría antes de las once, ya que después se llena de turistas.";
 const HANA = (es: string): Block => ({ kind: "dialogue", lines: [{ who: "Platícame · Hana", es }] });
 const ASK_HANA = "¿Qué tipo de comida te gusta? ¿Y cuántas personas van a ir?";
 const RECOMMEND_HANA = "Te recomiendo un restaurante que queda a una cuadra del metro Coyoacán. Tienen un menú vegetariano que está riquísimo.";

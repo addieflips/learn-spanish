@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -62,6 +62,7 @@ describe("lesson content", () => {
     expect(UNITS[37].lessons.map((l) => l.id)).toEqual(lessonIds("U38", 6));
     expect(UNITS[38].lessons.map((l) => l.id)).toEqual(lessonIds("U39", 7));
     expect(UNITS[39].lessons.map((l) => l.id)).toEqual(lessonIds("U40", 7));
+    expect(UNITS[40].lessons.map((l) => l.id)).toEqual(lessonIds("U41", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1958,5 +1959,63 @@ describe("grading in Unit 40", () => {
     expect(g("U40.L07.a05", "Five years, and the wifi only works at reception").correct).toBe(true);
     expect(g("U40.L07.a08", "que")).toMatchObject({ correct: false, errorTag: "relativo-lugar" });
     expect(g("U40.L07.a14", "¡Qué bueno que ya estás aquí! Te recomiendo una taquería que queda en la esquina de tu calle, donde hacen unos tacos de suadero buenísimos. Vale la pena porque son baratos y la salsa es casera. Yo que tú, iría el viernes en la noche, que es cuando hay más ambiente.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 41", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("work words, Mexican usage and register", () => {
+    expect(g("U41.L01.a02", "Night shift, and a year-end bonus").correct).toBe(true);
+    expect(g("U41.L01.a04", "Social service at a school, and she wants to graduate").correct).toBe(true);
+    expect(g("U41.L01.a05", "por")).toMatchObject({ correct: false, errorTag: "trabajar-por" });
+    expect(g("U41.L01.a06", "Soy una contadora")).toMatchObject({ correct: true, errorTag: "articulo-profesion" });
+    expect(g("U41.L01.a08", "Soy maestro de inglés en una secundaria. Trabajo en el turno matutino, de siete a una. Estudié la licenciatura en Letras y ahora estoy estudiando una maestría.").correct).toBe(true);
+    expect(g("U41.L01.a08", "Me gusta mucho el café y los perros. Vivo en una casa grande con mi familia y mis tres gatos.").correct).toBe(false);
+  });
+
+  test("false friends", () => {
+    expect(g("U41.L02.a03", "Actualmente no me gusta mi trabajo")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+    expect(g("U41.L02.a03", "La verdad, no me gusta mi trabajo").correct).toBe(true);
+    expect(g("U41.L02.a04", "Realicé que necesitaba un cambio")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+    expect(g("U41.L02.a05", "Voy a la librería")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+    expect(g("U41.L02.a09", "Apliqué a un trabajo en un banco")).toMatchObject({ correct: true, errorTag: "aplicar-a" });
+    expect(g("U41.L02.a11", "Actualmente trabajo desde casa. En realidad, extraño la oficina. El mes pasado me di cuenta de que necesito ver gente.").correct).toBe(true);
+    expect(g("U41.L02.a11", "Actualmente trabajo desde casa. En realidad, extraño la oficina. Realicé que necesito ver gente.").correct).toBe(false);
+  });
+
+  test("the offer and the CV", () => {
+    expect(g("U41.L03.a03", "One year of experience and cash handling").correct).toBe(true);
+    expect(g("U41.L03.a03", "Tips and training").correct).toBe(false);
+    expect(g("U41.L03.a06", "Handling the cash register").correct).toBe(true);
+    expect(g("U41.L03.a07", "Yes, she has experience and a barista course").correct).toBe(true);
+  });
+
+  test("the interview with usted", () => {
+    expect(g("U41.L04.a03", "Mucho gusto. He trabajado cuatro años como mesera y me encanta atender a la gente.").correct).toBe(true);
+    expect(g("U41.L04.a03", "Mucho gusto. He trabajado cuatro años como mesera, ¿y tú?").correct).toBe(false);
+    expect(g("U41.L04.a05", "Todavía no, pero en mi trabajo anterior contaba el dinero de las propinas.").correct).toBe(true);
+    expect(g("U41.L04.a05", "Sí, claro.").correct).toBe(false);
+    expect(g("U41.L04.a06", "Me gustaría ser gerente. Tendré mi título y hablaré inglés.").correct).toBe(true);
+    expect(g("U41.L04.a07", "Me gustaría saber cuál es el horario de los sábados.").correct).toBe(false);
+    expect(g("U41.L04.a07", "Me gustaría saber, ¿cuál es el horario de los sábados?").correct).toBe(true);
+    expect(g("U41.L04.a07", "¿Tú sabes cuánto pagan?").correct).toBe(false);
+  });
+
+  test("the B1.2 course check", () => {
+    expect(g("U41.L05.a03", "He would lose customers and have to hire someone").correct).toBe(true);
+    expect(g("U41.L05.a04", "No, he says it could work for an office").correct).toBe(true);
+    expect(g("U41.L05.a08", "1800 pesos with the ingredients").correct).toBe(true);
+    expect(g("U41.L05.a10", "haceré")).toMatchObject({ correct: false, errorTag: "futuro-regularizado" });
+    expect(g("U41.L05.a12", "tendrás")).toMatchObject({ correct: false, errorTag: "si-futuro" });
+    const advice =
+      "¡Felicidades por la maestría, Toño! Entiendo que es difícil decidir. Para mí, estudiar es una inversión, pero el dinero también importa. Yo que tú, hablaría con tus papás para ver si te pueden ayudar un tiempo. Si la maestría tiene buenas becas, deberías aceptarla, porque después vas a encontrar mejores trabajos. Otra opción: ¿y si le preguntas a la empresa si puedes empezar después de la maestría? Lo importante es que no te quedes con la duda toda la vida. ¡Ánimo, amigo!";
+    expect(g("U41.L05.a14", advice).correct).toBe(true);
+    expect(g("U41.L05.a14", advice.replace("Si la maestría tiene buenas becas, deberías", "Deberías")).correct).toBe(false);
+    const opinion =
+      "Creo que la semana laboral de cuatro días podría funcionar en México, aunque no en todos los trabajos. Primero, porque mucha gente pasa dos o tres horas al día en el transporte y llega cansadísima a la oficina. Con un día más para descansar, la gente trabajaría con más energía y cometería menos errores. Además, tendríamos más tiempo para la familia, el ejercicio o para estudiar algo nuevo. Es cierto que las tiendas pequeñas y los hospitales necesitan abrir todos los días; sin embargo, podrían organizar los turnos para que cada persona descanse tres días diferentes. Lo que me preocupa es que algunas empresas quieran pagar menos. En conclusión, me parece una buena idea si se respeta el sueldo y se prueba primero en algunas empresas.";
+    expect(g("U41.L05.a15", opinion).correct).toBe(true);
+    expect(g("U41.L05.a15", opinion.replace("Es cierto que las tiendas", "Las tiendas").replace("; sin embargo, podrían", ". Podrían").replace(", aunque no en todos", " en todos").replace("me parece una buena idea si se respeta", "me parece una buena idea con")).correct).toBe(false);
   });
 });
