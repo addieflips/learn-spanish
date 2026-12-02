@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 50, Aunque (December 2, 2026)
+
+`src/lib/curriculum/units/unit-50.ts`, 4 lessons (U50.L01–L04), from Unidad 50 of the B2 curriculum.
+
+- **L01 Aunque llueve / aunque llueva (GR):** concession (G72, new concept): indicative for a fact you tell, subjunctive for what is possible or beside the point; the future after *aunque* is tagged (`aunque-futuro`, `aunque-indicativo-posible`, `aunque-subjuntivo-hecho`). Where both moods work, the other is accepted with a note (`aunque-modo`).
+- **L02 A pesar de, si bien (PE):** concessive markers by register (G85, new concept, in part); *a pesar de* + noun or infinitive, *a pesar de que* + verb (`a-pesar-de-sin-que`, `aunque-sustantivo`); *aun así* without an accent mark (`aun-asi-tilde`).
+- **L03 Sí, pero… (ES):** Toño wants to buy a car: three written turns that recognise, concede and keep a position (P12). *El camión* and *la ciclovía* as Mexican usage [V].
+- **L04 Comprobación:** both moods in new contexts, *a pesar de(l)*, a dictation, and a reply in a neighbourhood forum about shop hours.
+
+Journal prompt J.U50. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 49, Cuando llegues (December 2, 2026)
 
 `src/lib/curriculum/units/unit-49.ts`, 5 lessons (U49.L01–L05), from Unidad 49 of the B2 curriculum.
