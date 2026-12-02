@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -70,6 +70,7 @@ describe("lesson content", () => {
     expect(UNITS[45].lessons.map((l) => l.id)).toEqual(lessonIds("U46", 5));
     expect(UNITS[46].lessons.map((l) => l.id)).toEqual(lessonIds("U47", 4));
     expect(UNITS[47].lessons.map((l) => l.id)).toEqual(lessonIds("U48", 4));
+    expect(UNITS[48].lessons.map((l) => l.id)).toEqual(lessonIds("U49", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2427,5 +2428,53 @@ describe("grading in Unit 48", () => {
     expect(g("U48.L04.a07", "Te presto mi chamarra para que no tengas frío").correct).toBe(true);
     expect(g("U48.L04.a10", "Cambiaron el horario para que salgamos antes y para que la oficina ahorre luz.").correct).toBe(true);
     expect(g("U48.L04.a10", "Cambiaron el horario porque sí.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 49", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("what hasn't happened yet takes the subjunctive, never the future", () => {
+    expect(g("U49.L01.a03", "llegarás")).toMatchObject({ correct: false, errorTag: "cuando-futuro" });
+    expect(g("U49.L01.a03", "llegas")).toMatchObject({ correct: false, errorTag: "cuando-presente-futuro" });
+    expect(g("U49.L01.a05", "deja")).toMatchObject({ correct: false, errorTag: "hasta-que-indicativo" });
+    expect(g("U49.L01.a09", "Cuando termine, te voy a llamar").correct).toBe(true);
+    expect(g("U49.L01.a10", "Cuando salga de la oficina el viernes, voy a ver a mi hermana. En cuanto cobre, compro unos tenis. No voy a dormir hasta que termine la tarea.").correct).toBe(true);
+    expect(g("U49.L01.a10", "Cuando saldré de la oficina, voy a ver a mi hermana. En cuanto cobre, compro unos tenis. No duermo hasta que termine la tarea.").correct).toBe(false);
+    expect(g("U49.L01.a10", "Cuando salgo de la oficina, veo a mi hermana. En cuanto cobre, compro tenis. No duermo hasta que termine.").correct).toBe(false);
+  });
+
+  test("habit, past or still to come", () => {
+    expect(g("U49.L02.a05", "llueva")).toMatchObject({ correct: false, errorTag: "cuando-subjuntivo-habito" });
+    expect(g("U49.L02.a08", "estás")).toMatchObject({ correct: false, errorTag: "cuando-presente-futuro" });
+    expect(g("U49.L02.a09", "era").correct).toBe(true);
+    expect(g("U49.L02.a12", "Cuando llego a casa, siempre preparo la cena. Pero cuando empiecen las vacaciones, voy a viajar a la playa y cuando regrese voy a pintar mi cuarto.").correct).toBe(true);
+    expect(g("U49.L02.a12", "Cuando empiecen las vacaciones, voy a viajar y cuando regrese voy a pintar.").correct).toBe(false);
+  });
+
+  test("antes de que and sin que", () => {
+    expect(g("U49.L03.a02", "hay")).toMatchObject({ correct: false, errorTag: "antes-de-que-indicativo" });
+    expect(g("U49.L03.a06", "antes de que comas")).toMatchObject({ correct: false, errorTag: "antes-de-que-mismo-sujeto" });
+    expect(g("U49.L03.a07", "antes de que llegue").correct).toBe(true);
+    expect(g("U49.L03.a10", "Llámame antes de irte").correct).toBe(true);
+    expect(g("U49.L03.a11", "Dale de comer al gato antes de que se enoje. Cierra las ventanas antes de que llueva. Apaga la luz antes de salir.").correct).toBe(true);
+    expect(g("U49.L03.a11", "Dale de comer al gato antes de que se enoja. Cierra las ventanas antes de que llueva. Apaga la luz antes de salir.").correct).toBe(false);
+  });
+
+  test("plans Hana's move", () => {
+    expect(g("U49.L04.a02", "Empacamos el jueves y en cuanto lleguen las cajas seguimos con la sala.").correct).toBe(true);
+    expect(g("U49.L04.a02", "Empacamos el jueves en la noche.").correct).toBe(false);
+    expect(g("U49.L04.a03", "Dejamos las cosas el sábado en casa de Toño y cuando tengas las llaves el domingo, las llevamos.").correct).toBe(true);
+    expect(g("U49.L04.a05", "El viernes, cuando termines de trabajar, empacamos. El sábado, en cuanto llegue el flete, cargamos. El domingo, cuando Hana tenga las llaves, movemos todo.").correct).toBe(true);
+    expect(g("U49.L04.a05", "El viernes empacamos. El sábado cargamos. El domingo movemos todo.").correct).toBe(false);
+  });
+
+  test("checks the Unit 49 check", () => {
+    expect(g("U49.L05.a02", "termine")).toMatchObject({ correct: false, errorTag: "cuando-subjuntivo-habito" });
+    expect(g("U49.L05.a03", "terminará")).toMatchObject({ correct: false, errorTag: "cuando-futuro" });
+    expect(g("U49.L05.a06", "se despierte").correct).toBe(true);
+    expect(g("U49.L05.a10", "Iván: cuando llegue la licenciada, dale los papeles. En cuanto terminen los voluntarios, cierra. Antes de que te vayas, revisa el correo.").correct).toBe(true);
+    expect(g("U49.L05.a10", "Iván: cuando llegará la licenciada, dale los papeles. En cuanto terminen, cierra. Antes de que te vayas, revisa.").correct).toBe(false);
   });
 });

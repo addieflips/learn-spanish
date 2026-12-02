@@ -141,6 +141,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G66", kind: "gramatica", name: "Reported speech in the present: dice que está (information), dice que lo llames (request), pregunta si / dónde…; persons and possessives change" },
   { id: "G67", kind: "gramatica", name: "Opinions with the indicative: creo que, me parece que, para mí (no creo que + subjunctive for recognition)" },
   { id: "G70", kind: "gramatica", name: "Purpose: para + infinitive (same subject), para que + subjunctive (another subject); a fin de que, con el fin de que (formal, recognition)" },
+  { id: "G71", kind: "gramatica", name: "Time clauses: cuando, en cuanto, apenas, hasta que, después de que + subjunctive for what hasn't happened yet (indicative for a habit or the past); antes de que, sin que always + subjunctive" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

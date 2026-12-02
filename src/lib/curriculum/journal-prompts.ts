@@ -407,6 +407,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*propongo que…, podríamos…*", "*para que…, para + infinitivo*", "*sé que algunos van a decir que…; sin embargo…*"],
     placeholder: "En mi colonia…",
   },
+  {
+    id: "J.U49",
+    unit: "U49",
+    title: "Cuando todo esto pase…",
+    prompt: "Something coming up in your life (a move, a trip, the end of a project): what you'll do as soon as it happens, what you won't do until then, and what you do every time something similar happens.",
+    tryToUse: ["*cuando…, en cuanto…, hasta que…* + subjuntivo", "*antes de que…, sin que…*", "*cuando llego…* (un hábito)"],
+    placeholder: "Cuando termine…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
