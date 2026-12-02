@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 33, Antes y ahora (December 2, 2026)
+
+`src/lib/curriculum/units/unit-33.ts`, 5 lessons (U33.L01–L05), from Unidad 33 of the B1 curriculum.
+
+- **L01 (G52, part 1):** *soler* + infinitive, *suelo* for now and *solía* for then; *solí*, *soler de* and the unchanged stem (*sole*) have their own feedback; *acostumbrar* + infinitive taught for recognition [V].
+- **L02 (G52, part 2):** the four boxes (*ya, todavía no, ya no, todavía*), *seguir* + gerund (never + infinitive), *dejar de*; Hana's two photos; catching up with an old friend.
+- **L03 (CO):** doña Chayo's chronicle of Santa María la Ribera (about 300 words, a real neighbourhood, a balanced opinion), with detail, main idea, inference and tone questions answered in Spanish or English.
+- **L04 (ES):** «Mi vida antes y ahora», 120+ words in two paragraphs, saved to the Journal (*soler* ×2, *ya no / todavía / seguir* ×2, a comparison, an opinion; rubric pending), and a reunion with Iván where he remembers something wrong and the learner corrects him kindly.
+- **L05 (check, a day later):** an interview with señor Fermín about 40 years in his bakery, five transformations, two photos of a made-up beach compared in 60+ words, and four past-tense forms (U32 review).
+- **New concept:** G52. Journal prompt J.U33.
+- **Differences from the curriculum doc:** L01 asks for two customs then and two now (doc: four and four); the check's comparison asks for 60+ words (doc: 80–100) and has four past-tense forms instead of six (16-activity limit); the before/after table in L03 is a reading strategy, not an activity.
+- **Tests:** grading tests for Unit 33 and an end-to-end test of the unit page and L01 on phone and desktop.
+
 ## B1 lessons: Unit 32, Te cuento lo que pasó (December 2, 2026)
 
 `src/lib/curriculum/units/unit-32.ts`, 7 lessons (U32.L01–L07), from Unidad 32 of the B1 curriculum. The first B1 unit, built on the model unit of Tarjeta 03 §6.2.

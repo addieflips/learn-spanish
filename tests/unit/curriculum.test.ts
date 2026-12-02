@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -54,6 +54,7 @@ describe("lesson content", () => {
     expect(UNITS[29].lessons.map((l) => l.id)).toEqual(lessonIds("U30", 6));
     expect(UNITS[30].lessons.map((l) => l.id)).toEqual(lessonIds("U31", 4));
     expect(UNITS[31].lessons.map((l) => l.id)).toEqual(lessonIds("U32", 7));
+    expect(UNITS[32].lessons.map((l) => l.id)).toEqual(lessonIds("U33", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1522,5 +1523,49 @@ describe("grading in Unit 32", () => {
     expect(g("U32.L06.a03", story).correct).toBe(true);
     expect(g("U32.L06.a03", story.replace("estábamos nadando", "nadamos")).correct).toBe(false);
     expect(g("U32.L06.a03", "Fui a Mérida. Hacía calor. Fue muy bonito.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 33", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("soler: present and imperfect, never the preterite", () => {
+    expect(g("U33.L01.a02", "Suelo comer a las tres").correct).toBe(true);
+    expect(g("U33.L01.a02", "Suelo de comer a las tres")).toMatchObject({ correct: false, errorTag: "soler-de" });
+    expect(g("U33.L01.a04", "sole")).toMatchObject({ correct: false, errorTag: "soler-raiz" });
+    expect(g("U33.L01.a06", "Entre semana suelo cenar como a las ocho").correct).toBe(true);
+    expect(g("U33.L01.a07", "Solía visitar a mis abuelos").correct).toBe(true);
+    expect(g("U33.L01.a07", "Solí jugar fútbol con mis primos")).toMatchObject({ correct: false, errorTag: "soler-preterito" });
+    expect(g("U33.L01.a07", "Solí visitar a mis abuelos").correct).toBe(false);
+    expect(g("U33.L01.a09", "Antes solía correr y solía levantarme temprano. Ahora suelo trabajar mucho y suelo dormir poco.").correct).toBe(true);
+    expect(g("U33.L01.a09", "Antes solía correr y solía levantarme temprano. Ahora trabajo mucho.").correct).toBe(false);
+  });
+
+  test("ya no, todavía, seguir + gerund", () => {
+    expect(g("U33.L02.a05", "Sigo vivir con mis papás")).toMatchObject({ correct: false, errorTag: "seguir-infinitivo" });
+    expect(g("U33.L02.a06", "sigue a trabajar")).toMatchObject({ correct: false, errorTag: "seguir-infinitivo" });
+    expect(g("U33.L02.a07", "Ya no fuma").correct).toBe(true);
+    expect(g("U33.L02.a07", "Hana todavía fuma")).toMatchObject({ correct: false, errorTag: "ya-no-todavia" });
+    expect(g("U33.L02.a08", "Sigue jugando tenis").correct).toBe(true);
+    expect(g("U33.L02.a10", "Ya no como carne. Todavía vivo en Monterrey. Sigo trabajando en la tienda. Dejé de ver la tele.").correct).toBe(true);
+    expect(g("U33.L02.a10", "Ya no como carne. Todavía vivo en Monterrey. Sigo trabajar en la tienda. Dejé de ver la tele.").correct).toBe(false);
+    expect(g("U33.L02.a11", "Sí, sigo trabajando en el banco").correct).toBe(true);
+    expect(g("U33.L02.a11", "Sí, trabajo en el banco").correct).toBe(false);
+  });
+
+  test("the chronicle, the reunion and the check", () => {
+    expect(g("U33.L03.a03", "An apartment building").correct).toBe(true);
+    expect(g("U33.L03.a03", "cafés").correct).toBe(false);
+    expect(g("U33.L03.a08", "Both: she likes the life but misses her neighbours").correct).toBe(true);
+    expect(g("U33.L04.a05", "No, en realidad yo vivía en Mérida").correct).toBe(true);
+    expect(g("U33.L04.a07", "Solíamos jugar videojuegos").correct).toBe(true);
+    expect(g("U33.L05.a02", "With wood before, now with an electric oven").correct).toBe(true);
+    expect(g("U33.L05.a07", "De niño solí comer en casa de mi abuela")).toMatchObject({ correct: false, errorTag: "soler-preterito" });
+    expect(g("U33.L05.a14", "fui")).toMatchObject({ correct: false, errorTag: "habito-preterito" });
+    const life =
+      "Hace diez años vivía en Oaxaca con mis papás. Solía despertarme a las siete y caminaba a la escuela con mi hermano. En la tarde solíamos jugar en la calle hasta muy tarde y mi mamá nos llamaba para cenar. Los domingos íbamos al mercado con mi abuela y comíamos tamales.\n\nAhora vivo en la Ciudad de México y trabajo en una oficina. Ya no camino a ningún lado porque todo está lejos, y la ciudad es mucho más ruidosa que mi pueblo. Todavía hablo con mi hermano todos los días y sigo comiendo tlayudas cuando puedo. Me gusta mi vida ahora, pero creo que antes era más tranquila y a veces extraño mucho a mi familia y a mis amigos de allá.";
+    expect(g("U33.L04.a03", life).correct).toBe(true);
+    expect(g("U33.L04.a03", life.replace("Solía despertarme", "Me despertaba").replace("solíamos jugar", "jugábamos")).correct).toBe(false);
   });
 });
