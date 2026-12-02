@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -53,6 +53,7 @@ describe("lesson content", () => {
     expect(UNITS[28].lessons.map((l) => l.id)).toEqual(lessonIds("U29", 8));
     expect(UNITS[29].lessons.map((l) => l.id)).toEqual(lessonIds("U30", 6));
     expect(UNITS[30].lessons.map((l) => l.id)).toEqual(lessonIds("U31", 4));
+    expect(UNITS[31].lessons.map((l) => l.id)).toEqual(lessonIds("U32", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -471,7 +472,7 @@ describe("grading in Units 2–4", () => {
     expect(grade(find("U12.L12.a07"), { kind: "type", text: "Trabajo en una escuela." })).toMatchObject({ correct: false, errorTag: "copia-modelo" });
     expect(grade(find("U12.L12.a07"), { kind: "type", text: "Trabajo en una tienda de ropa." }).correct).toBe(true);
     // Longer than a one-line answer, but not unbounded.
-    expect(() => grade(text, { kind: "type", text: "a ".repeat(400) })).toThrow();
+    expect(() => grade(text, { kind: "type", text: "a ".repeat(1100) })).toThrow();
     expect(() => grade(find("U12.L12.a07"), { kind: "type", text: "a".repeat(300) })).toThrow();
     const reply = find("U12.L13.a15");
     const message =
@@ -1461,5 +1462,65 @@ describe("grading in Unit 31", () => {
     expect(g("U31.L04.a14", "Hola, tengo cita el lunes pero no puedo. ¿Me la cambia para el jueves? ¿Qué tengo que llevar?").correct).toBe(true);
     expect(g("U31.L04.a15", "Yo llevo la comida, pero no puedo manejar porque no tengo carro.").correct).toBe(true);
     expect(g("U31.L04.a15", "Sí, claro, yo llevo todo.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 32", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("comprehension in Spanish or English, with inference", () => {
+    expect(g("U32.L01.a03", "The power went out").correct).toBe(true);
+    expect(g("U32.L01.a03", "se fue la luz").correct).toBe(true);
+    expect(g("U32.L01.a06", "No, they were about to eat").correct).toBe(true);
+    expect(g("U32.L01.a06", "Sí, cenaron").correct).toBe(false);
+    expect(g("U32.L01.a07", "Porque la señora fue muy amable").correct).toBe(true);
+    expect(g("U32.L07.a04", "Her mom, she hugged her").correct).toBe(true);
+    expect(g("U32.L07.a04", "Her mom").correct).toBe(false);
+  });
+
+  test("scene or action: the tense by its job", () => {
+    expect(g("U32.L02.a05", "llovía").correct).toBe(true);
+    expect(g("U32.L02.a05", "estaba lloviendo").correct).toBe(true);
+    expect(g("U32.L02.a05", "llovió")).toMatchObject({ correct: false, errorTag: "preterito-por-imperfecto" });
+    expect(g("U32.L02.a06", "toco")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U32.L02.a06", "tocaba")).toMatchObject({ correct: false, errorTag: "imperfecto-por-preterito" });
+    expect(g("U32.L03.a07", "vi")).toMatchObject({ correct: false, errorTag: "preterito-por-imperfecto" });
+    expect(g("U32.L03.a12", "Era domingo y hacía sol, entonces fuimos al parque").correct).toBe(true);
+    expect(g("U32.L03.a12", "Fue domingo e hizo sol, así que fuimos al parque")).toMatchObject({ correct: false, errorTag: "preterito-por-imperfecto" });
+    expect(g("U32.L02.a11", "Había globos y los niños jugaban en el pasto.").correct).toBe(true);
+    expect(g("U32.L02.a11", "Hubo globos y los niños jugaron.").correct).toBe(false);
+    expect(g("U32.L02.a13", "Era lunes y llovía mucho. Yo estaba en la oficina y tenía hambre. De repente llegó mi jefe.").correct).toBe(true);
+  });
+
+  test("estaba + gerund, interrupted in the preterite", () => {
+    expect(g("U32.L04.a04", "me estaba bañando").correct).toBe(true);
+    expect(g("U32.L04.a04", "estaba bañandome")).toMatchObject({ correct: true, errorTag: "gerundio-tilde" });
+    expect(g("U32.L04.a04", "me estuve bañando")).toMatchObject({ correct: false, errorTag: "estuve-gerundio" });
+    expect(g("U32.L04.a06", "estaba dormiendo")).toMatchObject({ correct: false, errorTag: "gerundio-irregular" });
+    expect(g("U32.L04.a09", "empezaba")).toMatchObject({ correct: false, errorTag: "interrupcion-imperfecto" });
+    expect(g("U32.L04.a10", "Mi vecino estaba cenando y sus hijos estaban jugando.").correct).toBe(true);
+    expect(g("U32.L04.a10", "Mi vecino estaba dormiendo y su hija estaba leyendo.").correct).toBe(false);
+    expect(g("U32.L04.a12", "Perdón, estaba trabajando y no oí el teléfono.").correct).toBe(true);
+    expect(g("U32.L04.a12", "Perdón, no oí el teléfono.").correct).toBe(false);
+  });
+
+  test("markers, and de repente with the preterite", () => {
+    expect(g("U32.L05.a07", "al final").correct).toBe(true);
+    expect(g("U32.L05.a10", "Primero fui al mercado. Después compré fruta y de repente empezó a llover. Al final me fui a casa.").correct).toBe(true);
+    expect(g("U32.L05.a10", "Primero fui al mercado. Después compré fruta y de repente llovía. Al final me fui a casa.").correct).toBe(false);
+    expect(g("U32.L05.a11", "De repente se cayó el pastel al piso.").correct).toBe(true);
+    expect(g("U32.L05.a11", "El pastel se cayó al piso.").correct).toBe(false);
+    expect(g("U32.L06.a07", "¡Qué susto! ¿Y qué hiciste?").correct).toBe(true);
+    expect(g("U32.L06.a07", "Yo fui a Puebla también.").correct).toBe(false);
+  });
+
+  test("the trip story: target elements, and up to 2,000 characters", () => {
+    const story =
+      "El año pasado fui a Mérida con dos amigos. Era agosto y hacía muchísimo calor. La ciudad era tranquila y había casas de colores en todas las calles. Cada mañana desayunábamos huevos motuleños en un mercado y en la tarde caminábamos por el centro con un helado en la mano.\n\nResulta que el último día estábamos nadando en un cenote cuando de repente se apagaron las luces de la cueva. Nadie veía nada y mi amigo gritó. Entonces un guía prendió una lámpara y nos ayudó a salir. Al final nos reímos mucho y esa noche comimos cochinita pibil en un restaurante del centro. Nunca voy a olvidar ese viaje, porque fue el más divertido de mi vida y aprendí a no tener miedo.";
+    expect(story.length).toBeGreaterThan(600);
+    expect(g("U32.L06.a03", story).correct).toBe(true);
+    expect(g("U32.L06.a03", story.replace("estábamos nadando", "nadamos")).correct).toBe(false);
+    expect(g("U32.L06.a03", "Fui a Mérida. Hacía calor. Fue muy bonito.").correct).toBe(false);
   });
 });

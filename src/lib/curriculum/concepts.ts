@@ -119,6 +119,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G38", kind: "gramatica", name: "The imperfect for habits and descriptions: jugaba, comía, era, iba, había" },
   { id: "G49", kind: "gramatica", name: "Phase verbs: empezar a, acabar de, volver a, dejar de + infinitive" },
   { id: "G127", kind: "gramatica", name: "Story connectors: primero, después, luego, entonces, al final, por fin, cuando" },
+  { id: "G51", kind: "gramatica", name: "Preterite or imperfect in a story: the scene (imperfect) and the actions (preterite)" },
+  { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },
   { id: "G42", kind: "gramatica", name: "Indirect object pronouns: me, te, le, nos, les; le … a + person; verbs like gustar (quedar, faltar, interesar, importar)" },
   { id: "G50", kind: "gramatica", name: "Pronouns after a preposition: para mí, sin ti, conmigo, contigo" },

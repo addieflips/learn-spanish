@@ -24,7 +24,7 @@ export class ResponseError extends Error {}
 
 const MAX_TEXT = 200;
 /** Short texts (TypeActivity.long). */
-const MAX_LONG_TEXT = 600;
+const MAX_LONG_TEXT = 2000;
 
 /**
  * Whitespace tidied; quotes are not part of the answer, and neither are final

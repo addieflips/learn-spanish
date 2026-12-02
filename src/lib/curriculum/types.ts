@@ -147,7 +147,7 @@ export interface TypeActivity extends Graded {
    */
   accepted?: { answer: string; feedback: string; tag?: string }[];
   placeholder?: string;
-  /** A short text (a first Journal text, a longer message): a text box, up to 600 characters. */
+  /** A short text (a first Journal text, a longer message): a text box, up to 2,000 characters. */
   long?: boolean;
 }
 
