@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 32, Te cuento lo que pasó (December 2, 2026)
+
+`src/lib/curriculum/units/unit-32.ts`, 7 lessons (U32.L01–L07), from Unidad 32 of the B1 curriculum. The first B1 unit, built on the model unit of Tarjeta 03 §6.2.
+
+- **L01 (CO):** Toño tells Lucía about a night in a village near Oaxaca (transcript until reviewed audio exists): ordering the events, five open questions answered in Spanish or English (one inference, one on *íbamos a cenar* as a plan), two dictations, and noticing which verbs describe and which move the story.
+- **L02–L03 (GR, G51):** scene in the imperfect, action in the preterite, decided by the verb's job (*ayer estaba cansada* is right); then what the tense changes (*cuando llegué, todos dormían / se fueron*), a mixed round with the present, a rewrite into the past, and a 4–5 sentence story.
+- **L04 (G128, new):** *estaba* + gerund for the action that gets interrupted, the interruption in the preterite; *estuve* + gerund, made-up gerunds (*dormiendo*) and an imperfect interruption have their own feedback; a missing accent on *bañandome* is accepted with a note.
+- **L05:** story markers by function (*resulta que, de repente, mientras, al final, por fin, total que* [colloquial]); *de repente* + imperfect is caught.
+- **L06 (ES):** «Un viaje que no olvido», 120+ words in two paragraphs, saved to the Journal (≥3 imperfect, ≥4 preterite, *estaba* + gerund, ≥3 markers; narrative rubric pending, CB1-9), and four turns with Hana, including a reaction turn (*¡No me digas!, ¿Y luego?, ¡Qué susto!*).
+- **L07 (check, a day later):** doña Chayo's childhood earthquake (told with respect), five interleaved forms, three *estaba* + gerund forms, a four-panel comic strip told in 60+ words, and a dictation.
+- **Long answers now up to 2,000 characters** (CB1-12): `MAX_LONG_TEXT` in `grade.ts`, the text box in `Graded.tsx` and the server check in `functions.ts`. Short answers stay at 200.
+- **New concepts:** G51 (preterite or imperfect in a story) and G128 (past progressive). Journal prompt J.U32.
+- **Differences from the curriculum doc:** the trip story asks for 120+ words without an upper limit; the comic strip asks for 60+ words (doc: 80–120); the check has one two-sentence dictation and eight forms instead of ten; L03's twelve listening sentences are three reading items until audio exists; the interactive timeline is described in words (no new component).
+- **Tests:** grading tests for Unit 32 (comprehension in either language, scene/action tags, *estaba* + gerund, markers, the 600+ character story), the long-answer limit test, an end-to-end test of the unit page and L01 on phone and desktop, and the Explore page now shows three levels in preparation.
+
 ## B1 master curriculum (December 2, 2026)
 
 `docs/SOBREMESA_CURRICULO_MAESTRO_B1.md` details B1 lesson by lesson, the way

@@ -2572,6 +2572,30 @@
       "activities": [
         "U31.L04.a10"
       ]
+    },
+    {
+      "ref": "de-repente-se-fue-la-luz",
+      "text": "De repente se fue la luz.",
+      "note": "«De repente se fue la luz.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U32.L01.a08"
+      ]
+    },
+    {
+      "ref": "era-diciembre-y-hacía-un-frío-tremendo",
+      "text": "Era diciembre y hacía un frío tremendo.",
+      "note": "«Era diciembre y hacía un frío tremendo.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U32.L01.a09"
+      ]
+    },
+    {
+      "ref": "estábamos-cenando-cuando-tembló-todos-salimos-a-la-calle",
+      "text": "Estábamos cenando cuando tembló. Todos salimos a la calle.",
+      "note": "«Estábamos cenando cuando tembló. Todos salimos a la calle.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U32.L07.a15"
+      ]
     }
   ]
 }

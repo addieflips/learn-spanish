@@ -271,6 +271,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*me cambié, fui, hice, hacía*", "*más … que, mejor que*", "*voy a…, ¿Cuándo vienes?*"],
     placeholder: "¡Hola! El mes pasado…",
   },
+  {
+    id: "J.U32",
+    unit: "U32",
+    title: "Un viaje que no olvido",
+    prompt: "A trip you'll never forget, in two paragraphs: first the scene (when, where, who with, what it was like), then what happened, with a twist and an ending.",
+    tryToUse: ["*era, hacía, había, estaba + -ndo*", "*fuimos, vimos, de repente, resulta que*", "*al final, por fin*"],
+    placeholder: "Hace dos años fui a…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
