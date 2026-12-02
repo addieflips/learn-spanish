@@ -831,6 +831,21 @@ test("Unit 33: soler, and doña Chayo's neighbourhood", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 34: the present perfect, and Mexico's preterite for today", async ({ page }) => {
+  await page.goto("/unidad/u34");
+  await expect(page.getByRole("heading", { name: "Lo que he vivido" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u34-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Haber + participio", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("hemos");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

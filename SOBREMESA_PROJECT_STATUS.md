@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 34, Lo que he vivido (December 2, 2026)
+
+`src/lib/curriculum/units/unit-34.ts`, 6 lessons (U34.L01–L06), from Unidad 34 of the B1 curriculum.
+
+- **L01–L02 (G53, form):** *haber* + participle with regular participles, then the frequent irregular ones (*visto, puesto, vuelto, roto, escrito, abierto, hecho, dicho, resuelto*). Own feedback for *tener* instead of *haber*, regularised participles (*ponido*), a pronoun between *haber* and the participle, an agreeing participle (*ha comida*) and *echo* for *hecho*; *a comido* is accepted with a spelling note.
+- **L03 (G53, use, Mexico as the model [V]):** the present perfect for life experience and open periods; the preterite for anything with a time (*he ido en 2019* is wrong, `perfecto-con-fecha`) and, in Mexico, for today (*¿Ya comiste?*). The preterite for an experience (*¿Alguna vez probaste…?*) and *has comido* for today are accepted with notes, never marked wrong.
+- **L04 (CO):** a video call between Lucía (Mexico City) and her cousin Marta (Madrid): both ways are correct, *vosotros habéis* for recognition; rewriting Marta's day the Mexican way.
+- **L05 (ES):** the game «Yo nunca he…» with Hana and Toño: a *nunca he* turn, a question with *¿Alguna vez has…?*, a short story in the preterite and imperfect, doubting an exaggeration (*¿A poco?*), and an optional Journal text.
+- **L06 (check, a day later):** six forms, three perfect/preterite choices, a volunteer's profile for a made-up NGO, the learner's own profile and a three-sentence dictation.
+- **New concept:** G53. Journal prompt J.U34.
+- **Differences from the curriculum doc:** L03's mixed round has 8 items (doc: 10); the check has 6 forms and 3 choices instead of 10 and a full round, and the own profile asks for 45+ words (doc: 80–100), within the 16-activity limit.
+- **Tests:** grading tests for Unit 34 and an end-to-end test of the unit page and L01 on phone and desktop.
+
 ## B1 lessons: Unit 33, Antes y ahora (December 2, 2026)
 
 `src/lib/curriculum/units/unit-33.ts`, 5 lessons (U33.L01–L05), from Unidad 33 of the B1 curriculum.

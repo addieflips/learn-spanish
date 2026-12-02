@@ -287,6 +287,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*solía…, suelo…*", "*ya no, todavía, sigo + -ndo*", "*más … que, creo que*"],
     placeholder: "Cuando era estudiante, solía…",
   },
+  {
+    id: "J.U34",
+    unit: "U34",
+    title: "Algo que nunca he hecho",
+    prompt: "Something you've never done and want to do: what it is, why you haven't done it yet, and when or how you'd like to.",
+    tryToUse: ["*nunca he…, todavía no he…*", "*he visto, he hecho, he estado*", "*quiero…, me gustaría…, voy a…*"],
+    placeholder: "Nunca he…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
