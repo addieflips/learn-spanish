@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 59, Me dijo que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-59.ts`, 5 lessons (U59.L01–L05), from Unidad 59 of the B2 curriculum. Opens course B2.3.
+
+- **L01 Dijo que vendría (GR):** reported speech in the past (G81, new concept): tenses, persons and references move back; eight transformations (`indirecto-sin-cambio`, `indirecto-persona`, `indirecto-referencia`; keeping the tense for what is still true is accepted with a note), three things people said this week, and Iván's phone call told to Lucía.
+- **L02 Me preguntó si (GR):** questions (*si*, accented question words, `pregunta-indirecta-tilde`; *me preguntó que si…* accepted with a note [V]) and requests (*que* + *-ra*, `peticion-indicativo`); ten interleaved transformations, a conversation with a doctor or boss, Beto's job interview.
+- **L03 Ponerse las pilas (PE):** twelve frequent idioms in four groups, labelled when Mexican or informal (`modismo-literal`, `registro-modismo`); six mini stories, three meanings in other words, two sentences about the week. *Irse de boca* in Mexico usually means falling flat on your face, so the lesson teaches *se me fue la lengua* for letting something slip (a deliberate change from the curriculum text, for accuracy).
+- **L04 El chisme (ES):** scenario «¿Supiste lo de la junta?» with Hana (*tú*): what doña Chayo and señor Fermín said at the residents' meeting (four reported statements, a verb other than *dijo*), correcting Hana's misunderstanding, a reported question and request, an opinion with an idiom.
+- **L05 Comprobación:** ten interleaved transformations from a work chat, an 80–120-word summary of a landlord's call, two idioms.
+
+Six idiom cards added to the upcoming «Modismos» deck (standing permission for new Mexican Spanish cards): *echarle la culpa, sacar de quicio, írsele la lengua, dar su brazo a torcer, estar entre la espada y la pared, hacerse el occiso*. Journal prompt J.U59. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 58, Habrá sido, and the B2.2 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-58.ts`, 4 lessons (U58.L01–L04), from Unidad 58 of the B2 curriculum. Closes course B2.2.
