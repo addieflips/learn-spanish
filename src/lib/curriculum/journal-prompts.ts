@@ -431,6 +431,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*busco un… que* + subjuntivo", "*no hay nadie que…, no hay nada que…*", "*tengo un… que* + indicativo"],
     placeholder: "Busco…",
   },
+  {
+    id: "J.U52",
+    unit: "U52",
+    title: "¿Será cierto?",
+    prompt: "Something you heard or read recently that you're not sure about (a rumour at work, a news story, a family legend): what you believe, what you doubt and what might be true.",
+    tryToUse: ["*creo que…* / *no creo que…, dudo que…*", "*a lo mejor* + indicativo", "*quizás, tal vez, es posible que…*"],
+    placeholder: "Me contaron que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

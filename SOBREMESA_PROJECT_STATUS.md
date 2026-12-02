@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 52, Dudo que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-52.ts`, 5 lessons (U52.L01–L05), from Unidad 52 of the B2 curriculum.
+
+- **L01 No creo que, dudo que (GR):** the certainty scale (G74, new concept): affirming with the indicative, denying or doubting with the subjunctive (`no-creo-indicativo`, `creo-subjuntivo`); *estoy seguro que* accepted with a note (`seguro-sin-de`) [V].
+- **L02 A lo mejor, quizás (GR):** *a lo mejor* + indicative (`a-lo-mejor-subjuntivo`), *quizás, tal vez* with either mood (both accepted), the future of probability.
+- **L03 Rumores (CO):** the closed bakery: what is known, supposed and doubted; Fermín's northern voice is noted for the audio. Transcript-only (LG) until reviewed audio exists. *Me late que, nomás, el chisme* [V].
+- **L04 ¿Será cierto? (ES):** a viral post in the family chat: cousin with *tú*, aunt with *usted* (doubt + source + proposal), B2 rubric note.
+- **L05 Comprobación:** an office rumour, eight mixed gaps and three headlines judged with degrees of certainty.
+
+Journal prompt J.U52. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 51, Busco a alguien que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-51.ts`, 5 lessons (U51.L01–L05), from Unidad 51 of the B2 curriculum.
