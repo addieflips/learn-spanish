@@ -255,6 +255,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*hay que, tuve que, debes*", "*para sacar…, por la mañana*", "*no me pidieron nada, nadie, tampoco*"],
     placeholder: "Una vez tuve que…",
   },
+  {
+    id: "J.U30",
+    unit: "U30",
+    title: "Un correo a alguien que extrañas",
+    prompt: "An email to a friend you haven't seen for a while: what you did lately, what it was like, your plans, and two questions for them.",
+    tryToUse: ["*Querida…: / Hola, …:*", "*fui, conocí, hacía, voy a*", "*Te extraño. Un abrazo,*"],
+    placeholder: "Querida…:",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

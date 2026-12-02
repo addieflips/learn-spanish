@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -51,6 +51,7 @@ describe("lesson content", () => {
     expect(UNITS[26].lessons.map((l) => l.id)).toEqual(lessonIds("U27", 7));
     expect(UNITS[27].lessons.map((l) => l.id)).toEqual(lessonIds("U28", 8));
     expect(UNITS[28].lessons.map((l) => l.id)).toEqual(lessonIds("U29", 8));
+    expect(UNITS[29].lessons.map((l) => l.id)).toEqual(lessonIds("U30", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1357,5 +1358,60 @@ describe("grading in Unit 29", () => {
     expect(g("U29.L08.a13", "ninguno")).toMatchObject({ correct: false, errorTag: "ningun-apocope" });
     expect(g("U29.L08.a14", "Hola, gracias por avisar. ¿Puedo ir para el martes por la mañana? Tengo libre todo el día. ¿Necesito llevar algo?").correct).toBe(true);
     expect(g("U29.L08.a14", "Hola, gracias por el aviso. ¿Puedo ir para el martes? No tengo algo ese día en la tarde. ¿Hay que llevar algo?").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 30", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("ads, notices and chats are read for meaning", () => {
+    expect(g("U30.L01.a05", "A bike, 2,500 pesos").correct).toBe(true);
+    expect(g("U30.L01.a10", "Number 1").correct).toBe(true);
+    expect(g("U30.L01.a10", "Number 2").correct).toBe(false);
+    expect(g("U30.L01.a11", "Number 2, because they have a dog").correct).toBe(true);
+    expect(g("U30.L02.a09", "You can't move it until 6 pm").correct).toBe(true);
+    expect(g("U30.L02.a09", "Nothing").correct).toBe(false);
+    expect(g("U30.L03.a07", "Pau, because she works until 4").correct).toBe(true);
+  });
+
+  test("chat forms in full, and the register for a boss", () => {
+    expect(g("U30.L03.a10", "¿Porque no vienes?")).toMatchObject({ correct: false, errorTag: "porque-por-que" });
+    expect(g("U30.L03.a12", "Buenos días. Llego en diez minutos. ¿Les puede avisar a todos, por favor?").correct).toBe(true);
+    expect(g("U30.L03.a12", "ntp, llego en 10 min, xfa avisa a todos")).toMatchObject({ correct: false, errorTag: "registro-chat" });
+    expect(g("U30.L03.a12", "No te preocupes, llego en diez minutos. Avisa a todos.").correct).toBe(false);
+  });
+
+  test("notes: news, commands and pronouns", () => {
+    expect(g("U30.L04.a03", "Llámala antes de las ocho, porfa").correct).toBe(true);
+    expect(g("U30.L04.a03", "Dice que la llamas antes de las 8")).toMatchObject({ correct: false, errorTag: "dice-que-peticion" });
+    expect(g("U30.L04.a05", "Llegó un paquete para ti, lo dejé en tu cuarto").correct).toBe(true);
+    expect(g("U30.L04.a05", "Llegó un paquete para ti; le dejé en tu cuarto")).toMatchObject({ correct: false, errorTag: "od-le-cosa" });
+    expect(g("U30.L04.a06", "Dani: Vino el plomero. Regresa mañana a las 10. Ábrele la puerta y dale el dinero de la mesa, porfa. Sam").correct).toBe(true);
+    expect(g("U30.L04.a06", "Dani: el plomero viene mañana a las 10. Gracias. Sam").correct).toBe(false);
+    expect(g("U30.L04.a08", "Señora Lupita: por favor, lave los platos, barra la cocina y saque la basura. Muchas gracias. Ana").correct).toBe(true);
+    expect(g("U30.L04.a08", "Señora Lupita: lava la ropa, riega las plantas y compra tortillas, por favor. Gracias. Ana")).toMatchObject({ correct: false, errorTag: "mandato-usted" });
+  });
+
+  test("email form and punctuation", () => {
+    expect(g("U30.L05.a04", "Mi hermana, vive en Puebla.")).toMatchObject({ correct: false, errorTag: "coma-sujeto-verbo" });
+    expect(g("U30.L05.a04", "Mi hermana vive en Puebla.").correct).toBe(true);
+    expect(g("U30.L05.a06", "Te extraño mucho. Abrazos").correct).toBe(true);
+    const email =
+      "Hola, Marta: ¿Qué tal? El mes pasado empecé un trabajo nuevo y conocí a gente muy buena. El sábado fuimos a la playa: hacía sol y el agua estaba perfecta. Luego cenamos pescado y después bailamos un rato. En enero voy a visitar a mis papás. ¿Cómo está tu familia? ¿Cuándo vienes a verme? Un abrazo, Kim";
+    expect(g("U30.L05.a07", email).correct).toBe(true);
+    expect(g("U30.L05.a07", email.replace(/\?/g, ".")).correct).toBe(false);
+  });
+
+  test("the A2.3 course check", () => {
+    expect(g("U30.L06.a03", "Close the windows and take the pets out").correct).toBe(true);
+    expect(g("U30.L06.a03", "Close the windows").correct).toBe(false);
+    expect(g("U30.L06.a05", "It arrived late; Monday delivery or your money back").correct).toBe(true);
+    expect(g("U30.L06.a07", "le")).toMatchObject({ correct: false, errorTag: "od-le-cosa" });
+    expect(g("U30.L06.a11", "Traelo mañana, por favor")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U30.L06.a12", "Llénelo y fírmelo").correct).toBe(true);
+    expect(g("U30.L06.a14", "Hola, llamo por mi pedido. ¿Me lo pueden entregar para el viernes?").correct).toBe(true);
+    expect(g("U30.L06.a14", "Hola, llamo por mi pedido. ¿Me lo pueden entregar por el viernes?").correct).toBe(false);
+    expect(g("U30.L06.a15", "Avenida Juárez 120, colonia Centro. Estoy en la mañana.").correct).toBe(true);
   });
 });

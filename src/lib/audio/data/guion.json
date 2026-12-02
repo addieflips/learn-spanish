@@ -2532,6 +2532,22 @@
       "activities": [
         "U29.L06.a06"
       ]
+    },
+    {
+      "ref": "tráelo-mañana-por-favor",
+      "text": "Tráelo mañana, por favor",
+      "note": "«Tráelo mañana, por favor», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U30.L06.a11"
+      ]
+    },
+    {
+      "ref": "llénelo-y-fírmelo",
+      "text": "Llénelo y fírmelo",
+      "note": "«Llénelo y fírmelo», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U30.L06.a12"
+      ]
     }
   ]
 }

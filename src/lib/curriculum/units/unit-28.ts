@@ -17,7 +17,7 @@
 import { pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
-import { PARA, at, dictation, strictAccents, times } from "./a2";
+import { ATTACHED, CMD_TU, CMD_UD, CMD_UDS, CONNECTOR, PARA, at, dictation, strictAccents, times } from "./a2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_28_CONTENT_KEY = "sobremesa-lesson-content-u28";
@@ -63,20 +63,8 @@ export const UNIT_28_CARDS: readonly string[] = Object.values(CARD);
 // ---------------------------------------------------------------------------
 // Pattern snippets and local builders
 
-/** Common tú commands, regular and irregular (one word, no pronoun). */
-const CMD_TU =
-  "(riega|abre|cierra|apaga|prende|saca|cambia|compra|lava|limpia|recoge|deja|toma|usa|llama|escribe|come|cuida|barre|revisa|paga|manda|guarda|tira|cocina|juega|duerme|pide|vuelve|piensa|lee|baja|sube|corta|mezcla|pon|ven|haz|di|sal|ten|ve|s[eé]|espera|camina|busca|lleva|trae|calienta|hierve|agrega|echa|sirve|prueba|pela|lic[uú]a|fr[ií]e|cuela|remoja|deja|ayuda|avisa|regresa|cuelga|tiende|dobla|alimenta|checa|marca|contesta)";
-/** Common usted commands. */
-const CMD_UD = "(siga|tome|d[eé]|cruce|camine|baje|suba|vaya|llegue|pase|busque|toque|entre|voltee|gire|salga|espere|use|llame|pregunte|est[eé]|venga|ponga|haga|diga)";
-/** Common ustedes commands. */
-const CMD_UDS = "(sigan|tomen|den|crucen|caminen|bajen|suban|vayan|lleguen|pasen|busquen|toquen|entren|volteen|giren|salgan|esperen|usen|llamen|pregunten|est[eé]n|vengan|pongan|hagan|digan)";
 /** Tú direction forms that slip into a text meant for usted. */
 const NO_TU_DIRECTIONS = `(?!.*${at("(sigue|toma|da vuelta|cruza|camina|baja|sube|ve|pasa|busca|toca|entra|voltea|gira|sal)")})`;
-/** A command with a pronoun attached: *sácalo, siéntese, dale, ponlo, dime*. */
-const ATTACHED = "([a-zñ]*[áéíóú][a-zñ]*(lo|la|los|las|le|les|me|te|se|nos)|(da|pon|haz|di|ten|ve|sal)(lo|la|los|las|le|les|me|te|nos))";
-/** Story connectors (G127). */
-const CONNECTOR = "(primero|despu[eé]s|luego|m[aá]s tarde|entonces|al final|cuando|mientras|por [uú]ltimo)";
-
 const tuForm = (feedback: string) => ({ feedback, tag: "mandato-forma-tu" });
 const infinitive = (feedback: string) => ({ feedback, tag: "mandato-infinitivo" });
 const stem = (feedback: string) => ({ feedback, tag: "mandato-raiz" });
