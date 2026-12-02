@@ -2308,6 +2308,78 @@
       "activities": [
         "U22.L07.a12"
       ]
+    },
+    {
+      "ref": "un-boleto-redondo-a-guanajuato-por-favor",
+      "text": "Un boleto redondo a Guanajuato, por favor",
+      "note": "«Un boleto redondo a Guanajuato, por favor», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L01.a10"
+      ]
+    },
+    {
+      "ref": "llegué-a-las-seis",
+      "text": "Llegué a las seis",
+      "note": "«Llegué a las seis», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L02.a10"
+      ]
+    },
+    {
+      "ref": "pagué-con-tarjeta",
+      "text": "Pagué con tarjeta",
+      "note": "«Pagué con tarjeta», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L02.a11"
+      ]
+    },
+    {
+      "ref": "saqué-muchas-fotos",
+      "text": "Saqué muchas fotos",
+      "note": "«Saqué muchas fotos», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L02.a12"
+      ]
+    },
+    {
+      "ref": "hizo-mucho-calor-todos-los-días",
+      "text": "Hizo mucho calor todos los días",
+      "note": "«Hizo mucho calor todos los días», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L05.a07"
+      ]
+    },
+    {
+      "ref": "busqué-el-hotel",
+      "text": "Busqué el hotel",
+      "note": "«Busqué el hotel», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L09.a07"
+      ]
+    },
+    {
+      "ref": "empecé-a-las-nueve",
+      "text": "Empecé a las nueve",
+      "note": "«Empecé a las nueve», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L09.a08"
+      ]
+    },
+    {
+      "ref": "el-niño-durmió-en-el-carro",
+      "text": "El niño durmió en el carro",
+      "note": "«El niño durmió en el carro», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L09.a09"
+      ]
+    },
+    {
+      "ref": "leyó-todo-el-libro",
+      "text": "Leyó todo el libro",
+      "note": "«Leyó todo el libro», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U23.L09.a10"
+      ]
     }
   ]
 }

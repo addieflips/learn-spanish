@@ -199,6 +199,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*fui, fue, tuve, hice, vinieron, trajeron*", "*Primero… Después… Al final…*", "*Fue un día…*"],
     placeholder: "El mejor día del año fue…",
   },
+  {
+    id: "J.U23",
+    unit: "U23",
+    title: "Un viaje que recuerdo",
+    prompt: "A trip you remember: how long ago it was, how you got there, where you stayed, what the weather was like, and one thing that went wrong.",
+    tryToUse: ["*hace… fui a…*", "*llegué, busqué, pagué; pidió, durmió*", "*hizo calor, llovió, estuvo nublado*"],
+    placeholder: "Hace dos años fui a…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
