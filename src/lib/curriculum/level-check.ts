@@ -102,9 +102,39 @@ export const A2_1_COURSE_CHECK: LevelCheck = {
   pending: A1_LEVEL_CHECK.pending,
 };
 
+export const A2_2_COURSE_CHECK: LevelCheck = {
+  lessonId: "U25.L06",
+  level: "A2.2",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U25.L06", 2, 5),
+      reinforce: { text: "Life stories and biographies", unitSlug: "u25", unitNumber: 25 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U25.L06", 6, 13),
+      reinforce: { text: "The preterite: irregular forms, spelling and stem changes", unitSlug: "u23", unitNumber: 23 },
+    },
+    {
+      id: "interaccion",
+      skill: "Interacción escrita",
+      english: "Written interaction",
+      items: ids("U25.L06", 14, 15),
+      reinforce: { text: "Talking about your childhood and your trips", unitSlug: "u24", unitNumber: 24 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
 const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK],
   [A2_1_COURSE_CHECK.lessonId, A2_1_COURSE_CHECK],
+  [A2_2_COURSE_CHECK.lessonId, A2_2_COURSE_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

@@ -6,6 +6,18 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 25, Vidas, and the A2.2 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-25.ts`, 6 lessons (U25.L01–L06), from Unidad 25 of the A2 curriculum.
+
+- **What it teaches:** years and numbers over a thousand (*mil novecientos siete, dos mil veintiséis, un millón de pesos, el siglo XXI*) and the stages of a life (*nacer, casarse con, graduarse, jubilarse, morir*); the phase verbs (G49: *empezar a, acabar de, volver a, dejar de*); story connectors (G127: *primero, después, al día siguiente, al final, por fin, cuando*); a graded biography of Frida Kahlo; the life of someone important to you (Journal), with a classmate's questions.
+- **A2.2 course check (U25.L06):** reading (a cook's story, given as a transcript, and a short biography of Rodolfo Neri Vela), writing (two dictations where spelling and accent marks count, five interleaved past forms, and a 60–80-word holiday message) and written interaction (childhood and a trip). Reported skill by skill as *Logrado / Todavía no* at the end of the lesson, with the same 80 % rule (`A2_2_COURSE_CHECK` in `level-check.ts`).
+- **Differences from the curriculum doc:** the check has 2 dictations instead of 6, 5 forms instead of 15, four reading questions instead of nine, and a 60–80-word message instead of 100–150; the Journal text asks for 70–100 words instead of 120–160. Both keep the lesson within 16 activities and the 600-character answer limit.
+- **Facts about real people:** only well-documented dates and events (Frida Kahlo: 1907, polio, the 1925 bus accident, the mirror over her bed, 1929, the United States, the 1953 exhibition, 1954, the Casa Azul museum; Rodolfo Neri Vela: born 1952 in Chilpancingo, UNAM, a doctorate in England, Atlantis 1985, the Morelos II satellite, tortillas in space). A content reviewer should still check them [V].
+- **New concepts:** G49 and G127. New error tags: `anio-calco`, `un-mil`, `miles-plural`, `millon-de`, `orden-numero`, `casarse-con`, `perifrasis-preposicion`, `segundo-verbo-conjugado`, `acabar-de-tiempo`, `despues-de`, `conector`; *ya llegué* for «I've just arrived» is accepted with a note (`otra-forma`).
+- **Also:** it counts imperfect forms with the shared `IMPF` pattern in `units/a2.ts` (moved there with Unit 24). Journal prompt J.U25. *El camión* taught as «the bus» in Mexico.
+- **Tests:** grading tests for Unit 25, course-check tests in `level-check.test.ts`, and an end-to-end test of lesson 2 on phone and desktop.
+
 ## A2 lessons: Unit 24, Cuando era niño (December 2, 2026)
 
 `src/lib/curriculum/units/unit-24.ts`, 7 lessons (U24.L01–L07), from Unidad 24 of the A2 curriculum.

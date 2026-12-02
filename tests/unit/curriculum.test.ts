@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -46,6 +46,7 @@ describe("lesson content", () => {
     expect(UNITS[21].lessons.map((l) => l.id)).toEqual(lessonIds("U22", 7));
     expect(UNITS[22].lessons.map((l) => l.id)).toEqual(lessonIds("U23", 9));
     expect(UNITS[23].lessons.map((l) => l.id)).toEqual(lessonIds("U24", 7));
+    expect(UNITS[24].lessons.map((l) => l.id)).toEqual(lessonIds("U25", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1118,5 +1119,58 @@ describe("grading in Unit 24", () => {
     expect(g("U24.L07.a11", "Todos los domingos comíamos en casa de mi abuela").correct).toBe(true);
     expect(g("U24.L07.a11", "Comiamos en casa de mi abuela todos los domingos")).toMatchObject({ correct: false, errorTag: "imperfecto-tilde" });
     expect(g("U24.L07.a12", "Mi papa trabajaba en un banco")).toMatchObject({ correct: false });
+  });
+});
+
+describe("grading in Unit 25", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("years and big numbers", () => {
+    expect(g("U25.L01.a05", "mil novecientos ochenta y cinco").correct).toBe(true);
+    expect(g("U25.L01.a05", "diecinueve ochenta y cinco")).toMatchObject({ correct: false, errorTag: "anio-calco" });
+    expect(g("U25.L01.a05", "un mil novecientos ochenta y cinco")).toMatchObject({ correct: false, errorTag: "un-mil" });
+    expect(g("U25.L01.a06", "dos miles veintiséis")).toMatchObject({ correct: false, errorTag: "miles-plural" });
+    expect(g("U25.L01.a08", "un millón pesos")).toMatchObject({ correct: false, errorTag: "millon-de" });
+    expect(g("U25.L01.a11", "Mi tía se casó a un canadiense")).toMatchObject({ correct: false, errorTag: "casarse-con" });
+    expect(g("U25.L01.a12", "Frida Kahlo nacio en 1907")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U25.L01.a13", "Mi tío Beto nació en 1965. En 1990 se casó con mi tía. Mi prima nació en 1993. Mi tío se jubiló en 2020 y se fue a vivir a Cancún.").correct).toBe(true);
+    expect(g("U25.L01.a13", "Mi tío Beto es alto. Mi tía es simpática. Mi prima vive en Cancún. Me gusta mucho mi familia.").correct).toBe(false);
+  });
+
+  test("phase verbs keep their preposition", () => {
+    expect(g("U25.L02.a05", "Acabo llegar")).toMatchObject({ correct: false, errorTag: "perifrasis-preposicion" });
+    expect(g("U25.L02.a05", "Acabé de llegar")).toMatchObject({ correct: false, errorTag: "acabar-de-tiempo" });
+    expect(g("U25.L02.a05", "Ya llegué")).toMatchObject({ correct: true, errorTag: "otra-forma" });
+    expect(g("U25.L02.a06", "Empezó a pintó a los dieciocho años")).toMatchObject({ correct: false, errorTag: "segundo-verbo-conjugado" });
+    expect(g("U25.L02.a07", "Hace 2 años dejé de fumar").correct).toBe(true);
+    expect(g("U25.L02.a10", "Empecé a nadar en enero. Acabo de comer. Volví a llamar a mi tía. Dejé de comer carne.").correct).toBe(true);
+    expect(g("U25.L02.a10", "Empecé nadar en enero. Acabo de comer. Volví a llamar a mi tía. Dejé de comer carne.").correct).toBe(false);
+    expect(g("U25.L02.a10", "Empecé a nadar en enero. Acabo de comer. Dejé de comer carne.").correct).toBe(false);
+  });
+
+  test("connectors and cuando", () => {
+    expect(g("U25.L03.a05", "el próximo día")).toMatchObject({ correct: false, errorTag: "calco" });
+    expect(g("U25.L03.a07", "Me bañé cuando llegué a casa").correct).toBe(true);
+    expect(g("U25.L03.a08", "Después comer, dimos una vuelta")).toMatchObject({ correct: false, errorTag: "despues-de" });
+    expect(g("U25.L03.a09", "Primero llegué a Guadalajara en 2019. Al principio no conocía a nadie. Después busqué departamento. Por fin encontré uno. Al final me sentí en casa.").correct).toBe(true);
+    expect(g("U25.L03.a09", "Llegué a Guadalajara en 2019. No conocía a nadie. Busqué departamento. Encontré uno en la colonia Americana. Conocí a mis vecinos. Me sentí en casa.").correct).toBe(false);
+  });
+
+  test("Frida Kahlo and a life", () => {
+    expect(g("U25.L04.a05", "her bus crashed").correct).toBe(true);
+    expect(g("U25.L04.a07", "a bus").correct).toBe(true);
+    expect(g("U25.L04.a10", "Frida murio en 1954")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U25.L05.a05", "Fue muy alegre.")).toMatchObject({ correct: false, errorTag: "preterito-por-descripcion" });
+    expect(g("U25.L05.a07", "Hace veinte años.").correct).toBe(true);
+  });
+
+  test("the A2.2 course check", () => {
+    expect(g("U25.L06.a03", "she stopped cooking every day and teaches young cooks").correct).toBe(true);
+    expect(g("U25.L06.a06", "Busque el hotel y pague en efectivo")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U25.L06.a09", "dormió")).toMatchObject({ correct: false, errorTag: "raiz-ir-preterito" });
+    expect(g("U25.L06.a10", "llegé")).toMatchObject({ correct: false, errorTag: "ortografico-yo" });
+    expect(g("U25.L06.a11", "cantó")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
+    expect(g("U25.L06.a14", "Viví en Calgary y jugué hockey.")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
   });
 });

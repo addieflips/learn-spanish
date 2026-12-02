@@ -689,6 +689,23 @@ test("Unit 24: the imperfect for what you used to do", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 25: phase verbs keep their little word", async ({ page }) => {
+  await page.goto("/unidad/u25");
+  await expect(page.getByRole("heading", { name: "Vidas" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u25-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Four useful verb pairs", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Empecé ___ estudiar español en enero/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/Starting takes/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
