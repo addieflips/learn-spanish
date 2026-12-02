@@ -755,6 +755,23 @@ test("Unit 28: commands, and the stem change stays", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 29: errands and appointments, read in context", async ({ page }) => {
+  await page.goto("/unidad/u29");
+  await expect(page.getByRole("heading", { name: "Citas y trámites" })).toBeVisible();
+  await expect(page.getByText("0 of 8 finished")).toBeVisible();
+
+  await page.goto("/leccion/u29-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Pendientes de la semana", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /where is dialogue 1/ })).toBeVisible();
+  await expect(page.getByText(/¿Me da su receta, por favor?/)).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
