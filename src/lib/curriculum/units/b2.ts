@@ -66,3 +66,14 @@ export const NO_SI_PRES_SUBJ = `(?!.*${at(`si ${PRON}${CLITICS}(tenga|tengas|ten
 export const OJALA_IMP = `ojal[aá]( que)? ${PRON}${CLITICS}${IMP_SUBJ}`;
 /** Never the conditional after *ojalá* or *como si* (*ojalá podría, como si sería*). */
 export const NO_OJALA_COND = `(?!.*${at(`(ojal[aá]( que)?|como si) ${PRON}${CLITICS}${COND}`)})`;
+
+/** A past participle, regular or irregular: *sabido, venido, hecho, visto, puesto*. */
+export const PART = "[a-záéíóúñü]+(ado|ada|ido|ída|ído|cho|to)";
+/** *había* + participle. */
+export const PLUSC = `(hab[ií]a|hab[ií]as|hab[ií]amos|hab[ií]an) ${PART}`;
+/** *Si* + past perfect subjunctive (an unreal past condition): *si hubiera sabido*. */
+export const SI_PAST = `si ${PRON}${CLITICS}(hubiera|hubieras|hubi[eé]ramos|hubieran|hubiese|hubieses|hubiesen) ${PART}`;
+/** A perfect conditional result (*habría venido*; *hubiera venido*, frequent in Mexico, also counts), not right after *si*. */
+export const COND_PERF = `(?<!si )(?<!si (yo|t[uú]|me|te|se|nos|le|les|lo|la|no) )(habr[ií]a|habr[ií]as|habr[ií]amos|habr[ií]an|hubiera|hubieras|hubi[eé]ramos|hubieran) ${PART}`;
+/** Never *si habría*. */
+export const NO_SI_HABRIA = `(?!.*${at(`si ${PRON}${CLITICS}habr[ií](a|as|amos|an)`)})`;

@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 56, Ya había salido (December 2, 2026)
+
+`src/lib/curriculum/units/unit-56.ts`, 4 lessons (U56.L01–L04), from Unidad 56 of the B2 curriculum. The past perfect becomes productive (CU2).
+
+- **L01 Había, habías (GR):** *había* + participle (G78, new concept): before another past, first times, earlier causes, interleaved with preterite and imperfect (`pluscuam-por-preterito`, `participio-regularizado`).
+- **L02 Un cuento policiaco (CO):** «El pan que se esfumó», a mystery in a Coyoacán *vecindad* in early November: rebuild the real order, the clue, the alibi.
+- **L03 ¿Qué había pasado? (ES):** the learner's 150–220-word Journal story (three past perfects, three preterites, two imperfects, two markers); B2 rubric note.
+- **L04 Comprobación:** a news story about stolen school bikes, the four pasts (`preterito-por-imperfecto`), a dictation and an earlier cause.
+
+Journal prompt J.U56. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 55, Quería que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-55.ts`, 4 lessons (U55.L01–L04), from Unidad 55 of the B2 curriculum.
