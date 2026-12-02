@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -64,6 +64,7 @@ describe("lesson content", () => {
     expect(UNITS[39].lessons.map((l) => l.id)).toEqual(lessonIds("U40", 7));
     expect(UNITS[40].lessons.map((l) => l.id)).toEqual(lessonIds("U41", 5));
     expect(UNITS[41].lessons.map((l) => l.id)).toEqual(lessonIds("U42", 6));
+    expect(UNITS[42].lessons.map((l) => l.id)).toEqual(lessonIds("U43", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2071,5 +2072,64 @@ describe("grading in Unit 42", () => {
     expect(g("U42.L06.a10", "Quiero tú saber la verdad")).toMatchObject({ correct: false, errorTag: "quiero-tu-infinitivo" });
     expect(g("U42.L06.a13", "Mis niños queridos: espero que sean buenas personas y que ayuden siempre a sus papás en la casa. Ojalá que viajen mucho, que conozcan el mundo y que nunca se olviden de su abuela.").correct).toBe(true);
     expect(g("U42.L06.a14", "Ojala que no llueva el sabado")).toMatchObject({ correct: false, errorTag: "subjuntivo-tilde" });
+  });
+});
+
+describe("grading in Unit 43", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("separates influence from information and catches the indicative", () => {
+    expect(g("U43.L01.a02", "descanses").correct).toBe(true);
+    expect(g("U43.L01.a05", "llevas")).toMatchObject({ correct: false, errorTag: "influencia-indicativo" });
+    expect(g("U43.L01.a08", "Te recomiendo que pruebes el pozole.").correct).toBe(true);
+    expect(g("U43.L01.a08", "Recomiendo tú probar el pozole")).toMatchObject({ correct: false, errorTag: "recomiendo-tu-infinitivo" });
+    expect(g("U43.L01.a08", "Te recomiendo que pruebas el pozole")).toMatchObject({ correct: false, errorTag: "influencia-indicativo" });
+    expect(g("U43.L01.a09", "esté")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U43.L01.a10", "espero")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U43.L01.a11", "Te recomiendo que descanses mucho y te sugiero que no vayas al gimnasio esta semana.").correct).toBe(true);
+    expect(g("U43.L01.a11", "Te recomiendo que descansas mucho y te sugiero que no vayas al gimnasio esta semana.").correct).toBe(false);
+    expect(g("U43.L01.a11", "Te recomiendo descansar mucho y no ir al gimnasio.").correct).toBe(false);
+    expect(g("U43.L01.a12", "¡Qué bien! Te recomiendo que traigas tenis cómodos. Te sugiero que visites el mercado. Te pido que me mandes un mensaje cuando llegues.").correct).toBe(true);
+    expect(g("U43.L01.a12", "¡Qué bien! Te recomiendo que vas al mercado. Te sugiero que visites el mercado. Te pido que me mandes un mensaje.").correct).toBe(false);
+  });
+
+  test("checks value judgements, with the infinitive for everyone", () => {
+    expect(g("U43.L02.a04", "sales")).toMatchObject({ correct: false, errorTag: "valoracion-indicativo" });
+    expect(g("U43.L02.a05", "de llevar")).toMatchObject({ correct: false, errorTag: "valoracion-de" });
+    expect(g("U43.L02.a07", "llegues").correct).toBe(true);
+    expect(g("U43.L02.a09", "Es normal que tengas miedo. Es importante que duermas bien el domingo. Más vale que no llegues tarde.").correct).toBe(true);
+    expect(g("U43.L02.a09", "Es normal que tienes miedo. Es importante que duermas bien el domingo. Más vale que no llegues tarde.").correct).toBe(false);
+    expect(g("U43.L02.a10", "Es importante sacar la basura los martes y es necesario cerrar la puerta con llave. Ana, es mejor que no uses mi taza. Beto, más vale que limpies el baño hoy.").correct).toBe(true);
+    expect(g("U43.L02.a10", "Ana, es mejor que no uses mi taza. Beto, más vale que limpies el baño hoy.").correct).toBe(false);
+  });
+
+  test("reads the heat leaflet and writes to doña Chayo with usted", () => {
+    expect(g("U43.L03.a03", "From 12 to 4").correct).toBe(true);
+    expect(g("U43.L03.a06", "Leave a kid in the car").correct).toBe(true);
+    expect(g("U43.L03.a08", "Doña Chayo, le recomiendo que use ropa ligera. Es mejor que no salga al mediodía. Y le pido que me llame si necesita algo.").correct).toBe(true);
+    expect(g("U43.L03.a08", "Doña Chayo, te recomiendo que uses ropa ligera. Es mejor que no salgas al mediodía. Y te pido que me llames si necesitas algo.").correct).toBe(false);
+  });
+
+  test("checks the welcome text and the chat with Daniel", () => {
+    const welcome =
+      "¡Bienvenido a Oaxaca, Marco! Vas a ver que la ciudad es preciosa y la gente es muy amable. Primero, es importante que compres una tarjeta para el camión, porque así es más barato moverse por todos lados. Te recomiendo que vayas al mercado 20 de Noviembre a comer tlayudas y que pruebes el chocolate de agua. Si buscas casa, yo que tú, no viviría lejos del centro, porque los camiones pasan poco en la noche. También te sugiero que camines por el barrio de Jalatlaco los domingos, que es muy tranquilo. Y más vale que traigas bloqueador, porque el sol pega fuerte aunque no haga calor. En julio es mejor que reserves todo con tiempo, porque llega muchísima gente para la Guelaguetza. Ojalá que te sientas en casa muy pronto y que conozcas a muchos amigos. ¡Aquí estoy para lo que necesites!";
+    expect(g("U43.L04.a03", welcome).correct).toBe(true);
+    expect(g("U43.L04.a03", welcome.replace("yo que tú, no viviría", "no es buena idea vivir")).correct).toBe(false);
+    expect(g("U43.L04.a04", "¡Hola, Daniel! ¿De qué ciudad eres? ¿Tienes familia aquí?").correct).toBe(true);
+    expect(g("U43.L04.a05", "Ah, entonces te recomiendo que uses cortinas oscuras. Y es mejor que pasees a Chicharrón en la mañana.").correct).toBe(true);
+    expect(g("U43.L04.a06", "Ni idea, pero te sugiero que le preguntes al señor de la tienda.").correct).toBe(true);
+    expect(g("U43.L04.a06", "Te sugiero que le preguntes al señor de la tienda.").correct).toBe(false);
+  });
+
+  test("checks the Unit 43 check", () => {
+    expect(g("U43.L05.a04", "the drains and the roofs").correct).toBe(true);
+    expect(g("U43.L05.a06", "haces")).toMatchObject({ correct: false, errorTag: "influencia-indicativo" });
+    expect(g("U43.L05.a09", "tenga")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U43.L05.a08", "llegar").correct).toBe(true);
+    const emma =
+      "¡Hola, Emma! Qué bueno que vienes. Te recomiendo que busques un cuarto cerca de la universidad, así no pierdes tiempo en el tráfico. Es importante que practiques español con tus compañeros todos los días, aunque te dé pena. Yo que tú, me inscribiría a clases de baile. ¡Ojalá que la pases increíble!";
+    expect(g("U43.L05.a11", emma).correct).toBe(true);
+    expect(g("U43.L05.a11", emma.replace("Es importante que practiques", "Es importante practicar").replace("aunque te dé pena", "aunque es difícil")).correct).toBe(false);
   });
 });
