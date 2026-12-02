@@ -2724,6 +2724,14 @@
       "activities": [
         "U45.L05.a13"
       ]
+    },
+    {
+      "ref": "te-lo-explico-para-que-no-te-confundas",
+      "text": "Te lo explico para que no te confundas",
+      "note": "«Te lo explico para que no te confundas», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U48.L04.a09"
+      ]
     }
   ]
 }

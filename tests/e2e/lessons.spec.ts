@@ -1042,6 +1042,22 @@ test("Unit 47: the B1 level check opens skill by skill", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 48: para que takes the subjunctive", async ({ page }) => {
+  await page.goto("/unidad/u48");
+  await expect(page.getByRole("heading", { level: 1, name: "Para que", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u48-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Comprobación", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("pierdes");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/always takes the subjunctive/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
