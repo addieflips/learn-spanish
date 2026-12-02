@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -48,6 +48,7 @@ describe("lesson content", () => {
     expect(UNITS[23].lessons.map((l) => l.id)).toEqual(lessonIds("U24", 7));
     expect(UNITS[24].lessons.map((l) => l.id)).toEqual(lessonIds("U25", 6));
     expect(UNITS[25].lessons.map((l) => l.id)).toEqual(lessonIds("U26", 6));
+    expect(UNITS[26].lessons.map((l) => l.id)).toEqual(lessonIds("U27", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1218,5 +1219,54 @@ describe("grading in Unit 26", () => {
     expect(g("U26.L06.a09", "Sí, voy a invitarlas").correct).toBe(true);
     expect(g("U26.L06.a10", "No, estoy lo buscando")).toMatchObject({ correct: false, errorTag: "od-en-medio" });
     expect(g("U26.L06.a13", "Hola. La semana pasada compré unos audífonos en su tienda en línea, pero no sirven. Quiero devolverlos. Los tengo en su caja. ¿Cómo los regreso? Gracias.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 27", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("le for to whom, lo for what", () => {
+    expect(g("U27.L01.a05", "Le compré flores").correct).toBe(true);
+    expect(g("U27.L01.a05", "La compré flores")).toMatchObject({ correct: false, errorTag: "oi-la-por-le" });
+    expect(g("U27.L01.a05", "Lo compré flores")).toMatchObject({ correct: false, errorTag: "oi-lo-por-le" });
+    expect(g("U27.L01.a07", "¿Me prestas tu bolígrafo?")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U27.L01.a08", "Voy a comprarle un pastel").correct).toBe(true);
+    expect(g("U27.L01.a10", "A mi mamá le regalo flores. A mis sobrinos les compro dulces. A mi vecino le presto mi bici.").correct).toBe(true);
+    expect(g("U27.L01.a10", "A mi mamá lo regalo unas flores. A mis sobrinos les compro dulces. A mi vecino le presto mi bici.").correct).toBe(false);
+    expect(g("U27.L01.a12", "Claro, lo aviso.")).toMatchObject({ correct: false, errorTag: "oi-lo-por-le" });
+  });
+
+  test("le … a + person, as in Mexico", () => {
+    expect(g("U27.L02.a04", "Pregunté a la maestra")).toMatchObject({ correct: true, errorTag: "le-redundante-omitido" });
+    expect(g("U27.L02.a04", "La pregunté a la maestra")).toMatchObject({ correct: false, errorTag: "oi-la-por-le" });
+    expect(g("U27.L02.a05", "Le mandé fotos a mis primos")).toMatchObject({ correct: true, errorTag: "le-plural" });
+    expect(g("U27.L02.a07", "¡A mí nadie avisó!")).toMatchObject({ correct: false, errorTag: "a-mi-sin-me" });
+    expect(g("U27.L02.a09", "Sí, ya le dije a Paty y ahorita les escribo a los demás.").correct).toBe(true);
+  });
+
+  test("verbs like gustar agree with the thing", () => {
+    expect(g("U27.L03.a05", "Faltamos pan")).toMatchObject({ correct: false, errorTag: "como-gustar-sujeto" });
+    expect(g("U27.L03.a06", "Me falta diez pesos")).toMatchObject({ correct: false, errorTag: "como-gustar-concordancia" });
+    expect(g("U27.L03.a07", "Está interesada en la historia")).toMatchObject({ correct: true, errorTag: "otra-forma" });
+    expect(g("U27.L03.a11", "La blusa me queda bien y los zapatos me quedan chicos.").correct).toBe(true);
+    expect(g("U27.L03.a11", "La blusa me queda bien y los zapatos me queda chicos.").correct).toBe(false);
+  });
+
+  test("para mí, conmigo, contigo", () => {
+    expect(g("U27.L04.a04", "Esto es para tí")).toMatchObject({ correct: false, errorTag: "ti-tilde" });
+    expect(g("U27.L04.a05", "¿Quieres venir con mí?")).toMatchObject({ correct: false, errorTag: "conmigo" });
+    expect(g("U27.L04.a08", "Mi hermana compró esto para mi")).toMatchObject({ correct: false, errorTag: "mi-tilde" });
+    expect(g("U27.L04.a10", "¡Claro que voy contigo! Gracias.").correct).toBe(true);
+    expect(g("U27.L04.a10", "¡Sí, voy con ti!")).toMatchObject({ correct: false, errorTag: "conmigo" });
+  });
+
+  test("the present, the card and the check", () => {
+    expect(g("U27.L06.a04", "No, a mamá no le interesan los perfumes.").correct).toBe(true);
+    expect(g("U27.L06.a04", "No, a mamá no le gustan los perfumes.").correct).toBe(false);
+    expect(g("U27.L07.a07", "lo")).toMatchObject({ correct: false, errorTag: "oi-lo-por-le" });
+    expect(g("U27.L07.a08", "le")).toMatchObject({ correct: false, errorTag: "od-le-cosa" });
+    expect(g("U27.L07.a09", "le")).toMatchObject({ correct: true, errorTag: "le-plural" });
+    expect(g("U27.L07.a13", "mi")).toMatchObject({ correct: false, errorTag: "mi-tilde" });
   });
 });

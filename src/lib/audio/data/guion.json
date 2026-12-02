@@ -2444,6 +2444,14 @@
       "activities": [
         "U26.L03.a11"
       ]
+    },
+    {
+      "ref": "mi-hermana-compró-esto-para-mí",
+      "text": "Mi hermana compró esto para mí",
+      "note": "«Mi hermana compró esto para mí», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U27.L04.a08"
+      ]
     }
   ]
 }
