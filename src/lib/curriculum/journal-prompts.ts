@@ -167,6 +167,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*estoy / está / están* + *-ando, -iendo*", "*leyendo, durmiendo, diciendo*", "The simple present for what you usually do"],
     placeholder: "Ahora mismo estoy…",
   },
+  {
+    id: "J.U19",
+    unit: "U19",
+    title: "Dos lugares",
+    prompt: "Compare two places you know well: two cities, two neighborhoods or two cafés. Which is bigger, cheaper, calmer? Which one do you like best, and why?",
+    tryToUse: ["*más … que, menos … que, tan … como*", "*mejor, peor, mayor, menor*", "*el más …* and one *-ísimo*"],
+    placeholder: "Mi barrio es más tranquilo que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

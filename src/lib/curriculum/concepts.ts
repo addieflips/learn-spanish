@@ -104,6 +104,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G30", kind: "gramatica", name: "Stem-changing verbs in the present: e → ie, o → ue, u → ue, e → i (the boot)" },
   { id: "G32", kind: "gramatica", name: "Estar + gerund: what is happening right now" },
   { id: "P07", kind: "pragmatica", name: "Phone calls: ¿Bueno?, ¿De parte de quién?, Habla…, leaving a message" },
+  { id: "G33", kind: "gramatica", name: "Comparisons: más/menos … que, tan … como, mejor/peor/mayor/menor, the superlative and -ísimo" },
+  { id: "G125", kind: "gramatica", name: "Qué or cuál in questions" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));

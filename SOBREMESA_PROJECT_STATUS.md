@@ -6,6 +6,16 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 19, Comparar (December 1, 2026)
+
+`src/lib/curriculum/units/unit-19.ts`, 8 lessons (U19.L01–L08), from Unidad 19 of the A2 curriculum.
+
+- **What it teaches:** *más / menos … que* and *más de* with numbers, *tan … como* and *tanto/a/os/as … como*, the four irregular comparatives (*mejor, peor, mayor, menor*), the superlative (*el más barato de…*) and *-ísimo* with its spelling changes (*riquísimo, larguísimo*), then *qué* or *cuál* (G125). A reading comparing two flats, a listening comparing Monterrey and Guadalajara (transcript until reviewed audio), a phone-shop scenario with made-up models, and the unit check.
+- **New concepts:** G33 and G125. New error tags: `comparativo-de-que`, `mas-mejor`, `tan-que`, `tanto-tan`, `superlativo-en`, `que-cual`, `cual-plural`, `comparativo-concordancia`, `mejor-adverbio`, `que-mi`, `muy-isimo`, `ortografia-isimo`.
+- **Regional forms:** *¿Cuál película…?* (cuál + noun) is accepted with a note: common in Mexican speech, *qué* in writing.
+- **Also:** Journal prompt J.U19 «Dos lugares».
+- **Tests:** grading tests for Unit 19 and an end-to-end test of lesson 5 on phone and desktop.
+
 ## A2 lessons: Unit 18, ¿Qué estás haciendo? (December 1, 2026)
 
 `src/lib/curriculum/units/unit-18.ts`, 7 lessons (U18.L01–L07), from Unidad 18 of the A2 curriculum.
