@@ -415,6 +415,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*cuando…, en cuanto…, hasta que…* + subjuntivo", "*antes de que…, sin que…*", "*cuando llego…* (un hábito)"],
     placeholder: "Cuando termine…",
   },
+  {
+    id: "J.U50",
+    unit: "U50",
+    title: "Sí, pero…",
+    prompt: "A decision people around you disagree with (or a change in your city): recognise what the other side says, concede what is true, and explain why you keep your position.",
+    tryToUse: ["*es cierto que…, tienes razón en que…*", "*aunque* + indicativo o subjuntivo", "*a pesar de…, aun así, de todos modos*"],
+    placeholder: "Es cierto que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

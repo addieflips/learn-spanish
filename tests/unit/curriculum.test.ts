@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -71,6 +71,7 @@ describe("lesson content", () => {
     expect(UNITS[46].lessons.map((l) => l.id)).toEqual(lessonIds("U47", 4));
     expect(UNITS[47].lessons.map((l) => l.id)).toEqual(lessonIds("U48", 4));
     expect(UNITS[48].lessons.map((l) => l.id)).toEqual(lessonIds("U49", 5));
+    expect(UNITS[49].lessons.map((l) => l.id)).toEqual(lessonIds("U50", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2476,5 +2477,52 @@ describe("grading in Unit 49", () => {
     expect(g("U49.L05.a06", "se despierte").correct).toBe(true);
     expect(g("U49.L05.a10", "Iván: cuando llegue la licenciada, dale los papeles. En cuanto terminen los voluntarios, cierra. Antes de que te vayas, revisa el correo.").correct).toBe(true);
     expect(g("U49.L05.a10", "Iván: cuando llegará la licenciada, dale los papeles. En cuanto terminen, cierra. Antes de que te vayas, revisa.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 50", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("aunque: a fact, a possibility, never the future", () => {
+    expect(g("U50.L01.a04", "pagan")).toMatchObject({ correct: false, errorTag: "aunque-indicativo-posible" });
+    expect(g("U50.L01.a04", "pagarán")).toMatchObject({ correct: false, errorTag: "aunque-futuro" });
+    expect(g("U50.L01.a05", "esté")).toMatchObject({ correct: false, errorTag: "aunque-subjuntivo-hecho" });
+    expect(g("U50.L01.a06", "es")).toMatchObject({ correct: true, errorTag: "aunque-modo" });
+    expect(g("U50.L01.a09", "Aunque no me creas, es verdad").correct).toBe(true);
+    expect(g("U50.L01.a09", "Aunque no me crees, es verdad")).toMatchObject({ correct: false, errorTag: "aunque-indicativo-posible" });
+    expect(g("U50.L01.a10", "Aunque esté lloviendo, voy a correr. Aunque mi jefe me llame, no voy a contestar. Aunque tengo poco dinero, voy a invitar a mi mamá.").correct).toBe(true);
+    expect(g("U50.L01.a10", "Aunque lloverá, voy a correr. Aunque mi jefe me llame, no contesto. Aunque tengo poco dinero, invito a mi mamá.").correct).toBe(false);
+    expect(g("U50.L01.a10", "Aunque llueva, voy a correr. Voy a invitar a mi mamá.").correct).toBe(false);
+  });
+
+  test("a pesar de, si bien, aun así", () => {
+    expect(g("U50.L02.a03", "Aunque")).toMatchObject({ correct: false, errorTag: "aunque-sustantivo" });
+    expect(g("U50.L02.a04", "de")).toMatchObject({ correct: false, errorTag: "a-pesar-de-sin-que" });
+    expect(g("U50.L02.a05", "A pesar de estar cansada, fue a la fiesta").correct).toBe(true);
+    expect(g("U50.L02.a05", "A pesar de que estaba cansada, fue a la fiesta")).toMatchObject({ correct: true, errorTag: "a-pesar-de-infinitivo" });
+    expect(g("U50.L02.a07", "Aun así").correct).toBe(true);
+    expect(g("U50.L02.a07", "Aún así")).toMatchObject({ correct: false, errorTag: "aun-asi-tilde" });
+    expect(g("U50.L02.a07", "De todos modos")).toMatchObject({ correct: true, errorTag: "concesivo-registro" });
+    expect(g("U50.L02.a08", "Si bien trabajar en casa es cómodo, muchas personas extrañan a sus compañeros. A pesar de esto, la mayoría prefiere no viajar. Aun así, las empresas deberían ofrecer opciones.").correct).toBe(true);
+    expect(g("U50.L02.a08", "Trabajar en casa es cómodo. Pero muchas personas extrañan a sus compañeros.").correct).toBe(false);
+  });
+
+  test("concedes and argues back with Toño", () => {
+    expect(g("U50.L03.a02", "Es cierto que el camión es lento, pero un coche cuesta mucho dinero al mes.").correct).toBe(true);
+    expect(g("U50.L03.a02", "Un coche cuesta mucho dinero al mes.").correct).toBe(false);
+    expect(g("U50.L03.a03", "Tienes razón, la ciclovía no llega. Aunque no llegue, puedes tomar el metro con la bici.").correct).toBe(true);
+    expect(g("U50.L03.a03", "Tienes razón, pero aunque no llegará, puedes tomar el metro.").correct).toBe(false);
+    expect(g("U50.L03.a04", "Entiendo que el tráfico te cansa. Aun así, piénsalo bien antes de gastar tanto.").correct).toBe(true);
+  });
+
+  test("checks the Unit 50 check", () => {
+    expect(g("U50.L04.a02", "hace")).toMatchObject({ correct: false, errorTag: "aunque-indicativo-posible" });
+    expect(g("U50.L04.a03", "tenga")).toMatchObject({ correct: false, errorTag: "aunque-subjuntivo-hecho" });
+    expect(g("U50.L04.a04", "pidas").correct).toBe(true);
+    expect(g("U50.L04.a05", "de que")).toMatchObject({ correct: false, errorTag: "a-pesar-de-sin-que" });
+    expect(g("U50.L04.a06", "de que").correct).toBe(true);
+    expect(g("U50.L04.a08", "Señor Fermín, es verdad que los clientes salen tarde. Sin embargo, el ruido es un problema. Aunque las tiendas abran hasta las nueve, la música debería apagarse antes.").correct).toBe(true);
+    expect(g("U50.L04.a08", "Las tiendas deberían cerrar a las nueve y ya.").correct).toBe(false);
   });
 });
