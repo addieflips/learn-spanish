@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 44, Me alegra que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-44.ts`, 5 lessons (U44.L01–L05), from Unidad 44 of the B1 curriculum (course B1.3).
+
+- **L01 (PE):** feelings three ways: *estar* + adjective, verbs like *gustar* (*me da pena* = embarrassed and *me da coraje* = angry, both Mexican [V]) and reflexive verbs. *Soy preocupado* (`ser-emocion`) and *estoy embarazada* for embarrassed (`falso-amigo`) have their own feedback. Five situations as a transcript until audio is reviewed, and «Esta semana me sentí…» (45+ words) for the Journal.
+- **L02 (G61):** emotion + *que* + subjunctive for what others do, the infinitive for yourself (`emocion-indicativo`, `emocion-mismo-sujeto`); *estoy feliz que* is accepted with a note [V]; *ojalá* and *te recomiendo que* interleaved. Things about your city, and a polite word with a flatmate.
+- **L03 (CO):** a made-up family chat (a baby on the way, a knee operation, a grandfather learning to send photos): six open questions with one inference and one on tone, and your own reactions. A joyful reaction to worrying news is `reaccion-inadecuada`.
+- **L04 (ES, P19):** reacting with empathy: a call with Toño (good news, hard news with a question, advice), and an 80–120-word message to a friend who lost her job, with an offer of help. *¡Qué bueno que te dieron…!* with the indicative is accepted for what already happened [V].
+- **L05:** the unit check (spaced one day): an exchange student's diary, five mixed forms from Units 42–44, a work chat with good and bad news, and 80–100 words on what makes you happy and worries you now.
+- **Shared builders:** `units/b1.ts` adds `EMOTION`, `EMOTION_STRICT`, `NO_IND_EMO` and `NO_EMO_SAME`. *¡Qué bueno / qué pena que…!* count with a subjunctive but are never failed for an indicative, because of the Mexican usage above.
+- **New concept:** G61. Journal prompt J.U44.
+- **Differences from the curriculum doc:** the AU listening task is a transcript (LG) until audio is reviewed; L01 has six written items instead of eight situations; L02 asks for five things about the city instead of ten; the family chat is about 230 words (doc: about 400).
+- **Tests:** grading tests for Unit 44, every model answer checked against its own pattern, and an end-to-end test of the unit page and L02 on phone and desktop.
+
 ## B1 lessons: Unit 43, Te recomiendo que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-43.ts`, 5 lessons (U43.L01–L05), from Unidad 43 of the B1 curriculum (course B1.3).

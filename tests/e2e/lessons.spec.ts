@@ -978,6 +978,21 @@ test("Unit 43: recommendations take the subjunctive", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 44: feelings about others take the subjunctive", async ({ page }) => {
+  await page.goto("/unidad/u44");
+  await expect(page.getByRole("heading", { name: "Me alegra que", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u44-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lo que hacen los demás", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByText("que te vea", { exact: true }).click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

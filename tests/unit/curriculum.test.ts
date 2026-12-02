@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -65,6 +65,7 @@ describe("lesson content", () => {
     expect(UNITS[40].lessons.map((l) => l.id)).toEqual(lessonIds("U41", 5));
     expect(UNITS[41].lessons.map((l) => l.id)).toEqual(lessonIds("U42", 6));
     expect(UNITS[42].lessons.map((l) => l.id)).toEqual(lessonIds("U43", 5));
+    expect(UNITS[43].lessons.map((l) => l.id)).toEqual(lessonIds("U44", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2131,5 +2132,74 @@ describe("grading in Unit 43", () => {
       "¡Hola, Emma! Qué bueno que vienes. Te recomiendo que busques un cuarto cerca de la universidad, así no pierdes tiempo en el tráfico. Es importante que practiques español con tus compañeros todos los días, aunque te dé pena. Yo que tú, me inscribiría a clases de baile. ¡Ojalá que la pases increíble!";
     expect(g("U43.L05.a11", emma).correct).toBe(true);
     expect(g("U43.L05.a11", emma.replace("Es importante que practiques", "Es importante practicar").replace("aunque te dé pena", "aunque es difícil")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 44", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("names feelings with estar, verbs like gustar and reflexives", () => {
+    expect(g("U44.L01.a03", "orgulloso")).toMatchObject({ correct: false, errorTag: "concordancia-genero" });
+    expect(g("U44.L01.a04", "Toño es preocupado")).toMatchObject({ correct: false, errorTag: "ser-emocion" });
+    expect(g("U44.L01.a05", "Estoy embarazada")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+    expect(g("U44.L01.a05", "Me da vergüenza").correct).toBe(true);
+    expect(g("U44.L01.a06", "Siento aliviada")).toMatchObject({ correct: false, errorTag: "sentirse-reflexivo" });
+    expect(g("U44.L01.a10", "He's fed up").correct).toBe(true);
+    expect(g("U44.L01.a12", "embarrassed").correct).toBe(true);
+    expect(g("U44.L01.a13", "Estoy muy feliz por ella. Me enojo mucho conmigo. Me pone nerviosa hablar frente a tanta gente.").correct).toBe(true);
+    expect(g("U44.L01.a13", "Soy muy feliz por ella. Me enojo mucho conmigo. Me pone nerviosa hablar.").correct).toBe(false);
+    expect(g("U44.L01.a13", "Estoy muy feliz por ella. Estoy enojada. Estoy nerviosa.").correct).toBe(false);
+    expect(g("U44.L01.a13", "Soy preocupada por ella. Me enojo mucho conmigo. Me pone nerviosa hablar.").correct).toBe(false);
+    const week = "Esta semana me sentí bastante bien, aunque el lunes estaba muy cansado porque dormí poco. Me preocupa un poco mi examen del viernes, pero estudié mucho y me siento preparado. El miércoles vi a mis primos y me alegré mucho, porque hace meses que no los veía. Me da coraje que mi vecino ponga música tan fuerte en la noche.";
+    expect(g("U44.L01.a14", week).correct).toBe(true);
+    expect(g("U44.L01.a14", "Esta semana me sentí bien. Me preocupa mi examen.").correct).toBe(false);
+  });
+
+  test("uses the subjunctive for what others do and the infinitive for yourself", () => {
+    expect(g("U44.L02.a04", "trabaja")).toMatchObject({ correct: false, errorTag: "emocion-indicativo" });
+    expect(g("U44.L02.a07", "recoga")).toMatchObject({ correct: false, errorTag: "subjuntivo-ortografia" });
+    expect(g("U44.L02.a08", "que yo esté")).toMatchObject({ correct: false, errorTag: "emocion-mismo-sujeto" });
+    expect(g("U44.L02.a09", "que").correct).toBe(true);
+    expect(g("U44.L02.a11", "duermes")).toMatchObject({ correct: false, errorTag: "influencia-indicativo" });
+    const city = "Me encanta que la ciudad tenga tantos murales. Me gusta que los vecinos se conozcan. Me alegra que haya ferias cada mes. Me molesta que los coches no respeten a los peatones. Me preocupa que no llueva.";
+    expect(g("U44.L02.a12", city).correct).toBe(true);
+    expect(g("U44.L02.a12", city.replace("Me molesta que los coches no respeten a los peatones. Me preocupa que no llueva.", "Me encanta que la gente sea amable.")).correct).toBe(false);
+    expect(g("U44.L02.a12", city.replace("Me alegra que haya", "Me alegra que hay")).correct).toBe(false);
+    expect(g("U44.L02.a13", "Oye, me molesta que pongas la música tan alto en la noche y me enoja que no laves tu ropa. ¿Podrías cambiar eso, porfa?").correct).toBe(true);
+    expect(g("U44.L02.a13", "Me molesta que pones la música tan alto y me enoja que no laves tu ropa. Porfa.").correct).toBe(false);
+  });
+
+  test("reads the family chat and reacts to it", () => {
+    expect(g("U44.L03.a03", "That they operate on him so fast").correct).toBe(true);
+    expect(g("U44.L03.a06", "She worked the night shift").correct).toBe(true);
+    expect(g("U44.L03.a09", "Fer, me emociona mucho, ¡felicidades! Me alegra que vayas a ser mamá. Tío, me preocupa que te duela tanto. Abuelo, ojalá que mandes más fotos.").correct).toBe(true);
+    expect(g("U44.L03.a09", "Felicidades, Fer. Tío, ojalá que te vaya bien. Abuelo, ojalá que mandes más fotos y que comas pastel.").correct).toBe(false);
+  });
+
+  test("reacts with empathy in the call and the message", () => {
+    expect(g("U44.L04.a02", "este")).toMatchObject({ correct: false, errorTag: "subjuntivo-tilde" });
+    expect(g("U44.L04.a03", "dieron").correct).toBe(true);
+    expect(g("U44.L04.a05", "¡Qué bueno que te dieron el trabajo! Felicidades.").correct).toBe(true);
+    expect(g("U44.L04.a05", "Qué pena, Toño.").correct).toBe(false);
+    expect(g("U44.L04.a06", "Ay, siento mucho que tu mamá esté tan triste. ¿Y tú cómo estás?").correct).toBe(true);
+    expect(g("U44.L04.a06", "Ay, siento mucho que tu mamá está tan triste. ¿Y tú cómo estás?").correct).toBe(false);
+    expect(g("U44.L04.a06", "Ay, siento mucho que tu mamá esté tan triste.").correct).toBe(false);
+    expect(g("U44.L04.a07", "Es mejor que hables con ella antes de decidir.").correct).toBe(true);
+    const msg = "Caro, qué semana tan horrible. Siento muchísimo que te hayan corrido, no te lo merecías. Y me da mucha pena que tu depa se inundara con la tormenta. Me alegra que tus papás vivan cerca y que puedas quedarte con ellos unos días. Cuenta conmigo para lo que necesites: puedo ayudarte a buscar trabajo o a limpiar el depa el fin de semana. Te quiero mucho, amiga.";
+    expect(g("U44.L04.a08", msg).correct).toBe(true);
+    expect(g("U44.L04.a08", msg.replace("Cuenta conmigo para lo que necesites: puedo ayudarte", "Seguro que pronto vas a estar bien: vas")).correct).toBe(false);
+  });
+
+  test("checks the Unit 44 check", () => {
+    expect(g("U44.L05.a02", "She felt lonely because she misses her family").correct).toBe(true);
+    expect(g("U44.L05.a06", "sabe")).toMatchObject({ correct: false, errorTag: "emocion-indicativo" });
+    expect(g("U44.L05.a07", "que yo cocine")).toMatchObject({ correct: false, errorTag: "emocion-mismo-sujeto" });
+    expect(g("U44.L05.a10", "Soy harta del ruido")).toMatchObject({ correct: false, errorTag: "ser-emocion" });
+    expect(g("U44.L05.a11", "¡Felicidades, Sofi! Me encanta que sigas estudiando. Raúl, siento mucho que tu hijo se haya lastimado, ojalá que se mejore pronto.").correct).toBe(true);
+    expect(g("U44.L05.a11", "¡Felicidades, Sofi! Me encanta que sigas estudiando.").correct).toBe(false);
+    const life = "En este momento me alegra muchísimo que mis hijos estén sanos y que les vaya bien en la escuela. Me encanta que mi esposo cocine los fines de semana. Lo que me preocupa es el trabajo: me preocupa que la empresa cierre la oficina de mi ciudad y que tengamos que mudarnos lejos de mi familia. Pero intento no pensar mucho en eso y disfrutar el día a día.";
+    expect(g("U44.L05.a12", life).correct).toBe(true);
+    expect(g("U44.L05.a12", life.replace("me preocupa que la empresa cierre", "me preocupa que la empresa va a cerrar")).correct).toBe(false);
   });
 });

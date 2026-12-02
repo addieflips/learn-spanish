@@ -367,6 +367,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*te recomiendo que…, te sugiero que…*", "*es importante que…, es mejor que…*", "*no dejes de…, ojalá que…*"],
     placeholder: "Bienvenido a mi ciudad. Te recomiendo que…",
   },
+  {
+    id: "J.U44",
+    unit: "U44",
+    title: "Esta semana me sentí…",
+    prompt: "How you felt this week and why: what made you happy, what worried you or bothered you.",
+    tryToUse: ["*me sentí…, estaba…*", "*me da coraje que…, me alegra que…*", "*un poco, bastante, súper*"],
+    placeholder: "Esta semana me sentí…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
