@@ -920,6 +920,21 @@ test("Unit 39: an opinion needs its que", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 40: the que never disappears", async ({ page }) => {
+  await page.goto("/unidad/u40");
+  await expect(page.getByRole("heading", { name: "El lugar donde vivo" })).toBeVisible();
+  await expect(page.getByText("0 of 7 finished")).toBeVisible();
+
+  await page.goto("/leccion/u40-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Que une dos ideas", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Tengo una vecina hace tamales");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
