@@ -112,6 +112,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G126", kind: "gramatica", name: "Ser for where and when an event takes place" },
   { id: "P19", kind: "pragmatica", name: "Congratulating and celebrating: ¡Felicidades!, invitations to a party" },
   { id: "P12", kind: "pragmatica", name: "Softening advice and opinions: tienes que → deberías → yo que tú… → ¿y si…?" },
+  { id: "P18", kind: "pragmatica", name: "Courtesy at work: usted in an interview until the other person offers tú, polite questions" },
   { id: "P11", kind: "pragmatica", name: "Softening a request: porfa, tantito, ¿me pasa…? instead of a bare command" },
   { id: "G35", kind: "gramatica", name: "The regular preterite: -ar, -er and -ir verbs" },
   { id: "G39", kind: "gramatica", name: "Past time words (ayer, anoche, la semana pasada, hace…) and ya / todavía no" },

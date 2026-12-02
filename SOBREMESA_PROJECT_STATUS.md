@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 41, Trabajo y estudios, and the B1.2 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-41.ts`, 5 lessons (U41.L01–L05), from Unidad 41 of the B1 curriculum. This finishes course B1.2 (Units 37–41).
+
+- **L01:** work and study words with Mexican institutions and register [V] (*el aguinaldo, las prestaciones, titularse, el servicio social; la chamba, echarle ganas*). Three people talk about their work as a transcript until audio is reviewed. *Trabajo por una empresa* and *soy una contadora* get their own feedback (the second is accepted with a note).
+- **L02:** the false friends *actualmente, realizar, librería, éxito, asistir, molestar*, each in a translation with its trap (`falso-amigo`); *aplicar a un trabajo* is accepted with a note [V].
+- **L03 (CO):** a made-up job offer at a café in Querétaro and a CV: what they ask for and offer, the one requirement missing from the CV, and whether she's a good candidate.
+- **L04 (P18):** an interview with *usted* (any *tú* form fails the turn): experience with the perfect, two reasons, an honest «no, pero…», a goal in the future and a polite question; «El trabajo de mis sueños» for the Journal.
+- **L05, B1.2 course check:** `B1_2_COURSE_CHECK` in `level-check.ts`, two parts at 80 %: comprehension 8 (a forum about the four-day week with inference and intention, and a cooking-workshop ad) and writing 6 (future, conditional, *si* + present and a relative, interleaved; advice to Toño with a condition and an opinion; an opinion of 120+ words). Listening and speaking are pending. Nothing is locked.
+- **Also:** the Unit 40 model review («Mi lugar favorito») now has the 120 words it asks for.
+- **New concept:** P18. Journal prompt J.U41.
+- **Differences from the curriculum doc:** L01's listening is a transcript; L02 has eight translations, no email to correct; the check's forum is about 250 words (doc: 450), the advice asks for 80+ words (doc: 100–140) and the opinion 120+ (doc: 140–180), within the 16-activity limit.
+- **Tests:** grading tests for Unit 41, B1.2 course check tests, and an end-to-end test of the check's first part on phone and desktop.
+
 ## B1 lessons: Unit 40, El lugar donde vivo (December 2, 2026)
 
 `src/lib/curriculum/units/unit-40.ts`, 7 lessons (U40.L01–L07), from Unidad 40 of the B1 curriculum.
