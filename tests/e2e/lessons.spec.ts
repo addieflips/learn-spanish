@@ -657,6 +657,22 @@ test("Unit 22: irregular stems take no accent mark", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 23: only -ir verbs change in the past, and only él and ellos", async ({ page }) => {
+  await page.goto("/unidad/u23");
+  await expect(page.getByRole("heading", { name: "De viaje" })).toBeVisible();
+  await expect(page.getByText("0 of 9 finished")).toBeVisible();
+
+  await page.goto("/leccion/u23-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Pidió, durmió, se sintió", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /El mesero nos ___ rápido/ })).toBeVisible();
+  await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/Servir.*él.*sirvió/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

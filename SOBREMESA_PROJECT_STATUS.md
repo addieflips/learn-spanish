@@ -6,6 +6,17 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 23, De viaje (December 2, 2026)
+
+`src/lib/curriculum/units/unit-23.ts`, 9 lessons (U23.L01–L09), from Unidad 23 of the A2 curriculum.
+
+- **What it teaches:** travelling in Mexico (*la central, la taquilla, el boleto redondo, la caseta, la reservación, quedarse en*); the rest of the preterite (G37): spelling changes in *yo* (*llegué, busqué, empecé*), *-y-* (*leyó, oyó, se me cayó*) and the *-ir* stem change in *él / ellos* only (*pidió, durmió, se sintió*: «the sandal»); the weather in the past (*hizo calor, llovió, estuvo nublado*; closes C05-15); *hace* + time and *desde hace* (G40). Then a travel blog from Oaxaca, telling your last trip at the *sobremesa* (*usted* with the host, *tú* with her son), and the unit check.
+- **Spelling and accent marks count** in the dictations (Lesson 2 and the check).
+- **New concepts:** G37 and G40. New error tags: `ortografico-yo`, `y-entre-vocales`, `raiz-ir-preterito`, `clima-fue`, `lluvio`, `hace-for`, `hace-orden`, `llevar-gerundio` (accepted with a note: correct, practised later).
+- **Regional forms:** *reserva* (outside Mexico) accepted with a note; *ticket* for a bus ticket flagged as a false friend (in Mexico it's a receipt); *empacar* and *hacer la maleta* both taught.
+- **Also:** made-up bus line and hostel («Autobuses del Sur», «Hostal La Ceiba»); real places (Monte Albán, San Bartolo Coyotepec). Journal prompt J.U23.
+- **Tests:** grading tests for Unit 23 and an end-to-end test of lesson 4 on phone and desktop.
+
 ## A2 lessons: Unit 22, Fui, hice, tuve (December 2, 2026)
 
 `src/lib/curriculum/units/unit-22.ts`, 7 lessons (U22.L01–L07), from Unidad 22 of the A2 curriculum.

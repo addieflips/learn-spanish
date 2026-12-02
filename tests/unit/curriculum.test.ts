@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -44,6 +44,7 @@ describe("lesson content", () => {
     expect(UNITS[19].lessons.map((l) => l.id)).toEqual(lessonIds("U20", 8));
     expect(UNITS[20].lessons.map((l) => l.id)).toEqual(lessonIds("U21", 8));
     expect(UNITS[21].lessons.map((l) => l.id)).toEqual(lessonIds("U22", 7));
+    expect(UNITS[22].lessons.map((l) => l.id)).toEqual(lessonIds("U23", 9));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1025,5 +1026,58 @@ describe("grading in Unit 22", () => {
     expect(g("U22.L06.a05", "Primero comimos mole y luego hicimos una fiesta.").correct).toBe(true);
     expect(g("U22.L07.a07", "trajieron")).toMatchObject({ correct: false, errorTag: "jieron" });
     expect(g("U22.L07.a11", "Llegamos tarde y ella cocino")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+  });
+});
+
+describe("grading in Unit 23", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("travel words", () => {
+    expect(g("U23.L01.a02", "Guanajuato, at 5:30, platform 12").correct).toBe(true);
+    expect(g("U23.L01.a03", "one way").correct).toBe(false);
+    expect(g("U23.L01.a05", "un ticket redondo")).toMatchObject({ correct: true, errorTag: "falso-amigo" });
+    expect(g("U23.L01.a07", "una reserva")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U23.L01.a09", "Quedamos en un hostal")).toMatchObject({ correct: false, errorTag: "reflexivo-sin-pronombre" });
+    expect(g("U23.L01.a11", "¿A qué hora sale el autobús a Puebla? Quiero un boleto redondo.").correct).toBe(true);
+  });
+
+  test("spelling changes, -y- and the -ir stem change", () => {
+    expect(g("U23.L02.a04", "buscé")).toMatchObject({ correct: false, errorTag: "ortografico-yo" });
+    expect(g("U23.L02.a08", "almuercé")).toMatchObject({ correct: false, errorTag: "cambio-de-mas" });
+    expect(g("U23.L02.a10", "Llegue a las seis")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U23.L02.a10", "Llegé a las seis")).toMatchObject({ correct: false, errorTag: "ortografico-yo" });
+    expect(g("U23.L02.a13", "Llegué a Monterrey, busqué un taxi y comí cabrito.").correct).toBe(true);
+    expect(g("U23.L02.a13", "Llegé a la ciudad, buscé un hotel y pagé.")).toMatchObject({ correct: false, errorTag: "ortografico-yo" });
+    expect(g("U23.L03.a03", "leieron")).toMatchObject({ correct: false, errorTag: "y-entre-vocales" });
+    expect(g("U23.L03.a09", "Oí que el autobús salió tarde, así que esperé y compré un café.").correct).toBe(true);
+    expect(g("U23.L04.a06", "dormió")).toMatchObject({ correct: false, errorTag: "raiz-ir-preterito" });
+    expect(g("U23.L04.a08", "nos divirtimos")).toMatchObject({ correct: false, errorTag: "cambio-de-mas" });
+    expect(g("U23.L04.a09", "piensó")).toMatchObject({ correct: false, errorTag: "cambio-de-mas" });
+    expect(g("U23.L04.a11", "Papá pidió cecina, durmió mal y se sintió cansado.").correct).toBe(true);
+    expect(g("U23.L04.a11", "Mi papá pedió cecina y dormió mal.")).toMatchObject({ correct: false, errorTag: "raiz-ir-preterito" });
+  });
+
+  test("the weather in the past and hace", () => {
+    expect(g("U23.L05.a05", "Lluvió toda la tarde")).toMatchObject({ correct: false, errorTag: "lluvio" });
+    expect(g("U23.L05.a08", "El viernes hizo calor, el sábado llovió y el domingo estuvo nublado.").correct).toBe(true);
+    expect(g("U23.L05.a08", "El viernes fue calor y el sábado lluvió.")).toMatchObject({ correct: false, errorTag: "clima-fue" });
+    expect(g("U23.L06.a04", "Hace tres años fui a Cancún").correct).toBe(true);
+    expect(g("U23.L06.a05", "Estudio español por seis meses")).toMatchObject({ correct: false, errorTag: "hace-for" });
+    expect(g("U23.L06.a05", "Llevo seis meses estudiando español")).toMatchObject({ correct: true, errorTag: "llevar-gerundio" });
+    expect(g("U23.L06.a08", "Me casé hace ocho años y tuve a mi hija hace cinco. Vivo en Puebla desde hace tres años.").correct).toBe(true);
+    expect(g("U23.L06.a08", "Vivo en Guadalajara por tres años.")).toMatchObject({ correct: false, errorTag: "hace-for" });
+    expect(g("U23.L06.a09", "Empecé hace dos años y vivo aquí desde 2020.").correct).toBe(true);
+  });
+
+  test("the blog, the sobremesa and the check", () => {
+    expect(g("U23.L07.a04", "they got lost").correct).toBe(true);
+    expect(g("U23.L07.a08", "we got lost").correct).toBe(true);
+    expect(g("U23.L08.a03", "Fui a Guanajuato por dos meses.")).toMatchObject({ correct: false, errorTag: "hace-for" });
+    expect(g("U23.L08.a05", "Fue frío y mi amigo se sentió mal.")).toMatchObject({ correct: false, errorTag: "clima-fue" });
+    expect(g("U23.L08.a06", "¿Usted ya fue a Guanajuato?").correct).toBe(true);
+    expect(g("U23.L08.a07", "Le recomiendo el Pípila.")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U23.L09.a09", "El niño durmio en el carro")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U23.L09.a11", "Vivo en Querétaro por cuatro años")).toMatchObject({ correct: false, errorTag: "hace-for" });
   });
 });
