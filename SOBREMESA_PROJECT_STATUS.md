@@ -6,6 +6,17 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 21, ¿Ya comiste? (December 2, 2026)
+
+`src/lib/curriculum/units/unit-21.ts`, 8 lessons (U21.L01–L08), the first unit of Course A2.2 *Lo que pasó*.
+
+- **What it teaches:** past time words (*ayer, anoche, antier, la semana pasada, hace dos días*), the regular preterite of *-ar* and *-er/-ir* verbs (G35), the accent mark that separates *hablo* from *habló* (F23 applied), and *ya / todavía no* with the preterite, the Mexican way to ask about the recent past (*¿Ya comiste?*, G39). Then Ana's Saturday (a story with a lost phone), a Monday chat at the office with reactions (*¡Qué padre!*), and the unit check.
+- **Accent marks count (M5)** in Lesson 4 and in the unit check's dictations: there the form without the accent mark is marked wrong with the tag `preterito-tilde` (it's another word), instead of being accepted with a note as elsewhere.
+- **New concepts:** G35 and G39. New error tags: `presente-por-pasado`, `preterito-ar-en-er`, `preterito-tilde`, `ya-todavia`, `hablastes` (accepted with a note: heard a lot, not standard), `persona-preterito`, `salgue`, `imperfecto-por-preterito`, `pasado-concordancia`, `hace-atras`.
+- **Regional forms:** *¿Has comido?* and *ya he terminado* (Spain) accepted with a note; *ayer noche* accepted as another country's form; *antier* taught as Mexican with *anteayer* shown; *regresar algo* = to give back.
+- **Also:** Journal prompt J.U21; dictations carry a `listen` version and become real dictation once reviewed audio exists.
+- **Tests:** grading tests for Unit 21 (including the strict accent marks) and an end-to-end test of lesson 4 on phone and desktop.
+
 ## A2 lessons: Unit 20, Mi gente, and the A2.1 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-20.ts`, 8 lessons (U20.L01–L08), from Unidad 20 of the A2 curriculum.

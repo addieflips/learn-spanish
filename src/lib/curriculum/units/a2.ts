@@ -2,7 +2,7 @@
 // counted in a learner's paragraph, paragraphs, and dictations that wait for
 // reviewed audio. Server-only, like the units that use them.
 import type { TypeActivity } from "../types";
-import { write } from "./a1";
+import { W, write } from "./a1";
 
 /** A whole word or phrase in a learner's text, without consuming what follows (so it can be counted). */
 export const at = (x: string) => `(^|[ ¿¡,])${x}(?=[ ,.!?]|$)`;
@@ -27,4 +27,36 @@ export function dictation(id: string, concept: string, english: string, answers:
     placeholder: "en español",
     ...extra,
   });
+}
+
+// ---------------------------------------------------------------------------
+// The past (Course A2.2, Unit 21 on)
+
+/** Past time words: *ayer, anoche, la semana pasada, hace dos días, el sábado…* */
+export const PAST_MARKER = `(ayer|anoche|antier|anteayer|la semana pasada|el mes pasado|el a[ñn]o pasado|hace (un rato|rato|${W} ${W})|el (lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)( pasado)?|el fin( de semana)?|(hoy )?en la (mañana|manana|tarde|noche)|en \\d{4})`;
+/** The irregular preterites of Unit 22 (and *hubo*). */
+export const IRR_PRET =
+  "(fui|fuiste|fue|fuimos|fueron|tuve|tuviste|tuvo|tuvimos|tuvieron|estuve|estuviste|estuvo|estuvimos|estuvieron|pude|pudiste|pudo|pudimos|pudieron|puse|pusiste|puso|pusimos|pusieron|supe|supiste|supo|supimos|supieron|quise|quisiste|quiso|quisimos|quisieron|vine|viniste|vino|vinimos|vinieron|hice|hiciste|hizo|hicimos|hicieron|dije|dijiste|dijo|dijimos|dijeron|traje|trajiste|trajo|trajimos|trajeron|di|diste|dio|dimos|dieron|vi|viste|vio|vimos|vieron|hubo)";
+/** -ar stems learners may write without the accent mark (*trabaje*): still counted as a past form; the accent is noted elsewhere. */
+const AR_STEM = "(trabaj|cen|desayun|llam|bail|camin|regres|cocin|estudi|compr|levant|bañ|ban|limpi|visit|pase|platic|termin|tom|escuch|mir|nad|habl|pas|cant|lav|prepar|ayud|manej|viaj|descans|us)";
+const ERIR_STEM = "(com|viv|sal|escrib|abr|aprend|vend|conoc|perd|recib|beb|corr|sub|decid|le|dorm|ped|volv)";
+/** One preterite form, regular or irregular, for counting in a learner's text. */
+export const PRET = `(${W}(é|ó|aste|iste|astes|istes|aron|ieron|í|ió|imos)|${AR_STEM}e|${ERIR_STEM}(i|io)|${IRR_PRET})`;
+
+const stripAccents = (s: string) => s.normalize("NFD").replace(/\u0301/g, "").normalize("NFC");
+
+/**
+ * Where the accent mark counts (M5: dictations and the accent lessons): the
+ * form without it is another word (*hablo / habló*), so it is wrong, tagged
+ * `preterito-tilde`, never accepted with a note.
+ */
+export function strictAccents(activity: TypeActivity, feedback: string): TypeActivity {
+  const all = [...activity.answers, ...(activity.accepted ?? []).map((a) => a.answer)];
+  const own = new Set(activity.answers);
+  const wrong = [...(activity.wrong ?? [])];
+  for (const a of all) {
+    const b = stripAccents(a);
+    if (b !== a && !own.has(b) && !wrong.some((w) => w.answer === b)) wrong.push({ answer: b, feedback, tag: "preterito-tilde" });
+  }
+  return { ...activity, accepted: (activity.accepted ?? []).filter((a) => !wrong.some((w) => w.answer === a.answer)), wrong };
 }

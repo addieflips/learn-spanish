@@ -2172,6 +2172,102 @@
       "activities": [
         "U18.L07.a04"
       ]
+    },
+    {
+      "ref": "la-semana-pasada-fue-mi-cumpleaños",
+      "text": "La semana pasada fue mi cumpleaños",
+      "note": "«La semana pasada fue mi cumpleaños», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L01.a07"
+      ]
+    },
+    {
+      "ref": "ayer-juan-compró-el-pan",
+      "text": "Ayer Juan compró el pan",
+      "note": "«Ayer Juan compró el pan», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L04.a05"
+      ]
+    },
+    {
+      "ref": "mi-hermano-llegó-ayer",
+      "text": "Mi hermano llegó ayer",
+      "note": "«Mi hermano llegó ayer», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L04.a06"
+      ]
+    },
+    {
+      "ref": "tomé-el-metro",
+      "text": "Tomé el metro",
+      "note": "«Tomé el metro», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L04.a07"
+      ]
+    },
+    {
+      "ref": "cantó-en-la-fiesta",
+      "text": "Cantó en la fiesta",
+      "note": "«Cantó en la fiesta», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L04.a08"
+      ]
+    },
+    {
+      "ref": "habló-con-la-maestra",
+      "text": "Habló con la maestra",
+      "note": "«Habló con la maestra», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L04.a09"
+      ]
+    },
+    {
+      "ref": "visitamos-un-museo",
+      "text": "Visitamos un museo",
+      "note": "«Visitamos un museo», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L06.a08"
+      ]
+    },
+    {
+      "ref": "cenó-en-casa-de-sus-papás",
+      "text": "Cenó en casa de sus papás",
+      "note": "«Cenó en casa de sus papás», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L06.a09"
+      ]
+    },
+    {
+      "ref": "trabajó-el-sábado",
+      "text": "Trabajó el sábado",
+      "note": "«Trabajó el sábado», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L08.a07"
+      ]
+    },
+    {
+      "ref": "compré-tortillas",
+      "text": "Compré tortillas",
+      "note": "«Compré tortillas», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L08.a08"
+      ]
+    },
+    {
+      "ref": "ya-comiste",
+      "text": "¿Ya comiste?",
+      "note": "«¿Ya comiste?», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L08.a09"
+      ]
+    },
+    {
+      "ref": "mi-hijo-llegó-anoche",
+      "text": "Mi hijo llegó anoche",
+      "note": "«Mi hijo llegó anoche», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U21.L08.a10"
+      ]
     }
   ]
 }

@@ -183,6 +183,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*mi compadre, mi vecina, mi cuñado…*", "*conozco a… / sé que…*", "*visito a…*, and *la fiesta es en…*"],
     placeholder: "Mi vecina Ana es…",
   },
+  {
+    id: "J.U21",
+    unit: "U21",
+    title: "Ayer",
+    prompt: "What did you do yesterday, from morning to night? Then: what have you already done this week, and what not yet?",
+    tryToUse: ["*-é, -aste, -ó* and *-í, -iste, -ió*", "*ayer, anoche, en la tarde*", "*ya… / todavía no…*"],
+    placeholder: "Ayer me levanté…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
