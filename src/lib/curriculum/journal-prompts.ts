@@ -303,6 +303,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*¿Te conté…? Te va a dar risa*", "*se me olvidó, se me cayó*", "*—¿Qué pasó? —me preguntó.*"],
     placeholder: "¿Te conté lo que me pasó…?",
   },
+  {
+    id: "J.U36",
+    unit: "U36",
+    title: "Una noticia de mi barrio",
+    prompt: "Something that happened recently where you live, told to a friend: what, where, when, who says so, and what happens next.",
+    tryToUse: ["*¿Supiste que…? Fíjate que…*", "*según…, dicen que…*", "*pasó, fue, había, estaba…*"],
+    placeholder: "¿Supiste que…?",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

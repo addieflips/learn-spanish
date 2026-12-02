@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 36, Noticias de la colonia, and the B1.1 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-36.ts`, 4 lessons (U36.L01–L04), from Unidad 36 of the B1 curriculum. This finishes course B1.1 (Units 32–36).
+
+- **L01 (G54, recognition only):** *había* + participle as «what had happened before»: Lucía's Saturday without *conchas*, order and cause questions, and *había* = there was kept apart. No activity in B1 asks for the pluperfect (CU2); a test checks that no written model uses it.
+- **L02 (CO):** a news item in the made-up «La Voz de Santa María» (a tree falls on two cars in a storm): the six questions, what had happened before, an inference and the paper's intention, and the learner's own headline.
+- **L03 (ES):** summarising in one's own words: `noLongCopy()` (new, `units/b1.ts`) rejects any run of six words copied from the source; a summary of a plant fair and a chat with Toño, including saying the news doesn't say (*No dice, pero…*).
+- **L04, B1.1 course check:** `B1_1_COURSE_CHECK` in `level-check.ts`, two parts reported «Logrado / Todavía no» at 80 %: comprehension 7 (a neighbour's flood story as a transcript, and a book-fair news item with a pluperfect order question) and writing 7 (five interleaved past forms, a 120+ word story from four panels with *se le…*, three markers and two lines of dialogue, and a summary). Listening and speaking are listed as pending, as in the earlier checks. Nothing is locked.
+- **Shared B1 builders:** `units/b1.ts` (markers, *estaba* + gerund, the accidental *se*, dialogue lines, `noLongCopy`); Unit 35 uses it. Unit 32 still has its own copies of the first two (already in its PR), to fold in later.
+- **New concept:** G54. Journal prompt J.U36.
+- **Differences from the curriculum doc:** the check has 7 comprehension questions instead of 10 and 5 interleaved forms instead of 12, and the story asks for 120+ words (doc: 150–200), within the 16-activity limit; the two parts are one lesson that can be paused between parts, not two separate sittings.
+- **Tests:** grading tests for Unit 36, B1.1 course check tests, and an end-to-end test of the check's first part on phone and desktop.
+
 ## B1 lessons: Unit 35, ¡No me digas! (December 2, 2026)
 
 `src/lib/curriculum/units/unit-35.ts`, 6 lessons (U35.L01–L06), from Unidad 35 of the B1 curriculum.
