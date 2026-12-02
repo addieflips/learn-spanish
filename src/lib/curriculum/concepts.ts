@@ -123,6 +123,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G51", kind: "gramatica", name: "Preterite or imperfect in a story: the scene (imperfect) and the actions (preterite)" },
   { id: "G52", kind: "gramatica", name: "Change and continuity: soler + infinitive, ya no, todavía, seguir + gerund, dejar de" },
   { id: "G53", kind: "gramatica", name: "The present perfect: he + participle, irregular participles, and when Mexico prefers the preterite" },
+  { id: "G54", kind: "gramatica", name: "The pluperfect, for recognition: había + participle (what had happened before)" },
   { id: "G69", kind: "gramatica", name: "The accidental se: se me olvidó, se le cayeron (the verb agrees with the thing)" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

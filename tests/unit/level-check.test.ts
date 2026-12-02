@@ -173,3 +173,27 @@ describe("A2 level check content", () => {
     expect(LEVEL_CHECKS_BY_LEVEL.map((c) => c.level)).toEqual(["A2", "A1"]);
   });
 });
+
+describe("B1.1 course check content", () => {
+  const check = levelCheckFor("U36.L04")!;
+  const courseLesson = LESSONS.find((l) => l.lesson.id === "U36.L04")!.lesson;
+  const courseGraded = courseLesson.activities.filter(isGraded);
+
+  test("every graded activity of U36.L04 counts for exactly one part, none multiple choice", () => {
+    const counted = check.parts.flatMap((p) => p.items);
+    expect(new Set(counted).size).toBe(counted.length);
+    expect([...counted].sort()).toEqual(courseGraded.map((a) => a.id).sort());
+    for (const a of courseGraded) expect(a.kind, a.id).not.toBe("choice");
+  });
+
+  test("comprehension 7, writing 7, reported as B1.1, one miss per part still Logrado", () => {
+    expect(check.level).toBe("B1.1");
+    expect(check.parts.map((p) => [p.id, p.items.length])).toEqual([
+      ["lectura", 7],
+      ["escritura", 7],
+    ]);
+    const run = (wrong: string[]) => check.parts.flatMap((p) => p.items).map((activityId) => ({ activityId, correct: !wrong.includes(activityId) }));
+    expect(byPart(levelCheckFromRun(check, run(["U36.L04.a05", "U36.L04.a14"])))).toEqual({ lectura: true, escritura: true });
+    expect(byPart(levelCheckFromRun(check, run(["U36.L04.a14", "U36.L04.a15"]))).escritura).toBe(false);
+  });
+});

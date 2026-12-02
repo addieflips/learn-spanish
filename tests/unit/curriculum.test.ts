@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -57,6 +57,7 @@ describe("lesson content", () => {
     expect(UNITS[32].lessons.map((l) => l.id)).toEqual(lessonIds("U33", 5));
     expect(UNITS[33].lessons.map((l) => l.id)).toEqual(lessonIds("U34", 6));
     expect(UNITS[34].lessons.map((l) => l.id)).toEqual(lessonIds("U35", 6));
+    expect(UNITS[35].lessons.map((l) => l.id)).toEqual(lessonIds("U36", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1662,5 +1663,49 @@ describe("grading in Unit 35", () => {
       "¿Te conté lo que me pasó en mi primer día de trabajo? Te va a dar risa. Era lunes y yo estaba muy nerviosa. Llegué temprano a la oficina y saludé a todos con una sonrisa. A las diez tenía una presentación importante con el director. Abrí la computadora y de repente me di cuenta de que se me olvidó la memoria con la presentación en mi casa.\n—¿Todo bien? —me preguntó el director.\n—Sí, sí, un momento —le contesté.\nEntonces le hablé a mi roomie y ella me mandó el archivo por correo. Al final la presentación salió muy bien, el director me felicitó y nadie supo nada de mi problema. Desde entonces siempre guardo todo en la nube.";
     expect(g("U35.L05.a07", story).correct).toBe(true);
     expect(g("U35.L05.a07", story.replace("\n—¿Todo bien? —me preguntó el director.\n—Sí, sí, un momento —le contesté.", " El director me preguntó si todo estaba bien.")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 36", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the pluperfect is understood, never asked for", () => {
+    expect(g("U36.L01.a05", "A lady had bought fifty for a party").correct).toBe(true);
+    expect(g("U36.L01.a06", "No, it was still closed").correct).toBe(true);
+    expect(g("U36.L01.a06", "Yes it was open").correct).toBe(false);
+    expect(g("U36.L01.a09", "Toño, before she got home").correct).toBe(true);
+    expect(g("U36.L02.a06", "The neighbours had asked the alcaldía to check it").correct).toBe(true);
+    expect(g("U36.L02.a09", "To ask readers for photos").correct).toBe(true);
+    expect(g("U36.L02.a10", "Tormenta tira árbol sobre coches").correct).toBe(true);
+    // No productive pluperfect anywhere in B1 (CU2).
+    for (const { a } of activities.filter(({ a }) => a.id.startsWith("U36."))) {
+      const model = (a as { answers?: string[]; activityType?: string }).answers?.[0] ?? "";
+      if (["OP", "EC", "JO", "TS"].includes((a as { activityType?: string }).activityType ?? "")) {
+        expect(model, a.id).not.toMatch(/hab[ií]a(n|mos|s)? [a-záéíóúñ]+(ado|ido|to|cho)\b/);
+      }
+    }
+  });
+
+  test("summaries in one's own words", () => {
+    const own =
+      "¿Supiste que el domingo hubo una feria de plantas en la Alameda? Fue un montón de gente y los nopales se terminaron temprano. Según el periódico, a todos les gustó, pero no había suficientes baños. La alcaldía quiere hacerla cada mes, así que podemos ir juntos la próxima vez.";
+    expect(g("U36.L03.a03", own).correct).toBe(true);
+    expect(g("U36.L03.a03", own.replace("Fue un montón de gente", "Llegaron más de dos mil personas. Había vendedores de Xochimilco con flores")).correct).toBe(false);
+    expect(g("U36.L03.a04", "Fíjate que con la tormenta se cayó un árbol enorme en mi calle.").correct).toBe(true);
+    expect(g("U36.L03.a06", "No dice, pero seguro el seguro paga.").correct).toBe(true);
+    expect(g("U36.L03.a06", "Cuesta mucho.").correct).toBe(false);
+  });
+
+  test("the course check", () => {
+    expect(g("U36.L04.a03", "The street had turned into a river").correct).toBe(true);
+    expect(g("U36.L04.a08", "Because people had already gone home").correct).toBe(true);
+    expect(g("U36.L04.a10", "Vi")).toMatchObject({ correct: false, errorTag: "interrupcion-imperfecto" });
+    expect(g("U36.L04.a11", "olvidó")).toMatchObject({ correct: false, errorTag: "se-accidental-concordancia" });
+    expect(g("U36.L04.a12", "estuviste")).toMatchObject({ correct: true, errorTag: "preterito-experiencia" });
+    const story =
+      "Era viernes en la mañana y hacía un sol precioso. Hana y Lucía estaban en la central de autobuses con sus maletas y estaban muy emocionadas. Primero todo salió bien: subieron al camión y platicaron mucho. Mientras viajaban, Hana buscó su cartera en la bolsa, pero no la encontró. ¡Se le olvidó en el café de la central!\n—¿Qué voy a hacer sin dinero? —preguntó Hana.\n—Tranquila, yo te invito todo —le contestó Lucía.\nCuando llegaron a Veracruz, llovía muchísimo y el hotel estaba cerrado. De repente una señora muy amable salió de su casa y les ofreció un cuarto. Al final cenaron juntas, probaron un pescado delicioso y se rieron toda la noche. Al día siguiente Hana encontró su cartera: ¡la tenía Lucía en su maleta!";
+    expect(g("U36.L04.a14", story).correct).toBe(true);
+    expect(g("U36.L04.a14", story.replace("¡Se le olvidó en el café de la central!", "")).correct).toBe(false);
   });
 });

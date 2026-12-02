@@ -861,6 +861,20 @@ test("Unit 35: the accidental se agrees with the thing", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 36: the B1.1 course check opens with its comprehension part", async ({ page }) => {
+  await page.goto("/unidad/u36");
+  await expect(page.getByRole("heading", { name: "Noticias de la colonia" })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u36-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lo que puedes hacer al terminar B1.1", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Parte 1/ })).toBeVisible();
+  await expect(page.getByText(/estaba viendo el fútbol/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
