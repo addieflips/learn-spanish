@@ -447,6 +447,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*en primer lugar, además, por ejemplo*", "*es cierto que…, aunque…*", "*por lo tanto, en conclusión*"],
     placeholder: "Hoy en día…",
   },
+  {
+    id: "J.U54",
+    unit: "U54",
+    title: "Si pudiera…",
+    prompt: "A life you imagine: what you would do if you had a free year, where you would live if you could choose, and one wish that is hard right now.",
+    tryToUse: ["*si* + imperfecto de subjuntivo + condicional", "*ojalá pudiera…*", "*como si…*"],
+    placeholder: "Si tuviera un año libre…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

@@ -147,6 +147,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G85", kind: "gramatica", name: "Discourse markers for arguing: conceding and keeping a position (aun así, de todos modos, si bien, no obstante), adding and concluding" },
   { id: "G73", kind: "gramatica", name: "Relative clauses with the subjunctive: an antecedent that is unknown (busco un depa que tenga), denied (no hay nadie que sepa) or asked about (¿hay alguien que pueda…?); known antecedents take the indicative" },
   { id: "G74", kind: "gramatica", name: "Doubt, probability and denied opinion: creo que / estoy seguro de que + indicative; no creo que, dudo que, es posible que, puede que + subjunctive; a lo mejor + indicative; quizás, tal vez + either mood" },
+  { id: "G75", kind: "gramatica", name: "Imperfect subjunctive: formed from the ellos preterite (tuvieron → tuviera; nosotros with an accent mark; -se recognised); in unlikely wishes (ojalá pudiera) and unreal comparisons (como si fuera)" },
+  { id: "G76", kind: "gramatica", name: "Unreal conditions about the present or future: si + imperfect subjunctive, conditional (si tuviera tiempo, iría); never si + conditional or present subjunctive" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

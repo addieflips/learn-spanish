@@ -41,3 +41,28 @@ export const CONTRAST = "(pero|sin embargo|aunque|aun as[ií]|de todos modos|de 
 
 /** The note for open texts checked with a B2 rubric (CB2-5, curriculum §10.3). */
 export const RUBRIC_NOTE = "B2 rubric: the points listed are checked now; overall judgement (relevance, flow, accuracy) is «pendiente de revisión» until the tutor can mark it.";
+
+// ---------------------------------------------------------------------------
+// Hypotheses and the imperfect subjunctive (B2.2, Unit 54 on)
+
+/** An optional subject pronoun before the verb (*si yo fuera…*). */
+export const PRON = "((yo|t[uú]|[eé]l|ella|usted|nosotros|nosotras|ellos|ellas|ustedes) )?";
+/**
+ * An imperfect subjunctive in *-ra* (or *-se*, recognised): *hablara,
+ * tuviéramos, fueran, leyera, hablase*. Words like *para, cara, ahora* are
+ * excluded.
+ */
+export const IMP_SUBJ =
+  "(?!(para|cara|clara|ahora|hora|afuera|pera|madera|carrera|era|eras|eran|éramos|fiera|sera|tierra|guerra|perra|barra|parra)(?=[ ,.;:!?]|$))([a-záéíóúñü]*(ara|aras|áramos|aramos|aran|iera|ieras|iéramos|ieramos|ieran|yera|yeras|yéramos|yeran|era|eras|éramos|eran|ase|ases|ásemos|asen|iese|ieses|iésemos|iesen))";
+/** A conditional: *iría, tendríamos, harían*. */
+export const COND = "[a-záéíóúñü]+r(í|i)(a|as|amos|an)";
+/** *Si* + imperfect subjunctive (an unreal condition). */
+export const SI_IRREAL = `si ${PRON}${CLITICS}${IMP_SUBJ}`;
+/** Never the conditional after *si* (*si tendría*). */
+export const NO_SI_COND = `(?!.*${at(`si ${PRON}${CLITICS}${COND}`)})`;
+/** Never the present subjunctive after *si* (*si tenga*). */
+export const NO_SI_PRES_SUBJ = `(?!.*${at(`si ${PRON}${CLITICS}(tenga|tengas|tengamos|tengan|sea|seas|seamos|sean|pueda|puedas|podamos|puedan|haya|hayas|vaya|vayas|sepa|sepas|est[eé]|est[eé]s|haga|hagas|quiera|quieras|viva|vivas|gane|ganes)`)})`;
+/** *Ojalá* + imperfect subjunctive (an unlikely wish). */
+export const OJALA_IMP = `ojal[aá]( que)? ${PRON}${CLITICS}${IMP_SUBJ}`;
+/** Never the conditional after *ojalá* or *como si* (*ojalá podría, como si sería*). */
+export const NO_OJALA_COND = `(?!.*${at(`(ojal[aá]( que)?|como si) ${PRON}${CLITICS}${COND}`)})`;

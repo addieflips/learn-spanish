@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -75,6 +75,7 @@ describe("lesson content", () => {
     expect(UNITS[50].lessons.map((l) => l.id)).toEqual(lessonIds("U51", 5));
     expect(UNITS[51].lessons.map((l) => l.id)).toEqual(lessonIds("U52", 5));
     expect(UNITS[52].lessons.map((l) => l.id)).toEqual(lessonIds("U53", 5));
+    expect(UNITS[53].lessons.map((l) => l.id)).toEqual(lessonIds("U54", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2703,5 +2704,63 @@ describe("grading in Unit 53", () => {
   test("long answers go up to 3,000 characters", () => {
     expect(() => g("U53.L05.a15", "a ".repeat(1400))).not.toThrow();
     expect(() => g("U53.L05.a15", "a".repeat(3001))).toThrow();
+  });
+});
+
+describe("grading in Unit 54", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("forms from the ellos preterite, accent marks count on nosotros", () => {
+    expect(g("U54.L01.a04", "tenera")).toMatchObject({ correct: false, errorTag: "imp-subj-raiz" });
+    expect(g("U54.L01.a04", "tuviese")).toMatchObject({ correct: true, errorTag: "imp-subj-se-produccion" });
+    expect(g("U54.L01.a05", "fuéramos").correct).toBe(true);
+    expect(g("U54.L01.a05", "fueramos")).toMatchObject({ correct: false, errorTag: "imp-subj-tilde" });
+    expect(g("U54.L01.a08", "dijiera")).toMatchObject({ correct: false, errorTag: "imp-subj-raiz" });
+    expect(g("U54.L01.a09", "hicieramos")).toMatchObject({ correct: false, errorTag: "imp-subj-tilde" });
+    expect(g("U54.L01.a11", "estuvieses")).toMatchObject({ correct: true, errorTag: "imp-subj-se-produccion" });
+    expect(g("U54.L01.a15", "Ojalá tuviéramos más tiempo").correct).toBe(true);
+  });
+
+  test("real and unreal si", () => {
+    expect(g("U54.L02.a04", "ganarías")).toMatchObject({ correct: false, errorTag: "si-condicional" });
+    expect(g("U54.L02.a05", "llueva")).toMatchObject({ correct: false, errorTag: "si-presente-subjuntivo" });
+    expect(g("U54.L02.a06", "voy")).toMatchObject({ correct: false, errorTag: "si-irreal-presente" });
+    expect(g("U54.L02.a07", "quedamos").correct).toBe(true);
+    expect(g("U54.L02.a12", "Si me ganara la lotería, viajaría por el mundo. Viviría en Guanajuato. Si no tuviera que trabajar, aprendería a pintar.").correct).toBe(true);
+    expect(g("U54.L02.a12", "Si me ganaría la lotería, viajaría por el mundo. Viviría en Guanajuato. Aprendería a pintar.").correct).toBe(false);
+    expect(g("U54.L02.a12", "Si me gane la lotería, viajaría. Viviría en Guanajuato. Aprendería a pintar.").correct).toBe(false);
+    expect(g("U54.L02.a13", "Yo que tú, esperaría un poco y compararía precios.").correct).toBe(true);
+    expect(g("U54.L02.a13", "Si yo sería tú, esperaría un poco.").correct).toBe(false);
+  });
+
+  test("ojalá and como si", () => {
+    expect(g("U54.L03.a04", "podría")).toMatchObject({ correct: false, errorTag: "ojala-condicional" });
+    expect(g("U54.L03.a05", "lloviera").correct).toBe(true);
+    expect(g("U54.L03.a06", "es")).toMatchObject({ correct: false, errorTag: "como-si-presente" });
+    expect(g("U54.L03.a12", "Ojalá fuera viernes. Ojalá mi jefe me diera el día. Ojalá que no hiciera tanto frío.").correct).toBe(true);
+    expect(g("U54.L03.a12", "Ojalá fuera viernes. Ojalá mi jefe me daría el día. Ojalá que no hiciera frío.").correct).toBe(false);
+    expect(g("U54.L03.a13", "Ojalá pudiera, prima, pero tengo que trabajar. ¡Felicidades!").correct).toBe(true);
+    expect(g("U54.L03.a13", "Ojalá pueda ir.").correct).toBe(false);
+  });
+
+  test("Si yo fuera alcalde, and the radio interview", () => {
+    const text =
+      "Si yo fuera alcalde de Monterrey, haría muchos cambios en la ciudad. En primer lugar, si tuviera un buen presupuesto, invertiría en el transporte público para que la gente dejara el coche en casa. Compraría camiones modernos y haría más rutas. En segundo lugar, si pudiera cambiar una ley, prohibiría tirar basura en los parques y pondría más botes en todas las colonias. Así la ciudad estaría más limpia. En tercer lugar, si los jóvenes tuvieran más espacios, habría menos problemas en las calles, por eso abriría centros deportivos y talleres gratis. Aunque sería difícil conseguir el dinero, buscaría apoyo de empresas y del gobierno del estado. También escucharía a los vecinos cada mes, porque ellos conocen mejor que nadie los problemas de su colonia. Creo que con estos cambios Monterrey sería una ciudad más amable, más limpia y más segura para todos, y la gente estaría orgullosa de vivir en ella.";
+    expect(text.split(/\s+/).length).toBeGreaterThanOrEqual(150);
+    expect(g("U54.L04.a03", text).correct).toBe(true);
+    expect(g("U54.L04.a03", text.replace("si pudiera cambiar", "si podría cambiar")).correct).toBe(false);
+    expect(g("U54.L04.a05", "Si no hubiera dinero, pediría ayuda a las empresas.").correct).toBe(true);
+    expect(g("U54.L04.a05", "Pediría ayuda a las empresas.").correct).toBe(false);
+    expect(g("U54.L04.a06", "Hablaría con ellos y les preguntaría qué necesitan.").correct).toBe(true);
+  });
+
+  test("checks the Unit 54 check", () => {
+    expect(g("U54.L05.a03", "fueramos")).toMatchObject({ correct: false, errorTag: "imp-subj-tilde" });
+    expect(g("U54.L05.a05", "pasa")).toMatchObject({ correct: false, errorTag: "como-si-presente" });
+    expect(g("U54.L05.a07", "tendríamos")).toMatchObject({ correct: false, errorTag: "si-condicional" });
+    expect(g("U54.L05.a08", "sales").correct).toBe(true);
+    expect(g("U54.L05.a13", "Para nada. Yo que tú, primero visitaría Mérida unas semanas. Ojalá tuviera tu valor.").correct).toBe(true);
+    expect(g("U54.L05.a13", "Yo que tú, primero visitaría Mérida. Ojalá tengas suerte.").correct).toBe(false);
   });
 });
