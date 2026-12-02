@@ -2596,6 +2596,30 @@
       "activities": [
         "U32.L07.a15"
       ]
+    },
+    {
+      "ref": "has-visto-mis-llaves",
+      "text": "¿Has visto mis llaves?",
+      "note": "«¿Has visto mis llaves?», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U34.L02.a04"
+      ]
+    },
+    {
+      "ref": "ya-hice-la-tarea",
+      "text": "Ya hice la tarea.",
+      "note": "«Ya hice la tarea.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U34.L02.a05"
+      ]
+    },
+    {
+      "ref": "nunca-he-visto-el-mar-alguna-vez-has-probado-el-mole-hemos-vuelto-a-casa",
+      "text": "Nunca he visto el mar. ¿Alguna vez has probado el mole? Hemos vuelto a casa.",
+      "note": "«Nunca he visto el mar. ¿Alguna vez has probado el mole? Hemos vuelto a casa.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U34.L06.a15"
+      ]
     }
   ]
 }

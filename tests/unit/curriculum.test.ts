@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -55,6 +55,7 @@ describe("lesson content", () => {
     expect(UNITS[30].lessons.map((l) => l.id)).toEqual(lessonIds("U31", 4));
     expect(UNITS[31].lessons.map((l) => l.id)).toEqual(lessonIds("U32", 7));
     expect(UNITS[32].lessons.map((l) => l.id)).toEqual(lessonIds("U33", 5));
+    expect(UNITS[33].lessons.map((l) => l.id)).toEqual(lessonIds("U34", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1567,5 +1568,48 @@ describe("grading in Unit 33", () => {
       "Hace diez años vivía en Oaxaca con mis papás. Solía despertarme a las siete y caminaba a la escuela con mi hermano. En la tarde solíamos jugar en la calle hasta muy tarde y mi mamá nos llamaba para cenar. Los domingos íbamos al mercado con mi abuela y comíamos tamales.\n\nAhora vivo en la Ciudad de México y trabajo en una oficina. Ya no camino a ningún lado porque todo está lejos, y la ciudad es mucho más ruidosa que mi pueblo. Todavía hablo con mi hermano todos los días y sigo comiendo tlayudas cuando puedo. Me gusta mi vida ahora, pero creo que antes era más tranquila y a veces extraño mucho a mi familia y a mis amigos de allá.";
     expect(g("U33.L04.a03", life).correct).toBe(true);
     expect(g("U33.L04.a03", life.replace("Solía despertarme", "Me despertaba").replace("solíamos jugar", "jugábamos")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 34", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("form: haber + participle", () => {
+    expect(g("U34.L01.a04", "tengo trabajado")).toMatchObject({ correct: false, errorTag: "tener-por-haber" });
+    expect(g("U34.L01.a05", "a comido")).toMatchObject({ correct: true, errorTag: "ha-a" });
+    expect(g("U34.L01.a05", "ha comida")).toMatchObject({ correct: false, errorTag: "participio-concordancia" });
+    expect(g("U34.L01.a10", "He estudiado, he cocinado, hemos paseado y he dormido mucho.").correct).toBe(true);
+    expect(g("U34.L01.a10", "He estudiado y he cocinado.").correct).toBe(false);
+    expect(g("U34.L01.a11", "Ya he comprado los refrescos, pero todavía no he hecho el pastel.").correct).toBe(true);
+    expect(g("U34.L02.a06", "ha abrido")).toMatchObject({ correct: false, errorTag: "participio-regularizado" });
+    expect(g("U34.L02.a10", "hemos echo")).toMatchObject({ correct: false, errorTag: "echo-hecho" });
+    expect(g("U34.L02.a13", "Perdón, Toño ha roto un plato y yo no he lavado nada.").correct).toBe(true);
+    expect(g("U34.L02.a13", "Perdón, Toño ha rompido un plato y yo no he lavado nada.").correct).toBe(false);
+  });
+
+  test("use: experience, open period, a time, and today in Mexico", () => {
+    expect(g("U34.L03.a03", "He ido a Chiapas en 2019")).toMatchObject({ correct: false, errorTag: "perfecto-con-fecha" });
+    expect(g("U34.L03.a04", "probaste")).toMatchObject({ correct: true, errorTag: "preterito-experiencia" });
+    expect(g("U34.L03.a05", "he probado")).toMatchObject({ correct: false, errorTag: "perfecto-con-fecha" });
+    expect(g("U34.L03.a11", "has comido")).toMatchObject({ correct: true, errorTag: "perfecto-hoy" });
+    expect(g("U34.L03.a12", "He estado en Japón, nunca he visto la nieve y he leído mucho. Llegué a México en 2021 y me casé hace dos años.").correct).toBe(true);
+    expect(g("U34.L03.a12", "He estado en Japón en 2015, nunca he visto la nieve y he leído mucho. Llegué a México en 2021.").correct).toBe(false);
+    expect(g("U34.L04.a05", "She went to the supermarket and had lunch with her mother").correct).toBe(true);
+    expect(g("U34.L04.a09", "Hoy me he levantado tardísimo y no he hecho nada")).toMatchObject({ correct: false, errorTag: "perfecto-hoy" });
+  });
+
+  test("the game and the check", () => {
+    expect(g("U34.L05.a03", "Yo nunca he manejado un camión.").correct).toBe(true);
+    expect(g("U34.L05.a05", "¿Alguna vez has visto una ballena?").correct).toBe(true);
+    expect(g("U34.L05.a05", "Yo he visto una ballena.").correct).toBe(false);
+    expect(g("U34.L05.a06", "¡Yo sí! Fui a Teotihuacán en 2018 y había mucha gente.").correct).toBe(true);
+    expect(g("U34.L05.a07", "¿A poco? No te creo.").correct).toBe(true);
+    expect(g("U34.L06.a07", "he lo leído")).toMatchObject({ correct: false, errorTag: "pronombre-entre-haber" });
+    expect(g("U34.L06.a12", "Sign language; she has helped two schools for deaf children").correct).toBe(true);
+    const profile =
+      "Me llamo Ana y tengo 41 años. He trabajado en tres países y he aprendido cuatro idiomas. Nunca he vivido en una ciudad pequeña. En 2019 llegué a Mérida con mi esposo y el año pasado abrimos una cafetería pequeña cerca del centro. Me encanta cocinar y conocer gente nueva todos los días.";
+    expect(g("U34.L06.a14", profile).correct).toBe(true);
+    expect(g("U34.L06.a14", profile.replace("llegué", "he llegado")).correct).toBe(false);
   });
 });
