@@ -993,6 +993,21 @@ test("Unit 44: feelings about others take the subjunctive", async ({ page }) => 
   await expectNoSideScroll(page);
 });
 
+test("Unit 45: negative commands and two pronouns", async ({ page }) => {
+  await page.goto("/unidad/u45");
+  await expect(page.getByRole("heading", { name: "No lo hagas", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u45-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "No + subjuntivo", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("habla");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

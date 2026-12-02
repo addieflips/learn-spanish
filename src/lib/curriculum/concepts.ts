@@ -134,6 +134,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G59", kind: "gramatica", name: "The subjunctive for wishes (ojalá que, espero que, ¡que te vaya bien!) and after a change of subject (quiero que vengas)" },
   { id: "G60", kind: "gramatica", name: "Subjunctive of influence (te recomiendo que, les pido que; dice que viene / dice que venga) and of value (es importante que…; infinitive for everyone)" },
   { id: "G61", kind: "gramatica", name: "Subjunctive of emotion: me alegra que vengas, me preocupa que…; same subject → infinitive (me alegra verte); ¡qué bueno que…! [V]" },
+  { id: "G62", kind: "gramatica", name: "Negative commands: no + subjunctive for tú, usted, ustedes (no hables, no vayas, no se preocupe, no hagan ruido)" },
+  { id: "G63", kind: "gramatica", name: "Two object pronouns together: to whom, then what; le/les → se (se lo doy); position and accent in commands (dáselo, no se lo des); se los [V]" },
   { id: "G64", kind: "gramatica", name: "Relative clauses: que (never dropped), donde, a preposition + quien, lo que" },
   { id: "G65", kind: "gramatica", name: "Connectors: cause and consequence (porque, como, ya que, así que, por eso, entonces) and contrast (pero, sino, sin embargo, aunque + indicative, en cambio)" },
   { id: "G67", kind: "gramatica", name: "Opinions with the indicative: creo que, me parece que, para mí (no creo que + subjunctive for recognition)" },

@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -66,6 +66,7 @@ describe("lesson content", () => {
     expect(UNITS[41].lessons.map((l) => l.id)).toEqual(lessonIds("U42", 6));
     expect(UNITS[42].lessons.map((l) => l.id)).toEqual(lessonIds("U43", 5));
     expect(UNITS[43].lessons.map((l) => l.id)).toEqual(lessonIds("U44", 5));
+    expect(UNITS[44].lessons.map((l) => l.id)).toEqual(lessonIds("U45", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2201,5 +2202,70 @@ describe("grading in Unit 44", () => {
     const life = "En este momento me alegra muchísimo que mis hijos estén sanos y que les vaya bien en la escuela. Me encanta que mi esposo cocine los fines de semana. Lo que me preocupa es el trabajo: me preocupa que la empresa cierre la oficina de mi ciudad y que tengamos que mudarnos lejos de mi familia. Pero intento no pensar mucho en eso y disfrutar el día a día.";
     expect(g("U44.L05.a12", life).correct).toBe(true);
     expect(g("U44.L05.a12", life.replace("me preocupa que la empresa cierre", "me preocupa que la empresa va a cerrar")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 45", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("forms negative commands for tú, usted and ustedes", () => {
+    expect(g("U45.L01.a02", "habla")).toMatchObject({ correct: false, errorTag: "negativo-con-afirmativo" });
+    expect(g("U45.L01.a04", "haces")).toMatchObject({ correct: false, errorTag: "negativo-indicativo" });
+    expect(g("U45.L01.a07", "tocen")).toMatchObject({ correct: false, errorTag: "subjuntivo-ortografia" });
+    expect(g("U45.L01.a09", "No tirar").correct).toBe(true);
+    expect(g("U45.L01.a09", "No tiran")).toMatchObject({ correct: false, errorTag: "negativo-indicativo" });
+    expect(g("U45.L01.a12", "No te preocupes, todo esta bien").correct).toBe(false);
+    expect(g("U45.L01.a14", "No lleves mucho dinero. No te pierdas en el centro. No tomes agua de la llave. No corras en el metro. No compres boletos en la calle.").correct).toBe(true);
+    expect(g("U45.L01.a14", "No lleves mucho dinero. No te pierdas en el centro. No tomes agua de la llave. No vas sola. No compras boletos en la calle.").correct).toBe(false);
+  });
+
+  test("puts two pronouns together with se", () => {
+    expect(g("U45.L02.a05", "le las")).toMatchObject({ correct: false, errorTag: "le-lo" });
+    expect(g("U45.L02.a05", "se lo")).toMatchObject({ correct: false, errorTag: "doble-concordancia" });
+    expect(g("U45.L02.a06", "le lo devolví")).toMatchObject({ correct: false, errorTag: "le-lo" });
+    expect(g("U45.L02.a07", "lo te presto")).toMatchObject({ correct: false, errorTag: "orden-pronombres" });
+    expect(g("U45.L02.a08", "se las expliqué").correct).toBe(true);
+    expect(g("U45.L02.a12", "Yo se las compro en la tortillería. El pastel se lo lleva mi mamá.").correct).toBe(true);
+    expect(g("U45.L02.a12", "Yo le las compro en la tortillería. El pastel se lo lleva mi mamá.").correct).toBe(false);
+  });
+
+  test("places pronouns in commands with the accent mark", () => {
+    expect(g("U45.L03.a02", "No dáselo")).toMatchObject({ correct: false, errorTag: "pronombre-pegado-negativo" });
+    expect(g("U45.L03.a03", "Explicamelo")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U45.L03.a03", "Me lo explicas")).toMatchObject({ correct: false, errorTag: "pronombre-antes-afirmativo" });
+    expect(g("U45.L03.a07", "dalelas")).toMatchObject({ correct: false });
+    expect(g("U45.L03.a09", "tráigamela").correct).toBe(true);
+    expect(g("U45.L03.a10", "Pónla")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U45.L03.a11", "No me lo digas").correct).toBe(true);
+    expect(g("U45.L03.a12", "Pruebatela, te va a quedar bien")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U45.L03.a13", "Al primo no se lo prestes. Y a tu tía, dáselo si tienes.").correct).toBe(true);
+    expect(g("U45.L03.a13", "Al primo no se lo prestes. Y a tu tía, daselo si tienes.").correct).toBe(false);
+    expect(g("U45.L03.a13", "Al primo no prestárselo. Y a tu tía, dáselo si tienes.").correct).toBe(false);
+  });
+
+  test("explains house rules and helps a guest", () => {
+    const rules =
+      "¡Hola, Ana y Luis! Bienvenidos a mi casa. Las llaves están debajo de la maceta de la entrada: tómenlas y, cuando se vayan, déjenlas en el mismo lugar. Si necesitan toallas, pídanselas a mi vecina Rosa, que vive en el número 5 y es muy amable. Por favor, no fumen dentro de la casa y no pongan música fuerte en la noche, porque el vecino tiene un bebé. No le den de comer al gato, aunque les pida. Es importante que cierren bien la puerta de la azotea, porque a veces entra la lluvia. Si el agua sale fría, revisen el boiler del patio y préndanlo con el botón rojo. Les dejé café y pan dulce en la cocina; si no encuentran algo, pregúntenmelo por mensaje. Ojalá que descansen mucho y que la pasen muy bien.";
+    expect(g("U45.L04.a03", rules).correct).toBe(true);
+    expect(g("U45.L04.a03", rules.replace("pídanselas a mi vecina", "pídanle las toallas a mi vecina").replace("déjenlas en el mismo lugar", "pónganlas ahí")).correct).toBe(false);
+    expect(g("U45.L04.a03", rules.replace("Por favor, no fumen", "Por favor, no fumes")).correct).toBe(false);
+    expect(g("U45.L04.a04", "Buenas noches. Don Beto las tiene: él se las da en la entrada.").correct).toBe(true);
+    expect(g("U45.L04.a04", "Hola, don Beto te las da en la entrada.").correct).toBe(false);
+    expect(g("U45.L04.a05", "Tranquilo, señor. No toque nada eléctrico y abra las ventanas, por favor.").correct).toBe(true);
+    expect(g("U45.L04.a05", "Tranquilo. No toques nada y abre las ventanas.").correct).toBe(false);
+  });
+
+  test("checks the Unit 45 check", () => {
+    expect(g("U45.L05.a02", "corren")).toMatchObject({ correct: false, errorTag: "negativo-indicativo" });
+    expect(g("U45.L05.a05", "sal")).toMatchObject({ correct: false, errorTag: "negativo-con-afirmativo" });
+    expect(g("U45.L05.a06", "le la di")).toMatchObject({ correct: false, errorTag: "le-lo" });
+    expect(g("U45.L05.a09", "comprasela")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U45.L05.a10", "explíquemelo").correct).toBe(true);
+    const sitter =
+      "Hola, Paty. Gracias por venir. Los niños pueden jugar en el patio, pero no los dejes solos ni un minuto. No les des refresco: hay agua de jamaica en el refri, sírvesela en sus vasos azules. Si Toñito tiene tos, dale su jarabe, está en el baño. A las ocho acuéstalos y léeles un cuento. Si pasa algo, llámame o mándame un mensaje. Regreso a las diez, más o menos.";
+    expect(g("U45.L05.a12", sitter).correct).toBe(true);
+    expect(g("U45.L05.a12", sitter.replace("sírvesela", "sirvesela")).correct).toBe(false);
+    expect(g("U45.L05.a13", "No se lo cuentes a nadie").correct).toBe(true);
   });
 });

@@ -92,3 +92,21 @@ export const EMOTION = `(${EMOTION_STRICT}|qu[eé] (pena|l[aá]stima|triste|emoc
 export const NO_IND_EMO = `(?!.*${at(`${EMOTION_STRICT} ${CLITICS}${IND_SLIP}`)})`;
 /** No same-subject subjunctive with a feeling (*me alegra que yo venga* → *me alegra venir*). */
 export const NO_EMO_SAME = `(?!.*${at("(me (alegra|molesta|preocupa|encanta|gusta|sorprende|da [a-záéíóúñü]+) que|me alegro (de )?que|estoy [a-záéíóúñü]+ (de )?que) yo")})`;
+/** Pronouns that can sit between *no* and a negative command. */
+const NEG_PRON = "((te|se|me|le|les|lo|la|los|las|nos) )*";
+/** A negative command (G62): *no* + subjunctive, not a frequent indicative (*no hables, no se preocupe, no se lo des*). */
+export const NEG_CMD = `no ${NEG_PRON}(?!${IND_SLIP}(?=[ ,.;:!?]|$))${SUBJ}`;
+/** At least n negative commands. */
+export const negCmds = (n: number) => `(?=(.*?${at(NEG_CMD)}){${n}})`;
+/** At least n negative commands for *ustedes* (*no hagan, no dejen*). */
+export const negCmdsUds = (n: number) => `(?=(.*?${at(`no ${NEG_PRON}(?!${IND_SLIP}(?=[ ,.;:!?]|$))[a-záéíóúñü]+(en|an)`)}){${n}})`;
+/** Two object pronouns together (G63): *se lo doy, te la presto, dáselo, pídanselas*. */
+export const DOUBLE = `((me|te|se|nos) (lo|la|los|las) [a-záéíóúñü]+|[a-záéíóúñü]+(me|te|se|nos)(lo|la|los|las))`;
+/** At least n double pronouns. */
+export const doubles = (n: number) => `(?=(.*?${at(DOUBLE)}){${n}})`;
+/** No *le lo* / *les las*: before *lo, la, los, las*, *le* and *les* become *se*. */
+export const NO_LE_LO = `(?!.*${at("(le|les) (lo|la|los|las)")})`;
+/** No attached double pronoun without its accent mark (*damelo, explicamelo*). */
+export const NO_TILDE_MISSING = `(?!.*${at("[a-zñü]+(me|te|se|nos)(lo|la|los|las)")})`;
+/** No pronoun attached to a negative command (*no dáselo*). */
+export const NO_ATTACHED_NEG = `(?!.*${at("no [a-zñü]*[áéíóú][a-zñü]*(me|te|se|nos)(lo|la|los|las)?")})`;
