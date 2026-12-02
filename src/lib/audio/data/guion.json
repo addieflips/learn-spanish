@@ -2380,6 +2380,22 @@
       "activities": [
         "U23.L09.a10"
       ]
+    },
+    {
+      "ref": "comíamos-en-casa-de-mi-abuela-todos-los-domingos",
+      "text": "Comíamos en casa de mi abuela todos los domingos",
+      "note": "«Comíamos en casa de mi abuela todos los domingos», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U24.L07.a11"
+      ]
+    },
+    {
+      "ref": "mi-papá-trabajaba-en-un-banco",
+      "text": "Mi papá trabajaba en un banco",
+      "note": "«Mi papá trabajaba en un banco», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U24.L07.a12"
+      ]
     }
   ]
 }

@@ -24,8 +24,9 @@ import { UNIT_20 } from "./units/unit-20";
 import { UNIT_21 } from "./units/unit-21";
 import { UNIT_22 } from "./units/unit-22";
 import { UNIT_23 } from "./units/unit-23";
+import { UNIT_24 } from "./units/unit-24";
 
-export const UNITS: Unit[] = [UNIT_01, UNIT_02, UNIT_03, UNIT_04, UNIT_05, UNIT_06, UNIT_07, UNIT_08, UNIT_09, UNIT_10, UNIT_11, UNIT_12, UNIT_13, UNIT_14, UNIT_15, UNIT_16, UNIT_17, UNIT_18, UNIT_19, UNIT_20, UNIT_21, UNIT_22, UNIT_23];
+export const UNITS: Unit[] = [UNIT_01, UNIT_02, UNIT_03, UNIT_04, UNIT_05, UNIT_06, UNIT_07, UNIT_08, UNIT_09, UNIT_10, UNIT_11, UNIT_12, UNIT_13, UNIT_14, UNIT_15, UNIT_16, UNIT_17, UNIT_18, UNIT_19, UNIT_20, UNIT_21, UNIT_22, UNIT_23, UNIT_24];
 
 export const UNITS_BY_SLUG = new Map(UNITS.map((u) => [u.slug, u]));
 

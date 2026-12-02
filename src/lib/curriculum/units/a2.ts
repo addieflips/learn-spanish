@@ -60,3 +60,12 @@ export function strictAccents(activity: TypeActivity, feedback: string): TypeAct
   }
   return { ...activity, accepted: (activity.accepted ?? []).filter((a) => !wrong.some((w) => w.answer === a.answer)), wrong };
 }
+
+// ---------------------------------------------------------------------------
+// The imperfect for habits and descriptions (Unit 24 on)
+
+const IMPF_ER_IR_STEM = "(com|viv|ten|hac|quer|sab|pod|beb|le|sal|dorm|escrib|corr|pon|ped|conoc|parec|abr|aprend|ve|sent|prefer|sub)";
+/** One imperfect form, for counting in a learner's text (a missing accent mark on a known verb still counts). */
+export const IMPF = `(${W}(aba|abas|ábamos|abamos|aban)|${W}(ía|ías|íamos|iamos|ían)|${IMPF_ER_IR_STEM}(ia|ias|ian)|era|eras|éramos|eramos|eran|iba|ibas|íbamos|ibamos|iban|hab[ií]a)`;
+/** No mixed-up endings (*jugía, comaba*) and no made-up *seía / iía*. */
+export const NO_IMPF_SLIPS = `(?!.*${at("(jug|habl|camin|cocin|trabaj|estudi|visit|nad|bail|cant|mir|escuch|pase|lleg|tom|compr)(ía|ia|ías|ían|íamos)")})(?!.*${at("(com|viv|beb|le|escrib|sal|ten|hac|corr)(aba|abas|aban|ábamos)")})(?!.*${at("(se[ií]a|i[ií]a|ve[ií]amos)")})`;
