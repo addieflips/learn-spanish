@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -40,6 +40,7 @@ describe("lesson content", () => {
     expect(UNITS[15].lessons.map((l) => l.id)).toEqual(lessonIds("U16", 9));
     expect(UNITS[16].lessons.map((l) => l.id)).toEqual(lessonIds("U17", 8));
     expect(UNITS[17].lessons.map((l) => l.id)).toEqual(lessonIds("U18", 7));
+    expect(UNITS[18].lessons.map((l) => l.id)).toEqual(lessonIds("U19", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -775,5 +776,57 @@ describe("grading in Unit 18", () => {
     expect(g("U18.L05.a05", "5531204478").correct).toBe(true);
     expect(g("U18.L06.a05", "Es para cambiar la cita. ¿Le puede decir que me hable?").correct).toBe(true);
     expect(g("U18.L06.a05", "Sí. Mi número es el 55 2431 0987.")).toMatchObject({ correct: false, errorTag: "recado-incompleto" });
+  });
+});
+
+describe("grading in Unit 19", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("más/menos … que, and más de with numbers", () => {
+    expect(g("U19.L01.a07", "que").correct).toBe(true);
+    expect(g("U19.L01.a07", "de")).toMatchObject({ correct: false, errorTag: "comparativo-de-que" });
+    expect(g("U19.L01.a08", "que")).toMatchObject({ correct: false, errorTag: "comparativo-de-que" });
+    expect(g("U19.L01.a09", "El metro es más rápido que el camión").correct).toBe(true);
+    expect(g("U19.L01.a09", "El metro es mas rapido que el camion").correct).toBe(true);
+    expect(g("U19.L01.a09", "El metro es más rápido de el camión")).toMatchObject({ correct: false, errorTag: "comparativo-de-que" });
+    expect(g("U19.L01.a10", "Las tortas son más barato que las pizzas")).toMatchObject({ correct: false, errorTag: "comparativo-concordancia" });
+    expect(g("U19.L01.a11", "Mi barrio es más tranquilo que el centro y hay menos ruido que en mi trabajo.").correct).toBe(true);
+    expect(g("U19.L01.a11", "Mi ciudad es más grande de Toluca.")).toMatchObject({ correct: false, errorTag: "comparativo-de-que" });
+  });
+
+  test("tan … como and tanto … como", () => {
+    expect(g("U19.L02.a04", "tan")).toMatchObject({ correct: false, errorTag: "tanto-tan" });
+    expect(g("U19.L02.a05", "tanto")).toMatchObject({ correct: false, errorTag: "comparativo-concordancia" });
+    expect(g("U19.L02.a07", "Mi hijo es tan alto como yo").correct).toBe(true);
+    expect(g("U19.L02.a07", "Mi hijo es tan alto que yo")).toMatchObject({ correct: false, errorTag: "tan-que" });
+    expect(g("U19.L02.a07", "Mi hijo es tanto alto como yo")).toMatchObject({ correct: false, errorTag: "tanto-tan" });
+  });
+
+  test("mejor, peor, mayor, menor", () => {
+    expect(g("U19.L03.a07", "Mi hermana menor vive en Querétaro").correct).toBe(true);
+    expect(g("U19.L03.a07", "Mi hermana más menor vive en Querétaro")).toMatchObject({ correct: false, errorTag: "mas-mejor" });
+    expect(g("U19.L03.a08", "Me siento peor hoy").correct).toBe(true);
+    expect(g("U19.L03.a09", "Canta mejor que mí")).toMatchObject({ correct: false, errorTag: "que-mi" });
+    expect(g("U19.L03.a09", "Canta más bien que yo")).toMatchObject({ correct: false, errorTag: "mas-mejor" });
+    expect(g("U19.L08.a10", "más mayor")).toMatchObject({ correct: false, errorTag: "mas-mejor" });
+  });
+
+  test("the superlative and -ísimo", () => {
+    expect(g("U19.L04.a06", "riquísimo").correct).toBe(true);
+    expect(g("U19.L04.a06", "ricísimo")).toMatchObject({ correct: false, errorTag: "ortografia-isimo" });
+    expect(g("U19.L04.a07", "largísimo")).toMatchObject({ correct: false, errorTag: "ortografia-isimo" });
+    expect(g("U19.L04.a09", "Mi abuela es la persona más paciente en la familia")).toMatchObject({ correct: false, errorTag: "superlativo-en" });
+    expect(g("U19.L04.a10", "Mi tío es el más alto en la familia.")).toMatchObject({ correct: false, errorTag: "superlativo-en" });
+  });
+
+  test("qué or cuál", () => {
+    expect(g("U19.L05.a05", "¿Cuál es tu dirección?").correct).toBe(true);
+    expect(g("U19.L05.a05", "¿Qué es tu dirección?")).toMatchObject({ correct: false, errorTag: "que-cual" });
+    expect(g("U19.L05.a06", "¿Cuál es un tlacoyo?")).toMatchObject({ correct: false, errorTag: "que-cual" });
+    expect(g("U19.L05.a09", "¿Cuál son tus apellidos?")).toMatchObject({ correct: false, errorTag: "cual-plural" });
+    expect(g("U19.L07.a03", "¿Qué me recomiendas?")).toMatchObject({ correct: false, errorTag: "que-cual" });
+    expect(g("U19.L07.a07", "Me llevo el Brisa 3.")).toMatchObject({ correct: false, errorTag: "respuesta-incompleta" });
+    expect(g("U19.L07.a07", "Me llevo el Nube 5 porque tiene mejor cámara.").correct).toBe(true);
   });
 });
