@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -79,6 +79,7 @@ describe("lesson content", () => {
     expect(UNITS[54].lessons.map((l) => l.id)).toEqual(lessonIds("U55", 4));
     expect(UNITS[55].lessons.map((l) => l.id)).toEqual(lessonIds("U56", 4));
     expect(UNITS[56].lessons.map((l) => l.id)).toEqual(lessonIds("U57", 5));
+    expect(UNITS[57].lessons.map((l) => l.id)).toEqual(lessonIds("U58", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2903,5 +2904,84 @@ describe("grading in Unit 57", () => {
     expect(g("U57.L05.a10", "hubiera perdido")).toMatchObject({ correct: true, errorTag: "hubiera-hubiera" });
     expect(g("U57.L05.a13", "Si hubieras sabido lo del proyecto, habrías ido. Yo que tú, iría a Chiapas en vacaciones.").correct).toBe(true);
     expect(g("U57.L05.a13", "Qué mala suerte, amiga.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 58", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("guesses about the past: habrá salido, se habría ido", () => {
+    expect(g("U58.L01.a04", "habrá quedado").correct).toBe(true);
+    expect(g("U58.L01.a04", "quedará")).toMatchObject({ correct: false, errorTag: "probabilidad-literal" });
+    expect(g("U58.L01.a04", "habrá quedar")).toMatchObject({ correct: false, errorTag: "probabilidad-sin-participio" });
+    expect(g("U58.L01.a06", "habría ir")).toMatchObject({ correct: false, errorTag: "probabilidad-sin-participio" });
+    expect(g("U58.L01.a09", "tendrá").correct).toBe(true);
+    expect(g("U58.L01.a09", "habrá tenido").correct).toBe(true);
+    expect(g("U58.L01.a10", "dejaré")).toMatchObject({ correct: false, errorTag: "probabilidad-literal" });
+    expect(g("U58.L01.a12", "El perro ladra porque habrá oído algo, o tendrá hambre. Mi hermano no contestó: se habría dormido temprano, o a lo mejor no tenía señal.").correct).toBe(true);
+    expect(g("U58.L01.a12", "El perro ladra porque tiene hambre. Mi hermano no contestó porque estaba dormido.").correct).toBe(false);
+    // *habrá mucho* and *habría comida* are not participles
+    expect(g("U58.L01.a12", "Habrá mucho ruido, o habría comida. Tal vez estaba cansado, o quizás salió.").correct).toBe(false);
+    expect(g("U58.L01.a13", "Habrán cerrado temprano, o habrán salido a comer. Alguien habrá tirado agua, o a lo mejor se rompió el tubo. El camión se habría quedado sin gasolina, o habría un accidente.").correct).toBe(true);
+    expect(g("U58.L01.a13", "Habrán cerrado. Alguien habrá tirado agua. El camión no pasó.").correct).toBe(false);
+    expect(g("U58.L01.a14", "Se habrá enfermado, o a lo mejor tuvo trabajo. Tal vez se le olvidó.").correct).toBe(true);
+    expect(g("U58.L01.a14", "No sé, no me dijo nada.").correct).toBe(false);
+    expect(g("U58.L01.a14", "Se habrá ponido malo, o tal vez tuvo trabajo, o quizás se le olvidó.").correct).toBe(false);
+  });
+
+  test("espero que hayas llegado bien", () => {
+    expect(g("U58.L02.a04", "hayas llegado").correct).toBe(true);
+    expect(g("U58.L02.a04", "llegues")).toMatchObject({ correct: false, errorTag: "perfecto-subj-tiempo" });
+    expect(g("U58.L02.a06", "haya hacido")).toMatchObject({ correct: false, errorTag: "haya-participio-irregular" });
+    expect(g("U58.L02.a07", "guste")).toMatchObject({ correct: false, errorTag: "perfecto-subj-tiempo" });
+    expect(g("U58.L02.a07", "gustó")).toMatchObject({ correct: true });
+    expect(g("U58.L02.a09", "termines").correct).toBe(true);
+    expect(g("U58.L02.a11", "hayas ponido")).toMatchObject({ correct: false, errorTag: "haya-participio-irregular" });
+    expect(g("U58.L02.a12", "Qué bueno que hayas ganado el torneo. Espero que te hayan gustado las flores. Me alegra que tu mamá haya salido del hospital.").correct).toBe(true);
+    expect(g("U58.L02.a12", "Espero que ganes el torneo. Ojalá te gusten las flores. Me alegra que tu mamá salga pronto.").correct).toBe(false);
+    expect(g("U58.L02.a13", "¡Felicidades, Caro! Ojalá que hayas contestado todo bien. Te invito unos tacos para celebrar.").correct).toBe(true);
+    expect(g("U58.L02.a13", "¡Felicidades, Caro! Ojalá que te vaya bien. Te invito unos tacos para celebrar.").correct).toBe(false);
+  });
+
+  test("the scenario «Toño no llega»", () => {
+    expect(g("U58.L03.a03", "Se habrá perdido, o habrá salido tarde de su casa.").correct).toBe(true);
+    expect(g("U58.L03.a03", "No sé, a lo mejor está en el tráfico.").correct).toBe(false);
+    expect(g("U58.L03.a04", "Toño, ¿todo bien? Ojalá no hayas tenido un accidente.").correct).toBe(true);
+    expect(g("U58.L03.a04", "Toño, ¿dónde estás? Te estamos esperando.").correct).toBe(false);
+    expect(g("U58.L03.a05", "Uf, qué alivio. Qué bueno que no te haya pasado nada grave.").correct).toBe(true);
+    expect(g("U58.L03.a06", "Si me hubieras escrito antes, te habríamos esperado para comer.").correct).toBe(true);
+    expect(g("U58.L03.a06", "Si me habrías escrito, te esperábamos.").correct).toBe(false);
+    expect(g("U58.L03.a07", "Toño tuvo un contratiempo: se le ponchó una llanta y no tenía pila.").correct).toBe(true);
+  });
+
+  test("the B2.2 course check", () => {
+    expect(g("U58.L04.a02", "He had left everything to open a ceramics workshop").correct).toBe(true);
+    expect(g("U58.L04.a03", "Que tuviera un trabajo seguro").correct).toBe(true);
+    expect(g("U58.L04.a04", "Seguiría en el banco").correct).toBe(true);
+    expect(g("U58.L04.a06", "tendría")).toMatchObject({ correct: false, errorTag: "si-condicional" });
+    expect(g("U58.L04.a07", "tome")).toMatchObject({ correct: false, errorTag: "correlacion-presente" });
+    expect(g("U58.L04.a08", "salió")).toMatchObject({ correct: false, errorTag: "pluscuam-por-preterito" });
+    expect(g("U58.L04.a09", "habrías avisado")).toMatchObject({ correct: false, errorTag: "si-habria" });
+    expect(g("U58.L04.a10", "habría vivido")).toMatchObject({ correct: false, errorTag: "hipotesis-mixta-tiempo" });
+    expect(g("U58.L04.a11", "quedará")).toMatchObject({ correct: false, errorTag: "probabilidad-literal" });
+    expect(g("U58.L04.a12", "lleguen")).toMatchObject({ correct: false, errorTag: "perfecto-subj-tiempo" });
+    expect(g("U58.L04.a14", "renunciase")).toMatchObject({ correct: true, errorTag: "imp-subj-se-produccion" });
+  });
+
+  test("the decision text: target elements and length", () => {
+    const text =
+      "Hace siete años dejé mi trabajo en una oficina de Guadalajara para estudiar gastronomía. Antes de eso nunca había cocinado para más de cuatro personas, y nunca había pensado que la cocina podía ser un trabajo serio. Mi familia quería que siguiera en la oficina, porque era un trabajo estable. Mi hermano, en cambio, me pidió que lo pensara bien pero que no tuviera miedo. A mis papás les molestó que dejara un sueldo seguro, y durante unos meses casi no hablamos del tema. La escuela fue difícil: las clases empezaban a las seis de la mañana, trabajaba en un restaurante en las noches y dormía muy poco. Habrá sido por el cansancio que me corté la mano dos veces el primer mes. Pero poco a poco aprendí, conocí a cocineros increíbles y descubrí que me encantaba el ritmo de la cocina. Si me hubiera quedado en la oficina, habría ganado más dinero, pero no habría descubierto lo que de verdad me gusta. Si no hubiera estudiado gastronomía, ahora no tendría mi pequeña fonda en el centro. Si tuviera que decidir otra vez, haría lo mismo, aunque empezaría a ahorrar antes. Mis papás ya comen en la fonda cada domingo y mi mamá siempre pide el mole. Aprendí que el miedo no desaparece, pero que se puede caminar con él. También aprendí que una decisión no tiene que ser perfecta para ser buena, y que a veces hay que equivocarse un poco para encontrar el camino propio.";
+    expect(g("U58.L04.a15", text).correct).toBe(true);
+    // too short
+    expect(g("U58.L04.a15", text.split(" ").slice(0, 120).join(" ") + ".").correct).toBe(false);
+    // only one past perfect
+    expect(g("U58.L04.a15", text.replace("y nunca había pensado", "y nunca pensé")).correct).toBe(false);
+    // no guess about the past
+    expect(g("U58.L04.a15", text.replace("Habrá sido por el cansancio que", "Por el cansancio")).correct).toBe(false);
+    // only one past subjunctive after a trigger
+    expect(g("U58.L04.a15", text.replace("Mi familia quería que siguiera en la oficina", "Mi familia no estaba contenta").replace("me pidió que lo pensara bien pero que no tuviera miedo", "me apoyó").replace("A mis papás les molestó que dejara", "Mis papás no entendieron por qué dejé")).correct).toBe(false);
+    // never si habría
+    expect(g("U58.L04.a15", text.replace("Si me hubiera quedado en la oficina", "Si me habría quedado en la oficina")).correct).toBe(false);
   });
 });

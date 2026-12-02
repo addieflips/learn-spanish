@@ -152,6 +152,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G77", kind: "gramatica", name: "Sequence of tenses: a past or conditional verb of influence, emotion or purpose takes the imperfect subjunctive (quería que vinieras, me pidió que llegara)" },
   { id: "G78", kind: "gramatica", name: "Past perfect in production: había + participle for what came before another past, experience up to a past moment (nunca había visto) and an earlier cause" },
   { id: "G79", kind: "gramatica", name: "Unreal past: si + past perfect subjunctive, perfect conditional (si hubiera sabido, habría/hubiera venido); mixed hypotheses (si hubiera estudiado, ahora sería…); never si habría" },
+  { id: "G80", kind: "gramatica", name: "Guessing about the past: future perfect for what has just happened (habrá salido) and perfect conditional for a past moment (se habría ido); never habrá + infinitive" },
+  { id: "G88", kind: "gramatica", name: "Perfect subjunctive: haya + participle after wishes, emotion, doubt or cuando for something already done (espero que hayas llegado bien, cuando hayas terminado)" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

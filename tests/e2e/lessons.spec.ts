@@ -1193,6 +1193,21 @@ test("Unit 57: si hubiera, never si habría", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 58: a guess about the past is not the future", async ({ page }) => {
+  await page.goto("/unidad/u58");
+  await expect(page.getByRole("heading", { level: 1, name: "Habrá sido", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u58-l01");
+  await hydrated(page);
+  await next(page);
+  await page.locator("label", { hasText: "Saldrán" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/already happened: \*?habrán salido/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

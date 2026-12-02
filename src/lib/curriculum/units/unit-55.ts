@@ -16,7 +16,7 @@ import type { Block, Lesson, Unit } from "../types";
 import { journal, notCopy, own, turn, wrapup, write } from "./a1";
 import { IMPF, PARA, PRET, at, times } from "./a2";
 import { CLITICS } from "./b1";
-import { IMP_SUBJ, IND, PRON, RUBRIC_NOTE } from "./b2";
+import { IMP_SUBJ, IND, PAST_SUBJ, PAST_TRIG as TRIG, PRON, RUBRIC_NOTE } from "./b2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_55_CONTENT_KEY = "sobremesa-lesson-content-u55";
@@ -29,15 +29,6 @@ const CARD = {
 // ---------------------------------------------------------------------------
 // Pattern snippets and feedback
 
-/** Influence, wishes and value in the past or the conditional. */
-const PAST_INF =
-  "(quer[ií]a|quer[ií]as|quer[ií]amos|quer[ií]an|quiso|quisieron|quisiera|ped[ií]a|ped[ií]an|pidi[oó]|pidieron|ped[ií]|pedimos|recomend[oó]|recomendaron|recomend[eé]|recomendaba|aconsej[oó]|aconsejaron|aconsejaba|prohibi[oó]|prohibieron|prohib[ií]a|prohib[ií]an|permiti[oó]|permitieron|permit[ií]a|dejaba|dejaban|dej[oó]|dejaron|exig[ií]a|exigi[oó]|exig[ií]an|esperaba|esperaban|necesitaba|necesitaban|prefer[ií]a|prefer[ií]an|ser[ií]a mejor|ser[ií]a bueno|era importante|era necesario|gustar[ií]a)";
-/** Emotion in the past. */
-const PAST_EMO =
-  "(alegr[oó]|alegraba|molest[oó]|molestaba|sorprendi[oó]|sorprend[ií]a|preocup[oó]|preocupaba|doli[oó]|encant[oó]|encantaba|gust[oó]|gustaba|enoj[oó]|enojaba|dio (mucho )?(gusto|pena|miedo|coraje|risa)|daba (mucho )?(gusto|pena|miedo|coraje|risa))";
-const TRIG = `(${PAST_INF}|${PAST_EMO})`;
-/** A past trigger (or *dijo que* asking) + imperfect subjunctive. */
-const PAST_SUBJ = `(${TRIG}|dijo|dijeron|dec[ií]a|dec[ií]an) que ${PRON}${CLITICS}${IMP_SUBJ}`;
 /** No indicative and no present subjunctive after a past trigger (*me pidió que llegaba, quería que sea*). */
 const NO_PAST_WRONG = `(?!.*${at(`${TRIG} que ${PRON}${CLITICS}(${IND}|era|eran|[a-záéíóúñü]+(aba|abas|ábamos|aban)|tenga|tengas|tengan|sea|seas|sean|venga|vengas|vengan|pueda|puedas|haga|hagas|vaya|vayas|est[eé]|est[eé]s|llegue|llegues|lleguen|ayude|ayudes|estudie|estudies|trabaje|trabajes)`)})`;
 

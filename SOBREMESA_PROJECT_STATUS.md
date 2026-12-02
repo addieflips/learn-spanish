@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 58, Habrá sido, and the B2.2 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-58.ts`, 4 lessons (U58.L01–L04), from Unidad 58 of the B2 curriculum. Closes course B2.2.
+
+- **L01 Habrá salido, habría llegado (GR):** guessing about the past (G80, new concept): *estará* now, *habrá salido* just now, *se habría ido* at a past moment; eight interleaved gaps (`probabilidad-literal`, `probabilidad-sin-participio`), two suppositions for each of five situations, and three about Iván.
+- **L02 Espero que hayas (GR):** the perfect subjunctive (G88, new concept); eight gaps mixing present and perfect subjunctive (`perfecto-subj-tiempo`, `haya-participio-irregular`); *me alegra que les gustó* is accepted with a note, as everyday Mexican usage.
+- **L03 ¿Qué habrá pasado? (ES):** scenario «Toño no llega» (Lucía and Toño, *tú*): two guesses, a worried message and one of relief with the perfect subjunctive, a teasing *si me hubieras avisado…*; *se me ponchó una llanta* [V].
+- **L04 Comprobación del curso B2.2 (CP):** Part 1, a life story («El viaje que no planeé», 4 reading questions); Part 2, nine interleaved gaps with every tense of the course and a 180–250-word text «Una decisión que cambió mi vida» (two past perfects, two unreal hypotheses, two past subjunctives after influence or emotion, one guess about the past); B2 rubric note. `B2_2_COURSE_CHECK` in `level-check.ts`: reading 4 (all needed), writing 10 (8 needed). The curriculum asks for 12 gaps; nine keep the lesson within the 16-activity limit, as in the B2.1 check.
+
+`units/b2.ts`: `HPART` (a participle after *haber*, which never changes, so *habrá mucho* or *habría comida* never count), `FUT_PERF`, `COND_PERF_GUESS`, `GUESS_PAST`, `GUESS_ANY`, `PERF_SUBJ`, `NO_REGULARISED_PART`; the past-trigger patterns from Unit 55 (`PAST_SUBJ`) now live there too. Journal prompt J.U58. Tested: grading tests for every lesson, the course check parts, and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 57, Si hubiera sabido (December 2, 2026)
 
 `src/lib/curriculum/units/unit-57.ts`, 5 lessons (U57.L01–L05), from Unidad 57 of the B2 curriculum.

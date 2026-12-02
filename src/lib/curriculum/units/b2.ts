@@ -78,3 +78,33 @@ export const SI_PAST = `si ${PRON}${CLITICS}(hubiera|hubieras|hubi[eé]ramos|hub
 export const COND_PERF = `(?<!si )(?<!si (yo|t[uú]|me|te|se|nos|le|les|lo|la|no) )(habr[ií]a|habr[ií]as|habr[ií]amos|habr[ií]an|hubiera|hubieras|hubi[eé]ramos|hubieran) ${PART}`;
 /** Never *si habría*. */
 export const NO_SI_HABRIA = `(?!.*${at(`si ${PRON}${CLITICS}habr[ií](a|as|amos|an)`)})`;
+
+// Past triggers + imperfect subjunctive (Unit 55 on)
+
+/** Influence, wishes and value in the past or the conditional. */
+export const PAST_INF =
+  "(quer[ií]a|quer[ií]as|quer[ií]amos|quer[ií]an|quiso|quisieron|quisiera|ped[ií]a|ped[ií]an|pidi[oó]|pidieron|ped[ií]|pedimos|recomend[oó]|recomendaron|recomend[eé]|recomendaba|aconsej[oó]|aconsejaron|aconsejaba|prohibi[oó]|prohibieron|prohib[ií]a|prohib[ií]an|permiti[oó]|permitieron|permit[ií]a|dejaba|dejaban|dej[oó]|dejaron|exig[ií]a|exigi[oó]|exig[ií]an|esperaba|esperaban|necesitaba|necesitaban|prefer[ií]a|prefer[ií]an|ser[ií]a mejor|ser[ií]a bueno|era importante|era necesario|gustar[ií]a)";
+/** Emotion in the past. */
+export const PAST_EMO =
+  "(alegr[oó]|alegraba|molest[oó]|molestaba|sorprendi[oó]|sorprend[ií]a|preocup[oó]|preocupaba|doli[oó]|encant[oó]|encantaba|gust[oó]|gustaba|enoj[oó]|enojaba|dio (mucho )?(gusto|pena|miedo|coraje|risa)|daba (mucho )?(gusto|pena|miedo|coraje|risa))";
+export const PAST_TRIG = `(${PAST_INF}|${PAST_EMO})`;
+/** A past trigger (or *dijo que* asking) + imperfect subjunctive. */
+export const PAST_SUBJ = `(${PAST_TRIG}|dijo|dijeron|dec[ií]a|dec[ií]an) que ${PRON}${CLITICS}${IMP_SUBJ}`;
+
+// Guessing about the past and the perfect subjunctive (Unit 58 on)
+
+/** A participle after *haber*, which never changes (*habrá salido*): not feminine, and not frequent nouns in -to/-cho (*habrá mucho, habría un rato*). */
+export const HPART =
+  "(?!(mucho|muchos|tanto|tantos|junto|juntos|gusto|texto|resto|cuarto|rato|momento|centro|asunto|contacto|proyecto|objeto|alto|plato|platos|boleto|boletos|auto|autos|puesto de)(?=[ ,.;:!?]|$))[a-záéíóúñü]+(ado|ido|ído|cho|to)";
+/** Future perfect: *habrá salido* (a guess about what has just happened). */
+export const FUT_PERF = `(habr[eé]|habr[aá]s|habr[aá]|habremos|habr[aá]n) ${HPART}`;
+/** Perfect conditional of probability: *se habría ido* (a guess about a moment in the past). */
+export const COND_PERF_GUESS = `(habr[ií]a|habr[ií]as|habr[ií]amos|habr[ií]an) ${HPART}`;
+/** A guess about the past with a compound tense. */
+export const GUESS_PAST = `(${FUT_PERF}|${COND_PERF_GUESS})`;
+/** Any guess: a compound tense, a simple future or conditional of probability (*estará, serían*), or *a lo mejor, tal vez, seguramente*. */
+export const GUESS_ANY = `(${GUESS_PAST}|a lo mejor|tal vez|quiz[aá]s?|seguramente|probablemente|(estar|tendr|ser|andar|habr)([aá]|[aá]n|[ií]a|[ií]an))`;
+/** Perfect subjunctive: *haya llegado*. */
+export const PERF_SUBJ = `(haya|hayas|hayamos|hayan) ${HPART}`;
+/** No regularised participles after any *haber* (*haya ponido, habrá hacido*). */
+export const NO_REGULARISED_PART = `(?!.*${at("(he|has|ha|hemos|han|hab[ií]a|hab[ií]as|hab[ií]amos|hab[ií]an|haya|hayas|hayamos|hayan|habr[eé]|habr[aá]s|habr[aá]|habremos|habr[aá]n|habr[ií]a|habr[ií]as|habr[ií]amos|habr[ií]an|hubiera|hubieras|hubi[eé]ramos|hubieran) (ponido|hacido|decido|escribido|abrido|rompido|volvido|morido|vido|cubrido|resolvido|devolvido|descubrido)")})`;
