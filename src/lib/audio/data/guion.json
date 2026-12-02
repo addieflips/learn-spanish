@@ -2684,6 +2684,46 @@
       "activities": [
         "U42.L06.a14"
       ]
+    },
+    {
+      "ref": "no-te-preocupes-todo-está-bien",
+      "text": "No te preocupes, todo está bien",
+      "note": "«No te preocupes, todo está bien», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U45.L01.a12"
+      ]
+    },
+    {
+      "ref": "no-toques-la-estufa-está-caliente",
+      "text": "No toques la estufa, está caliente",
+      "note": "«No toques la estufa, está caliente», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U45.L01.a13"
+      ]
+    },
+    {
+      "ref": "no-me-lo-digas",
+      "text": "¡No me lo digas!",
+      "note": "«¡No me lo digas!», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U45.L03.a11"
+      ]
+    },
+    {
+      "ref": "pruébatela-te-va-a-quedar-bien",
+      "text": "Pruébatela, te va a quedar bien",
+      "note": "«Pruébatela, te va a quedar bien», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U45.L03.a12"
+      ]
+    },
+    {
+      "ref": "no-se-lo-cuentes-a-nadie",
+      "text": "No se lo cuentes a nadie",
+      "note": "«No se lo cuentes a nadie», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U45.L05.a13"
+      ]
     }
   ]
 }

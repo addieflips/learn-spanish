@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 45, No lo hagas (December 2, 2026)
+
+`src/lib/curriculum/units/unit-45.ts`, 5 lessons (U45.L01–L05), from Unidad 45 of the B1 curriculum (course B1.3).
+
+- **L01 (G62):** negative commands as *no* + subjunctive for *tú, usted, ustedes* (*ve → no vayas, haz → no hagas*). The affirmative (`negativo-con-afirmativo`) and the indicative (`negativo-indicativo`) have their own feedback; *no tirar* on a sign is accepted with a note. Two dictations and five tips for a first trip to Mexico City.
+- **L02 (G63):** two pronouns together, to whom then what, *le/les → se* (`le-lo`, `orden-pronombres`, `doble-concordancia`). Mexican *se los* for «to you all» [V] is accepted and explained, never a serious error. A party chat about who brings what.
+- **L03 (G62, G63, F23):** pronouns at the end of affirmative commands with the accent mark, before negative ones (`tilde-mandato`, `pronombre-pegado-negativo`, `pronombre-antes-afirmativo`); accents count here and in the dictations. Advice to a friend about lending his car.
+- **L04 (ES):** «Bienvenidos a mi depa» (120+ words, *ustedes*) for the Journal, and a chat with a guest (*usted*): where the keys are, and calm instructions after he left the gas on.
+- **L05:** the unit check (spaced one day): pool rules and other negative commands, double pronouns, commands with pronouns and accents, instructions for a babysitter (65+ words), and a dictation.
+- **Shared builders:** `units/b1.ts` adds `NEG_CMD`, `negCmds`, `negCmdsUds`, `DOUBLE`, `doubles`, `NO_LE_LO`, `NO_TILDE_MISSING` and `NO_ATTACHED_NEG`.
+- **New concepts:** G62, G63. Journal prompt J.U45.
+- **Differences from the curriculum doc:** L01 has six sign and situation items (doc: six signs) and two dictations (doc: five); L02 has six two-pronoun answers (doc: eight); L03 has nine commands (doc: twelve) and two dictations (doc: four); the check has four negative commands, three pronoun pairs and three commands (doc: eight, six and eight). The guest scenario has two turns.
+- **Known limit:** open writing accepts only plain text (letters, digits and basic punctuation, not «» or quotation marks), as in earlier units.
+- **Tests:** grading tests for Unit 45, every model answer checked against its own pattern, and an end-to-end test of the unit page and L01 on phone and desktop.
+
 ## B1 lessons: Unit 44, Me alegra que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-44.ts`, 5 lessons (U44.L01–L05), from Unidad 44 of the B1 curriculum (course B1.3).

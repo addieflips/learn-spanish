@@ -375,6 +375,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*me sentí…, estaba…*", "*me da coraje que…, me alegra que…*", "*un poco, bastante, súper*"],
     placeholder: "Esta semana me sentí…",
   },
+  {
+    id: "J.U45",
+    unit: "U45",
+    title: "Bienvenidos a mi depa",
+    prompt: "House rules for two guests staying at your place: how to get in, what not to do, what matters, and what to do if there's a problem.",
+    tryToUse: ["*pídanselas a…, dénselas a…*", "*no dejen…, no hagan…, no se preocupen*", "*es importante que…, si…*"],
+    placeholder: "¡Bienvenidos a mi depa!",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
