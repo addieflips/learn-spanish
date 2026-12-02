@@ -138,6 +138,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G63", kind: "gramatica", name: "Two object pronouns together: to whom, then what; le/les → se (se lo doy); position and accent in commands (dáselo, no se lo des); se los [V]" },
   { id: "G64", kind: "gramatica", name: "Relative clauses: que (never dropped), donde, a preposition + quien, lo que" },
   { id: "G65", kind: "gramatica", name: "Connectors: cause and consequence (porque, como, ya que, así que, por eso, entonces) and contrast (pero, sino, sin embargo, aunque + indicative, en cambio)" },
+  { id: "G66", kind: "gramatica", name: "Reported speech in the present: dice que está (information), dice que lo llames (request), pregunta si / dónde…; persons and possessives change" },
   { id: "G67", kind: "gramatica", name: "Opinions with the indicative: creo que, me parece que, para mí (no creo que + subjunctive for recognition)" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },

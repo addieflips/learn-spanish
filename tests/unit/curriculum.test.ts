@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -67,6 +67,7 @@ describe("lesson content", () => {
     expect(UNITS[42].lessons.map((l) => l.id)).toEqual(lessonIds("U43", 5));
     expect(UNITS[43].lessons.map((l) => l.id)).toEqual(lessonIds("U44", 5));
     expect(UNITS[44].lessons.map((l) => l.id)).toEqual(lessonIds("U45", 5));
+    expect(UNITS[45].lessons.map((l) => l.id)).toEqual(lessonIds("U46", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2267,5 +2268,66 @@ describe("grading in Unit 45", () => {
     expect(g("U45.L05.a12", sitter).correct).toBe(true);
     expect(g("U45.L05.a12", sitter.replace("sírvesela", "sirvesela")).correct).toBe(false);
     expect(g("U45.L05.a13", "No se lo cuentes a nadie").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 46", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reads the consultation and writes the doctor's instructions", () => {
+    expect(g("U46.L01.a03", "A cough and a fever at night").correct).toBe(true);
+    expect(g("U46.L01.a03", "He is tired").correct).toBe(false);
+    expect(g("U46.L01.a06", "To rule out pneumonia").correct).toBe(true);
+    expect(g("U46.L01.a09", "Tome el jarabe tres veces al día. No vaya a la oficina el lunes. Beba mucha agua y descanse.").correct).toBe(true);
+    expect(g("U46.L01.a09", "Toma el jarabe tres veces al día. No vayas a la oficina. Bebe agua y descansa.").correct).toBe(false);
+  });
+
+  test("passes on information, requests and questions", () => {
+    expect(g("U46.L02.a02", "estoy")).toMatchObject({ correct: false, errorTag: "estilo-indirecto-persona" });
+    expect(g("U46.L02.a03", "llamas")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U46.L02.a04", "que si").correct).toBe(true);
+    expect(g("U46.L02.a04", "que")).toMatchObject({ correct: false, errorTag: "pregunta-si" });
+    expect(g("U46.L02.a08", "traigan")).toMatchObject({ correct: false, errorTag: "estilo-indirecto-persona" });
+    expect(g("U46.L02.a10", "vaya")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U46.L02.a11", "Mau, la abuela dice que vengas a comer el domingo porque va a hacer mole. Y pregunta si ya tienes trabajo.").correct).toBe(true);
+    expect(g("U46.L02.a11", "Mau, la abuela dice que vienes a comer el domingo. Y pregunta si ya tienes trabajo.").correct).toBe(false);
+    expect(g("U46.L02.a11", "Mau, la abuela dice que vengas a comer el domingo. ¿Ya tienes trabajo?").correct).toBe(false);
+  });
+
+  test("reads the passport page and passes it on", () => {
+    expect(g("U46.L03.a03", "Make an appointment and pay first").correct).toBe(true);
+    expect(g("U46.L03.a06", "No, they take it at the office").correct).toBe(true);
+    expect(g("U46.L03.a08", "Vero, dice la página que lleves el acta de Sofi con una copia, y que paguen antes en el banco.").correct).toBe(true);
+    expect(g("U46.L03.a08", "Vero, dice la página que tienes que llevar el acta de Sofi con una copia.").correct).toBe(false);
+  });
+
+  test("explains a problem politely at the counter", () => {
+    expect(g("U46.L04.a03", "Buenos días, señor. Fíjese que no traigo la copia del acta de mi hija.").correct).toBe(true);
+    expect(g("U46.L04.a03", "Hola, fíjate que no traigo la copia.").correct).toBe(false);
+    expect(g("U46.L04.a04", "Entiendo. ¿Sería posible sacar la copia aquí?").correct).toBe(true);
+    expect(g("U46.L04.a04", "Necesito que me atienda ya.").correct).toBe(false);
+    expect(g("U46.L04.a05", "Muy bien. ¿Me dice que traiga la copia y una foto nueva antes de las once? ¿Me podría guardar el lugar?").correct).toBe(true);
+    expect(g("U46.L04.a05", "Muy bien. ¿Me dice que traigo la copia antes de las once? ¿Me podría guardar el lugar?").correct).toBe(false);
+    const story = "Hoy fui a la oficina con Vero y su hija. Cuando llegamos, había mucha gente y hacía mucho calor. En la ventanilla nos dijeron que faltaba la copia del acta, así que fuimos a una papelería que estaba enfrente. Luego el señor nos dijo que la foto no servía. Al final todo salió bien, aunque tardamos casi tres horas, y Sofi ya tiene su pasaporte. Después fuimos a comer.";
+    expect(g("U46.L04.a06", story).correct).toBe(true);
+    expect(g("U46.L04.a06", "Hoy fui a la oficina y todo salió bien.").correct).toBe(false);
+  });
+
+  test("checks the B1.3 course check", () => {
+    expect(g("U46.L05.a03", "Every six hours").correct).toBe(true);
+    expect(g("U46.L05.a05", "Because you need a prescription").correct).toBe(true);
+    expect(g("U46.L05.a08", "They lend it at reception").correct).toBe(true);
+    expect(g("U46.L05.a09", "hay")).toMatchObject({ correct: false, errorTag: "ojala-indicativo" });
+    expect(g("U46.L05.a11", "vienen")).toMatchObject({ correct: false, errorTag: "emocion-indicativo" });
+    expect(g("U46.L05.a12", "llegue")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U46.L05.a13", "¡Qué padre, Beto! Me alegra que por fin te cases. Ana, qué pena, ojalá que aparezca tu bici. Toño, felicidades.").correct).toBe(true);
+    expect(g("U46.L05.a13", "¡Qué padre, Beto! Ana, qué pena. Toño, felicidades.").correct).toBe(false);
+    expect(g("U46.L05.a14", "Doña Chayo, dicen que usted debe dos meses de agua y que lleve el recibo de octubre antes del viernes.").correct).toBe(true);
+    expect(g("U46.L05.a14", "Doña Chayo, dicen que usted debe dos meses de agua y que lleva el recibo antes del viernes.").correct).toBe(false);
+    const msg =
+      "¡Hola, Hana! Me da mucho gusto que vengas a Guadalajara. Ojalá que tengas un buen vuelo. Te recomiendo que traigas un paraguas, porque en julio llueve casi todas las tardes. Es mejor que uses el tren ligero para moverte por el centro. No salgas sola muy tarde en la noche y no dejes tu bolsa en la silla del restaurante. Si necesitas algo, no te preocupes: llámame a cualquier hora. Espero que te encante la ciudad y que pruebes las tortas ahogadas, que son lo mejor de aquí.";
+    expect(g("U46.L05.a15", msg).correct).toBe(true);
+    expect(g("U46.L05.a15", msg.replace("No salgas sola muy tarde en la noche y no dejes tu bolsa", "Ten cuidado en la noche y cuida tu bolsa")).correct).toBe(false);
   });
 });
