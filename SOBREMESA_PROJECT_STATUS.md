@@ -6,6 +6,17 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 24, Cuando era niño (December 2, 2026)
+
+`src/lib/curriculum/units/unit-24.ts`, 7 lessons (U24.L01–L07), from Unidad 24 of the A2 curriculum.
+
+- **What it teaches:** childhood words (*la primaria, el recreo, la tiendita, la colonia, la prepa, las escondidas*); the imperfect (G38) only for its two clear uses (CA2-7): habits (*jugaba, comíamos, vivía*) and descriptions (*era, iba, veía, había*); *antes / ahora* and *ya no* with comparisons (G33 again). Then doña Rosa's memories (both past forms heard together, never chosen between: that contrast is B1), comparing childhoods with Beto, a journal entry and the unit check.
+- **Accent marks count** in the check's dictations (*comíamos, trabajaba*).
+- **New concept:** G38. New error tags: `imperfecto-terminacion` (*jugía, comaba*), `imperfecto-tilde`, `era-iba` (*seía, iía*), `antes-presente`, `preterito-por-habito`, `preterito-por-descripcion`; `habian` (*habían muchos árboles*) is accepted with a note, since it is heard widely in Mexico.
+- **Regional forms:** *barrio* accepted with a note (*colonia* in Mexican cities).
+- **Also:** journal prompt J.U24 «Cuando era niño/a».
+- **Tests:** grading tests for Unit 24 and an end-to-end test of lesson 2 on phone and desktop.
+
 ## A2 lessons: Unit 23, De viaje (December 2, 2026)
 
 `src/lib/curriculum/units/unit-23.ts`, 9 lessons (U23.L01–L09), from Unidad 23 of the A2 curriculum.

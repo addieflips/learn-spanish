@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -45,6 +45,7 @@ describe("lesson content", () => {
     expect(UNITS[20].lessons.map((l) => l.id)).toEqual(lessonIds("U21", 8));
     expect(UNITS[21].lessons.map((l) => l.id)).toEqual(lessonIds("U22", 7));
     expect(UNITS[22].lessons.map((l) => l.id)).toEqual(lessonIds("U23", 9));
+    expect(UNITS[23].lessons.map((l) => l.id)).toEqual(lessonIds("U24", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1079,5 +1080,43 @@ describe("grading in Unit 23", () => {
     expect(g("U23.L08.a07", "Le recomiendo el Pípila.")).toMatchObject({ correct: false, errorTag: "tu-usted" });
     expect(g("U23.L09.a09", "El niño durmio en el carro")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
     expect(g("U23.L09.a11", "Vivo en Querétaro por cuatro años")).toMatchObject({ correct: false, errorTag: "hace-for" });
+  });
+});
+
+describe("grading in Unit 24", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("imperfect endings and the irregulars", () => {
+    expect(g("U24.L02.a04", "jugabas").correct).toBe(true);
+    expect(g("U24.L02.a04", "jugías")).toMatchObject({ correct: false, errorTag: "imperfecto-terminacion" });
+    expect(g("U24.L02.a05", "vivaban")).toMatchObject({ correct: false, errorTag: "imperfecto-terminacion" });
+    expect(g("U24.L03.a04", "seía")).toMatchObject({ correct: false, errorTag: "era-iba" });
+    expect(g("U24.L03.a06", "vías")).toMatchObject({ correct: false, errorTag: "era-iba" });
+    expect(g("U24.L02.a09", "De niño viví en Puebla")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
+    expect(g("U24.L02.a09", "Cuando era niña vivía en Puebla").correct).toBe(true);
+  });
+
+  test("había, habían and description", () => {
+    expect(g("U24.L03.a07", "Hubo una tiendita en mi colonia")).toMatchObject({ correct: false, errorTag: "preterito-por-descripcion" });
+    expect(g("U24.L03.a07", "Había una tiendita en mi barrio")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U24.L03.a08", "Habían muchos árboles")).toMatchObject({ correct: true, errorTag: "habian" });
+  });
+
+  test("antes and ahora", () => {
+    expect(g("U24.L04.a06", "Antes era más tímida que ahora").correct).toBe(true);
+    expect(g("U24.L04.a09", "Antes vivía en Ottawa; ahora vivo en Toronto. Antes era más callado que ahora. Antes jugaba más que ahora. Ya no como carne. Antes trabajaba de noche.").correct).toBe(true);
+    expect(g("U24.L04.a09", "Antes vivo en Ottawa; ahora vivo en Toronto. Antes era más callado que ahora. Antes jugaba más que ahora. Ya no como carne.").correct).toBe(false);
+    expect(g("U24.L04.a09", "Antes jugía mucho y comía poco. Ahora soy más serio que antes. Ya no juego.").correct).toBe(false);
+  });
+
+  test("the check: habits, description and strict accents", () => {
+    expect(g("U24.L07.a07", "jugíamos")).toMatchObject({ correct: false, errorTag: "imperfecto-terminacion" });
+    expect(g("U24.L07.a08", "fue")).toMatchObject({ correct: false, errorTag: "preterito-por-descripcion" });
+    expect(g("U24.L07.a09", "fuimos")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
+    expect(g("U24.L07.a10", "vivo")).toMatchObject({ correct: false, errorTag: "antes-presente" });
+    expect(g("U24.L07.a11", "Todos los domingos comíamos en casa de mi abuela").correct).toBe(true);
+    expect(g("U24.L07.a11", "Comiamos en casa de mi abuela todos los domingos")).toMatchObject({ correct: false, errorTag: "imperfecto-tilde" });
+    expect(g("U24.L07.a12", "Mi papa trabajaba en un banco")).toMatchObject({ correct: false });
   });
 });

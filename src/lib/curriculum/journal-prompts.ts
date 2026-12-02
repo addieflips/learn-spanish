@@ -207,6 +207,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*hace… fui a…*", "*llegué, busqué, pagué; pidió, durmió*", "*hizo calor, llovió, estuvo nublado*"],
     placeholder: "Hace dos años fui a…",
   },
+  {
+    id: "J.U24",
+    unit: "U24",
+    title: "Cuando era niño/a",
+    prompt: "When you were a child: where you lived, what your house and street were like, what you did after school, and one thing that is different now.",
+    tryToUse: ["*vivía, jugaba, íbamos, había*", "*Mi casa era… Tenía…*", "*Antes… pero ahora…*"],
+    placeholder: "Cuando era niño/a, vivía en…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

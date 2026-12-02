@@ -115,6 +115,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G36", kind: "gramatica", name: "The frequent irregular preterites: fui, tuve, hice, dije, traje, di, vi" },
   { id: "G37", kind: "gramatica", name: "Preterite spelling and stem changes: llegué, busqué, empecé; leyó; pidió, durmió" },
   { id: "G40", kind: "gramatica", name: "Hace + time (ago) and desde hace (for, still true)" },
+  { id: "G38", kind: "gramatica", name: "The imperfect for habits and descriptions: jugaba, comía, era, iba, había" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));
