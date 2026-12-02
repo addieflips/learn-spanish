@@ -319,6 +319,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*voy a…, vamos a…*", "*viviré, tendré, haré, seré…*", "*a lo mejor…, seguramente…*"],
     placeholder: "El próximo año voy a…",
   },
+  {
+    id: "J.U38",
+    unit: "U38",
+    title: "Un consejo",
+    prompt: "A friend's problem, real or made up, and your answer: ask what happened, then give soft advice with a condition.",
+    tryToUse: ["*yo que tú…, deberías…, ¿y si…?*", "*si + presente: si le explicas…*", "*podrías, sería mejor…*"],
+    placeholder: "Yo que tú…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
