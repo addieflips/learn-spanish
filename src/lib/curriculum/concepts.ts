@@ -123,6 +123,9 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G42", kind: "gramatica", name: "Indirect object pronouns: me, te, le, nos, les; le … a + person; verbs like gustar (quedar, faltar, interesar, importar)" },
   { id: "G50", kind: "gramatica", name: "Pronouns after a preposition: para mí, sin ti, conmigo, contigo" },
   { id: "G43", kind: "gramatica", name: "Affirmative commands: tú (habla, ven, haz), usted and ustedes (tome, pásenle), with pronouns attached" },
+  { id: "G44", kind: "gramatica", name: "Por and para basics: para for purpose, destination and deadline; por for cause, price, through and exchange" },
+  { id: "G45", kind: "gramatica", name: "Indefinites and negatives: algo/nada, alguien/nadie, algún/ningún, también/tampoco, double negation (no… nada)" },
+  { id: "G124", kind: "gramatica", name: "Obligation: hay que + infinitive (impersonal), tener que and deber + infinitive" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));

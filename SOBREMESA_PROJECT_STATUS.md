@@ -6,6 +6,18 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 29, Citas y trámites (December 2, 2026)
+
+`src/lib/curriculum/units/unit-29.ts`, 8 lessons (U29.L01–L08), from Unidad 29 of the A2 curriculum.
+
+- **What it teaches:** services and errands in Mexico (the clinic, the bank, bills, *el trámite, hacer fila, la INE, el comprobante de domicilio*) and false friends (*receta, asistir, carpeta*). *Para* for purpose, recipient, destination and deadline (G44), then *por* for cause, means, exchange, rough place and part of the day. Indefinites and double negation (G45: *no hay nadie, nadie vino, ningún problema, yo tampoco*). Obligation (G124: *hay que* for everyone, *tener que*, *deber*). A phone call to book a clinic appointment (read for now, audio later), then making, changing and cancelling an appointment.
+- **New concepts:** G44, G45, G124. New error tags: `hacer-linea`, `falso-amigo`, `por-para-finalidad`, `por-para-causa`, `por-para-precio`, `doble-negacion`, `nada-nadie`, `ningunos`, `ningun-apocope`, `tampoco`, `hay-que`, `hay-que-persona`.
+- **Regional forms:** *debo de* + infinitive (very common in Mexico for obligation) accepted with a note, tag `debo-de`; *hacer cola* accepted alongside *hacer fila*; *abrimos hasta las 10* explained as «we don't open until 10» (central Mexico).
+- **Grading detail:** *por* + infinitive for a purpose (*por abrir la cuenta*) is caught, but not after *gracias, perdón, disculpe, lo siento*, where it is correct (*gracias por avisar*).
+- **Differences from the curriculum doc:** the *por* and *para* lessons cover only the A2 uses (more in B1); the phone call is a transcript until audio passes review; the check has 13 practice items instead of 20 (16-activity limit).
+- **Also:** made-up bank and clinic names (Banco Ceiba, Clínica Los Fresnos). Journal prompt J.U29.
+- **Tests:** grading tests for Unit 29 and an end-to-end test of lesson 1 on phone and desktop.
+
 ## A2 lessons: Unit 28, Hazlo así (December 2, 2026)
 
 `src/lib/curriculum/units/unit-28.ts`, 8 lessons (U28.L01–L08), from Unidad 28 of the A2 curriculum.

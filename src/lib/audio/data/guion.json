@@ -2516,6 +2516,22 @@
       "activities": [
         "U28.L08.a10"
       ]
+    },
+    {
+      "ref": "tengo-cita-con-el-dentista-el-jueves",
+      "text": "Tengo cita con el dentista el jueves",
+      "note": "«Tengo cita con el dentista el jueves», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U29.L01.a11"
+      ]
+    },
+    {
+      "ref": "el-jueves-a-las-cuatro-y-media",
+      "text": "El jueves a las cuatro y media",
+      "note": "«El jueves a las cuatro y media», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U29.L06.a06"
+      ]
     }
   ]
 }

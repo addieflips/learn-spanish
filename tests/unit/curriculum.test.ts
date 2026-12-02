@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -50,6 +50,7 @@ describe("lesson content", () => {
     expect(UNITS[25].lessons.map((l) => l.id)).toEqual(lessonIds("U26", 6));
     expect(UNITS[26].lessons.map((l) => l.id)).toEqual(lessonIds("U27", 7));
     expect(UNITS[27].lessons.map((l) => l.id)).toEqual(lessonIds("U28", 8));
+    expect(UNITS[28].lessons.map((l) => l.id)).toEqual(lessonIds("U29", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1316,5 +1317,45 @@ describe("grading in Unit 28", () => {
     expect(g("U28.L08.a08", "Apurate")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
     expect(g("U28.L08.a13", "Ponen azúcar al gusto")).toMatchObject({ correct: false, errorTag: "mandato-usted" });
     expect(g("U28.L08.a14", "Pásame un agua, porfa. Siéntese aquí, señora. ¿Me trae hielo, por favor?").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 29", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("services and false friends", () => {
+    expect(g("U29.L01.a07", "hacer línea")).toMatchObject({ correct: false, errorTag: "hacer-linea" });
+    expect(g("U29.L01.a07", "hacer cola").correct).toBe(true);
+    expect(g("U29.L01.a10", "Voy a atender una junta")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+  });
+
+  test("para and por", () => {
+    expect(g("U29.L02.a03", "Necesito mi INE por abrir la cuenta")).toMatchObject({ correct: false, errorTag: "por-para-finalidad" });
+    expect(g("U29.L02.a05", "Lo necesito por el viernes")).toMatchObject({ correct: false, errorTag: "por-para-finalidad" });
+    expect(g("U29.L02.a08", "Trabajo para pagar la renta. Leo para aprender. Corro para estar sano.").correct).toBe(true);
+    expect(g("U29.L02.a08", "Trabajo por pagar la renta. Leo para aprender. Corro para estar sano.").correct).toBe(false);
+    expect(g("U29.L02.a09", "Disculpe, ¿para qué sirve esta medicina?").correct).toBe(true);
+    expect(g("U29.L03.a05", "para")).toMatchObject({ correct: false, errorTag: "por-para-precio" });
+  });
+
+  test("negatives and obligation", () => {
+    expect(g("U29.L04.a05", "No, no tengo ningunas citas")).toMatchObject({ correct: false, errorTag: "ningunos" });
+    expect(g("U29.L04.a06", "No, no tengo ninguno problema")).toMatchObject({ correct: false, errorTag: "ningun-apocope" });
+    expect(g("U29.L04.a07", "Yo también no")).toMatchObject({ correct: false, errorTag: "tampoco" });
+    expect(g("U29.L05.a04", "Hay hacer fila")).toMatchObject({ correct: false, errorTag: "hay-que" });
+    expect(g("U29.L05.a04", "Hay que yo hago fila")).toMatchObject({ correct: false, errorTag: "hay-que-persona" });
+    expect(g("U29.L05.a07", "Debes de descansar")).toMatchObject({ correct: true, errorTag: "debo-de" });
+  });
+
+  test("making an appointment and the check", () => {
+    expect(g("U29.L07.a05", "Mejor el jueves a las once. ¿Qué tengo que llevar?").correct).toBe(true);
+    expect(g("U29.L07.a05", "Mejor el jueves. ¿Qué hay yo llevo?").correct).toBe(false);
+    expect(g("U29.L07.a06", "Necesito cambiar mi cita por un viaje. ¿Tiene algo el lunes?").correct).toBe(true);
+    expect(g("U29.L08.a03", "At ten")).toMatchObject({ correct: true });
+    expect(g("U29.L08.a09", "para")).toMatchObject({ correct: false, errorTag: "por-para-causa" });
+    expect(g("U29.L08.a13", "ninguno")).toMatchObject({ correct: false, errorTag: "ningun-apocope" });
+    expect(g("U29.L08.a14", "Hola, gracias por avisar. ¿Puedo ir para el martes por la mañana? Tengo libre todo el día. ¿Necesito llevar algo?").correct).toBe(true);
+    expect(g("U29.L08.a14", "Hola, gracias por el aviso. ¿Puedo ir para el martes? No tengo algo ese día en la tarde. ¿Hay que llevar algo?").correct).toBe(false);
   });
 });

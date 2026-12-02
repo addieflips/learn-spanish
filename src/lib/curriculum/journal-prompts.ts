@@ -247,6 +247,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*corta, mezcla, hierve, ponle, sírvelo*", "*Primero… Luego… Al final…*", "*una pizca, al gusto*"],
     placeholder: "… para cuatro. Necesitas…",
   },
+  {
+    id: "J.U29",
+    unit: "U29",
+    title: "Un trámite que hice",
+    prompt: "An errand or paperwork you had to do: what it was for, where you went, what you had to bring, and how it went.",
+    tryToUse: ["*hay que, tuve que, debes*", "*para sacar…, por la mañana*", "*no me pidieron nada, nadie, tampoco*"],
+    placeholder: "Una vez tuve que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
