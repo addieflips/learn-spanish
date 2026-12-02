@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 47, Comprobación de nivel B1 (December 2, 2026)
+
+`src/lib/curriculum/units/unit-47.ts`, 4 lessons (U47.L01–L04), from Unidad 47 of the B1 curriculum. This finishes the B1 lessons (Units 32–47).
+
+- **L01 (RI):** a month in Guadalajara in five pieces (Hana's blog, her landlady's voice message as a transcript, a traffic forum, a chat with Lucía, a culture news item), two open questions each with inference, and recommendations for her second month.
+- **L02 (RI):** «Te escribo para contarte…» (170+ words, Journal), checked by elements: two imperfects, three preterites, a present perfect, an opinion with a reason and a contrast, a request for advice, two subjunctives (rubric pending, CB1-9).
+- **L03 (ES):** an unscripted lunch with Toño and a waiter, five turns with one element each: a reaction and a question, an opinion with a reason, empathy and advice with the subjunctive, a polite complaint with *usted*, a wish.
+- **L04 (the B1 level check, `B1_LEVEL_CHECK` in `level-check.ts`):** reading 6 (an article about people returning to villages, with an inference and a tone question), writing 1 (a 150+-word reply to a friend asking for advice, by elements, rubric pending) and written interaction 5 (a landlord, a pharmacy, a neighbours' meeting), each «Logrado / Todavía no» at 80 %. Listening and speaking stay pending, as at A1 and A2. Progreso now shows the B1 result once a learner has started it (`LEVEL_CHECKS_BY_LEVEL`: B1, A2, A1). Nothing is locked.
+- **Journal prompt:** J.U47. No new concepts.
+- **Differences from the curriculum doc:** the radio interview (Part 1, listening) waits for reviewed audio, so listening is pending rather than read as a transcript; the article is about 350 words (doc: 600–700); the email asks for 170+ words in L02 and 150+ in the check (doc: 200–250 and 180–220), the same margin as earlier units; L01's voice message and news item replace the doc's audio and newspaper as transcripts.
+- **Known limit:** the writing part has one item, so it is Logrado only when that email meets every element.
+- **Tests:** grading tests for Unit 47, a level-check test for the B1 check (and the Progreso order), every model answer checked against its own pattern, and an end-to-end test of the unit page and the check on phone and desktop.
+
 ## B1 lessons: Unit 46, Trámites y consultas, and the B1.3 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-46.ts`, 5 lessons (U46.L01–L05), from Unidad 46 of the B1 curriculum. This finishes course B1.3 (Units 42–46).

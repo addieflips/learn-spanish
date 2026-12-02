@@ -247,6 +247,42 @@ export const B1_3_COURSE_CHECK: LevelCheck = {
 };
 
 /**
+ * The B1 level check (U47.L04): same rules as A1 and A2, skill by skill at
+ * 80 %. Reading 6 (an article, with one inference and one tone question),
+ * writing 1 (a 180–220-word reply checked by elements, rubric pending, CB1-9),
+ * written interaction 5 (a landlord, a pharmacy, a neighbours' meeting).
+ * Listening and speaking stay pending, as at A1 and A2.
+ */
+export const B1_LEVEL_CHECK: LevelCheck = {
+  lessonId: "U47.L04",
+  level: "B1",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U47.L04", 2, 7),
+      reinforce: { text: "Opinions in a forum", unitSlug: "u39", unitNumber: 39 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U47.L04", 8, 8),
+      reinforce: { text: "A long email that tells, gives an opinion and asks for advice", unitSlug: "u47", unitNumber: 47 },
+    },
+    {
+      id: "interaccion",
+      skill: "Interacción escrita",
+      english: "Written interaction",
+      items: ids("U47.L04", 9, 13),
+      reinforce: { text: "Appointments and explaining a problem", unitSlug: "u46", unitNumber: 46 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
+/**
  * The A2 level check (U31.L04): same rules as A1, skill by skill. Reading 5
  * (4 of 5 to pass), writing 7 (6 of 7: an email, three dictations where accent
  * marks count, three interleaved forms), written interaction 2 (2 of 2).
@@ -282,7 +318,7 @@ export const A2_LEVEL_CHECK: LevelCheck = {
 };
 
 /** The level checks shown on Progreso, highest level first. */
-export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [A2_LEVEL_CHECK, A1_LEVEL_CHECK];
+export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
 
 const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK],
@@ -293,6 +329,7 @@ const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [B1_1_COURSE_CHECK.lessonId, B1_1_COURSE_CHECK],
   [B1_2_COURSE_CHECK.lessonId, B1_2_COURSE_CHECK],
   [B1_3_COURSE_CHECK.lessonId, B1_3_COURSE_CHECK],
+  [B1_LEVEL_CHECK.lessonId, B1_LEVEL_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

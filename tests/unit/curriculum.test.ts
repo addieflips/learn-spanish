@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -68,6 +68,7 @@ describe("lesson content", () => {
     expect(UNITS[43].lessons.map((l) => l.id)).toEqual(lessonIds("U44", 5));
     expect(UNITS[44].lessons.map((l) => l.id)).toEqual(lessonIds("U45", 5));
     expect(UNITS[45].lessons.map((l) => l.id)).toEqual(lessonIds("U46", 5));
+    expect(UNITS[46].lessons.map((l) => l.id)).toEqual(lessonIds("U47", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2329,5 +2330,59 @@ describe("grading in Unit 46", () => {
       "¡Hola, Hana! Me da mucho gusto que vengas a Guadalajara. Ojalá que tengas un buen vuelo. Te recomiendo que traigas un paraguas, porque en julio llueve casi todas las tardes. Es mejor que uses el tren ligero para moverte por el centro. No salgas sola muy tarde en la noche y no dejes tu bolsa en la silla del restaurante. Si necesitas algo, no te preocupes: llámame a cualquier hora. Espero que te encante la ciudad y que pruebes las tortas ahogadas, que son lo mejor de aquí.";
     expect(g("U46.L05.a15", msg).correct).toBe(true);
     expect(g("U46.L05.a15", msg.replace("No salgas sola muy tarde en la noche y no dejes tu bolsa", "Ten cuidado en la noche y cuida tu bolsa")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 47", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reads the month in Guadalajara and recommends", () => {
+    expect(g("U47.L01.a02", "Because of the jacaranda trees").correct).toBe(true);
+    expect(g("U47.L01.a04", "Because the dogs get out").correct).toBe(true);
+    expect(g("U47.L01.a06", "Public transport doesn't reach every neighborhood").correct).toBe(true);
+    expect(g("U47.L01.a09", "She's afraid Andrés won't want to move").correct).toBe(true);
+    expect(g("U47.L01.a12", "Te recomiendo que conozcas Tlaquepaque. Es importante que lleves bloqueador. Ojalá que te diviertas.").correct).toBe(true);
+    expect(g("U47.L01.a12", "Te recomiendo conocer Tlaquepaque. Lleva bloqueador.").correct).toBe(false);
+  });
+
+  test("checks the long email by its elements", () => {
+    const email =
+      "Querido Beto: ¿Cómo estás? Te escribo para contarte lo que me pasó la semana pasada. Era viernes, llovía muchísimo y yo estaba en la oficina terminando un reporte. De repente llegó mi jefe y me dijo que la empresa va a cerrar nuestra oficina en marzo. Me ofrecieron dos opciones: mudarme a Monterrey o aceptar una liquidación. Nunca he vivido sola en otra ciudad, así que estoy muy confundida. Creo que mudarme sería bueno para mi carrera, porque en Monterrey hay más oportunidades en mi área. Sin embargo, aquí tengo a mi familia, a mis amigos y a mi perro, y no sé si estoy lista para empezar de cero. Mi mamá dice que es una aventura, pero a mí me da miedo que me sienta muy sola. Tú te cambiaste de ciudad hace dos años, ¿verdad? ¿Qué harías tú en mi lugar? ¿Cómo fue tu primer mes? Cualquier consejo me sirve mucho. Espero que todo vaya bien en tu nuevo trabajo y que pronto nos veamos para tomar un café. Un abrazo grande, Mariana";
+    expect(g("U47.L02.a03", email).correct).toBe(true);
+    expect(g("U47.L02.a03", email.replace("¿Qué harías tú en mi lugar? ", "")).correct).toBe(false);
+    expect(g("U47.L02.a03", email.replace("Nunca he vivido sola", "Nunca viví sola")).correct).toBe(false);
+    expect(g("U47.L02.a03", "Querido Beto: Te escribo para contarte algo. Creo que es bueno porque sí. ¿Qué harías tú? Espero que estés bien.").correct).toBe(false);
+  });
+
+  test("checks the conversation with Toño, turn by turn", () => {
+    expect(g("U47.L03.a02", "¡Qué calor! ¿Y vas a regresar allá?").correct).toBe(true);
+    expect(g("U47.L03.a02", "Qué calor.").correct).toBe(false);
+    expect(g("U47.L03.a03", "Me parece buena idea, ya que aquí tienes amigos.").correct).toBe(true);
+    expect(g("U47.L03.a03", "Buena idea.").correct).toBe(false);
+    expect(g("U47.L03.a04", "Qué pena, Toño. Es mejor que estés con ella esos días.").correct).toBe(true);
+    expect(g("U47.L03.a04", "Qué pena, Toño. Es mejor que estás con ella.").correct).toBe(false);
+    expect(g("U47.L03.a05", "Perdone, yo pedí el verde. ¿Me lo podría cambiar?").correct).toBe(true);
+    expect(g("U47.L03.a05", "Oye, yo pedí el verde. ¿Me lo cambias?").correct).toBe(false);
+    expect(g("U47.L03.a06", "¡Que te vaya muy bien, Toño!").correct).toBe(true);
+  });
+
+  test("checks the B1 level check", () => {
+    expect(g("U47.L04.a03", "Rent and traffic in the city; here she has her parents").correct).toBe(true);
+    expect(g("U47.L04.a07", "Balanced: it shows the good and the bad").correct).toBe(true);
+    expect(g("U47.L04.a07", "It is about a village").correct).toBe(false);
+    const reply =
+      "¡Hola, Vero! Qué gusto saber de ti. Sí, cuando terminé la universidad me fui a vivir a Mérida por un trabajo. Los primeros meses eran difíciles: hacía un calor horrible, no tenía amigos y hablaba con mi mamá todas las noches. Pero un día una compañera me invitó a su casa y conocí a su familia, y todo cambió. Creo que deberías aceptar, porque es una oportunidad que no llega dos veces. Sin embargo, es normal que te dé tristeza dejar a tu familia. Yo que tú, pediría trabajar desde casa algunos días al mes para poder visitarlos. También te recomiendo que busques un grupo de algo que te guste, como correr o bailar, para conocer gente. Yo estoy bien: me cambié de departamento y ahora tengo un balcón con plantas. Ojalá que tomes la decisión que te haga más feliz y que me cuentes todo pronto. Un abrazo grande.";
+    expect(g("U47.L04.a08", reply).correct).toBe(true);
+    expect(g("U47.L04.a08", reply.replace("Ojalá que tomes la decisión que te haga más feliz y que me cuentes todo pronto.", "Suerte con tu decisión.").replace("es normal que te dé tristeza", "es normal sentir tristeza")).correct).toBe(false);
+    expect(g("U47.L04.a09", "Buenas tardes. Fíjese que no sale agua caliente. ¿Me podría ayudar?").correct).toBe(true);
+    expect(g("U47.L04.a09", "Hola, no hay agua caliente, ¿me puedes ayudar?").correct).toBe(false);
+    expect(g("U47.L04.a10", "Entiendo, ¿y podría venir el sábado?").correct).toBe(true);
+    expect(g("U47.L04.a11", "Me duele mucho la cabeza desde ayer.").correct).toBe(true);
+    expect(g("U47.L04.a11", "Me duele la cabeza.").correct).toBe(false);
+    expect(g("U47.L04.a12", "Pienso que es caro, pero el edificio lo necesita.").correct).toBe(false);
+    expect(g("U47.L04.a12", "Pienso que está bien, porque el edificio lo necesita.").correct).toBe(true);
+    expect(g("U47.L04.a13", "Sugiero que pidamos tres presupuestos antes de decidir.").correct).toBe(true);
+    expect(g("U47.L04.a13", "Sugiero que pedimos tres presupuestos.").correct).toBe(false);
   });
 });

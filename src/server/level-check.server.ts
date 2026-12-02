@@ -1,5 +1,5 @@
-// The learner's latest level check result (A2 once they have answered it,
-// otherwise A1), skill by skill, worked out from the evidence its lesson
+// The learner's latest level check result (the highest level they have
+// answered: B1, then A2, then A1), skill by skill, worked out from the evidence its lesson
 // recorded (nothing extra is stored). Server-only.
 import type { CheckEvent } from "~/lib/curriculum/checks";
 import { LEVEL_CHECKS_BY_LEVEL, levelCheckFromEvents, type LevelCheckPartResult } from "~/lib/curriculum/level-check";
