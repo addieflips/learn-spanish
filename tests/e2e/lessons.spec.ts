@@ -890,6 +890,21 @@ test("Unit 37: the future keeps its accent mark", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 38: the conditional from the future's stem", async ({ page }) => {
+  await page.goto("/unidad/u38");
+  await expect(page.getByRole("heading", { name: "Yo que tú" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u38-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "El condicional", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("tendría");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

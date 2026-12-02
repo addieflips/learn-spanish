@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -59,6 +59,7 @@ describe("lesson content", () => {
     expect(UNITS[34].lessons.map((l) => l.id)).toEqual(lessonIds("U35", 6));
     expect(UNITS[35].lessons.map((l) => l.id)).toEqual(lessonIds("U36", 4));
     expect(UNITS[36].lessons.map((l) => l.id)).toEqual(lessonIds("U37", 7));
+    expect(UNITS[37].lessons.map((l) => l.id)).toEqual(lessonIds("U38", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1761,5 +1762,73 @@ describe("grading in Unit 37", () => {
     expect(g("U37.L06.a03", text).correct).toBe(true);
     expect(g("U37.L06.a03", text.replace("A lo mejor tendré", "Tendré").replace("Seguramente seré", "Seré")).correct).toBe(false);
     expect(g("U37.L07.a15", "¡Hola, Lucía! Este fin voy a ir a Puebla con mi familia. Vamos a visitar a mi abuela y vamos a comer mole en el mercado. El domingo regreso temprano. Te prometo que te llevaré unos camotes y te llamaré en la noche.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 38", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("conditional forms: accent mark, stem, and not the imperfect", () => {
+    expect(g("U38.L01.a05", "haría").correct).toBe(true);
+    expect(g("U38.L01.a05", "haria")).toMatchObject({ correct: false, errorTag: "condicional-tilde" });
+    expect(g("U38.L01.a05", "hacería")).toMatchObject({ correct: false, errorTag: "condicional-regularizado" });
+    expect(g("U38.L01.a06", "podíamos")).toMatchObject({ correct: false, errorTag: "condicional-imperfecto" });
+    expect(g("U38.L01.a10", "Me levantaría tarde, iría al mercado, cocinaría pozole, leería en el parque y saldría a bailar.").correct).toBe(true);
+    expect(g("U38.L01.a10", "Me levantaría tarde, iría al mercado, cocinaría pozole, leería en el parque y saliría a bailar.").correct).toBe(false);
+    // An imperfect that looks like a conditional doesn't count.
+    expect(g("U38.L01.a11", "Con un año sabático yo quería viajar, prefería descansar y sugería cosas a mis amigos todo el tiempo.").correct).toBe(false);
+  });
+
+  test("soft advice and favours by person", () => {
+    expect(g("U38.L02.a04", "hablo")).toMatchObject({ correct: false, errorTag: "yo-que-tu-presente" });
+    expect(g("U38.L02.a05", "Deberías de")).toMatchObject({ correct: true, errorTag: "deberia-de" });
+    expect(g("U38.L02.a06", "Debes salir más temprano. ¿Y si duermes en la casa de tu novia, que vive cerca?").correct).toBe(true);
+    expect(g("U38.L02.a06", "Tienes que salir más temprano. Debes comprar un despertador.").correct).toBe(false);
+    expect(g("U38.L02.a06", "Tienes que salir temprano. Yo que tú, compro un despertador.").correct).toBe(false);
+    expect(g("U38.L02.a10", "Buenas tardes, doña Chayo. ¿Me podría recibir un paquete mañana? Llega en la mañana.").correct).toBe(true);
+    expect(g("U38.L02.a10", "Oye, doña Chayo, ¿me puedes recibir un paquete?").correct).toBe(false);
+    expect(g("U38.L02.a12", "Deberías hacer ejercicio en la mañana. Yo que tú, no vería series en la noche. ¿Y si tomas un té de manzanilla?").correct).toBe(true);
+  });
+
+  test("si + present, never the future", () => {
+    expect(g("U38.L03.a03", "saldrás")).toMatchObject({ correct: false, errorTag: "si-futuro" });
+    expect(g("U38.L03.a04", "llovería")).toMatchObject({ correct: false, errorTag: "si-futuro" });
+    expect(g("U38.L03.a05", "voy a mandar").correct).toBe(true);
+    expect(g("U38.L03.a08", "Si llueve el sábado, vamos a jugar dominó en casa.").correct).toBe(true);
+    expect(g("U38.L03.a08", "Si lloverá el sábado, vamos a jugar dominó en casa.").correct).toBe(false);
+    expect(g("U38.L03.a10", "Si alguien se pierde, llama al guía. Si hace frío, todos llevan chamarra. Si no hay lugar en el hotel, dormimos en casa de mi tía.").correct).toBe(true);
+    expect(g("U38.L03.a10", "Si alguien se pierde, llama al guía. Si hará frío, todos llevan chamarra. Si no hay lugar, dormimos en casa de mi tía.").correct).toBe(false);
+  });
+
+  test("the advice column", () => {
+    expect(g("U38.L04.a02", "She can't afford the dress").correct).toBe(true);
+    expect(g("U38.L04.a03", "She sold her bike and stopped going out").correct).toBe(true);
+    expect(g("U38.L04.a03", "Ask for a loan").correct).toBe(false);
+    expect(g("U38.L04.a06", "Pedir un préstamo, porque tendría más deudas").correct).toBe(true);
+    expect(g("U38.L04.a08", "Kind, she starts with something nice").correct).toBe(true);
+    expect(g("U38.L04.a08", "She is harsh").correct).toBe(false);
+  });
+
+  test("helping Toño decide, and the column", () => {
+    expect(g("U38.L05.a03", "¿Cuándo empiezas? ¿Qué dice tu mamá?").correct).toBe(true);
+    expect(g("U38.L05.a03", "Acéptalo.").correct).toBe(false);
+    expect(g("U38.L05.a04", "Deberías pensarlo bien. Si tu novia está de acuerdo, puedes ir un año.").correct).toBe(true);
+    expect(g("U38.L05.a04", "Deberías pensarlo bien. Si tu novia estará de acuerdo, puedes ir.").correct).toBe(false);
+    expect(g("U38.L05.a06", "Yo me quedaria aqui con mi familia.").correct).toBe(true);
+    const column =
+      "Querida amiga: gracias por escribirme, tu carta me tocó el corazón. Primero, no te sientas mal: muchas personas tienen problemas de dinero, y eso no dice nada malo de ti. Yo que tú, le diría la verdad a Paty en un lugar tranquilo, tal vez en un café. Si le hablas con cariño, ella va a entender, porque es tu mejor amiga. Deberías también pensar qué sí puedes hacer: ayudar con la decoración, hacer las invitaciones o cantar en la fiesta. ¿Y si buscan juntas un vestido más barato en un tianguis o en una tienda de segunda mano? A veces se encuentran cosas preciosas. Lo más importante es que vas a estar con ella en un día muy especial. Un abrazo.";
+    expect(g("U38.L05.a07", column).correct).toBe(true);
+    expect(g("U38.L05.a07", column.replace("Si le hablas con cariño", "Cuando le hables con cariño").replace("¿Y si buscan juntas", "Podrían buscar juntas")).correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U38.L06.a02", "podía")).toMatchObject({ correct: false, errorTag: "condicional-imperfecto" });
+    expect(g("U38.L06.a07", "querrías").correct).toBe(true);
+    expect(g("U38.L06.a09", "A schedule: an hour of games after homework").correct).toBe(true);
+    expect(g("U38.L06.a12", "tendrías")).toMatchObject({ correct: false, errorTag: "si-futuro" });
+    expect(g("U38.L06.a13", "Buenas tardes. Yo que usted, no me preocuparía tanto, es normal a esa edad. Podría poner reglas claras con él y explicarle por qué. Si cumple las reglas, puede jugar el fin de semana. ¿Y si le compra un libro de su juego favorito? A mi hija le encantó.").correct).toBe(true);
+    expect(g("U38.L06.a14", "Buenos días, señor Fermín. ¿Me podría prestar su escalera un momento?").correct).toBe(true);
+    expect(g("U38.L06.a14", "Oye, ¿me prestas tu escalera?").correct).toBe(false);
   });
 });

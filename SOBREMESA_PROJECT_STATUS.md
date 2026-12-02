@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 38, Yo que tú (December 2, 2026)
+
+`src/lib/curriculum/units/unit-38.ts`, 6 lessons (U38.L01–L06), from Unidad 38 of the B1 curriculum.
+
+- **L01 (G56):** the conditional's forms: the future's stem + *-ía*. Accent marks count; the imperfect for the conditional (*podía* for *podría*) and regularised stems (*hacería*) have their own feedback. Imperfects that look like a conditional (*quería, prefería*) don't count in open writing. *Quisiera* is explained as a polite form without naming it (B2).
+- **L02 (G56, P12):** advice from strong to soft (*tienes que → deberías → yo que tú… → ¿y si…?*) and favours by person (*tú* with Toño, *usted* with doña Chayo and a boss). *Yo que tú* + present is flagged; *deberías de* is accepted with a note [V].
+- **L03 (G57):** *si* + present for real conditions. The future or conditional after *si* (also after a subject: *si tu novia estará*) is `si-futuro`; *si / sí* is practised.
+- **L04 (CO):** a made-up advice column (a bridesmaid without money): the problem, what was already tried, each piece of advice and its reason, *me da pena* [V], and the columnist's tone.
+- **L05 (ES):** helping Toño decide about a job in Monterrey: two questions first, soft advice with *si*, a new idea after he says no, what you would do; then the answer to the column (100+ words) saved to the Journal.
+- **L06:** the unit check (spaced one day): six forms, a parents' forum, two *si* sentences, a forum reply and a favour to señor Fermín.
+- **New concepts:** G56, G57, P12. Journal prompt J.U38.
+- **Differences from the curriculum doc:** L01 has two dictations instead of six forms dictated; L02 has three advice problems instead of six; L04 has no «underline» activity (not an activity type yet), its parts are open questions; the check has six forms instead of eight.
+- **Tests:** grading tests for Unit 38, and an end-to-end test of the first lesson on phone and desktop.
+
 ## B1 lessons: Unit 37, Lo que vendrá (December 2, 2026)
 
 `src/lib/curriculum/units/unit-37.ts`, 7 lessons (U37.L01–L07), from Unidad 37 of the B1 curriculum. First unit of course B1.2.

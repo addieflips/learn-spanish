@@ -2636,6 +2636,22 @@
       "activities": [
         "U37.L01.a04"
       ]
+    },
+    {
+      "ref": "me-gustaría-vivir-cerca-del-mar",
+      "text": "Me gustaría vivir cerca del mar.",
+      "note": "«Me gustaría vivir cerca del mar.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U38.L01.a03"
+      ]
+    },
+    {
+      "ref": "podrías-ayudarme",
+      "text": "¿Podrías ayudarme?",
+      "note": "«¿Podrías ayudarme?», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U38.L01.a04"
+      ]
     }
   ]
 }
