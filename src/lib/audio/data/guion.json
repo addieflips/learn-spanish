@@ -2620,6 +2620,22 @@
       "activities": [
         "U34.L06.a15"
       ]
+    },
+    {
+      "ref": "mañana-lloverá-en-el-centro-del-país",
+      "text": "Mañana lloverá en el centro del país.",
+      "note": "«Mañana lloverá en el centro del país.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U37.L01.a03"
+      ]
+    },
+    {
+      "ref": "me-ayudarás-con-la-mudanza",
+      "text": "¿Me ayudarás con la mudanza?",
+      "note": "«¿Me ayudarás con la mudanza?», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U37.L01.a04"
+      ]
     }
   ]
 }
