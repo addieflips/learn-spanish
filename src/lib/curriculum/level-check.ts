@@ -218,6 +218,35 @@ export const B1_2_COURSE_CHECK: LevelCheck = {
 };
 
 /**
+ * The B1.3 course check (U46.L05), same rules as B1.1 and B1.2: comprehension
+ * 7 (a consultation at the pharmacy as a transcript until audio is reviewed,
+ * and a hostel's rules) and writing 7 (four interleaved forms, reactions in a
+ * chat, passing on an office notice, and a welcome message), each Logrado at
+ * 80 %.
+ */
+export const B1_3_COURSE_CHECK: LevelCheck = {
+  lessonId: "U46.L05",
+  level: "B1.3",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U46.L05", 2, 8),
+      reinforce: { text: "A consultation and an official page", unitSlug: "u46", unitNumber: 46 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U46.L05", 9, 15),
+      reinforce: { text: "Wishes, advice and feelings with the subjunctive", unitSlug: "u43", unitNumber: 43 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
+/**
  * The A2 level check (U31.L04): same rules as A1, skill by skill. Reading 5
  * (4 of 5 to pass), writing 7 (6 of 7: an email, three dictations where accent
  * marks count, three interleaved forms), written interaction 2 (2 of 2).
@@ -263,6 +292,7 @@ const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [A2_LEVEL_CHECK.lessonId, A2_LEVEL_CHECK],
   [B1_1_COURSE_CHECK.lessonId, B1_1_COURSE_CHECK],
   [B1_2_COURSE_CHECK.lessonId, B1_2_COURSE_CHECK],
+  [B1_3_COURSE_CHECK.lessonId, B1_3_COURSE_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

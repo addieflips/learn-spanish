@@ -1008,6 +1008,27 @@ test("Unit 45: negative commands and two pronouns", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 46: passing on messages, and the B1.3 course check", async ({ page }) => {
+  await page.goto("/unidad/u46");
+  await expect(page.getByRole("heading", { name: "Trámites y consultas", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u46-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Repetir lo que dice otro", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("estoy");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+
+  await page.goto("/leccion/u46-l05");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lo que puedes hacer al terminar B1.3", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByText(/casi no puedo tragar/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

@@ -383,6 +383,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*pídanselas a…, dénselas a…*", "*no dejen…, no hagan…, no se preocupen*", "*es importante que…, si…*"],
     placeholder: "¡Bienvenidos a mi depa!",
   },
+  {
+    id: "J.U46",
+    unit: "U46",
+    title: "Un trámite que resolví",
+    prompt: "A time an appointment or some paperwork went wrong: what happened, what you said, and how you solved it.",
+    tryToUse: ["*fíjese que…, se me olvidó…*", "*¿habría alguna forma de…?, me dijo que…*", "*cuando llegué…, estaba…*"],
+    placeholder: "Una vez fui a…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

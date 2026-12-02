@@ -46,8 +46,8 @@ export function noLongCopy(source: string, n = 6): string {
 // ---------------------------------------------------------------------------
 // The present subjunctive (B1.3, Unit 42 on)
 
-/** A short subject and the pronouns that can sit between a trigger and its verb (*ojalá que mi familia no se enferme*). */
-const CLITICS = "(((mi|tu|su|el|la|los|las|mis|tus|sus|nuestr[oa]s?|un|una) [a-záéíóúñü]+|todo|todos|todas|nadie|alguien|t[uú]|usted|ustedes|[eé]l|ella|ellos|ellas) )?((no|te|le|les|me|nos|se|lo|la|los|las) )*";
+/** A short subject, an adverb (*ya, por fin, mañana…*) and the pronouns that can sit between a trigger and its verb (*ojalá que mi familia no se enferme, me alegra que por fin te cases*). */
+export const CLITICS = "(((mi|tu|su|el|la|los|las|mis|tus|sus|nuestr[oa]s?|un|una) [a-záéíóúñü]+|todo|todos|todas|nadie|alguien|t[uú]|usted|ustedes|[eé]l|ella|ellos|ellas) )?((ya|por fin|tambi[eé]n|siempre|nunca|todav[ií]a|pronto|ma[ñn]ana|hoy|otra vez) )?((no|te|le|les|me|nos|se|lo|la|los|las) )*";
 /** The six irregular subjunctives (DISHES) and frequent ones from the yo form. */
 export const SUBJ_IRR =
   "(d[eé]|des|demos|den|vaya|vayas|vayamos|vayan|sea|seas|seamos|sean|haya|hayas|hayamos|hayan|est[eé]|est[eé]s|estemos|est[eé]n|sepa|sepas|sepamos|sepan|tenga|tengas|tengamos|tengan|venga|vengas|vengamos|vengan|haga|hagas|hagamos|hagan|salga|salgas|salgamos|salgan|ponga|pongas|pongan|diga|digas|digan|pueda|puedas|podamos|puedan|quiera|quieras|quieran|vuelva|vuelvas|vuelvan|duerma|duermas|durmamos|duerman|pase|pases|pasen|guste|gusten|mejore|mejores|mejoren|divierta|diviertas|diviertan|veamos|vea|veas|vean)";

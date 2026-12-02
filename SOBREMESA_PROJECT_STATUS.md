@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 46, Trámites y consultas, and the B1.3 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-46.ts`, 5 lessons (U46.L01–L05), from Unidad 46 of the B1 curriculum. This finishes course B1.3 (Units 42–46).
+
+- **L01 (CO):** a consultation at a made-up clinic as a transcript until audio is reviewed: symptoms, diagnosis, three instructions, why an X-ray; *la incapacidad* [V]; *receta* = prescription. General content that doesn't replace a doctor (review by a health professional pending). A note with the instructions in *usted*.
+- **L02 (G66):** reported speech in the present: information (*dice que está*), requests (*dice que lo llames*), questions (*pregunta si / dónde*), with persons and possessives changed (`estilo-indirecto-persona`, `decir-informa-pide`, `pregunta-si`); *pregunta que si* [V] is accepted with a note. Passing a grandmother's message to her grandson.
+- **L03 (CO):** an information page about a first passport for a child, written as a dated example: the lesson says requirements change and must be checked on the official page, and it gives no fees or form numbers. A message to a friend with what the page asks.
+- **L04 (ES):** a counter with two problems (*fíjese que* [V], *se me olvidó*): explain, ask politely with the conditional (never *necesito que me atienda ya*), confirm with *¿me dice que* + subjunctive, and tell a friend how it went (preterite and imperfect, 65+ words).
+- **L05 (the B1.3 course check, `B1_3_COURSE_CHECK` in `level-check.ts`):** comprehension 7 (a pharmacy consultation, hostel rules) and writing 7 (four interleaved forms, reactions to a chat, passing on a water-office notice to a neighbour, a welcome message of 85+ words with wishes, advice and negative commands), each «Logrado / Todavía no» at 80 %.
+- **Shared builders:** the subjunctive check in `units/b1.ts` now allows a short adverb between *que* and the verb (*me alegra que por fin te cases, ojalá que mañana no llueva*). All earlier units' tests still pass.
+- **New concept:** G66. Journal prompt J.U46.
+- **Differences from the curriculum doc:** the consultation is a transcript (doc: 3-minute audio); the passport page is about 200 words (doc: 500); the course check has seven items per part (lessons hold at most 16 activities), with four interleaved forms and no separate listening part until audio is reviewed.
+- **Tests:** grading tests for Unit 46, a level-check test for the B1.3 course check, every model answer checked against its own pattern, and an end-to-end test of L02 and the course check on phone and desktop.
+
 ## B1 lessons: Unit 45, No lo hagas (December 2, 2026)
 
 `src/lib/curriculum/units/unit-45.ts`, 5 lessons (U45.L01–L05), from Unidad 45 of the B1 curriculum (course B1.3).
