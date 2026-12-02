@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 55, Quería que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-55.ts`, 4 lessons (U55.L01–L04), from Unidad 55 of the B2 curriculum.
+
+- **L01 Quería que fuera (GR):** sequence of tenses (G77, new concept): present and past interleaved (`correlacion-presente`; *quería que vengas* accepted with a note where it can be pending [V]); a past surprise with *me sorprendió que, me alegró que*.
+- **L02 Me pidió que (GR):** past requests, advice and orders (`influencia-pasado-indicativo`, `decir-informa-pide`); childhood rules; a message about what the boss asked.
+- **L03 Mis papás querían que… (ES):** Hana's text about her family (her own story, no stereotypes) and the learner's 150–220-word Journal text (four past subjunctives, two preterites, two imperfects); a chat with Hana.
+- **L04 Comprobación:** mixed present and past, four requests from a first day at work, and a paragraph about someone's expectations.
+
+Journal prompt J.U55. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 54, Si tuviera (December 2, 2026)
 
 `src/lib/curriculum/units/unit-54.ts`, 5 lessons (U54.L01–L05), from Unidad 54 of the B2 curriculum. Opens course B2.2.

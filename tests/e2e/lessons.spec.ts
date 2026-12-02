@@ -1148,6 +1148,21 @@ test("Unit 54: never the conditional after si", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 55: a past main verb takes the imperfect subjunctive", async ({ page }) => {
+  await page.goto("/unidad/u55");
+  await expect(page.getByRole("heading", { level: 1, name: "Quería que", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u55-l04");
+  await hydrated(page);
+  await next(page);
+  await page.getByRole("textbox").fill("aprenda");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/subjunctive goes to the past/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

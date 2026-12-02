@@ -455,6 +455,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*si* + imperfecto de subjuntivo + condicional", "*ojalá pudiera…*", "*como si…*"],
     placeholder: "Si tuviera un año libre…",
   },
+  {
+    id: "J.U55",
+    unit: "U55",
+    title: "Lo que esperaban de mí",
+    prompt: "What someone in your life (family, a teacher, a boss) expected or asked of you, how you felt about it, what you decided and how things are now.",
+    tryToUse: ["*quería que…, me pedía que…* + imperfecto de subjuntivo", "*me molestaba que…, me sorprendió que…*", "pretérito e imperfecto"],
+    placeholder: "Cuando era niño/niña…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
