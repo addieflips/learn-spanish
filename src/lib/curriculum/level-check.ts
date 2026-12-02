@@ -68,7 +68,44 @@ export const A1_LEVEL_CHECK: LevelCheck = {
   ],
 };
 
-const LEVEL_CHECKS = new Map<string, LevelCheck>([[A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK]]);
+/**
+ * The A2.1 course check (U20.L08, CU1): same rules, reported in the lesson.
+ * Reading 4 of 4 (its podcast is a transcript until audio), writing 7 of 8,
+ * interaction 2 of 2.
+ */
+export const A2_1_COURSE_CHECK: LevelCheck = {
+  lessonId: "U20.L08",
+  level: "A2.1",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U20.L08", 2, 5),
+      reinforce: { text: "Invitations and conversations about celebrations", unitSlug: "u20", unitNumber: 20 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U20.L08", 6, 13),
+      reinforce: { text: "The present: routines, stem changes and yo forms", unitSlug: "u17", unitNumber: 17 },
+    },
+    {
+      id: "interaccion",
+      skill: "Interacción escrita",
+      english: "Written interaction",
+      items: ids("U20.L08", 14, 15),
+      reinforce: { text: "Answering an invitation", unitSlug: "u20", unitNumber: 20 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
+const LEVEL_CHECKS = new Map<string, LevelCheck>([
+  [A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK],
+  [A2_1_COURSE_CHECK.lessonId, A2_1_COURSE_CHECK],
+]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {
   return LEVEL_CHECKS.get(lessonId);

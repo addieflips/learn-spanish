@@ -106,6 +106,10 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "P07", kind: "pragmatica", name: "Phone calls: ¿Bueno?, ¿De parte de quién?, Habla…, leaving a message" },
   { id: "G33", kind: "gramatica", name: "Comparisons: más/menos … que, tan … como, mejor/peor/mayor/menor, the superlative and -ísimo" },
   { id: "G125", kind: "gramatica", name: "Qué or cuál in questions" },
+  { id: "G34", kind: "gramatica", name: "Long possessives: mío, tuyo, suyo, nuestro; el mío, la tuya" },
+  { id: "G48", kind: "gramatica", name: "Saber or conocer, and the personal a" },
+  { id: "G126", kind: "gramatica", name: "Ser for where and when an event takes place" },
+  { id: "P19", kind: "pragmatica", name: "Congratulating and celebrating: ¡Felicidades!, invitations to a party" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));
