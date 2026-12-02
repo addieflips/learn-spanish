@@ -2268,6 +2268,46 @@
       "activities": [
         "U21.L08.a10"
       ]
+    },
+    {
+      "ref": "trabajó-y-luego-tuvo-que-salir",
+      "text": "Trabajó y luego tuvo que salir",
+      "note": "«Trabajó y luego tuvo que salir», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U22.L04.a11"
+      ]
+    },
+    {
+      "ref": "hablé-con-ella-y-le-dije-todo",
+      "text": "Hablé con ella y le dije todo",
+      "note": "«Hablé con ella y le dije todo», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U22.L04.a12"
+      ]
+    },
+    {
+      "ref": "vino-y-trajo-tamales",
+      "text": "Vino y trajo tamales",
+      "note": "«Vino y trajo tamales», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U22.L04.a13"
+      ]
+    },
+    {
+      "ref": "llegamos-tarde-y-ella-cocinó",
+      "text": "Llegamos tarde y ella cocinó",
+      "note": "«Llegamos tarde y ella cocinó», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U22.L07.a11"
+      ]
+    },
+    {
+      "ref": "ayer-no-pude-salir",
+      "text": "Ayer no pude salir",
+      "note": "«Ayer no pude salir», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U22.L07.a12"
+      ]
     }
   ]
 }

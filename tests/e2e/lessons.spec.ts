@@ -640,6 +640,23 @@ test("Unit 21: the accent mark that changes hablo into habló", async ({ page })
   await expectNoSideScroll(page);
 });
 
+test("Unit 22: irregular stems take no accent mark", async ({ page }) => {
+  await page.goto("/unidad/u22");
+  await expect(page.getByRole("heading", { name: "Fui, hice, tuve" })).toBeVisible();
+  await expect(page.getByText("0 of 7 finished")).toBeVisible();
+
+  await page.goto("/leccion/u22-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /^Hice, tuve, estuve/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /una reunión larga/ })).toBeVisible();
+  await page.keyboard.press("3");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/These endings have no accent mark/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
