@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 39, Creo que… (December 2, 2026)
+
+`src/lib/curriculum/units/unit-39.ts`, 7 lessons (U39.L01–L07), from Unidad 39 of the B1 curriculum.
+
+- **L01 (G67):** opinion formulas with the indicative (*creo que es…*); *no creo que sea* is recognition only (B2), and an affirmative *creo que sea* is flagged. *Pienso de que* and *según yo* are accepted [V].
+- **L02 (G65, part 1):** cause and consequence: *porque, como* (always first: `como-causal-final`), *ya que*; *así que, por eso, entonces* [V]. *Porque* opening a sentence is accepted with a note.
+- **L03 (G65, part 2):** *pero / sino* (`pero-sino`), *sin embargo*, *aunque* + a fact (*aunque sea* accepted with a note: another meaning, B2), *en cambio*; an interleaved set of all connectors.
+- **L04 (P12, part 2):** the agreement scale and the Mexican habit of softening disagreement; *estar de acuerdo* without *de* and *tengo razón* for *tienes razón* are flagged. Four written exchanges.
+- **L05 (CO):** a made-up neighbourhood app forum in Guadalajara about closing an avenue on Sundays: five voices, with opinion, reason, fact, partial agreement, inference and intention.
+- **L06 (ES):** «Mi opinión», 140+ words (opinion, two reasons, a concession, a conclusion, four connectors), saved to the Journal; a residents' meeting with doña Chayo (*usted*).
+- **L07:** the unit check (spaced one day): a forum about phones in restaurants, interleaved connectors, two partial agreements and an opinion of 80+ words.
+- **New concepts:** G65, G67. Journal prompt J.U39.
+- **Differences from the curriculum doc:** L01 has one three-topic opinion instead of six; L02–L03 have three rewrites and two advantage/disadvantage items instead of more; L04 has four reply exchanges instead of six; L05 has no table (not an activity type yet), its parts are open questions; the check's opinion asks for 80+ words (doc: 100–140) and the prompt says 100–140.
+- **Tests:** grading tests for Unit 39, and an end-to-end test of the first lesson on phone and desktop.
+
 ## B1 lessons: Unit 38, Yo que tú (December 2, 2026)
 
 `src/lib/curriculum/units/unit-38.ts`, 6 lessons (U38.L01–L06), from Unidad 38 of the B1 curriculum.

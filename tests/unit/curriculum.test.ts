@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -60,6 +60,7 @@ describe("lesson content", () => {
     expect(UNITS[35].lessons.map((l) => l.id)).toEqual(lessonIds("U36", 4));
     expect(UNITS[36].lessons.map((l) => l.id)).toEqual(lessonIds("U37", 7));
     expect(UNITS[37].lessons.map((l) => l.id)).toEqual(lessonIds("U38", 6));
+    expect(UNITS[38].lessons.map((l) => l.id)).toEqual(lessonIds("U39", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1830,5 +1831,71 @@ describe("grading in Unit 38", () => {
     expect(g("U38.L06.a13", "Buenas tardes. Yo que usted, no me preocuparía tanto, es normal a esa edad. Podría poner reglas claras con él y explicarle por qué. Si cumple las reglas, puede jugar el fin de semana. ¿Y si le compra un libro de su juego favorito? A mi hija le encantó.").correct).toBe(true);
     expect(g("U38.L06.a14", "Buenos días, señor Fermín. ¿Me podría prestar su escalera un momento?").correct).toBe(true);
     expect(g("U38.L06.a14", "Oye, ¿me prestas tu escalera?").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 39", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("opinions with the indicative; Mexican forms accepted", () => {
+    expect(g("U39.L01.a04", "de que")).toMatchObject({ correct: true, errorTag: "dequeismo" });
+    expect(g("U39.L01.a07", "Creo que sea buena idea")).toMatchObject({ correct: false, errorTag: "opinion-subjuntivo" });
+    expect(g("U39.L01.a08", "Creo que el metro es caro. Me parece que los tacos de canasta son los mejores. Según yo, el lunes es el peor día.").correct).toBe(true);
+    expect(g("U39.L01.a08", "Creo que el metro es caro. Creo que los tacos son buenos. Pienso que el lunes es feo.").correct).toBe(false);
+    expect(g("U39.L01.a09", "Creo que sea buena idea y me parece que los niños lo necesitan.").correct).toBe(false);
+  });
+
+  test("cause and consequence, with como first", () => {
+    expect(g("U39.L02.a02", "Porque")).toMatchObject({ correct: true, errorTag: "porque-inicio" });
+    expect(g("U39.L02.a03", "porque")).toMatchObject({ correct: false, errorTag: "causa-consecuencia" });
+    expect(g("U39.L02.a05", "Como llovía mucho, no salimos de la casa.").correct).toBe(true);
+    expect(g("U39.L02.a05", "No salimos como llovía mucho.")).toMatchObject({ correct: false, errorTag: "como-causal-final" });
+    expect(g("U39.L02.a08", "Creo que caminar es muy sano porque mueves el cuerpo, así que camino diario. Para mí, el pan dulce es lo mejor.").correct).toBe(true);
+    expect(g("U39.L02.a08", "Creo que caminar es muy sano y mueves el cuerpo todos los días. Para mí, el pan dulce es lo mejor.").correct).toBe(false);
+  });
+
+  test("contrast: pero / sino, sin embargo, aunque + a fact", () => {
+    expect(g("U39.L03.a04", "Aunque es caro, lo compro.").correct).toBe(true);
+    expect(g("U39.L03.a04", "Aunque sea caro, lo compro.")).toMatchObject({ correct: true, errorTag: "aunque-subjuntivo" });
+    expect(g("U39.L03.a10", "pero")).toMatchObject({ correct: false, errorTag: "pero-sino" });
+    expect(g("U39.L03.a07", "En el centro hay muchos museos; en cambio, no hay dónde estacionarse.").correct).toBe(true);
+    expect(g("U39.L03.a07", "En el centro hay muchos museos, pero no hay dónde estacionarse.").correct).toBe(false);
+  });
+
+  test("agreeing in part, never dry", () => {
+    expect(g("U39.L04.a05", "Tienes razón en que es cómodo, pero yo lo veo de otra forma porque me siento muy solo en casa.").correct).toBe(true);
+    expect(g("U39.L04.a05", "No estoy de acuerdo.").correct).toBe(false);
+    expect(g("U39.L04.a05", "Sí, pero estoy acuerdo en parte porque es cómodo.").correct).toBe(false);
+    expect(g("U39.L04.a08", "Tienes razón, Lucía, falta luz. Pero lo de los perros, no sé, yo creo que solo hay que poner botes de basura.").correct).toBe(true);
+  });
+
+  test("the forum", () => {
+    expect(g("U39.L05.a02", "She's for it: her kids have no garden").correct).toBe(true);
+    expect(g("U39.L05.a03", "Against, he loses customers").correct).toBe(true);
+    expect(g("U39.L05.a04", "Pollution went down 15%").correct).toBe(true);
+    expect(g("U39.L05.a05", "Partly: she likes it but she needs to drive out").correct).toBe(true);
+    expect(g("U39.L05.a05", "She is totally against").correct).toBe(false);
+    expect(g("U39.L05.a07", "To summarise and send the comments to the city").correct).toBe(true);
+  });
+
+  test("a structured opinion and the meeting", () => {
+    const text =
+      "En mi opinión, tener mascotas en los departamentos es una buena idea si los dueños son responsables. Primero, porque los perros y los gatos acompañan mucho, sobre todo a las personas que viven solas o a los abuelitos. Además, cuidar a un animal te enseña a ser más paciente y más ordenado con tus horarios. Es cierto que algunos perros ladran mucho y molestan a los vecinos; sin embargo, eso pasa cuando nadie los saca a caminar o cuando pasan todo el día solos. También es verdad que los departamentos son pequeños, aunque un gato o un perro chico puede vivir muy feliz en poco espacio. Por eso creo que el edificio no debería prohibir las mascotas, sino poner reglas claras para todos: sacar a los perros dos veces al día, limpiar siempre lo que ensucian en el pasillo y respetar las horas de descanso de los demás vecinos.";
+    expect(g("U39.L06.a03", text).correct).toBe(true);
+    expect(g("U39.L06.a03", text.replace("Es cierto que algunos", "Algunos").replace("; sin embargo, eso pasa", ". Eso pasa").replace(", aunque un gato", ". Un gato").replace("También es verdad que", "")).correct).toBe(false);
+    expect(g("U39.L06.a05", "Es cierto, doña Chayo, es caro. Pero la pintura protege las paredes.").correct).toBe(true);
+    expect(g("U39.L06.a05", "Tienes razón, doña Chayo, pero la pintura protege las paredes.").correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U39.L07.a04", "No, because he has a little girl and the school may call").correct).toBe(true);
+    expect(g("U39.L07.a07", "pero")).toMatchObject({ correct: false, errorTag: "pero-sino" });
+    expect(g("U39.L07.a10", "Estoy acuerdo contigo")).toMatchObject({ correct: false, errorTag: "estar-acuerdo" });
+    expect(g("U39.L07.a11", "Puede ser, pero yo creo que es mejor pedirlo con respeto, ya que muchos papás tienen que contestar.").correct).toBe(true);
+    const opinion =
+      "Para mí, la idea del postre es muy buena y otros restaurantes deberían copiarla. Primero, porque la comida es un momento para platicar con la familia. Además, la gente sigue libre de usar su celular si quiere. Es cierto que algunas personas necesitan estar pendientes de su trabajo; sin embargo, pueden dejar el celular en la mesa sin tocarlo. En conclusión, invitar a la gente es mucho mejor que prohibir cosas, y la verdad es que un postre gratis convence a cualquiera, hasta a mi tío, que nunca suelta su celular.";
+    expect(g("U39.L07.a13", opinion).correct).toBe(true);
+    expect(g("U39.L07.a13", opinion.replace("En conclusión, invitar", "Invitar")).correct).toBe(false);
   });
 });

@@ -129,6 +129,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G55", kind: "gramatica", name: "The simple future: regular and irregular forms, ir a or the future in Mexico, and the future of probability" },
   { id: "G56", kind: "gramatica", name: "The conditional: forms (the future's stems + -ía), and its use for advice and polite requests" },
   { id: "G57", kind: "gramatica", name: "Real conditions: si + present, then present, ir a, future or a command (never the future after si)" },
+  { id: "G65", kind: "gramatica", name: "Connectors: cause and consequence (porque, como, ya que, así que, por eso, entonces) and contrast (pero, sino, sin embargo, aunque + indicative, en cambio)" },
+  { id: "G67", kind: "gramatica", name: "Opinions with the indicative: creo que, me parece que, para mí (no creo que + subjunctive for recognition)" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },
   { id: "G42", kind: "gramatica", name: "Indirect object pronouns: me, te, le, nos, les; le … a + person; verbs like gustar (quedar, faltar, interesar, importar)" },

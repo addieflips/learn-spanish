@@ -327,6 +327,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*yo que tú…, deberías…, ¿y si…?*", "*si + presente: si le explicas…*", "*podrías, sería mejor…*"],
     placeholder: "Yo que tú…",
   },
+  {
+    id: "J.U39",
+    unit: "U39",
+    title: "Mi opinión",
+    prompt: "An everyday topic you care about: your opinion, two reasons, something you grant to the other side, and a conclusion.",
+    tryToUse: ["*en mi opinión…, creo que…*", "*primero, porque…; además…*", "*es cierto que…; sin embargo…; por eso…*"],
+    placeholder: "En mi opinión…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
