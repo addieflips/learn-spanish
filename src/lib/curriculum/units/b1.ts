@@ -56,9 +56,13 @@ export const SUBJ = `(${SUBJ_IRR}|[a-záéíóúñü]+(e|es|emos|en|a|as|amos|an
 /** Frequent indicative (and future) forms that must not follow a wish or influence. */
 export const IND_SLIP =
   "(voy|estoy|soy|tengo|vengo|hago|salgo|puedo|doy|llego|llamo|pongo|digo|veo|vivo|estudio|trabajo|es|eres|somos|son|est[aá]|est[aá]s|estamos|est[aá]n|va|vas|vamos|van|hay|tiene|tienes|tenemos|tienen|viene|vienes|vienen|llueve|puede|puedes|podemos|pueden|sale|sales|salen|hace|haces|hacen|sabe|sabes|saben|da|das|dan|pasa|pasas|pasan|gusta|gustan|llega|llegas|llegan|llama|llamas|ayuda|ayudas|ayudan|mejora|mejoras|descansa|descansas|trabaja|trabajas|estudia|estudias|duerme|duermes|vuelve|vuelves|dice|dices|pone|pones|quiere|quieres|vemos|ves|ve|[a-záéíóúñü]+(ar|er|ir)(á|ás|án|emos|é))";
+/** Influence (G60, part 1): *te recomiendo que, les pido que, me dice que…* (asking). */
+export const INFLUENCE =
+  "((te|le|les|nos|me) (recomiendo|recomendamos|recomienda|sugiero|sugerimos|aconsejo|aconsejamos|pido|pedimos|pide|piden|ruego) que|(quiero|quiere|queremos|quieren|necesito|necesita|necesitamos|prefiero|prefieres|prefiere) que)";
+/** Valuing (G60, part 2): *es importante que, más vale que…* */
+export const VALUE = "(es (muy )?(importante|necesario|mejor|buena idea|normal|urgente|preferible) que|m[aá]s vale que|ser[ií]a (bueno|mejor|buena idea) que)";
 /** Wish and influence triggers that take the subjunctive when the subject changes. */
-export const TRIGGER =
-  "(ojal[aá]( que)?|espero que|esperamos que|deseo que|te deseo que|le deseo que|les deseo que|les deseamos que|quiero que|quiere que|queremos que|quieren que|necesito que|necesita que|prefiero que|prefieres que|te pido que|le pido que|te recomiendo que|le recomiendo que|les recomiendo que|te aconsejo que|me alegra que|me da gusto que|me encanta que|me molesta que|me preocupa que|es importante que|es mejor que)";
+export const TRIGGER = `(ojal[aá]( que)?|espero que|esperamos que|deseo que|te deseo que|le deseo que|les deseo que|les deseamos que|${INFLUENCE}|${VALUE}|me alegra que|me da gusto que|me encanta que|me molesta que|me preocupa que)`;
 /**
  * A wish or influence with its subjunctive, already bounded (don't wrap it in
  * at()): *ojalá que llueva, espero que estés bien, ¡que te vaya bien!*
@@ -70,3 +74,5 @@ export const wishes = (n: number) => `(?=(.*?${WISH}){${n}})`;
 export const NO_IND_AFTER = `(?!.*${at(`${TRIGGER} ${CLITICS}${IND_SLIP}`)})`;
 /** No English «I want you to…» calque (*quiero tú venir*) or same-subject subjunctive (*quiero que yo vaya*). */
 export const NO_WANT_CALQUE = `(?!.*${at("(quiero|quieres|quiere|necesito|prefiero|espero) (t[uú]|usted|ustedes|[eé]l|ella) [a-záéíóúñü]+(ar|er|ir)")})(?!.*${at("(quiero|necesito|prefiero|espero) que yo")})`;
+/** At least n uses of a given trigger followed by a subjunctive (*te recomiendo que vayas…*). */
+export const withSubj = (n: number, trigger: string) => `(?=(.*?(^|[ ¿¡,])${trigger} ${CLITICS}${SUBJ}(?=[ ,.;:!?]|$)){${n}})`;

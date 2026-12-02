@@ -359,6 +359,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*ojalá que…, espero que…*", "*quiero que mi familia…*", "*que sea, que haya, que esté…*"],
     placeholder: "Este año, ojalá que…",
   },
+  {
+    id: "J.U43",
+    unit: "U43",
+    title: "Consejos para alguien que llega",
+    prompt: "Welcome someone who is moving to your city: what you recommend they do, what is important that they know, and what you ask them not to miss.",
+    tryToUse: ["*te recomiendo que…, te sugiero que…*", "*es importante que…, es mejor que…*", "*no dejes de…, ojalá que…*"],
+    placeholder: "Bienvenido a mi ciudad. Te recomiendo que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

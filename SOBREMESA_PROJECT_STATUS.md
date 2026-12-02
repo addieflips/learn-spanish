@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 43, Te recomiendo que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-43.ts`, 5 lessons (U43.L01–L05), from Unidad 43 of the B1 curriculum (course B1.3).
+
+- **L01 (G60, part 1):** influence: *te recomiendo / sugiero / aconsejo / pido que* + subjunctive. *Me dice que viene* (informs) vs *me dice que venga* (asks) has its own feedback (`decir-informa-pide`); *recomiendo tú probar* is `recomiendo-tu-infinitivo`; the indicative after influence is `influencia-indicativo`.
+- **L02 (G60, part 2):** value: *es importante / necesario / normal / mejor que, más vale que* + subjunctive, and the infinitive when the advice is for everyone. *Es verdad que* + indicative is contrasted. House rules for a shared flat: two general, two personal.
+- **L03 (CO):** a made-up clinic leaflet for the hot season (with its note that it does not replace a doctor): what, for whom and why; then three recommendations for a neighbour with *usted* only.
+- **L04 (ES):** «Bienvenido a mi ciudad» (120+ words) for the Journal, mixing the conditional, influence, value and a wish; then a chat with a new neighbour: ask first, advise with what he said, and say honestly what you don't know.
+- **L05:** the unit check (spaced one day): a Protección Civil rain leaflet, five forms (including *dice que* informing and *ojalá* review), and a reply to an exchange student with three kinds of advice.
+- **Shared builders:** `units/b1.ts` splits the triggers into `INFLUENCE` and `VALUE` and adds `withSubj(n, trigger)`, which counts subjunctives after one kind of trigger.
+- **New concept:** G60. Journal prompt J.U43.
+- **Known limit:** the subjunctive check is rule-based. Indicative forms that look like a subjunctive (*traes*) are not caught in open writing (rubric pending, CB1-9).
+- **Tests:** grading tests for Unit 43, and an end-to-end test of the first lesson on phone and desktop.
+
 ## B1 lessons: Unit 42, Ojalá (December 2, 2026)
 
 `src/lib/curriculum/units/unit-42.ts`, 6 lessons (U42.L01–L06), from Unidad 42 of the B1 curriculum. First unit of course B1.3.
