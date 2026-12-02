@@ -571,6 +571,23 @@ test("Unit 17: the boot, with nosotros outside it", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 18: the phone the Mexican way, other countries' forms labelled", async ({ page }) => {
+  await page.goto("/unidad/u18");
+  await expect(page.getByRole("heading", { name: "¿Qué estás haciendo?" })).toBeVisible();
+  await expect(page.getByText("0 of 7 finished")).toBeVisible();
+
+  await page.goto("/leccion/u18-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "¿Bueno?", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /most people in Mexico say/ })).toBeVisible();
+  await page.keyboard.press("3");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/Correct Spanish, used in Spain/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

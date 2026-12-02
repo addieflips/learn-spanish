@@ -6,6 +6,16 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 18, ¿Qué estás haciendo? (December 1, 2026)
+
+`src/lib/curriculum/units/unit-18.ts`, 7 lessons (U18.L01–L07), from Unidad 18 of the A2 curriculum.
+
+- **What it teaches:** *estar* + gerund (G32), irregular gerunds (*leyendo, durmiendo, diciendo*), the pronoun with a gerund (*estoy bañándome*), and when not to use the progressive (habits, states like *tener*, and never for future plans). Then the phone in Mexico (P07: *¿Bueno?, ¿De parte de quién?, Habla…, Ahorita no está, Te marco*), *ahorita / al rato / ahorita no* (P08, now produced), three voice messages, a call to leave a four-piece message, and the unit check.
+- **New concepts:** G32 and P07. New error tags: `progresivo-sin-estar`, `gerundio-irregular`, `gerundio-concordado`, `iendo-en-ar`, `progresivo-futuro`, `progresivo-estado`, `progresivo-habito` (accepted with a note: correct in Mexico for something temporary), `registro-telefono`, `ahorita-ambiguo`, `recado-incompleto`.
+- **Regional forms:** *¿Aló?* and *¿Diga?* are labelled as other countries' correct forms; *Soy Sam* on the phone is accepted with a note (*Habla Sam* is usual).
+- **Also:** Journal prompt J.U18; voice messages are transcripts and phone numbers are read in words until reviewed audio exists (then they're played).
+- **Tests:** grading tests for Unit 18 and an end-to-end test of lesson 3 on phone and desktop.
+
 ## A2 lessons: Unit 17, Lo que puedo y quiero (December 1, 2026)
 
 `src/lib/curriculum/units/unit-17.ts`, 8 lessons (U17.L01–L08), from Unidad 17 of the A2 curriculum.

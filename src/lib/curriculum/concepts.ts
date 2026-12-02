@@ -102,6 +102,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G46", kind: "gramatica", name: "How often and how: siempre, a veces, nunca; adverbs in -mente" },
   { id: "G123", kind: "gramatica", name: "Present tense with an irregular yo: hago, pongo, salgo, traigo, doy, veo" },
   { id: "G30", kind: "gramatica", name: "Stem-changing verbs in the present: e → ie, o → ue, u → ue, e → i (the boot)" },
+  { id: "G32", kind: "gramatica", name: "Estar + gerund: what is happening right now" },
+  { id: "P07", kind: "pragmatica", name: "Phone calls: ¿Bueno?, ¿De parte de quién?, Habla…, leaving a message" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));

@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -39,6 +39,7 @@ describe("lesson content", () => {
     expect(UNITS[14].lessons.map((l) => l.id)).toEqual(lessonIds("U15", 12));
     expect(UNITS[15].lessons.map((l) => l.id)).toEqual(lessonIds("U16", 9));
     expect(UNITS[16].lessons.map((l) => l.id)).toEqual(lessonIds("U17", 8));
+    expect(UNITS[17].lessons.map((l) => l.id)).toEqual(lessonIds("U18", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -742,3 +743,37 @@ describe("grading in Unit 17", () => {
   });
 });
 
+describe("grading in Unit 18", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the progressive: forms, irregular gerunds and when not to use it", () => {
+    expect(g("U18.L01.a05", "hablendo")).toMatchObject({ correct: false, errorTag: "iendo-en-ar" });
+    expect(g("U18.L01.a11", "Dos señores están platicando y unos niños están jugando.").correct).toBe(true);
+    expect(g("U18.L01.a11", "Dos señores platicando y unos niños jugando.").correct).toBe(false);
+    expect(g("U18.L01.a12", "Estoy leyendo y mis hijos están durmiendo.").correct).toBe(true);
+    expect(g("U18.L01.a12", "Estoy leiendo y mis hijos están dormiendo.").correct).toBe(false);
+    expect(g("U18.L02.a05", "dormiendo")).toMatchObject({ correct: false, errorTag: "gerundio-irregular" });
+    expect(g("U18.L02.a09", "Estoy bañandome")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U18.L02.a10", "Mañana voy a salir para Monterrey").correct).toBe(true);
+    expect(g("U18.L02.a10", "Mañana estoy saliendo para Monterrey")).toMatchObject({ correct: false, errorTag: "progresivo-futuro" });
+    expect(g("U18.L02.a13", "Estoy contestando correos. Sí, mañana salgo temprano.").correct).toBe(true);
+    expect(g("U18.L02.a13", "Estoy contestando correos. Sí, mañana estoy saliendo temprano.").correct).toBe(false);
+    expect(g("U18.L07.a07", "Estoy trabajando en un hospital")).toMatchObject({ correct: true, errorTag: "progresivo-habito" });
+  });
+
+  test("the phone, ahorita and messages", () => {
+    expect(g("U18.L03.a04", "Buenas tardes, ¿se encuentra el señor Ruiz, por favor?").correct).toBe(true);
+    expect(g("U18.L03.a05", "Soy Sam")).toMatchObject({ correct: true, errorTag: "registro-telefono" });
+    expect(g("U18.L03.a07", "Te hablo más tarde").correct).toBe(true);
+    expect(g("U18.L03.a10", "Buenas tardes, ¿está la doctora Méndez?").correct).toBe(true);
+    expect(g("U18.L03.a10", "Hola, ¿estás la doctora Méndez?").correct).toBe(false);
+    expect(g("U18.L04.a05", "a moment ago").correct).toBe(true);
+    expect(g("U18.L04.a05", "later").correct).toBe(false);
+    expect(g("U18.L04.a09", "¿Como a qué hora? Salgo a las cinco.").correct).toBe(true);
+    expect(g("U18.L05.a05", "55 31 20 44 78").correct).toBe(true);
+    expect(g("U18.L05.a05", "5531204478").correct).toBe(true);
+    expect(g("U18.L06.a05", "Es para cambiar la cita. ¿Le puede decir que me hable?").correct).toBe(true);
+    expect(g("U18.L06.a05", "Sí. Mi número es el 55 2431 0987.")).toMatchObject({ correct: false, errorTag: "recado-incompleto" });
+  });
+});
