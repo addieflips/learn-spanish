@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 48, Para que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-48.ts`, 4 lessons (U48.L01–L04), from Unidad 48 of the B2 curriculum (`docs/SOBREMESA_CURRICULO_MAESTRO_B2.md`). The first B2 unit: Tu camino now shows B2 with a unit, and two levels (C1, C2) stay «In preparation».
+
+- **L01 Para que (GR):** *para* + infinitive when the same person does both things, *para que* + subjunctive when it changes (G70, new concept); slips tagged `para-que-indicativo`, `para-que-mismo-sujeto`, `para-infinitivo-otro-sujeto`.
+- **L02 Una propuesta vecinal (CO):** Lucía's letter to the residents' meeting (made up): problem, proposal, purposes, objections; open answers in Spanish or English (CB2-4).
+- **L03 Mi propuesta (ES):** a 150–220-word proposal checked by the rule-checkable points of the B2 argument rubric (CB2-5): two *para que*, one *para* + infinitive, two cause connectors, an objection with a contrast connector. Overall judgement is shown as pending.
+- **L04 Comprobación:** mixed *para / para que*, two sentence joins, a dictation (written from English until reviewed audio exists) and an explanation of a change at work.
+
+New shared builders in `units/b2.ts`: `subjAfter`, `subjAfterN`, `noIndAfter` (a conjunction + subjunctive, with a wider list of indicative slips), `PARA_INF`, `PARA_QUE`, `CAUSE`, `CONTRAST`, `RUBRIC_NOTE`. Journal prompt J.U48. Tested: unit grading tests for every lesson, the lesson e2e and Tu camino e2e.
+
+---
+
 ## B2 master curriculum (December 2, 2026)
 
 `docs/SOBREMESA_CURRICULO_MAESTRO_B2.md` details B2 lesson by lesson, the way

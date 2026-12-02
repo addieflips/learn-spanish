@@ -399,6 +399,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*estaba…, cuando…; nunca he…*", "*creo que… porque…; sin embargo…*", "*¿qué harías tú?, espero que…*"],
     placeholder: "Querido/a…: Te escribo para contarte…",
   },
+  {
+    id: "J.U48",
+    unit: "U48",
+    title: "Lo que cambiaría en mi colonia",
+    prompt: "One thing you would change where you live, study or work: the problem, your proposal, what it's for, and what others might say.",
+    tryToUse: ["*propongo que…, podríamos…*", "*para que…, para + infinitivo*", "*sé que algunos van a decir que…; sin embargo…*"],
+    placeholder: "En mi colonia…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

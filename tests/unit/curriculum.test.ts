@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -69,6 +69,7 @@ describe("lesson content", () => {
     expect(UNITS[44].lessons.map((l) => l.id)).toEqual(lessonIds("U45", 5));
     expect(UNITS[45].lessons.map((l) => l.id)).toEqual(lessonIds("U46", 5));
     expect(UNITS[46].lessons.map((l) => l.id)).toEqual(lessonIds("U47", 4));
+    expect(UNITS[47].lessons.map((l) => l.id)).toEqual(lessonIds("U48", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2384,5 +2385,47 @@ describe("grading in Unit 47", () => {
     expect(g("U47.L04.a12", "Pienso que está bien, porque el edificio lo necesita.").correct).toBe(true);
     expect(g("U47.L04.a13", "Sugiero que pidamos tres presupuestos antes de decidir.").correct).toBe(true);
     expect(g("U47.L04.a13", "Sugiero que pedimos tres presupuestos.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 48", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("para + infinitive for the same person, para que + subjunctive for another", () => {
+    expect(g("U48.L01.a04", "entiendes")).toMatchObject({ correct: false, errorTag: "para-que-indicativo" });
+    expect(g("U48.L01.a07", "para que te ayude")).toMatchObject({ correct: false, errorTag: "para-que-mismo-sujeto" });
+    expect(g("U48.L01.a08", "para comer")).toMatchObject({ correct: false, errorTag: "para-infinitivo-otro-sujeto" });
+    expect(g("U48.L01.a08", "para que comamos").correct).toBe(true);
+    expect(g("U48.L01.a11", "Te dejo el dinero para que puedas comprar pan").correct).toBe(true);
+    expect(g("U48.L01.a12", "Trabajo mucho para que mi familia viva bien. Cocino los domingos para que mis hijos coman sano. Leo en la noche para descansar.").correct).toBe(true);
+    expect(g("U48.L01.a12", "Trabajo mucho para que mi familia vive bien. Cocino para que mis hijos coman sano. Leo para descansar.").correct).toBe(false);
+    expect(g("U48.L01.a12", "Trabajo para que yo tenga dinero. Cocino para que mis hijos coman. Leo para descansar.").correct).toBe(false);
+    expect(g("U48.L01.a13", "Dejé la comida en el refri para que la calientes. Abrí la ventana para que entre aire. Dejé tu paquete en la mesa para que no lo olvides.").correct).toBe(true);
+  });
+
+  test("reads Lucía's proposal", () => {
+    expect(g("U48.L02.a03", "There are too many cars on Sundays and kids can't play").correct).toBe(true);
+    expect(g("U48.L02.a04", "Close the street to cars on Sundays").correct).toBe(true);
+    expect(g("U48.L02.a06", "Losing parking; she says use the market's lot").correct).toBe(true);
+    expect(g("U48.L02.a06", "They are worried about noise").correct).toBe(false);
+    expect(g("U48.L02.a09", "Ella quiere una calle sin coches para que la gente camine tranquila y los niños jueguen.").correct).toBe(true);
+    expect(g("U48.L02.a09", "Ella quiere una calle sin coches para la gente.").correct).toBe(false);
+  });
+
+  test("checks the learner's proposal by its points", () => {
+    const text =
+      "En la escuela de mis hijos no hay sombra en el patio y los niños pasan mucho calor en el recreo. Por eso propongo que pongamos una lona grande en el centro del patio. La idea es que los niños jueguen sin asolearse tanto y que las maestras puedan dar clases afuera cuando hace buen tiempo. También podríamos plantar dos árboles para que haya sombra natural en unos años y para que los pájaros regresen. Sé que una lona cuesta dinero y que la escuela no tiene mucho presupuesto. Sin embargo, podemos organizar una kermés para juntar el dinero, así que no tendríamos que pedir cuotas a las familias. Además, una lona dura muchos años porque es de material resistente. Creo que vale la pena intentarlo este año antes de que llegue el calor de abril y mayo.";
+    expect(g("U48.L03.a03", text).correct).toBe(true);
+    expect(g("U48.L03.a03", text.replace("para que haya sombra natural en unos años y para que los pájaros regresen", "y así hay sombra")).correct).toBe(false);
+    expect(g("U48.L03.a03", "Propongo que pongamos una lona para que los niños jueguen y para que haya sombra.").correct).toBe(false);
+  });
+
+  test("checks the Unit 48 check", () => {
+    expect(g("U48.L04.a03", "que lleguemos")).toMatchObject({ correct: false, errorTag: "para-que-mismo-sujeto" });
+    expect(g("U48.L04.a05", "sale")).toMatchObject({ correct: false, errorTag: "para-que-indicativo" });
+    expect(g("U48.L04.a07", "Te presto mi chamarra para que no tengas frío").correct).toBe(true);
+    expect(g("U48.L04.a10", "Cambiaron el horario para que salgamos antes y para que la oficina ahorre luz.").correct).toBe(true);
+    expect(g("U48.L04.a10", "Cambiaron el horario porque sí.").correct).toBe(false);
   });
 });
