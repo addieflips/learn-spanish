@@ -905,6 +905,21 @@ test("Unit 38: the conditional from the future's stem", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 39: an opinion needs its que", async ({ page }) => {
+  await page.goto("/unidad/u39");
+  await expect(page.getByRole("heading", { name: "Creo que…" })).toBeVisible();
+  await expect(page.getByText("0 of 7 finished")).toBeVisible();
+
+  await page.goto("/leccion/u39-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Dar tu opinión", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("que");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
