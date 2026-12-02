@@ -42,3 +42,31 @@ export function noLongCopy(source: string, n = 6): string {
   for (let i = 0; i + n <= words.length; i++) runs.add(ac(esc(words.slice(i, i + n).join(" "))));
   return `(?!.*(${[...runs].join("|")}))`;
 }
+
+// ---------------------------------------------------------------------------
+// The present subjunctive (B1.3, Unit 42 on)
+
+/** A short subject and the pronouns that can sit between a trigger and its verb (*ojalá que mi familia no se enferme*). */
+const CLITICS = "(((mi|tu|su|el|la|los|las|mis|tus|sus|nuestr[oa]s?|un|una) [a-záéíóúñü]+|todo|todos|todas|nadie|alguien|t[uú]|usted|ustedes|[eé]l|ella|ellos|ellas) )?((no|te|le|les|me|nos|se|lo|la|los|las) )*";
+/** The six irregular subjunctives (DISHES) and frequent ones from the yo form. */
+export const SUBJ_IRR =
+  "(d[eé]|des|demos|den|vaya|vayas|vayamos|vayan|sea|seas|seamos|sean|haya|hayas|hayamos|hayan|est[eé]|est[eé]s|estemos|est[eé]n|sepa|sepas|sepamos|sepan|tenga|tengas|tengamos|tengan|venga|vengas|vengamos|vengan|haga|hagas|hagamos|hagan|salga|salgas|salgamos|salgan|ponga|pongas|pongan|diga|digas|digan|pueda|puedas|podamos|puedan|quiera|quieras|quieran|vuelva|vuelvas|vuelvan|duerma|duermas|durmamos|duerman|pase|pases|pasen|guste|gusten|mejore|mejores|mejoren|divierta|diviertas|diviertan|veamos|vea|veas|vean)";
+/** A word that can be a present subjunctive (regular endings or a known irregular). */
+export const SUBJ = `(${SUBJ_IRR}|[a-záéíóúñü]+(e|es|emos|en|a|as|amos|an))`;
+/** Frequent indicative (and future) forms that must not follow a wish or influence. */
+export const IND_SLIP =
+  "(voy|estoy|soy|tengo|vengo|hago|salgo|puedo|doy|llego|llamo|pongo|digo|veo|vivo|estudio|trabajo|es|eres|somos|son|est[aá]|est[aá]s|estamos|est[aá]n|va|vas|vamos|van|hay|tiene|tienes|tenemos|tienen|viene|vienes|vienen|llueve|puede|puedes|podemos|pueden|sale|sales|salen|hace|haces|hacen|sabe|sabes|saben|da|das|dan|pasa|pasas|pasan|gusta|gustan|llega|llegas|llegan|llama|llamas|ayuda|ayudas|ayudan|mejora|mejoras|descansa|descansas|trabaja|trabajas|estudia|estudias|duerme|duermes|vuelve|vuelves|dice|dices|pone|pones|quiere|quieres|vemos|ves|ve|[a-záéíóúñü]+(ar|er|ir)(á|ás|án|emos|é))";
+/** Wish and influence triggers that take the subjunctive when the subject changes. */
+export const TRIGGER =
+  "(ojal[aá]( que)?|espero que|esperamos que|deseo que|te deseo que|le deseo que|les deseo que|les deseamos que|quiero que|quiere que|queremos que|quieren que|necesito que|necesita que|prefiero que|prefieres que|te pido que|le pido que|te recomiendo que|le recomiendo que|les recomiendo que|te aconsejo que|me alegra que|me da gusto que|me encanta que|me molesta que|me preocupa que|es importante que|es mejor que)";
+/**
+ * A wish or influence with its subjunctive, already bounded (don't wrap it in
+ * at()): *ojalá que llueva, espero que estés bien, ¡que te vaya bien!*
+ */
+export const WISH = `(((^|[ ¿¡,])${TRIGGER} ${CLITICS}${SUBJ})|((^|¡|[.!] |[ ,]y |, )que ${CLITICS}${SUBJ}))(?=[ ,.;:!?]|$)`;
+/** At least n wishes. */
+export const wishes = (n: number) => `(?=(.*?${WISH}){${n}})`;
+/** No indicative or future right after a trigger (*ojalá que llueve, espero que vienes*). */
+export const NO_IND_AFTER = `(?!.*${at(`${TRIGGER} ${CLITICS}${IND_SLIP}`)})`;
+/** No English «I want you to…» calque (*quiero tú venir*) or same-subject subjunctive (*quiero que yo vaya*). */
+export const NO_WANT_CALQUE = `(?!.*${at("(quiero|quieres|quiere|necesito|prefiero|espero) (t[uú]|usted|ustedes|[eé]l|ella) [a-záéíóúñü]+(ar|er|ir)")})(?!.*${at("(quiero|necesito|prefiero|espero) que yo")})`;

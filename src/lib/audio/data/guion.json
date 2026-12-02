@@ -2652,6 +2652,38 @@
       "activities": [
         "U38.L01.a04"
       ]
+    },
+    {
+      "ref": "que-duermas-bien",
+      "text": "¡Que duermas bien!",
+      "note": "«¡Que duermas bien!», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U42.L01.a10"
+      ]
+    },
+    {
+      "ref": "que-tengas-buen-viaje",
+      "text": "¡Que tengas buen viaje!",
+      "note": "«¡Que tengas buen viaje!», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U42.L01.a11"
+      ]
+    },
+    {
+      "ref": "espero-que-estés-mejor",
+      "text": "Espero que estés mejor.",
+      "note": "«Espero que estés mejor.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U42.L02.a10"
+      ]
+    },
+    {
+      "ref": "ojalá-que-no-llueva-el-sábado",
+      "text": "Ojalá que no llueva el sábado.",
+      "note": "«Ojalá que no llueva el sábado.», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U42.L06.a14"
+      ]
     }
   ]
 }

@@ -130,6 +130,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G55", kind: "gramatica", name: "The simple future: regular and irregular forms, ir a or the future in Mexico, and the future of probability" },
   { id: "G56", kind: "gramatica", name: "The conditional: forms (the future's stems + -ía), and its use for advice and polite requests" },
   { id: "G57", kind: "gramatica", name: "Real conditions: si + present, then present, ir a, future or a command (never the future after si)" },
+  { id: "G58", kind: "gramatica", name: "The present subjunctive: from the yo of the present (tengo → tenga), and dé, vaya, sea, haya, esté, sepa" },
+  { id: "G59", kind: "gramatica", name: "The subjunctive for wishes (ojalá que, espero que, ¡que te vaya bien!) and after a change of subject (quiero que vengas)" },
   { id: "G64", kind: "gramatica", name: "Relative clauses: que (never dropped), donde, a preposition + quien, lo que" },
   { id: "G65", kind: "gramatica", name: "Connectors: cause and consequence (porque, como, ya que, así que, por eso, entonces) and contrast (pero, sino, sin embargo, aunque + indicative, en cambio)" },
   { id: "G67", kind: "gramatica", name: "Opinions with the indicative: creo que, me parece que, para mí (no creo que + subjunctive for recognition)" },
