@@ -175,6 +175,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*más … que, menos … que, tan … como*", "*mejor, peor, mayor, menor*", "*el más …* and one *-ísimo*"],
     placeholder: "Mi barrio es más tranquilo que…",
   },
+  {
+    id: "J.U20",
+    unit: "U20",
+    title: "Mi gente",
+    prompt: "Introduce three people in your life: who they are to you, how you know them, and what you do together. Is there a celebration coming up?",
+    tryToUse: ["*mi compadre, mi vecina, mi cuñado…*", "*conozco a… / sé que…*", "*visito a…*, and *la fiesta es en…*"],
+    placeholder: "Mi vecina Ana es…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

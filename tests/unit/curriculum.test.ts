@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -41,6 +41,7 @@ describe("lesson content", () => {
     expect(UNITS[16].lessons.map((l) => l.id)).toEqual(lessonIds("U17", 8));
     expect(UNITS[17].lessons.map((l) => l.id)).toEqual(lessonIds("U18", 7));
     expect(UNITS[18].lessons.map((l) => l.id)).toEqual(lessonIds("U19", 8));
+    expect(UNITS[19].lessons.map((l) => l.id)).toEqual(lessonIds("U20", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -97,6 +98,13 @@ describe("lesson content", () => {
 
   test("the written version of a listening activity is never recorded as dictation", () => {
     for (const { a } of activities) if (isGraded(a) && a.listen) expect(a.activityType, a.id).not.toBe("DI");
+  });
+
+  test("every pattern is a valid regular expression (flags iu)", () => {
+    for (const { a } of activities) {
+      const pattern = (a as { pattern?: string }).pattern;
+      if (pattern) expect(() => new RegExp(pattern, "iu"), a.id).not.toThrow();
+    }
   });
 
   test("every answer key passes its own grader", () => {
@@ -828,5 +836,88 @@ describe("grading in Unit 19", () => {
     expect(g("U19.L07.a03", "¿Qué me recomiendas?")).toMatchObject({ correct: false, errorTag: "que-cual" });
     expect(g("U19.L07.a07", "Me llevo el Brisa 3.")).toMatchObject({ correct: false, errorTag: "respuesta-incompleta" });
     expect(g("U19.L07.a07", "Me llevo el Nube 5 porque tiene mejor cámara.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 20", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("relationships and the embarazada false friend", () => {
+    expect(g("U20.L01.a05", "her coworker and her neighbour").correct).toBe(true);
+    expect(g("U20.L01.a05", "her coworker").correct).toBe(false);
+    expect(g("U20.L01.a07", "cunado")).toMatchObject({ correct: true, errorTag: "letra-enie" });
+    expect(g("U20.L01.a10", "Ana es mi compañero de trabajo y también mi vecino")).toMatchObject({ correct: false, errorTag: "concordancia-adj" });
+    expect(g("U20.L01.a11", "Me da pena").correct).toBe(true);
+    expect(g("U20.L01.a11", "Estoy embarazada")).toMatchObject({ correct: false, errorTag: "falso-amigo" });
+    expect(g("U20.L01.a12", "Lucía es mi mejor amiga. Pedro es mi cuñado. Doña Rosa es mi vecina y Raúl es mi jefe.").correct).toBe(true);
+    expect(g("U20.L01.a12", "Lucía es simpática.").correct).toBe(false);
+  });
+
+  test("long possessives agree with the thing", () => {
+    expect(g("U20.L02.a05", "tuyo")).toMatchObject({ correct: false, errorTag: "posesivo-concordancia" });
+    expect(g("U20.L02.a06", "la tuya").correct).toBe(true);
+    expect(g("U20.L02.a06", "tuya")).toMatchObject({ correct: false, errorTag: "posesivo-articulo" });
+    expect(g("U20.L02.a08", "¿Es tuya la gorra azul?").correct).toBe(true);
+    expect(g("U20.L02.a08", "¿La gorra azul es tuyo?")).toMatchObject({ correct: false, errorTag: "posesivo-concordancia" });
+    expect(g("U20.L02.a09", "Es suya")).toMatchObject({ correct: true, errorTag: "suyo-ambiguo" });
+    expect(g("U20.L02.a10", "Mi bici es vieja y la tuya es nueva. Mis zapatos son más caros que los tuyos.").correct).toBe(true);
+  });
+
+  test("saber or conocer", () => {
+    expect(g("U20.L03.a07", "conozo")).toMatchObject({ correct: false, errorTag: "yo-irregular-regularizado" });
+    expect(g("U20.L03.a08", "se")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U20.L03.a09", "¿Conoces cocinar?")).toMatchObject({ correct: false, errorTag: "saber-conocer" });
+    expect(g("U20.L03.a10", "No sé a tu novio")).toMatchObject({ correct: false, errorTag: "saber-conocer" });
+    expect(g("U20.L03.a12", "Sé nadar y sé bailar. Conozco Mérida y conozco a la hermana de mi jefe.").correct).toBe(true);
+    expect(g("U20.L03.a12", "Conozco nadar y conozco Mérida.").correct).toBe(false);
+    expect(g("U20.L03.a13", "Sí, conozco a uno muy bueno, pero no sé la dirección.").correct).toBe(true);
+  });
+
+  test("the personal a", () => {
+    expect(g("U20.L04.a05", "al").correct).toBe(true);
+    expect(g("U20.L04.a05", "a el")).toMatchObject({ correct: false, errorTag: "a-el" });
+    expect(g("U20.L04.a06", "a un")).toMatchObject({ correct: false, errorTag: "a-personal-con-cosa" });
+    expect(g("U20.L04.a08", "Echo de menos a mi mamá")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U20.L04.a08", "Extraño mi mamá")).toMatchObject({ correct: false, errorTag: "a-personal-omitida" });
+    expect(g("U20.L04.a10", "Le hablo a mi jefe todas las mañanas").correct).toBe(true);
+    expect(g("U20.L04.a11", "El domingo visito a mi abuela y llamo a mis primos. Luego veo la tele.").correct).toBe(true);
+    expect(g("U20.L04.a11", "El domingo visito mi abuela y llamo a mis primos.").correct).toBe(false);
+  });
+
+  test("ser for events", () => {
+    expect(g("U20.L05.a05", "La boda es el sábado a las 7").correct).toBe(true);
+    expect(g("U20.L05.a05", "La boda está el sábado a las siete")).toMatchObject({ correct: false, errorTag: "ser-estar-evento" });
+    expect(g("U20.L05.a07", "Es el domingo a las 12 en la Parroquia de San José.").correct).toBe(true);
+    expect(g("U20.L05.a07", "El bautizo está el domingo en la Parroquia de San José")).toMatchObject({ correct: false, errorTag: "ser-estar-evento" });
+    expect(g("U20.L05.a10", "La posada es en el Salón Los Arcos. El salón está cerca del metro.").correct).toBe(true);
+    expect(g("U20.L05.a10", "La posada está en el Salón Los Arcos. El salón está cerca del metro.").correct).toBe(false);
+  });
+
+  test("the invitation and the answer", () => {
+    expect(g("U20.L06.a03", "at six").correct).toBe(true);
+    expect(g("U20.L06.a03", "at eight").correct).toBe(false);
+    expect(g("U20.L06.a07", "because she has to dance the waltz").correct).toBe(true);
+    expect(g("U20.L07.a06", "No.")).toMatchObject({ correct: false, errorTag: "rechazo-sin-razon" });
+    expect(g("U20.L07.a06", "Es que tengo otro compromiso, pero llego a la fiesta.").correct).toBe(true);
+    expect(g("U20.L07.a07", "¿Dónde está la fiesta? ¿Llevo algo?")).toMatchObject({ correct: false, errorTag: "ser-estar-evento" });
+    expect(g("U20.L07.a07", "¿A qué hora es la recepción? ¿Llevamos algo?").correct).toBe(true);
+  });
+
+  test("the A2.1 course check", () => {
+    expect(g("U20.L08.a03", "her mother").correct).toBe(true);
+    expect(g("U20.L08.a03", "her mother-in-law").correct).toBe(false);
+    expect(g("U20.L08.a05", "Roble, because it has a pool and closes at 10").correct).toBe(true);
+    expect(g("U20.L08.a07", "dormen")).toMatchObject({ correct: false, errorTag: "sin-cambio-de-raiz" });
+    expect(g("U20.L08.a10", "más grande")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(
+      g(
+        "U20.L08.a13",
+        "Todos los días me despierto a las siete y me ducho. Mi hija se viste sola. En la tarde visito a mi abuela, que vive cerca. Ella es más paciente que yo. Los jueves juego fútbol y en la noche duermo muy bien. Los domingos me quedo en casa.",
+      ).correct,
+    ).toBe(true);
+    expect(g("U20.L08.a13", "Me levanto a las siete. Trabajo mucho. Mi casa es grande.").correct).toBe(false);
+    expect(g("U20.L08.a14", "No puedo.")).toMatchObject({ correct: false, errorTag: "rechazo-sin-razon" });
+    expect(g("U20.L08.a15", "¡Va! Llego como a las seis. ¿Llevo algo?").correct).toBe(true);
   });
 });

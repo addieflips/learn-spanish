@@ -6,6 +6,18 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 20, Mi gente, and the A2.1 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-20.ts`, 8 lessons (U20.L01–L08), from Unidad 20 of the A2 curriculum.
+
+- **What it teaches:** relationships (*novio, pareja, compañero de trabajo, vecino, conocido, suegro, cuñado*) and the compadrazgo; the long possessives (G34: *es mío, la tuya, un primo mío*, and *es de ella* as the usual Mexican choice over *suyo*); *saber* or *conocer* and the personal *a* (G48, two lessons); *ser* for where and when an event takes place (G126); a quinceañera invitation and a conversation between two cousins; answering an invitation with your compadre (congratulate, explain with *es que*, ask details, say who you're bringing) and a card.
+- **A2.1 course check (U20.L08):** reading (a podcast transcript, a wedding invitation, two gyms), writing (7 interleaved forms from Units 16–20, a sentence and a 60–80-word paragraph) and written interaction (a coworker's invitation). It is reported skill by skill as *Logrado* / *Todavía no* at the end of the lesson, with the same 80 % rule as the A1 level check (`A2_1_COURSE_CHECK` in `level-check.ts`). Listening joins once reviewed audio exists; speaking stays practice.
+- **Differences from the curriculum doc:** the check has 7 interleaved forms instead of 12, and the paragraph asks for 60–80 words instead of 80–120, so the lesson stays within 16 activities and the 600-character answer limit. The *Me* page still shows only the A1 level check result; the A2.1 result shows at the end of the lesson.
+- **New concepts:** G34, G48, G126, P19. New error tags: `posesivo-concordancia`, `posesivo-articulo`, `posesivo-de-mi`, `suyo-ambiguo`, `saber-conocer`, `a-personal-omitida`, `a-personal-con-cosa`, `a-el`, `esperar-por`, `ser-estar-evento`.
+- **Regional forms:** *echo de menos* (Spain) and *me da vergüenza* accepted with a note; *le hablo a mi jefe* accepted as Mexican for «I call»; *cachucha* for cap.
+- **Also:** Journal prompt J.U20; a new test checks that every answer pattern in every unit is a valid regular expression (a bracket inside a reading key had silently broken one pattern while writing this unit).
+- **Tests:** grading tests for Unit 20, course-check tests in `level-check.test.ts`, and an end-to-end test of lesson 5 on phone and desktop.
+
 ## A2 lessons: Unit 19, Comparar (December 1, 2026)
 
 `src/lib/curriculum/units/unit-19.ts`, 8 lessons (U19.L01–L08), from Unidad 19 of the A2 curriculum.
