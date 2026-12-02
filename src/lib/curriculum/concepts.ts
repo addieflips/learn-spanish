@@ -144,6 +144,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G71", kind: "gramatica", name: "Time clauses: cuando, en cuanto, apenas, hasta que, después de que + subjunctive for what hasn't happened yet (indicative for a habit or the past); antes de que, sin que always + subjunctive" },
   { id: "G72", kind: "gramatica", name: "Concession: aunque + indicative for a fact you tell, + subjunctive for what is possible or beside the point (never the future); a pesar de (que), si bien" },
   { id: "G85", kind: "gramatica", name: "Discourse markers for arguing: conceding and keeping a position (aun así, de todos modos, si bien, no obstante), adding and concluding" },
+  { id: "G73", kind: "gramatica", name: "Relative clauses with the subjunctive: an antecedent that is unknown (busco un depa que tenga), denied (no hay nadie que sepa) or asked about (¿hay alguien que pueda…?); known antecedents take the indicative" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

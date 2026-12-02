@@ -423,6 +423,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*es cierto que…, tienes razón en que…*", "*aunque* + indicativo o subjuntivo", "*a pesar de…, aun así, de todos modos*"],
     placeholder: "Es cierto que…",
   },
+  {
+    id: "J.U51",
+    unit: "U51",
+    title: "Lo que estoy buscando",
+    prompt: "Something or someone you're looking for (a place to live, a job, a friend for a hobby): describe it as you imagine it, then something that doesn't exist (no hay nadie que…), and something you already have that you like.",
+    tryToUse: ["*busco un… que* + subjuntivo", "*no hay nadie que…, no hay nada que…*", "*tengo un… que* + indicativo"],
+    placeholder: "Busco…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
