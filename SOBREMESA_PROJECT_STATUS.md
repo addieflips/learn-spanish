@@ -6,6 +6,59 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 master curriculum (December 2, 2026)
+
+`docs/SOBREMESA_CURRICULO_MAESTRO_B2.md` details B2 lesson by lesson, the way
+the B1 master curriculum did B1. Documentation only: no code, database,
+screens or design changed.
+
+### What it contains
+
+- 17 units (U48–U64, numbering continues from B1) in the three Tarjeta 04
+  courses, **83 lessons**, each with the 14 fields:
+  - B2.1 «Argumentar y convencer», Units 48–53, 28 lessons (subjunctive in
+    purpose, time, concession and relative clauses; doubt and negated
+    opinion; *a lo mejor / quizás*; argument markers; turn-taking; debate);
+  - B2.2 «Lo que habría pasado», Units 54–58, 22 lessons (past subjunctive,
+    unreal *si*, *ojalá / como si*, sequence of tenses, the pluperfect now
+    produced (CU2), *si hubiera… habría*, mixed conditionals, probability in
+    the past, present perfect subjunctive);
+  - B2.3 «Medios, trabajo y sociedad», Units 59–64, 33 lessons (reported
+    speech in the past, frequent idioms, impersonal and passive *se*, the
+    *ser* passive for recognition, formal email, accents and punctuation,
+    complaints and negotiation, complex relatives, verbs with prepositions,
+    aspectual periphrases, news and opinion columns, *vosotros* / *vos* and
+    other varieties for recognition, B2 level check).
+- Cross-cutting sections as in B1, plus **B2 rubrics** (§10.3, M3): four
+  CEFR-based rubrics (argumentative text, formal email and complaint,
+  negotiation, summary and commentary). Indicators marked ✔ are checked by
+  rules from the start; indicators marked ◐ need overall judgement and show
+  «pendiente de revisión» until the AI tutor's marking exists.
+
+### Decisions (recommendations applied, CB2-1 to CB2-16)
+
+Units U48–U64; 83 lessons (one two-concept lesson split, four new ones:
+*ojalá / como si*, a B2.2 integration scenario, idioms, formal accents and
+punctuation); Spanish throughout with one short English note per new rule;
+comprehension answers in Spanish or English; the rubrics above; reading
+lengths; long-answer limit 2,000 → 3,000 characters when U53.L05 is built;
+*-se* past subjunctive for recognition (accepted if written); *a lo mejor*
+always indicative; course and level checks at 80 %; *vosotros* / *vos* never
+marked wrong; no new grammar codes; cast adds licenciada Ortega and Rafa;
+frequent Mexican usage accepted (§11.2, e.g. *si hubiera sabido, hubiera
+venido*); listening read on the page until reviewed audio; the level
+negotiation is a branching scenario until the AI scenario partner exists.
+Addie can change any of them; until then lessons follow them.
+
+### Still to do
+
+- Specialist review of every [V] item (§15.1).
+- Rubric indicators that need judgement (◐), audio (paused until Azure),
+  voice validation, tap-to-translate and the AI scenario partner remain
+  pending (§15.3).
+
+---
+
 ## B1 lessons: Unit 47, Comprobación de nivel B1 (December 2, 2026)
 
 `src/lib/curriculum/units/unit-47.ts`, 4 lessons (U47.L01–L04), from Unidad 47 of the B1 curriculum. This finishes the B1 lessons (Units 32–47).
