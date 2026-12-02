@@ -239,6 +239,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*le regalé, me regalaron, nos dieron*", "*le encantó, me quedaba perfecto*", "*para mí, conmigo*"],
     placeholder: "El mejor regalo que me dieron fue…",
   },
+  {
+    id: "J.U28",
+    unit: "U28",
+    title: "Mi receta favorita",
+    prompt: "A recipe you love: the dish, for how many, the ingredients, the steps, and one tip.",
+    tryToUse: ["*corta, mezcla, hierve, ponle, sírvelo*", "*Primero… Luego… Al final…*", "*una pizca, al gusto*"],
+    placeholder: "… para cuatro. Necesitas…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

@@ -48,15 +48,15 @@ const stripAccents = (s: string) => s.normalize("NFD").replace(/\u0301/g, "").no
 /**
  * Where the accent mark counts (M5: dictations and the accent lessons): the
  * form without it is another word (*hablo / habló*), so it is wrong, tagged
- * `preterito-tilde`, never accepted with a note.
+ * `preterito-tilde` (or the tag given), never accepted with a note.
  */
-export function strictAccents(activity: TypeActivity, feedback: string): TypeActivity {
+export function strictAccents(activity: TypeActivity, feedback: string, tag = "preterito-tilde"): TypeActivity {
   const all = [...activity.answers, ...(activity.accepted ?? []).map((a) => a.answer)];
   const own = new Set(activity.answers);
   const wrong = [...(activity.wrong ?? [])];
   for (const a of all) {
     const b = stripAccents(a);
-    if (b !== a && !own.has(b) && !wrong.some((w) => w.answer === b)) wrong.push({ answer: b, feedback, tag: "preterito-tilde" });
+    if (b !== a && !own.has(b) && !wrong.some((w) => w.answer === b)) wrong.push({ answer: b, feedback, tag });
   }
   return { ...activity, accepted: (activity.accepted ?? []).filter((a) => !wrong.some((w) => w.answer === a.answer)), wrong };
 }

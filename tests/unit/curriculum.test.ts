@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -49,6 +49,7 @@ describe("lesson content", () => {
     expect(UNITS[24].lessons.map((l) => l.id)).toEqual(lessonIds("U25", 6));
     expect(UNITS[25].lessons.map((l) => l.id)).toEqual(lessonIds("U26", 6));
     expect(UNITS[26].lessons.map((l) => l.id)).toEqual(lessonIds("U27", 7));
+    expect(UNITS[27].lessons.map((l) => l.id)).toEqual(lessonIds("U28", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1268,5 +1269,52 @@ describe("grading in Unit 27", () => {
     expect(g("U27.L07.a08", "le")).toMatchObject({ correct: false, errorTag: "od-le-cosa" });
     expect(g("U27.L07.a09", "le")).toMatchObject({ correct: true, errorTag: "le-plural" });
     expect(g("U27.L07.a13", "mi")).toMatchObject({ correct: false, errorTag: "mi-tilde" });
+  });
+});
+
+describe("grading in Unit 28", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("tú commands, regular and irregular", () => {
+    expect(g("U28.L01.a05", "Abres la ventana")).toMatchObject({ correct: false, errorTag: "mandato-forma-tu" });
+    expect(g("U28.L01.a05", "Abrir la ventana")).toMatchObject({ correct: false, errorTag: "mandato-infinitivo" });
+    expect(g("U28.L01.a06", "Pede la cuenta")).toMatchObject({ correct: false, errorTag: "mandato-raiz" });
+    expect(g("U28.L01.a09", "Enciende el ventilador")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U28.L01.a11", "Riega las plantas. Compra pan. Saca la basura. Cierra la puerta con llave.").correct).toBe(true);
+    expect(g("U28.L02.a03", "Vení acá")).toMatchObject({ correct: true, errorTag: "voseo" });
+    expect(g("U28.L02.a05", "Dí la verdad")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L02.a09", "Se paciente")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L02.a10", "Has la tarea")).toMatchObject({ correct: false, errorTag: "haz-has" });
+  });
+
+  test("usted and ustedes", () => {
+    expect(g("U28.L03.a04", "Toma asiento")).toMatchObject({ correct: false, errorTag: "mandato-usted" });
+    expect(g("U28.L03.a06", "De vuelta a la izquierda").correct).toBe(true);
+    expect(g("U28.L03.a07", "Llege quince minutos antes")).toMatchObject({ correct: false, errorTag: "ortografico-mandato" });
+    expect(g("U28.L03.a09", "Salen por la puerta 2")).toMatchObject({ correct: false, errorTag: "mandato-usted" });
+    expect(g("U28.L03.a10", "Tome el camión en la esquina. Baje en el mercado. Cruce la calle y siga derecho una cuadra.").correct).toBe(true);
+    expect(g("U28.L03.a10", "Toma el camión en la esquina. Baja en el mercado. Cruza la calle y sigue derecho.").correct).toBe(false);
+  });
+
+  test("pronouns at the end, and the accent mark counts", () => {
+    expect(g("U28.L04.a03", "Llámame mañana").correct).toBe(true);
+    expect(g("U28.L04.a03", "Llamame mañana")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L04.a03", "Me llama mañana")).toMatchObject({ correct: false, errorTag: "pronombre-antes-mandato" });
+    expect(g("U28.L04.a04", "Sientese, por favor")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L04.a08", "Pónlo en la mesa")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L04.a09", "Traelo")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L04.a10", "Sácalo en la mañana. Dale agua fresca. Llévalo al parque el domingo.").correct).toBe(true);
+    expect(g("U28.L04.a10", "Sacalo en la mañana. Dale agua fresca. Llevalo al parque.").correct).toBe(false);
+  });
+
+  test("friendly requests and the check", () => {
+    expect(g("U28.L05.a04", "Tráeme otro café.")).toMatchObject({ correct: false, errorTag: "mandato-seco" });
+    expect(g("U28.L05.a04", "Joven, ¿me trae otro café, por favor?").correct).toBe(true);
+    expect(g("U28.L05.a06", "Con permiso.").correct).toBe(true);
+    expect(g("U28.L07.a03", "Primero corta la cebolla. Luego fríela con el arroz. Después ponle agua.").correct).toBe(true);
+    expect(g("U28.L08.a08", "Apurate")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U28.L08.a13", "Ponen azúcar al gusto")).toMatchObject({ correct: false, errorTag: "mandato-usted" });
+    expect(g("U28.L08.a14", "Pásame un agua, porfa. Siéntese aquí, señora. ¿Me trae hielo, por favor?").correct).toBe(true);
   });
 });
