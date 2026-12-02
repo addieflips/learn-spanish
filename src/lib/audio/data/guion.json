@@ -2452,6 +2452,70 @@
       "activities": [
         "U27.L04.a08"
       ]
+    },
+    {
+      "ref": "llámame-mañana",
+      "text": "Llámame mañana",
+      "note": "«Llámame mañana», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L04.a03"
+      ]
+    },
+    {
+      "ref": "siéntese-por-favor",
+      "text": "Siéntese, por favor",
+      "note": "«Siéntese, por favor», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L04.a04"
+      ]
+    },
+    {
+      "ref": "dígale-que-ya-llegué",
+      "text": "Dígale que ya llegué",
+      "note": "«Dígale que ya llegué», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L04.a05"
+      ]
+    },
+    {
+      "ref": "tráiganlos-el-lunes",
+      "text": "Tráiganlos el lunes",
+      "note": "«Tráiganlos el lunes», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L04.a06"
+      ]
+    },
+    {
+      "ref": "cómpralo-en-el-mercado",
+      "text": "Cómpralo en el mercado",
+      "note": "«Cómpralo en el mercado», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L08.a07"
+      ]
+    },
+    {
+      "ref": "apúrate",
+      "text": "¡Apúrate!",
+      "note": "«¡Apúrate!», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L08.a08"
+      ]
+    },
+    {
+      "ref": "espéreme-tantito",
+      "text": "Espéreme tantito",
+      "note": "«Espéreme tantito», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L08.a09"
+      ]
+    },
+    {
+      "ref": "dime-la-verdad",
+      "text": "Dime la verdad",
+      "note": "«Dime la verdad», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U28.L08.a10"
+      ]
     }
   ]
 }

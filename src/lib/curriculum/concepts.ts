@@ -110,6 +110,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G48", kind: "gramatica", name: "Saber or conocer, and the personal a" },
   { id: "G126", kind: "gramatica", name: "Ser for where and when an event takes place" },
   { id: "P19", kind: "pragmatica", name: "Congratulating and celebrating: ¡Felicidades!, invitations to a party" },
+  { id: "P11", kind: "pragmatica", name: "Softening a request: porfa, tantito, ¿me pasa…? instead of a bare command" },
   { id: "G35", kind: "gramatica", name: "The regular preterite: -ar, -er and -ir verbs" },
   { id: "G39", kind: "gramatica", name: "Past time words (ayer, anoche, la semana pasada, hace…) and ya / todavía no" },
   { id: "G36", kind: "gramatica", name: "The frequent irregular preterites: fui, tuve, hice, dije, traje, di, vi" },
@@ -121,6 +122,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },
   { id: "G42", kind: "gramatica", name: "Indirect object pronouns: me, te, le, nos, les; le … a + person; verbs like gustar (quedar, faltar, interesar, importar)" },
   { id: "G50", kind: "gramatica", name: "Pronouns after a preposition: para mí, sin ti, conmigo, contigo" },
+  { id: "G43", kind: "gramatica", name: "Affirmative commands: tú (habla, ven, haz), usted and ustedes (tome, pásenle), with pronouns attached" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));

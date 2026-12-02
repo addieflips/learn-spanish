@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 28, Hazlo así (December 2, 2026)
+
+`src/lib/curriculum/units/unit-28.ts`, 8 lessons (U28.L01–L08), from Unidad 28 of the A2 curriculum.
+
+- **What it teaches:** affirmative commands (G43): regular *tú* (the *él* form, stem changes kept), the eight short ones (*ven, pon, haz, di, sal, ten, ve, sé*), *usted* and *ustedes* (the A1 direction chunks *siga, dé vuelta, pásenle* now as grammar), and pronouns attached with the accent mark they need (*cómpralo, siéntese, dígale, tráiganlos*; *ponlo, dime, hazlo* without). Then softening a request in Mexico (P05, P11: *¿me pasa…?, porfa, tantito*), a recipe for *chilaquiles verdes*, and explaining your own recipe (Journal).
+- **Accent marks count (M5)** in Lesson 4 and the check's dictations: the unaccented command is wrong, tagged `tilde-mandato`. `strictAccents` in `units/a2.ts` now takes the tag as an optional third argument.
+- **Negative commands** are not asked for anywhere (they need the subjunctive, B1.3.4); *dámelo, pruébatelo* are recognised only.
+- **New concepts:** G43 and P11. New error tags: `mandato-forma-tu`, `mandato-infinitivo`, `mandato-raiz`, `mandato-irregular`, `tilde-mandato`, `haz-has`, `mandato-usted`, `ortografico-mandato`, `pronombre-antes-mandato`, `mandato-seco`.
+- **Regional forms:** *vos* commands (*vení, poné*) accepted with a note that they aren't used in Mexico; *enciende* accepted alongside *prende*; *tomate verde / jitomate* explained.
+- **Differences from the curriculum doc:** the Lesson 4 and check dictations have 4 sentences each instead of 10 and 8; the horchata conversion has 3 steps; the Journal recipe asks for 60–90 words (600-character limit).
+- **Also:** made-up washing-machine brand («Brisa»). Journal prompt J.U28.
+- **Tests:** grading tests for Unit 28 and an end-to-end test of lesson 1 on phone and desktop.
+
 ## A2 lessons: Unit 27, Le escribo, le doy (December 2, 2026)
 
 `src/lib/curriculum/units/unit-27.ts`, 7 lessons (U27.L01–L07), from Unidad 27 of the A2 curriculum.
