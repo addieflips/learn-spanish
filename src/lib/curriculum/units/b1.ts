@@ -76,3 +76,19 @@ export const NO_IND_AFTER = `(?!.*${at(`${TRIGGER} ${CLITICS}${IND_SLIP}`)})`;
 export const NO_WANT_CALQUE = `(?!.*${at("(quiero|quieres|quiere|necesito|prefiero|espero) (t[uú]|usted|ustedes|[eé]l|ella) [a-záéíóúñü]+(ar|er|ir)")})(?!.*${at("(quiero|necesito|prefiero|espero) que yo")})`;
 /** At least n uses of a given trigger followed by a subjunctive (*te recomiendo que vayas…*). */
 export const withSubj = (n: number, trigger: string) => `(?=(.*?(^|[ ¿¡,])${trigger} ${CLITICS}${SUBJ}(?=[ ,.;:!?]|$)){${n}})`;
+/** What a feeling verb can be (G61): *me alegra, me da miedo, me pone nervioso…* */
+const EMO_VERB =
+  "(alegra|molesta|preocupa|encanta|gusta|sorprende|enoja|entristece|duele|da (much[ií]simo |mucho |mucha |un poco de )?(gusto|miedo|tristeza|pena|coraje|l[aá]stima|risa|envidia)|pone (muy )?(triste|nervios[oa]|feliz|de malas))";
+/** Emotion triggers whose subjunctive is required (G61): *me alegra que, siento mucho que, estoy feliz de que…* */
+export const EMOTION_STRICT = `((me|te|le|nos|les) ${EMO_VERB}( (un poco|mucho|much[ií]simo|bastante))? que|me alegro (mucho )?(de )?que|(estoy|est[aá]|estamos|est[aá]n|me siento) (muy |tan |s[uú]per )?(feliz|felices|content[oa]s?|orgullos[oa]s?|preocupad[oa]s?|triste|tristes|emocionad[oa]s?|nervios[oa]s?) (de )?que|siento (mucho|much[ií]simo) que|lamento (mucho )?que|tengo miedo de que)`;
+/**
+ * Every emotion trigger, including *¡qué bueno / qué pena que…!*. In Mexico
+ * *¡qué bueno que llegaste!* takes the indicative for something that already
+ * happened [V], so these count with a subjunctive but are never failed for an
+ * indicative.
+ */
+export const EMOTION = `(${EMOTION_STRICT}|qu[eé] (pena|l[aá]stima|triste|emoci[oó]n|gusto|bueno|padre|raro|bien|orgullo) que)`;
+/** No indicative right after a strict emotion trigger (*me alegra que vienes*). */
+export const NO_IND_EMO = `(?!.*${at(`${EMOTION_STRICT} ${CLITICS}${IND_SLIP}`)})`;
+/** No same-subject subjunctive with a feeling (*me alegra que yo venga* → *me alegra venir*). */
+export const NO_EMO_SAME = `(?!.*${at("(me (alegra|molesta|preocupa|encanta|gusta|sorprende|da [a-záéíóúñü]+) que|me alegro (de )?que|estoy [a-záéíóúñü]+ (de )?que) yo")})`;
