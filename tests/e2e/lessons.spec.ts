@@ -816,6 +816,21 @@ test("Unit 32: B1 opens with Toño's story", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 33: soler, and doña Chayo's neighbourhood", async ({ page }) => {
+  await page.goto("/unidad/u33");
+  await expect(page.getByRole("heading", { name: "Antes y ahora" })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u33-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Soler + infinitivo", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Suelo de comer a las tres");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

@@ -279,6 +279,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*era, hacía, había, estaba + -ndo*", "*fuimos, vimos, de repente, resulta que*", "*al final, por fin*"],
     placeholder: "Hace dos años fui a…",
   },
+  {
+    id: "J.U33",
+    unit: "U33",
+    title: "Mi vida antes y ahora",
+    prompt: "Your life, or your city, before and now: what it used to be like, what you don't do anymore, what's still the same, and what you think of the change.",
+    tryToUse: ["*solía…, suelo…*", "*ya no, todavía, sigo + -ndo*", "*más … que, creo que*"],
+    placeholder: "Cuando era estudiante, solía…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
