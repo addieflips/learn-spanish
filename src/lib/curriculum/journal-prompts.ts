@@ -351,6 +351,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*sería, trabajaría, me encargaría de…*", "*un lugar donde…, lo que más me gustaría…*", "*porque…, además…*"],
     placeholder: "El trabajo de mis sueños sería…",
   },
+  {
+    id: "J.U42",
+    unit: "U42",
+    title: "Mis deseos para este año",
+    prompt: "What you hope for this year: for yourself, for the people you love, and for the world.",
+    tryToUse: ["*ojalá que…, espero que…*", "*quiero que mi familia…*", "*que sea, que haya, que esté…*"],
+    placeholder: "Este año, ojalá que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

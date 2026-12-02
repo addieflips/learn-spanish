@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 42, Ojalá (December 2, 2026)
+
+`src/lib/curriculum/units/unit-42.ts`, 6 lessons (U42.L01–L06), from Unidad 42 of the B1 curriculum. First unit of course B1.3.
+
+- **L01 (G58, part 1):** the present subjunctive presented as the *usted* commands the learner knows (*¡Pase! ¡Siga!*), formed in three steps from *yo*. Starting from the infinitive (*tena*), the indicative (*hablas*) and lost spelling changes (*busce*) each have their own feedback.
+- **L02 (G58, part 2):** *dé, vaya, sea, haya, esté, sepa* (DISHES as an optional English mnemonic); accent marks on *dé / esté* count.
+- **L03 (G59, part 1):** wishes with *ojalá (que)* [V], *espero que* and farewell *¡que…!*; *ojalá* + indicative or future is `ojala-indicativo`. Replies to four chat messages.
+- **L04 (G59, part 2):** same subject → infinitive, another subject → *que* + subjunctive; *quiero tú venir* (`quiero-tu-infinitivo`) and *quiero que yo vaya* (`mismo-sujeto-subjuntivo`) are flagged.
+- **L05 (ES, P19):** wishes for each occasion, «Mis deseos para este año» (90+ words) for the Journal, and a retirement message to a boss with *usted*.
+- **L06:** the unit check (spaced one day): six forms, three infinitive-or-subjunctive items, a wedding chat, a grandmother's letter and a dictation.
+- **Shared builders:** `units/b1.ts` now has the subjunctive checks for open writing (`WISH`, `wishes(n)`, `TRIGGER`, `NO_IND_AFTER`, `NO_WANT_CALQUE`): a wish counts when a trigger (*ojalá que, espero que, quiero que…*, or a farewell *que*) is followed by a subjunctive-looking form, and frequent indicative or future forms after a trigger fail the answer. This is a rule-based check, not a full analysis (rubric pending, CB1-9).
+- **New concepts:** G58, G59. Journal prompt J.U42.
+- **Differences from the curriculum doc:** six forms and two dictations in L01 instead of a six-form dictation; L03 has four chat replies instead of eight situations; the journal asks for 90+ words (doc: 100–140); the check has six forms instead of twelve and one dictation instead of three.
+- **Tests:** grading tests for Unit 42, and an end-to-end test of the first lesson on phone and desktop.
+
 ## B1 lessons: Unit 41, Trabajo y estudios, and the B1.2 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-41.ts`, 5 lessons (U41.L01–L05), from Unidad 41 of the B1 curriculum. This finishes course B1.2 (Units 37–41).

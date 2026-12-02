@@ -948,6 +948,21 @@ test("Unit 41: the B1.2 course check opens with its comprehension part", async (
   await expectNoSideScroll(page);
 });
 
+test("Unit 42: the subjunctive starts from yo", async ({ page }) => {
+  await page.goto("/unidad/u42");
+  await expect(page.getByRole("heading", { name: "Ojalá" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u42-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Una forma que ya conoces", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("tena");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

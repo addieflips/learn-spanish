@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -63,6 +63,7 @@ describe("lesson content", () => {
     expect(UNITS[38].lessons.map((l) => l.id)).toEqual(lessonIds("U39", 7));
     expect(UNITS[39].lessons.map((l) => l.id)).toEqual(lessonIds("U40", 7));
     expect(UNITS[40].lessons.map((l) => l.id)).toEqual(lessonIds("U41", 5));
+    expect(UNITS[41].lessons.map((l) => l.id)).toEqual(lessonIds("U42", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2017,5 +2018,58 @@ describe("grading in Unit 41", () => {
       "Creo que la semana laboral de cuatro días podría funcionar en México, aunque no en todos los trabajos. Primero, porque mucha gente pasa dos o tres horas al día en el transporte y llega cansadísima a la oficina. Con un día más para descansar, la gente trabajaría con más energía y cometería menos errores. Además, tendríamos más tiempo para la familia, el ejercicio o para estudiar algo nuevo. Es cierto que las tiendas pequeñas y los hospitales necesitan abrir todos los días; sin embargo, podrían organizar los turnos para que cada persona descanse tres días diferentes. Lo que me preocupa es que algunas empresas quieran pagar menos. En conclusión, me parece una buena idea si se respeta el sueldo y se prueba primero en algunas empresas.";
     expect(g("U41.L05.a15", opinion).correct).toBe(true);
     expect(g("U41.L05.a15", opinion.replace("Es cierto que las tiendas", "Las tiendas").replace("; sin embargo, podrían", ". Podrían").replace(", aunque no en todos", " en todos").replace("me parece una buena idea si se respeta", "me parece una buena idea con")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 42", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("subjunctive forms from yo, and the six irregulars", () => {
+    expect(g("U42.L01.a02", "tena")).toMatchObject({ correct: false, errorTag: "subjuntivo-desde-infinitivo" });
+    expect(g("U42.L01.a04", "hablas")).toMatchObject({ correct: false, errorTag: "subjuntivo-indicativo" });
+    expect(g("U42.L01.a08", "busce")).toMatchObject({ correct: false, errorTag: "subjuntivo-ortografia" });
+    expect(g("U42.L02.a03", "estes")).toMatchObject({ correct: false, errorTag: "subjuntivo-tilde" });
+    expect(g("U42.L02.a05", "hay")).toMatchObject({ correct: false, errorTag: "ojala-indicativo" });
+    expect(g("U42.L02.a07", "de")).toMatchObject({ correct: false, errorTag: "subjuntivo-tilde" });
+    expect(g("U42.L02.a11", "¡Que te vaya bonito! Ojalá que no haya tráfico, que el clima sea bueno y que estés feliz.").correct).toBe(true);
+    expect(g("U42.L02.a11", "¡Que te vaya bonito! Ojalá que no hay tráfico, que el clima sea bueno y que estés feliz.").correct).toBe(false);
+  });
+
+  test("wishes: ojalá always takes the subjunctive", () => {
+    expect(g("U42.L03.a03", "hará")).toMatchObject({ correct: false, errorTag: "ojala-indicativo" });
+    expect(g("U42.L03.a05", "nos vemos")).toMatchObject({ correct: false, errorTag: "ojala-indicativo" });
+    expect(g("U42.L03.a06", "¡Pobre! Que descanses mucho.").correct).toBe(true);
+    expect(g("U42.L03.a06", "¡Pobre! Ojalá que estás mejor mañana.").correct).toBe(false);
+    expect(g("U42.L03.a07", "Tranquila, todo va a salir bien.").correct).toBe(false);
+    expect(g("U42.L03.a09", "Toño, ¡que te mejores! Hana, ojalá que encuentres algo cerca del metro. Lucía, ¡que te diviertas en Mérida!").correct).toBe(true);
+    expect(g("U42.L03.a09", "Toño, ¡que te mejores! Hana, suerte. Lucía, ¡que te diviertas!").correct).toBe(false);
+  });
+
+  test("same subject or another: infinitive or que + subjunctive", () => {
+    expect(g("U42.L04.a05", "Quiero tú venir")).toMatchObject({ correct: false, errorTag: "quiero-tu-infinitivo" });
+    expect(g("U42.L04.a05", "Quiero que vienes")).toMatchObject({ correct: false, errorTag: "subjuntivo-indicativo" });
+    expect(g("U42.L04.a08", "que estudie")).toMatchObject({ correct: false, errorTag: "mismo-sujeto-subjuntivo" });
+    expect(g("U42.L04.a11", "Quiero que mi novio cocine más. Mi mamá quiere que vaya a verla cada domingo. Yo quiero viajar a Perú.").correct).toBe(true);
+    expect(g("U42.L04.a11", "Quiero que mi novio cocine más. Mi mamá quiere que voy a verla cada domingo. Yo quiero viajar a Perú.").correct).toBe(false);
+    expect(g("U42.L04.a11", "Quiero tú cocinar más. Mi mamá quiere que vaya a verla. Yo quiero viajar.").correct).toBe(false);
+    expect(g("U42.L04.a12", "¡Hola! Te pido que laves los trastes y que recojas tus zapatos de la sala, porfa.").correct).toBe(true);
+  });
+
+  test("good wishes, with usted for the boss", () => {
+    const wishesText =
+      "Este año tengo muchos deseos. Ojalá que mi papá se recupere pronto de su operación y que pueda volver a caminar sin dolor. Espero que mi hermano termine la carrera, porque ya le falta muy poco. Quiero que mi familia y yo pasemos más tiempo juntos, aunque sea los domingos. Para mí, ojalá que encuentre un trabajo más cerca de mi casa y que tenga tiempo para leer. Y ojalá que este año haya más paz, menos prisa en las calles y más tardes tranquilas con un café y un buen libro en la mano.";
+    expect(g("U42.L05.a04", wishesText).correct).toBe(true);
+    expect(g("U42.L05.a04", wishesText.replace("Quiero que mi familia y yo pasemos", "Mi familia y yo vamos a pasar").replace("Espero que mi hermano termine", "Mi hermano va a terminar")).correct).toBe(false);
+    expect(g("U42.L05.a05", "Querida licenciada, le deseo que descanse mucho. ¡Que disfrute a sus nietos!").correct).toBe(true);
+    expect(g("U42.L05.a05", "Querida licenciada, ¡que disfrutes a tus nietos!").correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U42.L06.a06", "empieze")).toMatchObject({ correct: false, errorTag: "subjuntivo-ortografia" });
+    expect(g("U42.L06.a08", "que descanse")).toMatchObject({ correct: false, errorTag: "mismo-sujeto-subjuntivo" });
+    expect(g("U42.L06.a10", "Quiero tú saber la verdad")).toMatchObject({ correct: false, errorTag: "quiero-tu-infinitivo" });
+    expect(g("U42.L06.a13", "Mis niños queridos: espero que sean buenas personas y que ayuden siempre a sus papás en la casa. Ojalá que viajen mucho, que conozcan el mundo y que nunca se olviden de su abuela.").correct).toBe(true);
+    expect(g("U42.L06.a14", "Ojala que no llueva el sabado")).toMatchObject({ correct: false, errorTag: "subjuntivo-tilde" });
   });
 });
