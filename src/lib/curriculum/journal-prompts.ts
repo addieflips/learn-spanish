@@ -391,6 +391,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*fíjese que…, se me olvidó…*", "*¿habría alguna forma de…?, me dijo que…*", "*cuando llegué…, estaba…*"],
     placeholder: "Una vez fui a…",
   },
+  {
+    id: "J.U47",
+    unit: "U47",
+    title: "Te escribo para contarte…",
+    prompt: "A long email to a friend: something that happened to you, what you think about it, the problem, and a request for advice.",
+    tryToUse: ["*estaba…, cuando…; nunca he…*", "*creo que… porque…; sin embargo…*", "*¿qué harías tú?, espero que…*"],
+    placeholder: "Querido/a…: Te escribo para contarte…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
