@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -56,6 +56,7 @@ describe("lesson content", () => {
     expect(UNITS[31].lessons.map((l) => l.id)).toEqual(lessonIds("U32", 7));
     expect(UNITS[32].lessons.map((l) => l.id)).toEqual(lessonIds("U33", 5));
     expect(UNITS[33].lessons.map((l) => l.id)).toEqual(lessonIds("U34", 6));
+    expect(UNITS[34].lessons.map((l) => l.id)).toEqual(lessonIds("U35", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1611,5 +1612,55 @@ describe("grading in Unit 34", () => {
       "Me llamo Ana y tengo 41 años. He trabajado en tres países y he aprendido cuatro idiomas. Nunca he vivido en una ciudad pequeña. En 2019 llegué a Mérida con mi esposo y el año pasado abrimos una cafetería pequeña cerca del centro. Me encanta cocinar y conocer gente nueva todos los días.";
     expect(g("U34.L06.a14", profile).correct).toBe(true);
     expect(g("U34.L06.a14", profile.replace("llegué", "he llegado")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 35", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the accidental se agrees with the thing", () => {
+    expect(g("U35.L01.a02", "Se me perdió las llaves")).toMatchObject({ correct: false, errorTag: "se-accidental-concordancia" });
+    expect(g("U35.L01.a05", "A Iván se le cayó el café al piso").correct).toBe(true);
+    expect(g("U35.L01.a05", "Iván se cayó el café")).toMatchObject({ correct: false, errorTag: "se-accidental-pronombre" });
+    expect(g("U35.L01.a08", "Se le olvidó la junta")).toMatchObject({ correct: false, errorTag: "se-accidental-pronombre" });
+    expect(g("U35.L01.a10", "Se me olvidó la tarea. Se me cayeron los platos. Se me perdió el pasaporte.").correct).toBe(true);
+    expect(g("U35.L01.a10", "Se me olvidó la tarea. Se me cayó los platos. Se me perdió el pasaporte.").correct).toBe(false);
+    expect(g("U35.L01.a11", "Perdón, se me hizo tarde y se me fue el metro.").correct).toBe(true);
+    expect(g("U35.L06.a08", "Ana se le perdió el celular")).toMatchObject({ correct: false, errorTag: "se-accidental-pronombre" });
+    expect(g("U35.L06.a09", "Se te fue el camión").correct).toBe(true);
+  });
+
+  test("reactions fit the news and the person", () => {
+    expect(g("U35.L02.a06", "¡Qué padre! Felicidades").correct).toBe(true);
+    expect(g("U35.L02.a06", "¡Qué pena!").correct).toBe(false);
+    expect(g("U35.L02.a07", "Lo siento mucho, licenciada.").correct).toBe(true);
+    expect(g("U35.L02.a07", "¡No manches! Lo siento")).toMatchObject({ correct: false, errorTag: "reaccion-registro" });
+    expect(g("U35.L02.a07", "Neta, lo siento").correct).toBe(false);
+    expect(g("U35.L02.a10", "¡Felicidades, tía! ¡Qué pena, tío Beto! ¡No inventes, Leo!").correct).toBe(true);
+    expect(g("U35.L02.a10", "¡Felicidades! ¡Qué padre! ¡Genial!").correct).toBe(false);
+    expect(g("U35.L05.a05", "¡No me diga! ¿Y les gustaron los tamales?").correct).toBe(true);
+    expect(g("U35.L05.a05", "¡No manches! ¿Y qué hicieron?")).toMatchObject({ correct: false, errorTag: "reaccion-registro" });
+    expect(g("U35.L05.a05", "¡No me digas! ¿Y qué hiciste?").correct).toBe(false);
+  });
+
+  test("anecdotes, in English or Spanish", () => {
+    expect(g("U35.L03.a03", "pues").correct).toBe(true);
+    expect(g("U35.L03.a05", "He forgot the wedding and turned up in sneakers").correct).toBe(true);
+    expect(g("U35.L03.a09", "He missed the last bus").correct).toBe(true);
+    expect(g("U35.L06.a03", "Her phone battery died").correct).toBe(true);
+  });
+
+  test("dialogue with the dash: lowercase after the narrator", () => {
+    expect(g("U35.L04.a04", "—¿Qué hago? —me preguntó Iván").correct).toBe(true);
+    expect(g("U35.L04.a04", "-¿Qué hago? -me preguntó Iván").correct).toBe(true);
+    expect(g("U35.L04.a04", "—¿Qué hago? —Me preguntó Iván")).toMatchObject({ correct: false, errorTag: "raya-dialogo" });
+    expect(g("U35.L04.a05", "—Ve así —le contesté.").correct).toBe(true);
+    expect(g("U35.L04.a07", "—¡Estás empapado! —gritó Lucía.\n—Sí, se me olvidó el paraguas —dijo Toño.").correct).toBe(true);
+    expect(g("U35.L04.a07", "Lucía le preguntó qué le pasó y Toño dijo que se le olvidó el paraguas.").correct).toBe(false);
+    const story =
+      "¿Te conté lo que me pasó en mi primer día de trabajo? Te va a dar risa. Era lunes y yo estaba muy nerviosa. Llegué temprano a la oficina y saludé a todos con una sonrisa. A las diez tenía una presentación importante con el director. Abrí la computadora y de repente me di cuenta de que se me olvidó la memoria con la presentación en mi casa.\n—¿Todo bien? —me preguntó el director.\n—Sí, sí, un momento —le contesté.\nEntonces le hablé a mi roomie y ella me mandó el archivo por correo. Al final la presentación salió muy bien, el director me felicitó y nadie supo nada de mi problema. Desde entonces siempre guardo todo en la nube.";
+    expect(g("U35.L05.a07", story).correct).toBe(true);
+    expect(g("U35.L05.a07", story.replace("\n—¿Todo bien? —me preguntó el director.\n—Sí, sí, un momento —le contesté.", " El director me preguntó si todo estaba bien.")).correct).toBe(false);
   });
 });

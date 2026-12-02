@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 35, ¡No me digas! (December 2, 2026)
+
+`src/lib/curriculum/units/unit-35.ts`, 6 lessons (U35.L01–L06), from Unidad 35 of the B1 curriculum.
+
+- **L01 (G69, new):** the accidental *se* (*se me olvidó, se le cayeron*): the verb agrees with the thing, *a Juan se le…* says who. Agreement (`se-accidental-concordancia`) and pronoun slips (`se-accidental-pronombre`: *Iván se cayó el café*, *te se*, *se le* for two people) have their own feedback. A chaotic Monday in the office, three accidents of one's own, and an apology for being late.
+- **L02 (P10):** reactions by feeling and register: neutral, colloquial with friends (*¡No manches!, ¿Neta?, ¡Qué oso!*, labelled [V], not rude), and formal. Written reactions are checked for content (no *¡Qué padre!* for bad news) and register (nothing colloquial with a boss, `reaccion-registro`); a family chat with three pieces of news.
+- **L03 (CO, F32 new):** three anecdotes in natural speech, with *pa', 'tá, 'ora, 'tons, pos* for recognition only and one speaker from Monterrey; *mi jefa* = my mom labelled.
+- **L04 (F39 at B1):** dialogue with the dash: lowercase after the narrator's dash (case-sensitive items, `raya-dialogo`); a hyphen is accepted where the keyboard has no dash.
+- **L05 (ES):** a Sunday sobremesa: an anecdote with an announcement and *se me…*, doña Chayo interrupting (*¿Y eso cuándo fue?*), a formal reaction with *usted* to her story and a colloquial one to Toño's; the Journal text «Una anécdota» (120+ words, two lines of dialogue).
+- **L06 (check, a day later):** a teacher locked in her school, five *se* transformations, three reactions in a work chat (one to the director), and a four-panel strip told as an anecdote with dialogue.
+- **New concepts:** G69, F32. Journal prompt J.U35.
+- **Differences from the curriculum doc:** L03 has three reduction items (doc: five); L02 has four written reactions plus the family chat (doc: six); the strip anecdote asks for 60+ words (doc: 100–140).
+- **Found while building (not fixed here, affects A2 and B1):** an open activity's model is also its first accepted answer, so a learner who sees the model after a miss can copy it exactly and it counts. `notCopy` only blocks the pattern route. Fixing it means the grader skipping the model match for OP/EC/JO activities with a pattern; it touches every unit since A2, so it should be its own change.
+- **Tests:** grading tests for Unit 35 and an end-to-end test of the unit page and L01 on phone and desktop.
+
 ## B1 lessons: Unit 34, Lo que he vivido (December 2, 2026)
 
 `src/lib/curriculum/units/unit-34.ts`, 6 lessons (U34.L01–L06), from Unidad 34 of the B1 curriculum.

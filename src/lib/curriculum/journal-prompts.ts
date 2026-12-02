@@ -295,6 +295,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*nunca he…, todavía no he…*", "*he visto, he hecho, he estado*", "*quiero…, me gustaría…, voy a…*"],
     placeholder: "Nunca he…",
   },
+  {
+    id: "J.U35",
+    unit: "U35",
+    title: "Una anécdota",
+    prompt: "Something funny or unlucky that happened to you: announce it, set the scene, tell the problem and the ending, with two or three lines of dialogue.",
+    tryToUse: ["*¿Te conté…? Te va a dar risa*", "*se me olvidó, se me cayó*", "*—¿Qué pasó? —me preguntó.*"],
+    placeholder: "¿Te conté lo que me pasó…?",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

@@ -846,6 +846,21 @@ test("Unit 34: the present perfect, and Mexico's preterite for today", async ({ 
   await expectNoSideScroll(page);
 });
 
+test("Unit 35: the accidental se agrees with the thing", async ({ page }) => {
+  await page.goto("/unidad/u35");
+  await expect(page.getByRole("heading", { name: "¡No me digas!" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u35-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Se me cayó", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Se me perdió las llaves");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
