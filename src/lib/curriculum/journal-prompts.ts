@@ -215,6 +215,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*vivía, jugaba, íbamos, había*", "*Mi casa era… Tenía…*", "*Antes… pero ahora…*"],
     placeholder: "Cuando era niño/a, vivía en…",
   },
+  {
+    id: "J.U25",
+    unit: "U25",
+    title: "Una persona importante",
+    prompt: "The life of someone important to you: when and where they were born, what they were like as a child, two events with their years, one change, and what they do today.",
+    tryToUse: ["*nació en…, se casó, se fue a…*", "*empezó a…, dejó de…*", "*Primero… Después… Unos años más tarde… Al final…*"],
+    placeholder: "Mi abuela nació en…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

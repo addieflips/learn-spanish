@@ -2396,6 +2396,46 @@
       "activities": [
         "U24.L07.a12"
       ]
+    },
+    {
+      "ref": "frida-kahlo-nació-en-1907",
+      "text": "Frida Kahlo nació en 1907",
+      "note": "«Frida Kahlo nació en 1907», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U25.L01.a12"
+      ]
+    },
+    {
+      "ref": "frida-murió-en-1954",
+      "text": "Frida murió en 1954",
+      "note": "«Frida murió en 1954», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U25.L04.a10"
+      ]
+    },
+    {
+      "ref": "se-casó-con-diego-rivera-en-1929",
+      "text": "Se casó con Diego Rivera en 1929",
+      "note": "«Se casó con Diego Rivera en 1929», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U25.L04.a11"
+      ]
+    },
+    {
+      "ref": "busqué-el-hotel-y-pagué-en-efectivo",
+      "text": "Busqué el hotel y pagué en efectivo",
+      "note": "«Busqué el hotel y pagué en efectivo», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U25.L06.a06"
+      ]
+    },
+    {
+      "ref": "mi-abuela-hacía-tortillas-a-mano",
+      "text": "Mi abuela hacía tortillas a mano",
+      "note": "«Mi abuela hacía tortillas a mano», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U25.L06.a07"
+      ]
     }
   ]
 }
