@@ -223,6 +223,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*nació en…, se casó, se fue a…*", "*empezó a…, dejó de…*", "*Primero… Después… Unos años más tarde… Al final…*"],
     placeholder: "Mi abuela nació en…",
   },
+  {
+    id: "J.U26",
+    unit: "U26",
+    title: "Una compra que salió mal",
+    prompt: "Something you bought that went wrong: what it was, where you bought it, what the problem was, and whether you returned or exchanged it.",
+    tryToUse: ["*lo compré, la devolví, los cambié*", "*me quedaba chico, no servía*", "*el ticket, la garantía*"],
+    placeholder: "Una vez compré…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

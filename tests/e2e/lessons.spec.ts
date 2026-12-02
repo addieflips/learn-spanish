@@ -706,6 +706,22 @@ test("Unit 25: phase verbs keep their little word", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 26: lo, la, los, las replace what was already named", async ({ page }) => {
+  await page.goto("/unidad/u26");
+  await expect(page.getByRole("heading", { name: "Lo quiero, lo compro" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u26-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "No lo repitas", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /La compré en el tianguis/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
