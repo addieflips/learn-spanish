@@ -772,6 +772,22 @@ test("Unit 29: errands and appointments, read in context", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 30: ads with se, read as a block", async ({ page }) => {
+  await page.goto("/unidad/u30");
+  await expect(page.getByRole("heading", { name: "Avisos, mensajes y recados" })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u30-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Anuncios con «se»", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Se vende bici/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

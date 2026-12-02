@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 30, Avisos, mensajes y recados, and the A2.3 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-30.ts`, 6 lessons (U30.L01–L06), from Unidad 30 of the A2 curriculum.
+
+- **What it teaches:** reading classified ads with *se renta, se vende, se solicita* as blocks (G47, recognition only), building and metro notices (what, when, who, what to do), chat messages with common Mexican abbreviations (*q, xq, tqm, ntp, dnd*: recognition only, never required in writing, and when to write in full), then writing a note with the five parts, commands and pronouns, and an informal email with greeting, paragraphs, closing and punctuation (F39).
+- **A2.3 course check (U30.L06):** reading a02–a06 (5), writing a07–a13 (7: gaps for *lo/le*, *por/para*, *nadie*; two dictations where accent marks count; a note), written interaction a14–a15 (2). `A2_3_COURSE_CHECK` in `level-check.ts`, same «Logrado / Todavía no» per skill as A2.1 and A2.2. Nothing is locked.
+- **Shared patterns:** `CMD_TU`, `CMD_UD`, `CMD_UDS`, `ATTACHED` and `CONNECTOR` moved from Unit 28 to `units/a2.ts` so Units 28 and 30 share them.
+- **New error tags:** `se-reflexivo`, `porque-por-que`, `registro-chat`, `dice-que-peticion`, `dice-que-forma`, `coma-saludo`, `coma-sujeto-verbo`, `coma-enumeracion`, `od-genero`.
+- **Regional and register notes:** *llámale, márcale* accepted alongside *llámala*; a comma after the greeting is accepted in messages; the metro notice follows the type of message used on the Mexico City metro (women-and-children carriages) [V].
+- **Differences from the curriculum doc:** the email asks for 60–90 words instead of 100–150 (600-character answer limit); the check has 14 graded items instead of the doc's longer list (16-activity limit: 15 gaps became 4, five dictations became 2); the store voicemail and metro notices are transcripts until audio passes review.
+- **Also:** made-up café, furniture shop and chat app («Platícame»). No vulgar abbreviations (CU5). Journal prompt J.U30.
+- **Tests:** grading tests for Unit 30, A2.3 course check tests, and an end-to-end test of lesson 1 on phone and desktop.
+
 ## A2 lessons: Unit 29, Citas y trámites (December 2, 2026)
 
 `src/lib/curriculum/units/unit-29.ts`, 8 lessons (U29.L01–L08), from Unidad 29 of the A2 curriculum.
