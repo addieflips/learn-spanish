@@ -6,6 +6,17 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 26, Lo quiero, lo compro (December 2, 2026)
+
+`src/lib/curriculum/units/unit-26.ts`, 6 lessons (U26.L01–L06), from Unidad 26 of the A2 curriculum. First unit of Course A2.3.
+
+- **What it teaches:** direct object pronouns (G41): *lo, la, los, las* before the conjugated verb, or attached to an infinitive or gerund (*lo voy a comprar / voy a comprarlo; estoy buscándola*), never in the middle; *la conozco, te llamo* for people. Then returns and sizes (*el ticket, la talla / el número, cambiar, devolver o regresar, no sirve, me queda chico*), following *lo* and *la* through a conversation about a blender, and doing your own return with *usted* (*fíjese que…*).
+- **Language of explanations (CA2-3):** from this course on, explanations are in simple Spanish. «Translation on tap» is not built yet, so each explanation ends with a short **In English** note instead; feedback is in simple Spanish.
+- **New concept:** G41. New error tags: `od-despues-del-verbo`, `od-genero`, `od-numero`, `od-en-medio`, `od-redundante`, `od-separado`, `od-persona`, `od-repeticion`, `le-por-lo`, `talla-numero`, `quedar-ser`.
+- **Regional forms:** *leísmo* (*le veo* for a man, common in Spain) accepted with a note; *regresar* and *devolver*, *no sirve* and *no funciona*, *el ticket* and *el recibo* all accepted.
+- **Also:** made-up shops and brand («Casa Lince», «Zapatería Paso Firme», «Turbomix»). Journal prompt J.U26.
+- **Tests:** grading tests for Unit 26 and an end-to-end test of lesson 1 on phone and desktop.
+
 ## A2 lessons: Unit 25, Vidas, and the A2.2 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-25.ts`, 6 lessons (U25.L01–L06), from Unidad 25 of the A2 curriculum.

@@ -2436,6 +2436,14 @@
       "activities": [
         "U25.L06.a07"
       ]
+    },
+    {
+      "ref": "quiero-cambiar-esta-chamarra-me-queda-grande",
+      "text": "Quiero cambiar esta chamarra: me queda grande",
+      "note": "«Quiero cambiar esta chamarra: me queda grande», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U26.L03.a11"
+      ]
     }
   ]
 }

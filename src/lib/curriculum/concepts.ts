@@ -118,6 +118,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G38", kind: "gramatica", name: "The imperfect for habits and descriptions: jugaba, comía, era, iba, había" },
   { id: "G49", kind: "gramatica", name: "Phase verbs: empezar a, acabar de, volver a, dejar de + infinitive" },
   { id: "G127", kind: "gramatica", name: "Story connectors: primero, después, luego, entonces, al final, por fin, cuando" },
+  { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));

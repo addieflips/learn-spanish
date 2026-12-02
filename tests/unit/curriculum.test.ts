@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -47,6 +47,7 @@ describe("lesson content", () => {
     expect(UNITS[22].lessons.map((l) => l.id)).toEqual(lessonIds("U23", 9));
     expect(UNITS[23].lessons.map((l) => l.id)).toEqual(lessonIds("U24", 7));
     expect(UNITS[24].lessons.map((l) => l.id)).toEqual(lessonIds("U25", 6));
+    expect(UNITS[25].lessons.map((l) => l.id)).toEqual(lessonIds("U26", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1172,5 +1173,50 @@ describe("grading in Unit 25", () => {
     expect(g("U25.L06.a10", "llegé")).toMatchObject({ correct: false, errorTag: "ortografico-yo" });
     expect(g("U25.L06.a11", "cantó")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
     expect(g("U25.L06.a14", "Viví en Calgary y jugué hockey.")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
+  });
+});
+
+describe("grading in Unit 26", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("lo, la, los, las before the verb", () => {
+    expect(g("U26.L01.a04", "Sí, lo compré").correct).toBe(true);
+    expect(g("U26.L01.a04", "Sí, compré lo")).toMatchObject({ correct: false, errorTag: "od-despues-del-verbo" });
+    expect(g("U26.L01.a04", "Sí, lo compré el pan")).toMatchObject({ correct: false, errorTag: "od-redundante" });
+    expect(g("U26.L01.a05", "No, no lo tengo")).toMatchObject({ correct: false, errorTag: "od-genero" });
+    expect(g("U26.L01.a06", "Lo compro en el mercado")).toMatchObject({ correct: false, errorTag: "od-numero" });
+    expect(g("U26.L01.a09", "Sí, le veo los domingos")).toMatchObject({ correct: true, errorTag: "leismo" });
+    expect(g("U26.L01.a10", "Sí, me llamo mañana")).toMatchObject({ correct: false, errorTag: "od-persona" });
+    expect(g("U26.L01.a11", "La leche la compro en la tiendita. El pan lo compro en el súper. Los jitomates los compro en el mercado. Las tortillas las compro en la esquina.").correct).toBe(true);
+    expect(g("U26.L01.a11", "Compro la leche en la tiendita. Compro el pan en el súper. Compro los jitomates en el mercado. Compro las tortillas en la esquina.").correct).toBe(false);
+    expect(g("U26.L01.a12", "Sí, compré las tortillas, pero no encontré el aguacate.")).toMatchObject({ correct: false, errorTag: "od-repeticion" });
+    expect(g("U26.L01.a12", "Las compré en la tortillería, pero el aguacate no lo encontré.").correct).toBe(true);
+  });
+
+  test("with two verbs: before the first or attached, never in the middle", () => {
+    expect(g("U26.L02.a04", "Voy a comprarlo").correct).toBe(true);
+    expect(g("U26.L02.a04", "Voy lo a comprar")).toMatchObject({ correct: false, errorTag: "od-en-medio" });
+    expect(g("U26.L02.a06", "Estoy buscandola")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U26.L02.a08", "La voy a pagarla el lunes")).toMatchObject({ correct: false, errorTag: "od-redundante" });
+    expect(g("U26.L02.a10", "Los voy a visitar en Navidad. Voy a comprarlos en el tianguis. Mi tía lo va a hacer.").correct).toBe(true);
+    expect(g("U26.L02.a10", "Voy los a visitar en Navidad. Voy a comprarlos en el tianguis. Mi tía lo va a hacer. Mi mamá los va a envolver.").correct).toBe(false);
+    expect(g("U26.L02.a11", "Estoy buscándolas en la cocina.").correct).toBe(true);
+  });
+
+  test("returns and sizes", () => {
+    expect(g("U26.L03.a07", "Estos pantalones son chicos")).toMatchObject({ correct: false, errorTag: "quedar-ser" });
+    expect(g("U26.L03.a08", "¿Lo tiene en otro color?")).toMatchObject({ correct: false, errorTag: "od-genero" });
+    expect(g("U26.L03.a09", "Los quiero regresar").correct).toBe(true);
+    expect(g("U26.L05.a04", "Sí, aquí tengo el ticket.")).toMatchObject({ correct: false, errorTag: "od-repeticion" });
+    expect(g("U26.L05.a06", "Talla mediana.")).toMatchObject({ correct: false, errorTag: "talla-numero" });
+    expect(g("U26.L05.a03", "Hola, ¿puedes ayudarme? Compré estos tenis y tienen un defecto.").correct).toBe(false);
+  });
+
+  test("the check", () => {
+    expect(g("U26.L06.a07", "Dejé los en la mesa")).toMatchObject({ correct: false, errorTag: "od-despues-del-verbo" });
+    expect(g("U26.L06.a09", "Sí, voy a invitarlas").correct).toBe(true);
+    expect(g("U26.L06.a10", "No, estoy lo buscando")).toMatchObject({ correct: false, errorTag: "od-en-medio" });
+    expect(g("U26.L06.a13", "Hola. La semana pasada compré unos audífonos en su tienda en línea, pero no sirven. Quiero devolverlos. Los tengo en su caja. ¿Cómo los regreso? Gracias.").correct).toBe(true);
   });
 });
