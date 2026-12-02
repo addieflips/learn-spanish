@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 49, Cuando llegues (December 2, 2026)
+
+`src/lib/curriculum/units/unit-49.ts`, 5 lessons (U49.L01–L05), from Unidad 49 of the B2 curriculum.
+
+- **L01 Cuando, en cuanto, hasta que (GR):** the subjunctive for what hasn't happened yet (G71, new concept); *cuando* + future and *cuando* + present for a future event are tagged (`cuando-futuro`, `cuando-presente-futuro`); *apenas* as a time word [V].
+- **L02 Cuando llego / cuando llegue (GR):** habit, past or still to come, mixed (`cuando-subjuntivo-habito`).
+- **L03 Antes de que, sin que (GR):** always subjunctive; the infinitive for the same person (`antes-de-que-indicativo`, `antes-de-que-mismo-sujeto`).
+- **L04 Planes condicionados (ES):** Hana's move (keys only on Sunday, the van only on Saturday): four written turns checked by their time clauses.
+- **L05 Comprobación:** a night nurse's routine and plans, a dictation, and instructions for Iván.
+
+`units/b2.ts`: the list of indicative slips after a conjunction is wider (*enoja, despierta, llama…*). Journal prompt J.U49. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 48, Para que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-48.ts`, 4 lessons (U48.L01–L04), from Unidad 48 of the B2 curriculum (`docs/SOBREMESA_CURRICULO_MAESTRO_B2.md`). The first B2 unit: Tu camino now shows B2 with a unit, and two levels (C1, C2) stay «In preparation».

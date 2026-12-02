@@ -1058,6 +1058,22 @@ test("Unit 48: para que takes the subjunctive", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 49: cuando + subjunctive for what hasn't happened yet", async ({ page }) => {
+  await page.goto("/unidad/u49");
+  await expect(page.getByRole("heading", { level: 1, name: "Cuando llegues", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u49-l05");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Comprobación", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("termine");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/It's a habit/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
