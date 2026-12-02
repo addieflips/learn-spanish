@@ -2548,6 +2548,30 @@
       "activities": [
         "U30.L06.a12"
       ]
+    },
+    {
+      "ref": "llegué-tarde-y-no-hablé-con-nadie",
+      "text": "Llegué tarde y no hablé con nadie",
+      "note": "«Llegué tarde y no hablé con nadie», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U31.L04.a08"
+      ]
+    },
+    {
+      "ref": "cómprala-en-el-tianguis",
+      "text": "Cómprala en el tianguis",
+      "note": "«Cómprala en el tianguis», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U31.L04.a09"
+      ]
+    },
+    {
+      "ref": "pase-y-siéntese-por-favor",
+      "text": "Pase y siéntese, por favor",
+      "note": "«Pase y siéntese, por favor», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U31.L04.a10"
+      ]
     }
   ]
 }

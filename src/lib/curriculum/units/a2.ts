@@ -5,7 +5,7 @@ import type { TypeActivity } from "../types";
 import { W, write } from "./a1";
 
 /** A whole word or phrase in a learner's text, without consuming what follows (so it can be counted). */
-export const at = (x: string) => `(^|[ ¿¡,])${x}(?=[ ,.!?]|$)`;
+export const at = (x: string) => `(^|[ ¿¡,])${x}(?=[ ,.;:!?]|$)`;
 /** At least n separate occurrences. */
 export const times = (n: number, x: string) => `(?=(.*?${at(x)}){${n}})`;
 /** One sentence in a learner's text. */

@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 31, Comprobación de nivel A2 (December 2, 2026)
+
+`src/lib/curriculum/units/unit-31.ts`, 4 lessons (U31.L01–L04), from Unidad 31 of the A2 curriculum. This finishes the A2 lessons (Units 16–31).
+
+- **L01–L03 (no new content):** Lucía's week in five pieces (a voicemail, a building notice, a chat, a call, a blog), each changing the next, ending with what she has to do on Monday; an email to a friend abroad that asks for every A2 piece (past, imperfect, a reflexive verb, a comparison, *voy a*, connectors, questions); and a problem solved in three connected scenes (a call, a shop without the receipt, rescheduling a technician) plus a note.
+- **The A2 level check (U31.L04):** `A2_LEVEL_CHECK` in `level-check.ts`, built like the A1 check. Reading a02–a06 (5: a dance school's ad and rules, a new neighbour's email, an article about an antiques market), writing a07–a13 (7: a reply to the neighbour, three dictations where accent marks count, three interleaved forms), written interaction a14–a15 (2: changing a garage appointment with *usted*; organising a friend's move with *tú* and turning down a job with a reason). «Logrado / Todavía no» per skill at 80 %, never one score; no multiple choice counts; nothing is locked. All situations are new.
+- **Progreso shows the highest level check taken:** `loadLevelCheck` (server) now reads both checks and shows A2 once the learner has answered any of it, otherwise A1 (`LEVEL_CHECKS_BY_LEVEL`). The AI tutor's context uses the same summary.
+- **Pending, as at A1:** listening (Part 1 of the doc: the garage voicemail, the neighbours' conversation, the retirement party) joins once reviewed audio exists; speaking (Part 5) stays practice (M6).
+- **Grading change:** `at()` in `units/a2.ts` now also accepts a colon or semicolon after a word (*avísame: tengo un diablito*). It only makes patterns more permissive; all earlier tests pass.
+- **Differences from the curriculum doc:** emails ask for 70–100 words (L02) and 50–80 words (the check) instead of 100–150 (600-character answer limit); the check has 3 dictations and 3 forms instead of 6 and 10 (16-activity limit); reading texts are shorter than 150–350 words; L01 is a fixed text, not built from each learner's due concepts; a part marked «Todavía no» does not yet get a new version on retry (the same check is shown again).
+- **Regional notes:** *más grande* for «older» accepted with a note (very common in Mexico); *diablito* (hand truck) is asked as meaning in context; *tenis* for trainers.
+- **Also:** made-up shop, dental clinic, garage, dance school and market. Journal prompt J.U31.
+- **Tests:** grading tests for Unit 31, A2 level check tests, and an end-to-end test of the unit page and the check's first part on phone and desktop; the A1 Progreso test still passes with the new summary.
+
 ## A2 lessons: Unit 30, Avisos, mensajes y recados, and the A2.3 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-30.ts`, 6 lessons (U30.L01–L06), from Unidad 30 of the A2 curriculum.

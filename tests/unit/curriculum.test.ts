@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -52,6 +52,7 @@ describe("lesson content", () => {
     expect(UNITS[27].lessons.map((l) => l.id)).toEqual(lessonIds("U28", 8));
     expect(UNITS[28].lessons.map((l) => l.id)).toEqual(lessonIds("U29", 8));
     expect(UNITS[29].lessons.map((l) => l.id)).toEqual(lessonIds("U30", 6));
+    expect(UNITS[30].lessons.map((l) => l.id)).toEqual(lessonIds("U31", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1413,5 +1414,52 @@ describe("grading in Unit 30", () => {
     expect(g("U30.L06.a14", "Hola, llamo por mi pedido. ¿Me lo pueden entregar para el viernes?").correct).toBe(true);
     expect(g("U30.L06.a14", "Hola, llamo por mi pedido. ¿Me lo pueden entregar por el viernes?").correct).toBe(false);
     expect(g("U30.L06.a15", "Avenida Juárez 120, colonia Centro. Estoy en la mañana.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 31", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("a week in five pieces", () => {
+    expect(g("U31.L01.a02", "Work from home and go in at 3").correct).toBe(true);
+    expect(g("U31.L01.a05", "She has to work at home and there's no electricity").correct).toBe(true);
+    expect(g("U31.L01.a09", "Monday at 8, her X-rays").correct).toBe(true);
+    expect(g("U31.L01.a09", "Monday at 8").correct).toBe(false);
+    expect(g("U31.L01.a12", "Tiene que ir al dentista y después a la oficina.").correct).toBe(true);
+    expect(g("U31.L01.a12", "Va a trabajar.").correct).toBe(false);
+  });
+
+  test("the email to Hana asks for every A2 piece", () => {
+    const email =
+      "Hola, Hana: ¡Qué gusto! El mes pasado me fui a Oaxaca con mi hermano. Primero visitamos el centro y luego comimos tlayudas. El hotel era viejo pero bonito, y la comida es mejor que aquí. Compré un mezcal para mi papá. En enero voy a empezar un trabajo nuevo. ¿Cómo estás? ¿Cuándo vienes a México? Un abrazo, Kim";
+    expect(g("U31.L02.a02", email).correct).toBe(true);
+    expect(g("U31.L02.a02", email.replace("mejor que aquí", "muy buena")).correct).toBe(false);
+    expect(g("U31.L02.a02", email.replace("me fui", "fui")).correct).toBe(false);
+  });
+
+  test("three scenes and a note", () => {
+    expect(g("U31.L03.a02", "Hola, compré un microondas y no funciona.").correct).toBe(true);
+    expect(g("U31.L03.a03", "De parte de Kim. ¿Me puede llamar mañana, por favor?").correct).toBe(true);
+    expect(g("U31.L03.a04", "No encuentro el ticket, pero pagué con tarjeta.").correct).toBe(true);
+    expect(g("U31.L03.a04", "Aquí está el ticket.").correct).toBe(false);
+    expect(g("U31.L03.a08", "Pau: el sábado a las 10 viene el técnico. Ábrele la puerta y dale el comprobante, porfa. Gracias. Kim").correct).toBe(true);
+  });
+
+  test("the A2 level check", () => {
+    expect(g("U31.L04.a02", "Tuesday and Thursday, 650 a month").correct).toBe(true);
+    expect(g("U31.L04.a05", "A small cart to carry boxes").correct).toBe(true);
+    expect(g("U31.L04.a06", "Five neighbours started it; now there are 200 stalls").correct).toBe(true);
+    const reply = "Hola, Ernesto: bienvenidos al edificio. Soy Ana, del 3C. Vivo aquí desde hace dos años. En mayo cambiaron el elevador y fue un caos. Si necesitas algo, avísame: tengo un diablito. ¿Sofi ya tiene escuela? Saludos, Ana";
+    expect(g("U31.L04.a07", reply).correct).toBe(true);
+    expect(g("U31.L04.a07", reply.replace("¿Sofi ya tiene escuela?", "")).correct).toBe(false);
+    expect(g("U31.L04.a08", "Llegue tarde y no hable con nadie")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U31.L04.a10", "Pase y sientese, por favor")).toMatchObject({ correct: false, errorTag: "tilde-mandato" });
+    expect(g("U31.L04.a11", "vivió")).toMatchObject({ correct: false, errorTag: "preterito-por-habito" });
+    expect(g("U31.L04.a12", "ponió")).toMatchObject({ correct: false, errorTag: "irregular-regularizado" });
+    expect(g("U31.L04.a13", "más grande")).toMatchObject({ correct: true, errorTag: "mas-grande-edad" });
+    expect(g("U31.L04.a14", "Hola, tengo cita el lunes pero no puedo. ¿Me la cambia para el jueves? ¿Qué tengo que llevar?").correct).toBe(true);
+    expect(g("U31.L04.a15", "Yo llevo la comida, pero no puedo manejar porque no tengo carro.").correct).toBe(true);
+    expect(g("U31.L04.a15", "Sí, claro, yo llevo todo.").correct).toBe(false);
   });
 });

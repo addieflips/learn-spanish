@@ -160,11 +160,50 @@ export const A2_3_COURSE_CHECK: LevelCheck = {
   pending: A1_LEVEL_CHECK.pending,
 };
 
+/**
+ * The A2 level check (U31.L04): same rules as A1, skill by skill. Reading 5
+ * (4 of 5 to pass), writing 7 (6 of 7: an email, three dictations where accent
+ * marks count, three interleaved forms), written interaction 2 (2 of 2).
+ * Listening and speaking stay pending, as at A1.
+ */
+export const A2_LEVEL_CHECK: LevelCheck = {
+  lessonId: "U31.L04",
+  level: "A2",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U31.L04", 2, 6),
+      reinforce: { text: "Notices, ads and messages", unitSlug: "u30", unitNumber: 30 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U31.L04", 7, 13),
+      reinforce: { text: "Telling what happened: the preterite and the imperfect", unitSlug: "u24", unitNumber: 24 },
+    },
+    {
+      id: "interaccion",
+      skill: "Interacción escrita",
+      english: "Written interaction",
+      items: ids("U31.L04", 14, 15),
+      reinforce: { text: "Appointments, errands and changing plans", unitSlug: "u29", unitNumber: 29 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
+/** The level checks shown on Progreso, highest level first. */
+export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [A2_LEVEL_CHECK, A1_LEVEL_CHECK];
+
 const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK],
   [A2_1_COURSE_CHECK.lessonId, A2_1_COURSE_CHECK],
   [A2_2_COURSE_CHECK.lessonId, A2_2_COURSE_CHECK],
   [A2_3_COURSE_CHECK.lessonId, A2_3_COURSE_CHECK],
+  [A2_LEVEL_CHECK.lessonId, A2_LEVEL_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

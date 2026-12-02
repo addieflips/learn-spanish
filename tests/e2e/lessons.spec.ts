@@ -788,6 +788,20 @@ test("Unit 30: ads with se, read as a block", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 31: the A2 level check is offered skill by skill", async ({ page }) => {
+  await page.goto("/unidad/u31");
+  await expect(page.getByRole("heading", { name: "Comprobación de nivel A2" })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u31-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: /What you can do at A2, skill by skill/ })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /beginners' classes/ })).toBeVisible();
+  await expect(page.getByText(/Principiantes: martes y jueves/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

@@ -263,6 +263,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*Querida…: / Hola, …:*", "*fui, conocí, hacía, voy a*", "*Te extraño. Un abrazo,*"],
     placeholder: "Querida…:",
   },
+  {
+    id: "J.U31",
+    unit: "U31",
+    title: "Mi vida en México",
+    prompt: "A friend abroad asks how your life is going: what you did last month, what it was like, how things compare with before, and your plans.",
+    tryToUse: ["*me cambié, fui, hice, hacía*", "*más … que, mejor que*", "*voy a…, ¿Cuándo vienes?*"],
+    placeholder: "¡Hola! El mes pasado…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
