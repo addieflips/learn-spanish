@@ -6,6 +6,57 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 master curriculum (December 2, 2026)
+
+`docs/SOBREMESA_CURRICULO_MAESTRO_B1.md` details B1 lesson by lesson, the way
+the A2 master curriculum did A2. Documentation only: no code, database,
+screens or design changed.
+
+### What it contains
+
+- 16 units (U32–U47, numbering continues from A2) in the three Tarjeta 04
+  courses, **90 lessons**, each with the 14 fields:
+  - B1.1 «Contar historias», Units 32–36, 28 lessons (preterite vs imperfect,
+    *estaba* + gerund, story markers, *soler*, *ya no / todavía*, present
+    perfect and its Mexican use, accidental *se*, reactions by register,
+    dialogue dash, pluperfect for recognition only);
+  - B1.2 «Planes, opiniones y razones», Units 37–41, 32 lessons (future and
+    future of probability, conditional, *si* + present, opinions,
+    connectors, agreeing and disagreeing politely, relative clauses,
+    *quedar/pasar/llevar*, work and study, false friends);
+  - B1.3 «Deseos, consejos y emociones», Units 42–47, 30 lessons (present
+    subjunctive for wishes, advice, evaluation and emotion; negative
+    commands; double pronouns; reported speech in the present; doctor and
+    paperwork; B1 level check).
+- Cross-cutting sections: path and scaffold fading (§5), grammar (§6),
+  pronunciation (§7), vocabulary (§8), scenarios and B1 speaking criteria
+  (§9), assessment (§10), Mexican Spanish (§11), CEFR (§12), mapping from
+  every Tarjeta 04 B1 lesson (§13), quality check (§14), review, decisions
+  and limits (§15).
+
+### Decisions (recommendations applied, CB1-1 to CB1-14)
+
+Units U32–U47; 90 lessons (4 two-concept lessons split, 5 new ones);
+explanations in Spanish with one short English note per new rule while
+tap-to-translate is not built; comprehension answers in Spanish or English;
+new codes G128 (*estaba* + gerund) and G129 (*llevar/tener* + time);
+subjunctive introduced from the *usted* commands learners already know;
+Mexican use of the preterite for recent events and *ir a* for plans; open
+writing checked by rule-based target elements marked «rúbrica pendiente»
+until the assessment blueprint defines B1 rubrics; course and level checks
+«Logrado / Todavía no» at 80 %; reading lengths per course; the long-answer
+limit (600 characters) must rise to about 2,000 for the B1 email; a small
+recurring cast; frequent Mexican non-standard forms accepted (list in §11.2).
+Addie can change any of them; until then lessons follow them.
+
+### Still to do
+
+- Specialist review of every [V] item (§15.1).
+- B1 rubrics (M3), audio (paused until Azure), voice validation, tap-to-
+  translate and the AI scenario partner remain pending (§15.3).
+
+---
+
 ## A2 lessons: Unit 31, Comprobación de nivel A2 (December 2, 2026)
 
 `src/lib/curriculum/units/unit-31.ts`, 4 lessons (U31.L01–L04), from Unidad 31 of the A2 curriculum. This finishes the A2 lessons (Units 16–31).
