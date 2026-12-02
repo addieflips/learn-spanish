@@ -231,6 +231,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*lo compré, la devolví, los cambié*", "*me quedaba chico, no servía*", "*el ticket, la garantía*"],
     placeholder: "Una vez compré…",
   },
+  {
+    id: "J.U27",
+    unit: "U27",
+    title: "Un regalo especial",
+    prompt: "The best present you ever gave or received: who gave it to whom, why it was special, and what you said.",
+    tryToUse: ["*le regalé, me regalaron, nos dieron*", "*le encantó, me quedaba perfecto*", "*para mí, conmigo*"],
+    placeholder: "El mejor regalo que me dieron fue…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

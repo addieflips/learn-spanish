@@ -6,6 +6,18 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 27, Le escribo, le doy (December 2, 2026)
+
+`src/lib/curriculum/units/unit-27.ts`, 7 lessons (U27.L01–L07), from Unidad 27 of the A2 curriculum.
+
+- **What it teaches:** indirect object pronouns (G42): *me, te, le, nos, les* for to / for whom («¿qué cosa o a quién?»); *le … a* + person, the everyday Mexican form; verbs like *gustar* (*me queda grande, me faltan diez pesos, le interesa, no me importa*); pronouns after a preposition (G50: *para mí, sin ti, conmigo, contigo*). Then three siblings choosing a Mother's Day present (10 May), deciding a present with your brother, and writing the card.
+- **Two pronouns together** (*te lo, se lo*) and *no le cuentes* appear only for recognition, as the curriculum asks (B1.3.4).
+- **New concepts:** G42 and G50. New error tags: `oi-lo-por-le`, `oi-la-por-le`, `od-le-cosa`, `oi-despues-del-verbo`, `a-mi-sin-me`, `como-gustar-concordancia`, `como-gustar-sujeto`, `conmigo`, `pronombre-preposicion`, `ti-tilde`, `mi-tilde`, `querido-concordancia`.
+- **Accepted with a note:** *le* for several people (*le mandé fotos a mis primos*, very common in Mexican speech; `le-plural`), leaving out the doubled *le* (`le-redundante-omitido`, correct but formal), *bolígrafo* for *pluma*, *estar interesado en*. *La* for «to her» (*laísmo*) is marked wrong with a note that it's heard in parts of Spain.
+- **Differences from the curriculum doc:** the check has 7 interleaved gaps instead of 12, to stay within 16 activities.
+- **Also:** Journal prompt J.U27.
+- **Tests:** grading tests for Unit 27 and an end-to-end test of lesson 1 on phone and desktop.
+
 ## A2 lessons: Unit 26, Lo quiero, lo compro (December 2, 2026)
 
 `src/lib/curriculum/units/unit-26.ts`, 6 lessons (U26.L01–L06), from Unidad 26 of the A2 curriculum. First unit of Course A2.3.

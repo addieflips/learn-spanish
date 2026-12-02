@@ -119,6 +119,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G49", kind: "gramatica", name: "Phase verbs: empezar a, acabar de, volver a, dejar de + infinitive" },
   { id: "G127", kind: "gramatica", name: "Story connectors: primero, después, luego, entonces, al final, por fin, cuando" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },
+  { id: "G42", kind: "gramatica", name: "Indirect object pronouns: me, te, le, nos, les; le … a + person; verbs like gustar (quedar, faltar, interesar, importar)" },
+  { id: "G50", kind: "gramatica", name: "Pronouns after a preposition: para mí, sin ti, conmigo, contigo" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));
