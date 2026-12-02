@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -61,6 +61,7 @@ describe("lesson content", () => {
     expect(UNITS[36].lessons.map((l) => l.id)).toEqual(lessonIds("U37", 7));
     expect(UNITS[37].lessons.map((l) => l.id)).toEqual(lessonIds("U38", 6));
     expect(UNITS[38].lessons.map((l) => l.id)).toEqual(lessonIds("U39", 7));
+    expect(UNITS[39].lessons.map((l) => l.id)).toEqual(lessonIds("U40", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -1897,5 +1898,65 @@ describe("grading in Unit 39", () => {
       "Para mí, la idea del postre es muy buena y otros restaurantes deberían copiarla. Primero, porque la comida es un momento para platicar con la familia. Además, la gente sigue libre de usar su celular si quiere. Es cierto que algunas personas necesitan estar pendientes de su trabajo; sin embargo, pueden dejar el celular en la mesa sin tocarlo. En conclusión, invitar a la gente es mucho mejor que prohibir cosas, y la verdad es que un postre gratis convence a cualquiera, hasta a mi tío, que nunca suelta su celular.";
     expect(g("U39.L07.a13", opinion).correct).toBe(true);
     expect(g("U39.L07.a13", opinion.replace("En conclusión, invitar", "Invitar")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 40", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("que never disappears, and agrees", () => {
+    expect(g("U40.L01.a04", "el pan compré")).toMatchObject({ correct: false, errorTag: "que-omitido" });
+    expect(g("U40.L01.a06", "vende")).toMatchObject({ correct: false, errorTag: "relativo-concordancia" });
+    expect(g("U40.L01.a08", "Hay una panadería que abre a las seis. Tengo un vecino que toca la guitarra. Hay una tienda que vende de todo y un mercado que tiene flores.").correct).toBe(true);
+    expect(g("U40.L01.a08", "Hay una panadería. Tengo un vecino músico. Hay una tienda y un mercado con flores.").correct).toBe(false);
+    expect(g("U40.L01.a09", "Mi edificio es el que tiene un árbol enfrente, al lado de una farmacia que está abierta siempre. Toca el timbre que dice Pérez.").correct).toBe(true);
+  });
+
+  test("donde, con quien, lo que", () => {
+    expect(g("U40.L02.a04", "Que")).toMatchObject({ correct: false, errorTag: "lo-que" });
+    expect(g("U40.L02.a05", "dónde")).toMatchObject({ correct: false, errorTag: "donde-tilde" });
+    expect(g("U40.L02.a06", "qué").correct).toBe(true);
+    expect(g("U40.L02.a07", "que")).toMatchObject({ correct: false, errorTag: "relativo-preposicion" });
+    expect(g("U40.L02.a10", "Crecí en un rancho donde había muchas vacas. Mi primo, con quien jugaba todo el día, ahora vive en Canadá. Lo que extraño es el silencio de las noches.").correct).toBe(true);
+    expect(g("U40.L02.a10", "Crecí en un rancho con muchas vacas. Mi primo jugaba conmigo todo el día y ahora vive en Canadá. Lo que extraño es el silencio.").correct).toBe(false);
+  });
+
+  test("defining without the word", () => {
+    expect(g("U40.L03.a04", "Es una cosa que abres cuando llueve.").correct).toBe(true);
+    expect(g("U40.L03.a04", "Es una sombrilla para la lluvia.").correct).toBe(false);
+    expect(g("U40.L03.a07", "Es una persona que arregla las fugas de agua.").correct).toBe(true);
+    expect(g("U40.L03.a08", "Disculpe, necesito una herramienta que sirve para quitar tornillos, la que tiene punta plana.").correct).toBe(true);
+    expect(g("U40.L03.a08", "Disculpe, necesito un desarmador que sirve para quitar tornillos.").correct).toBe(false);
+  });
+
+  test("quedar, pasar, llevar + time", () => {
+    expect(g("U40.L04.a05", "vivir")).toMatchObject({ correct: false, errorTag: "llevar-tiempo" });
+    expect(g("U40.L04.a05", "de vivir")).toMatchObject({ correct: true, errorTag: "llevar-de" });
+    expect(g("U40.L04.a06", "Tengo dos horas esperando el camión").correct).toBe(true);
+    expect(g("U40.L04.a06", "Estoy esperando el camión por dos horas")).toMatchObject({ correct: false, errorTag: "llevar-tiempo" });
+    expect(g("U40.L04.a10", "Tengo cuatro años viviendo en Puebla. Llevo un año y medio aprendiendo español. Llevo tres meses en mi trabajo nuevo.").correct).toBe(true);
+    expect(g("U40.L04.a10", "Vivo en Puebla desde hace cuatro años. Aprendo español. Trabajo aquí.").correct).toBe(false);
+    expect(g("U40.L04.a11", "¡Hola, Mónica! Hay una farmacia que queda en la esquina de Fresno. Yo tengo diez años aquí. ¿Te late un café el domingo?").correct).toBe(true);
+  });
+
+  test("reviews", () => {
+    expect(g("U40.L05.a04", "The noodle soup").correct).toBe(true);
+    expect(g("U40.L05.a05", "He waited too long").correct).toBe(true);
+    expect(g("U40.L05.a06", "For families, not for a date").correct).toBe(true);
+    expect(g("U40.L05.a07", "To say thank you and explain the changes").correct).toBe(true);
+  });
+
+  test("recommending a place, and the check", () => {
+    const review =
+      "Te recomiendo el mercado de Coyoacán, que queda a tres cuadras del metro. Es un lugar donde puedes desayunar, comprar fruta y hasta mandar arreglar unos zapatos. Lo que más me gusta son las tostadas de un puesto que está al fondo, junto a las flores. La señora que las prepara lleva treinta años en el mismo lugar y siempre te regala una probadita de salsa. Es perfecto para ir con amigos o con la familia, porque hay de todo y los precios son buenos. Además, el ambiente es muy alegre, así que siempre salgo de buen humor. Eso sí, yo que tú, iría entre semana, ya que los domingos hay muchísima gente y es difícil encontrar lugar para sentarse.";
+    expect(g("U40.L06.a03", review).correct).toBe(true);
+    expect(g("U40.L06.a03", review.replace("que queda a tres cuadras del metro", "cerca del metro")).correct).toBe(false);
+    expect(g("U40.L06.a05", "Hay un café vegano que queda junto al metro Coyoacán, con pasteles riquísimos.").correct).toBe(true);
+    expect(g("U40.L06.a06", "Es un menú del día con sopa, arroz y guisado, a un precio fijo.").correct).toBe(true);
+    expect(g("U40.L07.a02", "The courtyard with the mountain view").correct).toBe(true);
+    expect(g("U40.L07.a05", "Five years, and the wifi only works at reception").correct).toBe(true);
+    expect(g("U40.L07.a08", "que")).toMatchObject({ correct: false, errorTag: "relativo-lugar" });
+    expect(g("U40.L07.a14", "¡Qué bueno que ya estás aquí! Te recomiendo una taquería que queda en la esquina de tu calle, donde hacen unos tacos de suadero buenísimos. Vale la pena porque son baratos y la salsa es casera. Yo que tú, iría el viernes en la noche, que es cuando hay más ambiente.").correct).toBe(true);
   });
 });

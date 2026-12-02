@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B1 lessons: Unit 40, El lugar donde vivo (December 2, 2026)
+
+`src/lib/curriculum/units/unit-40.ts`, 7 lessons (U40.L01–L07), from Unidad 40 of the B1 curriculum.
+
+- **L01 (G64, part 1):** relative *que* for people and things; a dropped *que* (`que-omitido`), *el señor quien atiende* and agreement after *que* have their own feedback.
+- **L02 (G64, part 2):** *donde* (no accent: `donde-tilde`), a preposition + *quien*, *lo que* (`lo-que`); *no entiendo qué dices* is accepted.
+- **L03:** explaining a word you don't know (*es una cosa que sirve para…, es un lugar donde…*): definitions are checked for the structure and for not using the word; asking for a screwdriver in a made-up hardware shop.
+- **L04 (G129):** *quedar* (where, arranging, fit, left over), *pasar por, ¡pásale!*, *llevar*, and *llevar* + time + gerund. *Tengo tres años viviendo aquí* is correct [V]; *llevo tres años de vivir* is accepted with a note; *estoy … por dos horas* is `llevar-tiempo`.
+- **L05 (CO):** reviews of a made-up fonda in Coyoacán in a made-up app: fact or opinion, what each review praises and criticises, who the place suits, the owner's reply.
+- **L06 (ES):** «Mi lugar favorito», 120+ words (three relatives of two kinds, *queda*, two reasons, a tip), saved to the Journal; helping Hana (vegetarian, no car) choose a place and explaining *comida corrida*.
+- **L07:** the unit check (spaced one day): hostel reviews in San Cristóbal de las Casas, relatives, two definitions, *quedar / llevar / pasar*, and a recommendation for Iván.
+- **New concepts:** G64, G129. Journal prompt J.U40.
+- **Differences from the curriculum doc:** L01–L03 have fewer items than the doc lists (four definitions instead of eight, no illustrated street yet: illustrations are pending); L04 has eight sense items instead of twelve; the check's recommendation asks for 45+ words (prompt: 60–100).
+- **Tests:** grading tests for Unit 40, and an end-to-end test of the first lesson on phone and desktop.
+
 ## B1 lessons: Unit 39, Creo que… (December 2, 2026)
 
 `src/lib/curriculum/units/unit-39.ts`, 7 lessons (U39.L01–L07), from Unidad 39 of the B1 curriculum.

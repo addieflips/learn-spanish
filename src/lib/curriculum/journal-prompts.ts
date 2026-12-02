@@ -335,6 +335,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*en mi opinión…, creo que…*", "*primero, porque…; además…*", "*es cierto que…; sin embargo…; por eso…*"],
     placeholder: "En mi opinión…",
   },
+  {
+    id: "J.U40",
+    unit: "U40",
+    title: "Mi lugar favorito",
+    prompt: "A place you love: what it is and where it is, what makes it special, who it suits, and a practical tip.",
+    tryToUse: ["*un lugar que…, donde…, lo que más me gusta…*", "*queda a…, llevo… años yendo*", "*te recomiendo…, yo que tú…*"],
+    placeholder: "Te recomiendo…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
