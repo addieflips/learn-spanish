@@ -515,7 +515,7 @@ function TypeInput({
             spellCheck={false}
             rows={6}
             placeholder={activity.placeholder ?? "your text"}
-            maxLength={2000}
+            maxLength={3000}
             onChange={(e) => change(e.target.value)}
             className={`${inputClass} resize-y leading-relaxed`}
           />

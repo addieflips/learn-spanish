@@ -129,8 +129,8 @@ function checkResponse(value: unknown): ActivityResponse {
       if (typeof r.choice !== "number" || !Number.isInteger(r.choice)) break;
       return { kind: "choice", choice: r.choice };
     case "type":
-      // Up to 2,000 for short texts; the grader holds each activity to its own limit.
-      if (!text(r.text, 2000)) break;
+      // Up to 3,000 for long texts (CB2-7); the grader holds each activity to its own limit.
+      if (!text(r.text, 3000)) break;
       return { kind: "type", text: r.text as string };
     case "order":
       if (!Array.isArray(r.items) || r.items.length > 12 || !r.items.every((i) => text(i, 80))) break;
