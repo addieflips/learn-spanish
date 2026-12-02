@@ -623,6 +623,23 @@ test("Unit 20: an event takes place with ser", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 21: the accent mark that changes hablo into habló", async ({ page }) => {
+  await page.goto("/unidad/u21");
+  await expect(page.getByRole("heading", { name: "¿Ya comiste?" })).toBeVisible();
+  await expect(page.getByText("0 of 8 finished")).toBeVisible();
+
+  await page.goto("/leccion/u21-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Hablo o habló", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Ella ___ aquí el año pasado/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/= I work/)).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -42,6 +42,7 @@ describe("lesson content", () => {
     expect(UNITS[17].lessons.map((l) => l.id)).toEqual(lessonIds("U18", 7));
     expect(UNITS[18].lessons.map((l) => l.id)).toEqual(lessonIds("U19", 8));
     expect(UNITS[19].lessons.map((l) => l.id)).toEqual(lessonIds("U20", 8));
+    expect(UNITS[20].lessons.map((l) => l.id)).toEqual(lessonIds("U21", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -919,5 +920,65 @@ describe("grading in Unit 20", () => {
     expect(g("U20.L08.a13", "Me levanto a las siete. Trabajo mucho. Mi casa es grande.").correct).toBe(false);
     expect(g("U20.L08.a14", "No puedo.")).toMatchObject({ correct: false, errorTag: "rechazo-sin-razon" });
     expect(g("U20.L08.a15", "¡Va! Llego como a las seis. ¿Llevo algo?").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 21", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("time words", () => {
+    expect(g("U21.L01.a04", "pasado")).toMatchObject({ correct: false, errorTag: "pasado-concordancia" });
+    expect(g("U21.L01.a05", "ayer en la noche").correct).toBe(true);
+    expect(g("U21.L01.a05", "ayer noche")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U21.L01.a08", "antier").correct).toBe(true);
+    expect(g("U21.L01.a08", "ayer").correct).toBe(false);
+    expect(g("U21.L01.a10", "Mi viaje a Oaxaca fue el año pasado y la fiesta de Toño fue ayer.").correct).toBe(true);
+  });
+
+  test("the regular preterite", () => {
+    expect(g("U21.L02.a04", "cenastes")).toMatchObject({ correct: true, errorTag: "hablastes" });
+    expect(g("U21.L02.a05", "llamo")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U21.L02.a07", "levanté")).toMatchObject({ correct: false, errorTag: "reflexivo-sin-pronombre" });
+    expect(g("U21.L02.a09", "Ayer trabajo hasta las siete")).toMatchObject({ correct: false, errorTag: "presente-por-pasado" });
+    expect(g("U21.L02.a11", "Ayer desayune en casa, trabaje mucho y en la noche cené con Ana.").correct).toBe(true);
+    expect(g("U21.L02.a11", "Ayer me levanto temprano y trabajo mucho.").correct).toBe(false);
+    expect(g("U21.L03.a04", "comó")).toMatchObject({ correct: false, errorTag: "preterito-ar-en-er" });
+    expect(g("U21.L03.a06", "salgué")).toMatchObject({ correct: false, errorTag: "salgue" });
+    expect(g("U21.L03.a07", "vió")).toMatchObject({ correct: true, errorTag: "tilde" });
+    expect(g("U21.L03.a09", "Conocí mi novia en la universidad")).toMatchObject({ correct: false, errorTag: "a-personal-omitida" });
+    expect(g("U21.L03.a12", "Conocí a un chavo de Monterrey.").correct).toBe(true);
+  });
+
+  test("in Lesson 4 and the check, the accent mark counts", () => {
+    expect(g("U21.L04.a05", "Ayer Juan compró el pan").correct).toBe(true);
+    expect(g("U21.L04.a05", "Ayer Juan compro el pan")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U21.L04.a07", "Tome el metro")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U21.L04.a09", "El hablo con la maestra")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U21.L04.a10", "estudió")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U21.L04.a11", "trabajo")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U21.L04.a12", "Mi hermano llegó ayer y habló con mi papá. Sin tilde es otra persona y otro tiempo.").correct).toBe(true);
+    expect(g("U21.L04.a12", "Mi hermano llego ayer y hablo con mi papá. Está bien así.")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U21.L08.a09", "¿Ya comiste?").correct).toBe(true);
+    expect(g("U21.L08.a10", "Mi hijo llego anoche")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+  });
+
+  test("ya and todavía no", () => {
+    expect(g("U21.L05.a04", "¿Has comido?")).toMatchObject({ correct: true, errorTag: "variante-regional" });
+    expect(g("U21.L05.a04", "¿Ya comes?")).toMatchObject({ correct: false, errorTag: "presente-por-pasado" });
+    expect(g("U21.L05.a05", "Todavía no, voy a comer más tarde").correct).toBe(true);
+    expect(g("U21.L05.a05", "Ya no, voy a comer al rato")).toMatchObject({ correct: false, errorTag: "ya-todavia" });
+    expect(g("U21.L05.a08", "Ya vendí el sofá y ya pagué la renta. Todavía no limpié el baño.").correct).toBe(true);
+    expect(g("U21.L05.a10", "Ya llegué. Todavía no hablé con él.").correct).toBe(true);
+  });
+
+  test("the story and the chat", () => {
+    expect(g("U21.L06.a04", "she lost her phone").correct).toBe(true);
+    expect(g("U21.L06.a07", "he gave it back to me").correct).toBe(true);
+    expect(g("U21.L07.a04", "El sábado limpié la casa y comí con mi hermana.").correct).toBe(true);
+    expect(g("U21.L07.a04", "El sábado limpio la casa y como con mi hermana.")).toMatchObject({ correct: false, errorTag: "presente-por-pasado" });
+    expect(g("U21.L07.a06", "¡Qué padre! ¿Y luego?").correct).toBe(true);
+    expect(g("U21.L07.a06", "Ok.")).toMatchObject({ correct: false, errorTag: "respuesta-incompleta" });
+    expect(g("U21.L08.a02", "his alarm didn't ring and the bus didn't come").correct).toBe(true);
   });
 });

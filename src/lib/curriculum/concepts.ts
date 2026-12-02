@@ -110,6 +110,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G48", kind: "gramatica", name: "Saber or conocer, and the personal a" },
   { id: "G126", kind: "gramatica", name: "Ser for where and when an event takes place" },
   { id: "P19", kind: "pragmatica", name: "Congratulating and celebrating: ¡Felicidades!, invitations to a party" },
+  { id: "G35", kind: "gramatica", name: "The regular preterite: -ar, -er and -ir verbs" },
+  { id: "G39", kind: "gramatica", name: "Past time words (ayer, anoche, la semana pasada, hace…) and ya / todavía no" },
 ];
 
 export const CURRICULUM_CONCEPTS_BY_ID = new Map(CURRICULUM_CONCEPTS.map((c) => [c.id, c]));
