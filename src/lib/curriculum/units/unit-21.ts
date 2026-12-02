@@ -17,7 +17,7 @@
 import { pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
-import { PARA, at, dictation, times } from "./a2";
+import { PARA, PAST_MARKER, PRET, at, dictation, strictAccents, times } from "./a2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_21_CONTENT_KEY = "sobremesa-lesson-content-u21";
@@ -61,13 +61,7 @@ export const UNIT_21_CARDS: readonly string[] = Object.values(CARD);
 // ---------------------------------------------------------------------------
 // Pattern snippets and local builders
 
-/** Past time words. */
-const MARKER = `(ayer|anoche|antier|anteayer|la semana pasada|el mes pasado|el a[ñn]o pasado|hace (un rato|rato|${W} ${W})|el (lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)( pasado)?|el fin( de semana)?|(hoy )?en la (mañana|manana|tarde|noche)|en \\d{4})`;
-/** -ar stems learners may write without the accent mark (*trabaje*): still counted, the accent is noted elsewhere. */
-const AR = "(trabaj|cen|desayun|llam|bail|camin|regres|cocin|estudi|compr|levant|bañ|ban|limpi|visit|pase|platic|termin|tom|escuch|mir|nad|habl|pas|cant|lav|prepar|ayud|manej|viaj|descans|us|me levant|me bañ|me ban)";
-const ERIR = "(com|viv|sal|escrib|abr|aprend|vend|conoc|perd|recib|beb|corr|sub|decid|le|dorm|ped|vend|volv)";
-/** A preterite form (regular, or one of the chunks *fue, hice, vi…*). */
-const PRET = `(${W}(é|ó|aste|iste|astes|istes|aron|ieron|í|ió)|${AR}e|${ERIR}(i|io)|fue|fui|fuimos|fueron|hice|hizo|hiciste|hicimos|hicieron|vi|vio)`;
+const MARKER = PAST_MARKER;
 
 const presentForPast = (feedback: string) => ({ feedback, tag: "presente-por-pasado" });
 const arInEr = (feedback: string) => ({ feedback, tag: "preterito-ar-en-er" });
@@ -75,22 +69,7 @@ const yaTodavia = (feedback: string) => ({ feedback, tag: "ya-todavia" });
 const pretAccent = (feedback: string) => ({ feedback, tag: "preterito-tilde" });
 const hablastes = (answer: string, standard: string) => ({ answer, feedback: `Heard a lot, but informal: the standard form is *${standard}*, without *-s*.`, tag: "hablastes" });
 
-const bare = (s: string) => s.normalize("NFD").replace(/́/g, "").normalize("NFC");
-
-/**
- * The accent mark counts here (M5): the form without it is another word
- * (*hablo / habló*), so it is wrong, tagged, never accepted with a note.
- */
-function strict(activity: TypeActivity, feedback: string): TypeActivity {
-  const all = [...activity.answers, ...(activity.accepted ?? []).map((a) => a.answer)];
-  const own = new Set(activity.answers);
-  const wrong = [...(activity.wrong ?? [])];
-  for (const a of all) {
-    const b = bare(a);
-    if (b !== a && !own.has(b) && !wrong.some((w) => w.answer === b)) wrong.push({ answer: b, ...pretAccent(feedback) });
-  }
-  return { ...activity, accepted: (activity.accepted ?? []).filter((a) => !wrong.some((w) => w.answer === a.answer)), wrong };
-}
+const strict = strictAccents;
 
 /** One preterite form (TS). */
 const past = (id: string, verb: string, english: string, person: string, answer: string, explanation: string, extra: Partial<TypeActivity> = {}) =>

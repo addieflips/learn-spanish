@@ -191,6 +191,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*-é, -aste, -ó* and *-í, -iste, -ió*", "*ayer, anoche, en la tarde*", "*ya… / todavía no…*"],
     placeholder: "Ayer me levanté…",
   },
+  {
+    id: "J.U22",
+    unit: "U22",
+    title: "El mejor día del año",
+    prompt: "The best day of your year so far: what happened, who was there, and why it was so good.",
+    tryToUse: ["*fui, fue, tuve, hice, vinieron, trajeron*", "*Primero… Después… Al final…*", "*Fue un día…*"],
+    placeholder: "El mejor día del año fue…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

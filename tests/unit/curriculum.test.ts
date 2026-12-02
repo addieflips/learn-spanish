@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -43,6 +43,7 @@ describe("lesson content", () => {
     expect(UNITS[18].lessons.map((l) => l.id)).toEqual(lessonIds("U19", 8));
     expect(UNITS[19].lessons.map((l) => l.id)).toEqual(lessonIds("U20", 8));
     expect(UNITS[20].lessons.map((l) => l.id)).toEqual(lessonIds("U21", 8));
+    expect(UNITS[21].lessons.map((l) => l.id)).toEqual(lessonIds("U22", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -980,5 +981,49 @@ describe("grading in Unit 21", () => {
     expect(g("U21.L07.a06", "¡Qué padre! ¿Y luego?").correct).toBe(true);
     expect(g("U21.L07.a06", "Ok.")).toMatchObject({ correct: false, errorTag: "respuesta-incompleta" });
     expect(g("U21.L08.a02", "his alarm didn't ring and the bus didn't come").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 22", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("fui and fue", () => {
+    expect(g("U22.L01.a06", "fuí")).toMatchObject({ correct: true, errorTag: "tilde-irregular" });
+    expect(g("U22.L01.a07", "El sábado fuimos a Teotihuacán").correct).toBe(true);
+    expect(g("U22.L01.a07", "El sábado pasado fuimos en Teotihuacán")).toMatchObject({ correct: false, errorTag: "ir-a" });
+    expect(g("U22.L01.a10", "Ayer fui al mercado y fue muy divertido.").correct).toBe(true);
+    expect(g("U22.L01.a11", "Me va bien.")).toMatchObject({ correct: false, errorTag: "presente-por-pasado" });
+    expect(g("U22.L01.a11", "¡Me fue súper bien!").correct).toBe(true);
+  });
+
+  test("irregular stems, j stems, di and vi", () => {
+    expect(g("U22.L02.a05", "podí")).toMatchObject({ correct: false, errorTag: "irregular-regularizado" });
+    expect(g("U22.L02.a07", "hizó")).toMatchObject({ correct: false, errorTag: "tilde-irregular" });
+    expect(g("U22.L02.a07", "hico")).toMatchObject({ correct: false, errorTag: "ortografia-hizo" });
+    expect(g("U22.L02.a12", "Tuve que limpiar la casa, estuve muy cansado y no pude salir.").correct).toBe(true);
+    expect(g("U22.L02.a13", "No pude ir a tu cumple porque tuve que cuidar a mi hija.").correct).toBe(true);
+    expect(g("U22.L03.a04", "dijieron")).toMatchObject({ correct: false, errorTag: "jieron" });
+    expect(g("U22.L03.a06", "dí")).toMatchObject({ correct: true, errorTag: "di-vi-tilde" });
+    expect(g("U22.L03.a11", "Traje pan dulce, mi suegra dijo algo bonito y vimos fotos.").correct).toBe(true);
+    expect(g("U22.L03.a11", "Mis suegros trajieron refrescos y dijieron hola.")).toMatchObject({ correct: false, errorTag: "jieron" });
+  });
+
+  test("the interleaved round: accent marks count in the dictations", () => {
+    expect(g("U22.L04.a05", "tuvé")).toMatchObject({ correct: false, errorTag: "tilde-irregular" });
+    expect(g("U22.L04.a10", "Fuimos al mercado, compramos fruta y hicimos la comida").correct).toBe(true);
+    expect(g("U22.L04.a11", "Trabajo y luego tuvo que salir")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
+    expect(g("U22.L04.a13", "Vinó y trajó tamales")).toMatchObject({ correct: false, errorTag: "tilde-irregular" });
+    expect(g("U22.L04.a14", "En Navidad fuimos a Puebla, vimos a mi abuela, comimos mucho, hicimos tamales y tuvimos una fiesta.").correct).toBe(true);
+    expect(g("U22.L04.a14", "En Navidad comimos y bailamos mucho.").correct).toBe(false);
+  });
+
+  test("the wedding, the story and the check", () => {
+    expect(g("U22.L05.a04", "his uncle Ramón, it was very long").correct).toBe(true);
+    expect(g("U22.L05.a07", "because the family was together").correct).toBe(true);
+    expect(g("U22.L06.a05", "Comemos mole y bailamos.")).toMatchObject({ correct: false, errorTag: "presente-por-pasado" });
+    expect(g("U22.L06.a05", "Primero comimos mole y luego hicimos una fiesta.").correct).toBe(true);
+    expect(g("U22.L07.a07", "trajieron")).toMatchObject({ correct: false, errorTag: "jieron" });
+    expect(g("U22.L07.a11", "Llegamos tarde y ella cocino")).toMatchObject({ correct: false, errorTag: "preterito-tilde" });
   });
 });

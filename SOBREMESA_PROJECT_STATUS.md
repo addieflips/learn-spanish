@@ -6,6 +6,17 @@ sections rather than rewriting someone else's.
 
 ---
 
+## A2 lessons: Unit 22, Fui, hice, tuve (December 2, 2026)
+
+`src/lib/curriculum/units/unit-22.ts`, 7 lessons (U22.L01–L07), from Unidad 22 of the A2 curriculum.
+
+- **What it teaches:** the frequent irregular preterites (G36), grouped by stem: *fui, fue* for both *ser* and *ir* (and *¿Cómo te fue?*); stems in *-u-* and *-i-* (*tuve, estuve, pude, puse, supe, hice/hizo, quise, vine*) with endings that carry no accent mark; *dije, traje* (*-eron* after *j*); *di, vi*. Then an interleaved round with the regular forms, a wedding in Morelia (the *víbora de la mar*, a long speech, mariachis at midnight), telling a special day to a curious friend, the Journal «El mejor día del año» (JO), and the unit check.
+- **Accent marks count** in the dictations of Lesson 4 and the check (shared `strictAccents` helper, now in `units/a2.ts` with `PRET`, `IRR_PRET` and `PAST_MARKER`, used by Units 21 and 22).
+- **New concept:** G36. New error tags: `irregular-regularizado`, `tilde-irregular`, `jieron`, `ser-ir-pret`, `di-vi-tilde` (accepted with a note), `ir-a`, `ortografia-hizo`.
+- **Differences from the curriculum doc:** the interleaved round has 8 forms, a rewrite and 3 dictations (not 20 forms and 6 dictations) and the check has 5 forms and 2 dictations (not 15 and 5), to keep each lesson within 16 activities; the forms come back in reviews.
+- **Also:** Journal prompt J.U22 «El mejor día del año».
+- **Tests:** grading tests for Unit 22 and an end-to-end test of lesson 2 on phone and desktop.
+
 ## A2 lessons: Unit 21, ¿Ya comiste? (December 2, 2026)
 
 `src/lib/curriculum/units/unit-21.ts`, 8 lessons (U21.L01–L08), the first unit of Course A2.2 *Lo que pasó*.
