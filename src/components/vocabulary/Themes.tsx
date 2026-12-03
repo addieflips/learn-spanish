@@ -14,7 +14,7 @@ function ThemeCard({ theme }: { theme: ThemeSummary }) {
     >
       <div className="flex items-baseline justify-between gap-3">
         <span className="eyebrow text-olive">
-          {theme.unit ? `Unidad ${theme.unit.number}` : "Escena"}
+          {theme.unit ? `Unidad ${theme.unit.number}` : theme.id === "mi-mundo" ? "Tuyo" : "Escena"}
           {theme.level ? ` · ${theme.level}` : ""}
         </span>
         <span className="eyebrow text-ink-faint">{theme.words} words</span>
@@ -48,7 +48,7 @@ function ThemeCard({ theme }: { theme: ThemeSummary }) {
 }
 
 export function ThemesSection({ themes }: { themes: ThemesData }) {
-  const hasYours = themes.yours.length > 0;
+  const hasYours = themes.yours.length > 0 || themes.myWorld !== null;
   return (
     <section id="temas" aria-labelledby="temas-heading" className="mx-auto max-w-6xl scroll-mt-20 px-5 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
@@ -63,6 +63,7 @@ export function ThemesSection({ themes }: { themes: ThemesData }) {
 
       {hasYours ? (
         <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {themes.myWorld ? <ThemeCard theme={themes.myWorld} /> : null}
           {themes.yours.map((t) => (
             <ThemeCard key={t.id} theme={t} />
           ))}
@@ -76,6 +77,16 @@ export function ThemesSection({ themes }: { themes: ThemesData }) {
           . Until then, the scenes below are open to explore.
         </p>
       )}
+
+      {themes.myWorld === null ? (
+        <p className="mt-5 text-[0.92rem] text-ink-soft">
+          Want a theme of your own?{" "}
+          <Link to="/yo/ajustes" hash="mi-mundo" className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
+            Pick the parts of your life
+          </Link>{" "}
+          and <span lang="es">Mi mundo</span> gathers words from them.
+        </p>
+      ) : null}
 
       {themes.upcoming.length ? (
         <div className="mt-10">

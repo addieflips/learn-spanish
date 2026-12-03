@@ -1923,7 +1923,21 @@ El estudiante puede **guardar una palabra** desde un tema (botón *Save* junto a
 
 Probado: `tests/db/saved-words.test.ts` (10), `tests/unit/vocabulary-word-practice.test.ts` (5) y `tests/e2e/saved-words.spec.ts` en teléfono y escritorio.
 
-**Pendiente (paso E2):** el conjunto personal «mi mundo» ligado a las metas del estudiante; guardar desde lecturas y desde el tutor cuando existan.
+**Pendiente:** guardar desde lecturas y desde el tutor cuando existan.
+
+### 17.12 «Mi mundo» (extra aprobado por Addie, 3/12/2026)
+
+En *Me → Ajustes → Mi mundo* el estudiante elige las partes de su vida de las que quiere hablar, de una **lista fija** (`LIFE_AREAS` en `my-world.ts`): el trabajo, los estudios, la familia y los amigos, la casa, la comida, la salud, viajar y moverse, las compras, el tiempo libre, la tecnología, la naturaleza. Se guarda en `learner_preferences.life_areas` (migración `20261203130000_life_areas`, una columna nueva con valor por defecto; deshacer con su `.down.sql` en `netlify/database/rollback/`). Elegir nada está bien: el tema no aparece.
+
+*Vocabulario* muestra entonces un tema propio, **Mi mundo** (`/tema/mi-mundo`), con una sección por área y hasta 12 palabras en cada una:
+
+1. primero las que el currículo enseña hasta **un nivel por encima** del alcanzado (el de la unidad más avanzada que empezó; Pre-A1 si ninguna), en orden de nivel y con las de núcleo primero;
+2. después palabras cotidianas del área que el currículo aún no enseña, palabras sueltas antes que frases, en el orden del catálogo (los mazos de principiante van primero; el nivel de un mazo solo ordena, nunca es nivel MCER);
+3. se dejan fuera las que ya entiende o usa, las de solo reconocimiento y las que no se pueden practicar por escrito.
+
+Elegir **el trabajo** es la meta de trabajo de CU4: desde B1 suma palabras del itinerario profesional; antes, nunca. Mi mundo no cambia las lecciones ni el camino; es un lugar para mirar y **guardar** palabras (17.11), que entonces vuelven en el repaso. No tiene actividad de clasificar (las áreas no son partes de una escena).
+
+Probado: `tests/db/my-world.test.ts` (5), `tests/unit/vocabulary-my-world.test.ts` (4) y `tests/e2e/my-world.spec.ts` en teléfono y escritorio.
 
 ---
 

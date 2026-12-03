@@ -4,13 +4,17 @@ import { ErrorScreen } from "~/components/ErrorScreen";
 import { MyDataPanel } from "~/components/MyData";
 import { MeNav } from "~/components/SectionNav";
 import { SessionLengthChoice } from "~/components/SessionLengthChoice";
-import { getSessionLength } from "~/server/functions";
+import { LifeAreasChoice } from "~/components/LifeAreasChoice";
+import { getLifeAreas, getSessionLength } from "~/server/functions";
 
 // Me → Ajustes (Foundation blueprint §9.4). Only settings that work are shown:
-// session length, the account, and your data (download or delete everything). Other preferences (tú/usted, audio speed)
+// session length, «mi mundo», the account, and your data (download or delete everything). Other preferences (tú/usted, audio speed)
 // arrive with the features they control.
 export const Route = createFileRoute("/yo/ajustes")({
-  loader: async () => ({ sessionLength: await getSessionLength() }),
+  loader: async () => {
+    const [sessionLength, lifeAreas] = await Promise.all([getSessionLength(), getLifeAreas()]);
+    return { sessionLength, lifeAreas };
+  },
   staleTime: 0,
   head: () => ({ meta: [{ title: "Ajustes · Sobremesa" }] }),
   component: AjustesPage,
@@ -19,7 +23,7 @@ export const Route = createFileRoute("/yo/ajustes")({
 });
 
 function AjustesPage() {
-  const { sessionLength } = Route.useLoaderData();
+  const { sessionLength, lifeAreas } = Route.useLoaderData();
   return (
     <>
       <MeNav />
@@ -40,6 +44,19 @@ function AjustesPage() {
             It's never a daily goal: stopping early is fine, and you can change it here or on Inicio whenever you like.
           </p>
           <SessionLengthChoice value={sessionLength} variant="full" />
+        </section>
+
+        <section id="mi-mundo" aria-labelledby="world-heading" className="mt-8 scroll-mt-20 rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-9">
+          <h2 id="world-heading" lang="es" className="display text-[1.7rem] leading-tight">
+            Mi mundo
+          </h2>
+          <p className="mt-1 text-[0.92rem] text-ink-faint">Words from your own life</p>
+          <p className="mb-5 mt-3 max-w-xl text-[0.95rem] text-ink-soft">
+            Pick the parts of your life you want to talk about. Vocabulario gathers words from them into a theme of your own, at
+            your level, to look through and save. Choosing <span lang="es">el trabajo</span> also brings in work words from the
+            professional track once you reach B1. Lessons stay the same.
+          </p>
+          <LifeAreasChoice chosen={lifeAreas.chosen} options={lifeAreas.options} />
         </section>
 
         <section aria-labelledby="account-heading" className="mt-8 rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-9">

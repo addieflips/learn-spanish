@@ -76,7 +76,7 @@ function ThemePage() {
           ← Vocabulario
         </Link>
         <p className="eyebrow mt-6 text-terracotta">
-          {theme.unit ? `Unidad ${theme.unit.number}` : "Escena"}
+          {theme.unit ? `Unidad ${theme.unit.number}` : theme.id === "mi-mundo" ? "Tuyo" : "Escena"}
           {theme.level ? ` · ${theme.level}` : ""}
         </p>
         <h1 lang="es" className="display mt-3 text-[2.6rem] leading-[1] sm:text-[3.2rem]">
@@ -96,6 +96,14 @@ function ThemePage() {
               className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta"
             >
               Unidad {theme.unit.number}: <span lang="es">{theme.unit.title}</span>
+            </Link>
+            .
+          </p>
+        ) : theme.id === "mi-mundo" ? (
+          <p className="mt-2 text-[0.92rem] text-ink-soft">
+            From the parts of life you chose, at your level, leaving out what you already understand.{" "}
+            <Link to="/yo/ajustes" hash="mi-mundo" className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
+              Change them
             </Link>
             .
           </p>
