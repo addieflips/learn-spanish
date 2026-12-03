@@ -11,7 +11,7 @@ import { DECKS, type Card, type Deck } from "../decks";
 import { DECK_CATEGORIES, CARD_CATEGORY_OVERRIDES, withParents } from "./categories";
 import { ENRICHED, ENTRY_ID_OVERRIDES, ALIASES, RELATIONS, COLLOCATIONS, COURSE_LINK_OVERRIDES } from "./enriched";
 import { LEVEL_ENRICHMENT } from "./data/level-enrichment";
-import { GROUPS } from "./groups";
+import { GROUPS, SITUATIONS } from "./groups";
 import { NEW_ENTRIES, NEW_ENTRIES_SOURCE, type NewEntry } from "./data/new-entries";
 import { TERM_LINKS, TERM_SKIPS, type SkipReason } from "./data/curriculum-decisions";
 import curriculumTerms from "./data/curriculum-terms.json";
@@ -32,6 +32,7 @@ import type {
   VocabularyCourseLink,
   VocabularyDeckLink,
   VocabularyDialogue,
+  VocabularySituation,
   VocabularyEntry,
   VocabularyExample,
   VocabularyForm,
@@ -380,6 +381,8 @@ export interface VocabularyCatalogue {
   collocations: VocabularyCollocation[];
   courseLinks: VocabularyCourseLink[];
   groups: VocabularyGroup[];
+  /** The curated situations plus one per curriculum unit (filled by linkLessons). */
+  situations: VocabularySituation[];
   /** Lesson dialogues with the senses each line uses (§16 C7); filled by linkLessons. */
   dialogues: VocabularyDialogue[];
   /** Decks as views over senses, with the units that teach them (§16 D); filled by linkLessons. */
@@ -690,7 +693,8 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
     relations: RELATIONS,
     collocations: [...COLLOCATIONS, ...extraCollocations],
     courseLinks,
-    groups: GROUPS,
+    groups: [...GROUPS],
+    situations: [...SITUATIONS],
     dialogues: [],
     deckLinks: [],
     commonErrors: COMMON_ERRORS,

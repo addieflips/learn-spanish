@@ -27,6 +27,8 @@ import {
   type VocabularyCourseLink,
   type VocabularyDeckLink,
   type VocabularyDialogue,
+  type GroupSectionKind,
+  type VocabularyGroup,
   type VocabularyMeaning,
 } from "./types";
 
@@ -131,6 +133,7 @@ export function linkLessons(cat: VocabularyCatalogue, units: Unit[]): Vocabulary
   fillLevels(cat, units);
   fillPriority(cat);
   fillPrerequisites(cat);
+  addUnitGroups(cat, units);
   cat.dialogues = indexDialogues(cat, units, uses);
   cat.deckLinks = linkDecks(cat);
   return cat;
@@ -325,4 +328,80 @@ function linkDecks(cat: VocabularyCatalogue): VocabularyDeckLink[] {
     out.push({ deckSlug: deck.slug, meaningIds, track: deck.level === "Profesional" ? "profesional" : "general", units });
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// One situation and one pedagogical group per unit (Tarjeta 06 §3, step B)
+
+/** A unit group needs at least this many words to be worth showing as a scene. */
+export const UNIT_GROUP_MIN = 6;
+
+const SECTION_ORDER: GroupSectionKind[] = ["personas", "lugares", "objetos", "alimentos", "cuerpo", "salud", "acciones", "descripciones", "expresiones"];
+
+/** What a word does in a scene, from its part of speech and main category. */
+function sectionFor(cat: VocabularyCatalogue, m: VocabularyMeaning): GroupSectionKind | null {
+  const entry = cat.entriesById.get(m.entryId);
+  if (entry && entry.entryType !== "palabra") return "expresiones";
+  const root = (m.categoryIds[0] ?? "").split("/")[0];
+  switch (m.pos) {
+    case "verbo":
+      return "acciones";
+    case "adjetivo":
+    case "adverbio":
+      return "descripciones";
+    case "expresion":
+    case "frase":
+    case "interjeccion":
+      return "expresiones";
+    case "sustantivo":
+      if (root === "personas-y-relaciones") return "personas";
+      if (root === "comida-y-bebidas") return "alimentos";
+      if (root === "lugares-y-ubicaciones" || root === "transporte-y-desplazamientos") return "lugares";
+      if (root === "cuerpo-y-cuidado-personal") return "cuerpo";
+      if (root === "salud-y-bienestar") return "salud";
+      return "objetos";
+    default:
+      return null; // pronouns, numbers, prepositions… are taught as grammar, not as a scene
+  }
+}
+
+/**
+ * The words each unit introduces and practises, as one situation (the unit's
+ * own theme, from the curriculum) and one group split by what the words do.
+ * Recycled words and unit checks are left out: a group shows what the unit
+ * brings. Units with fewer than UNIT_GROUP_MIN words get no group.
+ */
+function addUnitGroups(cat: VocabularyCatalogue, units: Unit[]) {
+  for (const unit of [...units].sort((a, b) => a.number - b.number)) {
+    const code = `U${String(unit.number).padStart(2, "0")}`;
+    const ids: string[] = [];
+    for (const l of cat.courseLinks) {
+      if (l.unit !== code || (l.role !== "introduce" && l.role !== "practica")) continue;
+      const m = cat.meaningsById.get(l.meaningId);
+      if (!m || !PUBLISHABLE_STATUSES.includes(m.status) || ids.includes(m.id)) continue;
+      ids.push(m.id);
+    }
+    const sections = new Map<GroupSectionKind, string[]>();
+    for (const id of ids) {
+      const kind = sectionFor(cat, cat.meaningsById.get(id)!);
+      if (kind) sections.set(kind, [...(sections.get(kind) ?? []), id]);
+    }
+    const total = [...sections.values()].reduce((n, list) => n + list.length, 0);
+    if (total < UNIT_GROUP_MIN) continue;
+    const situationId = `unidad-${unit.slug}`;
+    cat.situations.push({ id: situationId, nameEs: unit.title, nameEn: unit.english });
+    const group: VocabularyGroup = {
+      id: `grupo-${unit.slug}`,
+      titleEs: unit.title,
+      titleEn: unit.english,
+      situationId,
+      level: LEVEL_BY_PATH[unit.level],
+      sections: SECTION_ORDER.filter((k) => sections.get(k)?.length).map((kind) => ({ kind, meaningIds: sections.get(kind)! })),
+    };
+    cat.groups.push(group);
+    for (const id of ids) {
+      const m = cat.meaningsById.get(id)!;
+      if (!m.situationIds.includes(situationId)) m.situationIds.push(situationId);
+    }
+  }
 }
