@@ -283,3 +283,37 @@ describe("reset and sign-in", () => {
     ]);
   });
 });
+
+describe("new words per day (Tarjeta 06 §11)", () => {
+  test("a lesson says how many new words each step brings, and counts the words met today", async () => {
+    const { LESSONS_BY_SLUG } = await import("~/lib/curriculum");
+    const { conceptIdFor, conceptKindFor } = await import("~/server/evidence.server");
+    const { lesson } = LESSONS_BY_SLUG.get("u06-l01")!;
+    const lexical = new Set(
+      lesson.activities
+        .flatMap((a) => (a.kind === "explain" ? a.concepts : a.kind === "wrapup" ? [] : [a.concept]))
+        .map(conceptIdFor)
+        .filter((id) => conceptKindFor(id) === "lexico"),
+    );
+    expect(lexical.size).toBeGreaterThan(0);
+
+    const fresh = await lessons.getLessonSessionData("u06-l01");
+    expect(fresh!.newWords.firstMetByDay).toEqual({});
+    expect(fresh!.newWords.perActivity.reduce((n, x) => n + x, 0)).toBe(lexical.size);
+
+    // The first explanation shows its words (recorded as «visto»).
+    const first = lesson.activities[0];
+    expect(first.kind).toBe("explain");
+    await lessons.continueLessonData({ lessonSlug: "u06-l01", activityId: first.id, localDate: DAY });
+    const seen = new Set(first.kind === "explain" ? first.concepts.map(conceptIdFor).filter((id) => conceptKindFor(id) === "lexico") : []);
+
+    const after = await lessons.getLessonSessionData("u06-l01");
+    expect(after!.newWords.firstMetByDay[DAY]).toBe(seen.size);
+    // They came from this same lesson, so they never split it.
+    expect(after!.newWords.lessonFirstMetByDay[DAY]).toBe(seen.size);
+    const other = await lessons.getLessonSessionData("u06-l02");
+    expect(other!.newWords.lessonFirstMetByDay[DAY] ?? 0).toBeLessThan(seen.size);
+    expect(after!.newWords.perActivity[0]).toBe(0);
+    expect(after!.newWords.perActivity.reduce((n, x) => n + x, 0)).toBe(lexical.size - seen.size);
+  });
+});

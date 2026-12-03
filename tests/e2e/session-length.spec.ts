@@ -127,3 +127,33 @@ test("a standard session isn't interrupted after five minutes", async ({ page })
   await expect(page.getByRole("heading", { name: /How many letters/ })).toBeVisible();
   await expect(page.getByText("Un buen lugar para parar.")).toHaveCount(0);
 });
+
+test("after a day's worth of new words, the next lesson suggests a rest before bringing more (never mid-way through the first)", async ({ page }) => {
+  await page.goto("/");
+  await hydrated(page);
+  await page.getByRole("group", { name: "Time today" }).getByText("5 min", { exact: true }).click();
+  await expect(page.getByText("Saved. Change it whenever you like.")).toBeVisible();
+
+  // A fresh sitting: time is not the reason.
+  await sittingStarted(page, 1);
+  // The first lesson's two word explanations: 8 new words, and no interruption inside it.
+  await page.goto("/leccion/u06-l01");
+  await hydrated(page);
+  await next(page);
+  await next(page);
+  // The third step is a question: both explanations are saved.
+  await expect(page.getByRole("button", { name: "Check" })).toBeVisible();
+  await expect(page.getByText("Un buen lugar para parar.")).toHaveCount(0);
+
+  // The next lesson: its first step is fine, but before more new words, a rest is offered.
+  await sittingStarted(page, 1);
+  await page.goto("/leccion/u06-l02");
+  await hydrated(page);
+  await next(page);
+  await expect(page.getByRole("heading", { name: "Un buen lugar para parar." })).toBeVisible();
+  await expect(page.getByText("Palabras nuevas")).toBeVisible();
+  await expect(page.getByText(/plenty of new words today/)).toBeVisible();
+  await expectNoSideScroll(page);
+  await page.getByRole("button", { name: /Keep going/ }).click();
+  await expect(page.getByText("Un buen lugar para parar.")).toHaveCount(0);
+});

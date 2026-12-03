@@ -12,7 +12,16 @@ import { Warmup } from "~/components/lesson/Review";
 import { levelCheckFor, levelCheckFromRun } from "~/lib/curriculum/level-check";
 import { STEP_NAMES } from "~/lib/curriculum/types";
 import { localDate } from "~/lib/dates";
-import { markStopOffered, peekSitting, sessionLengthInfo, shouldOfferStop, timeUsed, touchSitting, type SessionLength } from "~/lib/session-length";
+import {
+  markStopOffered,
+  newWordsReached,
+  peekSitting,
+  sessionLengthInfo,
+  shouldOfferStop,
+  timeUsed,
+  touchSitting,
+  type SessionLength,
+} from "~/lib/session-length";
 import { preloadAudio } from "~/lib/audio/player";
 import { continueLesson, getLessonSession, getReadingVersion, restartLesson, submitLessonAnswer } from "~/server/functions";
 import type { LessonSession, PublicActivity } from "~/server/lessons.server";
@@ -70,8 +79,9 @@ function Player({ session }: { session: LessonPageData }) {
   const [results, setResults] = useState<Result[]>(session.runResults);
   const [finished, setFinished] = useState(false);
   const [restarting, setRestarting] = useState(false);
-  // Once the learner's time is used, one gentle "good place to stop" between steps (never mid-activity, never twice).
-  const [stopPoint, setStopPoint] = useState(false);
+  // Once the learner's time is used, or the day has brought enough new words,
+  // one gentle "good place to stop" between steps (never mid-activity, never twice).
+  const [stopPoint, setStopPoint] = useState<null | "time" | "words">(null);
   const activity = activities[index];
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -98,12 +108,19 @@ function Player({ session }: { session: LessonPageData }) {
     const nextIndex = Math.min(index + 1, activities.length - 1);
     const sitting = touchSitting();
     // Not right before the wrap-up: finishing the lesson is a better place to stop.
-    if (activities[nextIndex].kind !== "wrapup" && shouldOfferStop(sitting, session.sessionLength)) {
-      markStopOffered();
-      setStopPoint(true);
+    if (activities[nextIndex].kind !== "wrapup" && !sitting.stopOffered) {
+      const reason = shouldOfferStop(sitting, session.sessionLength)
+        ? "time"
+        : newWordsReached(wordsFromOtherLessons(session), session.newWords.perActivity[nextIndex] ?? 0, session.sessionLength)
+          ? "words"
+          : null;
+      if (reason) {
+        markStopOffered();
+        setStopPoint(reason);
+      }
     }
     setIndex(nextIndex);
-  }, [activities, index, session.sessionLength]);
+  }, [activities, index, session]);
 
   const doAgain = async () => {
     setRestarting(true);
@@ -121,7 +138,7 @@ function Player({ session }: { session: LessonPageData }) {
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-10 pt-4 sm:px-8 sm:pt-6">
         <TopBar session={session} index={index} />
-        <StopPoint session={session} index={index} onKeepGoing={() => setStopPoint(false)} />
+        <StopPoint session={session} index={index} reason={stopPoint} onKeepGoing={() => setStopPoint(null)} />
       </div>
     );
   }
@@ -380,20 +397,32 @@ function WrapupView({
  * steps. Their place is already saved, so stopping loses nothing; keeping
  * going is just as easy and isn't asked again in this sitting.
  */
-function StopPoint({ session, index, onKeepGoing }: { session: LessonPageData; index: number; onKeepGoing: () => void }) {
+function StopPoint({
+  session,
+  index,
+  reason,
+  onKeepGoing,
+}: {
+  session: LessonPageData;
+  index: number;
+  reason: "time" | "words";
+  onKeepGoing: () => void;
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   const minutes = sessionLengthInfo(session.sessionLength).minutes;
+  const saved = `Everything so far is saved: next time, this lesson opens at step ${index + 1} of ${session.activities.length}, on any device.`;
   return (
     <section className="slide-in mt-8 flex-1" aria-labelledby="stop-heading">
-      <p className="eyebrow text-olive">Tu tiempo</p>
+      <p className="eyebrow text-olive">{reason === "words" ? "Palabras nuevas" : "Tu tiempo"}</p>
       <h2 id="stop-heading" ref={headingRef} tabIndex={-1} lang="es" className="display mt-3 text-[2rem] leading-[1.05] outline-none sm:text-[2.4rem]">
         Un buen lugar para parar.
       </h2>
       <p className="mt-2 text-[1.02rem] text-ink-soft">A good place to stop.</p>
       <p className="mt-5 max-w-lg text-[1.02rem] leading-relaxed text-ink">
-        That's about your {minutes} minutes. Everything so far is saved: next time, this lesson opens at step {index + 1} of{" "}
-        {session.activities.length}, on any device.
+        {reason === "words"
+          ? `You've met plenty of new words today. They stick better with a rest: review will bring them back in new places. ${saved}`
+          : `That's about your ${minutes} minutes. ${saved}`}
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link
@@ -421,13 +450,32 @@ function StopPoint({ session, index, onKeepGoing }: { session: LessonPageData; i
   );
 }
 
+/** New words met today in other lessons (a lesson's own words never split it). */
+function wordsFromOtherLessons(session: LessonPageData): number {
+  const today = localDate();
+  return (session.newWords.firstMetByDay[today] ?? 0) - (session.newWords.lessonFirstMetByDay[today] ?? 0);
+}
+
+/** All new words met today, this lesson included. */
+function wordsToday(session: LessonPageData): number {
+  const unseen = session.newWords.perActivity.slice(session.position).reduce((n, x) => n + x, 0);
+  return (session.newWords.firstMetByDay[localDate()] ?? 0) + unseen;
+}
+
 function Finished({ session, results, onAgain, restarting }: { session: LessonPageData; results: Result[]; onAgain: () => void; restarting: boolean }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   const answered = useMemo(() => results.length, [results]);
   // When the learner's time is used, stopping becomes the main suggestion and the next lesson waits.
   const [timeIsUp, setTimeIsUp] = useState(false);
-  useEffect(() => setTimeIsUp(timeUsed(peekSitting(), session.sessionLength)), [session.sessionLength]);
+  // Or when today already brought the day's new words (Tarjeta 06 §11).
+  const [enoughWords, setEnoughWords] = useState(0);
+  useEffect(() => {
+    setTimeIsUp(timeUsed(peekSitting(), session.sessionLength));
+    const n = wordsToday(session);
+    setEnoughWords(n >= sessionLengthInfo(session.sessionLength).newWords ? n : 0);
+  }, [session]);
+  const restNow = timeIsUp || enoughWords > 0;
   const minutes = sessionLengthInfo(session.sessionLength).minutes;
   const check = levelCheckFor(session.lesson.id);
   const checkParts = useMemo(() => (check ? levelCheckFromRun(check, results) : null), [check, results]);
@@ -448,9 +496,14 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
       ) : null}
       {timeIsUp ? (
         <p className="mt-3 max-w-lg text-ink-soft">That's about your {minutes} minutes, so this is a good place to stop. The next lesson will be waiting.</p>
+      ) : enoughWords ? (
+        <p className="mt-3 max-w-lg text-ink-soft">
+          That's {enoughWords} new words today. They stick better with a rest, so this is a good place to stop: review brings them back in
+          new places. The next lesson will be waiting.
+        </p>
       ) : null}
       <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {timeIsUp ? (
+        {restNow ? (
           <Link
             to="/"
             className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
@@ -463,7 +516,7 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
             to="/leccion/$lessonSlug"
             params={{ lessonSlug: session.next.slug }}
             className={
-              timeIsUp
+              restNow
                 ? "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule px-6 py-3 text-ink transition-colors hover:border-ink-faint"
                 : "letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
             }
@@ -487,7 +540,7 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
           {restarting ? "Starting…" : "Do this lesson again"}
         </button>
       </div>
-      {session.next && !timeIsUp ? (
+      {session.next && !restNow ? (
         <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. Short and often beats long and rare.</p>
       ) : null}
       <p className="mt-3 text-[0.88rem] text-ink-faint">

@@ -29,7 +29,8 @@ import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/gr
 import { isGraded, type Lesson, type TypeActivity, type Unit } from "~/lib/curriculum/types";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 import { selectReview, type ReviewCandidate, type Schedule } from "~/lib/vocabulary/review";
-import type { Direction } from "~/lib/vocabulary/types";
+import { PUBLISHABLE_STATUSES, type Direction } from "~/lib/vocabulary/types";
+import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
 import { db as getDatabase } from "./db.server";
 import { conceptIdFor, recordEvidenceIn } from "./evidence.server";
 import type { LessonProgressRow } from "./lesson-progress.server";
@@ -150,11 +151,16 @@ interface LearnerView {
   states: StateRow[];
   lastActivityId: Map<string, string>;
   progress: Map<string, LessonProgressRow>;
+  /** Wrong answers per concept in the last RECENT_ERROR_DAYS days. */
+  recentErrors: Map<string, number>;
 }
+
+/** The window for "repeated errors" (Tarjeta 06 §5D). */
+export const RECENT_ERROR_DAYS = 30;
 
 async function learnerView(learnerId: string, exceptLesson?: string): Promise<LearnerView> {
   const db = getDatabase();
-  const [progressRows, states, last] = await Promise.all([
+  const [progressRows, states, last, errors] = await Promise.all([
     db.sql<LessonProgressRow>`SELECT * FROM lesson_progress WHERE learner_id = ${learnerId}`,
     db.sql<StateRow>`
       SELECT concept_id, direction, review_strength, due_at,
@@ -166,6 +172,12 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
         FROM evidence_events
        WHERE learner_id = ${learnerId} AND result <> 'visto' AND activity_id IS NOT NULL
        ORDER BY concept_id, direction, created_at DESC, id DESC`,
+    db.sql<{ concept_id: string; n: number }>`
+      SELECT concept_id, count(*)::int AS n
+        FROM evidence_events
+       WHERE learner_id = ${learnerId} AND result = 'incorrecto'
+         AND created_at > now() - make_interval(days => ${RECENT_ERROR_DAYS})
+       GROUP BY concept_id`,
   ]);
   const progress = new Map(progressRows.map((r) => [r.lesson_id, r]));
   const reached = new Map<string, BankEntry[]>();
@@ -178,6 +190,7 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
     states,
     lastActivityId: new Map(last.map((r) => [`${r.concept_id}|${r.direction}`, r.activity_id])),
     progress,
+    recentErrors: new Map(errors.map((r) => [r.concept_id, r.n])),
   };
 }
 
@@ -216,10 +229,39 @@ function candidates(view: LearnerView, focus: Set<string>): ReviewCandidate[] {
       receptiveMastered: !!r?.mastered,
       productiveMastered: !!p?.mastered,
       importance: focus.has(conceptId) ? 1 : 0,
+      recentErrors: view.recentErrors.get(conceptId) ?? 0,
+      confusedWith: confusionPartners().get(conceptId) ?? [],
       lastActivityType: (p?.last_activity_type ?? r?.last_activity_type) || undefined,
       ...(seen.length ? { lastSeenAt: new Date(Math.max(...seen.map((d) => d.getTime()))) } : {}),
     });
   }
+  return out;
+}
+
+let partnersCache: Map<string, string[]> | null = null;
+
+/**
+ * Senses learners mix up (Tarjeta 06 §8: "reforzar palabras que suelen
+ * confundirse"): confusion and false-friend relations, and the senses of each
+ * reviewed English-transfer error. Drafts never count (decision of 3 Dec 2026).
+ */
+export function confusionPartners(): Map<string, string[]> {
+  if (partnersCache) return partnersCache;
+  const cat = vocabularyCatalogue();
+  const out = new Map<string, string[]>();
+  const pair = (a: string, b: string) => {
+    if (a === b) return;
+    for (const [x, y] of [[a, b], [b, a]]) {
+      const list = out.get(x) ?? [];
+      if (!list.includes(y)) out.set(x, [...list, y]);
+    }
+  };
+  for (const r of cat.relations) if (r.type === "confusion" || r.type === "falso-amigo") pair(r.from, r.to);
+  for (const e of cat.commonErrors) {
+    if (!PUBLISHABLE_STATUSES.includes(e.status)) continue;
+    for (const a of e.meaningIds) for (const b of e.meaningIds) pair(a, b);
+  }
+  partnersCache = out;
   return out;
 }
 

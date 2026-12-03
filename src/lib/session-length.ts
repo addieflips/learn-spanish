@@ -20,12 +20,18 @@ export interface SessionLengthInfo {
   reviewItems: number;
   /** Most items in a lesson warm-up. */
   warmupItems: number;
+  /**
+   * New words a day before the lesson suggests letting them settle (Tarjeta 06
+   * §11; Addie, 3 Dec 2026: about 5–8 for short sessions, 10–15 for long ones).
+   * A suggestion, never a lock.
+   */
+  newWords: number;
 }
 
 export const SESSION_LENGTHS: readonly SessionLengthInfo[] = [
-  { id: "corta", minutes: 5, label: "Short", holds: "Part of a lesson or a short review", reviewItems: 5, warmupItems: 2 },
-  { id: "estandar", minutes: 15, label: "Standard", holds: "A lesson or two, with a warm-up", reviewItems: 8, warmupItems: 3 },
-  { id: "larga", minutes: 30, label: "Long", holds: "Several lessons and a longer review", reviewItems: 12, warmupItems: 4 },
+  { id: "corta", minutes: 5, label: "Short", holds: "Part of a lesson or a short review", reviewItems: 5, warmupItems: 2, newWords: 6 },
+  { id: "estandar", minutes: 15, label: "Standard", holds: "A lesson or two, with a warm-up", reviewItems: 8, warmupItems: 3, newWords: 10 },
+  { id: "larga", minutes: 30, label: "Long", holds: "Several lessons and a longer review", reviewItems: 12, warmupItems: 4, newWords: 15 },
 ];
 
 export const DEFAULT_SESSION_LENGTH: SessionLength = "estandar";
@@ -114,4 +120,12 @@ export function timeUsed(sitting: Sitting | null, length: SessionLength, now: nu
 /** Whether to offer a good place to stop before the next step. */
 export function shouldOfferStop(sitting: Sitting, length: SessionLength, now: number = Date.now()): boolean {
   return !sitting.stopOffered && timeUsed(sitting, length, now);
+}
+
+/**
+ * Whether the next step would add new words past the day's suggested amount.
+ * `seenToday` counts words first met today (saved ones plus this visit's).
+ */
+export function newWordsReached(seenToday: number, nextNew: number, length: SessionLength): boolean {
+  return nextNew > 0 && seenToday >= sessionLengthInfo(length).newWords;
 }

@@ -1181,7 +1181,7 @@ Un **éxito** antes de la fecha de vuelta es **práctica**: se registra como evi
 | 6. Actividad variada | Receptivo: LG, AU, TM, DI; productivo: OP, EC, TS, DI. Se elige la primera de la lista que **no** sea la usada la última vez; se prefiere el uso en contexto |
 | 7. Pares que se confunden | Si un concepto tiene relaciones `confusion` (*derecha / izquierda*), su pareja entra justo después, aunque no esté vencida, con el motivo `confusion` |
 
-Cada elemento sale con su concepto, su dirección, el código de actividad y el motivo (`vencido` o `confusion`; `refuerzo` está definido para el ítem 17).
+Cada elemento sale con su concepto, su dirección, el código de actividad y el motivo (`vencido`, `confusion` o `refuerzo`, sección 17.9).
 
 ### 12.6 Lo que todavía no está conectado
 
@@ -1871,6 +1871,27 @@ Cada sentido tiene **`track`**: `general` o `profesional`. Los 1.359 sentidos de
 ### 17.8 Una situación y un grupo por unidad (§3, paso B)
 
 Además de los 10 grupos curados a mano (sección 6.4), `addUnitGroups` (`lesson-links.ts`) crea **una situación y un grupo por unidad del currículo**: el tema es el de la unidad (su título, del currículo, no inventado) y las palabras son las que la unidad **introduce o practica** (no las que recicla ni las de la comprobación). Se reparten por lo que hacen en la escena: personas, lugares (también transporte), objetos, alimentos, cuerpo, salud, acciones (verbos), descripciones (adjetivos y adverbios) y expresiones (todo lo que no es una palabra suelta). Pronombres, números y preposiciones no entran: se enseñan como gramática. Una unidad con menos de 6 palabras (`UNIT_GROUP_MIN`) no tiene grupo. Hoy: 39 grupos de unidad (49 en total) y 1.212 sentidos con situación (eran 96).
+
+### 17.9 Refuerzo, palabras que se confunden y palabras nuevas por día (§5D, §8, §11; paso C)
+
+**Errores repetidos.** `practice.server.ts` cuenta las respuestas incorrectas de cada concepto en los últimos 30 días (`RECENT_ERROR_DAYS`) y las pasa a `selectReview` como `recentErrors`. Desde 2 (`REPEATED_ERRORS`):
+
+- si el concepto está vencido, sube en la lista y sale con el motivo `refuerzo` («Needs a little more practice»);
+- si todavía no está vencido, puede volver antes, en **lugares reservados**: como mucho una cuarta parte de la sesión (1 de 5, 2 de 8, 3 de 12), y solo si pasaron 12 horas desde la última vez (`REINFORCE_GAP_MINUTES`). Así un error trae la palabra de vuelta pronto sin convertir el repaso en un ejercicio repetitivo.
+
+Un solo error es información, no motivo para volver antes. Responder un refuerzo antes de su fecha es práctica (sección 12.3): no cambia la programación ni quita progreso.
+
+**Palabras que se confunden.** `confusionPartners()` reúne las relaciones `confusion` y `falso-amigo` y los sentidos de cada error frecuente **publicado** (los borradores no cuentan, sección 17.6). Cuando una de esas palabras vuelve al repaso, su pareja vuelve justo después (sección 12.5, paso 7).
+
+**Palabras nuevas por día (Addie, 3/12/2026).** Cada duración de sesión tiene un número orientativo de palabras nuevas al día: corta **6**, estándar **10**, larga **15** (`SessionLengthInfo.newWords`). La lección recibe del servidor cuántas palabras conoció el estudiante por primera vez en los últimos días (`newWords.firstMetByDay`), cuántas de ellas son de esta misma lección y cuántas palabras nuevas trae cada paso. Con eso:
+
+- **una lección nunca se corta**: el aviso solo aparece si las palabras de **otras** lecciones de hoy ya llegan a la cifra y el paso siguiente trae palabras nuevas;
+- el aviso es el mismo «Un buen lugar para parar» de la duración de sesión, con el motivo *Palabras nuevas*, una sola vez por sesión, y seguir es igual de fácil;
+- al terminar una lección que deja el día en la cifra o por encima, la pantalla final sugiere parar y deja la lección siguiente como segunda opción.
+
+Nunca es un bloqueo (M2) ni una obligación diaria.
+
+**Pendiente:** la actividad de clasificar (CL) llega con la página *Vocabulario* (paso D), donde los grupos por unidad le dan sentido; ninguna lección la pide todavía.
 
 ---
 
