@@ -12,6 +12,7 @@ const REASON: Record<PracticeItem["reason"], string> = {
   refuerzo: "Needs a little more practice",
   confusion: "Often mixed up with the one before",
   extra: "Extra practice",
+  guardada: "A word you saved",
 };
 
 export function ReviewItemView({
@@ -38,10 +39,17 @@ export function ReviewItemView({
       doneLabel={doneLabel}
     >
       <p className="mt-2 text-[0.88rem] text-ink-soft">
-        {REASON[item.reason]} · from Unidad {item.from.unitNumber},{" "}
-        <span lang="es" className="display-italic">
-          {item.from.lessonTitle}
-        </span>
+        {REASON[item.reason]}
+        {item.from ? (
+          <>
+            {" "}· from Unidad {item.from.unitNumber},{" "}
+            <span lang="es" className="display-italic">
+              {item.from.lessonTitle}
+            </span>
+          </>
+        ) : item.reason === "guardada" ? null : (
+          " · one of your saved words"
+        )}
       </p>
     </GradedView>
   );

@@ -8,6 +8,7 @@ import { ErrorScreen } from "~/components/ErrorScreen";
 import { ExploreNav } from "~/components/SectionNav";
 import { localDate } from "~/lib/dates";
 import { friendlyError } from "~/components/lesson/Graded";
+import { SaveWordButton } from "~/components/vocabulary/SaveWord";
 import { getTheme, submitSort } from "~/server/functions";
 import type { SortResult, SortRound, ThemeWord } from "~/server/themes.server";
 
@@ -44,8 +45,11 @@ function WordRow({ word }: { word: ThemeWord }) {
           </span>
           <span className="ml-2 text-[0.92rem] text-ink-faint">{word.en}</span>
         </p>
-        <span lang="es" className={`rounded-full border px-2.5 py-0.5 text-[0.74rem] ${LABEL_STYLE[word.label]}`}>
-          {word.label}
+        <span className="flex items-center gap-2">
+          <span lang="es" className={`rounded-full border px-2.5 py-0.5 text-[0.74rem] ${LABEL_STYLE[word.label]}`}>
+            {word.label}
+          </span>
+          {word.savable ? <SaveWordButton meaningId={word.id} word={word.es} initiallySaved={word.saved} source="tema" /> : null}
         </span>
       </div>
       {word.example ? (
@@ -72,7 +76,7 @@ function ThemePage() {
           ← Vocabulario
         </Link>
         <p className="eyebrow mt-6 text-terracotta">
-          {theme.unit ? `Unidad ${theme.unit.number}` : "Escena"}
+          {theme.unit ? `Unidad ${theme.unit.number}` : theme.id === "mi-mundo" ? "Tuyo" : "Escena"}
           {theme.level ? ` · ${theme.level}` : ""}
         </p>
         <h1 lang="es" className="display mt-3 text-[2.6rem] leading-[1] sm:text-[3.2rem]">
@@ -92,6 +96,14 @@ function ThemePage() {
               className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta"
             >
               Unidad {theme.unit.number}: <span lang="es">{theme.unit.title}</span>
+            </Link>
+            .
+          </p>
+        ) : theme.id === "mi-mundo" ? (
+          <p className="mt-2 text-[0.92rem] text-ink-soft">
+            From the parts of life you chose, at your level, leaving out what you already understand.{" "}
+            <Link to="/yo/ajustes" hash="mi-mundo" className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
+              Change them
             </Link>
             .
           </p>

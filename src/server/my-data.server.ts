@@ -88,6 +88,7 @@ const EXPORT_TABLES: { table: string; label: string; order: string }[] = [
   { table: "journal_entries", label: "journal", order: "created_at, id" },
   { table: "journal_versions", label: "journalVersions", order: "created_at, id" },
   { table: "learner_preferences", label: "preferences", order: "learner_id" },
+  { table: "saved_words", label: "savedWords", order: "saved_at, meaning_id" },
   { table: "consents", label: "permissions", order: "kind" },
   { table: "tutor_sessions", label: "tutorSessions", order: "started_at" },
   { table: "tutor_messages", label: "tutorMessages", order: "created_at, id" },

@@ -34,7 +34,7 @@ import {
 
 export const CEFR_ORDER: Cefr[] = ["Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"];
 
-const LEVEL_BY_PATH: Record<string, Cefr> = {
+export const LEVEL_BY_PATH: Record<string, Cefr> = {
   "pre-a1": "Pre-A1",
   a1: "A1",
   a2: "A2",

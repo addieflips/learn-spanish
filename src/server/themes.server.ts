@@ -16,6 +16,12 @@ import type { VisibleLabel } from "~/lib/vocabulary/mastery";
 import { db as getDatabase } from "./db.server";
 import { getConceptProgress, recordEvidenceIn } from "./evidence.server";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
+import { savedConcepts } from "./saved-words.server";
+import { canPractise } from "~/lib/vocabulary/word-practice";
+import { LEVEL_BY_PATH, CEFR_ORDER } from "~/lib/vocabulary/lesson-links";
+import { MY_WORLD_PER_AREA, myWorld } from "~/lib/vocabulary/my-world";
+import type { Cefr } from "~/lib/vocabulary/types";
+import { loadLifeAreas } from "./preferences.server";
 
 export const SECTION_NAMES: Record<GroupSectionKind, { es: string; en: string }> = {
   personas: { es: "Personas", en: "People" },
@@ -52,6 +58,8 @@ export interface ThemesData {
   upcoming: ThemeSummary[];
   /** Hand-made scenes (the kitchen, the café…). */
   scenes: ThemeSummary[];
+  /** «Mi mundo», when the learner chose parts of their life; null before. */
+  myWorld: ThemeSummary | null;
 }
 
 export interface ThemeWord {
@@ -60,6 +68,10 @@ export interface ThemeWord {
   en: string;
   example: { es: string; en: string } | null;
   label: VisibleLabel;
+  /** In the learner's saved words. */
+  saved: boolean;
+  /** Can be saved (has a written recall for review). */
+  savable: boolean;
 }
 
 export interface ThemeData {
@@ -68,7 +80,8 @@ export interface ThemeData {
   titleEn: string;
   level: string | null;
   unit: { number: number; slug: string; title: string } | null;
-  sections: { kind: GroupSectionKind; nameEs: string; nameEn: string; words: ThemeWord[] }[];
+  /** A scene's sections; for «mi mundo», the learner's life areas. */
+  sections: { kind: string; nameEs: string; nameEn: string; words: ThemeWord[] }[];
   counts: Record<VisibleLabel, number>;
 }
 
@@ -120,14 +133,80 @@ export async function getThemesData(): Promise<ThemesData> {
   const lastReached = Math.max(0, ...yours.map((t) => t.unit!.number));
   const upcoming = unitThemes.filter((t) => !t.reached && t.unit!.number > lastReached).slice(0, UPCOMING_THEMES);
   const scenes = cat.groups.filter((g) => !unitOfGroup(g)).map((g) => summary(g, reached, label));
-  return { yours, upcoming, scenes };
+  const world = await getMyWorldData();
+  const myWorld = world
+    ? {
+        id: world.id,
+        titleEs: world.titleEs,
+        titleEn: world.titleEn,
+        level: null,
+        unit: null,
+        words: world.sections.reduce((n, sec) => n + sec.words.length, 0),
+        met: world.sections.flatMap((sec) => sec.words).filter((w) => w.label !== "Nuevo").length,
+        known: 0, // «mi mundo» leaves out what is already known
+        reached: true,
+        preview: world.sections.flatMap((sec) => sec.words.slice(0, 1).map((w) => w.es)).slice(0, 4),
+      }
+    : null;
+  return { yours, upcoming, scenes, myWorld };
+}
+
+// ---------------------------------------------------------------------------
+// «Mi mundo» (Tarjeta 06, extra approved 3 Dec 2026)
+
+export const MY_WORLD_ID = "mi-mundo";
+
+/** The level of the furthest unit the learner has reached (Pre-A1 for a new learner). */
+function reachLevel(reached: Set<string>): Cefr {
+  let best: Cefr = "Pre-A1";
+  for (const u of UNITS) {
+    if (!reached.has(`U${String(u.number).padStart(2, "0")}`)) continue;
+    const level = LEVEL_BY_PATH[u.level];
+    if (level && CEFR_ORDER.indexOf(level) > CEFR_ORDER.indexOf(best)) best = level;
+  }
+  return best;
+}
+
+/**
+ * The learner's own theme: words from the parts of life they chose, at or
+ * just above their level, leaving out what they already understand or use.
+ * Null until they choose.
+ */
+export async function getMyWorldData(): Promise<ThemeData | null> {
+  const learnerId = readLearnerId();
+  const areas = await loadLifeAreas(learnerId);
+  if (!areas.length) return null;
+  const cat = vocabularyCatalogue();
+  const reached = await reachedUnits(learnerId);
+  const world = myWorld(cat, areas, reachLevel(reached));
+  const ids = world.flatMap((a) => a.ids);
+  const [label, saved] = await Promise.all([labels(learnerId, ids), learnerId ? savedConcepts(learnerId) : new Map<string, Date>()]);
+  const firstExample = new Map<string, { es: string; en: string }>();
+  for (const ex of cat.examples) if (!firstExample.has(ex.meaningId)) firstExample.set(ex.meaningId, { es: ex.es, en: ex.en });
+  const counts: Record<VisibleLabel, number> = { Nuevo: 0, Practicando: 0, "Lo entiendo": 0, "Lo uso": 0 };
+  const sections = world.map(({ area, ids: areaIds }) => ({
+    kind: area.id,
+    nameEs: area.es,
+    nameEn: area.en,
+    words: areaIds
+      .map((id) => ({ id, l: label.get(id) ?? ("Nuevo" as VisibleLabel) }))
+      .filter((w) => w.l !== "Lo entiendo" && w.l !== "Lo uso")
+      .slice(0, MY_WORLD_PER_AREA)
+      .map(({ id, l }) => {
+        const m = cat.meaningsById.get(id)!;
+        counts[l]++;
+        return { id, es: m.es, en: m.en, example: firstExample.get(id) ?? null, label: l, saved: saved.has(id), savable: true };
+      }),
+  })).filter((sec) => sec.words.length);
+  return { id: MY_WORLD_ID, titleEs: "Mi mundo", titleEn: "Words from your own life", level: null, unit: null, sections, counts };
 }
 
 export async function getThemeData(groupId: string): Promise<ThemeData | null> {
   const cat = vocabularyCatalogue();
   const g = cat.groups.find((x) => x.id === groupId);
   if (!g) return null;
-  const label = await labels(readLearnerId(), wordsOf(g));
+  const learnerId = readLearnerId();
+  const [label, saved] = await Promise.all([labels(learnerId, wordsOf(g)), learnerId ? savedConcepts(learnerId) : new Map<string, Date>()]);
   const firstExample = new Map<string, { es: string; en: string }>();
   for (const ex of cat.examples) if (!firstExample.has(ex.meaningId)) firstExample.set(ex.meaningId, { es: ex.es, en: ex.en });
   const counts: Record<VisibleLabel, number> = { Nuevo: 0, Practicando: 0, "Lo entiendo": 0, "Lo uso": 0 };
@@ -139,7 +218,8 @@ export async function getThemeData(groupId: string): Promise<ThemeData | null> {
       const m = cat.meaningsById.get(id)!;
       const l = label.get(cat.aliases.get(id) ?? id) ?? "Nuevo";
       counts[l]++;
-      return { id, es: m.es, en: m.en, example: firstExample.get(id) ?? null, label: l };
+      const concept = cat.aliases.get(id) ?? id;
+      return { id, es: m.es, en: m.en, example: firstExample.get(id) ?? null, label: l, saved: saved.has(concept), savable: canPractise(cat, id) };
     }),
   }));
   const unit = unitOfGroup(g);

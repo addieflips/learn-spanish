@@ -32,6 +32,8 @@ export const LIMITS = {
   tutorTurnsPerLearner: { max: 40, windowSeconds: 86400 },
   /** AI feedback on Journal entries by one learner per day. */
   journalFeedbackPerLearner: { max: 10, windowSeconds: 86400 },
+  /** Saving and removing saved words by one learner. */
+  savedWordWritesPerLearner: { max: 60, windowSeconds: 60 },
   /** Consent changes by one learner. */
   consentWritesPerLearner: { max: 30, windowSeconds: 60 },
   /** Full data downloads by one learner (each reads every table). */
