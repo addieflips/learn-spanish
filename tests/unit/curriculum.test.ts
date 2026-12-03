@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -84,6 +84,7 @@ describe("lesson content", () => {
     expect(UNITS[59].lessons.map((l) => l.id)).toEqual(lessonIds("U60", 5));
     expect(UNITS[60].lessons.map((l) => l.id)).toEqual(lessonIds("U61", 6));
     expect(UNITS[61].lessons.map((l) => l.id)).toEqual(lessonIds("U62", 8));
+    expect(UNITS[62].lessons.map((l) => l.id)).toEqual(lessonIds("U63", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3285,5 +3286,67 @@ describe("grading in Unit 62", () => {
     expect(g("U62.L08.a15", summary).correct).toBe(true);
     expect(g("U62.L08.a15", summary.replace("en tres planteles no han acabado de arreglar los sanitarios", "tres escuelas siguen sin terminar las obras de los baños")).correct).toBe(false);
     expect(g("U62.L08.a15", summary.replace("Según la directora Laura Méndez, en", "En").replace("La alcaldía dice que", "Parece que")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 63", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("vosotros is understood and answered with ustedes", () => {
+    expect(g("U63.L01.a02", "¿Ustedes vienen?").correct).toBe(true);
+    expect(g("U63.L01.a04", "Los espero").correct).toBe(true);
+    expect(g("U63.L01.a05", "¡Vengan!").correct).toBe(true);
+    const rafa = "¡Hola, primos! ¿Cómo están? ¿Ya compraron los boletos? Los espero en el aeropuerto el viernes. Traigan ropa abrigadora, que aquí hace frío. ¡Tengo muchas ganas de verlos!";
+    expect(g("U63.L01.a06", rafa).correct).toBe(true);
+    expect(g("U63.L01.a06", rafa.replace("Los espero", "Os espero")).correct).toBe(false);
+    expect(g("U63.L01.a09", "¡Qué padre, Rafa! Llegamos el viernes a las nueve. ¿Ustedes pueden ir por nosotros? Les llevamos dulces de Puebla.").correct).toBe(true);
+    // CB2-11: a vosotros form in the learner's own reply is never marked wrong.
+    expect(g("U63.L01.a09", "¡Qué padre, Rafa! Llegamos el viernes. ¿Vosotros podéis ir por nosotros? Les llevamos dulces.").correct).toBe(true);
+    expect(g("U63.L01.a09", "¡Hola, Rafa! Llegamos el dieciséis a las nueve. ¿Ustedes van a estar en casa?").correct).toBe(true);
+  });
+
+  test("vos is understood and answered with tú", () => {
+    expect(g("U63.L02.a02", "Tú tienes razón").correct).toBe(true);
+    expect(g("U63.L02.a03", "¿De dónde eres?").correct).toBe(true);
+    const vale = "¿Tú sabes a qué hora es la reunión del jueves? Yo tengo que salir temprano. Avísame cuando llegues a la oficina, así vemos el informe juntas. Va, ¡gracias!";
+    expect(g("U63.L02.a06", vale).correct).toBe(true);
+    expect(g("U63.L02.a06", vale.replace("¿Tú sabes", "¿Vos sabés")).correct).toBe(false);
+    expect(g("U63.L02.a09", "¡Claro, Vale! Es a las doce. Te escribo cuando llegue y lo revisamos juntas.").correct).toBe(true);
+    expect(g("U63.L02.a09", "¡Claro, Vale! Es a las doce. ¿Vos querés que lo revisemos?").correct).toBe(true);
+  });
+
+  test("accents and words from other countries, answered in Mexican Spanish", () => {
+    expect(g("U63.L03.a09", "Porque en el norte de España la z se pronuncia como th. Es su acento, no un error.").correct).toBe(true);
+    expect(g("U63.L03.a09", "Porque habla raro.").correct).toBe(false);
+    expect(g("U63.L04.a02", "el celular").correct).toBe(true);
+    expect(g("U63.L04.a06", "la alberca").correct).toBe(true);
+    expect(g("U63.L04.a07", "el camión").correct).toBe(true);
+    expect(g("U63.L04.a08", "Tomé el camión, pero dejé el celular en la casa. ¡Qué chido que tengan alberca!").correct).toBe(true);
+    expect(g("U63.L04.a08", "Tomé el camión, pero dejé el celular en la casa. ¡Qué chido que tengáis alberca!").correct).toBe(false);
+    expect(g("U63.L04.a09", "Tomé el camión y luego manejé el coche de mi hermana hasta la alberca. ¡Qué padre!").correct).toBe(true);
+    expect(g("U63.L04.a12", "Mira, Rafa: aquí no se dice zumo sino jugo, al autobús le decimos camión y el billete es el boleto.").correct).toBe(true);
+    expect(g("U63.L04.a12", "Mira, Rafa: aquí se dice jugo.").correct).toBe(false);
+  });
+
+  test("B2.3 course check", () => {
+    expect(g("U63.L05.a02", "El 15 de marzo, y la primera semana es gratis.").correct).toBe(true);
+    expect(g("U63.L05.a05", "Que exijan que terminen los elevadores antes de abrir la línea.").correct).toBe(true);
+    expect(g("U63.L05.a05", "Que el tren es muy bonito.").correct).toBe(false);
+    expect(g("U63.L05.a06", "abrirían la estación al día siguiente").correct).toBe(true);
+    expect(g("U63.L05.a06", "abrirían la estación mañana")).toMatchObject({ correct: false, errorTag: "indirecto-referencia" });
+    expect(g("U63.L05.a07", "nos recargábamos en las puertas")).toMatchObject({ correct: false, errorTag: "peticion-indicativo" });
+    expect(g("U63.L05.a09", "abre")).toMatchObject({ correct: false, errorTag: "se-espera-indicativo" });
+    expect(g("U63.L05.a12", "en")).toMatchObject({ correct: false, errorTag: "preposicion-ingles" });
+    expect(g("U63.L05.a13", "crecer")).toMatchObject({ correct: false, errorTag: "seguir-infinitivo" });
+    expect(g("U63.L05.a14", "cuando abrían la línea 4")).toMatchObject({ correct: false, errorTag: "pregunta-indirecta-tilde" });
+    const email =
+      "Asunto: Horario nocturno de la Línea 4. Estimado ingeniero Vela: Le escribo como usuario frecuente del Tren Ligero y vecino de la central de autobuses. Me da mucho gusto que la Línea 4 abra el 15 de marzo, lo cual va a ayudar a miles de personas que hoy pasan más de una hora en el tráfico de la avenida Juárez. Sin embargo, la nota de prensa no menciona el horario de servicio, y muchos de mis vecinos trabajan en turnos de noche en fábricas y hospitales. Si el último tren sale a las diez, como en otras líneas, ellos van a seguir dependiendo de taxis caros o de camiones que pasan muy poco. Por eso, le agradecería que la empresa considerara un horario extendido hasta la medianoche, por lo menos de lunes a viernes. También sería posible hacer una prueba durante los primeros dos meses para medir la demanda real. Le pido que nos informe de su decisión en un plazo de quince días hábiles, para que los vecinos podamos organizarnos con tiempo. Agradezco de antemano su atención y quedo atento a su respuesta. Atentamente, Daniel Ortiz.";
+    expect(g("U63.L05.a15", email).correct).toBe(true);
+    expect(g("U63.L05.a15", email.replace("Estimado ingeniero Vela:", "Estimado ingeniero Vela,")).correct).toBe(false);
+    expect(g("U63.L05.a15", email.replace("le agradecería que la empresa considerara", "¿puedes considerar")).correct).toBe(false);
+    expect(g("U63.L05.a15", email.replace("en un plazo de quince días hábiles", "pronto")).correct).toBe(false);
+    expect(g("U63.L05.a15", email.replace("Por eso,", "¡¡Es una vergüenza!! Por eso,")).correct).toBe(false);
+    expect(g("U63.L05.a15", "Estimado ingeniero Vela: Le escribo para pedir un horario más largo. Le agradecería una respuesta en un plazo de diez días. Atentamente, Daniel.").correct).toBe(false);
   });
 });

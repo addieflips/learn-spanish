@@ -519,6 +519,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*, lo cual…*", "*sigue subiendo, va mejorando*", "*depende de, se trata de*"],
     placeholder: "Esta semana leí que…",
   },
+  {
+    id: "J.U63",
+    unit: "U63",
+    title: "Palabras de otros lugares",
+    prompt: "A time you heard Spanish from another country (a series, a song, a friend): what sounded different, which words surprised you, and how you say them in Mexico.",
+    tryToUse: ["*allá dicen… y aquí decimos…*", "*me sorprendió que…*", "*suena como…*"],
+    placeholder: "En una serie de…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

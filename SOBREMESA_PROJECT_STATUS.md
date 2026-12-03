@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 63, El español en el mundo, and the B2.3 course check (December 3, 2026)
+
+`src/lib/curriculum/units/unit-63.ts`, 5 lessons (U63.L01–L05), from Unidad 63 of the B2 curriculum. Recognition only (G104 and F35, new concepts): the learner always answers in Mexican Spanish, and, as CB2-11 says, a *vosotros* or *vos* form in the learner's own answer is never marked wrong. Only the "rewrite it in Mexican Spanish" tasks ask for the Mexican forms, because converting is the task.
+
+- **L01 Vosotros (GR):** Rafa's chat from Madrid: *venís → vienen, os → los, ¡venid! → ¡vengan!*; rewriting it in Mexican Spanish and replying with *ustedes*.
+- **L02 Vos (GR):** Vale's chat from Rosario: *tenés, sos, mirá, avisame*; rewriting it with *tú* and replying.
+- **L03 Cómo suena (SL):** the distinción of central and northern Spain, the aspirated *s* (Caribbean, coasts, Veracruz), *ll/y* like *sh*, Yucatán's Mayan features; explaining "grathias" to a friend. The listening part waits for reviewed audio (CB2-15); multiple choice here never counts.
+- **L04 Coche, carro, auto (PE):** *móvil, ordenador, piso, zumo, pileta, colectivo* and their Mexican words (cards from the "local, ojo" deck), two messages rewritten, three Mexican words explained to Rafa.
+- **L05 Comprobación del curso B2.3:** an invented press release about a light-rail line and a reader from Spain (reading 4), nine interleaved forms of the course and a 180–250-word formal email (writing 10). `B2_3_COURSE_CHECK` in level-check.ts, «Logrado / Todavía no» per part at 80 %; the email's overall judgement is «pendiente de revisión».
+
+Journal prompt J.U63. Tested: grading tests for every lesson, the course-check parts, and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 62, Noticias y televisión (December 3, 2026)
 
 `src/lib/curriculum/units/unit-62.ts`, 8 lessons (U62.L01–L08), from Unidad 62 of the B2 curriculum.
