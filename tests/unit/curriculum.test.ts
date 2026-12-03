@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -72,6 +72,7 @@ describe("lesson content", () => {
     expect(UNITS[47].lessons.map((l) => l.id)).toEqual(lessonIds("U48", 4));
     expect(UNITS[48].lessons.map((l) => l.id)).toEqual(lessonIds("U49", 5));
     expect(UNITS[49].lessons.map((l) => l.id)).toEqual(lessonIds("U50", 4));
+    expect(UNITS[50].lessons.map((l) => l.id)).toEqual(lessonIds("U51", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2524,5 +2525,64 @@ describe("grading in Unit 50", () => {
     expect(g("U50.L04.a06", "de que").correct).toBe(true);
     expect(g("U50.L04.a08", "Señor Fermín, es verdad que los clientes salen tarde. Sin embargo, el ruido es un problema. Aunque las tiendas abran hasta las nueve, la música debería apagarse antes.").correct).toBe(true);
     expect(g("U50.L04.a08", "Las tiendas deberían cerrar a las nueve y ya.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 51", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("unknown takes the subjunctive, known the indicative", () => {
+    expect(g("U51.L01.a04", "está")).toMatchObject({ correct: false, errorTag: "relativo-desconocido-indicativo" });
+    expect(g("U51.L01.a05", "hable")).toMatchObject({ correct: false, errorTag: "relativo-conocido-subjuntivo" });
+    expect(g("U51.L01.a07", "prestaste").correct).toBe(true);
+    expect(g("U51.L01.a10", "venden")).toMatchObject({ correct: false, errorTag: "relativo-desconocido-indicativo" });
+    expect(g("U51.L01.a11", "Necesito un roomie que no fume").correct).toBe(true);
+    expect(g("U51.L01.a11", "Necesito un roomie que no fuma")).toMatchObject({ correct: false, errorTag: "relativo-desconocido-indicativo" });
+    expect(g("U51.L01.a12", "Quiero un depa que tenga jardín. Busco un trabajo donde me paguen bien. Necesito una roomie que cocine rico.").correct).toBe(true);
+    expect(g("U51.L01.a12", "Quiero un depa que tiene jardín. Busco un trabajo donde me paguen bien. Necesito una roomie que cocine rico.").correct).toBe(false);
+    expect(g("U51.L01.a12", "Quiero un depa grande. Busco un trabajo bueno.").correct).toBe(false);
+    expect(g("U51.L01.a13", "¿Alguien conoce a un mecánico que sea honesto, que trabaje los sábados y que no cobre mucho?").correct).toBe(true);
+    expect(g("U51.L01.a13", "¿Alguien conoce a un mecánico que es honesto, que trabaje los sábados y que no cobre mucho?").correct).toBe(false);
+  });
+
+  test("no hay nadie que", () => {
+    expect(g("U51.L02.a03", "cocina")).toMatchObject({ correct: false, errorTag: "negado-indicativo" });
+    expect(g("U51.L02.a07", "abra")).toMatchObject({ correct: false, errorTag: "relativo-conocido-subjuntivo" });
+    expect(g("U51.L02.a08", "puede")).toMatchObject({ correct: false, errorTag: "relativo-desconocido-indicativo" });
+    expect(g("U51.L02.a11", "No hay nadie que baile como mi mamá. No hay nada que me guste más que Guadalajara. No conozco a nadie que ría como mi hermana. No hay ningún mercado que venda fruta tan rica.").correct).toBe(true);
+    expect(g("U51.L02.a11", "No hay nadie que baila como mi mamá. No hay nada que me guste más. No conozco a nadie que ría así. No hay ningún mercado que venda fruta tan rica.").correct).toBe(false);
+    expect(g("U51.L02.a11", "No hay nadie que baile como mi mamá. Mi ciudad es bonita.").correct).toBe(false);
+    expect(g("U51.L02.a12", "Ay, amiga. No hay nada que un buen café no arregle. Te invito uno.").correct).toBe(true);
+    expect(g("U51.L02.a12", "No hay nada que arregla esto.").correct).toBe(false);
+  });
+
+  test("reads the ads", () => {
+    expect(g("U51.L03.a04", "6500 pesos, with water, power and internet").correct).toBe(true);
+    expect(g("U51.L03.a05", "Alguien que fuma o tiene un perro").correct).toBe(true);
+    expect(g("U51.L03.a07", "No, porque piden disponibilidad los fines de semana").correct).toBe(true);
+    expect(g("U51.L03.a08", "El de los voluntarios").correct).toBe(true);
+    expect(g("U51.L03.a09", "No sirve porque buscan a alguien que no tenga perro.").correct).toBe(true);
+    expect(g("U51.L03.a09", "No sirve porque buscan a alguien que no tiene perro.").correct).toBe(false);
+  });
+
+  test("writes an ad and a reply with usted", () => {
+    const ad = "Se busca persona para pasear a dos perros en la colonia Del Valle. Buscamos a alguien que tenga experiencia con perros grandes, que pueda salir temprano en las mañanas y que viva cerca. Los perros se llaman Chispa y Toro, son tranquilos y muy cariñosos. Ofrecemos un pago semanal justo y damos las correas y las bolsas. El paseo es de una hora, de lunes a viernes. Si le interesa, mande un mensaje a Laura y con gusto le damos más informes.";
+    expect(g("U51.L04.a03", ad).correct).toBe(true);
+    expect(g("U51.L04.a03", ad.replace("que tenga experiencia", "que tiene experiencia")).correct).toBe(false);
+    expect(g("U51.L04.a03", "Se busca persona que tenga perro, que viva cerca y que pueda salir. Ofrecemos pago.").correct).toBe(false);
+    const reply = "Buenos días. Le escribo por el anuncio de voluntarios de Manos al Barrio. Me llamo Teresa y soy maestra jubilada. Durante veinte años trabajé en una primaria que estaba en Iztapalapa, donde enseñé a leer a muchos niños. También ayudé en una biblioteca que organizaba talleres los sábados. Tengo los sábados libres y me encanta la lectura, así que me gustaría participar. Soy puntual y muy paciente con los niños. Le agradezco mucho su atención y quedo a sus órdenes. Atentamente, Teresa Gómez.";
+    expect(g("U51.L04.a04", reply).correct).toBe(true);
+    expect(g("U51.L04.a04", reply.replace("Le agradezco mucho su atención", "Te agradezco mucho tu atención")).correct).toBe(false);
+  });
+
+  test("checks the Unit 51 check", () => {
+    expect(g("U51.L05.a02", "Experience with adults and afternoons").correct).toBe(true);
+    expect(g("U51.L05.a06", "dé")).toMatchObject({ correct: false, errorTag: "relativo-conocido-subjuntivo" });
+    expect(g("U51.L05.a07", "llega")).toMatchObject({ correct: false, errorTag: "negado-indicativo" });
+    expect(g("U51.L05.a08", "enseñen").correct).toBe(true);
+    expect(g("U51.L05.a11", "es")).toMatchObject({ correct: false, errorTag: "relativo-desconocido-indicativo" });
+    expect(g("U51.L05.a13", "Necesitamos una persona que organice bien los horarios, que hable con los maestros cada semana y que resuelva problemas rápido.").correct).toBe(true);
+    expect(g("U51.L05.a13", "Necesitamos una persona que organiza bien los horarios, que hable con los maestros cada semana y que resuelva problemas rápido.").correct).toBe(false);
   });
 });

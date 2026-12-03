@@ -1090,6 +1090,21 @@ test("Unit 50: aunque + subjunctive for what is only possible", async ({ page })
   await expectNoSideScroll(page);
 });
 
+test("Unit 51: busco a alguien que + subjunctive", async ({ page }) => {
+  await page.goto("/unidad/u51");
+  await expect(page.getByRole("heading", { level: 1, name: "Busco a alguien que", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u51-l02");
+  await hydrated(page);
+  await next(page);
+  await page.getByText("sabe", { exact: true }).click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/subjunctive: sepa/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

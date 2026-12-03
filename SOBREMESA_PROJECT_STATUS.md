@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 51, Busco a alguien que (December 2, 2026)
+
+`src/lib/curriculum/units/unit-51.ts`, 5 lessons (U51.L01–L05), from Unidad 51 of the B2 curriculum.
+
+- **L01 Busco un depa que tenga (GR):** the subjunctive in relative clauses (G73, new concept) for what you haven't found, against what you know (`relativo-desconocido-indicativo`, `relativo-conocido-subjuntivo`); *el depa, el roomie, rentar* as Mexico City usage [V].
+- **L02 No hay nadie que (GR):** denied or asked-about antecedents (`negado-indicativo`), mixed with L01; affectionate exaggerations.
+- **L03 Anuncios (CO):** a room in the Narvarte, a barista job and a volunteer call (all invented): what they offer and what they ask for, who they suit.
+- **L04 Se busca (ES):** the learner's own ad (60–100 words: three requirements in the subjunctive, two offers in the indicative) and a reply with *usted* (80+ words, two relative clauses about real experience), B2 rubric note.
+- **L05 Comprobación:** a language school's ad, eight mixed gaps and the profile of the person they're looking for.
+
+`units/b2.ts`: more indicative slips (*habla, fuma, incluye, baila…*). Journal prompt J.U51. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 50, Aunque (December 2, 2026)
 
 `src/lib/curriculum/units/unit-50.ts`, 4 lessons (U50.L01–L04), from Unidad 50 of the B2 curriculum.
