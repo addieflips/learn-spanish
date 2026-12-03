@@ -41,6 +41,17 @@ export function buildReport(c: VocabularyCatalogue, issues: Issue[]): string {
   lines.push(`| Colocaciones | ${c.collocations.length} |`);
   lines.push(`| Grupos pedagógicos | ${c.groups.length} |`);
   lines.push(`| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | ${c.courseLinks.length} |`);
+  const types = new Map<string, number>();
+  for (const e of c.entries) types.set(e.entryType, (types.get(e.entryType) ?? 0) + 1);
+  lines.push(`| Entradas por tipo | ${[...types].map(([t, n]) => `${t} ${n}`).join(" · ")} |`);
+  lines.push(`| Especialización profesional | ${primary.filter((m) => m.track === "profesional").length} sentidos |`);
+  lines.push(`| Con función comunicativa | ${primary.filter((m) => m.functionId).length} |`);
+  lines.push(`| Con prioridad del currículo (VF1) | ${primary.filter((m) => m.priority).length} |`);
+  lines.push(`| Con prerrequisitos | ${primary.filter((m) => m.prerequisites?.length).length} |`);
+  lines.push(`| Diálogos de las lecciones indexados | ${c.dialogues.length} (${c.dialogues.reduce((n, d) => n + d.lines.length, 0)} líneas) |`);
+  lines.push(`| Mazos como vistas (con unidades sugeridas) | ${c.deckLinks.length} (${c.deckLinks.filter((d) => d.units.length).length}) |`);
+  lines.push(`| Errores frecuentes del inglés (publicados / borradores) | ${c.commonErrors.filter((e) => e.status === "revisado" || e.status === "aprobado").length} / ${c.commonErrors.filter((e) => e.status === "borrador").length} |`);
+  lines.push(`| Cambios registrados (significativos) | ${c.changes.length} (${c.changes.filter((x) => x.significant).length}) |`);
   lines.push(`| Errores | ${issues.filter((i) => i.severity === "error").length} |`);
   lines.push(`| Avisos | ${issues.filter((i) => i.severity === "aviso").length} |`);
   lines.push("");

@@ -16,6 +16,9 @@ import { NEW_ENTRIES, NEW_ENTRIES_SOURCE, type NewEntry } from "./data/new-entri
 import { TERM_LINKS, TERM_SKIPS, type SkipReason } from "./data/curriculum-decisions";
 import curriculumTerms from "./data/curriculum-terms.json";
 import { PUBLISHABLE_STATUSES } from "./types";
+import { DECK_FUNCTIONS } from "./functions";
+import { CHANGELOG } from "./data/changelog";
+import { COMMON_ERRORS } from "./data/common-errors";
 import { UNITS } from "../curriculum";
 import { linkLessons } from "./lesson-links";
 import type {
@@ -23,8 +26,12 @@ import type {
   EntryType,
   PartOfSpeech,
   Register,
+  VocabularyChange,
   VocabularyCollocation,
+  VocabularyCommonError,
   VocabularyCourseLink,
+  VocabularyDeckLink,
+  VocabularyDialogue,
   VocabularyEntry,
   VocabularyExample,
   VocabularyForm,
@@ -119,6 +126,11 @@ function entryTypeFor(card: Card, deck: Deck): EntryType {
   if (COLLOCATION_DECKS.has(deck.slug)) return "colocacion";
   // A verb with its complement (tener hambre, tomar el camión) is a fixed combination.
   if (base === "verb" && /\s/.test(withoutArticle(card.es).replace(/se$/, ""))) return "colocacion";
+  if (base === "sentence" || base === "phrase") {
+    // §16 C: questions and slot frames are their own types.
+    if (/^¿/.test(card.es.trim())) return "pregunta";
+    if (/…|\.\.\./.test(card.es)) return "patron";
+  }
   if (base === "sentence") return "frase";
   if (["phrase", "expression", "idiom", "saying", "slang"].includes(base)) return "expresion";
   return "palabra";
@@ -368,6 +380,13 @@ export interface VocabularyCatalogue {
   collocations: VocabularyCollocation[];
   courseLinks: VocabularyCourseLink[];
   groups: VocabularyGroup[];
+  /** Lesson dialogues with the senses each line uses (§16 C7); filled by linkLessons. */
+  dialogues: VocabularyDialogue[];
+  /** Decks as views over senses, with the units that teach them (§16 D); filled by linkLessons. */
+  deckLinks: VocabularyDeckLink[];
+  /** English-transfer errors (§6); drafts until a person reviews them. */
+  commonErrors: VocabularyCommonError[];
+  changes: VocabularyChange[];
   /** Meaning id → the primary meaning id, for declared and detected duplicates. */
   aliases: Map<string, string>;
   /** Curriculum terms with no sense in the catalogue yet (content work for item 10). */
@@ -377,6 +396,9 @@ export interface VocabularyCatalogue {
   meaningsById: Map<string, VocabularyMeaning>;
   entriesById: Map<string, VocabularyEntry>;
 }
+
+const CHANGES_BY_MEANING = new Map<string, number>();
+for (const c of CHANGELOG) CHANGES_BY_MEANING.set(c.meaningId, (CHANGES_BY_MEANING.get(c.meaningId) ?? 0) + 1);
 
 let cached: VocabularyCatalogue | null = null;
 
@@ -437,6 +459,11 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
         regions: ["mx-general"],
         mexicanUse: "general",
         ...(card.note ? { note: card.note } : {}),
+        track: deck.level === "Profesional" ? "profesional" : "general",
+        ...(DECK_FUNCTIONS[deck.slug] && ["sentence", "phrase"].includes(baseKind(card.kind))
+          ? { functionId: DECK_FUNCTIONS[deck.slug] }
+          : {}),
+        version: 1 + (CHANGES_BY_MEANING.get(card.id) ?? 0),
         pronunciation: {
           guide: card.say,
           variety: "mx-centro",
@@ -664,6 +691,10 @@ export function buildCatalogue(decks: Deck[]): VocabularyCatalogue {
     collocations: [...COLLOCATIONS, ...extraCollocations],
     courseLinks,
     groups: GROUPS,
+    dialogues: [],
+    deckLinks: [],
+    commonErrors: COMMON_ERRORS,
+    changes: CHANGELOG,
     aliases,
     gaps,
     skipped,

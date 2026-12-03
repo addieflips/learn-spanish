@@ -15,10 +15,20 @@
 //   recicla   — a lesson in a later unit;
 //   evalua    — a unit check (a lesson that waits some days: `spacedDays`).
 // Depth is «productivo» when the lesson asks for the sense in production.
-import type { Lesson, Unit } from "../curriculum/types";
+import type { Block, Lesson, Unit } from "../curriculum/types";
+import { DECKS } from "../decks";
 import type { VocabularyCatalogue } from "./catalog";
 import { withoutArticle, normalize } from "./catalog";
-import { PUBLISHABLE_STATUSES, type Cefr, type CourseRole, type Skill, type VocabularyCourseLink, type VocabularyMeaning } from "./types";
+import {
+  PUBLISHABLE_STATUSES,
+  type Cefr,
+  type CourseRole,
+  type Skill,
+  type VocabularyCourseLink,
+  type VocabularyDeckLink,
+  type VocabularyDialogue,
+  type VocabularyMeaning,
+} from "./types";
 
 export const CEFR_ORDER: Cefr[] = ["Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"];
 
@@ -121,6 +131,8 @@ export function linkLessons(cat: VocabularyCatalogue, units: Unit[]): Vocabulary
   fillLevels(cat, units);
   fillPriority(cat);
   fillPrerequisites(cat);
+  cat.dialogues = indexDialogues(cat, units, uses);
+  cat.deckLinks = linkDecks(cat);
   return cat;
 }
 
@@ -209,4 +221,108 @@ function fillPrerequisites(cat: VocabularyCatalogue) {
     }
     if (prereqs.length) m.prerequisites = prereqs;
   }
+}
+
+// ---------------------------------------------------------------------------
+// Dialogues (§16 C7)
+
+/** True when `phrase` appears in `text` as whole words (both normalized). */
+function containsWords(text: string, phrase: string): boolean {
+  if (!phrase) return false;
+  const esc = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\p{L}])${esc}($|[^\\p{L}])`, "u").test(text);
+}
+
+/**
+ * Every dialogue in the lessons, with the senses each line uses. A line is
+ * matched only against the senses its own lesson teaches or practises, so a
+ * word is never linked to the wrong sense (banco the bench in a lesson about
+ * money).
+ */
+function indexDialogues(cat: VocabularyCatalogue, units: Unit[], uses: Map<string, Use[]>): VocabularyDialogue[] {
+  const byLesson = new Map<string, VocabularyMeaning[]>();
+  for (const [id, list] of uses) {
+    for (const u of list) byLesson.set(u.lesson.id, [...(byLesson.get(u.lesson.id) ?? []), cat.meaningsById.get(id)!]);
+  }
+  // Besides the lesson's own senses: curriculum words with one clear sense,
+  // taught at or below the dialogue's level (known words reused in context).
+  const byHead = new Map<string, VocabularyMeaning[]>();
+  for (const m of cat.meanings) {
+    if (cat.aliases.has(m.id) || m.pos === "frase" || !PUBLISHABLE_STATUSES.includes(m.status)) continue;
+    for (const part of m.es.split(/\s*\/\s*/)) {
+      const head = withoutArticle(part);
+      if (head) byHead.set(head, [...(byHead.get(head) ?? []), m]);
+    }
+  }
+  const known: { m: VocabularyMeaning; head: string }[] = [];
+  for (const [head, senses] of byHead) {
+    if (senses.length !== 1 || !senses[0].level || FUNCTION_WORDS.has(head) || head.length < 3) continue;
+    if (senses[0].pos === "interrogativo") continue; // ¿qué? vs ¡qué bueno!
+    known.push({ m: senses[0], head });
+  }
+  const out: VocabularyDialogue[] = [];
+  for (const unit of units) {
+    const level = LEVEL_BY_PATH[unit.level];
+    const knownHere = known.filter((k) => CEFR_ORDER.indexOf(k.m.level!) <= CEFR_ORDER.indexOf(level));
+    for (const lesson of unit.lessons) {
+      const senses = byLesson.get(lesson.id) ?? [];
+      const own = new Set(senses.map((m) => m.id));
+      const forms = [
+        ...senses.map((m) => ({ id: m.id, parts: m.es.split(/\s*\/\s*/).map((p) => withoutArticle(p)).filter(Boolean) })),
+      ];
+      const others = knownHere.filter((k) => !own.has(k.m.id));
+      for (const a of lesson.activities) {
+        const blocks: Block[] = a.kind === "explain" ? a.blocks : a.kind === "wrapup" ? [] : a.scene ? [a.scene] : [];
+        let n = 0;
+        for (const b of blocks) {
+          if (b.kind !== "dialogue") continue;
+          n++;
+          out.push({
+            id: `${a.id}#d${n}`,
+            lessonId: lesson.id,
+            unit: `U${String(unit.number).padStart(2, "0")}`,
+            level: LEVEL_BY_PATH[unit.level] ?? null,
+            track: "general",
+            lines: b.lines.map((line) => {
+              const text = normalize(line.es);
+              const meaningIds = [...new Set(forms.filter((f) => f.parts.some((p) => containsWords(text, p))).map((f) => f.id))];
+              const knownIds = [...new Set(others.filter((k) => containsWords(text, k.head)).map((k) => k.m.id))];
+              return { who: line.who, es: line.es, ...(line.en ? { en: line.en } : {}), meaningIds, ...(knownIds.length ? { knownIds } : {}) };
+            }),
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Decks as views (§16 D)
+
+/** A deck is suggested next to a unit when the unit uses at least this many of its senses. */
+export const DECK_UNIT_MIN = 3;
+
+function linkDecks(cat: VocabularyCatalogue): VocabularyDeckLink[] {
+  const linksByMeaning = new Map<string, VocabularyCourseLink[]>();
+  for (const l of cat.courseLinks) linksByMeaning.set(l.meaningId, [...(linksByMeaning.get(l.meaningId) ?? []), l]);
+  const out: VocabularyDeckLink[] = [];
+  for (const deck of DECKS) {
+    if (deck.lesson) continue; // grammar drills
+    const meaningIds = [...new Set(deck.cards.map((c) => cat.aliases.get(c.id) ?? c.id))];
+    const perUnit = new Map<string, { course: string; ids: Set<string> }>();
+    for (const id of meaningIds) {
+      for (const l of linksByMeaning.get(id) ?? []) {
+        const u = perUnit.get(l.unit) ?? { course: l.course, ids: new Set<string>() };
+        u.ids.add(id);
+        perUnit.set(l.unit, u);
+      }
+    }
+    const units = [...perUnit.entries()]
+      .map(([unit, u]) => ({ unit, course: u.course, count: u.ids.size }))
+      .filter((u) => u.count >= DECK_UNIT_MIN)
+      .sort((a, b) => b.count - a.count || a.unit.localeCompare(b.unit));
+    out.push({ deckSlug: deck.slug, meaningIds, track: deck.level === "Profesional" ? "profesional" : "general", units });
+  }
+  return out;
 }

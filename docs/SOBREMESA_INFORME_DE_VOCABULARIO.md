@@ -18,6 +18,15 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 | Colocaciones | 354 |
 | Grupos pedagógicos | 10 |
 | Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2382 |
+| Entradas por tipo | expresion 753 · palabra 4304 · pregunta 384 · frase 1036 · colocacion 121 · patron 61 |
+| Especialización profesional | 1359 sentidos |
+| Con función comunicativa | 1021 |
+| Con prioridad del currículo (VF1) | 1192 |
+| Con prerrequisitos | 268 |
+| Diálogos de las lecciones indexados | 944 (2492 líneas) |
+| Mazos como vistas (con unidades sugeridas) | 285 (81) |
+| Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
+| Cambios registrados (significativos) | 0 (0) |
 | Errores | 0 |
 | Avisos | 181 |
 
@@ -120,7 +129,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
 | Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
-Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
+Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `error-frecuente`, `funcion`, `cambio`, `enlace-ambiguo`.
 
 ### El ejemplo no muestra la palabra (82)
 

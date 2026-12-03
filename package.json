@@ -15,7 +15,8 @@
     "check": "npm run typecheck && npm test && npm run build && npm run check:bundle && npm run test:e2e",
     "check:pronunciation": "node scripts/check-pronunciation.mjs",
     "report:vocabulary": "VOCAB_REPORT=1 vitest run tests/unit/vocabulary.test.ts",
-    "extract:curriculum-vocabulary": "node scripts/extract-curriculum-vocabulary.mjs"
+    "extract:curriculum-vocabulary": "node scripts/extract-curriculum-vocabulary.mjs",
+    "vocab:fingerprints": "VOCAB_FINGERPRINTS=1 vitest run tests/unit/vocabulary-versions.test.ts"
   },
   "dependencies": {
     "@netlify/database": "^2.0.3",

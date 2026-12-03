@@ -45,6 +45,7 @@ Este es el estándar permanente del vocabulario de Sobremesa. Lo usa cualquier p
 - [14. Validaciones y controles de calidad](#14-validaciones-y-controles-de-calidad)
 - [15. Ejemplos de entradas completas](#15-ejemplos-de-entradas-completas)
 - [16. Reglas para incorporar nuevo vocabulario en el futuro](#16-reglas-para-incorporar-nuevo-vocabulario-en-el-futuro)
+- [17. Ampliaciones del 3 de diciembre de 2026](#17-ampliaciones-del-3-de-diciembre-de-2026-tarjeta-06-6-y-16)
 - [Estado actual y trabajo pendiente](#estado-actual-y-trabajo-pendiente)
 
 ---
@@ -1823,8 +1824,49 @@ Sirve para una palabra suelta o un lote nuevo (así se resolvieron los 395 térm
 | **8. Revisión** | Una persona revisa y firma `review` (`by`, `on`, `note`) y pasa el estado a `revisado`. Lo marcado [V] espera al especialista para `aprobado` | `publicacion` (aprobado sin revisor) |
 | **9. Enlazar con el currículo** | Si el término viene de una lección: volver a ejecutar `npm run extract:curriculum-vocabulary`. Si la lección cita una palabra ambigua, fijar el sentido en `COURSE_LINK_OVERRIDES` (`"Uxx.Lyy|término"`); si el término no es vocabulario (metalenguaje, fórmula de instrucción), fijarlo a `null` | `referencia-rota`, `enlace-ambiguo`; sección 4 del informe |
 | **10. Pasada mexicana (ítem 8)** | Para cada aviso `variante-de-espana` o palabra de España: si el sentido es mexicano, corregir el texto de la tarjeta al uso de México **sin cambiar el id** y pasar la forma de España a una variante `es-ES`; si el sentido es de España a propósito (mazo de contraste, U15.L09), etiquetarlo con `es-ES` y `receptiveOnly: true`. Revisar también los ejemplos con sabor a España | `variante-de-espana`, `vosotros` |
+| **10 bis. Versión** | Si cambias el significado, la pronunciación o los ejemplos de un sentido que ya existía, añade una entrada en `data/changelog.ts` y ejecuta `npm run vocab:fingerprints`. Para un sentido nuevo, solo el comando (sección 17.7) | `vocabulary-versions.test.ts` |
 | **11. Validar e informar** | `npm test` (sin errores), `npm run report:vocabulary` (revisar los avisos nuevos), `npm run check:pronunciation`, `npm run typecheck`. Subir el informe regenerado en el PR | CI |
 | **12. Nunca** | Renombrar ni borrar un id de sentido, de tarjeta o de entrada; reutilizar un id retirado (se archiva con `archivado`); publicar un `borrador`; asignar un nivel sin fuente; explicar un significado vulgar | Pruebas de ids; validador |
+
+## 17. Ampliaciones del 3 de diciembre de 2026 (Tarjeta 06 §6 y §16)
+
+Respuesta al informe de compatibilidad ([`SOBREMESA_COMPATIBILIDAD_DE_VOCABULARIO.md`](SOBREMESA_COMPATIBILIDAD_DE_VOCABULARIO.md)). Ningún id, tarjeta ni dato del estudiante cambia.
+
+### 17.1 Tipos de contenido (§16 C)
+
+`ENTRY_TYPES` suma dos tipos: **`pregunta`** (una frase u oración que empieza con «¿»: *¿Cómo te llamas?*) y **`patron`** (un marco con hueco «…»: *un cuarto para…*, *¿Me da…?*). Hoy: palabra 4.304, frase 1.036, expresión 753, pregunta 384, colocación 121, patrón 61. Las construcciones gramaticales siguen siendo conceptos G (los 144 ejercicios), no vocabulario.
+
+### 17.2 Especialización profesional (§16 E)
+
+Cada sentido tiene **`track`**: `general` o `profesional`. Los 1.359 sentidos de los mazos *Profesional* son `profesional`. Es una especialización **paralela** al MCER, no un nivel: un término de trabajo recibe nivel solo si una lección lo usa o una persona lo decide, y se ofrece solo con un objetivo de trabajo (CU4).
+
+### 17.3 Funciones comunicativas (§16 C8)
+
+`src/lib/vocabulary/functions.ts` define una **lista fija de 26 funciones** (saludar, pedir y comprar, opinar, atender una llamada de trabajo…). Las frases y oraciones reciben `functionId` del mazo que las contiene, **solo** si el mazo está organizado por función (`DECK_FUNCTIONS`); los mazos organizados por gramática o por registro no dan función, para no adivinar. Hoy: 1.021 sentidos. El validador rechaza una función fuera de la lista (`funcion`).
+
+### 17.4 Diálogos (§16 C7)
+
+`VocabularyDialogue` indexa los **944 diálogos** de las lecciones (2.492 líneas); no son entradas. Id: `${idDeActividad}#d${n}`. Cada línea tiene:
+
+- `meaningIds`: sentidos que **su propia lección** enseña o practica y aparecen en la línea. Fiable.
+- `knownIds`: otras palabras conocidas (un solo sentido, enseñadas a ese nivel o antes) encontradas por su forma. Automático: sirve para traer palabras al repaso en contexto, pero una persona confirma antes de mostrarlas como definición (*cuarto* «room» en *un cuarto de cebolla*).
+
+### 17.5 Mazos como vistas (§16 D)
+
+`VocabularyDeckLink` describe cada mazo de vocabulario (285) como una **vista** sobre sentidos (un alias cuenta como su sentido principal) con las unidades que enseñan al menos 3 de sus sentidos (`DECK_UNIT_MIN`). 81 mazos tienen unidades sugeridas. El texto sigue en los archivos de mazos; la identidad de la palabra es el id del sentido.
+
+### 17.6 Errores frecuentes del inglés (§6)
+
+`src/lib/vocabulary/data/common-errors.ts` guarda `VocabularyCommonError`: tipo (falso amigo, traducción literal, género, artículo, estructura, ser/estar, pronunciación, sin equivalente), el error, por qué ocurre, la forma correcta, un ejemplo incorrecto y uno corregido, la actividad recomendada (código del catálogo), los sentidos implicados y las **etiquetas de error que las lecciones ya usan** (`wrong[].tag`: *falso-amigo*, *ser-estar*, *edad-tener*, *el-agua*…).
+
+**Revisión humana obligatoria (decisión de Addie, 3/12/2026).** Las 21 entradas iniciales están en **`borrador`**: no se muestran, no se usan en el repaso ni se envían al tutor. Se publican cuando una persona cambia el estado a `revisado` y firma `review`. Un error publicado sin revisor es un error del validador (`publicacion`). La comprobación `error-frecuente` exige que el tipo, la actividad, los sentidos y las etiquetas existan.
+
+### 17.7 Versiones y registro de cambios (§13)
+
+- Cada sentido tiene **`version`** = 1 + sus entradas en `src/lib/vocabulary/data/changelog.ts` (`VocabularyChange`: sentido, fecha, campos `sentido` / `pronunciacion` / `ejemplos`, resumen, `significant` y el texto anterior en `before`).
+- `tests/fixtures/meaning-fingerprints.json` guarda la versión y una huella corta del significado (español, inglés, categoría gramatical, definición), la pronunciación y los ejemplos de cada sentido.
+- `tests/unit/vocabulary-versions.test.ts` **falla** si uno de esos campos cambia sin una entrada nueva que nombre el campo. Después, `npm run vocab:fingerprints` registra el estado nuevo (se niega mientras falte una entrada). Un sentido nuevo se registra igual.
+- Un sentido nunca desaparece de las huellas: se retira con `archivado`. La evidencia sigue con el mismo id de concepto (R11), así que ningún cambio borra progreso. Un cambio `significant` obliga a revisar las actividades que usan el sentido.
 
 ---
 
