@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -77,6 +77,7 @@ describe("lesson content", () => {
     expect(UNITS[52].lessons.map((l) => l.id)).toEqual(lessonIds("U53", 5));
     expect(UNITS[53].lessons.map((l) => l.id)).toEqual(lessonIds("U54", 5));
     expect(UNITS[54].lessons.map((l) => l.id)).toEqual(lessonIds("U55", 4));
+    expect(UNITS[55].lessons.map((l) => l.id)).toEqual(lessonIds("U56", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2809,5 +2810,46 @@ describe("grading in Unit 55", () => {
     expect(g("U55.L04.a07", "hacíamos")).toMatchObject({ correct: false, errorTag: "influencia-pasado-indicativo" });
     expect(g("U55.L04.a09", "llegara").correct).toBe(true);
     expect(g("U55.L04.a12", "Mi maestro de música quería que practicara todos los días. Me pedía que llegara temprano. Le molestaba que olvidara la guitarra.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 56", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the past perfect: before another past, first times, earlier causes", () => {
+    expect(g("U56.L01.a04", "cerraron")).toMatchObject({ correct: false, errorTag: "pluscuam-por-preterito" });
+    expect(g("U56.L01.a07", "había ponido")).toMatchObject({ correct: false, errorTag: "participio-regularizado" });
+    expect(g("U56.L01.a09", "habíamos hecho").correct).toBe(true);
+    expect(g("U56.L01.a13", "Nunca había subido a un avión hasta que fui a Cancún. Nunca había bailado salsa hasta la boda de mi prima. Nunca había visto nieve hasta que viajé a Chihuahua.").correct).toBe(true);
+    expect(g("U56.L01.a13", "Nunca había subido a un avión. Nunca había ponido una tienda. Nunca había visto nieve.").correct).toBe(false);
+    expect(g("U56.L01.a13", "Subí a un avión en Cancún. Bailé salsa. Vi nieve.").correct).toBe(false);
+    expect(g("U56.L01.a14", "Es que el camión se había descompuesto y tuve que caminar.").correct).toBe(true);
+  });
+
+  test("the mystery in the vecindad", () => {
+    expect(g("U56.L02.a03", "Beto sold the bread to a café").correct).toBe(true);
+    expect(g("U56.L02.a04", "Un recibo").correct).toBe(true);
+    expect(g("U56.L02.a05", "The café owner had seen him at 5:40").correct).toBe(true);
+    expect(g("U56.L02.a06", "Porque solo él tenía la llave").correct).toBe(true);
+    expect(g("U56.L02.a08", "Beto había llegado muy temprano y se había llevado el pan en la camioneta.").correct).toBe(true);
+  });
+
+  test("the learner's story with the four pasts", () => {
+    const story =
+      "Para el cumpleaños de mi mamá, mis hermanos y yo habíamos planeado una fiesta sorpresa. Durante dos semanas habíamos hablado en secreto con todos los tíos y habíamos pedido un pastel enorme. El sábado todo estaba listo: la casa tenía globos y la comida olía delicioso. A las seis apagamos las luces y esperamos en silencio. De repente se abrió la puerta, pero no era mi mamá: era el señor del gas, que se había equivocado de casa. Todos gritamos «¡Sorpresa!» y el pobre señor casi se desmaya. Entonces sonó mi celular. Mi mamá había visto los coches de mis tíos en la calle y ya sabía todo. Al final llegó riéndose, abrazó a todos y le invitamos un taco al señor del gas. Desde entonces es la historia favorita de la familia y la contamos en cada cumpleaños. Mi mamá dice que nunca se había reído tanto en una fiesta, aunque la sorpresa no salió como habíamos pensado.";
+    expect(story.split(/\s+/).length).toBeGreaterThanOrEqual(150);
+    expect(g("U56.L03.a03", story).correct).toBe(true);
+    expect(g("U56.L03.a03", story.replace("Mi mamá había visto", "Mi mamá había vido")).correct).toBe(false);
+  });
+
+  test("checks the Unit 56 check", () => {
+    expect(g("U56.L04.a02", "Someone had broken the lock").correct).toBe(true);
+    expect(g("U56.L04.a04", "Because they had sold two").correct).toBe(true);
+    expect(g("U56.L04.a06", "había rompido")).toMatchObject({ correct: false, errorTag: "participio-regularizado" });
+    expect(g("U56.L04.a07", "cenamos")).toMatchObject({ correct: false, errorTag: "preterito-por-imperfecto" });
+    expect(g("U56.L04.a12", "Cuando llegué, ya se habían ido").correct).toBe(true);
+    expect(g("U56.L04.a13", "El lunes perdí el vuelo porque no había revisado la hora. Tuve que comprar otro boleto.").correct).toBe(true);
+    expect(g("U56.L04.a13", "El lunes perdí el vuelo. Tuve que comprar otro boleto.").correct).toBe(false);
   });
 });

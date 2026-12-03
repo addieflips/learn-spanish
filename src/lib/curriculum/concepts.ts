@@ -150,6 +150,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G75", kind: "gramatica", name: "Imperfect subjunctive: formed from the ellos preterite (tuvieron → tuviera; nosotros with an accent mark; -se recognised); in unlikely wishes (ojalá pudiera) and unreal comparisons (como si fuera)" },
   { id: "G76", kind: "gramatica", name: "Unreal conditions about the present or future: si + imperfect subjunctive, conditional (si tuviera tiempo, iría); never si + conditional or present subjunctive" },
   { id: "G77", kind: "gramatica", name: "Sequence of tenses: a past or conditional verb of influence, emotion or purpose takes the imperfect subjunctive (quería que vinieras, me pidió que llegara)" },
+  { id: "G78", kind: "gramatica", name: "Past perfect in production: había + participle for what came before another past, experience up to a past moment (nunca había visto) and an earlier cause" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

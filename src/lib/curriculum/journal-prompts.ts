@@ -463,6 +463,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*quería que…, me pedía que…* + imperfecto de subjuntivo", "*me molestaba que…, me sorprendió que…*", "pretérito e imperfecto"],
     placeholder: "Cuando era niño/niña…",
   },
+  {
+    id: "J.U56",
+    unit: "U56",
+    title: "Nunca había…",
+    prompt: "A first time that surprised you (a place, a food, an experience): what you had never done before, what happened that day, and what had happened just before.",
+    tryToUse: ["*nunca había…, ya había…* + participio", "pretérito e imperfecto", "*cuando, entonces, al final*"],
+    placeholder: "Nunca había…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
