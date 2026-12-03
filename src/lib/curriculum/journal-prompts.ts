@@ -495,6 +495,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*me dijo que estaba…, me contó que había…*", "*me preguntó si…, me pidió que* + *-ra*", "*meter la pata, ponerse las pilas…*"],
     placeholder: "El otro día…",
   },
+  {
+    id: "J.U60",
+    unit: "U60",
+    title: "Así se hace en mi casa",
+    prompt: "How something is done where you live: a family recipe, the rules of your home or office, or what people say about your city.",
+    tryToUse: ["*se lavan, se pica, se sirve…*", "*se dice que, se cree que*", "*no se puede, se recomienda* + infinitivo"],
+    placeholder: "En mi casa se…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
