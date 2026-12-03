@@ -347,6 +347,37 @@ export const B2_1_COURSE_CHECK: LevelCheck = {
   pending: A1_LEVEL_CHECK.pending,
 };
 
+/**
+ * The B2.2 course check (U58.L04): two parts, as in the B2 curriculum.
+ * Comprehension 4 (a life story: what had happened before, what others
+ * wanted, a hypothesis, the author's position; all 4 needed) and writing 10
+ * (nine interleaved gaps with every tense of the course, nine rather than
+ * twelve to keep the lesson within 16 activities, and a 180–250-word text
+ * checked by its rule-checkable points, overall «pendiente de revisión»,
+ * CB2-5; 8 of 10). Listening and speaking pending, as in the B1 checks.
+ */
+export const B2_2_COURSE_CHECK: LevelCheck = {
+  lessonId: "U58.L04",
+  level: "B2.2",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U58.L04", 2, 5),
+      reinforce: { text: "Following a story told with complex pasts", unitSlug: "u56", unitNumber: 56 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U58.L04", 6, 15),
+      reinforce: { text: "Hypotheses and the imperfect subjunctive", unitSlug: "u54", unitNumber: 54 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
 /** The level checks shown on Progreso, highest level first. */
 export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
 
@@ -361,6 +392,7 @@ const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [B1_3_COURSE_CHECK.lessonId, B1_3_COURSE_CHECK],
   [B1_LEVEL_CHECK.lessonId, B1_LEVEL_CHECK],
   [B2_1_COURSE_CHECK.lessonId, B2_1_COURSE_CHECK],
+  [B2_2_COURSE_CHECK.lessonId, B2_2_COURSE_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

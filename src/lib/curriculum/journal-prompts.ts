@@ -479,6 +479,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*si hubiera…, habría (hubiera)…*", "*si hubiera…, ahora…* (mixta)", "*había* + participio"],
     placeholder: "Hace unos años…",
   },
+  {
+    id: "J.U58",
+    unit: "U58",
+    title: "Una decisión que cambió mi vida",
+    prompt: "A decision that changed your life: what had happened before, what other people wanted you to do, what would have happened if you hadn't decided it, and a guess about something you'll never know for sure.",
+    tryToUse: ["*había* + participio", "*querían que…, me sorprendió que…*", "*si hubiera…, habría…*", "*habrá sido…, se habría…*"],
+    placeholder: "Hace unos años decidí…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
