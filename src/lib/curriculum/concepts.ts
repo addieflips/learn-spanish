@@ -162,6 +162,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G84", kind: "gramatica", name: "Complex relatives: lo que and lo cual for a whole idea, after a preposition (la empresa en la que trabajo, la amiga con quien hablé, por la cual), cuyo/cuya agreeing with the thing owned; spoken que su… recognised" },
   { id: "G86", kind: "gramatica", name: "Verbs with a fixed preposition: depender de, pensar en, confiar en, soñar con, enterarse de, darse cuenta de, contar con, casarse con, consistir en; never the English preposition" },
   { id: "G87", kind: "gramatica", name: "Aspect periphrases: llevar + time + gerund, seguir + gerund or sin + infinitive (never seguir + infinitive), ir + gerund for gradual change, andar + gerund [V]" },
+  { id: "G104", kind: "gramatica", name: "Other varieties, for recognition: vosotros (most of Spain: venís, os, vuestro, ¡venid!) and vos (Argentina, Uruguay, much of Central America, parts of Chiapas: tenés, sos, mirá); understood and answered in Mexican Spanish, never marked wrong" },
+  { id: "F35", kind: "sonido", name: "Pronunciation of other varieties, for recognition: the distinción z/c of central and northern Spain, the aspirated s of the Caribbean and coasts, ll/y like sh in the Río de la Plata; no accent is better than another" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

@@ -1282,6 +1282,20 @@ test("Unit 62: lo cual comments on the whole idea", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 63: vosotros is understood and answered with ustedes", async ({ page }) => {
+  await page.goto("/unidad/u63");
+  await expect(page.getByRole("heading", { level: 1, name: "El español en el mundo", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u63-l01");
+  await hydrated(page);
+  await next(page);
+  await page.getByRole("textbox").fill("¿Ustedes vienen?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/Ustedes vienen/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
