@@ -170,7 +170,7 @@ describe("A2 level check content", () => {
   });
 
   test("Progreso shows the highest level check first", () => {
-    expect(LEVEL_CHECKS_BY_LEVEL.map((c) => c.level)).toEqual(["B1", "A2", "A1"]);
+    expect(LEVEL_CHECKS_BY_LEVEL.map((c) => c.level)).toEqual(["B2", "B1", "A2", "A1"]);
   });
 });
 
@@ -346,5 +346,33 @@ describe("B2.3 course check content", () => {
     expect(byPart(levelCheckFromRun(check, run(["U63.L05.a06", "U63.L05.a15"])))).toEqual({ lectura: true, escritura: true });
     expect(byPart(levelCheckFromRun(check, run(["U63.L05.a06", "U63.L05.a07", "U63.L05.a15"]))).escritura).toBe(false);
     expect(byPart(levelCheckFromRun(check, run(["U63.L05.a02"]))).lectura).toBe(false);
+  });
+});
+
+describe("B2 level check content", () => {
+  const check = levelCheckFor("U64.L04")!;
+  const checkLesson = LESSONS.find((l) => l.lesson.id === "U64.L04")!.lesson;
+  const graded = checkLesson.activities.filter(isGraded);
+
+  test("every graded activity of U64.L04 counts for exactly one skill, none multiple choice", () => {
+    const counted = check.parts.flatMap((p) => p.items);
+    expect(new Set(counted).size).toBe(counted.length);
+    expect([...counted].sort()).toEqual(graded.map((a) => a.id).sort());
+    for (const a of graded) expect(a.kind, a.id).not.toBe("choice");
+  });
+
+  test("reading 5, writing 5, interaction 4, reported as B2, listening and speaking pending", () => {
+    expect(check.level).toBe("B2");
+    expect(check.parts.map((p) => [p.id, p.items.length])).toEqual([
+      ["lectura", 5],
+      ["escritura", 5],
+      ["interaccion", 4],
+    ]);
+    expect(check.pending.map((p) => p.english)).toEqual(["Listening", "Speaking"]);
+    const run = (wrong: string[]) => check.parts.flatMap((p) => p.items).map((activityId) => ({ activityId, correct: !wrong.includes(activityId) }));
+    expect(byPart(levelCheckFromRun(check, run(["U64.L04.a02", "U64.L04.a07"])))).toEqual({ lectura: true, escritura: true, interaccion: true });
+    expect(byPart(levelCheckFromRun(check, run(["U64.L04.a02", "U64.L04.a03"]))).lectura).toBe(false);
+    expect(byPart(levelCheckFromRun(check, run(["U64.L04.a07", "U64.L04.a11"]))).escritura).toBe(false);
+    expect(byPart(levelCheckFromRun(check, run(["U64.L04.a13"]))).interaccion).toBe(false);
   });
 });

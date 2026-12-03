@@ -2,6 +2,7 @@
 // after a conjunction (*para que, cuando, aunque…*), argument markers and
 // concessions, and the B2 rubric note. Server-only, like the units that use
 // them.
+import { esc } from "./a1";
 import { at } from "./a2";
 import { CLITICS, IND_SLIP, SUBJ } from "./b1";
 
@@ -130,3 +131,42 @@ export const CALM = `(?!.*!{2,})(?!.*\\?{2,})(?!.*${at("(idiotas?|in[uú]til(es)
 export const DEADLINE = "(plazo|d[ií]as h[aá]biles|a m[aá]s tardar|antes del?|en (los pr[oó]ximos )?[0-9a-z]+ d[ií]as)";
 /** Everything a formal email needs. */
 export const FORMAL_EMAIL = `(?=.*${at(GREET)})(?=.*${at(MOTIVE)})(?=.*${at(CLOSE)})${NO_TU}${NO_GREET_COMMA}`;
+
+// ---------------------------------------------------------------------------
+// Argumentative texts (Unit 53 on; rubric A) and summaries (Unit 62 on)
+
+/** Markers that organise an argument (G85). */
+export const ARG_MARK =
+  "(hoy en d[ií]a|se habla mucho de|en primer lugar|en segundo lugar|en tercer lugar|primero|por un lado|por otro lado|adem[aá]s|por [uú]ltimo|por ejemplo|es decir|por lo tanto|en conclusi[oó]n|en resumen|en definitiva|as[ií] que|sin embargo|en cambio|no obstante|aun as[ií]|de todos modos)";
+/** A concession (U50). */
+export const CONCEDE = "(aunque|es cierto que|es verdad que|si bien|a pesar de|tiene raz[oó]n|tienes raz[oó]n|reconozco que|entiendo que)";
+/** A clear position. */
+export const STANCE = "(estoy a favor|estoy en contra|creo que|pienso que|considero que|me parece que|mi postura|en mi opini[oó]n|desde mi punto de vista|yo s[ií] (creo|pienso)|no creo que)";
+/** A closing marker. */
+export const ARG_CLOSE = "(en resumen|en conclusi[oó]n|en definitiva|para terminar|para cerrar|en pocas palabras|por lo tanto)";
+/** At least n of the patterns, each a different one. */
+export function distinctN(n: number, patterns: readonly string[]): string {
+  const combos: string[] = [];
+  const walk = (from: number, chosen: number[]) => {
+    if (chosen.length === n) return void combos.push(chosen.map((i) => `(?=.*${patterns[i]})`).join(""));
+    for (let i = from; i < patterns.length; i++) walk(i + 1, [...chosen, i]);
+  };
+  walk(0, []);
+  return `(${combos.join("|")})`;
+}
+/** No run of six words copied from the source (punctuation between them ignored; runs with names are allowed). */
+export function noCopyFrom(source: string): string {
+  const tokens = source
+    .replace(/[«»"“”¿¡()]/g, "")
+    .split(/\s+/)
+    .map((w) => w.replace(/[.,;:!?]+$/, ""))
+    .filter(Boolean);
+  const grams = new Set<string>();
+  for (let i = 0; i + 6 <= tokens.length; i++) {
+    const run = tokens.slice(i, i + 6);
+    // Runs with a capitalised word (names such as *Museo del Ferrocarril de Santa María*) may be repeated.
+    if (run.some((w) => /^[A-ZÁÉÍÓÚÑ]/.test(w))) continue;
+    grams.add(run.map((w) => esc(w.toLowerCase())).join("[.,;:]? "));
+  }
+  return `(?!.*(${[...grams].join("|")}))`;
+}

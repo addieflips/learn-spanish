@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -85,6 +85,7 @@ describe("lesson content", () => {
     expect(UNITS[60].lessons.map((l) => l.id)).toEqual(lessonIds("U61", 6));
     expect(UNITS[61].lessons.map((l) => l.id)).toEqual(lessonIds("U62", 8));
     expect(UNITS[62].lessons.map((l) => l.id)).toEqual(lessonIds("U63", 5));
+    expect(UNITS[63].lessons.map((l) => l.id)).toEqual(lessonIds("U64", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3348,5 +3349,70 @@ describe("grading in Unit 63", () => {
     expect(g("U63.L05.a15", email.replace("en un plazo de quince días hábiles", "pronto")).correct).toBe(false);
     expect(g("U63.L05.a15", email.replace("Por eso,", "¡¡Es una vergüenza!! Por eso,")).correct).toBe(false);
     expect(g("U63.L05.a15", "Estimado ingeniero Vela: Le escribo para pedir un horario más largo. Le agradecería una respuesta en un plazo de diez días. Atentamente, Daniel.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 64", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const myText = "Hoy en día se habla mucho de las rentas por noche en el centro. En mi opinión, el ayuntamiento debe regularlas, pero no creo que sea buena idea prohibirlas. En primer lugar, cuando una casa se renta solo a turistas, el barrio pierde vecinos, y con ellos cierran los negocios de siempre, como la tortillería o la papelería de la esquina. Muchas familias tienen que mudarse lejos, donde pasan horas en el camión para llegar al trabajo. Además, las rentas suben para todos, porque los dueños comparan cualquier precio con lo que ganarían con los turistas. Es cierto que el turismo trae empleo y que muchas casas viejas se han arreglado gracias a él. Doña Carmen, por ejemplo, contrató a gente del barrio y compra en los negocios de aquí. Por eso, me parece importante distinguir entre una familia que renta un cuarto y una empresa que compra edificios completos. Por otro lado, propongo un registro obligatorio para que paguen impuestos todos los que rentan y para que cumplan las reglas de seguridad. El dinero de esos impuestos debería usarse para arreglar vivienda en el centro, siempre y cuando se rente a familias a un precio justo. Si se aplicaran estas medidas, los turistas seguirían llegando y los vecinos podrían quedarse. Sin embargo, nada de esto va a funcionar hasta que participen los vecinos en las decisiones, porque son ellos quienes conocen el barrio. Además, cualquier regla debería revisarse cada año, ya que el turismo cambia muy rápido y lo que hoy funciona mañana puede quedarse corto. En conclusión, el centro necesita visitantes, pero sobre todo necesita gente que viva en él todo el año.";
+  const homeText = "Hoy en día muchas empresas se preguntan si deben pedir que sus empleados vuelvan a la oficina todos los días. En mi opinión, no es necesario, si bien el equipo debe verse en persona con frecuencia. Lo digo por experiencia, porque desde hace dos años trabajo en casa tres días a la semana y el resto en la oficina. En primer lugar, trabajar desde casa ahorra tiempo y dinero. Una persona que vive lejos puede perder dos horas al día en el tráfico, y ese tiempo lo podría usar para descansar o para estar con su familia. Además, muchas tareas se hacen mejor en silencio, sin interrupciones. Es cierto que en la oficina se aprende mucho de los compañeros, sobre todo al principio, y también es verdad que algunas personas se sienten solas en casa. Por eso, propongo un modelo mixto: dos o tres días en la oficina y el resto en casa, para que se conozcan los equipos sin que se pierdan las ventajas del trabajo a distancia. Por otro lado, la empresa debería ayudar a quien trabaja desde casa con una buena silla o con el internet, ya que no todos tienen un espacio cómodo. También es importante que haya reglas claras sobre los horarios, para que nadie tenga que contestar mensajes a medianoche. No creo que mejore nada obligar a todos a volver cada día; al contrario, es posible que los mejores empleados busquen otro trabajo. Si me pidieran ir todos los días, yo lo pensaría dos veces antes de quedarme. En conclusión, la oficina no debería ser una obligación diaria, sino un lugar de encuentro que tenga sentido para el trabajo de cada equipo.";
+  const complaint = "Asunto: Vuelo 512 cancelado, reservación SAZ-2087. Estimados señores: Les escribo en relación con la cancelación de mi vuelo 512 de Guadalajara a Tijuana del viernes 20. Recibí su correo con la oferta de un vale por $1,500, pero me temo que no me resuelve el problema. Viajo a la boda de mi hermana el sábado 21 y ya pagué dos noches de hotel en Tijuana que no puedo cancelar. Entiendo que las cancelaciones por motivos operativos a veces son inevitables. Sin embargo, les propongo lo siguiente: que me cambien sin costo a otro vuelo que llegue antes del sábado al mediodía, siempre y cuando sea con su aerolínea o con una aerolínea asociada, y que me reembolsen la primera noche de hotel. Si no fuera posible, les agradecería que me devolvieran el importe completo del boleto. Les pido una respuesta en un plazo de dos días hábiles, ya que la boda es muy pronto. Quedo atento a su respuesta. Atentamente, Daniel Ortiz.";
+
+  test("two positions on the same issue", () => {
+    expect(g("U64.L01.a03", "Un registro, un límite de 90 noches y un impuesto.").correct).toBe(true);
+    expect(g("U64.L01.a03", "Un registro y un impuesto.").correct).toBe(false);
+    expect(g("U64.L01.a05", "Las dos quieren un registro obligatorio.").correct).toBe(true);
+    expect(g("U64.L01.a06", "Carmen").correct).toBe(true);
+    expect(g("U64.L01.a07", "Carmen").correct).toBe(false);
+    expect(g("U64.L01.a09", "La columnista pide que se limiten las rentas por noche para proteger a los vecinos. Doña Carmen, en cambio, solo acepta un registro porque el límite cerraría su hostal.").correct).toBe(true);
+    expect(g("U64.L01.a09", "La columnista pide que se limiten las rentas por noche para proteger a los vecinos y tiene toda la razón en lo que dice.").correct).toBe(false);
+  });
+
+  test("the argumentative text follows rubric A", () => {
+    const mine = myText.replace("Doña Carmen, por ejemplo, contrató", "Una vecina mía, por ejemplo, contrató");
+    expect(g("U64.L02.a06", mine).correct).toBe(true);
+    // Without the concession, or with the conditional after si, or too short, it doesn't count.
+    expect(g("U64.L02.a06", mine.replace("Es cierto que el turismo", "El turismo")).correct).toBe(false);
+    expect(g("U64.L02.a06", mine.replace("Si se aplicaran", "Si se aplicarían")).correct).toBe(false);
+    expect(g("U64.L02.a06", mine.replace("para que paguen impuestos", "para que pagan impuestos")).correct).toBe(false);
+    expect(g("U64.L02.a06", mine.split(". ").slice(0, 8).join(". ")).correct).toBe(false);
+    // Six words in a row copied from the column don't count.
+    expect(g("U64.L02.a06", mine.replace("En conclusión,", "Las familias que rentan tienen que irse a colonias lejanas. En conclusión,")).correct).toBe(false);
+  });
+
+  test("negotiation turns", () => {
+    expect(g("U64.L03.a03", "Buenas tardes. Quisiera rentar su salón el sábado 14 para setenta personas, de cinco a once. ¿Qué precio tiene?").correct).toBe(true);
+    expect(g("U64.L03.a03", "Hola, ¿tienes el salón libre el sábado para setenta personas? ¿Cuánto cuesta?").correct).toBe(false);
+    expect(g("U64.L03.a04", "Me temo que es mucho para nosotros. Le ofrezco nueve mil si incluye las sillas y las mesas.").correct).toBe(true);
+    expect(g("U64.L03.a04", "Doce mil está bien.").correct).toBe(false);
+    expect(g("U64.L03.a05", "De acuerdo con los diez mil. ¿Podríamos pagar la mitad ahora y la mitad el día del evento?").correct).toBe(true);
+    expect(g("U64.L03.a05", "No, no le doy nada hoy.").correct).toBe(false);
+    expect(g("U64.L03.a06", "Lo entiendo. Si le pago el depósito hoy, ¿podría guardarme la fecha al mismo precio?").correct).toBe(true);
+    expect(g("U64.L03.a07", "Perfecto, entonces quedamos en que es el sábado por diez mil. ¿Me manda la confirmación por correo?").correct).toBe(true);
+    expect(g("U64.L03.a07", "Gracias, adiós.").correct).toBe(false);
+  });
+
+  test("B2 level check: reading, writing and interaction", () => {
+    expect(g("U64.L04.a02", "No está en contra; propone adaptar la ciudad.").correct).toBe(true);
+    expect(g("U64.L04.a05", "No, solo en el área de picnic y con reservación.").correct).toBe(true);
+    expect(g("U64.L04.a05", "Sí, puede.").correct).toBe(false);
+    expect(g("U64.L04.a06", "Necesita permiso con cinco días hábiles de anticipación.").correct).toBe(true);
+    expect(g("U64.L04.a07", "te conectas")).toMatchObject({ correct: false, errorTag: "para-que-indicativo" });
+    expect(g("U64.L04.a08", "viviría")).toMatchObject({ correct: false, errorTag: "si-condicional" });
+    expect(g("U64.L04.a09", "llegará")).toMatchObject({ correct: false, errorTag: "cuando-futuro" });
+    expect(g("U64.L04.a10", "salió")).toMatchObject({ correct: false, errorTag: "pluscuam-por-preterito" });
+    const home = homeText.replace("ahorra tiempo y dinero", "nos ahorra tiempo y bastante dinero");
+    expect(g("U64.L04.a11", home).correct).toBe(true);
+    expect(g("U64.L04.a11", home.replace("No creo que mejore", "No creo que mejora")).correct).toBe(false);
+    const email = complaint.replace("Daniel Ortiz", "Kim Lee").replace("dos días hábiles", "tres días hábiles");
+    expect(g("U64.L04.a12", email).correct).toBe(true);
+    expect(g("U64.L04.a12", email.replace("Estimados señores:", "Estimados señores,")).correct).toBe(false);
+    expect(g("U64.L04.a12", email.replace("les agradecería que me devolvieran", "¿me puedes devolver")).correct).toBe(false);
+    expect(g("U64.L04.a12", email.replace("Les pido una respuesta en un plazo de tres días hábiles, ya que", "¡¡Respondan ya!! Porque")).correct).toBe(false);
+    expect(g("U64.L04.a13", "Gracias, pero el domingo no me sirve. ¿Podría ponerme en un vuelo el sábado, siempre que llegue antes de las doce?").correct).toBe(true);
+    expect(g("U64.L04.a13", "Oye, eso no me sirve, ¿puedes cambiarme al sábado si hay lugar?").correct).toBe(false);
+    expect(g("U64.L04.a14", "De acuerdo, acepto el sábado. ¿El reembolso del hotel a quién se lo pido?").correct).toBe(true);
+    expect(g("U64.L04.a15", "Muy bien. Entonces quedamos en que viajo el sábado temprano. ¿Me lo confirma por correo?").correct).toBe(true);
   });
 });

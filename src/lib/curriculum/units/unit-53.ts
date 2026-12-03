@@ -18,7 +18,7 @@ import { pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, times } from "./a2";
-import { CAUSE, PARA_QUE, RUBRIC_NOTE, noIndAfter, subjAfter } from "./b2";
+import { ARG_CLOSE, ARG_MARK, CAUSE, CONCEDE, PARA_QUE, RUBRIC_NOTE, STANCE, noIndAfter, subjAfter } from "./b2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_53_CONTENT_KEY = "sobremesa-lesson-content-u53";
@@ -26,15 +26,6 @@ export const UNIT_53_CONTENT_KEY = "sobremesa-lesson-content-u53";
 // ---------------------------------------------------------------------------
 // Pattern snippets and feedback
 
-/** Markers that organise an argument (G85). */
-const MARK =
-  "(hoy en d[ií]a|se habla mucho de|en primer lugar|en segundo lugar|en tercer lugar|primero|por un lado|por otro lado|adem[aá]s|por [uú]ltimo|por ejemplo|es decir|por lo tanto|en conclusi[oó]n|en resumen|en definitiva|as[ií] que|sin embargo|en cambio|no obstante|aun as[ií]|de todos modos)";
-/** A concession (U50). */
-const CONCEDE = "(aunque|es cierto que|es verdad que|si bien|a pesar de|tiene raz[oó]n|tienes raz[oó]n|reconozco que|entiendo que)";
-/** A clear position. */
-const STANCE = "(estoy a favor|estoy en contra|creo que|pienso que|considero que|me parece que|mi postura|en mi opini[oó]n|desde mi punto de vista|yo s[ií] (creo|pienso)|no creo que)";
-/** A closing marker. */
-const CLOSE = "(en resumen|en conclusi[oó]n|en definitiva|para terminar|para cerrar|en pocas palabras|por lo tanto)";
 /** Taking the floor politely. */
 const TAKE = "(perd[oó]n que (lo|la|te|los|las) interrump[a-záéíóúñü]*|si me permite|si me permites|una cosa|disculpe|disculpa|perdone|perdona|un momento|con todo respeto)";
 /** Taking it back. */
@@ -138,7 +129,7 @@ const L01: Lesson = {
       "G85",
       "*Escribe* un párrafo sobre el celular en la escuela: una ventaja y una desventaja, con al menos cuatro marcadores.",
       PHONE,
-      `^${words(35)}${times(4, MARK)}(?!(en conclusi[oó]n|en resumen))${notCopy(PHONE)}${PARA}$`,
+      `^${words(35)}${times(4, ARG_MARK)}(?!(en conclusi[oó]n|en resumen))${notCopy(PHONE)}${PARA}$`,
       "What counts: 35 words or more and four markers (*hoy en día, por un lado, por ejemplo, por otro lado, por lo tanto…*), with *en conclusión* only at the end.",
       { long: true },
     ),
@@ -297,7 +288,7 @@ const L03: Lesson = {
       "P14",
       "La moderadora pide una última palabra. *Cierra* tu intervención.",
       CLOSE_MODEL,
-      `^${words(10)}(?=.*${at(CLOSE)})${notCopy(CLOSE_MODEL)}${PARA}$`,
+      `^${words(10)}(?=.*${at(ARG_CLOSE)})${notCopy(CLOSE_MODEL)}${PARA}$`,
       "What counts: a closing formula (*en resumen, en conclusión, para terminar…*) and your position in one sentence.",
       { long: true, scene: MOD("Moderadora · «Mesa de café»", "Nos queda un minuto. Una última palabra, por favor.") },
     ),
@@ -346,7 +337,7 @@ const L04: Lesson = {
       "G85",
       "La moderadora te da la palabra. *Di* tu postura con dos argumentos ordenados.",
       OPEN,
-      `^${words(25)}(?=.*${at(STANCE)})${times(2, MARK)}${NO_IND_B21}${notCopy(OPEN)}${PARA}$`,
+      `^${words(25)}(?=.*${at(STANCE)})${times(2, ARG_MARK)}${NO_IND_B21}${notCopy(OPEN)}${PARA}$`,
       "What counts: a clear position (*estoy a favor/en contra, creo que…*) and two arguments with markers (*en primer lugar, además, por ejemplo…*).",
       { long: true, scene: SCENE("Bienvenidos. Usted eligió el tema de hoy. ¿Cuál es su postura? Adelante.") },
     ),
@@ -373,7 +364,7 @@ const L04: Lesson = {
       "G85",
       "*Cierra* el debate con tu postura.",
       END,
-      `^${words(10)}(?=.*${at(CLOSE)})${NO_IND_B21}${notCopy(END)}${PARA}$`,
+      `^${words(10)}(?=.*${at(ARG_CLOSE)})${NO_IND_B21}${notCopy(END)}${PARA}$`,
       "What counts: a closing marker (*en resumen, en conclusión…*) and your position.",
       { long: true, scene: SCENE("Se nos acaba el tiempo. Su conclusión, por favor.") },
     ),
@@ -447,7 +438,7 @@ const L05: Lesson = {
       "G85",
       "*Escribe* un texto argumentativo (200–300 palabras) sobre uno de los temas del curso: el celular en la escuela, el trabajo desde casa, las calles peatonales o la semana de cuatro días. Incluye tu postura, dos argumentos con marcadores, una concesión, tres cláusulas distintas con subjuntivo (*para que, cuando, aunque, no creo que, alguien que…*) y una conclusión.",
       MY_TEXT,
-      `^${words(200)}(?!(\\S+\\s+){330})(?=.*${at(STANCE)})${times(2, MARK)}(?=.*${at(CONCEDE)})${THREE_B21}${NO_IND_B21}(?=.*${at(CLOSE)})${notCopy(MY_TEXT)}${PARA}$`,
+      `^${words(200)}(?!(\\S+\\s+){330})(?=.*${at(STANCE)})${times(2, ARG_MARK)}(?=.*${at(CONCEDE)})${THREE_B21}${NO_IND_B21}(?=.*${at(ARG_CLOSE)})${notCopy(MY_TEXT)}${PARA}$`,
       "What counts: 200–300 words, a position, two markers, a concession, three different B2.1 clauses with the subjunctive, and a conclusion. The overall judgement is «pendiente de revisión».",
       { long: true, placeholder: "tu texto" },
     ),

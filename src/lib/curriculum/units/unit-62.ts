@@ -15,9 +15,9 @@
 // until the reviewed audio exists.
 import { pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
-import { esc, notCopy, own, read, turn, words, wrapup, write } from "./a1";
+import { notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, times } from "./a2";
-import { RUBRIC_NOTE } from "./b2";
+import { RUBRIC_NOTE, noCopyFrom } from "./b2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_62_CONTENT_KEY = "sobremesa-lesson-content-u62";
@@ -52,22 +52,6 @@ const CITE =
 const MARK =
   "(en primer lugar|en segundo lugar|adem[aá]s|por otro lado|por un lado|sin embargo|no obstante|por lo tanto|por eso|en conclusi[oó]n|en resumen|para terminar|por ejemplo|en cambio|aun as[ií]|es cierto que|aunque|as[ií] que)";
 
-/** No run of six words copied from the source (punctuation between them ignored; runs with names are allowed). */
-function noCopyFrom(source: string): string {
-  const tokens = source
-    .replace(/[«»"“”¿¡()]/g, "")
-    .split(/\s+/)
-    .map((w) => w.replace(/[.,;:!?]+$/, ""))
-    .filter(Boolean);
-  const grams = new Set<string>();
-  for (let i = 0; i + 6 <= tokens.length; i++) {
-    const run = tokens.slice(i, i + 6);
-    // Runs with a capitalised word (names such as *Museo del Ferrocarril de Santa María*) may be repeated.
-    if (run.some((w) => /^[A-ZÁÉÍÓÚÑ]/.test(w))) continue;
-    grams.add(run.map((w) => esc(w.toLowerCase())).join("[.,;:]? "));
-  }
-  return `(?!.*(${[...grams].join("|")}))`;
-}
 
 const loCualQue = (answer: string) => ({ answer, feedback: "To comment on the whole idea, *lo cual* or *lo que*: *que* alone would refer to the last noun.", tag: "lo-cual-que" });
 const cualSinLo = (answer: string) => ({ answer, feedback: "*El cual* needs a masculine noun before it; for the whole idea, *lo cual*.", tag: "cual-sin-lo" });
