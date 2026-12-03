@@ -81,7 +81,18 @@ export interface ReviewCandidate {
   receptiveOnly?: boolean;
   /** Concepts this one is often confused with (VocabularyRelation "confusion"). */
   confusedWith?: string[];
+  /**
+   * Wrong answers on this concept in the recent past (Tarjeta 06 §5D, §8:
+   * recurring errors). From REPEATED_ERRORS on, the concept may come back for
+   * reinforcement before it is due, in a few reserved places.
+   */
+  recentErrors?: number;
 }
+
+/** Wrong answers in the recent window that make a concept worth reinforcing. */
+export const REPEATED_ERRORS = 2;
+/** A reinforcement item waits at least this long since it was last seen (no drilling). */
+export const REINFORCE_GAP_MINUTES = 12 * 60;
 
 export interface ReviewItem {
   conceptId: string;
@@ -124,17 +135,40 @@ export function selectReview(candidates: ReviewCandidate[], options: ReviewOptio
       const rest = restMinutes(schedule?.strength ?? 0, dir);
       const overdue = schedule ? Math.min((now.getTime() - schedule.dueAt.getTime()) / 60000 / rest, 3) : 1;
       const weakness = 1 - (schedule?.strength ?? 0) / MAX_STRENGTH;
-      return { c, dir, score: c.importance * 2 + overdue + weakness };
+      // A concept with repeated recent errors is more at risk.
+      const errors = (c.recentErrors ?? 0) >= REPEATED_ERRORS ? 1 : 0;
+      return { c, dir, score: c.importance * 2 + overdue + weakness + errors };
     })
     .filter((x): x is { c: ReviewCandidate; dir: Direction; score: number } => x !== null)
     .sort((a, b) => b.score - a.score);
 
+  // Reinforcement: concepts with repeated recent errors that aren't due yet
+  // get a few reserved places (about a quarter of the session), so a mistake
+  // brings a word back soon without ever turning review into a drill.
+  const dueIds = new Set(scored.map((x) => x.c.conceptId));
+  const reinforce = candidates
+    .filter(
+      (c) =>
+        (c.recentErrors ?? 0) >= REPEATED_ERRORS &&
+        !dueIds.has(c.conceptId) &&
+        (!c.lastSeenAt || (now.getTime() - c.lastSeenAt.getTime()) / 60000 >= Math.max(minGap, REINFORCE_GAP_MINUTES)),
+    )
+    .sort((a, b) => (b.recentErrors ?? 0) - (a.recentErrors ?? 0) || b.importance - a.importance)
+    .slice(0, capacity >= 3 ? Math.max(1, Math.floor(capacity / 4)) : 0);
+  const dueCapacity = capacity - reinforce.length;
+
   const items: ReviewItem[] = [];
   const chosen = new Set<string>();
+  for (const c of reinforce) {
+    const dir = weakerDirection(c);
+    items.push({ conceptId: c.conceptId, direction: dir, activityType: pickActivity(dir, c.lastActivityType), reason: "refuerzo" });
+    chosen.add(c.conceptId);
+  }
   for (const { c, dir } of scored) {
-    if (items.length >= capacity) break;
+    if (items.length >= capacity || items.length - reinforce.length >= dueCapacity) break;
     if (chosen.has(c.conceptId)) continue;
-    items.push({ conceptId: c.conceptId, direction: dir, activityType: pickActivity(dir, c.lastActivityType), reason: "vencido" });
+    const repeated = (c.recentErrors ?? 0) >= REPEATED_ERRORS;
+    items.push({ conceptId: c.conceptId, direction: dir, activityType: pickActivity(dir, c.lastActivityType), reason: repeated ? "refuerzo" : "vencido" });
     chosen.add(c.conceptId);
     for (const other of c.confusedWith ?? []) {
       if (items.length >= capacity || chosen.has(other)) continue;
@@ -146,6 +180,13 @@ export function selectReview(candidates: ReviewCandidate[], options: ReviewOptio
     }
   }
   return items;
+}
+
+/** For reinforcement: the weaker direction the learner has a schedule for. */
+function weakerDirection(c: ReviewCandidate): Direction {
+  if (c.receptiveOnly || !c.productive) return "receptiva";
+  if (!c.receptive) return "productiva";
+  return c.productive.strength <= c.receptive.strength ? "productiva" : "receptiva";
 }
 
 /** The direction to review now: the weaker one that is due, or null. */

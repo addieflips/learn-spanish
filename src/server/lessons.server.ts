@@ -28,7 +28,7 @@ import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 import { clipFor } from "./audio.server";
 import { loadPlacement, type Placement } from "./placement-result.server";
 import { db as getDatabase } from "./db.server";
-import { recordEvidenceIn } from "./evidence.server";
+import { conceptIdFor, conceptKindFor, recordEvidenceIn } from "./evidence.server";
 import { saveLessonTextIn } from "./journal-store.server";
 import type { LessonProgressRow, PoolClient } from "./lesson-progress.server";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
@@ -95,6 +95,15 @@ export interface LessonSession {
    */
   spacedAfterDay: string | null;
   next: { slug: string; title: string } | null;
+  /**
+   * New words (Tarjeta 06 §11): how many vocabulary senses the learner first
+   * met on each of the last few local days, and how many senses each activity
+   * of this lesson would introduce for the first time, and how many of today's
+   * came from this lesson. A lesson is never split: the page suggests a rest
+   * only when the words met in *other* lessons today already reach the day's
+   * amount, and says so on the wrap-up.
+   */
+  newWords: { firstMetByDay: Record<string, number>; lessonFirstMetByDay: Record<string, number>; perActivity: number[] };
 }
 
 export interface AnswerResult {
@@ -420,6 +429,8 @@ export async function getLessonSessionData(slug: string): Promise<LessonSession 
     spacedAfterDay = last?.day ?? null;
   }
 
+  const newWords = await newWordsFor(learnerId, lesson);
+
   const nextLesson = unit.lessons[index + 1];
   return {
     unit: { slug: unit.slug, number: unit.number, title: unit.title },
@@ -439,7 +450,52 @@ export async function getLessonSessionData(slug: string): Promise<LessonSession 
     unfinishedEarlier,
     spacedAfterDay,
     next: nextLesson ? { slug: nextLesson.slug, title: nextLesson.title } : null,
+    newWords,
   };
+}
+
+/** See LessonSession.newWords. */
+async function newWordsFor(learnerId: string | null, lesson: Lesson): Promise<LessonSession["newWords"]> {
+  const known = new Set<string>();
+  const firstMetByDay: Record<string, number> = {};
+  const lessonFirstMetByDay: Record<string, number> = {};
+  const lessonWords = new Set(
+    lesson.activities
+      .flatMap((a) => (a.kind === "explain" ? a.concepts : a.kind === "wrapup" ? [] : [a.concept]))
+      .map(conceptIdFor)
+      .filter((id) => conceptKindFor(id) === "lexico"),
+  );
+  if (learnerId) {
+    const rows = await getDatabase().sql<{ concept_id: string; first_day: string }>`
+      SELECT concept_id, to_char(min(local_day), 'YYYY-MM-DD') AS first_day
+        FROM evidence_events
+       WHERE learner_id = ${learnerId} AND concept_kind = 'lexico'
+       GROUP BY concept_id`;
+    const counts: Record<string, number> = {};
+    const lessonCounts: Record<string, number> = {};
+    for (const r of rows) {
+      known.add(r.concept_id);
+      counts[r.first_day] = (counts[r.first_day] ?? 0) + 1;
+      if (lessonWords.has(r.concept_id)) lessonCounts[r.first_day] = (lessonCounts[r.first_day] ?? 0) + 1;
+    }
+    // Only the latest few days matter (the page looks up its own today).
+    for (const day of Object.keys(counts).sort().reverse().slice(0, 3)) {
+      firstMetByDay[day] = counts[day];
+      if (lessonCounts[day]) lessonFirstMetByDay[day] = lessonCounts[day];
+    }
+  }
+  const perActivity = lesson.activities.map((a) => {
+    const ids = a.kind === "explain" ? a.concepts : a.kind === "wrapup" ? [] : [a.concept];
+    let n = 0;
+    for (const raw of ids) {
+      const id = conceptIdFor(raw);
+      if (conceptKindFor(id) !== "lexico" || known.has(id)) continue;
+      known.add(id);
+      n++;
+    }
+    return n;
+  });
+  return { firstMetByDay, lessonFirstMetByDay, perActivity };
 }
 
 // ---------------------------------------------------------------------------
