@@ -8,18 +8,18 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6653 |
-| Sentidos (conceptos) | 6672 |
+| Entradas | 6659 |
+| Sentidos (conceptos) | 6678 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
 | Formas (género, artículo, plural, verbo) | 2637 |
-| Ejemplos | 8017 |
+| Ejemplos | 8023 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 354 |
 | Grupos pedagógicos | 10 |
-| Enlaces con lecciones de la Tarjeta 05 | 1527 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2382 |
 | Errores | 0 |
-| Avisos | 175 |
+| Avisos | 181 |
 
 ## 2. Cobertura de los campos
 
@@ -27,11 +27,11 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 676 | 10 % |
-| Categoría | 6603 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 1192 | 18 % |
+| Categoría | 6609 | 99 % |
 | Definición en español | 676 | 10 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3627 | 55 % |
+| Sílaba tónica | 3627 | 54 % |
 | Dos ejemplos o más | 675 | 10 % |
 | Colocaciones | 243 | 4 % |
 | Situación | 96 | 1 % |
@@ -45,14 +45,14 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 
 | Nivel | Sentidos |
 |---|---|
-| Pre-A1 | 232 |
-| A1 | 444 |
-| A2 | 0 |
-| B1 | 0 |
-| B2 | 0 |
+| Pre-A1 | 243 |
+| A1 | 468 |
+| A2 | 345 |
+| B1 | 103 |
+| B2 | 33 |
 | C1 | 0 |
 | C2 | 0 |
-| Sin asignar | 5977 |
+| Sin asignar | 5467 |
 
 ## 4. Categorías
 
@@ -60,7 +60,7 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 |---|---|
 | Trabajo y estudios | 1348 |
 | Acciones y actividades | 927 |
-| Interacción social y conversaciones | 867 |
+| Interacción social y conversaciones | 873 |
 | Descripciones y características | 377 |
 | Ideas y conceptos | 278 |
 | Palabras para unir y relacionar | 265 |
@@ -113,7 +113,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 76 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 82 |
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
@@ -122,7 +122,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
 
-### El ejemplo no muestra la palabra (76)
+### El ejemplo no muestra la palabra (82)
 
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
 - `ciudad-supermercado` «supermercado» no aparece en «Paso al súper por leche.»
@@ -184,7 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `avanzado-modismos-llover-sobre-mojado` «llover sobre mojado» no aparece en «Perdí el trabajo y luego se enfermó mi mamá: llueve sobre mojado.»
 - `avanzado-modismos-dar-en-el-clavo` «dar en el clavo» no aparece en «Diste en el clavo con el regalo; le encantó.»
 - `avanzado-modismos-estar-como-pez-en-el-agua` «estar como pez en el agua» no aparece en «En la cocina mi papá está como pez en el agua.»
-- … y 16 más.
+- … y 22 más.
 
 ### Sentido sin categoría (50)
 

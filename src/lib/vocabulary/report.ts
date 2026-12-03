@@ -40,7 +40,7 @@ export function buildReport(c: VocabularyCatalogue, issues: Issue[]): string {
   lines.push(`| Relaciones | ${c.relations.length} |`);
   lines.push(`| Colocaciones | ${c.collocations.length} |`);
   lines.push(`| Grupos pedagógicos | ${c.groups.length} |`);
-  lines.push(`| Enlaces con lecciones de la Tarjeta 05 | ${c.courseLinks.length} |`);
+  lines.push(`| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | ${c.courseLinks.length} |`);
   lines.push(`| Errores | ${issues.filter((i) => i.severity === "error").length} |`);
   lines.push(`| Avisos | ${issues.filter((i) => i.severity === "aviso").length} |`);
   lines.push("");
