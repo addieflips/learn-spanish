@@ -9,7 +9,27 @@
 //     checks find candidates; people decide (Tarjeta 06 §9: "las decisiones
 //     lingüísticas importantes deben poder revisarse y aprobarse por una persona").
 //     Warnings go to the vocabulary report, not to CI.
-import { LESSONS_BY_ID } from "../curriculum";
+import { LESSONS_BY_ID, UNITS } from "../curriculum";
+import { DECKS } from "../decks";
+import { DECK_FUNCTIONS, FUNCTIONS_BY_ID } from "./functions";
+import { ACTIVITY_TYPES } from "./mastery";
+import { COMMON_ERROR_KINDS, TRACKS } from "./types";
+
+const TRACK_SET = new Set<string>(TRACKS);
+const ERROR_KINDS = new Set<string>(COMMON_ERROR_KINDS);
+const DECK_SLUGS = new Set(DECKS.map((d) => d.slug));
+/** Every error tag a lesson puts on a wrong answer. */
+const LESSON_TAGS = new Set(
+  UNITS.flatMap((u) =>
+    u.lessons.flatMap((l) =>
+      l.activities.flatMap((a) => {
+        if (a.kind === "choice") return Object.values(a.wrong ?? {}).flatMap((w) => (w.tag ? [w.tag] : []));
+        if (a.kind === "type") return [...(a.wrong ?? []), ...(a.accepted ?? [])].flatMap((w) => (w.tag ? [w.tag] : []));
+        return [];
+      }),
+    ),
+  ),
+);
 import { CATEGORIES_BY_ID } from "./categories";
 import {
   CONTRAST_DECK,
@@ -72,6 +92,9 @@ export const CHECKS: Record<string, { severity: Severity; area: string; descript
   "sin-categoria": { severity: "aviso", area: "Organización", description: "Sentido sin categoría" },
   "definicion-compleja": { severity: "aviso", area: "Contenido pedagógico", description: "Definición demasiado larga para el nivel" },
   "grupo-pobre": { severity: "aviso", area: "Organización", description: "Grupo o sección con muy pocas palabras" },
+  "error-frecuente": { severity: "error", area: "Interferencia del inglés", description: "Un error frecuente con un tipo, una actividad, un sentido o una etiqueta de lección que no existen, o sin ejemplos" },
+  "funcion": { severity: "error", area: "Organización", description: "Una función comunicativa o una especialización fuera de su lista" },
+  "cambio": { severity: "error", area: "Versionado", description: "Un registro de cambios de un sentido que no existe, sin campos o sin resumen" },
   "enlace-ambiguo": { severity: "aviso", area: "Integración con cursos", description: "Una palabra de una lección coincide con varios sentidos: una persona debe elegir" },
 };
 
@@ -323,6 +346,47 @@ export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
     if (link.lesson && !lessons.has(link.lesson)) add("referencia-rota", `Lección ${link.lesson}`, m.id);
     if (!PUBLISHABLE_STATUSES.includes(m.status)) add("publicacion", `${link.lesson} usa ${m.id} (${m.status})`, m.id);
     if (link.needsReview) add("enlace-ambiguo", `${link.lesson} «${m.es}»: elegido ${m.id}`, m.id);
+  }
+
+  // Tarjeta 06 §16: functions, tracks, dialogues, deck views ------------------
+  for (const m of c.meanings) {
+    if (!TRACK_SET.has(m.track)) add("funcion", `Especialización «${m.track}»`, m.id);
+    if (m.functionId && !FUNCTIONS_BY_ID.has(m.functionId)) add("funcion", `Función «${m.functionId}»`, m.id);
+    if (!Number.isInteger(m.version) || m.version < 1) add("valor-invalido", `Versión «${m.version}»`, m.id);
+  }
+  for (const [deck, fn] of Object.entries(DECK_FUNCTIONS)) {
+    if (!FUNCTIONS_BY_ID.has(fn)) add("funcion", `El mazo ${deck} usa la función «${fn}»`);
+    if (!DECK_SLUGS.has(deck)) add("referencia-rota", `Función asignada a un mazo que no existe: ${deck}`);
+  }
+  for (const d of c.dialogues) {
+    if (!LESSONS_BY_ID.has(d.lessonId)) add("referencia-rota", `Diálogo de una lección que no existe: ${d.id}`);
+    for (const line of d.lines) for (const id of [...line.meaningIds, ...(line.knownIds ?? [])]) if (!c.meaningsById.has(id)) add("referencia-rota", `Diálogo ${d.id} cita ${id}`);
+  }
+  for (const dl of c.deckLinks) for (const id of dl.meaningIds) if (!c.meaningsById.has(id)) add("referencia-rota", `Mazo ${dl.deckSlug} cita ${id}`);
+
+  // English-transfer errors (§6): a person reviews before publishing ---------
+  const seenErrors = new Set<string>();
+  for (const e of c.commonErrors) {
+    if (seenErrors.has(e.id)) add("id-duplicado", `Error frecuente repetido: ${e.id}`, e.id);
+    seenErrors.add(e.id);
+    if (!ERROR_KINDS.has(e.kind)) add("error-frecuente", `Tipo «${e.kind}»`, e.id);
+    if (!ACTIVITY_TYPES[e.activity]) add("error-frecuente", `Actividad «${e.activity}»`, e.id);
+    if (!LEVELS.has(e.level)) add("valor-invalido", `Nivel «${e.level}»`, e.id);
+    if (!STATUS.has(e.status)) add("valor-invalido", `Estado «${e.status}»`, e.id);
+    if (!e.wrongExample.trim() || !e.fixedExample.trim() || !e.why.trim()) add("error-frecuente", "Falta la explicación o un ejemplo", e.id);
+    if (normalize(e.wrongExample) === normalize(e.fixedExample)) add("error-frecuente", "El ejemplo corregido es igual al incorrecto", e.id);
+    for (const id of e.meaningIds) {
+      if (!c.meaningsById.has(id)) add("error-frecuente", `Cita ${id}, que no existe`, e.id);
+      else if (c.aliases.has(id)) add("error-frecuente", `Cita el alias ${id}: usa ${c.aliases.get(id)}`, e.id);
+    }
+    for (const tag of e.errorTags) if (!LESSON_TAGS.has(tag)) add("error-frecuente", `Etiqueta «${tag}» que ninguna lección usa`, e.id);
+    if (PUBLISHABLE_STATUSES.includes(e.status) && !e.review?.by) add("publicacion", "Error frecuente publicado sin revisión de una persona", e.id);
+  }
+
+  // Change log (§13) --------------------------------------------------------
+  for (const ch of c.changes) {
+    if (!c.meaningsById.has(ch.meaningId)) add("cambio", `Cambio de un sentido que no existe: ${ch.meaningId}`);
+    if (!ch.fields.length || !ch.summary.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(ch.on)) add("cambio", "Cambio sin campos, resumen o fecha", ch.meaningId);
   }
 
   return issues;

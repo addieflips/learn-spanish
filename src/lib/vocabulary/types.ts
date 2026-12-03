@@ -22,7 +22,17 @@ export const CEFR_LEVELS = ["Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"] as con
 export type Cefr = (typeof CEFR_LEVELS)[number];
 
 /** Tarjeta 06 §2A: what kind of item this is. */
-export const ENTRY_TYPES = ["palabra", "expresion", "frase", "colocacion", "construccion"] as const;
+export const ENTRY_TYPES = [
+  "palabra",
+  "expresion",
+  "frase",
+  "colocacion",
+  "construccion",
+  /** A sentence frame with a slot: «un cuarto para…», «¿Me da…?» (§16 C5). */
+  "patron",
+  /** A common question (and the answers it expects): «¿Cómo te llamas?» (§16 C6). */
+  "pregunta",
+] as const;
 export type EntryType = (typeof ENTRY_TYPES)[number];
 
 /**
@@ -81,6 +91,14 @@ export type Variety = (typeof VARIETIES)[number];
 /** How the item sits in Mexican Spanish (Tarjeta 06 §2F). */
 export const MEXICAN_USES = ["general", "regional", "poco-usado-en-mexico"] as const;
 export type MexicanUse = (typeof MEXICAN_USES)[number];
+
+/**
+ * General CEFR progression, or the professional specialization that runs in
+ * parallel to it (Tarjeta 06 §16 E; CU4: offered only with a work goal).
+ * Professional is never a level: a simple work term can be A2.
+ */
+export const TRACKS = ["general", "profesional"] as const;
+export type Track = (typeof TRACKS)[number];
 
 export type Skill = "Au" | "Or" | "Le" | "Es" | "In";
 export type Direction = "receptiva" | "productiva";
@@ -166,6 +184,16 @@ export interface VocabularyMeaning {
   warnings?: string[];
   /** True when the item is taught for understanding only (e.g. Spain variants, slang). */
   receptiveOnly?: boolean;
+  /** General progression or the parallel professional specialization (§16 E). */
+  track: Track;
+  /** For phrases and sentences: what the learner does with it (see functions.ts). */
+  functionId?: string;
+  /**
+   * Content version: 1 + the changes recorded for this sense in
+   * data/changelog.ts. Evidence can store it so progress is read against the
+   * version the learner actually saw.
+   */
+  version: number;
 
   pronunciation: Pronunciation;
 
@@ -330,3 +358,111 @@ export const GROUP_SECTION_KINDS = [
   "expresiones",
 ] as const;
 export type GroupSectionKind = (typeof GROUP_SECTION_KINDS)[number];
+
+// ---------------------------------------------------------------------------
+// Tarjeta 06 §16 (3 Dec 2026): dialogues, decks as views, common errors, versions
+
+/** A communicative function (§16 C8): what a phrase is for. */
+export interface CommunicativeFunction {
+  id: string;
+  nameEs: string;
+  nameEn: string;
+}
+
+/**
+ * A dialogue is not a word (§16 C7): it has speakers and lines. It lives in a
+ * lesson; this index links each line to the senses it uses, so the words in
+ * a dialogue can be found, reviewed and reused.
+ */
+export interface VocabularyDialogue {
+  /** `${activityId}#d${n}`: permanent as long as the activity id is. */
+  id: string;
+  lessonId: string;
+  unit: string;
+  level: Cefr | null;
+  track: Track;
+  lines: {
+    who: string;
+    es: string;
+    en?: string;
+    /** Senses the line's own lesson teaches or practises: a reliable match. */
+    meaningIds: string[];
+    /**
+     * Other known words found by spelling (one clear sense, taught at or below
+     * this level). Automatic: good for suggesting review in context, but a
+     * person confirms before it's shown as a definition (cuarto «room» vs
+     * «un cuarto de cebolla»).
+     */
+    knownIds?: string[];
+  }[];
+}
+
+/**
+ * A deck is a way of presenting senses, not their identity (§16 D). The deck
+ * files still hold the card text; this view says which senses a deck shows
+ * and which units teach them, so a deck can be suggested next to a lesson.
+ */
+export interface VocabularyDeckLink {
+  deckSlug: string;
+  /** The senses the deck shows (an alias counts as its primary sense). */
+  meaningIds: string[];
+  track: Track;
+  /** Units whose lessons use at least DECK_UNIT_MIN of the deck's senses, most first. */
+  units: { unit: string; course: string; count: number }[];
+}
+
+export const COMMON_ERROR_KINDS = [
+  "falso-amigo",
+  "traduccion-literal",
+  "genero",
+  "articulo",
+  "estructura",
+  "ser-estar",
+  "pronunciacion",
+  "sin-equivalente",
+] as const;
+export type CommonErrorKind = (typeof COMMON_ERROR_KINDS)[number];
+
+/**
+ * An English-transfer error (Tarjeta 06 §6). Written as `borrador` and
+ * published only after a person reviews it (decision of 3 Dec 2026: human
+ * review before any false friend or common error reaches learners).
+ */
+export interface VocabularyCommonError {
+  id: string;
+  kind: CommonErrorKind;
+  /** The habit, in a few words: «actually → actualmente». */
+  error: string;
+  /** Why English speakers make it, at a learner's level (English). */
+  why: string;
+  /** What to say instead. */
+  correct: string;
+  wrongExample: string;
+  fixedExample: string;
+  /** Activity code (mastery.ts) that best practises the contrast. */
+  activity: string;
+  /** Senses involved; review brings them back together. */
+  meaningIds: string[];
+  /** Lesson error tags (`wrong[].tag`) that mean this error. */
+  errorTags: string[];
+  level: Cefr;
+  status: ContentStatus;
+  review?: Review;
+}
+
+/**
+ * One recorded change to a sense (§13 «registro de cambios importantes»).
+ * The test in tests/unit/vocabulary-versions.test.ts fails when a sense's
+ * meaning, pronunciation or examples change without an entry here.
+ */
+export interface VocabularyChange {
+  meaningId: string;
+  on: string;
+  fields: ("sentido" | "pronunciacion" | "ejemplos")[];
+  /** What changed and why. */
+  summary: string;
+  /** A change of meaning: activities that use the sense must be checked. */
+  significant: boolean;
+  /** The text before the change, kept for history. */
+  before?: string;
+}

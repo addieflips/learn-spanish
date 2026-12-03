@@ -17,7 +17,16 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 | Relaciones | 8 |
 | Colocaciones | 354 |
 | Grupos pedagógicos | 10 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2382 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2387 |
+| Entradas por tipo | expresion 753 · palabra 4304 · pregunta 384 · frase 1036 · colocacion 121 · patron 61 |
+| Especialización profesional | 1359 sentidos |
+| Con función comunicativa | 1021 |
+| Con prioridad del currículo (VF1) | 1195 |
+| Con prerrequisitos | 271 |
+| Diálogos de las lecciones indexados | 976 (2582 líneas) |
+| Mazos como vistas (con unidades sugeridas) | 285 (82) |
+| Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
+| Cambios registrados (significativos) | 0 (0) |
 | Errores | 0 |
 | Avisos | 181 |
 
@@ -27,7 +36,7 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1192 | 18 % |
+| Nivel MCER asignado (desde el currículo) | 1195 | 18 % |
 | Categoría | 6609 | 99 % |
 | Definición en español | 676 | 10 % |
 | IPA | 2 | 0 % |
@@ -49,10 +58,10 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | A1 | 468 |
 | A2 | 345 |
 | B1 | 103 |
-| B2 | 33 |
+| B2 | 36 |
 | C1 | 0 |
 | C2 | 0 |
-| Sin asignar | 5467 |
+| Sin asignar | 5464 |
 
 ## 4. Categorías
 
@@ -120,7 +129,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
 | Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
-Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `enlace-ambiguo`.
+Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `error-frecuente`, `funcion`, `cambio`, `enlace-ambiguo`.
 
 ### El ejemplo no muestra la palabra (82)
 

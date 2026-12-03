@@ -162,7 +162,7 @@ Hoy el modelo tiene cinco tipos de entrada (`palabra`, `expresion`, `frase`, `co
 | 5. Patrones de oración | Nuevo tipo `patron` | Se detectan por el hueco («…») |
 | 6. Preguntas y respuestas habituales | Nuevo tipo `pregunta` | Se detectan por «¿» inicial |
 | 7. Diálogos | Nueva entidad `VocabularyDialogue` (no es una entrada) | Índice de los diálogos de las lecciones con las palabras de cada línea enlazadas |
-| 8. Funciones comunicativas | Nuevo campo `function` (saludar, pedir, disculparse…) en las frases | Se asignan por situación |
+| 8. Funciones comunicativas | Nuevo campo `functionId` (lista fija de 26) en las frases | Se asignan desde los mazos organizados por función; nunca se adivinan |
 | 9. Vocabulario profesional | Campo `track: "profesional"` | Especialización paralela (sección 4) |
 | 10. Ejemplos y situaciones | `VocabularyExample` y `VocabularySituation` | Ninguno |
 
