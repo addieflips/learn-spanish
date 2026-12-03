@@ -8,6 +8,9 @@ import { PUBLISHABLE_STATUSES } from "~/lib/vocabulary/types";
 
 const cat = vocabularyCatalogue();
 const unitGroups = cat.groups.filter((g) => g.id.startsWith("grupo-u"));
+const wordsIn = (groupId: string, kind: string) =>
+  (cat.groups.find((g) => g.id === groupId)?.sections.find((s) => s.kind === kind)?.meaningIds ?? []).map((id) => cat.meaningsById.get(id)!.es);
+const everywhere = (kind: string) => new Set(unitGroups.flatMap((g) => wordsIn(g.id, kind)));
 
 describe("unit groups", () => {
   test("most units with vocabulary get a group named after the unit", () => {
@@ -45,6 +48,27 @@ describe("unit groups", () => {
           if (entry.entryType !== "palabra") continue;
           if (m.pos === "verbo") expect(s.kind, id).toBe("acciones");
           if (m.pos === "adjetivo") expect(s.kind, id).toBe("descripciones");
+        }
+  });
+
+  test("the letter and sound units (1–5) make no theme: their words are examples of a sound", () => {
+    for (const n of [1, 2, 3, 4, 5]) expect(unitGroups.some((g) => g.id === `grupo-u0${n}`)).toBe(false);
+    expect(unitGroups.some((g) => g.id === "grupo-u06")).toBe(true);
+  });
+
+  test("each section has one clear answer, for sorting", () => {
+    // Rooms are places, vehicles are things, a doctor is a person.
+    expect(everywhere("lugares")).toContain("cocina");
+    expect(everywhere("objetos")).toContain("carro");
+    expect(everywhere("personas")).toContain("doctor");
+    // Time words, adverbs, determiners and abstract nouns stay out of the scene.
+    const all = new Set(unitGroups.flatMap((g) => g.sections.filter((s) => s.kind !== "expresiones").flatMap((s) => wordsIn(g.id, s.kind))));
+    for (const w of ["hoy", "muy", "no", "mi", "ese", "otro", "beso", "lunes", "semana", "amor", "izquierda"]) expect(all.has(w), w).toBe(false);
+    for (const g of unitGroups)
+      for (const s of g.sections)
+        for (const id of s.meaningIds) {
+          const m = cat.meaningsById.get(id)!;
+          if (cat.entriesById.get(m.entryId)!.entryType === "palabra") expect(["sustantivo", "verbo", "adjetivo", "expresion", "frase", "interjeccion"], id).toContain(m.pos);
         }
   });
 });

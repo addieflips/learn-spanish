@@ -20,6 +20,7 @@ import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalEntryIdRouteImport } from './routes/journal.$entryId'
 import { Route as JournalNuevaRouteImport } from './routes/journal.nueva'
 import { Route as LeccionLessonSlugRouteImport } from './routes/leccion.$lessonSlug'
+import { Route as TemaGroupIdRouteImport } from './routes/tema.$groupId'
 import { Route as UnidadUnitSlugRouteImport } from './routes/unidad.$unitSlug'
 import { Route as YoIndexRouteImport } from './routes/yo.index'
 import { Route as YoAjustesRouteImport } from './routes/yo.ajustes'
@@ -80,6 +81,11 @@ const LeccionLessonSlugRoute = LeccionLessonSlugRouteImport.update({
   path: '/leccion/$lessonSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemaGroupIdRoute = TemaGroupIdRouteImport.update({
+  id: '/tema/$groupId',
+  path: '/tema/$groupId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UnidadUnitSlugRoute = UnidadUnitSlugRouteImport.update({
   id: '/unidad/$unitSlug',
   path: '/unidad/$unitSlug',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/journal/$entryId': typeof JournalEntryIdRoute
   '/journal/nueva': typeof JournalNuevaRoute
   '/leccion/$lessonSlug': typeof LeccionLessonSlugRoute
+  '/tema/$groupId': typeof TemaGroupIdRoute
   '/unidad/$unitSlug': typeof UnidadUnitSlugRoute
   '/yo/ajustes': typeof YoAjustesRoute
   '/yo/progreso': typeof YoProgresoRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/journal/$entryId': typeof JournalEntryIdRoute
   '/journal/nueva': typeof JournalNuevaRoute
   '/leccion/$lessonSlug': typeof LeccionLessonSlugRoute
+  '/tema/$groupId': typeof TemaGroupIdRoute
   '/unidad/$unitSlug': typeof UnidadUnitSlugRoute
   '/yo/ajustes': typeof YoAjustesRoute
   '/yo/progreso': typeof YoProgresoRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/journal/$entryId': typeof JournalEntryIdRoute
   '/journal/nueva': typeof JournalNuevaRoute
   '/leccion/$lessonSlug': typeof LeccionLessonSlugRoute
+  '/tema/$groupId': typeof TemaGroupIdRoute
   '/unidad/$unitSlug': typeof UnidadUnitSlugRoute
   '/yo/ajustes': typeof YoAjustesRoute
   '/yo/progreso': typeof YoProgresoRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/journal/$entryId'
     | '/journal/nueva'
     | '/leccion/$lessonSlug'
+    | '/tema/$groupId'
     | '/unidad/$unitSlug'
     | '/yo/ajustes'
     | '/yo/progreso'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/journal/$entryId'
     | '/journal/nueva'
     | '/leccion/$lessonSlug'
+    | '/tema/$groupId'
     | '/unidad/$unitSlug'
     | '/yo/ajustes'
     | '/yo/progreso'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/journal/$entryId'
     | '/journal/nueva'
     | '/leccion/$lessonSlug'
+    | '/tema/$groupId'
     | '/unidad/$unitSlug'
     | '/yo/ajustes'
     | '/yo/progreso'
@@ -218,6 +230,7 @@ export interface RootRouteChildren {
   JournalEntryIdRoute: typeof JournalEntryIdRoute
   JournalNuevaRoute: typeof JournalNuevaRoute
   LeccionLessonSlugRoute: typeof LeccionLessonSlugRoute
+  TemaGroupIdRoute: typeof TemaGroupIdRoute
   UnidadUnitSlugRoute: typeof UnidadUnitSlugRoute
   YoAjustesRoute: typeof YoAjustesRoute
   YoProgresoRoute: typeof YoProgresoRoute
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeccionLessonSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tema/$groupId': {
+      id: '/tema/$groupId'
+      path: '/tema/$groupId'
+      fullPath: '/tema/$groupId'
+      preLoaderRoute: typeof TemaGroupIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/unidad/$unitSlug': {
       id: '/unidad/$unitSlug'
       path: '/unidad/$unitSlug'
@@ -346,6 +366,7 @@ const rootRouteChildren: RootRouteChildren = {
   JournalEntryIdRoute: JournalEntryIdRoute,
   JournalNuevaRoute: JournalNuevaRoute,
   LeccionLessonSlugRoute: LeccionLessonSlugRoute,
+  TemaGroupIdRoute: TemaGroupIdRoute,
   UnidadUnitSlugRoute: UnidadUnitSlugRoute,
   YoAjustesRoute: YoAjustesRoute,
   YoProgresoRoute: YoProgresoRoute,

@@ -43,7 +43,7 @@ export function tabForPath(pathname: string): TabId {
 export function exploreSectionForPath(pathname: string): (typeof EXPLORE_SECTIONS)[number]["to"] | null {
   if (pathname === "/") return "/";
   if (startsWithSegment(pathname, "/camino") || startsWithSegment(pathname, "/unidad")) return "/camino";
-  if (startsWithSegment(pathname, "/vocabulario") || startsWithSegment(pathname, "/estudiar")) return "/vocabulario";
+  if (startsWithSegment(pathname, "/vocabulario") || startsWithSegment(pathname, "/estudiar") || startsWithSegment(pathname, "/tema")) return "/vocabulario";
   return null;
 }
 

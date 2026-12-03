@@ -10,13 +10,19 @@ import { pickNextDeck } from "~/lib/next-deck";
 import { SESSION_SIZE } from "~/lib/scheduling";
 import type { DeckInfo } from "~/server/catalog.server";
 import { ExploreNav } from "~/components/SectionNav";
-import { getHome, searchDecks } from "~/server/functions";
+import { getHome, getThemes, searchDecks } from "~/server/functions";
+import { ThemesSection } from "~/components/vocabulary/Themes";
 import type { DeckSummary } from "~/server/progress.server";
 
-// Explore → Vocabulario (Foundation blueprint §9.2): the word bank. Every deck
-// opens directly; deck study builds review strength and never counts as mastery.
+// Explore → Vocabulario (Foundation blueprint §9.2; Tarjeta 06 §15): words by
+// theme first (each unit's words as a scene, in context), then the word decks
+// for extra review. Every deck still opens directly; deck study builds review
+// strength and never counts as mastery.
 export const Route = createFileRoute("/vocabulario")({
-  loader: () => getHome(),
+  loader: async () => {
+    const [home, themes] = await Promise.all([getHome(), getThemes()]);
+    return { ...home, themes };
+  },
   head: () => ({ meta: [{ title: "Vocabulario · Sobremesa" }] }),
   component: VocabularioPage,
   pendingComponent: VocabularioPending,
@@ -272,31 +278,52 @@ function VocabularioPage() {
             Vocabulario
           </h1>
           <p className="mt-5 max-w-xl text-[1.04rem] leading-relaxed text-ink-soft">
-            {formatCount(data.cardsTotal)} Mexican Spanish words and phrases in {data.decks.length} decks, from your first{" "}
-            <span lang="es" className="display-italic text-ink">hola</span> to a polished call at work. Study any deck
-            whenever you like: the words you keep forgetting come back first. Lessons on{" "}
+            The words you've met on{" "}
             <Link to="/camino" className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
               Tu camino
-            </Link>{" "}
-            are where words are taught; decks keep them fresh.
+            </Link>
+            , gathered by theme: see them in sentences, notice what you already understand, and sort them into their scene.
+            Review brings them back on its own; nothing here is a to-do list.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Link
-              to="/estudiar/$deckSlug"
-              params={{ deckSlug: nextDeck.slug }}
-              className="letterpress group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span className="text-[1.02rem]">
-                {data.cardsSeen === 0 ? `Start with ${data.decks[0].title}` : "Continue studying"}
-              </span>
-              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </Link>
+            {data.themes.yours[0] ? (
+              <Link
+                to="/tema/$groupId"
+                params={{ groupId: data.themes.yours[0].id }}
+                className="letterpress group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span className="text-[1.02rem]">
+                  Open <span lang="es">{data.themes.yours[0].titleEs}</span>
+                </span>
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </Link>
+            ) : (
+              <Link
+                to="/camino"
+                className="letterpress group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span className="text-[1.02rem]">Start on Tu camino</span>
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </Link>
+            )}
+            <a href="#mazos" className="text-[0.95rem] text-ink-soft underline decoration-rule underline-offset-4 hover:text-terracotta">
+              Word decks for extra review
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative overflow-hidden rounded-[4px] bg-ink px-6 py-7 text-paper sm:px-10">
+      <ThemesSection themes={data.themes} />
+
+      <section id="mazos" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
+          <h2 className="display text-[2.4rem] sm:text-[3rem]">Los mazos</h2>
+          <p className="max-w-sm text-[0.94rem] text-ink-soft">
+            {formatCount(data.cardsTotal)} words and phrases in {data.decks.length} decks, for extra review whenever you like.
+            Deck study keeps words fresh; it never counts as mastery.
+          </p>
+        </div>
+        <div className="relative mt-8 overflow-hidden rounded-[4px] bg-ink px-6 py-7 text-paper sm:px-10">
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[300px] text-marigold">
             <Azulejo size={40} opacity={0.16} />
           </div>
@@ -337,15 +364,15 @@ function VocabularioPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section id="mazos" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
-          <h2 className="display text-[2.4rem] sm:text-[3rem]">Los mazos</h2>
-          <p className="max-w-sm text-[0.94rem] text-ink-soft">
-            {data.decks.length} decks in {LEVELS.length} levels. Pick anything — the scheduler works per card, so decks can
-            be studied in any order and revisited whenever.
-          </p>
+        <div className="mt-6">
+          <Link
+            to="/estudiar/$deckSlug"
+            params={{ deckSlug: nextDeck.slug }}
+            className="group inline-flex min-h-[44px] items-center gap-3 rounded-full border border-ink px-6 py-2.5 text-ink transition-colors duration-200 hover:bg-ink hover:text-paper"
+          >
+            <span className="text-[0.98rem]">{data.cardsSeen === 0 ? `Start with ${data.decks[0].title}` : "Continue studying"}</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
         </div>
 
         {nextSummary ? (
