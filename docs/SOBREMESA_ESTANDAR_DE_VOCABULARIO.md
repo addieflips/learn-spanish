@@ -1943,34 +1943,49 @@ Probado: `tests/db/my-world.test.ts` (5), `tests/unit/vocabulary-my-world.test.t
 
 ## Estado actual y trabajo pendiente
 
-### Cifras actuales (informe del 25 de noviembre de 2026)
+### Informe final de la Tarjeta 06 (3 de diciembre de 2026)
+
+**Qué ya existía** (PR #19, 25/11): el modelo de datos (entradas, sentidos, formas, ejemplos, variantes, relaciones, colocaciones), el catálogo construido desde los mazos sin tocar sus ids, el validador, el informe, la evidencia por concepto y dirección con las reglas de dominio, y el repaso espaciado de las lecciones. La auditoría y el informe de compatibilidad (`SOBREMESA_COMPATIBILIDAD_DE_VOCABULARIO.md`) lo documentan.
+
+**Qué se añadió, por pasos** (cada uno probado y con su propio PR):
+
+| Paso | Qué | Sección |
+|---|---|---|
+| Auditoría | Informe de compatibilidad (§16); enlaces, niveles, prioridad (VF1) y prerrequisitos desde el código de las lecciones | 13.2 bis, `COMPATIBILIDAD` |
+| A | Tipos de contenido (pregunta, patrón), itinerario profesional paralelo, funciones comunicativas, diálogos indexados, mazos como vistas, errores frecuentes del inglés (borradores con revisión humana), versiones con huellas | 17.1–17.7 |
+| B | Una situación y un grupo por unidad | 17.8 |
+| C | Refuerzo tras errores repetidos, palabras que se confunden juntas, tope de palabras nuevas por día | 17.9 |
+| D | *Vocabulario* por temas, con palabras en frases y la actividad de clasificar | 17.10 |
+| E | Palabras guardadas sin mazo; «Mi mundo» | 17.11, 17.12 |
+| F | Prueba de que las migraciones conservan los datos y de que deshacerlas devuelve la base tal como estaba (`tests/db/vocabulary-migrations.test.ts`) | 16 |
+
+**Datos de los estudiantes:** ninguna fila existente se cambia ni se borra. Las dos migraciones nuevas solo añaden (`saved_words`; la columna `learner_preferences.life_areas`) y tienen su script para deshacerlas en `netlify/database/rollback/`.
+
+### Cifras actuales (informe del 3 de diciembre de 2026)
 
 | Dato | Valor |
 |---|---|
-| Tarjetas existentes | 6.697 (6.553 de vocabulario y 144 ejercicios de gramática) |
-| Entradas | 6.653 (6.535 de tarjetas y 118 nuevas) |
-| Sentidos (conceptos) | 6.672 (6.553 de tarjetas y 119 nuevos) |
-| Alias | 19 (6 declarados y 13 del mazo de contraste) |
-| Formas | 2.637 |
-| Ejemplos | 8.017 (6.681 anteriores y 1.336 nuevos de Pre-A1 y A1) |
-| Variantes regionales | 222 |
-| Relaciones | 8 |
-| Colocaciones | 354 |
-| Grupos pedagógicos | 10 |
-| Enlaces con lecciones de la Tarjeta 05 | 1.527 (741 sentidos) |
-| Niveles asignados | 676 sentidos (232 Pre-A1, 444 A1); 5.977 sin asignar |
-| Términos del currículo sin sentido | 0 (eran 395: sección 13.9) |
-| Errores del validador | 0 |
-| Avisos | 175 |
+| Entradas / sentidos | 6.659 / 6.678 |
+| Ejemplos | 8.023 |
+| Grupos pedagógicos | 41 (10 hechos a mano y 31 de unidades) |
+| Enlaces con lecciones | 2.387 |
+| Niveles asignados (desde el currículo) | 1.195 sentidos (Pre-A1 243, A1 468, A2 345, B1 103, B2 36) |
+| Con prioridad del currículo (VF1) | 1.195 |
+| Con situación | 1.129 |
+| Itinerario profesional | 1.359 sentidos |
+| Errores frecuentes (publicados / borradores) | 0 / 21 |
+| Errores del validador / avisos | 0 / 181 |
 
-**Cobertura de campos** (sentidos principales): categoría 99 %; sílaba tónica 55 %; nivel 8 %; situación 1 %; definición en español 676 sentidos (todo Pre-A1 y A1); AFI 2; dos ejemplos o más 675; colocaciones 243 sentidos; frecuencia y prioridad 8; **audio 0; imágenes 0**.
+Las cifras exactas y al día están siempre en `SOBREMESA_INFORME_DE_VOCABULARIO.md` (`npm run report:vocabulary`).
 
 ### Lo que falta
 
-1. **Cobertura de campos.** Pre-A1 y A1 ya tienen definición y tres ejemplos (sección 13.10). Faltan el AFI, la frecuencia, las imágenes y el audio (ítem 9, R15 y R16), y las definiciones de A2 en adelante cuando su currículo asigne niveles.
-2. **Validación especializada de las 119 entradas nuevas** ([V]): están «revisadas» por una revisión editorial independiente, no «aprobadas».
-3. **Las pantallas y actividades.** *Vocabulario* en *Explore* (ítem 13), actividades dentro de las lecciones (12, 14) y repaso dentro de las lecciones (16), con las reglas de la sección 13.8. Hoy no hay endpoint que use `evidence.server.ts`.
-4. **Validación especializada** de todo lo marcado [V]: las advertencias regionales de las entradas de ejemplo, las etiquetas de registro (sobre todo coloquial y jerga), la fuente de frecuencia, el AFI y las variantes. Hasta entonces nada está `aprobado`.
+1. **Revisión humana de los 21 errores frecuentes** (falsos amigos y errores del inglés). Siguen en borrador y no se usan en el repaso hasta que una persona los revise (decisión del 3/12).
+2. **Frecuencia** (VF1): queda vacía hasta elegir una lista con licencia. La prioridad viene del currículo.
+3. **Cobertura de campos:** AFI, imágenes y audio (el audio espera Azure); definiciones y ejemplos de A2 en adelante; niveles de C1 y C2 cuando su currículo tenga lecciones.
+4. **Guardar palabras desde lecturas y desde el tutor**, cuando existan (la llamada ya está lista).
+5. **Validación especializada** de todo lo marcado [V] (regiones, registro, variantes). Hasta entonces nada está `aprobado`.
+6. **Recepción por escrito para palabras guardadas:** hoy vuelven como recuerdo productivo; un ejercicio receptivo fiable (escribir el significado) necesita aceptar sinónimos en inglés, y se deja para el tutor.
 
 ### Problemas conocidos
 
