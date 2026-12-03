@@ -6,6 +6,53 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 master curriculum (December 3, 2026)
+
+`docs/SOBREMESA_CURRICULO_MAESTRO_C1.md` details C1 lesson by lesson, the way
+the B2 master curriculum did B2. Documentation only: no code, database,
+screens or design changed.
+
+### What it contains
+
+- 15 units (U65–U79, numbering continues from B2) in the three Tarjeta 04
+  courses, **68 lessons**, each with the 14 fields:
+  - C1.1 «Matiz y precisión», Units 65–69, 22 lessons (near-synonyms,
+    collocations and connotation; the subjunctive changing meaning, G90;
+    full sequence of tenses, G91; reformulating and nominalising, G92–G93;
+    cleft sentences and focus, G95–G96; course check U69.L04);
+  - C1.2 «Lo implícito», Units 70–74, 24 lessons (irony and indirect
+    politeness, hedging G94; humour and double meaning, with *albur* and
+    swearing for recognition only (CU5); sayings and idioms; register
+    shifts and *tú/usted* with in-laws; euphemisms, condolences and
+    delicate topics; course check U74.L04);
+  - C1.3 «Textos y discursos», Units 75–79, 22 lessons (the 600–800-word
+    essay with academic punctuation and guided revision; a structured
+    presentation prepared in writing, speaking as practice (M6); reading
+    original short stories, narrator and voice, critical review; academic
+    register, G98; course check U78.L04; C1 level check U79.L04).
+- Cross-cutting sections as in B2, plus **C1 rubrics** (§10.3, M3): B2's
+  rubrics A–D at C1 level and four new ones (E essay and long story, F
+  pragmatic appropriateness and register, G presentation, H review and
+  report). ✔ indicators are rule-checked; ◐ show «pendiente de revisión».
+
+### Decisions (recommendations applied, CC1-1 to CC1-16)
+
+Two lessons added to Tarjeta 04 (a Unit 70 check; academic punctuation
+U75.L04); the long-answer limit rises from 3,000 to 6,000 characters with
+the first lesson that needs it (U67.L03); scenarios run as rule-checked open
+turns until the AI scenario partner exists; literature uses original texts
+only (no copyrighted extracts); the field-vocabulary lesson teaches common
+academic words plus three fields, with review favouring the learner's «mi
+mundo» area; no new grammar codes. Full list in §15.2.
+
+### Still to do
+
+The lessons themselves (one PR per unit), the C1 course checks and level
+check in code, listening parts (wait for reviewed audio), the ◐ rubric
+points (wait for the tutor), and the specialist reviews in §15.1.
+
+---
+
 ## B2 lessons: Unit 64, Comprobación de nivel B2 (December 3, 2026)
 
 `src/lib/curriculum/units/unit-64.ts`, 4 lessons (U64.L01–L04), from Unidad 64 of the B2 curriculum. No new concepts: this unit puts all of B2 together. With it, B2 (Units 48–64) is complete.
