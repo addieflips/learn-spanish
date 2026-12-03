@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 64, Comprobación de nivel B2 (December 3, 2026)
+
+`src/lib/curriculum/units/unit-64.ts`, 4 lessons (U64.L01–L04), from Unidad 64 of the B2 curriculum. No new concepts: this unit puts all of B2 together. With it, B2 (Units 48–64) is complete.
+
+- **L01 Un tema de debate (RI):** short-term rentals in the invented barrio de San Juan: a column for regulating them and an interview with the owner of an invented hostel; who says what, where they agree, a two-sentence synthesis with a contrast marker.
+- **L02 Texto argumentativo (RI):** rubric A as a checklist, a commented model checked with four questions (do not count), then a 250–350-word argumentative text: a position, four markers, a concession, a conclusion, three different B2 structures with their mood, and no six words in a row copied from the texts.
+- **L03 Negociación sin guion (ES):** Lucía rents the invented Salón Los Arcos (*usted*), with notes on her goal, minimum and concessions; turning down, a counter-offer with a condition, a concession with a question, the close (rubric C). The doc's two branches (CB2-16) are played one after the other: price first, then "someone else wants the date". A scenario partner that reacts to the learner's own words comes later.
+- **L04 Comprobación de nivel B2:** `B2_LEVEL_CHECK` in level-check.ts, now first in `LEVEL_CHECKS_BY_LEVEL`. Reading 5 (a column on working from home and the city, a park's rules: 4 of 5), writing 5 (four interleaved forms and an argumentative text: 4 of 5), written interaction 4 (a complaint email to an invented airline and three chat turns: 4 of 4). Listening (the radio debate) and speaking stay pending, as at B1.
+
+Rubrics A–C are applied by their rule-checkable points; the overall judgement, and paragraphing (the grader joins lines), are «pendiente de revisión». The argument and copy-check patterns are now shared in `b2.ts` (`ARG_MARK`, `CONCEDE`, `STANCE`, `ARG_CLOSE`, `distinctN`, `noCopyFrom`), used by Units 53, 62 and 64. Journal prompt J.U64. Tested: grading tests for every lesson, the level-check parts, and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 63, El español en el mundo, and the B2.3 course check (December 3, 2026)
 
 `src/lib/curriculum/units/unit-63.ts`, 5 lessons (U63.L01–L05), from Unidad 63 of the B2 curriculum. Recognition only (G104 and F35, new concepts): the learner always answers in Mexican Spanish, and, as CB2-11 says, a *vosotros* or *vos* form in the learner's own answer is never marked wrong. Only the "rewrite it in Mexican Spanish" tasks ask for the Mexican forms, because converting is the task.

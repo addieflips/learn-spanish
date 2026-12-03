@@ -527,6 +527,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*allá dicen… y aquí decimos…*", "*me sorprendió que…*", "*suena como…*"],
     placeholder: "En una serie de…",
   },
+  {
+    id: "J.U64",
+    unit: "U64",
+    title: "Mi postura",
+    prompt: "A change in your city or your work that people disagree about: your position, two arguments, what the other side gets right, and what you propose.",
+    tryToUse: ["*en mi opinión…; en primer lugar…, además…*", "*es cierto que…; sin embargo…*", "*propongo que…; si…, …ría*"],
+    placeholder: "Hoy en día se habla mucho de…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
