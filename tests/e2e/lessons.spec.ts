@@ -1267,6 +1267,21 @@ test("Unit 61: a formal email opens with a colon", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 62: lo cual comments on the whole idea", async ({ page }) => {
+  await page.goto("/unidad/u62");
+  await expect(page.getByRole("heading", { level: 1, name: "Noticias y televisión", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 8 finished")).toBeVisible();
+
+  await page.goto("/leccion/u62-l01");
+  await hydrated(page);
+  await next(page);
+  await page.getByRole("textbox").fill("que");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/To comment on the whole idea/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
