@@ -1178,6 +1178,21 @@ test("Unit 56: the past perfect for what came first", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 57: si hubiera, never si habría", async ({ page }) => {
+  await page.goto("/unidad/u57");
+  await expect(page.getByRole("heading", { level: 1, name: "Si hubiera sabido", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u57-l01");
+  await hydrated(page);
+  await next(page);
+  await page.getByRole("textbox").fill("Si habría tenido tiempo, habría ido");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/never \*?habría/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

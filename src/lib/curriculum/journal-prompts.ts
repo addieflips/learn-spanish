@@ -471,6 +471,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*nunca había…, ya había…* + participio", "pretérito e imperfecto", "*cuando, entonces, al final*"],
     placeholder: "Nunca había…",
   },
+  {
+    id: "J.U57",
+    unit: "U57",
+    title: "Otro camino",
+    prompt: "A decision you made (where to live, what to study, a job): what would have happened if you had chosen differently, how your life would be now, and what you learned.",
+    tryToUse: ["*si hubiera…, habría (hubiera)…*", "*si hubiera…, ahora…* (mixta)", "*había* + participio"],
+    placeholder: "Hace unos años…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

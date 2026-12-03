@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -78,6 +78,7 @@ describe("lesson content", () => {
     expect(UNITS[53].lessons.map((l) => l.id)).toEqual(lessonIds("U54", 5));
     expect(UNITS[54].lessons.map((l) => l.id)).toEqual(lessonIds("U55", 4));
     expect(UNITS[55].lessons.map((l) => l.id)).toEqual(lessonIds("U56", 4));
+    expect(UNITS[56].lessons.map((l) => l.id)).toEqual(lessonIds("U57", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2851,5 +2852,56 @@ describe("grading in Unit 56", () => {
     expect(g("U56.L04.a12", "Cuando llegué, ya se habían ido").correct).toBe(true);
     expect(g("U56.L04.a13", "El lunes perdí el vuelo porque no había revisado la hora. Tuve que comprar otro boleto.").correct).toBe(true);
     expect(g("U56.L04.a13", "El lunes perdí el vuelo. Tuve que comprar otro boleto.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 57", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("si hubiera… habría (or hubiera), never si habría", () => {
+    expect(g("U57.L01.a02", "Si hubiera tenido tiempo, habría ido").correct).toBe(true);
+    expect(g("U57.L01.a02", "Si hubiera tenido tiempo, hubiera ido")).toMatchObject({ correct: true, errorTag: "hubiera-hubiera" });
+    expect(g("U57.L01.a02", "Si habría tenido tiempo, habría ido")).toMatchObject({ correct: false, errorTag: "si-habria" });
+    expect(g("U57.L01.a04", "supiera")).toMatchObject({ correct: false, errorTag: "hipotesis-pasado-simple" });
+    expect(g("U57.L01.a06", "hubiera esperado")).toMatchObject({ correct: true, errorTag: "hubiera-hubiera" });
+    expect(g("U57.L01.a10", "Si hubiera puesto la alarma, me habría despertado a tiempo. Habría tomado un taxi. Si hubiera revisado el correo, habría sabido que la junta era a las nueve.").correct).toBe(true);
+    expect(g("U57.L01.a10", "Si habría puesto la alarma, me habría despertado. Habría tomado un taxi. Habría revisado el correo.").correct).toBe(false);
+    expect(g("U57.L01.a10", "Me levanté tarde. Tomé un taxi. Llegué tarde.").correct).toBe(false);
+    expect(g("U57.L01.a11", "Si hubieras venido, hubieras visto a todos los primos bailando.").correct).toBe(true);
+    expect(g("U57.L01.a11", "Si vinieras, verías a todos.").correct).toBe(false);
+  });
+
+  test("mixed hypotheses", () => {
+    expect(g("U57.L02.a04", "habría vivido")).toMatchObject({ correct: false, errorTag: "hipotesis-mixta-tiempo" });
+    expect(g("U57.L02.a06", "hubieran dado")).toMatchObject({ correct: true, errorTag: "hubiera-hubiera" });
+    expect(g("U57.L02.a08", "Si me hubiera casado joven, ahora tendría hijos grandes. Si viviera más cerca, habría ido a la boda de mi prima.").correct).toBe(true);
+    expect(g("U57.L02.a08", "Si me hubiera casado joven, habría tenido hijos. Si viviera más cerca, iría a ver a mi prima.").correct).toBe(false);
+    expect(g("U57.L02.a09", "Pues ahora sería maestra y viviría en Puebla.").correct).toBe(true);
+  });
+
+  test("the interview with the chef", () => {
+    expect(g("U57.L03.a04", "She quit accounting and studied cooking").correct).toBe(true);
+    expect(g("U57.L03.a05", "Tendría un trabajo estable pero no sería feliz").correct).toBe(true);
+    expect(g("U57.L03.a06", "The big loan").correct).toBe(true);
+    expect(g("U57.L03.a08", "¿Qué haría si tuviera que cerrar el restaurante?").correct).toBe(true);
+    expect(g("U57.L03.a08", "¿Le gusta cocinar?").correct).toBe(false);
+  });
+
+  test("the reflection", () => {
+    const text =
+      "Cuando terminé la prepa, mis papás querían que estudiara derecho, pero yo elegí enfermería. Hasta entonces nunca había trabajado en un hospital, y el primer año fue muy duro. Muchas veces pensé en dejarlo. Si hubiera estudiado derecho, habría ganado más dinero desde el principio y habría tenido horarios más tranquilos. También habría pasado más tiempo con mis amigos de la prepa. Sin embargo, si no hubiera elegido enfermería, ahora no trabajaría en el área de pediatría, que es lo que más me gusta. Cada día ayudo a niños y a sus familias en momentos difíciles. Si hubiera escuchado solo a mis papás, me habría perdido todo eso. Lo único que cambiaría es que habría aprendido inglés antes, porque lo necesito mucho para leer artículos. Aprendí que una decisión no tiene que ser perfecta: tiene que ser tuya. Hoy mis papás están orgullosos de mí y me piden consejos de salud.";
+    expect(text.split(/\s+/).length).toBeGreaterThanOrEqual(150);
+    expect(g("U57.L04.a03", text).correct).toBe(true);
+    expect(g("U57.L04.a03", text.replace("si no hubiera elegido enfermería, ahora no trabajaría", "si no hubiera elegido enfermería, no habría trabajado")).correct).toBe(false);
+  });
+
+  test("checks the Unit 57 check", () => {
+    expect(g("U57.L05.a03", "She would have seen Palenque").correct).toBe(true);
+    expect(g("U57.L05.a05", "estudiaras")).toMatchObject({ correct: false, errorTag: "hipotesis-pasado-simple" });
+    expect(g("U57.L05.a07", "habría vivido")).toMatchObject({ correct: false, errorTag: "hipotesis-mixta-tiempo" });
+    expect(g("U57.L05.a10", "hubiera perdido")).toMatchObject({ correct: true, errorTag: "hubiera-hubiera" });
+    expect(g("U57.L05.a13", "Si hubieras sabido lo del proyecto, habrías ido. Yo que tú, iría a Chiapas en vacaciones.").correct).toBe(true);
+    expect(g("U57.L05.a13", "Qué mala suerte, amiga.").correct).toBe(false);
   });
 });

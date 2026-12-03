@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 57, Si hubiera sabido (December 2, 2026)
+
+`src/lib/curriculum/units/unit-57.ts`, 5 lessons (U57.L01–L05), from Unidad 57 of the B2 curriculum.
+
+- **L01 Si hubiera… habría (GR):** unreal past (G79, new concept), real/unreal-present/unreal-past interleaved (`si-habria`, `hipotesis-pasado-simple`); *hubiera… hubiera* always accepted with a note (`hubiera-hubiera`), the most frequent form in Mexico [V].
+- **L02 Hipótesis mixtas (GR):** past → now and always → past (`hipotesis-mixta-tiempo`); a reply to Hana.
+- **L03 Arrepentimientos (CO):** an interview with a Guadalajara chef on the invented show «Voces de la tarde» (transcript until reviewed audio).
+- **L04 Lo que cambiaría (ES):** a 150–220-word Journal reflection (two past hypotheses, one mixed, two preterites, one past perfect); B2 rubric note.
+- **L05 Comprobación:** a regrets forum, eight mixed gaps and advice for Lucía.
+
+`units/b2.ts`: `PART`, `PLUSC`, `SI_PAST`, `COND_PERF`, `NO_SI_HABRIA`; the conditional pattern no longer takes nouns in *-ería* (*enfermería, panadería*). Journal prompt J.U57. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 56, Ya había salido (December 2, 2026)
 
 `src/lib/curriculum/units/unit-56.ts`, 4 lessons (U56.L01–L04), from Unidad 56 of the B2 curriculum. The past perfect becomes productive (CU2).

@@ -54,8 +54,9 @@ export const PRON = "((yo|t[uú]|[eé]l|ella|usted|nosotros|nosotras|ellos|ellas
  */
 export const IMP_SUBJ =
   "(?!(para|cara|clara|ahora|hora|afuera|pera|madera|carrera|era|eras|eran|éramos|fiera|sera|tierra|guerra|perra|barra|parra)(?=[ ,.;:!?]|$))([a-záéíóúñü]*(ara|aras|áramos|aramos|aran|iera|ieras|iéramos|ieramos|ieran|yera|yeras|yéramos|yeran|era|eras|éramos|eran|ase|ases|ásemos|asen|iese|ieses|iésemos|iesen))";
-/** A conditional: *iría, tendríamos, harían*. */
-export const COND = "[a-záéíóúñü]+r(í|i)(a|as|amos|an)";
+/** A conditional: *iría, tendríamos, harían* (nouns in *-ería* like *enfermería, panadería* excluded). */
+export const COND =
+  "(?!(enfermer|panader|librer|cafeter|carnicer|pescader|joyer|papeler|tortiller|lavander|zapater|ferreter|galer|loter|ingenier|tesorer|porter|bater|categor|teor|mayor|histor|glor|memor|secretar|primar|diar|feri|seri|alegr|energ|pizzer|frutar|verdular|panaderi)[a-záéíóúñü]*(?=[ ,.;:!?]|$))[a-záéíóúñü]*(ar|er|ir|dr|br|rr)(í|i)(a|as|amos|an)";
 /** *Si* + imperfect subjunctive (an unreal condition). */
 export const SI_IRREAL = `si ${PRON}${CLITICS}${IMP_SUBJ}`;
 /** Never the conditional after *si* (*si tendría*). */
