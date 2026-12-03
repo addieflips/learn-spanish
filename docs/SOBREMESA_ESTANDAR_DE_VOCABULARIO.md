@@ -1870,7 +1870,7 @@ Cada sentido tiene **`track`**: `general` o `profesional`. Los 1.359 sentidos de
 
 ### 17.8 Una situación y un grupo por unidad (§3, paso B)
 
-Además de los 10 grupos curados a mano (sección 6.4), `addUnitGroups` (`lesson-links.ts`) crea **una situación y un grupo por unidad del currículo**: el tema es el de la unidad (su título, del currículo, no inventado) y las palabras son las que la unidad **introduce o practica** (no las que recicla ni las de la comprobación). Se reparten por lo que hacen en la escena: personas, lugares (también transporte), objetos, alimentos, cuerpo, salud, acciones (verbos), descripciones (adjetivos y adverbios) y expresiones (todo lo que no es una palabra suelta). Pronombres, números y preposiciones no entran: se enseñan como gramática. Una unidad con menos de 6 palabras (`UNIT_GROUP_MIN`) no tiene grupo. Hoy: 39 grupos de unidad (49 en total) y 1.212 sentidos con situación (eran 96).
+Además de los 10 grupos curados a mano (sección 6.4), `addUnitGroups` (`lesson-links.ts`) crea **una situación y un grupo por unidad del currículo**: el tema es el de la unidad (su título, del currículo, no inventado) y las palabras son las que la unidad **introduce o practica** (no las que recicla ni las de la comprobación). Se reparten por lo que hacen en la escena: personas, lugares, objetos, alimentos, cuerpo, salud, acciones (verbos), descripciones (adjetivos) y expresiones (todo lo que no es una palabra suelta). Cada palabra va a una sección **solo cuando la respuesta es clara**, porque la actividad de clasificar (17.10) necesita una sola respuesta correcta: las habitaciones son lugares, los vehículos son cosas, un doctor es una persona (listas cortas en `lesson-links.ts`). Quedan fuera de la escena los adverbios (*hoy, muy, aquí*), los posesivos y demostrativos (*mi, ese*), las palabras de tiempo (*lunes, semana*), los animales y los sustantivos abstractos (*beso, amor, tráfico*); las lecciones y el repaso las siguen enseñando. Las unidades 1–5 (letras, sonidos, sílabas y lectura) **no tienen tema**: sus palabras son ejemplos de un sonido, no palabras enseñadas por su significado (tampoco fijan nivel). Una unidad con menos de 6 palabras (`UNIT_GROUP_MIN`) no tiene grupo. Hoy: 31 grupos de unidad (41 en total) y 1.129 sentidos con situación (eran 96).
 
 ### 17.9 Refuerzo, palabras que se confunden y palabras nuevas por día (§5D, §8, §11; paso C)
 
@@ -1891,7 +1891,24 @@ Un solo error es información, no motivo para volver antes. Responder un refuerz
 
 Nunca es un bloqueo (M2) ni una obligación diaria.
 
-**Pendiente:** la actividad de clasificar (CL) llega con la página *Vocabulario* (paso D), donde los grupos por unidad le dan sentido; ninguna lección la pide todavía.
+La actividad de clasificar (CL) llegó con la página *Vocabulario* (17.10).
+
+### 17.10 Vocabulario por temas (§15, paso D)
+
+*Explore → Vocabulario* abre ahora con **temas**, no con mazos (`themes.server.ts`, `components/vocabulary/Themes.tsx`, ruta `/tema/$groupId`):
+
+- **Tus temas**: los temas de las unidades que el estudiante ya empezó (una lección de la unidad empezada o terminada), la más reciente primero. Sin ninguna, un texto lleva a *Tu camino*.
+- **Coming up on your path**: los 3 temas siguientes del camino (`UPCOMING_THEMES`). Nada está bloqueado (M2): se pueden abrir.
+- **Everyday scenes**: los 10 grupos hechos a mano (la cocina, el café, el mercado…).
+- Cada tarjeta de tema muestra unas palabras de muestra y, si ya conoció alguna, una barra tranquila con cuántas entiende o usa. Sin listas de traducciones ni contadores de tarjetas.
+
+**La página de un tema** muestra cada palabra en su sección con su traducción, su primera frase de ejemplo y la etiqueta visible (*Nuevo · Practicando · Lo entiendo · Lo uso*, sección 10). El estudio de mazos solo (R7) se muestra como *Nuevo*, igual que en el resto de la app.
+
+**Clasificar (CL).** Al final de la página: hasta 8 palabras (`SORT_WORDS`) de 2 o 3 secciones, en un orden que cambia cada día. El servidor revisa la sección, nunca la manda a la página antes de la respuesta, y guarda un evento `CL` receptivo por palabra (`activityId` = `<grupo>#clasificar`) en la misma transacción que marca el día de estudio. CL **nunca cuenta para el dominio** (sección 7.2): una palabra bien clasificada pasa a *Practicando*, no a *Lo entiendo*. Palabras que no son del tema, repetidas o temas desconocidos se rechazan.
+
+**Los mazos siguen** en la misma página, debajo, con su buscador y filtros, y cada mazo se abre directamente (decisión del 24/11); el botón principal de la página es el tema, y el de los mazos queda como segunda opción.
+
+Probado: `tests/db/themes.test.ts` (7 pruebas), `tests/unit/vocabulary-unit-groups.test.ts`, y `tests/e2e/themes.spec.ts` en teléfono y escritorio (temas, clasificar y guardar, tema desconocido, sin desplazamiento lateral).
 
 ---
 

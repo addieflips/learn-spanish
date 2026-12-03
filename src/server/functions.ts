@@ -28,6 +28,7 @@ import {
   saveEntryData,
 } from "./journal.server";
 import { MAX_ENTRY_CHARS } from "./journal-store.server";
+import { getThemeData, getThemesData, sortRound, submitSortData } from "./themes.server";
 import { loadSessionLength, saveSessionLength } from "./preferences.server";
 import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
@@ -412,3 +413,42 @@ export const deleteMyData = createServerFn({ method: "POST" })
     return data;
   })
   .handler(() => withFriendlyErrors("deleteData", () => deleteAllData(readLearnerId())));
+
+// ---------------------------------------------------------------------------
+// Vocabulary by theme (Tarjeta 06 §15, step D)
+
+const GROUP_ID = /^grupo-[a-z0-9-]{1,40}$/;
+const MEANING_ID = /^[a-z0-9-]{1,120}$/;
+
+function checkGroupId(value: unknown): string {
+  if (typeof value !== "string" || !GROUP_ID.test(value)) throw new Error("Unknown theme");
+  return value;
+}
+
+export const getThemes = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("themes", () => getThemesData()));
+
+export const getTheme = createServerFn({ method: "GET" })
+  .validator((data: { groupId: string; localDate?: string }) => ({
+    groupId: checkGroupId(data?.groupId),
+    localDate: typeof data?.localDate === "string" && DATE.test(data.localDate) ? data.localDate : new Date().toISOString().slice(0, 10),
+  }))
+  .handler(({ data }) =>
+    withFriendlyErrors("themes", async () => {
+      const theme = await getThemeData(data.groupId);
+      return theme ? { theme, sort: sortRound(data.groupId, data.localDate) } : null;
+    }),
+  );
+
+export const submitSort = createServerFn({ method: "POST" })
+  .validator((data: { groupId: string; answers: { id: string; section: string }[]; localDate: string }) => {
+    if (!data || !Array.isArray(data.answers) || data.answers.length > 20) throw new Error("Bad answers");
+    if (typeof data.localDate !== "string" || !DATE.test(data.localDate)) throw new Error("Bad date");
+    const answers = data.answers.map((a) => {
+      if (!a || typeof a.id !== "string" || !MEANING_ID.test(a.id) || typeof a.section !== "string" || a.section.length > 20) {
+        throw new Error("Bad answer");
+      }
+      return { id: a.id, section: a.section };
+    });
+    return { groupId: checkGroupId(data.groupId), answers, localDate: data.localDate };
+  })
+  .handler(({ data }) => withFriendlyErrors("themeAnswer", () => submitSortData(data)));

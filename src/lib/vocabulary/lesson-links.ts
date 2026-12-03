@@ -145,11 +145,18 @@ export function linkLessons(cat: VocabularyCatalogue, units: Unit[]): Vocabulary
  * level (the same rule as the Tarjeta 05 links). A level already set by the
  * document or by a person is kept unless the lessons teach the sense earlier.
  */
+/**
+ * Units 1–5 teach letters, sounds, syllables and reading: their words are
+ * examples of a sound or a spelling, not words taught for their meaning, so
+ * they set no level and make no theme.
+ */
+const LITERACY_UNITS = 5;
+
 function fillLevels(cat: VocabularyCatalogue, units: Unit[]) {
   const unitLevel = new Map(units.map((u) => [`U${String(u.number).padStart(2, "0")}`, LEVEL_BY_PATH[u.level]]));
   for (const link of cat.courseLinks) {
     if (link.source !== LESSON_LINK_SOURCE || link.role === "evalua") continue;
-    if (Number(link.unit.slice(1)) <= 5) continue;
+    if (Number(link.unit.slice(1)) <= LITERACY_UNITS) continue;
     const level = unitLevel.get(link.unit);
     if (!level) continue;
     const m = cat.meaningsById.get(link.meaningId)!;
@@ -339,29 +346,67 @@ export const UNIT_GROUP_MIN = 6;
 const SECTION_ORDER: GroupSectionKind[] = ["personas", "lugares", "objetos", "alimentos", "cuerpo", "salud", "acciones", "descripciones", "expresiones"];
 
 /** What a word does in a scene, from its part of speech and main category. */
+/**
+ * A theme is a scene: who is there, where, what is around, what people do and
+ * say. A noun goes in a section only when that is clear from its category or
+ * from these short lists (rooms are places, a doctor is a person, a ticket is
+ * a thing). Time words, animals, ideas and other abstract nouns stay out of
+ * the scene, because a sorting round must have one right answer; lessons and
+ * review still teach them.
+ */
+const PLACE_NOUNS = new Set([
+  "casa", "cocina", "baño", "recámara", "sala", "comedor", "cuarto", "patio", "jardín", "cochera", "oficina", "depa", "departamento",
+  "calle", "carretera", "autopista", "avenida", "estación", "aeropuerto", "caseta", "salida", "parada", "terminal", "gasolinera", "glorieta",
+  "andén", "zócalo", "gimnasio", "farmacia", "consultorio", "clínica", "hospital", "habitación", "playa", "alberca", "montaña", "rancho",
+]);
+const PERSON_NOUNS = new Set([
+  "doctor", "doctora", "médico", "médica", "enfermero", "enfermera", "dentista", "mesero", "mesera", "don", "seño", "marchante",
+  "güero", "licenciado", "novio", "cajero", "vecinos", "jefe", "jefa", "compañero", "vecino", "vecina", "cliente",
+]);
+const THING_NOUNS = new Set([
+  "libro", "mochila", "pluma", "lápiz", "cuaderno", "celular", "computadora", "escritorio", "pantalla", "tableta", "cámara", "llave",
+  "cartera", "paraguas", "sombrilla", "regalo", "boleto", "ticket", "recibo", "uniforme", "escalera", "batería", "cuerda", "popote", "pelota", "columpio", "cuenta", "propina",
+]);
+const THING_CATEGORIES = ["hogar-y-objetos", "ropa-y-accesorios", "transporte-y-desplazamientos/transporte", "transporte-y-desplazamientos/viajes"];
+const DETERMINERS = new Set(["este", "ese", "aquel", "otro", "nuestro", "vuestro", "cada", "mismo", "todo", "propio"]);
+const UNCLEAR_NOUNS = new Set([
+  "beso", "abrazo", "consejo", "favor", "sorpresa", "tráfico", "vuelo", "reservación", "izquierda", "derecha", "metro", "canción",
+  "horario", "empresa", "luz", "niñez", "renta", "camión", // camión: a bus in Mexico, a truck elsewhere; taught with its note, not sorted
+]);
+
 function sectionFor(cat: VocabularyCatalogue, m: VocabularyMeaning): GroupSectionKind | null {
   const entry = cat.entriesById.get(m.entryId);
   if (entry && entry.entryType !== "palabra") return "expresiones";
-  const root = (m.categoryIds[0] ?? "").split("/")[0];
+  const category = m.categoryIds[0] ?? "";
+  const roots = m.categoryIds.map((c) => c.split("/")[0]);
+  const head = m.es.split(/[ /]/)[0].toLowerCase();
   switch (m.pos) {
     case "verbo":
       return "acciones";
     case "adjetivo":
-    case "adverbio":
+      // Possessives and demonstratives (mi, ese, este…) are grammar, not descriptions.
+      if (roots[0] === "palabras-funcionales" || category === "interaccion-social/preguntas" || FUNCTION_WORDS.has(head) || DETERMINERS.has(head)) return null;
       return "descripciones";
     case "expresion":
     case "frase":
     case "interjeccion":
       return "expresiones";
     case "sustantivo":
-      if (root === "personas-y-relaciones") return "personas";
-      if (root === "comida-y-bebidas") return "alimentos";
-      if (root === "lugares-y-ubicaciones" || root === "transporte-y-desplazamientos") return "lugares";
-      if (root === "cuerpo-y-cuidado-personal") return "cuerpo";
-      if (root === "salud-y-bienestar") return "salud";
-      return "objetos";
+      if (UNCLEAR_NOUNS.has(head)) return null;
+      if (PLACE_NOUNS.has(head)) return "lugares";
+      if (PERSON_NOUNS.has(head)) return "personas";
+      if (THING_NOUNS.has(head)) return "objetos";
+      if (roots.includes("comida-y-bebidas")) return "alimentos";
+      if (["personas-y-relaciones/familia", "personas-y-relaciones/personas", "personas-y-relaciones/profesiones"].includes(category)) return "personas";
+      if (roots[0] === "lugares-y-ubicaciones") return "lugares";
+      if (roots[0] === "cuerpo-y-cuidado-personal") return "cuerpo";
+      if (roots[0] === "salud-y-bienestar") return "salud";
+      if (THING_CATEGORIES.some((c) => category === c || category.startsWith(`${c}/`))) return "objetos";
+      return null;
     default:
-      return null; // pronouns, numbers, prepositions… are taught as grammar, not as a scene
+      // Adverbs (hoy, muy, no, aquí), pronouns, numbers, prepositions… are
+      // taught as grammar and time words, not as part of a scene.
+      return null;
   }
 }
 
@@ -373,6 +418,7 @@ function sectionFor(cat: VocabularyCatalogue, m: VocabularyMeaning): GroupSectio
  */
 function addUnitGroups(cat: VocabularyCatalogue, units: Unit[]) {
   for (const unit of [...units].sort((a, b) => a.number - b.number)) {
+    if (unit.number <= LITERACY_UNITS) continue;
     const code = `U${String(unit.number).padStart(2, "0")}`;
     const ids: string[] = [];
     for (const l of cat.courseLinks) {

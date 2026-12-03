@@ -26,6 +26,8 @@ export const FRIENDLY_ERRORS = {
   myData: "We couldn't prepare your data just now. Nothing was changed.",
   deleteData: "We couldn't delete your data just now, so nothing was deleted.",
   consent: "That choice didn't save. Try again in a moment.",
+  themes: "We couldn't open this theme just now.",
+  themeAnswer: "That didn't save. Try again in a moment.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 
