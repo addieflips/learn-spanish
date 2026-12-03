@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 60, Se dice (December 2, 2026)
+
+`src/lib/curriculum/units/unit-60.ts`, 5 lessons (U60.L01–L05), from Unidad 60 of the B2 curriculum.
+
+- **L01 Se vende, se venden (GR):** the passive *se* with agreement (G82, new concept): correcting signs, eight signs and instructions (`se-concordancia`; *se vende casas* on real signs is explained without mocking it), *se buscan meseros* vs *se busca a* (`se-con-persona`, recognition), a recipe with four *se*, a shop notice.
+- **L02 Se dice que, se cree que (GR):** the impersonal *se* (`se-impersonal-plural`, `se-espera-indicativo`); five generalisations about your city, the metro rules for a tourist.
+- **L03 Fue construido (GR):** the passive with *ser* for recognition only (G83, new concept): who did it in three headlines, five headlines rewritten in the active or with *se* (checked by pattern, so any natural rewrite counts), a plaque on an invented building.
+- **L04 Instrucciones y normas (CO):** the rules of the invented Condominio Jacarandas (silence hours, pets, rubbish, roof garden [V], party room, sanctions): classifying norms and five concrete cases; three rules for your own home.
+- **L05 Comprobación:** library rules, eight *se* gaps, two passive headlines, the steps of a process with four *se*.
+
+Grading never counts *se cocina dos horas* or *se hierve 20 minutos* as a disagreement (time words are excluded). Journal prompt J.U60. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 59, Me dijo que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-59.ts`, 5 lessons (U59.L01–L05), from Unidad 59 of the B2 curriculum. Opens course B2.3.

@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -81,6 +81,7 @@ describe("lesson content", () => {
     expect(UNITS[56].lessons.map((l) => l.id)).toEqual(lessonIds("U57", 5));
     expect(UNITS[57].lessons.map((l) => l.id)).toEqual(lessonIds("U58", 4));
     expect(UNITS[58].lessons.map((l) => l.id)).toEqual(lessonIds("U59", 5));
+    expect(UNITS[59].lessons.map((l) => l.id)).toEqual(lessonIds("U60", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3057,5 +3058,65 @@ describe("grading in Unit 59", () => {
     expect(g("U59.L05.a12", summary.replace(" y me pidió que le mandara el comprobante por mensaje", "")).correct).toBe(false);
     expect(g("U59.L05.a12", "Me habló el casero. Me dijo que iban a cortar el agua. Me preguntó si había pagado y me pidió que le mandara el comprobante.").correct).toBe(false);
     expect(g("U59.L05.a14", "avión").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 60", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("se vende, se venden: the verb agrees with the thing", () => {
+    expect(g("U60.L01.a04", "necesitan").correct).toBe(true);
+    expect(g("U60.L01.a04", "necesita")).toMatchObject({ correct: false, errorTag: "se-concordancia" });
+    expect(g("U60.L01.a11", "requiere")).toMatchObject({ correct: false, errorTag: "se-concordancia" });
+    expect(g("U60.L01.a13", "Se pica la cebolla y se fríe en aceite. Luego se agregan los jitomates y se cocina todo veinte minutos. Al final se sirve con arroz.").correct).toBe(true);
+    // a recipe that cooks for "dos horas" is not a disagreement
+    expect(g("U60.L01.a13", "Se lavan los frijoles. Se cocinan dos horas con epazote. Se agrega sal y se sirven calientes.").correct).toBe(true);
+    expect(g("U60.L01.a13", "Se lava los chiles. Se pela los jitomates. Se pica la cebolla y se fríe.").correct).toBe(false);
+    expect(g("U60.L01.a13", "Lavo los chiles y pico la cebolla. Luego frío todo.").correct).toBe(false);
+    expect(g("U60.L01.a14", "Tortillería Doña Mago: Se venden tortillas de maíz. Se hacen pedidos para fiestas. Se aceptan tarjetas.").correct).toBe(true);
+    expect(g("U60.L01.a14", "Tortillería Doña Mago: Se vende tortillas. Se hace pedidos. Se acepta tarjetas.").correct).toBe(false);
+  });
+
+  test("se dice que, se espera que", () => {
+    expect(g("U60.L02.a02", "Se dicen que va a subir el pasaje")).toMatchObject({ correct: false, errorTag: "se-impersonal-plural" });
+    expect(g("U60.L02.a04", "llueve")).toMatchObject({ correct: false, errorTag: "se-espera-indicativo" });
+    expect(g("U60.L02.a05", "dicen")).toMatchObject({ correct: false, errorTag: "se-impersonal-plural" });
+    expect(g("U60.L02.a09", "bajen").correct).toBe(true);
+    expect(g("U60.L02.a10", "En Oaxaca se come mucho mole. Se dice que el mejor café está en la sierra. Se baila en las calles en julio. No se puede manejar rápido en el centro. Se espera que construyan un museo.").correct).toBe(true);
+    expect(g("U60.L02.a10", "En Oaxaca se come mucho mole. Se dicen que el mejor café está en la sierra. Se baila en julio. No se puede manejar rápido. Se espera que construyan un museo.").correct).toBe(false);
+    expect(g("U60.L02.a10", "En Oaxaca se come mucho mole. Se dice que el café es bueno. Se baila en julio. No se puede manejar rápido. Se espera que hay un museo nuevo.").correct).toBe(false);
+    expect(g("U60.L02.a11", "Se puede usar el celular, pero no se puede vender nada en los vagones.").correct).toBe(true);
+    expect(g("U60.L02.a11", "Puedes usar el celular, pero no puedes vender nada.").correct).toBe(false);
+  });
+
+  test("the passive with ser: recognise and rewrite", () => {
+    expect(g("U60.L03.a05", "La policía detuvo a dos personas.").correct).toBe(true);
+    expect(g("U60.L03.a05", "Se detuvo a dos personas.").correct).toBe(true);
+    expect(g("U60.L03.a05", "Dos personas fueron detenidas.").correct).toBe(false);
+    expect(g("U60.L03.a06", "El puente se inauguró en 2019.").correct).toBe(true);
+    expect(g("U60.L03.a09", "Van a publicar los resultados el lunes.").correct).toBe(true);
+    expect(g("U60.L03.a10", "An engineer, Arreola, built it as a hotel for train travelers").correct).toBe(true);
+    expect(g("U60.L03.a12", "El ayuntamiento en 2015").correct).toBe(true);
+  });
+
+  test("reading the condo rules", () => {
+    expect(g("U60.L04.a05", "Sí puede, porque el viernes el silencio empieza a las 24:00").correct).toBe(true);
+    expect(g("U60.L04.a06", "No, solo de lunes a sábado").correct).toBe(true);
+    expect(g("U60.L04.a07", "Tiene que reservar una semana antes").correct).toBe(true);
+    expect(g("U60.L04.a09", "Primero un aviso y luego una multa").correct).toBe(true);
+    expect(g("U60.L04.a10", "En la oficina se debe apagar la luz al salir. Se prohíbe comer en las juntas. Se recomienda tomar descansos.").correct).toBe(true);
+    expect(g("U60.L04.a10", "En la oficina se debe apagar la luz. Se recomienda tomar descansos. Se come a las dos.").correct).toBe(false);
+  });
+
+  test("the Unit 60 check", () => {
+    expect(g("U60.L05.a02", "No, solo tres").correct).toBe(true);
+    expect(g("U60.L05.a03", "20 pesos").correct).toBe(true);
+    expect(g("U60.L05.a06", "mejora")).toMatchObject({ correct: false, errorTag: "se-espera-indicativo" });
+    expect(g("U60.L05.a08", "permite")).toMatchObject({ correct: false, errorTag: "se-concordancia" });
+    expect(g("U60.L05.a13", "Repararon tres puentes después del huracán.").correct).toBe(true);
+    expect(g("U60.L05.a13", "Tres puentes fueron reparados.").correct).toBe(false);
+    expect(g("U60.L05.a14", "Para pagar la luz se entra a la página. Se escribe el número de servicio y se revisa el monto. Luego se paga con tarjeta y se descarga el comprobante.").correct).toBe(true);
+    expect(g("U60.L05.a14", "Para pagar la luz entras a la página y pagas con tarjeta.").correct).toBe(false);
   });
 });

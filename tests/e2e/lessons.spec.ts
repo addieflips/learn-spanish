@@ -1227,6 +1227,27 @@ test("Unit 59: telling it later, the tense moves back", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 60: with se, the verb agrees with the thing", async ({ page }) => {
+  await page.goto("/unidad/u60");
+  await expect(page.getByRole("heading", { level: 1, name: "Se dice", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u60-l01");
+  await hydrated(page);
+  await next(page);
+  await page.getByRole("textbox").fill("Se venden casas");
+  await page.getByRole("button", { name: "Check" }).click();
+  await next(page);
+  await page.getByRole("textbox").fill("Se rentan cuartos para estudiantes");
+  await page.getByRole("button", { name: "Check" }).click();
+  await next(page);
+  await page.getByRole("textbox").fill("necesita");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/agrees with the thing/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
