@@ -16,7 +16,7 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 354 |
-| Grupos pedagógicos | 10 |
+| Grupos pedagógicos | 49 |
 | Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2387 |
 | Entradas por tipo | expresion 753 · palabra 4304 · pregunta 384 · frase 1036 · colocacion 121 · patron 61 |
 | Especialización profesional | 1359 sentidos |
@@ -43,7 +43,7 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 | Sílaba tónica | 3627 | 54 % |
 | Dos ejemplos o más | 675 | 10 % |
 | Colocaciones | 243 | 4 % |
-| Situación | 96 | 1 % |
+| Situación | 1212 | 18 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
 | Imagen | 0 | 0 % |

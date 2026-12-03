@@ -1868,6 +1868,10 @@ Cada sentido tiene **`track`**: `general` o `profesional`. Los 1.359 sentidos de
 - `tests/unit/vocabulary-versions.test.ts` **falla** si uno de esos campos cambia sin una entrada nueva que nombre el campo. Después, `npm run vocab:fingerprints` registra el estado nuevo (se niega mientras falte una entrada). Un sentido nuevo se registra igual.
 - Un sentido nunca desaparece de las huellas: se retira con `archivado`. La evidencia sigue con el mismo id de concepto (R11), así que ningún cambio borra progreso. Un cambio `significant` obliga a revisar las actividades que usan el sentido.
 
+### 17.8 Una situación y un grupo por unidad (§3, paso B)
+
+Además de los 10 grupos curados a mano (sección 6.4), `addUnitGroups` (`lesson-links.ts`) crea **una situación y un grupo por unidad del currículo**: el tema es el de la unidad (su título, del currículo, no inventado) y las palabras son las que la unidad **introduce o practica** (no las que recicla ni las de la comprobación). Se reparten por lo que hacen en la escena: personas, lugares (también transporte), objetos, alimentos, cuerpo, salud, acciones (verbos), descripciones (adjetivos y adverbios) y expresiones (todo lo que no es una palabra suelta). Pronombres, números y preposiciones no entran: se enseñan como gramática. Una unidad con menos de 6 palabras (`UNIT_GROUP_MIN`) no tiene grupo. Hoy: 39 grupos de unidad (49 en total) y 1.212 sentidos con situación (eran 96).
+
 ---
 
 ## Estado actual y trabajo pendiente

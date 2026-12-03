@@ -105,7 +105,6 @@ const REG = new Set<string>(REGISTERS);
 const VAR = new Set<string>(VARIETIES);
 const MXU = new Set<string>(MEXICAN_USES);
 const REL = new Set<string>(RELATION_TYPES);
-const SITUATION_IDS = new Set(SITUATIONS.map((s) => s.id));
 
 /** Masculine nouns in -a and feminine nouns in -o that are correct. */
 const MASCULINE_IN_A = new Set([
@@ -148,6 +147,7 @@ const VOSOTROS = /(?<![\p{L}])(vosotros|vosotras|os)(?![\p{L}])|\p{L}+(?<!s)(?:�
 
 export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
   const issues: Issue[] = [];
+  const SITUATION_IDS = new Set([...SITUATIONS, ...c.situations].map((s) => s.id));
   const add = (check: string, message: string, id?: string) =>
     issues.push({ severity: CHECKS[check].severity, check, message, ...(id ? { id } : {}) });
 
@@ -169,6 +169,7 @@ export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
   const linkedProductive = new Set(c.courseLinks.filter((l) => l.depth === "productivo").map((l) => l.meaningId));
   for (const m of c.meanings) {
     checkMeaning(m, add, linkedProductive.has(m.id));
+    for (const id of m.situationIds) if (!SITUATION_IDS.has(id)) add("referencia-rota", `Situación «${id}»`, m.id);
   }
 
   // Forms -------------------------------------------------------------------
@@ -401,7 +402,6 @@ function checkMeaning(m: VocabularyMeaning, add: (check: string, message: string
   if (!STATUS.has(m.status)) add("valor-invalido", `Estado «${m.status}»`, m.id);
   for (const r of m.regions) if (!VAR.has(r)) add("valor-invalido", `Variedad «${r}»`, m.id);
   for (const id of m.categoryIds) if (!CATEGORIES_BY_ID.has(id)) add("referencia-rota", `Categoría «${id}»`, m.id);
-  for (const id of m.situationIds) if (!SITUATION_IDS.has(id)) add("referencia-rota", `Situación «${id}»`, m.id);
   if (!m.categoryIds.length) add("sin-categoria", `«${m.es}» (${m.source.deckSlug})`, m.id);
   if (m.status === "aprobado" && !m.review?.by) add("publicacion", "Aprobado sin revisor", m.id);
 
