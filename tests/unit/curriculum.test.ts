@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -82,6 +82,7 @@ describe("lesson content", () => {
     expect(UNITS[57].lessons.map((l) => l.id)).toEqual(lessonIds("U58", 4));
     expect(UNITS[58].lessons.map((l) => l.id)).toEqual(lessonIds("U59", 5));
     expect(UNITS[59].lessons.map((l) => l.id)).toEqual(lessonIds("U60", 5));
+    expect(UNITS[60].lessons.map((l) => l.id)).toEqual(lessonIds("U61", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3118,5 +3119,88 @@ describe("grading in Unit 60", () => {
     expect(g("U60.L05.a13", "Tres puentes fueron reparados.").correct).toBe(false);
     expect(g("U60.L05.a14", "Para pagar la luz se entra a la página. Se escribe el número de servicio y se revisa el monto. Luego se paga con tarjeta y se descarga el comprobante.").correct).toBe(true);
     expect(g("U60.L05.a14", "Para pagar la luz entras a la página y pagas con tarjeta.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 61", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("formal email formulas and register", () => {
+    expect(g("U61.L01.a05", "¿Sería posible que me enviaran información del curso?").correct).toBe(true);
+    expect(g("U61.L01.a05", "¿Me puedes enviar información sobre el curso?")).toMatchObject({ correct: false, errorTag: "registro-mezclado" });
+    expect(g("U61.L01.a06", "Le agradecería que resolviera el problema con mi factura.").correct).toBe(true);
+    expect(g("U61.L01.a06", "Le agradecería que arreglara el problema.").correct).toBe(false);
+    expect(g("U61.L01.a07", "Le informo que el pago ya está hecho.").correct).toBe(true);
+    expect(g("U61.L01.a08", "Estimado licenciado Gómez: Le escribo para confirmar la junta. Quedo atento a su respuesta. Estimados señores: Les escribo para solicitar mi factura. Saludos cordiales. Estimada maestra López: Le escribo porque mi hija no irá el viernes. Atentamente.").correct).toBe(true);
+    expect(g("U61.L01.a08", "Estimado licenciado Gómez, le escribo para confirmar la junta. Quedo atento a su respuesta. Estimados señores: Les escribo para solicitar mi factura. Saludos cordiales. Estimada maestra López: Le escribo porque mi hija no irá. Atentamente.").correct).toBe(false);
+    const email =
+      "Asunto: Curso de cocina oaxaqueña. Estimado coordinador: Le escribo para solicitar información sobre el curso de cocina oaxaqueña que ofrecen en enero. Me gustaría saber en qué horario son las clases, cuánto cuesta la inscripción y si los ingredientes están incluidos. También le agradecería que me indicara si es necesario tener experiencia previa, porque solo cocino en casa. Si es posible, quisiera inscribirme esta semana, porque en febrero empiezo un trabajo nuevo y tendré menos tiempo libre. Quedo atento a su respuesta. Saludos cordiales, Kim Lee.";
+    expect(g("U61.L01.a09", email).correct).toBe(true);
+    expect(g("U61.L01.a09", email.replace("le agradecería que me indicara", "¿me puedes decir"))).toMatchObject({ correct: false });
+    expect(g("U61.L01.a09", email.replace("Estimado coordinador:", "Estimado coordinador,")).correct).toBe(false);
+  });
+
+  test("accent marks, capitals and punctuation count", () => {
+    expect(g("U61.L02.a02", "Le escribo para pedir información sobre el envío del lunes.").correct).toBe(true);
+    expect(g("U61.L02.a02", "Le escribo para pedir información sobre el envío del Lunes")).toMatchObject({ correct: false, errorTag: "mayuscula-mes" });
+    expect(g("U61.L02.a03", "Estimada licenciada Ortega: Le escribo para solicitar información sobre el curso de marzo.").correct).toBe(true);
+    expect(g("U61.L02.a03", "Estimada licenciada Ortega, le escribo para solicitar información sobre el curso de marzo.")).toMatchObject({ correct: false, errorTag: "saludo-coma" });
+    expect(g("U61.L02.a04", "El gerente de la tienda, me informó que el envío llegaría el lunes")).toMatchObject({ correct: false, errorTag: "coma-sujeto-verbo" });
+    expect(g("U61.L02.a05", "No sé qué pasó con mi pedido. Sin embargo, ya hablé con él.").correct).toBe(true);
+    expect(g("U61.L02.a05", "No sé que pasó con mi pedido; sin embargo, ya hablé con él")).toMatchObject({ correct: false, errorTag: "diacritica" });
+    expect(g("U61.L02.a06", "Le escribo para solicitar más información sobre el envío").correct).toBe(true);
+    expect(g("U61.L02.a06", "Le escribo para solicitar mas informacion sobre el envio")).toMatchObject({ correct: false, errorTag: "tilde-formal" });
+  });
+
+  test("two complaint letters", () => {
+    expect(g("U61.L03.a04", "A replacement or a refund within ten working days").correct).toBe(true);
+    expect(g("U61.L03.a05", "Que hagan algo, pero no dice qué").correct).toBe(true);
+    expect(g("U61.L03.a06", "Porque da datos y pide algo concreto con un plazo").correct).toBe(true);
+    expect(g("U61.L03.a08", "Ir a la Profeco").correct).toBe(true);
+    expect(g("U61.L03.a09", "Les solicito que me cambien el sofá antes del 30 de octubre.").correct).toBe(true);
+    expect(g("U61.L03.a09", "¡¡Les solicito que me cambien el sofá antes del viernes!!").correct).toBe(false);
+    expect(g("U61.L03.a09", "Les solicito que me cambien el sofá.").correct).toBe(false);
+  });
+
+  test("the scenario «Atención a clientes» and the complaint email", () => {
+    expect(g("U61.L04.a03", "Buenas tardes, mi vuelo fue el 225 desde Cancún.").correct).toBe(true);
+    expect(g("U61.L04.a03", "Hola, perdieron mi maleta.").correct).toBe(false);
+    expect(g("U61.L04.a04", "Aterricé a las seis y esperé dos horas, pero la maleta no llegó.").correct).toBe(true);
+    expect(g("U61.L04.a05", "Necesito que me den una respuesta hoy para que pueda organizarme.").correct).toBe(true);
+    expect(g("U61.L04.a05", "¿Puedes darme una respuesta hoy para que pueda organizarme?").correct).toBe(false);
+    expect(g("U61.L04.a05", "Necesito una respuesta. Ustedes son unos incompetentes.").correct).toBe(false);
+    expect(g("U61.L04.a06", "Entonces, ¿me podría pasar con su gerente?").correct).toBe(true);
+    expect(g("U61.L04.a07", "De acuerdo, muchas gracias por su ayuda.").correct).toBe(true);
+    const email =
+      "Asunto: Equipaje perdido, vuelo 512. Estimados señores: Les escribo para presentar una queja por mi maleta, que no llegó a Tijuana el 2 de diciembre. Viajé en el vuelo 512 desde Guadalajara y, al llegar, esperé más de una hora en la banda. Después hice el reporte TIJ-208 en el mostrador, donde me aseguraron que me llamarían al día siguiente. Sin embargo, han pasado tres días y no he recibido ninguna llamada. En la maleta llevaba mi traje para una boda y tuve que rentar otro. Adjunto el comprobante del reporte y el recibo de la renta. Les solicito que localicen mi equipaje y lo envíen a mi domicilio a más tardar el viernes. Además, les agradecería que me reembolsaran el costo de la renta del traje, para que este problema no me cueste dinero. Si no recibo respuesta, acudiré a la Profeco. Agradezco de antemano su atención y quedo atento a su respuesta. Atentamente, Iván Torres.";
+    expect(g("U61.L04.a08", email).correct).toBe(true);
+    expect(g("U61.L04.a08", email.replace(", para que este problema no me cueste dinero", "")).correct).toBe(false);
+    expect(g("U61.L04.a08", email.replace("a más tardar el viernes", "pronto")).correct).toBe(false);
+    expect(g("U61.L04.a08", email.replace("Atentamente", "¡¡Exijo una respuesta!! Atentamente")).correct).toBe(false);
+  });
+
+  test("the scenario «El vale»", () => {
+    expect(g("U61.L05.a03", "Comprendo, pero yo no quiero otro mueble.").correct).toBe(true);
+    expect(g("U61.L05.a03", "No quiero un vale.").correct).toBe(false);
+    expect(g("U61.L05.a04", "Le propongo que me den un sofá nuevo, siempre y cuando sea del mismo modelo.").correct).toBe(true);
+    expect(g("U61.L05.a04", "Quiero mi dinero.").correct).toBe(false);
+    expect(g("U61.L05.a05", "De acuerdo, puedo esperar hasta el lunes.").correct).toBe(true);
+    expect(g("U61.L05.a06", "Muy bien. Quedamos en que el lunes me traen el sofá nuevo con el descuento.").correct).toBe(true);
+    expect(g("U61.L05.a06", "Muy bien, gracias.").correct).toBe(false);
+  });
+
+  test("the Unit 61 check", () => {
+    expect(g("U61.L06.a02", "A free month of spinning").correct).toBe(true);
+    expect(g("U61.L06.a03", "No me devuelven el dinero").correct).toBe(true);
+    expect(g("U61.L06.a04", "Estimados señores: Les escribo por el cargo duplicado del viernes.").correct).toBe(true);
+    expect(g("U61.L06.a04", "Estimados señores: Les escribo por el cargo duplicado del Viernes")).toMatchObject({ correct: false, errorTag: "mayuscula-mes" });
+    expect(g("U61.L06.a05", "La administración me informo que el reembolso tardaría tres días")).toMatchObject({ correct: false, errorTag: "tilde-formal" });
+    const reply =
+      "Asunto: Cargo doble de noviembre, reporte 7781. Estimada señora Gutiérrez: Le escribo en respuesta a su correo sobre el cargo doble de 650 pesos que apareció en mi tarjeta en noviembre. Le agradezco que hayan revisado mi cuenta y reconocido el error. Sin embargo, no puedo aceptar un mes gratis de spinning como compensación, porque el dinero ya salió de mi cuenta y yo no uso esas clases. Le propongo que me reembolsen los 650 pesos en un plazo de cinco días hábiles a la misma tarjeta. Si el sistema no permite el reembolso, estaría dispuesta a aceptar que se descuente de mis dos próximas mensualidades, siempre y cuando me lo confirmen por escrito. Le pido también que revisen el sistema para que este error no se repita en diciembre, ya que es la segunda vez que tengo un problema con los cobros automáticos y me gustaría seguir siendo socia del gimnasio sin preocuparme cada mes por mi estado de cuenta. Quedo atenta a su respuesta. Saludos cordiales, Ana Ruiz.";
+    expect(g("U61.L06.a06", reply).correct).toBe(true);
+    // amounts with a dollar sign are fine in a learner's text
+    expect(g("U61.L06.a06", reply.replace("650 pesos", "$650")).correct).toBe(true);
+    expect(g("U61.L06.a06", reply.replace("Le propongo que me reembolsen", "Quiero que me reembolsen").replace("estaría dispuesta a aceptar", "acepto")).correct).toBe(false);
   });
 });

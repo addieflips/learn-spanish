@@ -503,6 +503,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*se lavan, se pica, se sirve…*", "*se dice que, se cree que*", "*no se puede, se recomienda* + infinitivo"],
     placeholder: "En mi casa se…",
   },
+  {
+    id: "J.U61",
+    unit: "U61",
+    title: "Un correo formal",
+    prompt: "A formal email you need to write (to a school, a landlord, a company, a boss): a request or a complaint, with the facts, what you ask for and by when.",
+    tryToUse: ["*Estimado/a…:*", "*le escribo para, le agradecería que…*", "*quedo atento/a a su respuesta*"],
+    placeholder: "Asunto: …",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 61, Estimado señor (December 3, 2026)
+
+`src/lib/curriculum/units/unit-61.ts`, 6 lessons (U61.L01–L06), from Unidad 61 of the B2 curriculum.
+
+- **L01 Fórmulas del correo formal (PE):** the Mexican formal email (P15, new concept): five parts, greeting with a colon (`saludo-coma`), register (*solicitar, informar, enviar, resolver*; `registro-mezclado`), three rewrites, greeting–reason–closing for three situations, an 80–120-word email asking about a course.
+- **L02 Tildes y puntuación (PE):** a six-point checklist; corrections where accent marks, capitals and punctuation count (`tilde-formal`, `mayuscula-mes`, `coma-sujeto-verbo`, `diacritica`), two dictations, a self-check (does not count).
+- **L03 La queja (CO):** two complaint letters about the same damaged sofa from the invented *Muebles Ocotlán*, one vague and angry, one clear; six reading questions; Iván's request rewritten formally.
+- **L04 Reclamar sin pelear (ES):** scenario «Atención a clientes» with the invented *Aerolíneas del Bajío* (*usted*): data, facts, a polite request with *para que*, escalating, the agreement; then a 150–220-word complaint email (rule-checkable points, B2 rubric note). No shouting or insults (`queja-tono` checks).
+- **L05 Negociar (ES):** scenario «El vale»: turning down store credit, a counter-proposal with a condition, a concession, an explicit agreement.
+- **L06 Comprobación:** an invented gym's reply to a double charge, two formal corrections, a 150–200-word reply with a counter-proposal.
+
+P13 (complaints and negotiation) and P15 added to the concepts. Profeco is named only as the consumer office one can turn to. Learner paragraphs may now include `$` and `%` (*$650*). Journal prompt J.U61. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 60, Se dice (December 2, 2026)
 
 `src/lib/curriculum/units/unit-60.ts`, 5 lessons (U60.L01–L05), from Unidad 60 of the B2 curriculum.

@@ -2772,6 +2772,22 @@
       "activities": [
         "U56.L04.a12"
       ]
+    },
+    {
+      "ref": "le-escribo-para-solicitar-más-información-sobre-el-envío",
+      "text": "Le escribo para solicitar más información sobre el envío",
+      "note": "«Le escribo para solicitar más información sobre el envío», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U61.L02.a06"
+      ]
+    },
+    {
+      "ref": "le-agradecería-que-me-confirmara-la-fecha",
+      "text": "Le agradecería que me confirmara la fecha",
+      "note": "«Le agradecería que me confirmara la fecha», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U61.L02.a07"
+      ]
     }
   ]
 }
