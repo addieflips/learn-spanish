@@ -511,6 +511,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*Estimado/a…:*", "*le escribo para, le agradecería que…*", "*quedo atento/a a su respuesta*"],
     placeholder: "Asunto: …",
   },
+  {
+    id: "J.U62",
+    unit: "U62",
+    title: "Una noticia que te importa",
+    prompt: "A piece of local news you have followed: what happened, what it means for people like you, and what you think should happen next.",
+    tryToUse: ["*, lo cual…*", "*sigue subiendo, va mejorando*", "*depende de, se trata de*"],
+    placeholder: "Esta semana leí que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

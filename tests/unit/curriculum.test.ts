@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -83,6 +83,7 @@ describe("lesson content", () => {
     expect(UNITS[58].lessons.map((l) => l.id)).toEqual(lessonIds("U59", 5));
     expect(UNITS[59].lessons.map((l) => l.id)).toEqual(lessonIds("U60", 5));
     expect(UNITS[60].lessons.map((l) => l.id)).toEqual(lessonIds("U61", 6));
+    expect(UNITS[61].lessons.map((l) => l.id)).toEqual(lessonIds("U62", 8));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3202,5 +3203,87 @@ describe("grading in Unit 61", () => {
     // amounts with a dollar sign are fine in a learner's text
     expect(g("U61.L06.a06", reply.replace("650 pesos", "$650")).correct).toBe(true);
     expect(g("U61.L06.a06", reply.replace("Le propongo que me reembolsen", "Quiero que me reembolsen").replace("estaría dispuesta a aceptar", "acepto")).correct).toBe(false);
+  });
+});
+
+
+describe("grading in Unit 62", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("lo que, lo cual", () => {
+    expect(g("U62.L01.a03", "Llovió toda la noche, lo cual provocó inundaciones").correct).toBe(true);
+    expect(g("U62.L01.a03", "Llovió toda la noche, lo que provocó inundaciones").correct).toBe(true);
+    expect(g("U62.L01.a03", "Llovió toda la noche, que provocó inundaciones")).toMatchObject({ correct: false, errorTag: "lo-cual-que" });
+    expect(g("U62.L01.a04", "Cerraron el mercado, el cual afecta a los vecinos")).toMatchObject({ correct: false, errorTag: "cual-sin-lo" });
+    expect(g("U62.L01.a11", "El martes perdí el camión, lo cual me puso de malas. El jueves vino mi hermana, lo que me alegró. El sábado llovió, lo cual arruinó la carne asada.").correct).toBe(true);
+    expect(g("U62.L01.a11", "El martes perdí el camión, que me puso de malas. El jueves vino mi hermana. El sábado llovió.").correct).toBe(false);
+    expect(g("U62.L01.a12", "Van a subir las tarifas, lo que me parece injusto para quien no tiene coche.").correct).toBe(true);
+  });
+
+  test("cuyo and relatives with a preposition", () => {
+    expect(g("U62.L02.a03", "cuyo")).toMatchObject({ correct: false, errorTag: "cuyo-concordancia" });
+    expect(g("U62.L02.a04", "que")).toMatchObject({ correct: false, errorTag: "relativo-sin-preposicion" });
+    expect(g("U62.L02.a04", "donde").correct).toBe(true);
+    expect(g("U62.L02.a05", "con el que").correct).toBe(true);
+    expect(g("U62.L02.a10", "cuyos")).toMatchObject({ correct: false, errorTag: "cuyo-concordancia" });
+    expect(g("U62.L02.a13", "Una cocina es un cuarto en el que preparas comida. Un primo es alguien con quien creces. Una pluma es una cosa con la que escribes. Un pintor es un artista cuyas obras ves en museos. Una playa es un lugar al que vas de vacaciones.").correct).toBe(true);
+    expect(g("U62.L02.a13", "Una cocina es un cuarto donde cocinas. Un primo es alguien que conoces. Una pluma sirve para escribir.").correct).toBe(false);
+    expect(g("U62.L02.a14", "El lugar más importante para mí es el mercado de mi colonia, en el que trabajó mi abuelo toda su vida. Ahí conocí a doña Lupe, con quien aprendí a cocinar, y a muchos vecinos cuyos nombres todavía recuerdo. Cada vez que regreso, siento que vuelvo a casa y que el tiempo no pasó.").correct).toBe(true);
+  });
+
+  test("verbs with their preposition", () => {
+    expect(g("U62.L03.a03", "en")).toMatchObject({ correct: false, errorTag: "preposicion-ingles" });
+    expect(g("U62.L03.a06", "de")).toMatchObject({ correct: false, errorTag: "preposicion-ingles" });
+    expect(g("U62.L03.a07", "a")).toMatchObject({ correct: false, errorTag: "preposicion-ingles" });
+    expect(g("U62.L03.a14", "Confío en mi hermana. Me acuerdo de mi primer día de escuela. Mi mamá se casó con un chef. Me atreví a cantar en público. Todo depende del dinero.").correct).toBe(true);
+    // no "a" group
+    expect(g("U62.L03.a14", "Confío en mi hermana. Me acuerdo de mi escuela. Mi mamá se casó con un chef. Pienso en mi abuela. Todo depende del dinero.").correct).toBe(false);
+    expect(g("U62.L03.a14", "Confío en mi hermana. Todo depende en el dinero. Mi mamá se casó con un chef. Me atreví a cantar. Me quejo de todo.").correct).toBe(false);
+    expect(g("U62.L03.a15", "Depende del sueldo y de si puedo contar con tiempo para mi familia.").correct).toBe(true);
+    expect(g("U62.L03.a15", "Del sueldo, sobre todo.").correct).toBe(false);
+  });
+
+  test("aspect periphrases", () => {
+    expect(g("U62.L04.a03", "estudio")).toMatchObject({ correct: false, errorTag: "llevar-sin-gerundio" });
+    expect(g("U62.L04.a04", "llover")).toMatchObject({ correct: false, errorTag: "seguir-infinitivo" });
+    expect(g("U62.L04.a09", "contestar").correct).toBe(true);
+    expect(g("U62.L04.a11", "En Puebla las rentas siguen subiendo. Van construyendo edificios por todos lados. El aire va mejorando. La gente sigue usando mucho el coche. Los mercados siguen vendiendo barato.").correct).toBe(true);
+    expect(g("U62.L04.a11", "En Puebla las rentas suben. Construyen edificios. El aire mejora. La gente usa el coche. Los mercados venden barato.").correct).toBe(false);
+    expect(g("U62.L04.a12", "Llevo un año estudiando, sigo aprendiendo verbos y voy entendiendo más las series.").correct).toBe(true);
+    expect(g("U62.L04.a12", "Llevo un año estudiando, sigo aprender verbos y voy entendiendo más.").correct).toBe(false);
+  });
+
+  test("the news programme and the column", () => {
+    expect(g("U62.L05.a03", "A bike lane, starting next month").correct).toBe(true);
+    expect(g("U62.L05.a06", "Según los comerciantes, porque el maíz y el gas cuestan más").correct).toBe(true);
+    expect(g("U62.L05.a07", "Lo restauraron y la entrada es gratis").correct).toBe(true);
+    expect(g("U62.L05.a10", "Según don Arturo, sus ventas dependen de los clientes que llegan en coche.").correct).toBe(true);
+    expect(g("U62.L05.a10", "Los ciclistas quieren la ciclovía.").correct).toBe(false);
+    expect(g("U62.L06.a06", "Irónico, porque dice que el tráfico sí funciona").correct).toBe(true);
+    expect(g("U62.L06.a07", "No estoy de acuerdo, porque los negocios necesitan estacionamiento.").correct).toBe(true);
+  });
+
+  test("the comment on a news story: elements, length and no copying", () => {
+    const text =
+      "Según el noticiero «Hoy en la ciudad», la alcaldía va a construir una ciclovía en la avenida Juárez a partir del próximo mes. La reportera explicó que los comerciantes temen quedarse sin lugares para estacionar, mientras que varios ciclistas aseguran que circular por esa calle hoy es un riesgo. En mi opinión, la ciclovía es una buena idea. En primer lugar, cada vez más vecinos usan la bici para ir al trabajo, y el número de accidentes sigue creciendo, lo cual es inaceptable. Además, una ciudad en la que la gente puede moverse sin coche es una ciudad más sana y más barata para las familias. Es cierto que los dueños de las tiendas tienen miedo, y sus preocupaciones merecen respuesta: la alcaldía podría ofrecer zonas de carga y algunos cajones en las calles de al lado. Sin embargo, no creo que una ferretería dependa solo de los coches; muchas personas compran cosas pequeñas caminando. También pienso en los niños que van a la escuela en bici con sus papás. Por lo tanto, mi conclusión es clara: hay que construirla, pero escuchando a todos los vecinos y revisando los resultados después de unos meses. Si funciona, otras colonias van a pedir lo mismo.";
+    expect(g("U62.L07.a04", text).correct).toBe(true);
+    // a copied run of six words from the programme
+    expect(g("U62.L07.a04", text.replace("varios ciclistas aseguran que circular por esa calle hoy es un riesgo", "un grupo de ciclistas señaló que la avenida es peligrosa")).correct).toBe(false);
+    // no periphrasis
+    expect(g("U62.L07.a04", text.replace("sigue creciendo", "crece").replace("van a pedir", "pedirán").replace("va a construir", "construirá")).correct).toBe(false);
+    // too short
+    expect(g("U62.L07.a04", text.split(" ").slice(0, 150).join(" ") + ".").correct).toBe(false);
+  });
+
+  test("the Unit 62 check", () => {
+    expect(g("U62.L08.a02", "The bathrooms aren't finished").correct).toBe(true);
+    expect(g("U62.L08.a06", "que")).toMatchObject({ correct: false, errorTag: "relativo-sin-preposicion" });
+    expect(g("U62.L08.a11", "avanzar")).toMatchObject({ correct: false, errorTag: "seguir-infinitivo" });
+    const summary =
+      "El lunes volvieron a la escuela los estudiantes de Santa María. Según la directora Laura Méndez, en tres planteles no han acabado de arreglar los sanitarios, y eso tiene preocupados a los papás. La alcaldía dice que en quince días todo quedará listo. Por ahora, esos niños recibirán clases en el mercado. Los padres, que se quejan desde agosto, exigen saber cuándo terminarán.";
+    expect(g("U62.L08.a15", summary).correct).toBe(true);
+    expect(g("U62.L08.a15", summary.replace("en tres planteles no han acabado de arreglar los sanitarios", "tres escuelas siguen sin terminar las obras de los baños")).correct).toBe(false);
+    expect(g("U62.L08.a15", summary.replace("Según la directora Laura Méndez, en", "En").replace("La alcaldía dice que", "Parece que")).correct).toBe(false);
   });
 });

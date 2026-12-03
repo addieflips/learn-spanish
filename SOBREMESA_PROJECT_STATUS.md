@@ -6,6 +6,23 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 62, Noticias y televisión (December 3, 2026)
+
+`src/lib/curriculum/units/unit-62.ts`, 8 lessons (U62.L01–L08), from Unidad 62 of the B2 curriculum.
+
+- **L01 Lo que, lo cual (GR):** commenting on a whole idea (G84, new concept), *que* alone changes the meaning (`lo-cual-que`), *el cual* needs a noun (`cual-sin-lo`).
+- **L02 Cuyo, en el que, con quien (GR):** the preposition goes before the relative (`relativo-sin-preposicion`), *cuyo* agrees with what is owned (`cuyo-concordancia`); spoken *la señora que su hijo…* is labelled as everyday speech (`cuyo-que-su`), five definitions, a short paragraph.
+- **L03 Pensar en, depender de (GR):** verbs with a fixed preposition (G86, new concept); English prepositions (*depender en, soñar de*) are caught (`preposicion-ingles`); *me di cuenta que* labelled as spoken Mexican usage.
+- **L04 Llevo dos años estudiando (GR):** aspect periphrases (G87, new concept): *llevar*, *seguir* + gerund or *sin* + infinitive (`seguir-infinitivo`, `llevar-sin-gerundio`), *ir* and *andar* + gerund [V].
+- **L05 El noticiero (CO):** the invented programme «Hoy en la ciudad», transcript-only until audio exists; questions on what, where and who says what.
+- **L06 Columna de opinión (CO):** an invented column in «La Voz de Santa María»: thesis, arguments, concession, tone.
+- **L07 Comentar la noticia (PE):** a summary and comment of 200–300 words that cites the source twice and uses the unit's structures; it may not copy six words in a row from the news text.
+- **L08 Comprobación:** a new news story: reading questions, gaps, a 60–100-word summary in the learner's own words.
+
+Journal prompt J.U62. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 61, Estimado señor (December 3, 2026)
 
 `src/lib/curriculum/units/unit-61.ts`, 6 lessons (U61.L01–L06), from Unidad 61 of the B2 curriculum.
