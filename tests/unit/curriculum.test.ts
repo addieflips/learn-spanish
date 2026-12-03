@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -76,6 +76,7 @@ describe("lesson content", () => {
     expect(UNITS[51].lessons.map((l) => l.id)).toEqual(lessonIds("U52", 5));
     expect(UNITS[52].lessons.map((l) => l.id)).toEqual(lessonIds("U53", 5));
     expect(UNITS[53].lessons.map((l) => l.id)).toEqual(lessonIds("U54", 5));
+    expect(UNITS[54].lessons.map((l) => l.id)).toEqual(lessonIds("U55", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2762,5 +2763,51 @@ describe("grading in Unit 54", () => {
     expect(g("U54.L05.a08", "sales").correct).toBe(true);
     expect(g("U54.L05.a13", "Para nada. Yo que tú, primero visitaría Mérida unas semanas. Ojalá tuviera tu valor.").correct).toBe(true);
     expect(g("U54.L05.a13", "Yo que tú, primero visitaría Mérida. Ojalá tengas suerte.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 55", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("a past main verb takes the imperfect subjunctive", () => {
+    expect(g("U55.L01.a02", "Quería que vinieras").correct).toBe(true);
+    expect(g("U55.L01.a02", "Quería que vengas")).toMatchObject({ correct: true, errorTag: "correlacion-presente" });
+    expect(g("U55.L01.a03", "Me alegró que estés aquí")).toMatchObject({ correct: false, errorTag: "correlacion-presente" });
+    expect(g("U55.L01.a05", "sea")).toMatchObject({ correct: false, errorTag: "correlacion-presente" });
+    expect(g("U55.L01.a08", "dormieran")).toMatchObject({ correct: false, errorTag: "imp-subj-raiz" });
+    expect(g("U55.L01.a11", "avisaban")).toMatchObject({ correct: false, errorTag: "emocion-indicativo" });
+    expect(g("U55.L01.a12", "Mi papá quería que jugara futbol. Mi maestra esperaba que leyera más. Mi abuela quería que aprendiera a bordar.").correct).toBe(true);
+    expect(g("U55.L01.a12", "Mi papá quería que juegue futbol. Mi maestra esperaba que leyera más. Mi abuela quería que aprendiera a bordar.").correct).toBe(false);
+    expect(g("U55.L01.a13", "Me sorprendió que mi hermano viniera desde Tijuana. Me alegró que todos estuvieran juntos.").correct).toBe(true);
+    expect(g("U55.L01.a13", "Me sorprendió que mi hermano viniera. Me alegró que todos están juntos.").correct).toBe(false);
+  });
+
+  test("reports requests in the past", () => {
+    expect(g("U55.L02.a04", "llegaba")).toMatchObject({ correct: false, errorTag: "influencia-pasado-indicativo" });
+    expect(g("U55.L02.a07", "trajéramos").correct).toBe(true);
+    expect(g("U55.L02.a08", "esperaba")).toMatchObject({ correct: false, errorTag: "decir-informa-pide" });
+    expect(g("U55.L02.a09", "Mi mamá no nos dejaba que viéramos tele entre semana. Mi papá nos pedía que hiciéramos la tarea primero. Mi abuelo no permitía que dijéramos groserías.").correct).toBe(true);
+    expect(g("U55.L02.a09", "Mi mamá no nos dejaba que veíamos tele. Mi papá nos pedía que hiciéramos la tarea. Mi abuelo no permitía que dijéramos groserías.").correct).toBe(false);
+    expect(g("U55.L02.a10", "La jefa nos pidió que llegáramos temprano mañana y quería que alguien preparara la presentación.").correct).toBe(true);
+  });
+
+  test("Hana's text and your own", () => {
+    expect(g("U55.L03.a02", "estudiara").correct).toBe(true);
+    const story =
+      "Cuando era niña, mi familia vivía en un rancho cerca de Zacatecas. Mi papá quería que me quedara a trabajar con él en el campo, y mi mamá esperaba que me casara joven, como ella. Mis abuelos me pedían que no me fuera lejos. A mí me gustaba mucho leer y soñaba con ser maestra. Me dolía que no entendieran lo que yo quería, pero también los quería mucho y no quería decepcionarlos. A los diecisiete años gané una beca y me fui a estudiar a la ciudad. Al principio mi papá no me habló durante meses. Mi mamá me escribía cartas y me pedía que regresara en vacaciones. Terminé la carrera y conseguí trabajo en una primaria. Hoy mi papá presume con sus amigos que su hija es maestra, y cada diciembre vuelvo al rancho a pasar las fiestas con todos ellos. Ya nadie me pide que me quede, pero siempre me guardan un lugar en la mesa.";
+    expect(story.split(/\s+/).length).toBeGreaterThanOrEqual(150);
+    expect(g("U55.L03.a03", story).correct).toBe(true);
+    expect(g("U55.L03.a03", story.replace("me pedía que regresara", "me pedía que regrese")).correct).toBe(false);
+    expect(g("U55.L03.a04", "Mi mamá quería que fuera enfermera.").correct).toBe(true);
+    expect(g("U55.L03.a05", "Sí, me molestaba que compararan mis calificaciones con las de mi hermana.").correct).toBe(true);
+  });
+
+  test("checks the Unit 55 check", () => {
+    expect(g("U55.L04.a02", "aprenda")).toMatchObject({ correct: false, errorTag: "correlacion-presente" });
+    expect(g("U55.L04.a04", "venieran")).toMatchObject({ correct: false, errorTag: "imp-subj-raiz" });
+    expect(g("U55.L04.a07", "hacíamos")).toMatchObject({ correct: false, errorTag: "influencia-pasado-indicativo" });
+    expect(g("U55.L04.a09", "llegara").correct).toBe(true);
+    expect(g("U55.L04.a12", "Mi maestro de música quería que practicara todos los días. Me pedía que llegara temprano. Le molestaba que olvidara la guitarra.").correct).toBe(true);
   });
 });
