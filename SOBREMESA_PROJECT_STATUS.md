@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 54, Si tuviera (December 2, 2026)
+
+`src/lib/curriculum/units/unit-54.ts`, 5 lessons (U54.L01–L05), from Unidad 54 of the B2 curriculum. Opens course B2.2.
+
+- **L01 Hablara, tuviera, fuera (GR):** the imperfect subjunctive from the *ellos* preterite (G75, new concept): twelve forms and a dictation; *nosotros* accent marks count (M5, `imp-subj-tilde`); infinitive roots tagged (`imp-subj-raiz`); *-se* forms accepted with a note (`imp-subj-se-produccion`, CB2-8).
+- **L02 Si tuviera tiempo… (GR):** real and unreal *si* interleaved (G76, new concept): `si-condicional`, `si-presente-subjuntivo`, `si-irreal-presente`; three «¿Qué harías si…?» answers and advice to Toño.
+- **L03 Ojalá pudiera, como si fuera (GR, new lesson):** possible and unlikely wishes, unreal comparisons (`ojala-condicional`, `como-si-presente`).
+- **L04 Si yo fuera alcalde (ES):** a 150–220-word Journal text (three *si* + imperfect subjunctive, three conditionals, one *para que*) and a radio interview with *usted*; B2 rubric note.
+- **L05 Comprobación:** ten forms in context (accent marks count), a dictation and advice for Iván with a wish.
+
+`units/b2.ts`: `IMP_SUBJ`, `COND`, `SI_IRREAL`, `NO_SI_COND`, `NO_SI_PRES_SUBJ`, `OJALA_IMP`, `NO_OJALA_COND` for the B2.2 units. Journal prompt J.U54. Tested: grading tests for every lesson and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 53, El debate, and the B2.1 course check (December 2, 2026)
 
 `src/lib/curriculum/units/unit-53.ts`, 5 lessons (U53.L01–L05), from Unidad 53 of the B2 curriculum. Closes course B2.1.

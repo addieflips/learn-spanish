@@ -2748,6 +2748,22 @@
       "activities": [
         "U50.L04.a07"
       ]
+    },
+    {
+      "ref": "ojalá-tuviéramos-más-tiempo",
+      "text": "Ojalá tuviéramos más tiempo",
+      "note": "«Ojalá tuviéramos más tiempo», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U54.L01.a15"
+      ]
+    },
+    {
+      "ref": "si-tuviera-dinero-compraría-una-casa",
+      "text": "Si tuviera dinero, compraría una casa",
+      "note": "«Si tuviera dinero, compraría una casa», at a normal pace, as one would say it at home.",
+      "activities": [
+        "U54.L05.a12"
+      ]
     }
   ]
 }
