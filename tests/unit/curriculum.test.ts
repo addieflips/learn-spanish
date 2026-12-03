@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -73,6 +73,7 @@ describe("lesson content", () => {
     expect(UNITS[48].lessons.map((l) => l.id)).toEqual(lessonIds("U49", 5));
     expect(UNITS[49].lessons.map((l) => l.id)).toEqual(lessonIds("U50", 4));
     expect(UNITS[50].lessons.map((l) => l.id)).toEqual(lessonIds("U51", 5));
+    expect(UNITS[51].lessons.map((l) => l.id)).toEqual(lessonIds("U52", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2584,5 +2585,60 @@ describe("grading in Unit 51", () => {
     expect(g("U51.L05.a11", "es")).toMatchObject({ correct: false, errorTag: "relativo-desconocido-indicativo" });
     expect(g("U51.L05.a13", "Necesitamos una persona que organice bien los horarios, que hable con los maestros cada semana y que resuelva problemas rápido.").correct).toBe(true);
     expect(g("U51.L05.a13", "Necesitamos una persona que organiza bien los horarios, que hable con los maestros cada semana y que resuelva problemas rápido.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 52", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("deny or doubt: subjunctive; affirm: indicative", () => {
+    expect(g("U52.L01.a04", "No creo que es buena idea")).toMatchObject({ correct: false, errorTag: "no-creo-indicativo" });
+    expect(g("U52.L01.a05", "llegarán")).toMatchObject({ correct: false, errorTag: "no-creo-indicativo" });
+    expect(g("U52.L01.a06", "tengas")).toMatchObject({ correct: false, errorTag: "creo-subjuntivo" });
+    expect(g("U52.L01.a11", "Estoy segura de que viene").correct).toBe(true);
+    expect(g("U52.L01.a11", "Estoy seguro que viene")).toMatchObject({ correct: true, errorTag: "seguro-sin-de" });
+    expect(g("U52.L01.a12", "Dudo que la cena engorde tanto. No creo que el agua cure la gripa. No es verdad que los gatos vean fantasmas. Creo que es pura superstición.").correct).toBe(true);
+    expect(g("U52.L01.a12", "Dudo que comer de noche es tan malo. No creo que el agua cure nada. No es verdad que los gatos vean fantasmas.").correct).toBe(false);
+    expect(g("U52.L01.a12", "Dudo que la cena engorde tanto. No creo que el agua cure nada. No es verdad que los gatos vean fantasmas. Creo que sea superstición.").correct).toBe(false);
+    expect(g("U52.L01.a13", "No creo que nos suban la renta así. Creo que la señora exagera.").correct).toBe(true);
+    expect(g("U52.L01.a13", "No creo que nos suben la renta así.").correct).toBe(false);
+  });
+
+  test("a lo mejor, quizás, tal vez", () => {
+    expect(g("U52.L02.a04", "esté")).toMatchObject({ correct: false, errorTag: "a-lo-mejor-subjuntivo" });
+    expect(g("U52.L02.a05", "es").correct).toBe(true);
+    expect(g("U52.L02.a05", "sea").correct).toBe(true);
+    expect(g("U52.L02.a08", "Quizás tienes razón").correct).toBe(true);
+    expect(g("U52.L02.a08", "A lo mejor tengas razón")).toMatchObject({ correct: false, errorTag: "a-lo-mejor-subjuntivo" });
+    expect(g("U52.L02.a09", "A lo mejor están celebrando un cumpleaños. Quizás no puedan dormir. Probablemente se les olvidó apagar la luz.").correct).toBe(true);
+    expect(g("U52.L02.a09", "A lo mejor estén celebrando. Quizás no puedan dormir. Probablemente olvidaron la luz.").correct).toBe(false);
+    expect(g("U52.L02.a09", "Hay una fiesta.").correct).toBe(false);
+    expect(g("U52.L02.a10", "Estará en el tráfico. A lo mejor se le acabó la pila al celular.").correct).toBe(true);
+  });
+
+  test("the rumour about the bakery", () => {
+    expect(g("U52.L03.a04", "It closed and there is a sign").correct).toBe(true);
+    expect(g("U52.L03.a06", "Fermín, piensa que don Beto está enfermo").correct).toBe(true);
+    expect(g("U52.L03.a08", "La panadería cerró. No sabemos si van a poner una tienda.").correct).toBe(true);
+    expect(g("U52.L03.a08", "Van a poner una tienda de conveniencia.").correct).toBe(false);
+  });
+
+  test("the family chat: tú with the cousin, usted with the aunt", () => {
+    expect(g("U52.L04.a03", "Primo, dudo que sea verdad. A lo mejor es una broma de alguien.").correct).toBe(true);
+    expect(g("U52.L04.a03", "Primo, dudo que sea verdad. A lo mejor usted se equivoca.").correct).toBe(false);
+    expect(g("U52.L04.a04", "Tía, no creo que sea cierto. En la página oficial no dicen nada.").correct).toBe(true);
+    expect(g("U52.L04.a04", "Tía, no creo que sea cierto. ¿Tú lo viste en la página oficial?").correct).toBe(false);
+    expect(g("U52.L04.a04", "Tía, no creo que es cierto. En la página oficial no dicen nada.").correct).toBe(false);
+    expect(g("U52.L04.a05", "Mejor esperemos a que lo digan en el noticiero.").correct).toBe(true);
+  });
+
+  test("checks the Unit 52 check", () => {
+    expect(g("U52.L05.a03", "Because they painted it and bought new chairs").correct).toBe(true);
+    expect(g("U52.L05.a05", "vamos")).toMatchObject({ correct: false, errorTag: "no-creo-indicativo" });
+    expect(g("U52.L05.a07", "muevan")).toMatchObject({ correct: false, errorTag: "a-lo-mejor-subjuntivo" });
+    expect(g("U52.L05.a09", "inventó").correct).toBe(true);
+    expect(g("U52.L05.a13", "Creo que lo de las ciclovías es verdad. Dudo que el chocolate quite el estrés tan rápido. Quizás el perro sepa subirse al camión, pero no manejarlo.").correct).toBe(true);
+    expect(g("U52.L05.a13", "Creo que la noticia sea verdad. Dudo que el chocolate quite el estrés. Quizás el perro sepa subirse.").correct).toBe(false);
   });
 });
