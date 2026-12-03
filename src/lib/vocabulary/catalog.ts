@@ -16,6 +16,8 @@ import { NEW_ENTRIES, NEW_ENTRIES_SOURCE, type NewEntry } from "./data/new-entri
 import { TERM_LINKS, TERM_SKIPS, type SkipReason } from "./data/curriculum-decisions";
 import curriculumTerms from "./data/curriculum-terms.json";
 import { PUBLISHABLE_STATUSES } from "./types";
+import { UNITS } from "../curriculum";
+import { linkLessons } from "./lesson-links";
 import type {
   Cefr,
   EntryType,
@@ -380,7 +382,8 @@ let cached: VocabularyCatalogue | null = null;
 
 /** The whole catalogue, built once per process. */
 export function vocabularyCatalogue(): VocabularyCatalogue {
-  if (!cached) cached = buildCatalogue([...DECKS, newEntriesDeck()]);
+  // The decks and the A1 document first, then what the lessons actually use.
+  if (!cached) cached = linkLessons(buildCatalogue([...DECKS, newEntriesDeck()]), UNITS);
   return cached;
 }
 

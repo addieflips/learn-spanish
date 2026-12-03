@@ -9,6 +9,7 @@
 //     checks find candidates; people decide (Tarjeta 06 §9: "las decisiones
 //     lingüísticas importantes deben poder revisarse y aprobarse por una persona").
 //     Warnings go to the vocabulary report, not to CI.
+import { LESSONS_BY_ID } from "../curriculum";
 import { CATEGORIES_BY_ID } from "./categories";
 import {
   CONTRAST_DECK,
@@ -306,7 +307,7 @@ export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
   }
 
   // Course links ------------------------------------------------------------
-  const lessons = new Set((curriculumTerms as CurriculumTerm[]).map((t) => t.lesson));
+  const lessons = new Set([...(curriculumTerms as CurriculumTerm[]).map((t) => t.lesson), ...LESSONS_BY_ID.keys()]);
   const termKeys = new Set((curriculumTerms as CurriculumTerm[]).map((t) => `${t.lesson}|${t.term}`));
   for (const key of Object.keys(COURSE_LINK_OVERRIDES)) {
     if (!termKeys.has(key)) add("referencia-rota", `Elección manual para un término que la lección no tiene: ${key}`);

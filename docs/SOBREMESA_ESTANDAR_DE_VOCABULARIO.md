@@ -4,6 +4,7 @@
 **Fecha:** 25 de noviembre de 2026
 **Estado:** las decisiones que este documento aplica fueron **aprobadas por Addie el 25 de noviembre de 2026**: R1, R7 (opción de lectura), R11, la Tarjeta 05 con C05-1 a C05-17 y el alcance «fundamentos ahora» (sección 0.2). El documento describe **lo que está implementado** en la rama `claude/tarjeta-06-vocabulario` y se revisa con su pull request. Las cifras vienen del informe generado [`SOBREMESA_INFORME_DE_VOCABULARIO.md`](SOBREMESA_INFORME_DE_VOCABULARIO.md).
 **Documentos superiores:** Tarjeta 00 (`docs/TARJETA_00.md`), Master Product Blueprint (`docs/MASTER_PRODUCT_BLUEPRINT.md`), Tarjeta 02 (`docs/SOBREMESA_REQUISITOS_DEL_PRODUCTO.md`), Tarjeta 04.5 (`docs/SOBREMESA_PRODUCT_FOUNDATION_BLUEPRINT.md`). **Documentos del mismo nivel con los que se coordina:** Tarjeta 03 (`docs/SOBREMESA_METODOLOGIA_DE_APRENDIZAJE.md`), Tarjeta 04 (`docs/SOBREMESA_MAPA_CURRICULAR.md`), Tarjeta 05 (`docs/SOBREMESA_CURRICULO_MAESTRO_A1.md`).
+**Actualización 3/12/2026:** enlaces desde el código de las lecciones, prioridad (VF1) y prerrequisitos (secciones 7.1 y 13.2 bis). El informe de compatibilidad con los mazos existentes está en [`SOBREMESA_COMPATIBILIDAD_DE_VOCABULARIO.md`](SOBREMESA_COMPATIBILIDAD_DE_VOCABULARIO.md).
 **Código que describe:** `src/lib/vocabulary/` (contenido, organización, validación, dominio y repaso), `src/server/evidence.server.ts` (datos del estudiante), la migración `netlify/database/migrations/20261130200000_evidence_and_concept_state/`, `scripts/extract-curriculum-vocabulary.mjs` y las pruebas `tests/unit/vocabulary*.test.ts` y `tests/db/evidence.test.ts`.
 
 ## Cómo leer este documento
@@ -114,7 +115,8 @@ El vocabulario es una parte grande de todos los niveles (Tarjeta 00 §2, «Desar
 | Catálogo derivado de las tarjetas (`catalog.ts`) | Implementado y probado | — |
 | Categorías, situaciones y grupos | Implementado; 50 sentidos sin categoría | Clasificación tarjeta por tarjeta |
 | Ocho entradas de ejemplo completas (`enriched.ts`) | Implementado; pendientes de validación [V] | — |
-| Enlaces con las lecciones de la Tarjeta 05 | Implementado (1.217 enlaces) | Ítem 10 completa el resto |
+| Enlaces con las lecciones de la Tarjeta 05 | Implementado (1.527 enlaces) | — |
+| Enlaces, niveles, prioridad y prerrequisitos desde el código de las lecciones (A2–B2) | Implementado y probado (3/12/2026, sección 13.2 bis) | — |
 | Tablas `evidence_events` y `concept_state` | Implementado (migración aditiva) y probado con PGlite | — |
 | Cálculo de estados, dominio, olvido y retención (`mastery.ts`) | Implementado y probado | — |
 | Programación y selección del repaso (`review.ts`) | Implementado y probado | Ítem 16 lo conecta a las sesiones |
@@ -792,6 +794,7 @@ Un grupo presenta palabras **como una escena, no como una lista**: las divide po
 | Por defecto | `level: null`, `levelSource: "pendiente"`. En los informes: «sin asignar» |
 | Desde el currículo | Para cada enlace con una lección de la Tarjeta 05 con papel `introduce` y sin `needsReview`, el sentido recibe el nivel de la unidad: **U01–U09 → Pre-A1**, **U10–U15 → A1**. Si hay varios, gana el más temprano. `levelSource: "curriculo"` |
 | Excepción: Unidades 1–5 | Una introducción **receptiva** en las Unidades 1–5 **no** fija nivel: allí las palabras ilustran sonidos y letras (Tarjeta 05 §9.2). Una introducción productiva en esas unidades sí lo fija (*¿mande?*, U03.L06) |
+| Desde las lecciones (3/12/2026) | Las unidades que solo existen como código (A2, B1, B2…) fijan nivel igual: el sentido recibe el nivel (`Unit.level`) de la **primera** unidad que lo usa (sección 13.2 bis). Las Unidades 1–5 nunca lo fijan por esta vía, y las comprobaciones de unidad (`evalua`) tampoco. Un nivel de la Tarjeta 05 solo baja si una lección lo enseña antes; un nivel `revision` no se toca |
 | Reciclajes | Un enlace `recicla` nunca fija nivel |
 | Desde una revisión | Una persona puede fijar el nivel con `levelSource: "revision"` y un registro `review` |
 | Nunca | Desde las etiquetas antiguas de los mazos (*Primer paso*…*Profesional*), que no son niveles del MCER (Blueprint §3.5); desde la frecuencia sola; a ojo |
@@ -1225,6 +1228,23 @@ Cada elemento sale con su concepto, su dirección, el código de actividad y el 
 | PA.2 | 315 |
 | A1.1 | 238 |
 | A1.2 | 403 |
+
+### 13.2 bis Enlaces desde el código de las lecciones (3/12/2026)
+
+Las unidades posteriores a la Tarjeta 05 (A2, B1 y B2, U16 en adelante) solo existen como lecciones en `src/lib/curriculum/units/`. `src/lib/vocabulary/lesson-links.ts` (`linkLessons`) las lee después de construir el catálogo: cada sentido que una actividad usa (`concept` de una actividad calificada o `concepts` de una explicación; un alias cuenta como su sentido principal) queda enlazado con la lección (`source: "lecciones"`, con curso, unidad, habilidad y la primera actividad). No se duplica un enlace que la Tarjeta 05 ya tenía.
+
+| Papel | Regla |
+|---|---|
+| `introduce` | La primera lección que usa el sentido, salvo que la Tarjeta 05 ya lo introdujera antes |
+| `practica` | Una lección posterior de la misma unidad |
+| `recicla` | Una lección de una unidad posterior |
+| `evalua` | Una comprobación de unidad (lección con `spacedDays`) |
+
+La profundidad es `productivo` si la lección pide el sentido en producción. **Hoy:** 855 enlaces nuevos (516 `introduce`, 51 `practica`, 200 `recicla`, 88 `evalua`); 1.254 sentidos enlazados en total; 1.192 con nivel (243 Pre-A1, 468 A1, 345 A2, 103 B1, 33 B2). Una prueba (`tests/unit/vocabulary-lesson-links.test.ts`) exige que **todo** sentido usado por una lección esté enlazado con ella.
+
+**Prioridad (decisión VF1, Addie, 3/12/2026).** `priority` sale del currículo: `nucleo` si se pide en producción y su nivel es Pre-A1 o A1; `apoyo` si el currículo lo usa más tarde o solo para reconocerlo. Lo que el currículo no usa queda sin prioridad. **`frequencyBand` queda vacío** hasta elegir una lista de frecuencias con licencia; nunca se rellena a ojo. Hoy: 470 `nucleo`, 722 `apoyo`.
+
+**Prerrequisitos (Tarjeta 06 §4).** Una expresión de varias palabras (*tener sueño*, *¿Dónde está la salida?*) lista las palabras que el catálogo enseña por separado (*tener*; *¿dónde?*, *salida*), solo si la palabra tiene un sentido claro (*banco* queda para una persona), está publicada y no se enseña después de la expresión. Se omiten artículos, preposiciones y pronombres átonos. Orientan; nunca bloquean (M2). Hoy: 268 sentidos con prerrequisitos.
 
 ### 13.3 El script de extracción y las elecciones manuales
 
