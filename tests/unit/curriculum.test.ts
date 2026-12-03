@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -74,6 +74,7 @@ describe("lesson content", () => {
     expect(UNITS[49].lessons.map((l) => l.id)).toEqual(lessonIds("U50", 4));
     expect(UNITS[50].lessons.map((l) => l.id)).toEqual(lessonIds("U51", 5));
     expect(UNITS[51].lessons.map((l) => l.id)).toEqual(lessonIds("U52", 5));
+    expect(UNITS[52].lessons.map((l) => l.id)).toEqual(lessonIds("U53", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -492,7 +493,7 @@ describe("grading in Units 2–4", () => {
     expect(grade(find("U12.L12.a07"), { kind: "type", text: "Trabajo en una escuela." })).toMatchObject({ correct: false, errorTag: "copia-modelo" });
     expect(grade(find("U12.L12.a07"), { kind: "type", text: "Trabajo en una tienda de ropa." }).correct).toBe(true);
     // Longer than a one-line answer, but not unbounded.
-    expect(() => grade(text, { kind: "type", text: "a ".repeat(1100) })).toThrow();
+    expect(() => grade(text, { kind: "type", text: "a ".repeat(1600) })).toThrow();
     expect(() => grade(find("U12.L12.a07"), { kind: "type", text: "a".repeat(300) })).toThrow();
     const reply = find("U12.L13.a15");
     const message =
@@ -1535,7 +1536,7 @@ describe("grading in Unit 32", () => {
     expect(g("U32.L06.a07", "Yo fui a Puebla también.").correct).toBe(false);
   });
 
-  test("the trip story: target elements, and up to 2,000 characters", () => {
+  test("the trip story: target elements, and a long text", () => {
     const story =
       "El año pasado fui a Mérida con dos amigos. Era agosto y hacía muchísimo calor. La ciudad era tranquila y había casas de colores en todas las calles. Cada mañana desayunábamos huevos motuleños en un mercado y en la tarde caminábamos por el centro con un helado en la mano.\n\nResulta que el último día estábamos nadando en un cenote cuando de repente se apagaron las luces de la cueva. Nadie veía nada y mi amigo gritó. Entonces un guía prendió una lámpara y nos ayudó a salir. Al final nos reímos mucho y esa noche comimos cochinita pibil en un restaurante del centro. Nunca voy a olvidar ese viaje, porque fue el más divertido de mi vida y aprendí a no tener miedo.";
     expect(story.length).toBeGreaterThan(600);
@@ -2640,5 +2641,67 @@ describe("grading in Unit 52", () => {
     expect(g("U52.L05.a09", "inventó").correct).toBe(true);
     expect(g("U52.L05.a13", "Creo que lo de las ciclovías es verdad. Dudo que el chocolate quite el estrés tan rápido. Quizás el perro sepa subirse al camión, pero no manejarlo.").correct).toBe(true);
     expect(g("U52.L05.a13", "Creo que la noticia sea verdad. Dudo que el chocolate quite el estrés. Quizás el perro sepa subirse.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 53", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("markers by function", () => {
+    expect(g("U53.L01.a06", "Por lo tanto")).toMatchObject({ correct: false, errorTag: "marcador-funcion" });
+    expect(g("U53.L01.a08", "Además")).toMatchObject({ correct: false, errorTag: "marcador-funcion" });
+    expect(g("U53.L01.a09", "En resumen").correct).toBe(true);
+    expect(g("U53.L01.a10", "Hoy en día los jóvenes llevan el celular a todas partes. Por un lado, les sirve para estudiar, por ejemplo con diccionarios. Por otro lado, se distraen con las redes. Por lo tanto, la escuela debería poner reglas claras.").correct).toBe(true);
+    expect(g("U53.L01.a10", "En conclusión, el celular es útil. Por un lado sirve, por otro lado distrae, por ejemplo con redes, y además cuesta mucho dinero a las familias.").correct).toBe(false);
+    expect(g("U53.L01.a10", "El celular es útil para estudiar en la escuela, pero también distrae mucho a los alumnos en clase todos los días.").correct).toBe(false);
+  });
+
+  test("follows the debate", () => {
+    expect(g("U53.L02.a04", "She wants to ban it; he wants them to keep it in the backpack").correct).toBe(true);
+    expect(g("U53.L02.a05", "No ponen atención y hay acoso en redes").correct).toBe(true);
+    expect(g("U53.L02.a07", "No phones in class").correct).toBe(true);
+    expect(g("U53.L02.a08", "Perdón que lo interrumpa; como le decía").correct).toBe(true);
+    expect(g("U53.L02.a09", "Me convenció la maestra porque los alumnos de verdad no ponen atención en clase.").correct).toBe(true);
+  });
+
+  test("turns, in the right register", () => {
+    expect(g("U53.L03.a04", "Déjame")).toMatchObject({ correct: false, errorTag: "turno-registro" });
+    expect(g("U53.L03.a06", "Disculpe, ingeniero, pero ese estudio ya es muy viejo.").correct).toBe(true);
+    expect(g("U53.L03.a06", "Perdón que te interrumpa, pero ese estudio ya es muy viejo.").correct).toBe(false);
+    expect(g("U53.L03.a07", "Permítame terminar. Volviendo a lo de los negocios, venden más los domingos.").correct).toBe(true);
+    expect(g("U53.L03.a07", "Déjame terminar, los negocios venden más los domingos.").correct).toBe(false);
+    expect(g("U53.L03.a08", "Ana, ¿tú qué piensas?").correct).toBe(true);
+    expect(g("U53.L03.a09", "Para terminar, yo sí creo que la calle peatonal ayuda a todos.").correct).toBe(true);
+  });
+
+  test("the debate scenario", () => {
+    expect(g("U53.L04.a03", "Yo estoy en contra del trabajo desde casa. En primer lugar, la gente se siente sola. Además, los equipos se comunican peor, por ejemplo en los proyectos largos.").correct).toBe(true);
+    expect(g("U53.L04.a03", "Yo estoy en contra del trabajo desde casa porque la gente se siente sola y se comunica peor con los demás.").correct).toBe(false);
+    expect(g("U53.L04.a04", "Es cierto que mucha gente piensa eso. Sin embargo, dudo que esa encuesta sea reciente.").correct).toBe(true);
+    expect(g("U53.L04.a04", "Es cierto que mucha gente piensa eso. Sin embargo, dudo que esa encuesta es reciente.").correct).toBe(false);
+    expect(g("U53.L04.a04", "Tienes razón, pero no creo que la encuesta sea reciente.").correct).toBe(false);
+    expect(g("U53.L04.a05", "Como le decía, el problema es la comunicación del equipo.").correct).toBe(true);
+    expect(g("U53.L04.a06", "En conclusión, creo que un modelo mixto es lo mejor.").correct).toBe(true);
+  });
+
+  test("checks the B2.1 course check", () => {
+    expect(g("U53.L05.a02", "She is in favour of a six-month trial").correct).toBe(true);
+    expect(g("U53.L05.a04", "Que no funciona en todos los sectores, como hospitales").correct).toBe(true);
+    expect(g("U53.L05.a05", "Para decidir con datos").correct).toBe(true);
+    expect(g("U53.L05.a07", "llegarás")).toMatchObject({ correct: false, errorTag: "cuando-futuro" });
+    expect(g("U53.L05.a11", "tengan")).toMatchObject({ correct: false, errorTag: "a-lo-mejor-subjuntivo" });
+    const text =
+      "Hoy en día muchas empresas hablan del trabajo desde casa. En mi opinión, el mejor modelo es mixto: dos días en casa y tres en la oficina. En primer lugar, trabajar desde casa ahorra mucho tiempo. Por ejemplo, en una ciudad grande una persona puede pasar tres horas al día en el transporte, y ese tiempo lo podría usar para descansar o estar con su familia. Además, las empresas ahorran en luz, agua y renta de oficinas. Por otro lado, es cierto que algunas personas se sienten solas en casa y que los equipos se comunican peor. Aunque existan muchas herramientas para hacer juntas en línea, una conversación en persona resuelve problemas más rápido. Por eso propongo que los equipos se reúnan en la oficina los mismos días, para que puedan planear juntos y conocerse mejor. No creo que este modelo sea perfecto para todos los trabajos: un médico o una cocinera no pueden trabajar desde su casa. Sin embargo, para muchos empleos de oficina es una opción realista. Cuando las empresas prueben el modelo mixto con reglas claras, van a ver que sus empleados están más contentos y que el trabajo no se detiene. En conclusión, no se trata de elegir entre la casa y la oficina, sino de combinar lo mejor de las dos.";
+    expect(text.split(/\s+/).length).toBeGreaterThanOrEqual(200);
+    expect(g("U53.L05.a15", text).correct).toBe(true);
+    expect(g("U53.L05.a15", text.replace("No creo que este modelo sea perfecto", "No creo que este modelo es perfecto")).correct).toBe(false);
+    expect(g("U53.L05.a15", text.replace(" En conclusión, no se trata", " Bueno, no se trata").replace("Por eso propongo", "Propongo")).correct).toBe(false);
+    expect(g("U53.L05.a15", "Hoy en día el trabajo desde casa es común. En primer lugar ahorra tiempo. Además es cómodo. Aunque existan problemas, para que todos estén bien, no creo que sea malo. En conclusión, es bueno.").correct).toBe(false);
+  });
+
+  test("long answers go up to 3,000 characters", () => {
+    expect(() => g("U53.L05.a15", "a ".repeat(1400))).not.toThrow();
+    expect(() => g("U53.L05.a15", "a".repeat(3001))).toThrow();
   });
 });

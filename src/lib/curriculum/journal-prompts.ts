@@ -439,6 +439,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*creo que…* / *no creo que…, dudo que…*", "*a lo mejor* + indicativo", "*quizás, tal vez, es posible que…*"],
     placeholder: "Me contaron que…",
   },
+  {
+    id: "J.U53",
+    unit: "U53",
+    title: "Mi postura",
+    prompt: "A question people around you disagree about (in your work, your city or your family): your position, two reasons with an example, what the other side gets right, and your conclusion.",
+    tryToUse: ["*en primer lugar, además, por ejemplo*", "*es cierto que…, aunque…*", "*por lo tanto, en conclusión*"],
+    placeholder: "Hoy en día…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

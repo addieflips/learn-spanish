@@ -23,8 +23,8 @@ export interface Grade {
 export class ResponseError extends Error {}
 
 const MAX_TEXT = 200;
-/** Short texts (TypeActivity.long). */
-const MAX_LONG_TEXT = 2000;
+/** Short and long texts (TypeActivity.long): up to 3,000 characters for B2 argumentative texts (CB2-7). */
+const MAX_LONG_TEXT = 3000;
 
 /**
  * Whitespace tidied; quotes are not part of the answer, and neither are final

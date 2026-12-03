@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## B2 lessons: Unit 53, El debate, and the B2.1 course check (December 2, 2026)
+
+`src/lib/curriculum/units/unit-53.ts`, 5 lessons (U53.L01–L05), from Unidad 53 of the B2 curriculum. Closes course B2.1.
+
+- **L01 En primer lugar, por lo tanto (PE):** markers by function (G85): introduce, order, give examples, conclude (`marcador-funcion`); a paragraph with four markers.
+- **L02 Un debate televisado (CO):** the invented programme «Mesa de café»: a teacher and a father on phones at school (transcript until reviewed audio; *pa', 'tons* [V]).
+- **L03 Interrumpir y retomar (PE):** turn-taking (P14, new concept) with *usted* and *tú* (`turno-registro`).
+- **L04 El debate (ES):** the scenario: position, a concession with a B2.1 subjunctive answering the guest's data, taking the turn back, closing; B2 rubric note.
+- **L05 Comprobación del curso B2.1:** `level-check.ts` `B2_1_COURSE_CHECK`: comprehension 4 (an opinion article on the four-day week, all 4 needed) and writing 10 (nine interleaved clauses and markers, a 200–300-word argument with three different B2.1 subjunctive clauses), each «Logrado / Todavía no» at 80 %. Overall judgement of the text stays «pendiente de revisión» (CB2-5).
+
+Long answers now go up to **3,000 characters** (CB2-7): `grade.ts`, the text box in `Graded.tsx`, `functions.ts`. `units/b1.ts`: the subject before a verb can start with a demonstrative (*esa encuesta sea*). Journal prompt J.U53. Tested: grading tests for every lesson, the course-check tests and the lesson e2e.
+
+---
+
 ## B2 lessons: Unit 52, Dudo que (December 2, 2026)
 
 `src/lib/curriculum/units/unit-52.ts`, 5 lessons (U52.L01–L05), from Unidad 52 of the B2 curriculum.

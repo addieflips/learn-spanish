@@ -1120,6 +1120,19 @@ test("Unit 52: no creo que + subjunctive", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 53: the B2.1 course check opens with its comprehension part", async ({ page }) => {
+  await page.goto("/unidad/u53");
+  await expect(page.getByRole("heading", { level: 1, name: "El debate", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u53-l05");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lo que puedes hacer al terminar B2.1", exact: true })).toBeVisible();
+  await next(page);
+  await expect(page.getByText(/semana laboral de cuatro días/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
