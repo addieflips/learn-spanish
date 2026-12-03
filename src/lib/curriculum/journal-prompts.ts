@@ -487,6 +487,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*había* + participio", "*querían que…, me sorprendió que…*", "*si hubiera…, habría…*", "*habrá sido…, se habría…*"],
     placeholder: "Hace unos años decidí…",
   },
+  {
+    id: "J.U59",
+    unit: "U59",
+    title: "Lo que me contaron",
+    prompt: "A conversation from this week, told later: who said what, what they asked you, what they asked you to do, and what you think about it.",
+    tryToUse: ["*me dijo que estaba…, me contó que había…*", "*me preguntó si…, me pidió que* + *-ra*", "*meter la pata, ponerse las pilas…*"],
+    placeholder: "El otro día…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

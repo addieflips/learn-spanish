@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -80,6 +80,7 @@ describe("lesson content", () => {
     expect(UNITS[55].lessons.map((l) => l.id)).toEqual(lessonIds("U56", 4));
     expect(UNITS[56].lessons.map((l) => l.id)).toEqual(lessonIds("U57", 5));
     expect(UNITS[57].lessons.map((l) => l.id)).toEqual(lessonIds("U58", 4));
+    expect(UNITS[58].lessons.map((l) => l.id)).toEqual(lessonIds("U59", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -2983,5 +2984,78 @@ describe("grading in Unit 58", () => {
     expect(g("U58.L04.a15", text.replace("Mi familia quería que siguiera en la oficina", "Mi familia no estaba contenta").replace("me pidió que lo pensara bien pero que no tuviera miedo", "me apoyó").replace("A mis papás les molestó que dejara", "Mis papás no entendieron por qué dejé")).correct).toBe(false);
     // never si habría
     expect(g("U58.L04.a15", text.replace("Si me hubiera quedado en la oficina", "Si me habría quedado en la oficina")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 59", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("statements told later: tense, person and reference", () => {
+    expect(g("U59.L01.a04", "estaba cansada").correct).toBe(true);
+    expect(g("U59.L01.a04", "está cansada")).toMatchObject({ correct: false, errorTag: "indirecto-sin-cambio" });
+    expect(g("U59.L01.a05", "llegó tarde").correct).toBe(true);
+    expect(g("U59.L01.a06", "vendría mañana")).toMatchObject({ correct: false, errorTag: "indirecto-referencia" });
+    expect(g("U59.L01.a07", "va a dar el lunes libre")).toMatchObject({ correct: true, errorTag: "indirecto-sin-cambio" });
+    expect(g("U59.L01.a08", "mi coche estaba en el taller")).toMatchObject({ correct: false, errorTag: "indirecto-persona" });
+    expect(g("U59.L01.a10", "abre a las diez").correct).toBe(true);
+    expect(g("U59.L01.a11", "aquí hacía mucho calor")).toMatchObject({ correct: false, errorTag: "indirecto-referencia" });
+    expect(g("U59.L01.a12", "Mi mamá me dijo que iba a venir el sábado. Mi amigo me contó que se había comprado un coche. La maestra nos explicó que el examen sería difícil.").correct).toBe(true);
+    expect(g("U59.L01.a12", "Mi mamá dice que viene el sábado. Mi amigo dice que tiene coche. La maestra dice que el examen es difícil.").correct).toBe(false);
+    expect(g("U59.L01.a13", "Oye, Lucía, me llamó Iván. Me dijo que no podía venir porque tenía que ir al aeropuerto con su hermana. También me contó que ya le había avisado a Toño.").correct).toBe(true);
+    expect(g("U59.L01.a13", "Oye, Lucía, Iván no viene a la comida el domingo, tiene que ir al aeropuerto.").correct).toBe(false);
+  });
+
+  test("questions and requests told later", () => {
+    expect(g("U59.L02.a04", "si iba a la fiesta").correct).toBe(true);
+    expect(g("U59.L02.a04", "que si iba a la fiesta")).toMatchObject({ correct: true, errorTag: "pregunta-indirecta-que" });
+    expect(g("U59.L02.a05", "donde vivía")).toMatchObject({ correct: false, errorTag: "pregunta-indirecta-tilde" });
+    expect(g("U59.L02.a06", "iba temprano")).toMatchObject({ correct: false, errorTag: "peticion-indicativo" });
+    expect(g("U59.L02.a06", "vaya temprano")).toMatchObject({ correct: false, errorTag: "correlacion-presente" });
+    expect(g("U59.L02.a08", "no hacíamos ruido")).toMatchObject({ correct: false, errorTag: "peticion-indicativo" });
+    expect(g("U59.L02.a10", "le hablara").correct).toBe(true);
+    expect(g("U59.L02.a11", "si ya comiste")).toMatchObject({ correct: false, errorTag: "indirecto-persona" });
+    expect(g("U59.L02.a14", "Mi jefe me preguntó si podía quedarme el sábado. Me explicó que había mucho trabajo y me pidió que llegara a las ocho.").correct).toBe(true);
+    // without the accent mark on the question word
+    expect(g("U59.L02.a14", "Mi jefe me preguntó cuando podía quedarme. Me explicó que había mucho trabajo y me pidió que llegara a las ocho.").correct).toBe(false);
+    expect(g("U59.L02.a14", "Mi jefe me preguntó si podía quedarme. Me explicó que había mucho trabajo.").correct).toBe(false);
+    expect(g("U59.L02.a15", "Le preguntaron dónde había estudiado y si hablaba inglés. También le pidieron que mandara referencias.").correct).toBe(true);
+    expect(g("U59.L02.a15", "Le preguntaron si hablaba inglés. Le pidieron que mandara referencias.").correct).toBe(false);
+    expect(g("U59.L02.a15", "Le dijeron que era buen candidato y si quería café. Le pidieron que mandara referencias.").correct).toBe(false);
+  });
+
+  test("idioms", () => {
+    expect(g("U59.L03.a04", "puso").correct).toBe(true);
+    expect(g("U59.L03.a08", "sacaba").correct).toBe(true);
+    expect(g("U59.L03.a10", "No quiso admitir su error.").correct).toBe(true);
+    expect(g("U59.L03.a10", "Le dolía el brazo.").correct).toBe(false);
+    expect(g("U59.L03.a11", "Me sorprendió mucho.").correct).toBe(true);
+    expect(g("U59.L03.a12", "Lo dije sin querer.").correct).toBe(true);
+    expect(g("U59.L03.a13", "El lunes mi hermano me dio el avión. El miércoles me enteré de que mi prima se casa.").correct).toBe(true);
+    expect(g("U59.L03.a13", "Esta semana trabajé mucho y estoy cansada.").correct).toBe(false);
+  });
+
+  test("the scenario «¿Supiste lo de la junta?»", () => {
+    expect(g("U59.L04.a04", "Doña Chayo se quejó de que había mucho ruido y contó que el hijo del señor Fermín había hecho una fiesta.").correct).toBe(true);
+    expect(g("U59.L04.a04", "Doña Chayo dijo que había mucho ruido y dijo que iba a hablar con el administrador.").correct).toBe(false);
+    expect(g("U59.L04.a05", "Le dijo que había sido el cumpleaños de su hijo.").correct).toBe(true);
+    expect(g("U59.L04.a06", "No, aseguró que iba a hablar con el administrador.").correct).toBe(true);
+    expect(g("U59.L04.a06", "No, dijo que va a hablar con el administrador.").correct).toBe(false);
+    expect(g("U59.L04.a07", "Doña Chayo preguntó por qué no les había avisado y Lucía pidió que todos bajaran la música después de las once.").correct).toBe(true);
+    expect(g("U59.L04.a07", "Doña Chayo preguntó por que no les habían avisado y Lucía pidió que todos bajaran la música.").correct).toBe(false);
+    expect(g("U59.L04.a08", "Para mí, doña Chayo no tiene pelos en la lengua, pero tiene razón.").correct).toBe(true);
+    expect(g("U59.L04.a08", "Para mí, los dos tienen razón.").correct).toBe(false);
+  });
+
+  test("the Unit 59 check", () => {
+    expect(g("U59.L05.a03", "mandaría el reporte mañana")).toMatchObject({ correct: false, errorTag: "indirecto-referencia" });
+    expect(g("U59.L05.a06", "revisábamos el contrato")).toMatchObject({ correct: false, errorTag: "peticion-indicativo" });
+    expect(g("U59.L05.a07", "que si podía cubrirlo el viernes")).toMatchObject({ correct: true, errorTag: "pregunta-indirecta-que" });
+    const summary =
+      "Te cuento que ayer me habló el casero. Nos avisó que el lunes no íbamos a tener agua de nueve a dos, porque iban a arreglar la tubería. Me preguntó si podíamos llenar el tinaco el domingo, así que hay que acordarnos. También me comentó que en enero la renta iba a subir un poco. Al final me preguntó si ya habíamos depositado la renta de este mes y me pidió que le mandara el comprobante por mensaje. Yo ya lo hice.";
+    expect(g("U59.L05.a12", summary).correct).toBe(true);
+    expect(g("U59.L05.a12", summary.replace(" y me pidió que le mandara el comprobante por mensaje", "")).correct).toBe(false);
+    expect(g("U59.L05.a12", "Me habló el casero. Me dijo que iban a cortar el agua. Me preguntó si había pagado y me pidió que le mandara el comprobante.").correct).toBe(false);
+    expect(g("U59.L05.a14", "avión").correct).toBe(true);
   });
 });
