@@ -24,6 +24,10 @@
 //   when at least 2 are due and the learner hasn't just reviewed; a practice
 //   round is 5 / 8 / 12. After a break nothing piles up: due items are ranked,
 //   never stacked.
+// - Saved words (Tarjeta 06, 3 Dec 2026) come back too, with no deck: a word
+//   the learner saved gets a written recall built from the catalogue
+//   (word-practice.ts), alongside any lesson activities it already has. A saved
+//   word not practised yet is due at once and comes back as «A word you saved».
 import { LESSONS, LESSONS_BY_SLUG } from "~/lib/curriculum";
 import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/grade";
 import { isGraded, type Lesson, type TypeActivity, type Unit } from "~/lib/curriculum/types";
@@ -31,6 +35,8 @@ import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 import { selectReview, type ReviewCandidate, type Schedule } from "~/lib/vocabulary/review";
 import { PUBLISHABLE_STATUSES, type Direction } from "~/lib/vocabulary/types";
 import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
+import { isSavedRef, savedRef, wordActivity } from "~/lib/vocabulary/word-practice";
+import { isSaved, savedConcepts } from "./saved-words.server";
 import { db as getDatabase } from "./db.server";
 import { conceptIdFor, recordEvidenceIn } from "./evidence.server";
 import type { LessonProgressRow } from "./lesson-progress.server";
@@ -69,8 +75,9 @@ export class PracticeError extends Error {}
 
 export interface BankEntry {
   activity: TypeActivity;
-  lesson: Lesson;
-  unit: Unit;
+  /** Null for a saved word's activity, which belongs to no lesson. */
+  lesson: Lesson | null;
+  unit: Unit | null;
   /** Position in its lesson. */
   index: number;
   /** Stored concept id (aliases resolved). */
@@ -112,13 +119,14 @@ export function practiceBank() {
 // ---------------------------------------------------------------------------
 // What the page receives
 
-export type PracticeReason = "vencido" | "refuerzo" | "confusion" | "extra";
+export type PracticeReason = "vencido" | "refuerzo" | "confusion" | "extra" | "guardada";
 
 export interface PracticeItem {
   /** The lesson activity's permanent id. */
   ref: string;
   reason: PracticeReason;
-  from: { unitNumber: number; lessonTitle: string };
+  /** The lesson it comes from; null for a saved word's own activity. */
+  from: { unitNumber: number; lessonTitle: string } | null;
   activity: Exclude<PublicActivity, { kind: "explain" } | { kind: "wrapup" }>;
 }
 
@@ -153,6 +161,8 @@ interface LearnerView {
   progress: Map<string, LessonProgressRow>;
   /** Wrong answers per concept in the last RECENT_ERROR_DAYS days. */
   recentErrors: Map<string, number>;
+  /** Saved words, by concept, with when they were saved. */
+  saved: Map<string, Date>;
 }
 
 /** The window for "repeated errors" (Tarjeta 06 §5D). */
@@ -160,7 +170,7 @@ export const RECENT_ERROR_DAYS = 30;
 
 async function learnerView(learnerId: string, exceptLesson?: string): Promise<LearnerView> {
   const db = getDatabase();
-  const [progressRows, states, last, errors] = await Promise.all([
+  const [progressRows, states, last, errors, saved] = await Promise.all([
     db.sql<LessonProgressRow>`SELECT * FROM lesson_progress WHERE learner_id = ${learnerId}`,
     db.sql<StateRow>`
       SELECT concept_id, direction, review_strength, due_at,
@@ -178,12 +188,20 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
        WHERE learner_id = ${learnerId} AND result = 'incorrecto'
          AND created_at > now() - make_interval(days => ${RECENT_ERROR_DAYS})
        GROUP BY concept_id`,
+    savedConcepts(learnerId),
   ]);
   const progress = new Map(progressRows.map((r) => [r.lesson_id, r]));
   const reached = new Map<string, BankEntry[]>();
   for (const [key, entries] of practiceBank().byKey) {
-    const ok = entries.filter((e) => e.lesson.id !== exceptLesson && isReached(e, progress.get(e.lesson.id)));
+    const ok = entries.filter((e) => e.lesson!.id !== exceptLesson && isReached(e, progress.get(e.lesson!.id)));
     if (ok.length) reached.set(key, ok);
+  }
+  const cat = vocabularyCatalogue();
+  for (const conceptId of saved.keys()) {
+    const entry = savedEntry(cat, conceptId);
+    if (!entry) continue;
+    const key = `${conceptId}|productiva`;
+    reached.set(key, [...(reached.get(key) ?? []), entry]);
   }
   return {
     reached,
@@ -191,12 +209,19 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
     lastActivityId: new Map(last.map((r) => [`${r.concept_id}|${r.direction}`, r.activity_id])),
     progress,
     recentErrors: new Map(errors.map((r) => [r.concept_id, r.n])),
+    saved,
   };
+}
+
+/** A saved word's own review activity, as a bank entry with no lesson. */
+function savedEntry(cat: ReturnType<typeof vocabularyCatalogue>, conceptId: string): BankEntry | null {
+  const activity = wordActivity(cat, conceptId);
+  return activity ? { activity, lesson: null, unit: null, index: 0, conceptId } : null;
 }
 
 /** Finished lessons, and the steps already done in a lesson in progress. */
 function isReached(entry: BankEntry, row: LessonProgressRow | undefined): boolean {
-  if (!row) return false;
+  if (!row || !entry.lesson) return false;
   if (row.status === "terminada") return true;
   if (row.current_activity === null) return true;
   const position = entry.lesson.activities.findIndex((a) => a.id === row.current_activity);
@@ -215,6 +240,8 @@ function candidates(view: LearnerView, focus: Set<string>): ReviewCandidate[] {
     else entry.p = row;
     byConcept.set(row.concept_id, entry);
   }
+  // A saved word not practised yet joins as new.
+  for (const conceptId of view.saved.keys()) if (!byConcept.has(conceptId)) byConcept.set(conceptId, {});
   const out: ReviewCandidate[] = [];
   for (const [conceptId, { r, p }] of byConcept) {
     // A direction with no typed activity reached yet can't come back here.
@@ -225,10 +252,11 @@ function candidates(view: LearnerView, focus: Set<string>): ReviewCandidate[] {
     out.push({
       conceptId,
       receptive: hasR ? schedule(r) : null,
-      productive: hasP ? schedule(p) : null,
+      // A saved word with no written recall yet is due from the moment it was saved.
+      productive: hasP ? (schedule(p) ?? (view.saved.has(conceptId) ? { strength: 0, dueAt: view.saved.get(conceptId)! } : null)) : null,
       receptiveMastered: !!r?.mastered,
       productiveMastered: !!p?.mastered,
-      importance: focus.has(conceptId) ? 1 : 0,
+      importance: focus.has(conceptId) || view.saved.has(conceptId) ? 1 : 0,
       recentErrors: view.recentErrors.get(conceptId) ?? 0,
       confusedWith: confusionPartners().get(conceptId) ?? [],
       lastActivityType: (p?.last_activity_type ?? r?.last_activity_type) || undefined,
@@ -288,7 +316,7 @@ function toItem(entry: BankEntry, reason: PracticeReason): PracticeItem {
   return {
     ref: entry.activity.id,
     reason,
-    from: { unitNumber: entry.unit.number, lessonTitle: entry.lesson.title },
+    from: entry.unit && entry.lesson ? { unitNumber: entry.unit.number, lessonTitle: entry.lesson.title } : null,
     activity: publicActivity(entry.activity) as PracticeItem["activity"],
   };
 }
@@ -308,7 +336,8 @@ function dueItems(view: LearnerView, capacity: number, now: Date, focus: Set<str
     if (!entry) continue;
     used.add(entry.activity.id);
     concepts.add(item.conceptId);
-    items.push(toItem(entry, item.reason));
+    const firstTime = !view.states.some((r) => r.concept_id === item.conceptId && r.direction === item.direction);
+    items.push(toItem(entry, view.saved.has(item.conceptId) && firstTime ? "guardada" : item.reason));
   }
   return { items, concepts };
 }
@@ -400,6 +429,11 @@ export async function hasPracticeData(now: Date = new Date()): Promise<boolean> 
 // Answering
 
 function findEntry(ref: string): BankEntry {
+  if (isSavedRef(ref)) {
+    const entry = savedEntry(vocabularyCatalogue(), conceptIdFor(ref.slice(savedRef("").length)));
+    if (!entry) throw new PracticeError("This activity isn't part of review");
+    return entry;
+  }
   const entry = practiceBank().byId.get(ref);
   if (!entry) throw new PracticeError("This activity isn't part of review");
   return entry;
@@ -416,7 +450,12 @@ export interface PracticeAnswerInput {
 }
 
 export async function submitPracticeAnswerData(input: PracticeAnswerInput): Promise<AnswerResult> {
-  const { activity, lesson } = findEntry(input.ref);
+  const { activity, lesson, conceptId } = findEntry(input.ref);
+  // A saved word's activity is only for the learner who saved it.
+  if (isSavedRef(input.ref)) {
+    const learner = readLearnerId();
+    if (!learner || !(await isSaved(learner, conceptId))) throw new PracticeError("This activity isn't part of review");
+  }
   let graded;
   try {
     graded = grade(activity, input.response);
@@ -446,7 +485,7 @@ export async function submitPracticeAnswerData(input: PracticeAnswerInput): Prom
       responseMs: input.responseMs,
       // No lesson id: answered in review, not in the lesson (lesson positions are untouched).
       activityId: activity.id,
-      contentVersion: lesson.version,
+      contentVersion: lesson?.version ?? `palabra-v${vocabularyCatalogue().meaningsById.get(conceptId)?.version ?? 1}`,
       localDay: input.localDate,
     });
     await client.query("COMMIT");

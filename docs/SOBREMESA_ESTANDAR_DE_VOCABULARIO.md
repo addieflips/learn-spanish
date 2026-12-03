@@ -1910,6 +1910,21 @@ La actividad de clasificar (CL) llegó con la página *Vocabulario* (17.10).
 
 Probado: `tests/db/themes.test.ts` (7 pruebas), `tests/unit/vocabulary-unit-groups.test.ts`, y `tests/e2e/themes.spec.ts` en teléfono y escritorio (temas, clasificar y guardar, tema desconocido, sin desplazamiento lateral).
 
+### 17.11 Palabras guardadas, sin mazo (extra aprobado por Addie, 3/12/2026)
+
+El estudiante puede **guardar una palabra** desde un tema (botón *Save* junto a cada palabra) o desde una entrada de su Journal (*Words to keep*: las palabras del catálogo que escribió y que todavía no entiende ni usa, hasta 12, con la frase en que las escribió). El tutor usará la misma llamada cuando funcione. Tabla nueva `saved_words` (migración `20261203120000_saved_words`, solo añade; deshacer: `netlify/database/rollback/20261203120000_saved_words.down.sql`).
+
+- **Solo sentidos del catálogo**, nunca texto libre: así el repaso sabe qué significa, tiene ejemplos y puede corregir la respuesta en el servidor. Los patrones con «…» no se pueden guardar (no se escriben tal cual).
+- **Vuelven en Repaso sin mazo** (`word-practice.ts`): un recuerdo escrito en español (TS, productivo, cuenta como evidencia). Si la palabra aparece tal cual en una de sus frases de ejemplo, se completa la frase (*Pon la ___, ya casi está la comida*), con solo la forma que la frase necesita; si no, se pide a partir del significado y se aceptan otras palabras del catálogo con el mismo significado, con una nota. 6.558 sentidos se pueden practicar así, 4.315 en una frase.
+- Una palabra guardada que todavía no se ha practicado entra **enseguida**, con el motivo «A word you saved»; después sigue la programación normal (sección 12). Si además tiene actividades de lecciones ya vistas, el repaso las alterna.
+- **Guardar no es evidencia** y no cuenta para el dominio; solo las respuestas cuentan. Quitar una palabra la saca del repaso; sus respuestas se quedan.
+- Solo quien guardó la palabra puede responder su actividad. Al iniciar sesión se juntan las palabras de los dos dispositivos; reiniciar el progreso las conserva (son elección del estudiante, como el Journal); *Download my data* las incluye; borrar al estudiante las borra.
+- En *Vocabulario*, la sección **Tus palabras** las lista (12 y *Show all*), con su etiqueta y de dónde vienen, y deja quitarlas.
+
+Probado: `tests/db/saved-words.test.ts` (10), `tests/unit/vocabulary-word-practice.test.ts` (5) y `tests/e2e/saved-words.spec.ts` en teléfono y escritorio.
+
+**Pendiente (paso E2):** el conjunto personal «mi mundo» ligado a las metas del estudiante; guardar desde lecturas y desde el tutor cuando existan.
+
 ---
 
 ## Estado actual y trabajo pendiente

@@ -28,6 +28,7 @@ export const FRIENDLY_ERRORS = {
   consent: "That choice didn't save. Try again in a moment.",
   themes: "We couldn't open this theme just now.",
   themeAnswer: "That didn't save. Try again in a moment.",
+  savedWords: "That didn't save. Try again in a moment.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 

@@ -23,6 +23,7 @@ import { mergeJournal } from "./journal-store.server";
 import { clearLessonProgress, mergeLessonProgress } from "./lesson-progress.server";
 import { mergeConsents } from "./my-data.server";
 import { mergePreferences } from "./preferences.server";
+import { mergeSavedWords } from "./saved-words-store.server";
 import { mergeTutor } from "./tutor/store.server";
 import { LIMITS, clientIp, hit } from "./rate-limit.server";
 import {
@@ -496,7 +497,8 @@ export async function resetProgressData(): Promise<{ ok: true }> {
     try {
       // Clear the learning history but keep the learner row, so a signed-in
       // account stays linked to it. One transaction: all or nothing. Journal
-      // entries are the learner's writing, not progress, so they stay.
+      // entries are the learner's writing, not progress, so they stay; so do
+      // saved words, the learner's own choices (they come back as new).
       await client.query("BEGIN");
       await client.query(`DELETE FROM card_progress WHERE learner_id = $1`, [learnerId]);
       await client.query(`DELETE FROM review_events WHERE learner_id = $1`, [learnerId]);
@@ -579,6 +581,8 @@ async function mergeLearner(sourceId: string, targetId: string) {
     await mergeJournal(client, sourceId, targetId);
     // Preferences: the more recent choice wins.
     await mergePreferences(client, sourceId, targetId);
+    // Saved words: the learner's own choices, all kept (a word saved on both keeps the account's).
+    await mergeSavedWords(client, sourceId, targetId);
     // Permissions: the more recent choice wins, so a "no" is never overridden by an older "yes".
     await mergeConsents(client, sourceId, targetId);
     // Tutor conversations move; the more recent memory summary wins.

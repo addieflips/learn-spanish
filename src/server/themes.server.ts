@@ -16,6 +16,8 @@ import type { VisibleLabel } from "~/lib/vocabulary/mastery";
 import { db as getDatabase } from "./db.server";
 import { getConceptProgress, recordEvidenceIn } from "./evidence.server";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
+import { savedConcepts } from "./saved-words.server";
+import { canPractise } from "~/lib/vocabulary/word-practice";
 
 export const SECTION_NAMES: Record<GroupSectionKind, { es: string; en: string }> = {
   personas: { es: "Personas", en: "People" },
@@ -60,6 +62,10 @@ export interface ThemeWord {
   en: string;
   example: { es: string; en: string } | null;
   label: VisibleLabel;
+  /** In the learner's saved words. */
+  saved: boolean;
+  /** Can be saved (has a written recall for review). */
+  savable: boolean;
 }
 
 export interface ThemeData {
@@ -127,7 +133,8 @@ export async function getThemeData(groupId: string): Promise<ThemeData | null> {
   const cat = vocabularyCatalogue();
   const g = cat.groups.find((x) => x.id === groupId);
   if (!g) return null;
-  const label = await labels(readLearnerId(), wordsOf(g));
+  const learnerId = readLearnerId();
+  const [label, saved] = await Promise.all([labels(learnerId, wordsOf(g)), learnerId ? savedConcepts(learnerId) : new Map<string, Date>()]);
   const firstExample = new Map<string, { es: string; en: string }>();
   for (const ex of cat.examples) if (!firstExample.has(ex.meaningId)) firstExample.set(ex.meaningId, { es: ex.es, en: ex.en });
   const counts: Record<VisibleLabel, number> = { Nuevo: 0, Practicando: 0, "Lo entiendo": 0, "Lo uso": 0 };
@@ -139,7 +146,8 @@ export async function getThemeData(groupId: string): Promise<ThemeData | null> {
       const m = cat.meaningsById.get(id)!;
       const l = label.get(cat.aliases.get(id) ?? id) ?? "Nuevo";
       counts[l]++;
-      return { id, es: m.es, en: m.en, example: firstExample.get(id) ?? null, label: l };
+      const concept = cat.aliases.get(id) ?? id;
+      return { id, es: m.es, en: m.en, example: firstExample.get(id) ?? null, label: l, saved: saved.has(concept), savable: canPractise(cat, id) };
     }),
   }));
   const unit = unitOfGroup(g);

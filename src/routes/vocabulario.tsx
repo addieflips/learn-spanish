@@ -10,8 +10,9 @@ import { pickNextDeck } from "~/lib/next-deck";
 import { SESSION_SIZE } from "~/lib/scheduling";
 import type { DeckInfo } from "~/server/catalog.server";
 import { ExploreNav } from "~/components/SectionNav";
-import { getHome, getThemes, searchDecks } from "~/server/functions";
+import { getHome, getSavedWords, getThemes, searchDecks } from "~/server/functions";
 import { ThemesSection } from "~/components/vocabulary/Themes";
+import { SavedWordsSection } from "~/components/vocabulary/SavedWords";
 import type { DeckSummary } from "~/server/progress.server";
 
 // Explore → Vocabulario (Foundation blueprint §9.2; Tarjeta 06 §15): words by
@@ -20,8 +21,8 @@ import type { DeckSummary } from "~/server/progress.server";
 // strength and never counts as mastery.
 export const Route = createFileRoute("/vocabulario")({
   loader: async () => {
-    const [home, themes] = await Promise.all([getHome(), getThemes()]);
-    return { ...home, themes };
+    const [home, themes, saved] = await Promise.all([getHome(), getThemes(), getSavedWords()]);
+    return { ...home, themes, saved };
   },
   head: () => ({ meta: [{ title: "Vocabulario · Sobremesa" }] }),
   component: VocabularioPage,
@@ -314,6 +315,7 @@ function VocabularioPage() {
       </section>
 
       <ThemesSection themes={data.themes} />
+      <SavedWordsSection words={data.saved} />
 
       <section id="mazos" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">

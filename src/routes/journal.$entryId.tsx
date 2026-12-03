@@ -4,6 +4,7 @@ import { ErrorScreen } from "~/components/ErrorScreen";
 import { Editor } from "~/components/journal/Editor";
 import { dateLabel, timeLabel } from "~/components/journal/format";
 import { BackToJournal, PromptPanel } from "~/components/journal/PromptPanel";
+import { EntryWords } from "~/components/journal/EntryWords";
 import { ErrorNote } from "~/components/lesson/Graded";
 import { errorRef, isOffline } from "~/lib/errors";
 import { deleteJournalEntry, getJournalEntry } from "~/server/functions";
@@ -129,6 +130,7 @@ function Reading({ entry, onEdit }: { entry: EntryDetail; onEdit: () => void }) 
           Write a new entry
         </Link>
       </div>
+      {entry.savedAt ? <EntryWords entryId={entry.id} /> : null}
       {entry.versions.length ? <Versions versions={entry.versions} /> : null}
       <DeleteEntry id={entry.id} />
     </>

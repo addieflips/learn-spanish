@@ -29,6 +29,7 @@ import {
 } from "./journal.server";
 import { MAX_ENTRY_CHARS } from "./journal-store.server";
 import { getThemeData, getThemesData, sortRound, submitSortData } from "./themes.server";
+import { SAVE_SOURCES, listSavedWordsData, saveWordData, unsaveWordData, wordsInEntryData, type SaveSource } from "./saved-words.server";
 import { loadSessionLength, saveSessionLength } from "./preferences.server";
 import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
@@ -114,6 +115,8 @@ export const signOut = createServerFn({ method: "POST" }).handler(() => withFrie
 
 const SLUG = /^[a-z0-9-]{1,40}$/;
 const ACTIVITY_ID = /^[A-Za-z0-9.]{1,40}$/;
+/** A review item: a lesson activity id, or a saved word's `palabra:<sense id>`. */
+const PRACTICE_REF = /^(?:[A-Za-z0-9.]{1,40}|palabra:[a-z0-9-]{1,120})$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function checkSlug(value: unknown): string {
@@ -281,7 +284,7 @@ export const submitPracticeAnswer = createServerFn({ method: "POST" })
       localDate: string;
     }) => {
       if (!data) throw new Error("Missing answer");
-      if (typeof data.ref !== "string" || !ACTIVITY_ID.test(data.ref)) throw new Error("Unknown activity");
+      if (typeof data.ref !== "string" || !PRACTICE_REF.test(data.ref)) throw new Error("Unknown activity");
       return { ref: data.ref, response: checkResponse(data.response), ...checkAnswerExtras(data) };
     },
   )
@@ -289,7 +292,7 @@ export const submitPracticeAnswer = createServerFn({ method: "POST" })
 
 export const getPracticeReadingVersion = createServerFn({ method: "GET" })
   .validator((data: { ref: string }) => {
-    if (!data || typeof data.ref !== "string" || !ACTIVITY_ID.test(data.ref)) throw new Error("Unknown activity");
+    if (!data || typeof data.ref !== "string" || !PRACTICE_REF.test(data.ref)) throw new Error("Unknown activity");
     return { ref: data.ref };
   })
   .handler(({ data }) => withFriendlyErrors("practice", async () => getPracticeReadingVersionData(data)));
@@ -452,3 +455,26 @@ export const submitSort = createServerFn({ method: "POST" })
     return { groupId: checkGroupId(data.groupId), answers, localDate: data.localDate };
   })
   .handler(({ data }) => withFriendlyErrors("themeAnswer", () => submitSortData(data)));
+
+// Saved words (Tarjeta 06, 3 Dec 2026): kept by the learner, reviewed with no deck.
+export const getSavedWords = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("savedWords", listSavedWordsData));
+
+export const saveWord = createServerFn({ method: "POST" })
+  .validator((data: { meaningId: string; source: SaveSource; context?: string | null }) => {
+    if (!data || typeof data.meaningId !== "string" || !MEANING_ID.test(data.meaningId)) throw new Error("Bad word");
+    if (!SAVE_SOURCES.includes(data.source)) throw new Error("Bad source");
+    if (data.context != null && (typeof data.context !== "string" || data.context.length > 1000)) throw new Error("Bad context");
+    return { meaningId: data.meaningId, source: data.source, context: data.context ?? null };
+  })
+  .handler(({ data }) => withFriendlyErrors("savedWords", () => saveWordData(data)));
+
+export const unsaveWord = createServerFn({ method: "POST" })
+  .validator((data: { meaningId: string }) => {
+    if (!data || typeof data.meaningId !== "string" || !MEANING_ID.test(data.meaningId)) throw new Error("Bad word");
+    return { meaningId: data.meaningId };
+  })
+  .handler(({ data }) => withFriendlyErrors("savedWords", () => unsaveWordData(data)));
+
+export const getEntryWords = createServerFn({ method: "GET" })
+  .validator((data: { id: string }) => ({ id: typeof data?.id === "string" && /^[0-9a-f-]{36}$/.test(data.id) ? data.id : null }))
+  .handler(({ data }) => withFriendlyErrors("savedWords", async () => (data.id ? wordsInEntryData(data.id) : [])));

@@ -8,6 +8,7 @@ import { ErrorScreen } from "~/components/ErrorScreen";
 import { ExploreNav } from "~/components/SectionNav";
 import { localDate } from "~/lib/dates";
 import { friendlyError } from "~/components/lesson/Graded";
+import { SaveWordButton } from "~/components/vocabulary/SaveWord";
 import { getTheme, submitSort } from "~/server/functions";
 import type { SortResult, SortRound, ThemeWord } from "~/server/themes.server";
 
@@ -44,8 +45,11 @@ function WordRow({ word }: { word: ThemeWord }) {
           </span>
           <span className="ml-2 text-[0.92rem] text-ink-faint">{word.en}</span>
         </p>
-        <span lang="es" className={`rounded-full border px-2.5 py-0.5 text-[0.74rem] ${LABEL_STYLE[word.label]}`}>
-          {word.label}
+        <span className="flex items-center gap-2">
+          <span lang="es" className={`rounded-full border px-2.5 py-0.5 text-[0.74rem] ${LABEL_STYLE[word.label]}`}>
+            {word.label}
+          </span>
+          {word.savable ? <SaveWordButton meaningId={word.id} word={word.es} initiallySaved={word.saved} source="tema" /> : null}
         </span>
       </div>
       {word.example ? (
