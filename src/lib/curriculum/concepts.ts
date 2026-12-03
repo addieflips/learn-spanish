@@ -157,6 +157,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G81", kind: "gramatica", name: "Reported speech in the past: tenses move back (está → estaba, llegó → había llegado, vendrá → vendría, va a → iba a), persons and references change (mañana → al día siguiente, aquí → allá); questions with si or the accented question word; requests with que + imperfect subjunctive" },
   { id: "G82", kind: "gramatica", name: "Passive and impersonal se: the verb agrees with the thing (se vende una casa, se venden casas); se dice que, se cree que, se puede + infinitive always singular; se espera que + subjunctive" },
   { id: "G83", kind: "gramatica", name: "Passive with ser (recognition): fue construido por…, fueron detenidos; the participle agrees; rewritten in the active or with se" },
+  { id: "P13", kind: "pragmatica", name: "Complaining and negotiating politely: data, facts, a concrete request with a deadline, a firm but courteous tone; proposing, turning down, counter-proposing with a condition, closing an agreement" },
+  { id: "P15", kind: "pragmatica", name: "The formal email: subject, greeting with a colon (Estimada licenciada:), reason (le escribo para), request (le agradecería que), closing (quedo atenta, saludos cordiales); formal register throughout" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },

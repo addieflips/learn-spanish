@@ -1248,6 +1248,25 @@ test("Unit 60: with se, the verb agrees with the thing", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 61: a formal email opens with a colon", async ({ page }) => {
+  await page.goto("/unidad/u61");
+  await expect(page.getByRole("heading", { level: 1, name: "Estimado señor", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u61-l01");
+  await hydrated(page);
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Ordena el correo/ })).toBeVisible();
+  await page.goto("/leccion/u61-l02");
+  await hydrated(page);
+  await next(page);
+  await page.getByRole("textbox").fill("Le escribo para pedir información sobre el envío del Lunes");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/Days of the week are lower case/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

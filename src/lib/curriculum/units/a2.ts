@@ -11,7 +11,7 @@ export const times = (n: number, x: string) => `(?=(.*?${at(x)}){${n}})`;
 /** One sentence in a learner's text. */
 export const LINE = "[¡¿]?[a-záéíóúñü0-9:'-]+([,.:;!?]* [¡¿]?[a-záéíóúñü0-9:'-]+)*[?!.]*";
 /** A few sentences (a paragraph). */
-export const PARA = "[¡¿]?[a-záéíóúñü0-9:'-]+([,.:;!?]*\\s+[¡¿]?[a-záéíóúñü0-9:'-]+)*[?!.]*";
+export const PARA = "[¡¿]?[a-záéíóúñü0-9:'$%-]+([,.:;!?]*\\s+[¡¿]?[a-záéíóúñü0-9:'$%-]+)*[?!.]*";
 /** A time: *a las siete, a la una, a las 6:30*. */
 export const TIME = "a las? (\\d{1,2}([:.]\\d\\d)?|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)";
 /** A day of the week (or tomorrow, the weekend). */

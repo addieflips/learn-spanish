@@ -108,3 +108,25 @@ export const GUESS_ANY = `(${GUESS_PAST}|a lo mejor|tal vez|quiz[aá]s?|segurame
 export const PERF_SUBJ = `(haya|hayas|hayamos|hayan) ${HPART}`;
 /** No regularised participles after any *haber* (*haya ponido, habrá hacido*). */
 export const NO_REGULARISED_PART = `(?!.*${at("(he|has|ha|hemos|han|hab[ií]a|hab[ií]as|hab[ií]amos|hab[ií]an|haya|hayas|hayamos|hayan|habr[eé]|habr[aá]s|habr[aá]|habremos|habr[aá]n|habr[ií]a|habr[ií]as|habr[ií]amos|habr[ií]an|hubiera|hubieras|hubi[eé]ramos|hubieran) (ponido|hacido|decido|escribido|abrido|rompido|volvido|morido|vido|cubrido|resolvido|devolvido|descubrido)")})`;
+
+// ---------------------------------------------------------------------------
+// Unit 61: formal emails (shared with the B2.3 course check)
+
+/** A formal greeting. */
+export const GREET = "(estimad[oa]s?|a quien corresponda|distinguid[oa]s?)";
+/** The reason for writing. */
+export const MOTIVE = "(le escribo|les escribo|me dirijo a usted|me dirijo a ustedes|me pongo en contacto|el motivo de)";
+/** A formal closing. */
+export const CLOSE = "(quedo atent[oa]|quedamos atent[oa]s|atentamente|saludos cordiales|cordialmente|agradezco de antemano|le agradezco|les agradezco|reciba un cordial saludo|sin otro particular|quedo a sus [oó]rdenes|en espera de su respuesta)";
+/** A polite request: conditional or *le solicito*. */
+export const POLITE = "(le agradecer[ií]a|les agradecer[ií]a|podr[ií]a|podr[ií]an|ser[ií]a posible|quisiera|me gustar[ií]a|le solicito|les solicito|le pedir[ií]a|les pedir[ií]a)";
+/** No *tú* in a formal text (*¿me puedes…?, te escribo, tu pedido*). */
+export const NO_TU = `(?!.*${at("(puedes|podr[ií]as|tienes|quieres|te|ti|tu|tus|contigo|eres|est[aá]s|sabes|mandas|env[ií]as|oye|querid[oa]s?)")})`;
+/** No comma after a formal greeting (*Estimado señor Ramírez,*). */
+export const NO_GREET_COMMA = `(?!.*${at(`${GREET}( [a-záéíóúñü.]+){0,4},`)})`;
+/** No shouting or insults in a complaint. */
+export const CALM = `(?!.*!{2,})(?!.*\\?{2,})(?!.*${at("(idiotas?|in[uú]til(es)?|incompetentes?|rateros?|ladr[oó]n(es)?|estafadores?|basura|p[eé]sim[oa]s?)")})`;
+/** A deadline: *en un plazo de diez días hábiles, a más tardar el viernes*. */
+export const DEADLINE = "(plazo|d[ií]as h[aá]biles|a m[aá]s tardar|antes del?|en (los pr[oó]ximos )?[0-9a-z]+ d[ií]as)";
+/** Everything a formal email needs. */
+export const FORMAL_EMAIL = `(?=.*${at(GREET)})(?=.*${at(MOTIVE)})(?=.*${at(CLOSE)})${NO_TU}${NO_GREET_COMMA}`;
