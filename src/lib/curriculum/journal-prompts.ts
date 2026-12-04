@@ -575,6 +575,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*fui yo quien…; fue en… cuando…*", "*lo que más me importa es…*", "*esa decisión la tomé…*"],
     placeholder: "Fui yo quien decidió…",
   },
+  {
+    id: "J.U70",
+    unit: "U70",
+    title: "Lo que no se dijo",
+    prompt: "A time someone said one thing and meant another (a hint, a soft no, an ironic remark). What did they say, what did they mean, and how did you realise?",
+    tryToUse: ["*me dijo «ahí vemos», pero en realidad…*", "*fíjate que…; como que…; a lo mejor…*", "*lo dijo con ironía*"],
+    placeholder: "Una vez alguien me dijo…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

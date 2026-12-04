@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -91,6 +91,7 @@ describe("lesson content", () => {
     expect(UNITS[66].lessons.map((l) => l.id)).toEqual(lessonIds("U67", 4));
     expect(UNITS[67].lessons.map((l) => l.id)).toEqual(lessonIds("U68", 4));
     expect(UNITS[68].lessons.map((l) => l.id)).toEqual(lessonIds("U69", 4));
+    expect(UNITS[69].lessons.map((l) => l.id)).toEqual(lessonIds("U70", 7));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3783,5 +3784,114 @@ describe("grading in Unit 69", () => {
     expect(g("U69.L04.a15", essay.replace("Le agradezco su columna", "Una empresa que confía en su gente no necesita verla sentada. Le agradezco su columna")).correct).toBe(false);
     // Too short.
     expect(g("U69.L04.a15", essay.slice(0, 900)).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 70", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reading what isn't said", () => {
+    expect(g("U70.L01.a06", "Quiere que Lucía lo cubra en la recepción el viernes.").correct).toBe(true);
+    expect(g("U70.L01.a06", "He wants her to cover for him on Friday.").correct).toBe(true);
+    expect(g("U70.L01.a07", "No, porque dice que tiene un compromiso y luego que es el cumpleaños de su mamá.").correct).toBe(true);
+    expect(g("U70.L01.a07", "Sí, dice que ahí vemos.").correct).toBe(false);
+    expect(g("U70.L01.a08", "Es irónica: llegaron tarde y no les cree lo del tráfico.").correct).toBe(true);
+    expect(g("U70.L01.a08", "Que llegaron muy temprano.").correct).toBe(false);
+    const direct = "Iván quiere decir: Lucía, cúbreme el viernes en la recepción. Lucía quiere decir: no puedo. La licenciada Ortega quiere decir: llegaron tarde y no les creo.";
+    expect(g("U70.L01.a10", direct).correct).toBe(true);
+    expect(g("U70.L01.a10", "Iván quiere ayuda. Lucía es amable con él. La licenciada Ortega está contenta con todos hoy.").correct).toBe(false);
+  });
+
+  test("softening, to suit the person", () => {
+    expect(g("U70.L02.a03", "¿Me podrías prestar tu coche el sábado?").correct).toBe(true);
+    expect(g("U70.L02.a04", "El hotel está media cara")).toMatchObject({ correct: false, errorTag: "medio-concordancia" });
+    expect(g("U70.L02.a06", "Oye, ¿me pasas el archivo cuando puedas?").correct).toBe(true);
+    expect(g("U70.L02.a06", "Mándame el archivo")).toMatchObject({ correct: false, errorTag: "imperativo-desnudo" });
+    expect(g("U70.L02.a06", "¿Podría usted mandarme el archivo?").correct).toBe(false);
+    expect(g("U70.L02.a07", "Licenciada, ¿sería posible cambiar la fecha de la junta?").correct).toBe(true);
+    expect(g("U70.L02.a07", "¿Podrías cambiar la fecha de la junta?").correct).toBe(false);
+    expect(g("U70.L02.a09", "Ay, qué pena, fíjate que ese día tengo la boda de mi primo. ¡Para la próxima!").correct).toBe(true);
+    expect(g("U70.L02.a09", "No quiero ir, qué flojera.").correct).toBe(false);
+    expect(g("U70.L02.a10", "¿Cómo ves si pagas la factura tantito?")).toMatchObject({ correct: false, errorTag: "atenuacion-registro" });
+    expect(g("U70.L02.a10", "Le agradecería mucho que nos ayudara con el pago de la factura esta semana.").correct).toBe(true);
+    expect(g("U70.L02.a11", "Está muy rica, nada más como que está medio salada, ¿no?").correct).toBe(true);
+    expect(g("U70.L02.a11", "Fíjate que a lo mejor como que medio quería ver si tantito la sopa está un poquito salada")).toMatchObject({ correct: false, errorTag: "atenuacion-exceso" });
+    const boss = "Licenciada, no sé si me equivoco, pero a lo mejor el plazo del proyecto está muy corto para hacerlo bien. ¿Sería posible tener una semana más?";
+    expect(g("U70.L02.a12", boss).correct).toBe(true);
+    expect(g("U70.L02.a12", "Licenciada, el plazo del proyecto es demasiado corto y no vamos a poder terminarlo bien así.").correct).toBe(false);
+    expect(g("U70.L02.a12", boss.replace("¿Sería posible", "¿Podrías darnos")).correct).toBe(false);
+    const chayo = "Buenas noches, doña Chayo, perdón que la moleste. Fíjese que mañana entro muy temprano y la música se escucha mucho. ¿Le podría bajar tantito, por favor?";
+    expect(g("U70.L02.a13", chayo).correct).toBe(true);
+    expect(g("U70.L02.a13", chayo.replace("¿Le podría bajar", "¿Le puedes bajar")).correct).toBe(false);
+  });
+
+  test("a no, here and in Spain", () => {
+    expect(g("U70.L03.a05", "No, dice a ver si llego y ahí vemos, que es un no amable.").correct).toBe(true);
+    expect(g("U70.L03.a06", "Porque contestó muy seco y directo, sin decir qué pena.").correct).toBe(true);
+    expect(g("U70.L03.a07", "No, así se habla en España; además le mandó un mensaje buena onda.").correct).toBe(true);
+    expect(g("U70.L03.a07", "Sí, está muy enojado.").correct).toBe(false);
+    const refuse = "Licenciada, muchísimas gracias por invitarme. Fíjese que ese día tengo la boda de una prima en Querétaro y no voy a poder llegar. Pero en la próxima cuente conmigo.";
+    expect(g("U70.L03.a08", refuse).correct).toBe(true);
+    expect(g("U70.L03.a08", "Licenciada, gracias, pero no quiero ir a la cena del viernes. Mejor otro año, a ver qué pasa.").correct).toBe(false);
+    expect(g("U70.L03.a08", refuse.replace("cuente conmigo", "cuenta conmigo").replace("Fíjese", "Fíjate")).correct).toBe(true);
+  });
+
+  test("three registers", () => {
+    const formal = "Estimada directora: En este momento no me es posible revisar el reporte porque tengo varias entregas. Si le parece bien, se lo enviaré el lunes. Gracias por su comprensión.";
+    expect(g("U70.L04.a05", formal).correct).toBe(true);
+    expect(g("U70.L04.a05", "Directora, ahorita no puedo checar el reporte, ¿se lo mando el lunes?")).toMatchObject({ correct: false, errorTag: "registro-coloquial-formal" });
+    const friend = "Oye, Caro, perdón, pero el jueves no voy a poder llegar a la reunión de las cinco porque a mi papá lo operan y quiero estar con él. ¿Te late si la movemos al lunes a las diez? Te aviso cualquier cosa, gracias por la paciencia.";
+    expect(g("U70.L04.a06", friend).correct).toBe(true);
+    expect(g("U70.L04.a06", friend.replace("¿Te late si", "¿Le parece si")).correct).toBe(true);
+    expect(g("U70.L04.a06", friend.replace("¿Te late si", "Le pido que")).correct).toBe(false);
+    expect(g("U70.L04.a06", friend.replace(" a las diez", "")).correct).toBe(false);
+    const colleague = "Hola, Beto: Quería comentarte que el jueves no voy a poder estar en la reunión de las cinco, porque tengo una emergencia con mi familia. No sé si se podría pasar al lunes a las diez. Si no te queda, dime y buscamos otra hora. Gracias.";
+    expect(g("U70.L04.a07", colleague).correct).toBe(true);
+    expect(g("U70.L04.a07", "Hola, Beto: El jueves no voy a estar en la reunión de las cinco porque tengo una emergencia con mi familia. La pasamos al lunes a las diez. Si no te queda, dime y buscamos otra hora para vernos todos juntos.").correct).toBe(false);
+    const authority = "Estimada licenciada Torres: Me dirijo a usted para informarle que, debido a una emergencia familiar, no podré asistir a la reunión del jueves a las cinco. Quisiera saber si sería posible cambiarla al lunes a las diez. Le agradezco de antemano su comprensión.";
+    expect(g("U70.L04.a08", authority).correct).toBe(true);
+    expect(g("U70.L04.a08", authority.replace("Le agradezco de antemano su comprensión.", "Ahorita le confirmo, gracias por su comprensión.")).correct).toBe(false);
+    expect(g("U70.L04.a08", authority.replace("Quisiera saber si sería posible", "¿Puedes")).correct).toBe(false);
+  });
+
+  test("three situations, turn by turn", () => {
+    expect(g("U70.L05.a03", "Fíjese que sí me estorban un poquito porque salgo temprano con la carriola. ¿Las podría poner junto a la escalera?").correct).toBe(true);
+    expect(g("U70.L05.a03", "Sí me molesta, quítelas")).toMatchObject({ correct: false, errorTag: "imperativo-desnudo" });
+    expect(g("U70.L05.a04", "Le entiendo, pero ¿podríamos moverlas a la entrada aunque sea hoy? Yo le ayudo.").correct).toBe(true);
+    expect(g("U70.L05.a06", "Me gusta mucho el diseño. Nada más, a lo mejor la letra está medio chiquita para la sala.").correct).toBe(true);
+    expect(g("U70.L05.a06", "La letra está muy chica y tiene muchas diapositivas.").correct).toBe(false);
+    expect(g("U70.L05.a07", "Sí, quedó padrísima")).toMatchObject({ correct: false, errorTag: "critica-omitida" });
+    expect(g("U70.L05.a07", "Quedó muy bien, de verdad; como que nada más le falta hacer la letra más grande.").correct).toBe(true);
+    expect(g("U70.L05.a09", "Licenciada, qué pena, fíjese que el sábado tengo un compromiso familiar desde hace meses.").correct).toBe(true);
+    expect(g("U70.L05.a09", "No puedo el sábado.").correct).toBe(false);
+    expect(g("U70.L05.a10", "Lo entiendo, licenciada. ¿Qué le parece si me quedo dos horas más el viernes?").correct).toBe(true);
+    expect(g("U70.L05.a10", "Lo entiendo. ¿Qué te parece si me quedo el viernes?").correct).toBe(false);
+  });
+
+  test("the ironic column", () => {
+    expect(g("U70.L06.a05", "Que el bache lleva dos años y nadie lo arregla.").correct).toBe(true);
+    expect(g("U70.L06.a05", "Que le gusta el bache.").correct).toBe(false);
+    expect(g("U70.L06.a06", "A Obra Pública.").correct).toBe(true);
+    expect(g("U70.L06.a08", "Que ellos no viven con baches en sus calles.").correct).toBe(true);
+    const complaint = "Les escribo porque el bache de la calle Fresno tiene ya dos años. En marzo vinieron a medirlo y prometieron asfalto nuevo en dos semanas, pero nunca volvieron. Ya nos ha roto varias llantas. Les pedimos que lo reparen cuanto antes.";
+    expect(g("U70.L06.a09", complaint).correct).toBe(true);
+    expect(g("U70.L06.a09", complaint.replace("Les pedimos que lo reparen cuanto antes.", "Qué maravilla, de verdad, es un regalo para todos los vecinos.")).correct).toBe(false);
+    expect(g("U70.L06.a09", complaint.replace("En marzo vinieron", "Nos prometieron que en dos semanas pondrían asfalto nuevo. En marzo vinieron")).correct).toBe(false);
+  });
+
+  test("Unit 70 check", () => {
+    expect(g("U70.L07.a02", "Que no le gusta el color: es una crítica.").correct).toBe(true);
+    expect(g("U70.L07.a03", "Quiere que le arregle la compu, y Memo le dice que probablemente no.").correct).toBe(true);
+    expect(g("U70.L07.a05", "Es irónico: está molesto porque dejan la basura en la puerta.").correct).toBe(true);
+    expect(g("U70.L07.a06", "Contesta el teléfono")).toMatchObject({ correct: false, errorTag: "imperativo-desnudo" });
+    expect(g("U70.L07.a08", "¿Cómo ves si me mandas los documentos tantito?")).toMatchObject({ correct: false, errorTag: "atenuacion-registro" });
+    expect(g("U70.L07.a10", "Maestra, quería comentarle que a lo mejor la tarea está medio pesada. ¿Habría forma de dejar menos?").correct).toBe(true);
+    const friend = "Oye, Toño, fíjate que este mes se me juntaron muchos gastos y no voy a poder pagarte los dos mil hasta el quince. Perdón, de verdad. Si te urge, te puedo dar una parte el lunes. Gracias por la paciencia, carnal.";
+    expect(g("U70.L07.a12", friend).correct).toBe(true);
+    expect(g("U70.L07.a12", friend.replace(" hasta el quince", "")).correct).toBe(false);
+    const landlord = "Buenas tardes, señor Gómez. Le escribo para comentarle que este mes tuve un gasto médico y no me será posible pagar la renta completa hasta el día quince. Le agradecería mucho su comprensión. Si le parece bien, podría darle la mitad esta semana.";
+    expect(g("U70.L07.a13", landlord).correct).toBe(true);
+    expect(g("U70.L07.a13", landlord.replace("Le agradecería mucho su comprensión.", "Ahorita le paso la mitad, porfa.")).correct).toBe(false);
   });
 });

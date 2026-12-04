@@ -1435,6 +1435,31 @@ test("Unit 69: cleft sentences, que accepted with a note, es never dropped", asy
   await expectNoSideScroll(page);
 });
 
+test("Unit 70: reading a soft no and irony, and what Iván really wants", async ({ page }) => {
+  await page.goto("/unidad/u70");
+  await expect(page.getByRole("heading", { name: "Decirlo sin decirlo", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 7 finished")).toBeVisible();
+
+  await page.goto("/leccion/u70-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Análisis de una conversación", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Una petición indirecta", "Que probablemente no.", "Es ironía: llegaron tarde.", "Literal: agradece de verdad."]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Lucía es su amiga.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("No, dice que tiene un compromiso.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
