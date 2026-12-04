@@ -631,6 +631,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*hoy les voy a hablar de…*", "*lo que quiero que se lleven es…*", "*no tengo el dato aquí, pero se lo hago llegar*"],
     placeholder: "La primera vez que hablé en público…",
   },
+  {
+    id: "J.U77",
+    unit: "U77",
+    title: "Un libro que me acompañó",
+    prompt: "A story, novel or film that stayed with you. Who tells it and in what tone, what is best about it, and who would you recommend it to?",
+    tryToUse: ["*el narrador cuenta en primera persona…*", "*lo más logrado es…*", "*es muy recomendable para quien…*"],
+    placeholder: "Hay una historia que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

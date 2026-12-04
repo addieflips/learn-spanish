@@ -1606,6 +1606,27 @@ test("Unit 76: the signals of a talk, and an invented figure caught", async ({ p
   await expectNoSideScroll(page);
 });
 
+test("Unit 77: narrators and tones in three fragments", async ({ page }) => {
+  await page.goto("/unidad/u77");
+  await expect(page.getByRole("heading", { name: "Leer literatura", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u77-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Narrador y voz", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Un niño, en primera persona, con humor", "Una cronista en tercera persona, con ironía distante", "Un hombre que recuerda a su padre, en primera persona, con nostalgia", "Doña Amparo: son sus pensamientos", "El narrador"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("El niño dice que se ensució después de la iglesia, «que no es lo mismo».");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

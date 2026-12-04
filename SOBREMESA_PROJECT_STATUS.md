@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 77, Leer literatura (December 4, 2026)
+
+`src/lib/curriculum/units/unit-77.ts` has 4 lessons (U77.L01–L04), from Unidad 77 of the C1 curriculum. Every text is an original written for Sobremesa (CC1-11): the story «La llave del 4» (about 1,000 words, a vecindad in Puebla, open ending), three fragments with different narrators, the review «Las bugambilias» in the invented magazine *Tinta de Jacaranda*, and «El último camión» (about 570 words) for the check. Open questions on open endings accept any reading the text supports.
+
+- **L01 Leer un cuento (CO):** a glossary in the explanation (the curriculum's tap-to-gloss isn't built yet), the story, ordering five moments, two practice picks, five open questions (LG) and three sentences on what the story is really about (`moraleja`).
+- **L02 Narrador y voz (CO):** a child with humour, an ironic chronicler, a man remembering his father; free indirect style (`indirecto-libre`), narrator vs author (`autor-narrador`, `narrador-tiempo`); how each tone shows, with an example; two ironic sentences rewritten neutrally (`tono-ironico`). Reading aloud is practice (M6).
+- **L03 Reseña crítica (ES):** classifying the parts of the model review, not giving the ending away (`final-contado`), and a 300–450 word review (rubric H): a term of analysis, two valuations, a reason, a recommendation, no six words copied from the story (`resena-resumen`). The 40% summary limit is «pendiente de revisión».
+- **L04 Comprobación de la Unidad 77:** five open questions on «El último camión», narrator and tone with an example, and a valuation paragraph. Spaced one day after the unit, never locked.
+
+Vocabulary: twenty-two new reviewed entries, including *el narrador, la voz, el punto de vista, la trama, el desenlace, el lector, irónico, nostálgico, cercano, distante, lo más logrado es…, resulta convincente, recomendable, a lo largo de, el estilo indirecto libre, el final abierto* and the vecindad words (*la vecindad, el zaguán, el tendedero, el giro, empolvado, entornar*) [V]. *Personaje, nostalgia, azotea, remitente, reseña, cuento, tono* and *llave* were already cards. Journal prompt: J.U77. Still open: a list of recommended readings by Mexican authors (no fragments) [P].
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 76, Exponer (December 4, 2026)
 
 `src/lib/curriculum/units/unit-76.ts` has 4 lessons (U76.L01–L04), from Unidad 76 of the C1 curriculum. New concept: F37 (prosody of formal speech). Until the voice check is validated (M6), the talk is prepared and checked in writing, and reading it aloud is practice, so F37 stays «práctica».
