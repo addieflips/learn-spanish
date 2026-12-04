@@ -6,6 +6,7 @@ import { LESSONS, UNITS } from "~/lib/curriculum";
 import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
 import { grade, isCapitalized } from "~/lib/curriculum/grade";
 import { notCopy } from "~/lib/curriculum/units/a1";
+import { noCopyFrom } from "~/lib/curriculum/units/b2";
 import { ALPHABET, letterForName, parseSpelling, spellWithNames } from "~/lib/curriculum/letters";
 import { isGraded, type GradedActivity } from "~/lib/curriculum/types";
 import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
@@ -20,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -97,6 +98,7 @@ describe("lesson content", () => {
     expect(UNITS[71].lessons.map((l) => l.id)).toEqual(lessonIds("U72", 5));
     expect(UNITS[72].lessons.map((l) => l.id)).toEqual(lessonIds("U73", 4));
     expect(UNITS[73].lessons.map((l) => l.id)).toEqual(lessonIds("U74", 4));
+    expect(UNITS[74].lessons.map((l) => l.id)).toEqual(lessonIds("U75", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4094,7 +4096,8 @@ describe("C1 model answers", () => {
       if (Number(lesson.id.slice(1, 3)) < 65) continue;
       for (const a of lesson.activities as GradedActivity[]) {
         if (a.kind !== "type" || !a.pattern || MULTI_NOT_COPY.has(a.id)) continue;
-        const pattern = a.pattern.split(notCopy(a.answers[0])).join("");
+        // A long model is also kept out with noCopyFrom (no six words in a row).
+        const pattern = a.pattern.split(notCopy(a.answers[0])).join("").split(noCopyFrom(a.answers[0])).join("");
         if (!new RegExp(pattern, "iu").test(tidy(a.answers[0]))) failing.push(a.id);
       }
     }
@@ -4195,5 +4198,77 @@ describe("grading in Unit 74", () => {
     const boss = "Licenciada Ortega: Le agradezco mucho la invitación al viaje. Lamentablemente, este mes estoy un poco corto de dinero y no me será posible cooperar con los mil quinientos pesos. Espero poder acompañarlos en la comida de diciembre. Saludos cordiales.";
     expect(g("U74.L04.a15", boss).correct).toBe(true);
     expect(g("U74.L04.a15", boss.replace("Le agradezco", "Te agradezco")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 75", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const model = (id: string) => find(id).answers[0];
+
+  test("the anatomy of an essay", () => {
+    expect(g("U75.L01.a05", "Que en la ciudad hay que pensar primero en los peatones.").correct).toBe(true);
+    expect(g("U75.L01.a07", "That closing streets hurts shops; she answers that on Hidalgo street they got more customers.").correct).toBe(true);
+    expect(g("U75.L01.a09", "No, al contrario: los negocios tienen más clientes.").correct).toBe(true);
+    expect(g("U75.L01.a09", "Sí, perjudica a los negocios.").correct).toBe(false);
+    expect(g("U75.L01.a10", "La autora defiende que en la ciudad la prioridad deben ser los peatones, antes que los coches.").correct).toBe(true);
+    expect(g("U75.L01.a10", "Este ensayo sostiene que la ciudad debe pertenecer, antes que a nadie, al peatón.").correct).toBe(false);
+  });
+
+  test("markers for each part", () => {
+    expect(g("U75.L02.a07", "No obstante").correct).toBe(true);
+    expect(g("U75.L02.a07", "Asimismo")).toMatchObject({ correct: false, errorTag: "marcador-funcion" });
+    expect(g("U75.L02.a08", "Asimismo").correct).toBe(true);
+    expect(g("U75.L02.a08", "Sin embargo")).toMatchObject({ correct: false, errorTag: "marcador-funcion" });
+    expect(g("U75.L02.a11", "Hay quien sostiene que sin tarea los alumnos no repasan. Ahora bien, el repaso se puede hacer en clase.").correct).toBe(true);
+    expect(g("U75.L02.a11", "Se podría objetar que la tarea en casa ayuda a crear hábitos de estudio y responsabilidad en los alumnos.")).toMatchObject({ correct: false, errorTag: "refutacion-ausente" });
+    expect(g("U75.L02.a11", "Hay quien sostiene que sin tarea los alumnos no repasan. Sin embargo el repaso se puede hacer en clase.").correct).toBe(false);
+    expect(g("U75.L02.a12", "Se podría objetar que el pasaje gratis cuesta demasiado. No obstante, el tráfico cuesta todavía más.").correct).toBe(true);
+    const outline = "Tesis: considero que el turismo debe regularse en los barrios. Primero, sube las rentas. Además, cambia los negocios de toda la vida por cafés caros. Por ejemplo, en la colonia Americana cerraron tres tienditas. Objeción: hay quien sostiene que trae empleo. Respuesta: sin embargo, son empleos mal pagados.";
+    expect(g("U75.L02.a13", outline).correct).toBe(true);
+    expect(g("U75.L02.a13", outline.replace("Respuesta: sin embargo, son empleos mal pagados.", "")).correct).toBe(false);
+  });
+
+  test("an essay: the rubric points that can be checked", () => {
+    const essay = model("U75.L03.a02");
+    // The draft model is new to the Unit 75 check, so it shows what passes there.
+    expect(g("U75.L06.a06", essay).correct).toBe(true);
+    expect(g("U75.L06.a06", essay.replace("Es cierto que el uso", "El uso").replace("Hay quien sostiene que los jóvenes ya no saben", "Los jóvenes ya no saben")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.replace("Sin embargo, el problema", "Sin embargo el problema")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.replace("En definitiva, las redes", "Las redes")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.replace("Aunque esta preocupación sea exagerada", "Esta preocupación es exagerada")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.split(" ").slice(0, 420).join(" ")).correct).toBe(false);
+    // A near copy of the model (six words in a row) doesn't count.
+    expect(g("U75.L03.a02", essay.replace("Hace apenas quince años", "Hace unos quince años")).correct).toBe(false);
+  });
+
+  test("punctuation counts", () => {
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa; no obstante, es viable. Tres factores lo explican: el precio, la distancia y la seguridad.").correct).toBe(true);
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa. No obstante, es viable. Tres factores lo explican: el precio, la distancia y la seguridad.").correct).toBe(true);
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa, no obstante, es viable. Tres factores lo explican: el precio, la distancia y la seguridad.")).toMatchObject({ correct: false, errorTag: "punto-y-coma-ausente" });
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa; no obstante, es viable. Tres factores lo explican el precio, la distancia y la seguridad.").correct).toBe(false);
+    expect(g("U75.L04.a06", "Los vecinos de la colonia piden más banquetas. Sin embargo, el presupuesto es limitado. La alcaldía dice que el proyecto llamado “Calles para todos” empezará en marzo.").correct).toBe(true);
+    expect(g("U75.L04.a06", "Los vecinos de la colonia, piden más banquetas; sin embargo, el presupuesto es limitado. La alcaldía dice que el proyecto, llamado «Calles para todos», empezará en marzo.")).toMatchObject({ correct: false, errorTag: "coma-sujeto-verbo" });
+    expect(g("U75.L04.a06", "Los vecinos de la colonia piden más banquetas; sin embargo, el presupuesto es limitado. La alcaldía dice que el proyecto, llamado «Calles para todos» empezará en marzo.").correct).toBe(false);
+    expect(g("U75.L04.a07", "Los estudiantes de la preparatoria organizaron una colecta.").correct).toBe(true);
+    expect(g("U75.L04.a07", "Los estudiantes de la preparatoria, organizaron una colecta.")).toMatchObject({ correct: false, errorTag: "coma-sujeto-verbo" });
+    expect(g("U75.L04.a08", "Sin embargo el proyecto sigue adelante.")).toMatchObject({ correct: false, errorTag: "marcador-sin-coma" });
+    expect(g("U75.L04.a09", "La medida es cara. No obstante, es necesaria.").correct).toBe(true);
+    expect(g("U75.L04.a12", "Nadie sabe cuando empieza la obra.")).toMatchObject({ correct: false, errorTag: "tilde-interrogativo" });
+    const mine = "Hace unos años trabajar desde casa era raro; hoy, en cambio, es normal en muchas oficinas. Sin embargo, no todos pueden hacerlo: un cocinero o una enfermera tienen que estar ahí.";
+    expect(g("U75.L04.a13", mine).correct).toBe(true);
+    expect(g("U75.L04.a13", mine.replace("Sin embargo, no", "Sin embargo no")).correct).toBe(false);
+    expect(g("U75.L04.a13", mine.replace(";", ",").replace(":", ",")).correct).toBe(false);
+  });
+
+  test("revision and the Unit 75 check", () => {
+    expect(g("U75.L05.a05", "Los turistas que llegan a la colonia Americana gastan mucho dinero en los cafés.").correct).toBe(true);
+    expect(g("U75.L05.a06", "En suma, el turismo trae dinero, pero si los vecinos no pueden pagar la renta, el barrio perderá lo que lo hacía especial.").correct).toBe(true);
+    expect(g("U75.L05.a06", "En conclusión, el turismo es un tema muy importante hoy en día para el barrio.").correct).toBe(false);
+    expect(g("U75.L06.a02", "El director, que llegó en enero, propuso un cambio. Sin embargo, los padres pidieron más información. Su pregunta era sencilla: ¿quién cuidará a los niños de 7 a 8?").correct).toBe(true);
+    expect(g("U75.L06.a02", "El director, que llegó en enero, propuso un cambio, sin embargo, los padres pidieron más información. Su pregunta era sencilla: ¿quién cuidará a los niños de siete a ocho?")).toMatchObject({ correct: false, errorTag: "punto-y-coma-ausente" });
+    expect(g("U75.L06.a03", "Entrar a las ocho, porque los adolescentes necesitan dormir más.").correct).toBe(true);
+    expect(g("U75.L06.a04", "Parents who work; the school can open at seven for breakfast.").correct).toBe(true);
+    expect(g("U75.L06.a05", "Con en definitiva: una hora más de sueño cambia el aprendizaje.").correct).toBe(true);
   });
 });

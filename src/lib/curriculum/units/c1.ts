@@ -190,3 +190,31 @@ export const NO_EXCESS = `(?!(.*?${at(SOFT)}){5})`;
 export const NO_UD = `(?!.*${at("(usted|ustedes|le agradecer[ií]a|podr[ií]a usted|disculpe|perdone|le (agradezco|informo|propongo|escribo|pido)|quedo atent[oa]|su respuesta)")})`;
 /** No marked colloquial Mexican words (a formal message). */
 export const NO_COLLOQ = `(?!.*${at("(checar|chec[oó]|cheque|chamba|ahorita|porfa|ah[ií] vemos|qu[eé] onda|padr[ií]simo|padre|chido|g[uü]ey|wey|neta|va que va|sale|oye|bye)")})`;
+
+// ---------------------------------------------------------------------------
+// Unit 75 on: the argumentative essay (G85, G93) and academic punctuation (F39)
+
+/** Stating the thesis. */
+export const THESIS =
+  "(este ensayo sostiene que|sostengo que|considero que|creo que|pienso que|mi tesis|defiendo que|estoy convencid[oa] de que|en mi opini[oó]n|desde mi punto de vista|me parece que|estoy a favor|estoy en contra)";
+/** Adding an argument. */
+export const ADDITION = "(adem[aá]s|asimismo|por otra parte|por otro lado|a esto se suma|del mismo modo|en segundo lugar|en tercer lugar|por [uú]ltimo)";
+/** Giving an example. */
+export const EXAMPLE = "(por ejemplo|basta pensar en|un ejemplo|como muestra|pensemos en|tal es el caso|as[ií] lo muestra|es el caso de)";
+/** Presenting a counterargument without owning it. */
+export const OBJECTION =
+  "(se podr[ií]a objetar que|se podr[ií]a pensar que|se podr[ií]a decir que|es cierto que|hay quien sostiene que|hay quien (piensa|dice|cree) que|hay quienes (sostienen|piensan|dicen|creen) que|alguien podr[ií]a (decir|pensar|objetar)|se dir[aá] que|quienes se oponen|algunos (piensan|dicen|sostienen|creen) que|podr[ií]a pensarse que|los cr[ií]ticos)";
+/** Answering it. */
+export const REFUTE = "(sin embargo|no obstante|aun as[ií]|ahora bien|a pesar de ello|con todo|pero)";
+/** Opening the conclusion. */
+export const CONCLUDE = "(en definitiva|en suma|por todo lo anterior|por todo ello|en conclusi[oó]n|en resumen|para concluir|en s[ií]ntesis|para terminar)";
+/** The parts of an essay, each a different marker: five or six distinct ones by construction. */
+export const ESSAY_PARTS = `(?=.*${at(THESIS)})(?=.*${at(ADDITION)})(?=.*${at(EXAMPLE)})(?=.*${at(OBJECTION)}.*${at(REFUTE)})(?=.*${at(CONCLUDE)})`;
+/** A marker at the start of a sentence (or after a semicolon) followed by its comma. */
+const LEADING = "(sin embargo|no obstante|ahora bien|adem[aá]s|asimismo|por otra parte|por ejemplo|es decir|en suma|en definitiva|por todo lo anterior|por lo tanto|aun as[ií])";
+/** A leading marker without its comma (*Sin embargo el presupuesto…*): marcador-sin-coma. */
+export const NO_MARKER_WITHOUT_COMMA = `(?!(.*[.;:] |^)${LEADING} (?!(de|del|que) )[a-záéíóúñü])`;
+/** A note listing what changed between drafts: *cambié, añadí, quité…* */
+export const REVISION_VERB = "(cambi[eé]|a[ñn]ad[ií]|agregu[eé]|quit[eé]|elimin[eé]|reescrib[ií]|correg[ií]|mov[ií]|reorganic[eé]|sustitu[ií]|acort[eé]|ampli[eé]|reemplac[eé])";
+/** Any long text: essays may use parentheses, dashes or numbers that PARA leaves out. */
+export const LONG_TEXT = "[^<>{}]+";

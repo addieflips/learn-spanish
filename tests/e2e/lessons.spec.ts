@@ -1564,6 +1564,27 @@ test("Unit 74: euphemisms chosen, a blunt word caught, and the C1.2 course check
   await expect(page.getByRole("heading", { name: "Comprobación del curso C1.2", exact: true }).first()).toBeVisible();
 });
 
+test("Unit 75: the parts of an essay found, and its thesis read", async ({ page }) => {
+  await page.goto("/unidad/u75");
+  await expect(page.getByRole("heading", { name: "El ensayo", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u75-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Anatomía de un ensayo", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["La introducción: el contexto y la tesis", "El contraargumento y su refutación", "La conclusión"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Que la ciudad debe pensarse primero para los peatones.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

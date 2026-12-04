@@ -6,6 +6,33 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 75, El ensayo (December 4, 2026)
+
+`src/lib/curriculum/units/unit-75.ts` has 6 lessons (U75.L01–L06), from Unidad 75 of the C1 curriculum, and opens course C1.3. New essay checks are in `c1.ts`: `THESIS`, `ADDITION`, `EXAMPLE`, `OBJECTION`, `REFUTE`, `CONCLUDE`, `ESSAY_PARTS`, `NO_MARKER_WITHOUT_COMMA`, `REVISION_VERB` and `LONG_TEXT`.
+- `ESSAY_PARTS` asks for a thesis, an addition, an example, an objection answered after it, and a conclusion. That gives five or six different markers by construction, without a huge pattern.
+- `LONG_TEXT` lets essays use parentheses and dashes.
+
+- **L01 Anatomía de un ensayo (CO):** a 750-word model essay by an invented urbanist about the invented city of Santa María (L-6). It has three practice items on its parts and five open questions (thesis, arguments, objection and rebuttal, consequence, and "is the objection her view?"), then the thesis in the learner's own words.
+- **L02 Tesis, argumentos, contraargumentos (GR):** markers by function. There are four practice items and five gaps (`marcador-funcion`), two objections with their rebuttals (`refutacion-ausente`), and the outline of the learner's own essay.
+- **L03 Borrador (ES):** the 600–800 word essay, written as a Journal task, so the draft lands in the Journal for L05. It is checked against rubric E's verifiable points (`essay()` in the unit).
+- **L04 Puntuar un texto largo (GR):** F39, and punctuation counts here (`keepPunctuation`).
+  - Two paragraphs to punctuate, six sentences to correct, and the first paragraph of the learner's draft punctuated again.
+  - Tags: `coma-sujeto-verbo`, `marcador-sin-coma`, `punto-y-coma-ausente`, `tilde-interrogativo`.
+  - The grader strips quotation marks, so « » and “ ” are taught but not checked.
+- **L05 Revisión guiada (RI):** four revision passes. The learner finds the problems in Hana's short draft, fixes its punctuation and rewrites its conclusion, then writes the final version (a Journal task) with a note naming at least three changes.
+- **L06 Comprobación de la Unidad 75:** a paragraph to punctuate, three questions on a short column about school hours, and a 500–700 word essay on fast food in schools. It is spaced one day after the unit and never locked.
+
+Limits to know:
+- A Journal entry holds at most 5,000 characters, enough for about 800 words. The draft and final version stay at 5,000, not the 6,000 of CC1-7.
+- L05 can't compare the final version with the learner's own draft. Only the note of changes is checked; the revision itself is «pendiente de revisión».
+- The "C1 model answers" test now also removes the noCopyFrom guard that keeps long models from being copied.
+
+Vocabulary: sixteen new reviewed entries: *el contraargumento*, *la refutación*, *objetar*, *ahora bien*, *en suma*, *se podría objetar que*, *hay quien sostiene que*, *basta pensar en*, *por todo lo anterior*, *por otra parte*, *la coma*, *el punto y coma*, *los dos puntos*, *el inciso*, *las comillas* and *la banqueta* [V]. Journal prompt: J.U75.
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 74, Temas delicados, and the C1.2 course check (December 4, 2026)
 
 `src/lib/curriculum/units/unit-74.ts` has 4 lessons (U74.L01–L04), from Unidad 74 of the C1 curriculum. The unit is taught as communication, never as a position. No text takes a political or religious side, and no check looks at the learner's opinions. Velorio and novenario are presented as customs, without assuming the learner's beliefs.
