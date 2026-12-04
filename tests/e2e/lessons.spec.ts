@@ -1481,6 +1481,34 @@ test("Unit 71: explaining a pun, and an exit from an albur checked to be clean",
   await expectNoSideScroll(page);
 });
 
+test("Unit 72: a saying completed, a close variant noted, a literal translation caught", async ({ page }) => {
+  await page.goto("/unidad/u72");
+  await expect(page.getByRole("heading", { name: "Refranes y expresiones", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u72-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Refranes", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Camarón que se duerme…", "No hay mal que por bien no venga.", "Quien mucho abarca, poco aprieta."]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  for (const answer of ["hay mucho trecho", "buena cara", "y échate a dormir"]) {
+    await page.getByRole("textbox").fill(answer);
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("que temprano");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/fixed block/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

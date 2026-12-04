@@ -6,6 +6,23 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 72, Refranes y expresiones (December 4, 2026)
+
+`src/lib/curriculum/units/unit-72.ts` has 5 lessons (U72.L01–L05), from Unidad 72 of the C1 curriculum. There is no new grammar code: each activity's concept is the catalogue sense of the saying or idiom it practises.
+
+- **L01 Refranes (PE):** ten common sayings, learned as blocks. Three situation items (practice), three guided completions with a hint, six completions without help, one explanation in the learner's own words with an example, and a story from the learner's life that ends with a saying.
+  - Close variants (*más vale tarde que jamás*, *ciento volando*) are accepted with a note (`refran-alterado`).
+  - English images (*no se le mira la boca*) are marked wrong (`refran-literal`).
+- **L02 Expresiones con el cuerpo y la comida (PE):** twelve idioms, with the Mexican ones marked [V]. Three meaning items (practice), six gaps, four rewrites, and a bad day told to a friend with three idioms.
+  - `expresion-alterada` catches *me cayó el diez*.
+- **L03 En contexto (CO):** an invented Sunday *sobremesa* at doña Chayo's, where the family uses half-sayings about Diego leaving the bank to open a café. There is also a short advice text from the invented magazine *Vida Diaria*. Three practice items, five open questions, and a plain summary that must use no sayings or idioms.
+- **L04 Usarlos bien (ES):** when a saying fits and when it doesn't (`refran-contexto`, `expresion-registro`). The learner replies to four friends' messages, then writes 80–120 words of advice with one saying and one idiom, three at most in total.
+- **L05 Comprobación de la Unidad 72:** four sayings, four idioms in context, two explanations, and a reply to a colleague with a fitting saying. It is spaced one day after the unit and never locked.
+
+Vocabulary: eight new reviewed entries: *refrán*, *frase hecha*, *hablar hasta por los codos*, *estar como agua para chocolate*, *importar un comino*, *dar atole con el dedo*, *ponerse rojo como un jitomate* and *la mera mera*. The ten sayings and the other idioms were already cards. Journal prompt: J.U72. Tested: grading tests for every lesson, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 71, Humor y doble sentido (December 4, 2026)
 
 `src/lib/curriculum/units/unit-71.ts`, 4 lessons (U71.L01–L04), from Unidad 71 of the C1 curriculum. New concepts: P16 (humour and double meanings) and P20 (swearing and taboo, for awareness only).
