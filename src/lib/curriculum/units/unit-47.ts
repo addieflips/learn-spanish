@@ -37,7 +37,7 @@ const PERFECT = at("(he|has|ha|hemos|han) [a-záéíóúñü]+(ado|ido|to|cho|st
 /** A polite request with the conditional. */
 const POLITE = "(habr[ií]a|podr[ií]a|ser[ií]a posible|le molestar[ií]a|me podr[ií]a|ser[ií]a tan amable)";
 /** *Usted* only. */
-const NO_TU = `(?!.*${at("(te|t[uú]|ti|tus?|puedes|tienes|quieres|podr[ií]as|tr[aá]eme|f[ií]jate|oye)")})`;
+const NO_TU = `(?!.*${at("(te|t[uú]|ti|tus?|puedes|tienes|quieres|podr[ií]as|tr[aá]eme|f[ií]jate|(?<!(se|no|lo|la|le|me|nos|ya|[eé]l|ella|usted|nadie|quien|que) )oye)")})`;
 /** A reaction. */
 const REACT = "(qu[eé] (bueno|padre|gusto|calor|horror|bien|barbaridad|emoci[oó]n|envidia)|no manches|me alegra|me da (mucho )?gusto|en serio|neta|felicidades|incre[ií]ble|wow|guau)";
 

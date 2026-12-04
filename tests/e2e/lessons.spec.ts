@@ -1509,6 +1509,35 @@ test("Unit 72: a saying completed, a close variant noted, a literal translation 
   await expectNoSideScroll(page);
 });
 
+test("Unit 73: the register ladder put in order, a request raised, a colloquial word caught", async ({ page }) => {
+  await page.goto("/unidad/u73");
+  await expect(page.getByRole("heading", { name: "Cambiar de registro", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u73-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Escalera de registros", exact: true })).toBeVisible();
+  await next(page);
+  const words = page.getByRole("group", { name: "Words to place" });
+  for (const item of ["Pásame la sal, güey.", "¿Me pasas la sal?", "¿Me pasa la sal, por favor?", "¿Sería tan amable de pasarme la sal?", "Le ruego que me disculpe por la interrupción."]) {
+    await words.getByRole("button", { name: item, exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  for (const option of ["A un amigo", "Neutro o formal, con usted"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("¿Sería tan amable de pasarme la sal, porfa?");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/colloquial/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

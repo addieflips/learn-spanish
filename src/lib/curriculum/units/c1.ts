@@ -4,7 +4,7 @@
 import type { Block, TypeActivity } from "../types";
 import { loose } from "./a1";
 import { at } from "./a2";
-import { COND, HPART, IMP_SUBJ, IND, PAST_INF, PRON } from "./b2";
+import { COND, HPART, IMP_SUBJ, IND, PAST_INF, PRON, distinctN } from "./b2";
 import { CLITICS, SUBJ } from "./b1";
 
 /** The note for open texts checked with a C1 rubric (CC1-5, curriculum §10.3). */
@@ -157,3 +157,36 @@ const CLEFT_SER = `(^|[ ¿¡,])(fue|fueron|es|son|era|eran|ser[aá]) (?!decir[ ,
 const CLEFT_LO_QUE = `(^|[ ¿¡,])lo que [^.;:!?]{1,60}? (es|son|fue|fueron|era|ser[aá])(?=[ ,:])`;
 /** A cleft or emphatic sentence. */
 export const CLEFT = `(${CLEFT_SER}|${CLEFT_LO_QUE})`;
+
+// ---------------------------------------------------------------------------
+// Unit 70 on: softening and register (G94, P18)
+
+/** Diminutives that soften (not every word in -ito: *necesito, bonita*). */
+export const DIMINUTIVE = "(favorcito|ratito|tantito|poquito|momentito|problemita|cosita|tiempito|rapidito|detallito)";
+/** Softeners, one pattern each, for distinctN. */
+export const SOFTENERS = [
+  "f[ií]jate que",
+  "a lo mejor|tal vez|quiz[aá]s?",
+  "como que",
+  "medio (caro|cara|dif[ií]cil|complicad[oa]|tarde|lej[oa]s|fuerte|alt[oa]|salad[oa]|larg[oa]|apretad[oa]|pesad[oa]|raro|rara|cansad[oa])",
+  DIMINUTIVE,
+  "no s[eé] si",
+  "habr[ií]a que",
+  "quer[ií]a (ver si|pedir|preguntar|saber si|comentar)|ven[ií]a a",
+  "c[oó]mo ves si",
+  "podr[ií]as?|podr[ií]amos|ser[ií]a|quisiera|me gustar[ií]a",
+  "(te|le|les) importar[ií]a|(te|le|les) agradecer[ií]a|(te|le|les) agradezco",
+  "¿?no tendr[aá]s|¿?no tendr[aá]",
+  "por favor|porfa|disculp[ae]|perd[oó]n|una disculpa",
+  "si (puedes|puede|se puede|no es mucha molestia)|cuando (puedas|pueda)|si (te|le) parece",
+  "creo que|me parece que|siento que",
+];
+export const SOFT = `(${SOFTENERS.join("|")})`;
+/** At least n different softeners. */
+export const softN = (n: number) => distinctN(n, SOFTENERS.map((s) => at(`(${s})`)));
+/** Five softeners or more in one answer sounds fake (atenuacion-exceso). */
+export const NO_EXCESS = `(?!(.*?${at(SOFT)}){5})`;
+/** No usted forms (a message to a friend stays tú). */
+export const NO_UD = `(?!.*${at("(usted|ustedes|le agradecer[ií]a|podr[ií]a usted|disculpe|perdone|le (agradezco|informo|propongo|escribo|pido)|quedo atent[oa]|su respuesta)")})`;
+/** No marked colloquial Mexican words (a formal message). */
+export const NO_COLLOQ = `(?!.*${at("(checar|chec[oó]|cheque|chamba|ahorita|porfa|ah[ií] vemos|qu[eé] onda|padr[ií]simo|padre|chido|g[uü]ey|wey|neta|va que va|sale|oye|bye)")})`;

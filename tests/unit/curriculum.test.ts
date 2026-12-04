@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 import { LESSONS, UNITS } from "~/lib/curriculum";
 import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
 import { grade, isCapitalized } from "~/lib/curriculum/grade";
+import { notCopy } from "~/lib/curriculum/units/a1";
 import { ALPHABET, letterForName, parseSpelling, spellWithNames } from "~/lib/curriculum/letters";
 import { isGraded, type GradedActivity } from "~/lib/curriculum/types";
 import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
@@ -19,7 +20,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -94,6 +95,7 @@ describe("lesson content", () => {
     expect(UNITS[69].lessons.map((l) => l.id)).toEqual(lessonIds("U70", 7));
     expect(UNITS[70].lessons.map((l) => l.id)).toEqual(lessonIds("U71", 4));
     expect(UNITS[71].lessons.map((l) => l.id)).toEqual(lessonIds("U72", 5));
+    expect(UNITS[72].lessons.map((l) => l.id)).toEqual(lessonIds("U73", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4004,5 +4006,108 @@ describe("grading in Unit 72", () => {
     expect(g("U72.L05.a11", "Que cuando hace mal tiempo hay que poner buena cara")).toMatchObject({ correct: false, errorTag: "refran-literal" });
     expect(g("U72.L05.a12", "Hana, yo me iría. Camarón que se duerme se lo lleva la corriente, y si no te gusta, regresas.").correct).toBe(true);
     expect(g("U72.L05.a12", "Hana, yo me iría sin pensarlo, y si no te gusta, regresas.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 73", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the register ladder", () => {
+    expect(g("U73.L01.a05", "¿Sería tan amable de pasarme la sal?").correct).toBe(true);
+    expect(g("U73.L01.a05", "¿Sería tan amable de pasarme la sal, porfa?")).toMatchObject({ correct: false, errorTag: "registro-mezclado" });
+    expect(g("U73.L01.a05", "¿Podrías pasarme la sal?").correct).toBe(false);
+    expect(g("U73.L01.a06", "Buenas tardes, ¿cómo está?").correct).toBe(true);
+    expect(g("U73.L01.a06", "Buenas tardes, ¿cómo estás?").correct).toBe(false);
+    expect(g("U73.L01.a07", "Con permiso, licenciado, que tenga buen día.").correct).toBe(true);
+    expect(g("U73.L01.a07", "Bye, güey")).toMatchObject({ correct: false, errorTag: "registro-salto" });
+    expect(g("U73.L01.a08", "¿Me cierras la ventana?").correct).toBe(true);
+    expect(g("U73.L01.a08", "¿Podría usted cerrar la ventana?").correct).toBe(false);
+    expect(g("U73.L01.a09", "Perdón por llegar tarde, se me hizo tarde con el tráfico.").correct).toBe(true);
+    expect(g("U73.L01.a10", "Le agradecería que me enviara el reporte.").correct).toBe(true);
+    expect(g("U73.L01.a11", "En este momento la licenciada no se encuentra.").correct).toBe(true);
+    expect(g("U73.L01.a11", "Ahorita no está la licenciada, en este momento.").correct).toBe(false);
+    expect(g("U73.L01.a13", "¿Qué onda? El sábado hago unos tacos en mi casa como a las dos, ¿te late?").correct).toBe(true);
+    expect(g("U73.L01.a14", "Hola, Beto, el sábado a las dos hago una comida en mi casa. ¿Te gustaría venir?").correct).toBe(true);
+    expect(g("U73.L01.a14", "¿Qué onda, güey? El sábado a las dos hago una comida en mi casa, ¿vienes?").correct).toBe(false);
+    expect(g("U73.L01.a15", "Buenos días, licenciado. El sábado a las dos hago una comida en mi casa y me daría mucho gusto que nos acompañara.").correct).toBe(true);
+    expect(g("U73.L01.a15", "¿Qué onda, licenciado? El sábado a las dos hago carne asada, ¿te late venir?")).toMatchObject({ correct: false, errorTag: "registro-salto" });
+  });
+
+  test("the same news to the boss and to a colleague", () => {
+    const email =
+      "Estimada licenciada Ortega: Le escribo para informarle que el informe trimestral de Grupo Ceiba no podrá entregarse el miércoles. El cliente nos hizo llegar sus cifras con una semana de retraso y necesitamos revisarlas bien antes de enviarlo. Si no hay inconveniente, lo tendré listo el viernes a mediodía. Mientras tanto, seguiré avanzando con el análisis de las ventas del trimestre para no retrasar más la entrega. Le agradecería que pudiera informar al cliente sobre el nuevo plazo. Quedo atenta a sus comentarios. Atentamente, Lucía Herrera.";
+    expect(g("U73.L02.a04", email).correct).toBe(true);
+    expect(g("U73.L02.a04", email.replace("Estimada licenciada Ortega:", "Estimada licenciada Ortega,")).correct).toBe(false);
+    expect(g("U73.L02.a04", email.replace("Le agradecería que pudiera informar", "¿Puedes informar").replace("sobre el nuevo plazo.", "sobre el nuevo plazo?")).correct).toBe(false);
+    expect(g("U73.L02.a04", email.replace("el viernes a mediodía", "pronto")).correct).toBe(false);
+    const msg = "Oye, Iván, el informe de Ceiba ya no sale el miércoles: el cliente mandó tarde las cifras, así que va para el viernes. ¿Me pasas las gráficas el jueves? Gracias.";
+    expect(g("U73.L02.a05", msg).correct).toBe(true);
+    expect(g("U73.L02.a05", "Estimado Iván: Le escribo para informarle que el informe de Ceiba estará el viernes. Le agradecería que me enviara las gráficas el jueves. Atentamente, Lucía.")).toMatchObject({ correct: false, errorTag: "registro-frio" });
+    expect(g("U73.L02.a05", msg.replace(" el jueves", "")).correct).toBe(false);
+  });
+
+  test("lunch with your partner's family", () => {
+    expect(g("U73.L03.a05", "Soy enfermero en un hospital del centro. ¿Y usted a qué se dedica?").correct).toBe(true);
+    expect(g("U73.L03.a05", "Trabajo en una empresa de software. ¿Y tú a qué te dedicas?")).toMatchObject({ correct: false, errorTag: "tuteo-prematuro" });
+    expect(g("U73.L03.a06", "¡Está riquísimo, señora! Un poquito más, por favor, gracias.").correct).toBe(true);
+    expect(g("U73.L03.a06", "No, gracias")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+    expect(g("U73.L03.a07", "¡Hola, Fer! Igualmente, ¿tú qué estudias?").correct).toBe(true);
+    expect(g("U73.L03.a07", "Mucho gusto. ¿Usted qué estudia?").correct).toBe(false);
+    expect(g("U73.L03.a08", "Sí, me encanta el futbol, Arturo. ¿Tú le vas al Atlas?").correct).toBe(true);
+    // Keeping usted after the offer is pointed out in the feedback, never marked wrong (CC1-16).
+    expect(g("U73.L03.a08", "Sí, me gusta mucho el futbol, don Arturo. ¿Y usted?").correct).toBe(true);
+    expect(g("U73.L03.a09", "Ay, don Ramón, ahí la llevamos, no me quejo. ¿Y usted cómo va con el taller?").correct).toBe(true);
+    expect(g("U73.L03.a09", "Gano treinta mil pesos al mes")).toMatchObject({ correct: false, errorTag: "pregunta-indiscreta" });
+    expect(g("U73.L03.a09", "Pues como 25 000 al mes, no me quejo").correct).toBe(false);
+    expect(g("U73.L03.a10", "Muchas gracias por recibirme, señora. Todo estuvo delicioso.").correct).toBe(true);
+    expect(g("U73.L03.a10", "Gracias por todo, Elena, ¡estuvo bien rico! Nos vemos, bye.").correct).toBe(false);
+  });
+
+  test("Unit 73 check", () => {
+    expect(g("U73.L04.a02", "Buenos días, directora. ¿Tendría un momento?").correct).toBe(true);
+    expect(g("U73.L04.a02", "Qué onda, directora, ¿tiene un minuto?")).toMatchObject({ correct: false, errorTag: "registro-salto" });
+    expect(g("U73.L04.a03", "Disculpe, ¿podría ayudarme con esta forma?").correct).toBe(true);
+    expect(g("U73.L04.a05", "Ahorita reviso lo de la factura y le informo")).toMatchObject({ correct: false, errorTag: "registro-mezclado" });
+    expect(g("U73.L04.a05", "En breve reviso lo de la factura y le informo.").correct).toBe(true);
+    expect(g("U73.L04.a08", "Mucho gusto, señor. Soy compañero de Iván en la oficina. ¡Felicidades por la boda!").correct).toBe(true);
+    expect(g("U73.L04.a09", "Va, Jorge. Sí, ya lo probé, está buenísimo. ¿Tú lo escogiste?").correct).toBe(true);
+    const partner = "Amor, el jueves no voy a poder llegar a la junta de las seis en la escuela, tengo cierre en la oficina. ¿Puedes ir tú? Luego me cuentas qué dijo la maestra.";
+    expect(g("U73.L04.a10", partner).correct).toBe(true);
+    const director = "Estimado profesor Salinas: Le escribo para informarle que el jueves no podré asistir a la junta de las seis por un compromiso de trabajo que no puedo mover. Le agradecería que me indicara si podríamos reunirnos otro día de la próxima semana. Atentamente, Paula Méndez.";
+    expect(g("U73.L04.a11", director).correct).toBe(true);
+    expect(g("U73.L04.a11", director.replace("Le agradecería que me indicara si podríamos reunirnos", "¿Me dices si nos podemos ver")).correct).toBe(false);
+  });
+});
+
+describe("C1 model answers", () => {
+  // A model that fails its own rule means a learner who writes something like it is
+  // marked wrong. notCopy(model) is taken out first: copying the model never counts.
+  // These three pass a list of texts to notCopy, so the split cannot remove it.
+  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03"]);
+  const tidy = (t: string) =>
+    t.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+  test("every free-writing model in Units 65 on passes its own pattern", () => {
+    const failing: string[] = [];
+    for (const { lesson } of LESSONS) {
+      if (Number(lesson.id.slice(1, 3)) < 65) continue;
+      for (const a of lesson.activities as GradedActivity[]) {
+        if (a.kind !== "type" || !a.pattern || MULTI_NOT_COPY.has(a.id)) continue;
+        const pattern = a.pattern.split(notCopy(a.answers[0])).join("");
+        if (!new RegExp(pattern, "iu").test(tidy(a.answers[0]))) failing.push(a.id);
+      }
+    }
+    expect(failing).toEqual([]);
+  });
+  test("'se oye' is the verb, not tú", () => {
+    const chayo = LESSONS.flatMap(({ lesson }) => lesson.activities).find((a) => a.id === "U70.L02.a13") as GradedActivity;
+    const ok = grade(chayo, { kind: "type", text: "Disculpe, doña Chayo, fíjese que la música se oye medio fuerte. ¿No le importaría bajarle tantito?" });
+    expect(ok.correct).toBe(true);
+    const tu = grade(chayo, { kind: "type", text: "Oye, doña Chayo, fíjate que la música se oye medio fuerte. ¿No te importaría bajarle tantito?" });
+    expect(tu.correct).toBe(false);
+  });
+  test("an ellipsis character counts like three dots", () => {
+    const a = LESSONS.flatMap(({ lesson }) => lesson.activities).find((x) => x.id === "U70.L07.a09") as GradedActivity;
+    expect(grade(a, { kind: "type", text: "Mmm, no sé si me convence… a lo mejor otro día, ¿no?" }).correct).toBe(true);
   });
 });
