@@ -14,8 +14,8 @@ import { pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { build, notCopy, own, turn, words, wrapup } from "./a1";
 import { PARA, at } from "./a2";
-import { CALM, NO_TU, distinctN, noCopyFrom } from "./b2";
-import { RUBRIC_NOTE_C1, interpret } from "./c1";
+import { CALM, NO_TU, noCopyFrom } from "./b2";
+import { NO_COLLOQ, NO_EXCESS, NO_UD, RUBRIC_NOTE_C1, SOFT, interpret, softN } from "./c1";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_70_CONTENT_KEY = "sobremesa-lesson-content-u70";
@@ -68,35 +68,6 @@ const CARD = {
 // ---------------------------------------------------------------------------
 // Shared patterns
 
-/** Diminutives that soften (not every word in -ito: *necesito, bonita*). */
-const DIMINUTIVE = "(favorcito|ratito|tantito|poquito|momentito|problemita|cosita|tiempito|rapidito|detallito)";
-/** Softeners, one pattern each, for distinctN. */
-const SOFTENERS = [
-  "f[ií]jate que",
-  "a lo mejor|tal vez|quiz[aá]s?",
-  "como que",
-  "medio (caro|cara|dif[ií]cil|complicad[oa]|tarde|lej[oa]s|fuerte|alt[oa]|salad[oa]|larg[oa]|apretad[oa]|pesad[oa]|raro|rara|cansad[oa])",
-  DIMINUTIVE,
-  "no s[eé] si",
-  "habr[ií]a que",
-  "quer[ií]a (ver si|pedir|preguntar|saber si|comentar)|ven[ií]a a",
-  "c[oó]mo ves si",
-  "podr[ií]as?|podr[ií]amos|ser[ií]a|quisiera|me gustar[ií]a",
-  "(te|le|les) importar[ií]a|(te|le|les) agradecer[ií]a|(te|le|les) agradezco",
-  "¿?no tendr[aá]s|¿?no tendr[aá]",
-  "por favor|porfa|disculp[ae]|perd[oó]n|una disculpa",
-  "si (puedes|puede|se puede|no es mucha molestia)|cuando (puedas|pueda)|si (te|le) parece",
-  "creo que|me parece que|siento que",
-];
-const SOFT = `(${SOFTENERS.join("|")})`;
-/** At least n different softeners. */
-const softN = (n: number) => distinctN(n, SOFTENERS.map((s) => at(`(${s})`)));
-/** Five softeners or more in one answer sounds fake (atenuacion-exceso). */
-const NO_EXCESS = `(?!(.*?${at(SOFT)}){5})`;
-/** No usted forms (a message to a friend stays tú). */
-const NO_UD = `(?!.*${at("(usted|ustedes|le agradecer[ií]a|podr[ií]a usted|disculpe|perdone|le (agradezco|informo|propongo|escribo|pido)|quedo atent[oa]|su respuesta)")})`;
-/** No marked colloquial Mexican words (a formal message). */
-const NO_COLLOQ = `(?!.*${at("(checar|chec[oó]|cheque|chamba|ahorita|porfa|ah[ií] vemos|qu[eé] onda|padr[ií]simo|padre|chido|g[uü]ey|wey|neta|va que va|sale|oye|bye)")})`;
 /** A reason or an alternative when you say no. */
 const REASON = "(porque|es que|ya que|tengo (un|una|que)|compromiso|no (puedo|voy a poder|podr[eé])|madrugo|qu[eé] pena|ojal[aá]|otro d[ií]a|otra ocasi[oó]n|la pr[oó]xima|el (lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)|en lugar de|mejor|qu[eé] tal si|y si|propongo|le propongo|te propongo|puedo (ayudar|venir|quedarme|llegar))";
 /** A rough no, never what the situation asks for. */
@@ -177,7 +148,7 @@ const CHAYO_BLOCK: Block = {
   lines: [{ who: "La situación", es: "Son las once de la noche de un martes. Doña Chayo, tu vecina de abajo, tiene la música muy fuerte, como casi todas las noches. Es amable contigo y te regala tamales en Navidad." }],
 };
 const CHAYO_MODEL =
-  "Buenas noches, doña Chayo, disculpe que la moleste tan tarde. Fíjate que… perdón, fíjese que mañana madrugo y la música se oye medio fuerte hasta mi depa. ¿No le importaría bajarle tantito? Muchas gracias, de verdad.";
+  "Buenas noches, doña Chayo, disculpe que la moleste tan tarde. Fíjese que mañana madrugo y la música se oye medio fuerte hasta mi depa. ¿No le importaría bajarle tantito? Muchas gracias, de verdad.";
 
 const L02: Lesson = {
   id: "U70.L02",
@@ -571,7 +542,7 @@ const FAMILY_BLOCK: Block = { kind: "dialogue", lines: [{ who: "Guion: una comid
 const NEIGHBOURS = "Grupo «Vecinos Fresno 2»: «Muchas gracias a quien dejó otra vez su basura junto a la puerta. Los gatos de la cuadra están felices y el olor nos acompaña todo el día. Qué detalle. 😊»";
 const NEIGHBOURS_BLOCK: Block = { kind: "dialogue", lines: [{ who: "Mensaje en el grupo de los vecinos", es: NEIGHBOURS }] };
 const TWO_FRIEND =
-  "Oye, Paco, fíjate que este mes como que se me juntaron muchos gastos y no voy a poder pagarte los dos mil hasta el día quince. Perdón, de verdad. ¿Cómo ves? Si te urge, te doy una parte antes.";
+  "Oye, Paco, fíjate que este mes como que se me juntaron muchos gastos y no voy a poder pagarte los dos mil hasta el día quince. Perdón, de verdad. ¿Cómo ves? Si te urge, te doy una parte antes, nomás dime y te la paso.";
 const TWO_LANDLORD =
   "Buenas tardes, señor Ramírez. Le escribo para informarle que este mes tuve varios gastos imprevistos y no me será posible pagar la renta completa hasta el día quince. Le agradecería mucho su comprensión. Si le parece bien, podría adelantarle la mitad el día cinco.";
 

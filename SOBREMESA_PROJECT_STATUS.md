@@ -6,6 +6,31 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 73, Cambiar de registro (December 4, 2026)
+
+`src/lib/curriculum/units/unit-73.ts` has 4 lessons (U73.L01–L04), from Unidad 73 of the C1 curriculum. Concepts: P18 (register) and P15 (formal writing). The shared register checks (`SOFT`, `NO_UD`, `NO_COLLOQ`) now live in `c1.ts`, and Unit 70 imports them from there.
+
+- **L01 Escalera de registros (PE):** five steps, from intimate to ceremonial. The learner puts the steps in order, does two practice items, and then raises and lowers requests, greetings and goodbyes by one step.
+  - `registro-salto` catches a jump of two steps.
+  - `registro-mezclado` catches *usted* mixed with *porfa*.
+- **L02 El correo al jefe y el mensaje al compañero (ES):** the same facts are written twice: an 80–140 word formal email to the boss, then a WhatsApp message to a colleague. The facts must survive the change, and the email must stay free of *tú* and colloquial words.
+- **L03 Una comida con la familia de tu pareja (CO, scenario):** *usted* with the parents until they offer *tú*, *tú* with the siblings, praise for the food, an offer to help, a kind "no" to a second helping, and a dodge of a question about salary. Tags: `tuteo-prematuro`, `rechazo-seco`, `pregunta-indiscreta`. Turns are written until the scenario partner exists (CC1-9).
+  - Keeping *usted* after *háblame de tú* is accepted, with a note that it sounds distant, per CC1-16.
+- **L04 Comprobación de la Unidad 73:** fresh situations at every step of the ladder, plus the same news written for a boss and for a friend. It is spaced one day after the unit and never locked.
+
+Vocabulary: seven new reviewed entries: *¿sería tan amable de…?*, *le ruego que…*, *consuegro*, *¿le ayudo en algo?*, *ya no puedo más*, *tutear* and *registro lingüístico*. *¿De veras?* was already a card and is linked. Journal prompt: J.U73.
+
+Grader fixes found while checking every C1 model answer against its own rule:
+- *Se oye* (the verb *oír*) was read as the *tú* word *oye*, so *la música se oye fuerte* was marked as *tú*. This is fixed in `NO_TU` (b2.ts) and in the two B1 checks with the same list (Units 39 and 47).
+- An ellipsis typed as one character (…), which phones and Macs often insert, broke every free-writing answer. It is now read as three dots.
+- Five C1 models were adjusted so they meet their own rule. These are in U66.L01, U69.L01, U69.L04, U70.L02, U70.L07 and U72.L03.
+- A new test checks that every model from Unit 65 on passes its own pattern.
+- The same check on earlier units flags 35 more activities (A1–B2). Some may be intended. They are listed for a separate pass and were not changed here: U13.L11.a06, U16.L05.a10, U17.L02.a11, U18.L04.a04, U23.L08.a04, U23.L08.a08, U24.L07.a13, U25.L02.a11, U25.L03.a09, U30.L05.a07, U32.L05.a10, U32.L06.a03, U33.L04.a03, U34.L05.a08, U35.L05.a07, U36.L02.a10, U36.L04.a14, U37.L06.a03, U41.L01.a09, U41.L05.a08, U48.L03.a03, U51.L03.a04, U51.L04.a04, U52.L01.a12, U53.L04.a06, U53.L05.a15, U54.L04.a03, U55.L03.a03, U56.L03.a03, U57.L04.a03, U59.L05.a12, U61.L01.a08, U62.L03.a14, U62.L07.a04, U63.L05.a15.
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 72, Refranes y expresiones (December 4, 2026)
 
 `src/lib/curriculum/units/unit-72.ts` has 5 lessons (U72.L01–L05), from Unidad 72 of the C1 curriculum. There is no new grammar code: each activity's concept is the catalogue sense of the saying or idiom it practises.

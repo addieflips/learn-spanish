@@ -593,7 +593,7 @@ const L06: Lesson = {
       "P12",
       "*Contesta* a doña Chayo con *usted*: dale la razón en algo, y después tu punto.",
       CHAYO,
-      `^(?=.*${at("(tiene raz[oó]n|es cierto|en parte|puede ser|entiendo|s[ií],? pero)")})(?!.*${at("(tienes raz[oó]n|t[uú] crees|oye)")})(?=.*${at(`(pero|sin embargo|aunque|${CAUSE})`)})${NO_ESTAR_ACUERDO}${notCopy(CHAYO)}${PARA}$`,
+      `^(?=.*${at("(tiene raz[oó]n|es cierto|en parte|puede ser|entiendo|s[ií],? pero)")})(?!.*${at("(tienes raz[oó]n|t[uú] crees|(?<!(se|no|lo|la|le|me|nos|ya|[eé]l|ella|usted|nadie|quien|que) )oye)")})(?=.*${at(`(pero|sin embargo|aunque|${CAUSE})`)})${NO_ESTAR_ACUERDO}${notCopy(CHAYO)}${PARA}$`,
       "What counts: partial agreement with *usted* (*tiene razón, es cierto…*) and then your point (*pero, sin embargo…*).",
       { long: true, scene: MEETING("Doña Chayo", "Pues yo no estoy de acuerdo. Es muchísimo dinero, y yo vivo de mi pensión.") },
     ),

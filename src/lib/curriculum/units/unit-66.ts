@@ -75,7 +75,7 @@ const TONO: Block = {
   ],
 };
 const TONO_MODEL =
-  "Aunque los boletos sean caros, es una vez al año. Aunque llueva, el auditorio está techado. Y por más cansado que estés, la música te va a relajar.";
+  "Aunque los boletos sean caros, es una vez al año. Aunque llueva, el auditorio está techado. Y por más que estés cansado, la música te va a relajar.";
 
 const L01: Lesson = {
   id: "U66.L01",

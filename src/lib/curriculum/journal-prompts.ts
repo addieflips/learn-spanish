@@ -599,6 +599,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*como dice el refrán…*", "*me cayó el veinte cuando…*", "*metí la pata; me costó un ojo de la cara*"],
     placeholder: "Hay un refrán que resume…",
   },
+  {
+    id: "J.U73",
+    unit: "U73",
+    title: "Tú o usted",
+    prompt: "A time you weren't sure whether to use tú or usted (or the equivalent in your language). Who was it, what did you do, and how did the other person react?",
+    tryToUse: ["*me dijo «háblame de tú»*", "*no sabía si tutearlo*", "*con todo respeto; ¿sería tan amable de…?*"],
+    placeholder: "Una vez no sabía si hablarle de tú…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

@@ -42,6 +42,8 @@ function tidy(text: string, keepPunctuation = false): string {
   const t = text
     .normalize("NFC")
     .replace(/[“”«»"]/g, "")
+    // Phones and Macs often turn "..." into one "…" character; read them the same.
+    .replace(/…/g, "...")
     .replace(/\s+/g, " ")
     .replace(/\s*,\s*/g, ", ")
     .trim();
