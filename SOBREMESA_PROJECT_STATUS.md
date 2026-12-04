@@ -6,6 +6,26 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 71, Humor y doble sentido (December 4, 2026)
+
+`src/lib/curriculum/units/unit-71.ts`, 4 lessons (U71.L01–L04), from Unidad 71 of the C1 curriculum. New concepts: P16 (humour and double meanings) and P20 (swearing and taboo, for awareness only).
+
+- **L01 Juegos de palabras (CO):** three mechanisms: two meanings, a similar sound, and a set phrase taken literally. The learner matches three jokes to their mechanism (practice), explains four clean jokes in their own words, and explains why a joke from their own language wouldn't translate.
+- **L02 El albur: qué es y cómo evitarlo (CO) [V]:** a respectful description with no albur written anywhere. It covers how to notice one and how to get out of it (*yo ahí no me meto*), plus the softened forms *¡no manches!, ¡híjole!, ¡chin!* (P20). The learner gets four situations (practice), three open questions, and writes a light way out.
+- **L03 Humor en series y redes (CO):** an invented sitcom scene (*Vecindad*, a residents' meeting about the building's colour) and five invented neighbourhood posts about water, gas, *ahorita*, the rubbish truck and the pothole. There are three practice items and four open questions, and the learner writes a clean post of their own.
+- **L04 Comprobación de la Unidad 71:** three new jokes to explain, a family lunch with an always-late uncle, and what to do when a new colleague starts an albur. It is spaced one day after the unit and never locked.
+
+**CU5 and CC1-10:** every answer the learner writes in this unit is checked to contain no swear words and none of the common double-meaning trigger words. Those words appear only in the code's filter and are never shown to the learner. No activity asks for an albur.
+
+Vocabulary: eleven new reviewed entries:
+- *juego de palabras*, *doble sentido*, *contar un chiste*, *¡qué malo!*
+- *albur*, *alburear* (both recognition only), *grosería*, *¡chin!*
+- *meme*, *¡ya merito!*, *yo ahí no me meto*
+
+The journal prompt is J.U71. Tested: grading tests for every lesson, including the clean-answer checks, typecheck, and the lesson e2e on phone and desktop. **Needs review by a specialist in Mexican humour and pragmatics before release [V].**
+
+---
+
 ## C1 lessons: Unit 70, Decirlo sin decirlo (December 4, 2026)
 
 `src/lib/curriculum/units/unit-70.ts`, 7 lessons (U70.L01–L07), from Unidad 70 of the C1 curriculum. This is the first unit of course C1.2, *Lo implícito*. New concepts: G94 (hedging and softening) and P17 (implicature and irony).

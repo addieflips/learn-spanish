@@ -583,6 +583,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*me dijo «ahí vemos», pero en realidad…*", "*fíjate que…; como que…; a lo mejor…*", "*lo dijo con ironía*"],
     placeholder: "Una vez alguien me dijo…",
   },
+  {
+    id: "J.U71",
+    unit: "U71",
+    title: "Un chiste que no entendí",
+    prompt: "A joke, a meme or a funny moment in Spanish (or another language) that you didn't get at first. What was it, why didn't you get it, and what made it click? Keep it clean.",
+    tryToUse: ["*el chiste es que…*", "*la palabra … tiene dos sentidos*", "*al pie de la letra; ¡qué malo!*"],
+    placeholder: "Una vez me contaron un chiste…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

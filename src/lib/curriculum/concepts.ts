@@ -172,6 +172,8 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G96", kind: "gramatica", name: "Word order and focus: known information first, new information last (el pastel lo trajo Hana), a fronted object takes its pronoun (ese libro ya lo leí), a subject after the verb for news (llegó el técnico), a mí for contrast" },
   { id: "G94", kind: "gramatica", name: "Hedging and softening: conditional (¿podrías?), polite imperfect (quería pedirte), diminutives (un favorcito, tantito), fíjate que, a lo mejor, como que, medio + adjective, negative questions (¿no tendrás…?), impersonals (habría que)" },
   { id: "P17", kind: "pragmatica", name: "Implicature and irony: what is meant but not said (indirect requests and refusals, ahí vemos), exaggerated praise that the facts contradict" },
+  { id: "P16", kind: "pragmatica", name: "Humour and double meanings: puns, jokes and situational humour; the albur as a cultural practice, for recognition only (CU5)" },
+  { id: "P20", kind: "pragmatica", name: "Swearing and taboo, for awareness: strength varies, softened forms (¡no manches!, ¡híjole!, ¡chin!) for informal talk; never taught for production" },
   { id: "G128", kind: "gramatica", name: "Past progressive: estaba + gerund for an action that another one interrupts" },
   { id: "G129", kind: "gramatica", name: "How long something has gone on: llevar (or tener [V]) + time + gerund (llevo tres años viviendo aquí)" },
   { id: "G41", kind: "gramatica", name: "Direct object pronouns: lo, la, los, las (and me, te, nos), before the verb or attached" },
