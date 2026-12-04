@@ -1329,6 +1329,30 @@ test("Unit 65: near-synonyms, with the calque caught", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 66: no es que takes the subjunctive, and el hecho de que + indicative is accepted", async ({ page }) => {
+  await page.goto("/unidad/u66");
+  await expect(page.getByRole("heading", { name: "El subjuntivo que cambia el sentido", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u66-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Negar la explicación, dar la verdadera", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("quiero");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/no es que no quiera/).first()).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("sea");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("hay");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/Accepted: with the indicative/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

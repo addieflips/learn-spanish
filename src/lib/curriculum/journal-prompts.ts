@@ -543,6 +543,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*me fijé en que…; observé que…*", "*tomé la decisión de…; cometí el error de…*", "*puse en marcha…; llevé a cabo…*"],
     placeholder: "Hace unos años tomé la decisión de…",
   },
+  {
+    id: "J.U66",
+    unit: "U66",
+    title: "No es que…",
+    prompt: "A time someone misunderstood why you did (or didn't do) something: what they thought, what really happened, and what you'd say to them now.",
+    tryToUse: ["*no es que… sino que…*", "*aunque sea…; por más que…*", "*me dijo que…; me pidió que…*"],
+    placeholder: "No es que no quisiera…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
