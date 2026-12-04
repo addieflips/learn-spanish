@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 68, Decirlo con otras palabras (December 4, 2026)
+
+`src/lib/curriculum/units/unit-68.ts`, 4 lessons (U68.L01–L04), from Unidad 68 of the C1 curriculum. New concepts G93 (reformulating) and G92 (nominal style).
+
+- **L01 O sea, es decir, en otras palabras (PE):** clarifying, correcting yourself and summing up; three formal sentences explained to a friend, and a building rule explained to doña Chayo with two reformulations. *O sea* in a formal text is accepted with a note (`o-sea-muletilla`), never marked wrong.
+- **L02 Nominalizar (GR):** nouns from verbs and adjectives (`nominal-sufijo` for *la decidición, el aumentación*), verbal ↔ nominal rewrites, a headline as a sentence, and three nominal headlines for the learner's neighbourhood.
+- **L03 Resumen de un artículo (ES):** an invented ~600-word article on a pedestrian street and a local study; picking the main idea, two open questions, and a 120–180-word summary checked with rubric D's countable points (three key ideas, the author cited, a reformulator, two nominalisations, no opinion, no six words in a row from the article).
+- **L04 Comprobación de la Unidad 68:** six nouns, three reformulators, an invented note on rooftop gardens, and an 80–120-word summary. Spaced one day, never locked.
+
+Vocabulary: twelve new reviewed entries (*dicho de otro modo, en pocas palabras, reducción, cierre, apertura, mejora, deterioro, propuesta, movilidad, afluencia, comerciante, revertir*); the rest were cards. Journal prompt J.U68. Tested: grading tests for every lesson, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 67, Concordancia de tiempos (December 4, 2026)
 
 `src/lib/curriculum/units/unit-67.ts`, 4 lessons (U67.L01–L04), from Unidad 67 of the C1 curriculum. New concept G91 (tense agreement across a long text).

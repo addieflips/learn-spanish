@@ -559,6 +559,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*ya había…*", "*me advirtió que…; me pidió que…*", "*iba a…; sería…*"],
     placeholder: "Aquel día yo ya había…",
   },
+  {
+    id: "J.U68",
+    unit: "U68",
+    title: "Con otras palabras",
+    prompt: "Something from your work or studies that's hard to explain: explain it as if to a twelve-year-old, then sum it up in one line, the way a news headline would.",
+    tryToUse: ["*es decir…; o sea…*", "*mejor dicho…*", "*en pocas palabras…; el aumento de…, la llegada de…*"],
+    placeholder: "En mi trabajo hago… es decir,…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
