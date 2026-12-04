@@ -639,6 +639,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*el narrador cuenta en primera persona…*", "*lo más logrado es…*", "*es muy recomendable para quien…*"],
     placeholder: "Hay una historia que…",
   },
+  {
+    id: "J.U78",
+    unit: "U78",
+    title: "Un problema de mi campo",
+    prompt: "A problem in your work, your studies or your community, written as the start of a report: what the problem is, what data or experience show it, and what you would recommend.",
+    tryToUse: ["*el objetivo de este informe es…*", "*se observa que…*", "*se recomienda…*"],
+    placeholder: "El objetivo de este informe es…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

@@ -426,3 +426,28 @@ describe("C1.2 course check content", () => {
     expect(byPart(levelCheckFromRun(check, run(["U74.L04.a02", "U74.L04.a03"]))).lectura).toBe(false);
   });
 });
+
+describe("C1.3 course check content", () => {
+  const check = levelCheckFor("U78.L04")!;
+  const courseLesson = LESSONS.find((l) => l.lesson.id === "U78.L04")!.lesson;
+  const courseGraded = courseLesson.activities.filter(isGraded);
+
+  test("every graded activity of U78.L04 counts for exactly one part, none multiple choice", () => {
+    const counted = check.parts.flatMap((p) => p.items);
+    expect(new Set(counted).size).toBe(counted.length);
+    expect([...counted].sort()).toEqual(courseGraded.map((a) => a.id).sort());
+    for (const a of courseGraded) expect(a.kind, a.id).not.toBe("choice");
+  });
+
+  test("reading 5, writing 6, reported as C1.3; 5 of 6 in writing is still Logrado, 4 of 6 is not", () => {
+    expect(check.level).toBe("C1.3");
+    expect(check.parts.map((p) => [p.id, p.items.length])).toEqual([
+      ["lectura", 5],
+      ["escritura", 6],
+    ]);
+    const run = (wrong: string[]) => check.parts.flatMap((p) => p.items).map((activityId) => ({ activityId, correct: !wrong.includes(activityId) }));
+    expect(byPart(levelCheckFromRun(check, run(["U78.L04.a02", "U78.L04.a12"])))).toEqual({ lectura: true, escritura: true });
+    expect(byPart(levelCheckFromRun(check, run(["U78.L04.a07", "U78.L04.a12"]))).escritura).toBe(false);
+    expect(byPart(levelCheckFromRun(check, run(["U78.L04.a02", "U78.L04.a03"]))).lectura).toBe(false);
+  });
+});

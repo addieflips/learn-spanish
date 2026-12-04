@@ -1627,6 +1627,27 @@ test("Unit 77: narrators and tones in three fragments", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 78: features of academic register, and the C1.3 course check", async ({ page }) => {
+  await page.goto("/unidad/u78");
+  await expect(page.getByRole("heading", { name: "Lenguaje académico y especializado", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u78-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Rasgos del registro académico", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Una construcción absoluta", "Un infinitivo compuesto: lo que pasó antes", "Importan las entrevistas"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("El mal estado de las banquetas.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

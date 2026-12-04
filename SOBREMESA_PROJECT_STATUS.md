@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 78, Lenguaje académico y especializado, and the C1.3 course check (December 4, 2026)
+
+`src/lib/curriculum/units/unit-78.ts` has 4 lessons (U78.L01–L04), from Unidad 78 of the C1 curriculum. New concept: G98 (absolute constructions, the perfect infinitive, impersonal academic forms). The field (health, education, business) is context, not a professional track (CU4). All studies and surveys are invented.
+
+- **L01 Rasgos del registro académico (CO):** a summary of Hana's study (about 330 words; the curriculum suggested 800, shortened to keep the lesson within 16 minutes), three practice picks, two open questions, five transformations (`absoluta-concordancia`, `infinitivo-compuesto-forma`, `absoluta-ausente`), a colloquial sentence into academic register (`academico-coloquial`) and three sentences on the learner's own project.
+- **L02 Vocabulario académico y de tu campo (PE):** the common academic words and four per field; *abordar* vs the calque *dirigir* (`colocacion-calco`); ten gaps without a word bank; a problem of the learner's field in 80–130 words. Giving more review weight to the learner's own field («mi mundo», CC1-12) is not built yet: all three fields are practised.
+- **L03 Informe (ES):** Lucía's report for «Ruedas Libres» on a bike lane as the model, and the learner's own report of 400–600 words (rubric H): objective, method, results, conclusions, recommendations; two impersonal forms, two nominalisations, an absolute construction or perfect infinitive, a cited source, *se recomienda*, no *tú*, no colloquial words, nothing copied from Lucía's method and results. Objectivity in the results is «pendiente de revisión».
+- **L04 Comprobación del curso C1.3:** `C1_3_COURSE_CHECK` in `level-check.ts`. Reading 5 (a study on teenage reading in Toluca and a literary fragment: thesis, data, limitation, implicit meaning, narrator), reinforced with Unit 77. Writing 6 (punctuation, three rewrites into academic register, one nominalisation, and a 300–400 word report from survey data), 5 of 6 to pass, reinforced with Unit 78. Spaced one day, never locked.
+
+The report check uses its own *no tú* rule: b2's `NO_TU` reads *estas* (the demonstrative in *estas medidas*) as *estás*. Vocabulary: sixteen new reviewed entries (*abordar un tema, dar cuenta de, en la medida en que, se observa que, conviene destacar, tras haber revisado, una vez revisados los datos, conclusión, limitación, evaluación, rentabilidad, indicador, encuestado, se recomienda, el objetivo de este informe es…, metodología*); the rest were already cards. Journal prompt: J.U78.
+
+Tested: grading tests for every lesson, the C1.3 course check content tests, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 77, Leer literatura (December 4, 2026)
 
 `src/lib/curriculum/units/unit-77.ts` has 4 lessons (U77.L01–L04), from Unidad 77 of the C1 curriculum. Every text is an original written for Sobremesa (CC1-11): the story «La llave del 4» (about 1,000 words, a vecindad in Puebla, open ending), three fragments with different narrators, the review «Las bugambilias» in the invented magazine *Tinta de Jacaranda*, and «El último camión» (about 570 words) for the check. Open questions on open endings accept any reading the text supports.

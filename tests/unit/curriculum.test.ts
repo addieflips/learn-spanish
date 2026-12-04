@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -101,6 +101,7 @@ describe("lesson content", () => {
     expect(UNITS[74].lessons.map((l) => l.id)).toEqual(lessonIds("U75", 6));
     expect(UNITS[75].lessons.map((l) => l.id)).toEqual(lessonIds("U76", 4));
     expect(UNITS[76].lessons.map((l) => l.id)).toEqual(lessonIds("U77", 4));
+    expect(UNITS[77].lessons.map((l) => l.id)).toEqual(lessonIds("U78", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4090,7 +4091,7 @@ describe("C1 model answers", () => {
   // marked wrong. notCopy(model) is taken out first: copying the model never counts.
   // These pass a list of texts to notCopy, or guard only part of the model with
   // noCopyFrom, so the split cannot remove the guard.
-  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03", "U76.L03.a03"]);
+  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03", "U76.L03.a03", "U78.L03.a05"]);
   const tidy = (t: string, keep = false) => {
     const x = t.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim();
     return keep ? x : x.replace(/[.!]+$/, "").trim();
@@ -4357,5 +4358,50 @@ describe("grading in Unit 77", () => {
     expect(g("U77.L04.a08", value).correct).toBe(true);
     expect(g("U77.L04.a08", value.replace("porque nunca dice", "y nunca dice")).correct).toBe(false);
     expect(g("U77.L04.a08", value + " Antes de llegar a la colonia ya estaba dormida, y soñé que alguien manejaba con cuidado.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 78", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("absolute constructions and the perfect infinitive", () => {
+    expect(g("U78.L01.a07", "Concluidas las encuestas, se analizaron los datos.").correct).toBe(true);
+    expect(g("U78.L01.a07", "Terminado las encuestas, se analizaron los datos.")).toMatchObject({ correct: false, errorTag: "absoluta-concordancia" });
+    expect(g("U78.L01.a08", "Después de haber revisado la bibliografía, se planteó la hipótesis.").correct).toBe(true);
+    expect(g("U78.L01.a08", "Tras haber revisó la bibliografía, planteamos la hipótesis.")).toMatchObject({ correct: false, errorTag: "infinitivo-compuesto-forma" });
+    expect(g("U78.L01.a12", "Una vez analizados los datos, se observó que la gente camina poco.").correct).toBe(true);
+    expect(g("U78.L01.a12", "Checamos los datos y vimos que la gente casi no camina.")).toMatchObject({ correct: false, errorTag: "academico-coloquial" });
+    expect(g("U78.L01.a12", "Se revisaron los datos y vimos que la gente casi no camina.").correct).toBe(false);
+    const project = "Este trabajo analiza la participación de los vecinos en las juntas de la colonia. Tras haber revisado las actas del último año, se observa que solo asisten unas veinte personas. Cabe señalar que casi todas son mayores de sesenta años.";
+    expect(g("U78.L01.a13", project).correct).toBe(true);
+    expect(g("U78.L01.a13", project.replace("Tras haber revisado las actas del último año, se", "Revisamos las actas del último año y se")).correct).toBe(false);
+  });
+
+  test("academic vocabulary and the field", () => {
+    expect(g("U78.L02.a04", "aborda").correct).toBe(true);
+    expect(g("U78.L02.a04", "dirige")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U78.L02.a06", "en la medida en que").correct).toBe(true);
+    const field = "En la escuela primaria donde trabajo, uno de los problemas más serios es el rezago en lectura. A partir de las evaluaciones del último ciclo, se observa que casi la mitad de los alumnos de tercer grado no comprende un texto breve. En cuanto a las causas, conviene destacar la falta de libros en casa y el poco tiempo de lectura en el aula. Este problema debe abordarse pronto, en la medida en que afecta todo el aprendizaje posterior de los niños.";
+    expect(g("U78.L02.a14", field).correct).toBe(true);
+    expect(g("U78.L02.a14", field.replace("En la escuela primaria", "Neta, en la escuela primaria")).correct).toBe(false);
+  });
+
+  test("a report, and the C1.3 course check", () => {
+    const library = find("U78.L04.a12").answers[0];
+    const extra = " Discusión. Estos resultados coinciden con los de otras bibliotecas públicas del estado, donde el cambio de horario ha sido la medida más eficaz. Sin embargo, conviene recordar que la difusión requiere un presupuesto propio, que hoy no existe. Por ello, cualquier propuesta deberá acompañarse de un plan de financiamiento realista, con metas claras y con indicadores que permitan medir el número de visitantes cada mes, así como su edad y el motivo de su visita. Sin estos datos, será difícil saber si las medidas propuestas dan resultado y si conviene mantenerlas en el siguiente año.";
+    expect(g("U78.L03.a05", library + extra).correct).toBe(true);
+    expect(g("U78.L03.a05", library).correct).toBe(false); // under 400 words
+    expect(g("U78.L03.a05", (library + extra).replace(/se recomienda/g, "convendría").replace(/se sugiere/g, "convendría").replace("Recomendaciones.", "Ideas.")).correct).toBe(false);
+    expect(g("U78.L04.a02", "Por la carga de tareas.").correct).toBe(true);
+    expect(g("U78.L04.a06", "Third person; her thoughts in free indirect style.").correct).toBe(true);
+    expect(g("U78.L04.a06", "Marina, en primera persona.").correct).toBe(false);
+    expect(g("U78.L04.a07", "El estudio realizado en tres secundarias muestra una caída en la lectura. Sin embargo, los autores no la atribuyen al desinterés. Tres factores la explican: la carga de tareas, el celular y la falta de tiempo.").correct).toBe(true);
+    expect(g("U78.L04.a07", "El estudio, realizado en tres secundarias, muestra una caída en la lectura; sin embargo los autores no la atribuyen al desinterés. Tres factores la explican: la carga de tareas, el celular y la falta de tiempo.")).toMatchObject({ correct: false, errorTag: "marcador-sin-coma" });
+    expect(g("U78.L04.a10", "Se constató que los jóvenes leen bastante en el teléfono.").correct).toBe(true);
+    expect(g("U78.L04.a10", "Vimos que los chavos leen un buen de cosas en el cel.")).toMatchObject({ correct: false, errorTag: "academico-coloquial" });
+    expect(g("U78.L04.a11", "El aumento del horario de las bibliotecas escolares mejoró la lectura de los alumnos.").correct).toBe(true);
+    expect(g("U78.L04.a12", library.replace("Una vez analizados los datos, puede", "Después de ver los datos, puede")).correct).toBe(false);
+    expect(g("U78.L04.a12", library.replace("Según la encuesta, el", "El")).correct).toBe(false); // no source cited
   });
 });
