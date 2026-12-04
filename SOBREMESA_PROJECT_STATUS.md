@@ -6,6 +6,35 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 74, Temas delicados, and the C1.2 course check (December 4, 2026)
+
+`src/lib/curriculum/units/unit-74.ts` has 4 lessons (U74.L01–L04), from Unidad 74 of the C1 curriculum. The unit is taught as communication, never as a position. No text takes a political or religious side, and no check looks at the learner's opinions. Velorio and novenario are presented as customs, without assuming the learner's beliefs.
+
+- **L01 Eufemismos (PE):** euphemisms for death, illness, money, age, work and the body. There are three practice items, eight rewrites, and a message to a friend who lost their job.
+  - `eufemismo-ausente` catches blunt words such as *se murió*, *viejo* or *te corrieron*.
+  - `eufemismo-exceso` names wording that is too flowery.
+- **L02 Dar el pésame y malas noticias (PE):** fixed condolence phrases, plus short condolences to a friend (*tú*) and to the boss (*usted*). The learner then gives bad news to a client: prepare, say it clearly, offer something.
+  - `pesame-consejo` catches advice to someone grieving (*no llores, tienes que ser fuerte*).
+  - `pesame-creencia` catches *ya está en un lugar mejor*.
+  - `mala-noticia-rodeo` catches news buried in a detour.
+- **L03 Una conversación difícil (ES, scenario):** the sobremesa at Toño's birthday. A tío asks who you'll vote for and insists, a cousin's mother is ill, and Toño asks for a loan in front of everyone.
+  - `postura-politica` catches a vote, party or candidate in the answer.
+  - `rechazo-seco` catches humiliating Toño in front of everyone.
+- **L04 Comprobación del curso C1.2:** `C1_2_COURSE_CHECK` in `level-check.ts`, with two parts, each «Logrado» at 80 %.
+  - **Lectura (5 items):** an office conversation with an indirect telling-off, irony, a cut saying, *ahí vemos*, and a pun. Answers can be in Spanish or English.
+  - **Escritura (9 items):** four messages to soften, two pairs of euphemisms, a short condolence, and the same delicate message in two registers (refusing a cousin a loan; telling the boss you can't pay for the trip).
+  - The lesson is spaced one day after U74.L03 and never locked.
+
+Also changed:
+- P19's name now covers condolences as well as congratulations, which is how the curriculum uses it.
+- `NO_TU` now also catches *tú* with an accent. It used to miss *¿Y tú?*.
+
+Vocabulary: eighteen new reviewed entries, including *fallecer*, *estar delicado de salud*, *andar corto de dinero*, *una persona mayor*, *la tercera edad*, *un recorte de personal*, *quedarse sin trabajo*, *mi más sentido pésame*, *te acompaño en tu dolor*, *el velorio*, *el novenario*, *es un tema complicado*, *prefiero no hablar de eso* and *luego lo platicamos*. Journal prompt: J.U74.
+
+Tested: grading tests for every lesson, the C1.2 course check tests, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 73, Cambiar de registro (December 4, 2026)
 
 `src/lib/curriculum/units/unit-73.ts` has 4 lessons (U73.L01–L04), from Unidad 73 of the C1 curriculum. Concepts: P18 (register) and P15 (formal writing). The shared register checks (`SOFT`, `NO_UD`, `NO_COLLOQ`) now live in `c1.ts`, and Unit 70 imports them from there.

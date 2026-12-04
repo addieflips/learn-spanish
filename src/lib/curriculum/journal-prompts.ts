@@ -607,6 +607,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*me dijo «háblame de tú»*", "*no sabía si tutearlo*", "*con todo respeto; ¿sería tan amable de…?*"],
     placeholder: "Una vez no sabía si hablarle de tú…",
   },
+  {
+    id: "J.U74",
+    unit: "U74",
+    title: "Una conversación difícil",
+    prompt: "A conversation about something delicate (money, health, a loss, a job) that you handled well, or that you would handle differently now. What was said, and what would you say today?",
+    tryToUse: ["*no es fácil decirte esto*", "*prefiero no hablar de eso, si no te molesta*", "*cuenta conmigo para lo que necesites*"],
+    placeholder: "Una vez tuve que darle una mala noticia a…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

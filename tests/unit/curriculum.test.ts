@@ -20,7 +20,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -96,6 +96,7 @@ describe("lesson content", () => {
     expect(UNITS[70].lessons.map((l) => l.id)).toEqual(lessonIds("U71", 4));
     expect(UNITS[71].lessons.map((l) => l.id)).toEqual(lessonIds("U72", 5));
     expect(UNITS[72].lessons.map((l) => l.id)).toEqual(lessonIds("U73", 4));
+    expect(UNITS[73].lessons.map((l) => l.id)).toEqual(lessonIds("U74", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4109,5 +4110,90 @@ describe("C1 model answers", () => {
   test("an ellipsis character counts like three dots", () => {
     const a = LESSONS.flatMap(({ lesson }) => lesson.activities).find((x) => x.id === "U70.L07.a09") as GradedActivity;
     expect(grade(a, { kind: "type", text: "Mmm, no sé si me convence… a lo mejor otro día, ¿no?" }).correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 74", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("euphemisms", () => {
+    expect(g("U74.L01.a05", "Lamento mucho que su esposo haya fallecido el martes.").correct).toBe(true);
+    expect(g("U74.L01.a05", "Su esposo se murió el martes.")).toMatchObject({ correct: false, errorTag: "eufemismo-ausente" });
+    expect(g("U74.L01.a06", "Mi abuela no anda muy bien de salud.").correct).toBe(true);
+    expect(g("U74.L01.a07", "Fíjate que este mes no me alcanza.").correct).toBe(true);
+    expect(g("U74.L01.a07", "No tengo dinero este mes.")).toMatchObject({ correct: false, errorTag: "eufemismo-ausente" });
+    expect(g("U74.L01.a08", "Ese señor mayor necesita un lugar para estacionarse.").correct).toBe(true);
+    expect(g("U74.L01.a08", "Ese señor viejo y mayor necesita un lugar.").correct).toBe(false);
+    expect(g("U74.L01.a09", "La empresa hizo un recorte de personal.").correct).toBe(true);
+    expect(g("U74.L01.a09", "La empresa despidió a cincuenta personas en un recorte.").correct).toBe(false);
+    expect(g("U74.L01.a10", "Me quedé sin trabajo.").correct).toBe(true);
+    expect(g("U74.L01.a11", "Mi tío subió un poco de peso.").correct).toBe(true);
+    expect(g("U74.L01.a11", "Mi tío está muy gordo.").correct).toBe(false);
+    expect(g("U74.L01.a12", "Están pasando por un mal momento económico.").correct).toBe(true);
+    const beto = "Beto, supe lo del recorte en tu empresa. Lo siento mucho, de verdad. Eres muy bueno en lo que haces y seguro sale algo pronto. Si quieres, te paso el contacto de un amigo que está contratando. Aquí estoy para lo que necesites.";
+    expect(g("U74.L01.a13", beto).correct).toBe(true);
+    expect(g("U74.L01.a13", beto.replace("supe lo del recorte en tu empresa", "supe que te corrieron")).correct).toBe(false);
+    expect(g("U74.L01.a13", beto.replace(/te paso/, "le paso").replace("Aquí estoy para lo que necesites", "Cuente conmigo para lo que necesite")).correct).toBe(false);
+  });
+
+  test("condolences and bad news", () => {
+    expect(g("U74.L02.a08", "descanse").correct).toBe(true);
+    expect(g("U74.L02.a08", "descansa")).toMatchObject({ correct: false, errorTag: "deseo-indicativo" });
+    const hana = "Hana, cuánto lo siento. Sé que querías mucho a tu abuela. Te mando un abrazo muy fuerte y aquí estoy si quieres hablar.";
+    expect(g("U74.L02.a09", hana).correct).toBe(true);
+    expect(g("U74.L02.a09", "Hana, lo siento mucho. No llores, tienes que ser fuerte por tu familia. Cuenta conmigo para lo que necesites.")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    expect(g("U74.L02.a09", "Hana, lo siento mucho. Ya está en un lugar mejor, descansando. Un abrazo, aquí estoy para lo que necesites.")).toMatchObject({ correct: false, errorTag: "pesame-creencia" });
+    expect(g("U74.L02.a09", "Hana, lo siento mucho. Ya está en un lugar mejor. Un abrazo y cuenta conmigo, de verdad.").correct).toBe(false);
+    expect(g("U74.L02.a09", "Hana, lo siento mucho por lo de su abuela. Cuente conmigo para lo que necesite.").correct).toBe(false);
+    const ortega = "Licenciada Ortega: Lamento mucho el fallecimiento de su papá. La acompaño en su dolor a usted y a su familia. Si necesita algo en la oficina estos días, cuente conmigo.";
+    expect(g("U74.L02.a10", ortega).correct).toBe(true);
+    expect(g("U74.L02.a10", "Licenciada, lo siento mucho por lo de tu papá. Cuenta conmigo para lo que necesites.")).toMatchObject({ correct: false, errorTag: "registro-mezclado" });
+    const client = "Buenas tardes, señora Ibarra. Lamentablemente tengo que informarle que su comedor no llegará el viernes: la fábrica tuvo un problema y la entrega se retrasa tres semanas. Le ofrecemos un descuento del diez por ciento o la devolución de su dinero, como usted prefiera.";
+    expect(g("U74.L02.a11", client).correct).toBe(true);
+    expect(g("U74.L02.a11", client.replace("su comedor no llegará el viernes: la fábrica tuvo un problema y la entrega se retrasa tres semanas", "hubo un problema en la fábrica")).correct).toBe(false);
+    expect(g("U74.L02.a11", client.replace("Le ofrecemos un descuento del diez por ciento o la devolución de su dinero, como usted prefiera.", "Gracias por su paciencia, señora, de verdad nos apena mucho todo esto.")).correct).toBe(false);
+  });
+
+  test("a hard conversation", () => {
+    expect(g("U74.L03.a05", "Ay, don Chema, el voto es secreto. Oiga, ¿y cómo le fue en el viaje?").correct).toBe(true);
+    expect(g("U74.L03.a05", "Pues yo voy a votar por la candidata de mi partido, porque los otros son un desastre.")).toMatchObject({ correct: false, errorTag: "postura-politica" });
+    expect(g("U74.L03.a05", "Es un tema complicado, pero yo voto por el que va ganando, ¿y usted?").correct).toBe(false);
+    expect(g("U74.L03.a05", "Es un tema complicado, cada quien tiene su opinión. ¿Y tú?").correct).toBe(false);
+    expect(g("U74.L03.a06", "Con todo respeto, don Chema, prefiero no hablar de eso. Hoy es día de festejar.").correct).toBe(true);
+    expect(g("U74.L03.a07", "Ay, Lupita, qué pena. ¿Y cómo sigue tu mamá? ¿Ya está en su casa?").correct).toBe(true);
+    expect(g("U74.L03.a07", "Ay, Lupita, lo siento. Tienes que llevarla con otro doctor, ¿no crees?")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    expect(g("U74.L03.a07", "Lo siento mucho, Lupita.").correct).toBe(false);
+    expect(g("U74.L03.a08", "Toño, ahorita no, pero mañana te marco y lo platicamos, ¿va?").correct).toBe(true);
+    expect(g("U74.L03.a08", "No, Toño, siempre me pides y nunca me pagas.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+    expect(g("U74.L03.a08", "Claro, Toño, mañana te los deposito y luego lo platicamos.").correct).toBe(true);
+  });
+
+  test("C1.2 course check", () => {
+    expect(g("U74.L04.a02", "She's telling them off indirectly because they left early last Friday.").correct).toBe(true);
+    expect(g("U74.L04.a03", "Es irónico: no le gusta nada.").correct).toBe(true);
+    expect(g("U74.L04.a04", "Se lo lleva la corriente: que se ponga las pilas.").correct).toBe(true);
+    expect(g("U74.L04.a04", "Que se ponga las pilas.").correct).toBe(false);
+    expect(g("U74.L04.a05", "Probablemente no, es un no amable.").correct).toBe(true);
+    expect(g("U74.L04.a05", "Sí, mañana.").correct).toBe(false);
+    expect(g("U74.L04.a06", "Ácido suena como ha sido, ha sido un placer.").correct).toBe(true);
+    expect(g("U74.L04.a07", "Oye, ¿me podrías mandar el reporte hoy? Es que lo necesito.").correct).toBe(true);
+    expect(g("U74.L04.a07", "Mándame el reporte hoy.").correct).toBe(false);
+    expect(g("U74.L04.a08", "Disculpe, ¿podría mandar a alguien a revisar la regadera?").correct).toBe(true);
+    expect(g("U74.L04.a08", "Arregle la regadera, por favor.")).toMatchObject({ correct: false, errorTag: "imperativo-desnudo" });
+    expect(g("U74.L04.a09", "Qué pena, Caro, el sábado no voy a poder ir a tu fiesta.").correct).toBe(true);
+    expect(g("U74.L04.a10", "Licenciada, me parece que la propuesta es buena, pero no sé si nos dé tiempo.").correct).toBe(true);
+    expect(g("U74.L04.a10", "Licenciada, creo que su plan no va a funcionar.").correct).toBe(false);
+    expect(g("U74.L04.a11", "Lamento que su vecino haya fallecido anoche. Era una persona mayor que vivía sola.").correct).toBe(true);
+    expect(g("U74.L04.a11", "Su vecino se murió anoche. Era un viejo que vivía solo.")).toMatchObject({ correct: false, errorTag: "eufemismo-ausente" });
+    expect(g("U74.L04.a12", "En mi empresa hubo un recorte de personal y ahorita no me alcanza.").correct).toBe(true);
+    expect(g("U74.L04.a13", "Iván, lo siento muchísimo por lo de tu abuelo. Te mando un abrazo y cuenta conmigo.").correct).toBe(true);
+    expect(g("U74.L04.a13", "Iván, lo siento mucho. No llores, él ya no sufre. Cuenta conmigo para lo que necesites.")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    const cousin = "Beto, fíjate que esta vez no te voy a poder prestar. Este mes ando corto de dinero y no me alcanza ni para la renta. Lo siento, de verdad. Si quieres, te ayudo a buscar otra opción.";
+    expect(g("U74.L04.a14", cousin).correct).toBe(true);
+    expect(g("U74.L04.a14", cousin.replace("Lo siento, de verdad.", "Además, nunca me pagas.")).correct).toBe(false);
+    const boss = "Licenciada Ortega: Le agradezco mucho la invitación al viaje. Lamentablemente, este mes estoy un poco corto de dinero y no me será posible cooperar con los mil quinientos pesos. Espero poder acompañarlos en la comida de diciembre. Saludos cordiales.";
+    expect(g("U74.L04.a15", boss).correct).toBe(true);
+    expect(g("U74.L04.a15", boss.replace("Le agradezco", "Te agradezco")).correct).toBe(false);
   });
 });

@@ -110,7 +110,7 @@ export const CURRICULUM_CONCEPTS: CurriculumConcept[] = [
   { id: "G34", kind: "gramatica", name: "Long possessives: mío, tuyo, suyo, nuestro; el mío, la tuya" },
   { id: "G48", kind: "gramatica", name: "Saber or conocer, and the personal a" },
   { id: "G126", kind: "gramatica", name: "Ser for where and when an event takes place" },
-  { id: "P19", kind: "pragmatica", name: "Congratulating and celebrating: ¡Felicidades!, invitations to a party" },
+  { id: "P19", kind: "pragmatica", name: "Congratulating and condoling: ¡Felicidades!, invitations to a party; lo siento mucho, mi más sentido pésame" },
   { id: "P12", kind: "pragmatica", name: "Softening advice and opinions: tienes que → deberías → yo que tú… → ¿y si…?" },
   { id: "P18", kind: "pragmatica", name: "Courtesy at work: usted in an interview until the other person offers tú, polite questions" },
   { id: "P14", kind: "pragmatica", name: "Turn-taking in a discussion: taking the floor (perdón que lo interrumpa, si me permite), giving it (¿tú qué opinas?), taking it back (como le decía, permítame terminar) and closing" },

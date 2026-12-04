@@ -1538,6 +1538,32 @@ test("Unit 73: the register ladder put in order, a request raised, a colloquial 
   await expectNoSideScroll(page);
 });
 
+test("Unit 74: euphemisms chosen, a blunt word caught, and the C1.2 course check opens", async ({ page }) => {
+  await page.goto("/unidad/u74");
+  await expect(page.getByRole("heading", { name: "Temas delicados", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u74-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Eufemismos", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Siento mucho que su papá haya fallecido.", "Dale el asiento al señor, es una persona mayor.", "Demasiado eufemismo"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Su esposo se murió el martes.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/direct word/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+
+  await page.goto("/leccion/u74-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Comprobación del curso C1.2", exact: true }).first()).toBeVisible();
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
