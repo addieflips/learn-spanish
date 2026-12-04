@@ -188,6 +188,10 @@ Una tarjeta repasada bien **no** equivale a dominada: el estudio por mazos nunca
 
 ---
 
+### 6.3 Infraestructura e interfaz (§16 G)
+
+El vocabulario (datos, lógica, evidencia, temas, palabras guardadas y práctica) **no depende de ninguna pantalla**: ningún módulo de `src/lib/vocabulary/` ni el código de servidor que guarda el aprendizaje importa páginas, componentes o React, ni directa ni indirectamente. Por eso las mismas palabras ya aparecen en lecciones, *Vocabulario* por temas, *Repaso*, el diario y «Mi mundo», y el estudio por mazos es solo una de esas presentaciones: su aspecto puede cambiar o desaparecer sin tocar el contenido ni el progreso. La prueba `tests/unit/vocabulary-independence.test.ts` sigue las importaciones y falla si alguna llega a la interfaz (se añadió el 4/12/2026).
+
 ## 7. Riesgos para el progreso existente
 
 | Riesgo | Protección |
