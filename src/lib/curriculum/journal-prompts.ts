@@ -535,6 +535,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*en mi opinión…; en primer lugar…, además…*", "*es cierto que…; sin embargo…*", "*propongo que…; si…, …ría*"],
     placeholder: "Hoy en día se habla mucho de…",
   },
+  {
+    id: "J.U65",
+    unit: "U65",
+    title: "La palabra exacta",
+    prompt: "A decision that changed something in your life: what you noticed before, the mistake you made or avoided, and what you put in motion. Choose each word on purpose.",
+    tryToUse: ["*me fijé en que…; observé que…*", "*tomé la decisión de…; cometí el error de…*", "*puse en marcha…; llevé a cabo…*"],
+    placeholder: "Hace unos años tomé la decisión de…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

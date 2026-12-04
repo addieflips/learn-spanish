@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -86,6 +86,7 @@ describe("lesson content", () => {
     expect(UNITS[61].lessons.map((l) => l.id)).toEqual(lessonIds("U62", 8));
     expect(UNITS[62].lessons.map((l) => l.id)).toEqual(lessonIds("U63", 5));
     expect(UNITS[63].lessons.map((l) => l.id)).toEqual(lessonIds("U64", 4));
+    expect(UNITS[64].lessons.map((l) => l.id)).toEqual(lessonIds("U65", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3414,5 +3415,80 @@ describe("grading in Unit 64", () => {
     expect(g("U64.L04.a13", "Oye, eso no me sirve, ¿puedes cambiarme al sábado si hay lugar?").correct).toBe(false);
     expect(g("U64.L04.a14", "De acuerdo, acepto el sábado. ¿El reembolso del hotel a quién se lo pido?").correct).toBe(true);
     expect(g("U64.L04.a15", "Muy bien. Entonces quedamos en que viajo el sábado temprano. ¿Me lo confirma por correo?").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 65", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("near-synonyms: intention, strength and register", () => {
+    expect(g("U65.L01.a04", "contemplar").correct).toBe(true);
+    expect(g("U65.L01.a04", "mirar")).toMatchObject({ correct: false, errorTag: "matiz-intensidad" });
+    expect(g("U65.L01.a06", "insinua").correct).toBe(true);
+    expect(g("U65.L01.a06", "afirma")).toMatchObject({ correct: false, errorTag: "matiz-intensidad" });
+    expect(g("U65.L01.a08", "ruego")).toMatchObject({ correct: false, errorTag: "matiz-intensidad" });
+    expect(g("U65.L01.a11", "Viste").correct).toBe(true);
+    expect(g("U65.L01.a11", "Contemplaste")).toMatchObject({ correct: false, errorTag: "matiz-registro" });
+    expect(g("U65.L01.a12", "Sostener es defender una opinión con firmeza; insinuar es sugerir algo sin decirlo directamente.").correct).toBe(true);
+    expect(g("U65.L01.a12", "Sostener e insinuar son dos verbos que se usan mucho en los periódicos.").correct).toBe(false);
+    expect(g("U65.L01.a13", "En mi calle observé que la panadería cierra temprano. Me fijé en que los perros esperan al panadero. Por las tardes contemplo los árboles del parque.").correct).toBe(true);
+    // Plain ver or decir, or only one precise verb, doesn't count.
+    expect(g("U65.L01.a13", "En mi calle observé que la panadería cierra temprano. Vi que los perros esperan al panadero. Por las tardes observo los árboles del parque.").correct).toBe(false);
+    expect(g("U65.L01.a13", "En mi calle observé que la panadería cierra temprano. Los perros esperan al panadero todos los días. Por las tardes observo los árboles del parque.").correct).toBe(false);
+  });
+
+  test("collocations, and the English calques", () => {
+    expect(g("U65.L02.a05", "tomó").correct).toBe(true);
+    expect(g("U65.L02.a05", "hizo")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U65.L02.a06", "tomó")).toMatchObject({ correct: false, errorTag: "colocacion-verbo" });
+    expect(g("U65.L02.a11", "serio")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U65.L02.a12", "Cometí un error en el informe.").correct).toBe(true);
+    expect(g("U65.L02.a12", "Hice un error en el informe.")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    const story =
+      "Hace tres años tomé la decisión de estudiar enfermería. Mi familia puso en duda mi plan porque ya trabajaba en un banco. Al final llevé a cabo el cambio y mi vida dio un giro completo: ahora trabajo en un hospital.";
+    expect(g("U65.L02.a14", story).correct).toBe(true);
+    expect(g("U65.L02.a14", story.replace("tomé la decisión", "hice la decisión")).correct).toBe(false);
+    expect(g("U65.L02.a14", "Hace tres años tomé la decisión de estudiar enfermería. Mi familia no estaba de acuerdo porque ya trabajaba en un banco. Al final cambié de trabajo y ahora estoy en un hospital y me gusta.").correct).toBe(false);
+  });
+
+  test("connotation: same facts, different judgement", () => {
+    expect(g("U65.L03.a05", "Le gusta mucho, lo recomienda.").correct).toBe(true);
+    expect(g("U65.L03.a05", "No le gusta.").correct).toBe(false);
+    expect(g("U65.L03.a06", "No le gusta, lo critica.").correct).toBe(true);
+    expect(g("U65.L03.a07", "Cuesta 90 pesos.").correct).toBe(true);
+    expect(g("U65.L03.a08", "La primera dice firme y la segunda terca.").correct).toBe(true);
+    expect(g("U65.L03.a08", "La primera dice firme.").correct).toBe(false);
+    expect(g("U65.L03.a09", "La primera, porque no exagera.").correct).toBe(true);
+    expect(g("U65.L03.a12", "Es un lugar tradicional y acogedor. El menú del día cuesta noventa pesos y es económico.").correct).toBe(true);
+    expect(g("U65.L03.a12", "Es un lugar tradicional y acogedor. El menú del día es barato pero rico.").correct).toBe(false);
+  });
+
+  test("rewriting with precise words keeps the facts", () => {
+    expect(g("U65.L04.a02", "Pusimos en marcha un plan para resolver el problema.").correct).toBe(true);
+    expect(g("U65.L04.a02", "Hicimos un plan para resolver el problema.").correct).toBe(false);
+    expect(g("U65.L04.a04", "Ella señaló que el informe tenía errores.").correct).toBe(true);
+    expect(g("U65.L04.a04", "Ella dijo que el informe tenía errores.").correct).toBe(false);
+    expect(g("U65.L04.a05", "Surgió un problema grave con el proveedor.").correct).toBe(true);
+    expect(g("U65.L04.a05", "Tuvimos un problema grande con el proveedor.").correct).toBe(false);
+    const email =
+      "Licenciada Ortega: le escribo para informarle sobre el proyecto de la ciclovía. El viernes 15 surgió un problema serio con el proveedor de las señales, que cometió un error al calcular el tamaño, así que necesitamos tomar una decisión pronto. Le propongo poner en marcha un plan nuevo y llevar a cabo la instalación en dos etapas, primero en la avenida y después en las calles laterales. En la junta, los vecinos se quejaron del retraso, por lo que conviene explicarles el calendario con claridad. Además, debemos revisar el presupuesto, ya que las señales nuevas cuestan 20 000 pesos más. Se lo comento para que esté al tanto antes de la reunión del lunes. Saludos cordiales, Iván.";
+    expect(g("U65.L04.a06", email).correct).toBe(true);
+    expect(g("U65.L04.a06", email.replace("20 000 pesos", "más dinero")).correct).toBe(false);
+    expect(g("U65.L04.a06", email.replace("tomar una decisión", "hacer una decisión")).correct).toBe(false);
+    expect(g("U65.L04.a06", email.replace("Se lo comento para que esté", "Te lo comento para que estés")).correct).toBe(false);
+  });
+
+  test("Unit 65 check", () => {
+    expect(g("U65.L05.a02", "observó").correct).toBe(true);
+    expect(g("U65.L05.a02", "vio")).toMatchObject({ correct: false, errorTag: "matiz-intensidad" });
+    expect(g("U65.L05.a04", "reclamaron").correct).toBe(true);
+    expect(g("U65.L05.a10", "Sí, dice que fue un éxito rotundo.").correct).toBe(true);
+    expect(g("U65.L05.a11", "Los críticos dicen anticuada y ella dice clásica.").correct).toBe(true);
+    const notice =
+      "Estimados vecinos: el comité puso en marcha un plan contra la falta de agua. Les pedimos asistir a una junta el sábado 9 a las 10 en el salón, donde vamos a tomar una decisión sobre la cisterna nueva. Quien quiera plantear una propuesta será bienvenido.";
+    expect(g("U65.L05.a12", notice).correct).toBe(true);
+    expect(g("U65.L05.a12", notice.replace("en el salón", "en el parque")).correct).toBe(false);
+    expect(g("U65.L05.a12", notice.replace("plantear una propuesta", "decir una cosa")).correct).toBe(false);
   });
 });

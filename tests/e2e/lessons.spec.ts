@@ -1309,6 +1309,26 @@ test("Unit 64: the B2 level check opens skill by skill", async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
+test("Unit 65: near-synonyms, with the calque caught", async ({ page }) => {
+  await page.goto("/unidad/u65");
+  await expect(page.getByRole("heading", { name: "Palabras casi iguales", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u65-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Palabras que van juntas", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Cometí un error." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("hizo");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/Hacer una pregunta/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
