@@ -1886,3 +1886,24 @@ Foundation blueprint §9 (screens) and §9.5 (navigation rules).
   - Ajustes preferences, data export and account deletion arrive with their
     features;
   - the journal itself is Phase 3 (Blueprint §14 item 25).
+
+## A2–C1 definitions and examples (Tarjeta 06 §16 follow-up, December 4, 2026)
+
+Details are in the vocabulary standard §13.11.
+
+- **What was added:** the 663 A2–C1 senses that had no definition (A2 345,
+  B1 103, B2 37, C1 178) now have:
+  - a Spanish definition;
+  - two new examples whose grammar fits the level;
+  - frequent collocations where they exist.
+- **How it was reviewed:** four writers drafted the entries, and two separate
+  reviewers checked every one: 607 passed unchanged, 56 were corrected.
+  All 663 are "revisado" (reviewed), not "aprobado" (approved): specialist
+  validation [V] is still pending.
+- **Change log:** each sense has an entry in `data/changelog.ts` (version 2),
+  and its fingerprints were refreshed.
+- **Checker:** the word-in-example check now understands conjugated verbs
+  inside expressions, attached pronouns, past stems and spelling changes.
+  False warnings fell from 82 to 31, and a new test pins the behaviour.
+- **Recommended next:** add the "afirmar" sense of *sostener*, which a C1
+  lesson (U65.L01) uses.
