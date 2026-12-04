@@ -1386,6 +1386,35 @@ test("Unit 67: the future after dijo is caught, and the long story takes up to 6
   await expectNoSideScroll(page);
 });
 
+test("Unit 68: reformulators by function, o sea pointed out but accepted", async ({ page }) => {
+  await page.goto("/unidad/u68");
+  await expect(page.getByRole("heading", { name: "Decirlo con otras palabras", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u68-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Aclarar, corregirse, resumir", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["corregirse", "aclarar", "resumir, en conversación"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("es decir");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("o sea");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("o sea");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/sounds better than/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

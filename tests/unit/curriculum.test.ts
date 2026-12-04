@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -89,6 +89,7 @@ describe("lesson content", () => {
     expect(UNITS[64].lessons.map((l) => l.id)).toEqual(lessonIds("U65", 5));
     expect(UNITS[65].lessons.map((l) => l.id)).toEqual(lessonIds("U66", 5));
     expect(UNITS[66].lessons.map((l) => l.id)).toEqual(lessonIds("U67", 4));
+    expect(UNITS[67].lessons.map((l) => l.id)).toEqual(lessonIds("U68", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3641,5 +3642,65 @@ describe("grading in Unit 67", () => {
     expect(g("U67.L04.a13", interview).correct).toBe(true);
     expect(g("U67.L04.a13", interview.replace("lo llamarían", "lo llamarán")).correct).toBe(false);
     expect(g("U67.L04.a13", interview.replace(" el viernes", "")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 68", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reformulators by function", () => {
+    expect(g("U68.L01.a05", "mejor dicho").correct).toBe(true);
+    expect(g("U68.L01.a05", "es decir")).toMatchObject({ correct: false, errorTag: "reformulador-funcion" });
+    // O sea in a formal text is pointed out, never marked wrong.
+    expect(g("U68.L01.a07", "o sea")).toMatchObject({ correct: true, errorTag: "o-sea-muletilla" });
+    expect(g("U68.L01.a09", "Van a cortar el agua a ratos, o sea, algunos días no va a haber agua.").correct).toBe(true);
+    expect(g("U68.L01.a09", "Van a cortar el agua toda la semana.").correct).toBe(false);
+    expect(g("U68.L01.a10", "Movieron la junta, es decir, todavía no sabemos cuándo va a ser.").correct).toBe(true);
+    expect(g("U68.L01.a11", "Tienes que llevar tu INE, o sea, una identificación que no esté vencida.").correct).toBe(true);
+    const rule =
+      "Doña Chayo, el artículo dice que no podemos usar el patio para nuestras fiestas sin permiso, es decir, hay que pedírselo al administrador. En pocas palabras, sí se puede, pero avisando antes.";
+    expect(g("U68.L01.a12", rule).correct).toBe(true);
+    expect(g("U68.L01.a12", rule.replace(" En pocas palabras, sí se puede, pero avisando antes.", "")).correct).toBe(false);
+  });
+
+  test("nominal style, and back", () => {
+    expect(g("U68.L02.a02", "el aumento").correct).toBe(true);
+    expect(g("U68.L02.a02", "el aumentación")).toMatchObject({ correct: false, errorTag: "nominal-sufijo" });
+    expect(g("U68.L02.a05", "la decidición")).toMatchObject({ correct: false, errorTag: "nominal-sufijo" });
+    expect(g("U68.L02.a08", "El aumento de los precios redujo el consumo.").correct).toBe(true);
+    expect(g("U68.L02.a08", "Como subieron los precios, el consumo bajó.").correct).toBe(false);
+    expect(g("U68.L02.a09", "Con la llegada del nuevo director, todo cambió.").correct).toBe(true);
+    expect(g("U68.L02.a09", "Cuando llegó el nuevo director, todo cambió.").correct).toBe(false);
+    expect(g("U68.L02.a10", "El gobierno anunció la apertura de una nueva línea del tren.").correct).toBe(true);
+    expect(g("U68.L02.a11", "Cerraron la escuela porque no hay agua y las familias están preocupadas.").correct).toBe(true);
+    expect(g("U68.L02.a11", "El cierre de la escuela por la falta de agua preocupa a las familias.").correct).toBe(false);
+    expect(g("U68.L02.a12", "Subió el precio de la tortilla en Jalisco.").correct).toBe(true);
+    expect(g("U68.L02.a13", "Cierre del mercado por remodelación. Llegada de un nuevo médico al centro de salud. Aumento de las rentas en la calle Morelos.").correct).toBe(true);
+    expect(g("U68.L02.a13", "Cerraron el mercado. Llegó un médico nuevo. Subieron las rentas.").correct).toBe(false);
+  });
+
+  test("a summary without copying or opinion", () => {
+    expect(g("U68.L03.a03", "Creció la afluencia un 40 % y las ventas un 18 %.").correct).toBe(true);
+    expect(g("U68.L03.a03", "Creció la afluencia un 40 %.").correct).toBe(false);
+    expect(g("U68.L03.a04", "El aumento de las rentas, porque amenaza a los negocios pequeños.").correct).toBe(true);
+    const summary =
+      "Según la urbanista Ana Lucía Pérez, la peatonalización de la calle Juárez benefició al comercio, aunque tuvo costos. Un estudio universitario encontró que, dos años después, la afluencia de personas subió 40 % y las ventas, 18 %. Es decir, quien camina compra en más negocios y vuelve. También bajó el ruido y abrieron cafés y librerías. Sin embargo, los negocios que vivían de los coches perdieron clientes, el reparto se volvió más difícil y el aumento de las rentas pone en riesgo a los comercios pequeños. Por eso, Pérez sostiene que una calle sin coches necesita un plan de movilidad con transporte público y medidas contra el alza de las rentas. Además, pide que se consulte a vecinos y comerciantes antes de cerrar otras calles.";
+    expect(g("U68.L03.a05", summary).correct).toBe(true);
+    expect(g("U68.L03.a05", summary.replace("Además, pide", "Yo creo que tiene razón. Además, pide")).correct).toBe(false);
+    expect(g("U68.L03.a05", summary.replace("Es decir, quien camina compra en más negocios y vuelve.", "Quien camina se detiene en el puesto de elotes y vuelve.")).correct).toBe(false);
+    expect(g("U68.L03.a05", summary.replace("Es decir, quien", "Quien")).correct).toBe(false);
+  });
+
+  test("Unit 68 check", () => {
+    expect(g("U68.L04.a03", "la abrición")).toMatchObject({ correct: false, errorTag: "nominal-sufijo" });
+    expect(g("U68.L04.a04", "el mejoramiento").correct).toBe(true);
+    expect(g("U68.L04.a08", "es decir")).toMatchObject({ correct: false, errorTag: "reformulador-funcion" });
+    expect(g("U68.L04.a11", "Dan verduras y quitan el calor.").correct).toBe(true);
+    expect(g("U68.L04.a12", "Revisión de techos y descuentos en el agua.").correct).toBe(true);
+    const summary =
+      "Según la asociación de la colonia Moderna, doce edificios transformaron sus techos en huertos que hoy comparten ochenta familias. El proyecto nació por iniciativa de unas vecinas jubiladas. Cada huerto da unos veinte kilos de verdura mensuales y además baja la temperatura de los pisos de arriba. Es decir, ayuda a comer mejor y a vivir más fresco. Sin embargo, el costo del agua y el peso de la tierra preocupan, así que la asociación pide la revisión de los techos y un descuento en el recibo del agua.";
+    expect(g("U68.L04.a13", summary).correct).toBe(true);
+    expect(g("U68.L04.a13", summary.replace("Es decir, ayuda", "Me parece que ayuda")).correct).toBe(false);
   });
 });
