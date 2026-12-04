@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -99,6 +99,7 @@ describe("lesson content", () => {
     expect(UNITS[72].lessons.map((l) => l.id)).toEqual(lessonIds("U73", 4));
     expect(UNITS[73].lessons.map((l) => l.id)).toEqual(lessonIds("U74", 4));
     expect(UNITS[74].lessons.map((l) => l.id)).toEqual(lessonIds("U75", 6));
+    expect(UNITS[75].lessons.map((l) => l.id)).toEqual(lessonIds("U76", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4086,10 +4087,13 @@ describe("grading in Unit 73", () => {
 describe("C1 model answers", () => {
   // A model that fails its own rule means a learner who writes something like it is
   // marked wrong. notCopy(model) is taken out first: copying the model never counts.
-  // These three pass a list of texts to notCopy, so the split cannot remove it.
-  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03"]);
-  const tidy = (t: string) =>
-    t.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+  // These pass a list of texts to notCopy, or guard only part of the model with
+  // noCopyFrom, so the split cannot remove the guard.
+  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03", "U76.L03.a03"]);
+  const tidy = (t: string, keep = false) => {
+    const x = t.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim();
+    return keep ? x : x.replace(/[.!]+$/, "").trim();
+  };
   test("every free-writing model in Units 65 on passes its own pattern", () => {
     const failing: string[] = [];
     for (const { lesson } of LESSONS) {
@@ -4098,7 +4102,7 @@ describe("C1 model answers", () => {
         if (a.kind !== "type" || !a.pattern || MULTI_NOT_COPY.has(a.id)) continue;
         // A long model is also kept out with noCopyFrom (no six words in a row).
         const pattern = a.pattern.split(notCopy(a.answers[0])).join("").split(noCopyFrom(a.answers[0])).join("");
-        if (!new RegExp(pattern, "iu").test(tidy(a.answers[0]))) failing.push(a.id);
+        if (!new RegExp(pattern, a.caseSensitive ? "u" : "iu").test(tidy(a.answers[0], a.keepPunctuation))) failing.push(a.id);
       }
     }
     expect(failing).toEqual([]);
@@ -4270,5 +4274,51 @@ describe("grading in Unit 75", () => {
     expect(g("U75.L06.a03", "Entrar a las ocho, porque los adolescentes necesitan dormir más.").correct).toBe(true);
     expect(g("U75.L06.a04", "Parents who work; the school can open at seven for breakfast.").correct).toBe(true);
     expect(g("U75.L06.a05", "Con en definitiva: una hora más de sueño cambia el aprendizaje.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 76", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the structure of a talk", () => {
+    expect(g("U76.L01.a05", "Tres: la pregunta, los resultados y las ideas para seguir.").correct).toBe(true);
+    expect(g("U76.L01.a06", "That people stop walking because of bad sidewalks, not distance.").correct).toBe(true);
+    const opening = "Buenas tardes. Hoy les voy a hablar de mi trabajo en una clínica veterinaria. Voy a dividir mi exposición en tres partes: en primer lugar, qué hacemos; después, un día normal; y al final, lo más difícil.";
+    expect(g("U76.L01.a08", opening).correct).toBe(true);
+    expect(g("U76.L01.a08", opening.replace("Voy a dividir mi exposición en tres partes: en primer lugar, qué hacemos; después, un día normal; y al final, lo más difícil.", "Es un trabajo que me gusta mucho y que tiene muchas cosas interesantes que contar.")).correct).toBe(false);
+    expect(g("U76.L01.a08", "Buenas tardes a todos. Hoy les voy a hablar de cómo organizamos el trabajo desde casa en mi equipo, que es un tema que me interesa mucho y que creo que les va a gustar bastante.")).toMatchObject({ correct: false, errorTag: "partes-sin-anunciar" });
+  });
+
+  test("prosody marked in writing", () => {
+    expect(g("U76.L02.a04", "El primer HALLAZGO / me sorprendió. // Casi nadie mencionó la distancia. // Lo que importaba / era la calidad de las banquetas.").correct).toBe(true);
+    expect(g("U76.L02.a04", "El primer hallazgo me sorprendió. Casi nadie mencionó la distancia. Lo que importaba era la calidad de las banquetas.")).toMatchObject({ correct: false, errorTag: "lectura-de-corrido" });
+    expect(g("U76.L02.a04", "El primer hallazgo / me sorprendió. // Casi nadie mencionó la distancia. // Lo que importaba / era la calidad de las banquetas.").correct).toBe(false);
+    expect(g("U76.L02.a04", "EL PRIMER HALLAZGO / ME SORPRENDIÓ. // CASI NADIE mencionó la distancia. // Lo que importaba era la calidad de las banquetas.").correct).toBe(false);
+    expect(g("U76.L02.a06", "Buenos días. // Hoy les voy a hablar / de mi trabajo en el HOSPITAL. // Son tres partes.").correct).toBe(true);
+    expect(g("U76.L02.a06", "Buenos días. Hoy les voy a hablar de mi trabajo en el HOSPITAL. Son tres partes.").correct).toBe(false);
+  });
+
+  test("answers to the audience", () => {
+    expect(g("U76.L03.a04", "Si entiendo bien, me pregunta si sirve en un equipo pequeño. Sí, porque con pocas personas es más fácil ponerse de acuerdo.").correct).toBe(true);
+    expect(g("U76.L03.a04", "Sí, funciona igual en cualquier empresa, grande o chica, sin problema.").correct).toBe(false);
+    expect(g("U76.L03.a05", "No lo sé con exactitud; lo consulto y le escribo mañana.").correct).toBe(true);
+    expect(g("U76.L03.a05", "Ahorró como dos millones de pesos en un año, más o menos.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
+    expect(g("U76.L03.a05", "Es una muy buena pregunta. Más o menos un treinta por ciento, pero no tengo el dato exacto aquí.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
+    expect(g("U76.L03.a05", "No tengo el dato aquí, pero fue como el 20 %.").correct).toBe(false);
+    expect(g("U76.L03.a06", "Es cierto que es una duda común. Sin embargo, nuestros resultados no bajaron en todo el año.").correct).toBe(true);
+    expect(g("U76.L03.a06", "No, eso no es cierto. La gente trabaja igual o más desde casa.")).toMatchObject({ correct: false, errorTag: "respuesta-seca" });
+  });
+
+  test("Unit 76 check", () => {
+    expect(g("U76.L04.a02", "Hoy les voy a").correct).toBe(true);
+    expect(g("U76.L04.a03", "Para terminar")).toMatchObject({ correct: false, errorTag: "transicion-cierre" });
+    expect(g("U76.L04.a04", "lleven").correct).toBe(true);
+    const outline = "Buenas noches, vecinos. Hoy les quiero presentar el proyecto de composta del edificio. Mi exposición tiene dos partes: primero, qué es la composta; después, cómo vamos a organizarnos. Pasemos ahora a lo práctico: cada piso tendrá un bote. Lo más importante es esto: no cuesta nada. Muchas gracias por su atención.";
+    expect(g("U76.L04.a06", outline).correct).toBe(true);
+    expect(g("U76.L04.a06", outline.replace(" Muchas gracias por su atención.", "")).correct).toBe(false);
+    expect(g("U76.L04.a07", "Todavía no sabemos, la administración está cotizando; en cuanto lo sepa, se lo hago llegar.").correct).toBe(true);
+    expect(g("U76.L04.a07", "Van a ser como cincuenta pesos más al mes, más o menos.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
+    expect(g("U76.L04.a08", "Tiene razón, el estacionamiento está lleno. Los botes van en el patio de atrás.").correct).toBe(true);
   });
 });
