@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -92,6 +92,7 @@ describe("lesson content", () => {
     expect(UNITS[67].lessons.map((l) => l.id)).toEqual(lessonIds("U68", 4));
     expect(UNITS[68].lessons.map((l) => l.id)).toEqual(lessonIds("U69", 4));
     expect(UNITS[69].lessons.map((l) => l.id)).toEqual(lessonIds("U70", 7));
+    expect(UNITS[70].lessons.map((l) => l.id)).toEqual(lessonIds("U71", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3893,5 +3894,53 @@ describe("grading in Unit 70", () => {
     const landlord = "Buenas tardes, señor Gómez. Le escribo para comentarle que este mes tuve un gasto médico y no me será posible pagar la renta completa hasta el día quince. Le agradecería mucho su comprensión. Si le parece bien, podría darle la mitad esta semana.";
     expect(g("U70.L07.a13", landlord).correct).toBe(true);
     expect(g("U70.L07.a13", landlord.replace("Le agradecería mucho su comprensión.", "Ahorita le paso la mitad, porfa.")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 71", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("explaining a pun: the word that does double duty", () => {
+    expect(g("U71.L01.a05", "Porque problemas son los ejercicios y también las preocupaciones.").correct).toBe(true);
+    expect(g("U71.L01.a05", "Porque el libro está triste.").correct).toBe(false);
+    expect(g("U71.L01.a06", "Zumba es el ruido de la abeja y también una clase de baile.").correct).toBe(true);
+    expect(g("U71.L01.a07", "El ocho parece un cero con cinturón.").correct).toBe(true);
+    expect(g("U71.L01.a08", "Es tan distraído que está en otra casa, no es su mamá.").correct).toBe(true);
+    const own = "En inglés decimos: Why was six afraid of seven? Because seven ate nine. Es gracioso porque eight suena igual que ate. En español no funciona, porque ocho y comió no suenan parecido.";
+    expect(g("U71.L01.a09", own).correct).toBe(true);
+    expect(g("U71.L01.a09", "Me gustan mucho los chistes de mi país, son muy buenos y siempre me río con mi familia.").correct).toBe(false);
+  });
+
+  test("the albur: recognised, never produced (CU5)", () => {
+    expect(g("U71.L02.a06", "Es un juego de palabras con doble sentido sexual, una competencia.").correct).toBe(true);
+    expect(g("U71.L02.a06", "Es una comida típica.").correct).toBe(false);
+    expect(g("U71.L02.a07", "En el trabajo o con gente que no conoces.").correct).toBe(true);
+    expect(g("U71.L02.a08", "Me río y cambio de tema.").correct).toBe(true);
+    expect(g("U71.L02.a08", "Le contesto con otro albur.").correct).toBe(false);
+    expect(g("U71.L02.a09", "Jaja, no, yo ahí no me meto. Oigan, ¿quién quiere café?").correct).toBe(true);
+    expect(g("U71.L02.a09", "Jaja, ¿y tú qué traes en el pinche plato?").correct).toBe(false);
+    expect(g("U71.L02.a09", "Jaja, ¿quieres más chile, compañero?").correct).toBe(false);
+  });
+
+  test("humour in a scene and in posts", () => {
+    expect(g("U71.L03.a05", "Que todas las opciones son beige y nadie quiere dar dinero.").correct).toBe(true);
+    expect(g("U71.L03.a06", "La impuntualidad: empiezan una hora tarde.").correct).toBe(true);
+    expect(g("U71.L03.a07", "Que quién sabe cuándo; a lo mejor nunca.").correct).toBe(true);
+    expect(g("U71.L03.a07", "Que les avisa en este momento.").correct).toBe(false);
+    expect(g("U71.L03.a08", "Que el bache lleva años sin que lo arreglen.").correct).toBe(true);
+    const post = "Se solicita: elevador para el edificio 3. El nuestro decidió jubilarse en enero y ahora subimos cinco pisos diario. Ya tenemos piernas de futbolista profesional.";
+    expect(g("U71.L03.a09", post).correct).toBe(true);
+    expect(g("U71.L03.a09", post.replace("Ya tenemos", "Qué pinche flojera, ya tenemos")).correct).toBe(false);
+  });
+
+  test("Unit 71 check", () => {
+    expect(g("U71.L04.a02", "Cambiarse es cambiar de color y también de ropa.").correct).toBe(true);
+    expect(g("U71.L04.a03", "Luz es un nombre y la electricidad, y seguir la corriente es darle la razón.").correct).toBe(true);
+    expect(g("U71.L04.a04", "La uva morada parece que no puede respirar.").correct).toBe(true);
+    expect(g("U71.L04.a05", "Del tío Beto, que siempre llega tarde.").correct).toBe(true);
+    expect(g("U71.L04.a07", "Porque va a llegar tan tarde que solo quedará el postre.").correct).toBe(true);
+    expect(g("U71.L04.a08", "Me río un poco y digo: jaja, soy nuevo, yo ahí no me meto.").correct).toBe(true);
+    expect(g("U71.L04.a08", "Le contesto: ¿y tú qué, pendejo?").correct).toBe(false);
   });
 });

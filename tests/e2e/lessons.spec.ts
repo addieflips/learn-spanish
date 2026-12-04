@@ -1460,6 +1460,27 @@ test("Unit 70: reading a soft no and irony, and what Iván really wants", async 
   await expectNoSideScroll(page);
 });
 
+test("Unit 71: explaining a pun, and an exit from an albur checked to be clean", async ({ page }) => {
+  await page.goto("/unidad/u71");
+  await expect(page.getByRole("heading", { name: "Humor y doble sentido", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u71-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Juegos de palabras", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Una palabra con dos sentidos", "Un sonido parecido", "Una frase hecha tomada al pie de la letra"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Porque problemas son los ejercicios y también las preocupaciones.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
