@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 65, Palabras casi iguales (December 4, 2026)
+
+`src/lib/curriculum/units/unit-65.ts`, 5 lessons (U65.L01–L05), from Unidad 65 of the C1 curriculum, the first C1 unit (course C1.1). The Mastery level is now the only one "In preparation" on Tu camino. New shared helpers for the C1 units in `units/c1.ts`: `interpret` (open interpretation questions, up to 600 characters, Spanish or English, CC1-4), `keeps` (facts a rewrite must keep, CC1-6), `avoids`, `stem`, the restricted `COLLOCATIONS` and `NO_CALQUE`, and `RUBRIC_NOTE_C1`.
+
+- **L01 Mirar, ver, observar, contemplar (PE):** intention and attention (*ver, mirar, observar, contemplar, fijarse en*), saying (*afirmar, sostener / insinuar*), asking (*pedir, rogar, exigir*) and reacting (*molestarse, enojarse, indignarse*); register (*¿Viste el partido?*, not *contemplaste*); a description of the learner's street with no *ver* or *decir*.
+- **L02 Cometer un error, tomar una decisión (PE):** restricted collocations, with the English calques (*hacer un error / una decisión / medidas*) tagged `colocacion-calco`; a story of a decision with three different collocations.
+- **L03 Connotación (CO):** two invented reviews of the same invented restaurant with the same facts and opposite judgements (*económico / barato, firme / terco, tradicional / anticuado*); interpretation questions; a positive rewrite that keeps the price. *Codo* and *metiche* are recognition only.
+- **L04 Reescribir con precisión (ES):** a three-pass checklist, four sentence rewrites, and Iván's email rewritten for his boss (120–250 words): the five facts kept, three collocations, no calques, no *cosa*, *usted* throughout.
+- **L05 Comprobación de la Unidad 65:** interleaved forms, a theatre review, and a neighbours' notice rewritten with its four facts. Spaced one day, never locked.
+
+Vocabulary: every activity's concept is a catalogue sense, so the unit's words are linked at C1 (Tarjeta 06). Eleven new reviewed entries in `new-entries.ts` (*indignarse, tomar medidas, dar un giro, poner en duda, poner en marcha, llevar a cabo, fracaso rotundo, económico, anticuado, ambicioso, metiche*); the rest were already cards. The C1 rubric's overall judgement is «pendiente de revisión». Journal prompt J.U65. Tested: grading tests for every lesson, typecheck, the unit suite, and the lesson and navigation e2e.
+
+---
+
 ## C1 master curriculum (December 3, 2026)
 
 `docs/SOBREMESA_CURRICULO_MAESTRO_C1.md` details C1 lesson by lesson, the way
