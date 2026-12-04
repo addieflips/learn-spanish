@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 67, Concordancia de tiempos (December 4, 2026)
+
+`src/lib/curriculum/units/unit-67.ts`, 4 lessons (U67.L01–L04), from Unidad 67 of the C1 curriculum. New concept G91 (tense agreement across a long text).
+
+- **L01 Correlación completa (GR):** a past reference point: before (*había* + participle), at the same time (imperfect), after (*vendría, iba a*), wishes and fears back then (*temía que llegara, esperaba que hubiera guardado*), what's still true in the present; a paragraph moved to the past and a short story of something that didn't happen.
+- **L02 Narrar y citar (RI):** Hana's invented first meeting with her thesis supervisor (open questions), reporting verbs with their mood (*advertir* + indicative or subjunctive, *rogar, quejarse de que, reconocer*), a six-turn dialogue told as a story with five different reporting verbs, and the learner's own conversation (120–180 words, four verbs).
+- **L03 Un relato largo (ES):** the six-step skeleton (ordered) and a 400–600-word story checked with rubric E's countable points: three past perfects, two futures of the past, two past subjunctives in quotes or wishes, three reporting verbs, no future after *dijo que*.
+- **L04 Comprobación de la Unidad 67:** a blackout told in the past, ten forms, and a job interview told as a story. Spaced one day, never locked.
+
+**Longer answers (CC1-7):** a type activity can now set `maxChars` (with `long`), up to 6,000 characters; the default for long answers stays 3,000. The grader (`textLimit` in grade.ts), the server's response check (6,000 at most), the public lesson and the text box all use it. U67.L03 is the first to use it. *Temía que llegue* and the other present-subjunctive correlations are accepted with a note in conversation-like gaps (CC1-16); the transformation tasks ask for the written model. New helpers in `units/c1.ts`: `PLUPERF`, `FUT_PAST`, `NO_SAY_FUTURE`, `CITE` (reporting verbs for `distinctN`), and `looseKey`, so open-question keys can use character classes safely.
+
+Vocabulary: five new reviewed entries (*comentar, posgrado, seminario, bibliografía, director de tesis*); the reporting verbs and *maestría, tesis* were cards. Journal prompt J.U67. Tested: grading tests for every lesson (including the 6,000 and 3,000 limits), typecheck, and the lesson e2e on phone and desktop (the story box's limit).
+
+---
+
 ## C1 lessons: Unit 66, El subjuntivo que cambia el sentido (December 4, 2026)
 
 `src/lib/curriculum/units/unit-66.ts`, 5 lessons (U66.L01–L05), from Unidad 66 of the C1 curriculum. New concept G90 (the subjunctive as a system: mood that changes the meaning). New helpers in `units/c1.ts`: `moodSubj` / `moodSubjN` / `noMoodInd` (a subjunctive, present or past, after a conjunction or a verb + *que*, with a subject allowed), `CONCESSIVE`, `NO_CONCESSIVE_FUTURE`, `REQUEST_PAST` and `NO_REQUEST_PAST_IND`.

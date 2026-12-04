@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -88,6 +88,7 @@ describe("lesson content", () => {
     expect(UNITS[63].lessons.map((l) => l.id)).toEqual(lessonIds("U64", 4));
     expect(UNITS[64].lessons.map((l) => l.id)).toEqual(lessonIds("U65", 5));
     expect(UNITS[65].lessons.map((l) => l.id)).toEqual(lessonIds("U66", 5));
+    expect(UNITS[66].lessons.map((l) => l.id)).toEqual(lessonIds("U67", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3573,5 +3574,72 @@ describe("grading in Unit 66", () => {
     expect(g("U66.L05.a14", reply).correct).toBe(true);
     expect(g("U66.L05.a14", reply.replace("Aunque me duela, no", "No")).correct).toBe(false);
     expect(g("U66.L05.a14", reply.replace("no me importe la familia", "no quiero ir")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 67", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("tense agreement from a past reference point", () => {
+    expect(g("U67.L01.a04", "vendría").correct).toBe(true);
+    expect(g("U67.L01.a04", "vendrá")).toMatchObject({ correct: false, errorTag: "correlacion-futuro" });
+    // Temía que llegue is accepted with a note (CC1-16).
+    expect(g("U67.L01.a05", "llegue")).toMatchObject({ correct: true, errorTag: "correlacion-presente-subj" });
+    expect(g("U67.L01.a06", "se fue")).toMatchObject({ correct: false, errorTag: "pluscuamperfecto-omitido" });
+    expect(g("U67.L01.a07", "hubiera guardado").correct).toBe(true);
+    expect(g("U67.L01.a09", "será")).toMatchObject({ correct: false, errorTag: "correlacion-futuro" });
+    const past =
+      "Ayer llegué a la oficina y vi que Hana ya se había ido. En su escritorio había una nota: decía que volvería a las diez y que no me preocupara. Yo temía que la junta empezara sin ella.";
+    expect(g("U67.L01.a12", past).correct).toBe(true);
+    expect(g("U67.L01.a12", past.replace("se había ido", "se fue")).correct).toBe(false);
+    expect(g("U67.L01.a12", past.replace("decía que volvería", "dijo que volverá")).correct).toBe(false);
+    const waited =
+      "Hace un año esperaba que me dieran el trabajo en la editorial. Ya había pasado tres entrevistas y la jefa me había dicho que me llamaría el lunes. Ese lunes no sonó el teléfono en todo el día. El martes me escribió un correo: me explicó que habían elegido a otra persona con más experiencia. Me dolió mucho, pero pensé que iba a encontrar algo mejor, y así fue: a los dos meses empecé en una revista.";
+    expect(g("U67.L01.a13", waited).correct).toBe(true);
+    expect(g("U67.L01.a13", waited.replace("me había dicho que me llamaría", "me dijo que me llamará")).correct).toBe(false);
+    expect(g("U67.L01.a13", waited.replace("esperaba que me dieran", "quería")).correct).toBe(false);
+  });
+
+  test("telling a story with reporting verbs", () => {
+    expect(g("U67.L02.a04", "Que el primer año sería difícil y que leyera tres libros.").correct).toBe(true);
+    expect(g("U67.L02.a05", "Si podía cambiar el tema; le contestó que lo pensaría.").correct).toBe(true);
+    expect(g("U67.L02.a07", "Por su abuela, que trabajó en una fábrica.").correct).toBe(true);
+    expect(g("U67.L02.a08", "me desvelaba")).toMatchObject({ correct: false, errorTag: "cita-modo" });
+    const story =
+      "Lucía se quejó con don Ernesto de que el boiler no prendía desde el martes. Él le aseguró que el plomero iría al día siguiente. Ella le preguntó a qué hora llegaría, y él le contestó que como a las diez y le pidió que le dejara la llave a la vecina. Lucía le recordó que era la tercera vez ese mes, y él reconoció que tenía razón y prometió comprar uno nuevo.";
+    expect(g("U67.L02.a10", story).correct).toBe(true);
+    expect(g("U67.L02.a10", story.replace("le pidió que le dejara", "le dijo que dejara").replace("Él le aseguró", "Él le dijo").replace("le contestó", "le dijo")).correct).toBe(false);
+    expect(g("U67.L02.a10", story.replace("iría al día siguiente", "irá mañana").replace("Él le aseguró que", "Él le aseguró que")).correct).toBe(false);
+    expect(g("U67.L02.a10", story.replace(" a la vecina", "")).correct).toBe(false);
+  });
+
+  test("the long story follows rubric E, up to 6,000 characters", () => {
+    const para =
+      "Aquel verano yo vivía con mis abuelos en un pueblo de Michoacán. Mis papás se habían ido a trabajar a Tijuana y yo me había quedado para terminar la secundaria. Mi abuelo tenía una huerta de aguacates y todas las mañanas me despertaba antes de que saliera el sol. Un día llegó una carta de mi mamá. En ella me explicó que ya habían encontrado un departamento y que en diciembre iríamos todos juntos a vivir allá. Mi abuela me pidió que no le dijera nada a mi abuelo todavía, porque temía que se pusiera triste. Yo le prometí que guardaría el secreto, aunque me costó mucho trabajo. ";
+    const story = (para.repeat(5) + "Hoy, veinte años después, sigo pensando en aquella huerta.").trim();
+    expect(story.length).toBeGreaterThan(2500);
+    expect(g("U67.L03.a03", story).correct).toBe(true);
+    expect(g("U67.L03.a03", para.trim()).correct).toBe(false);
+    expect(() => g("U67.L03.a03", "a ".repeat(2900))).not.toThrow();
+    expect(() => g("U67.L03.a03", "a".repeat(6001))).toThrow();
+    // Other long answers keep the 3,000 limit.
+    expect(() => g("U67.L02.a11", "a".repeat(3001))).toThrow();
+  });
+
+  test("Unit 67 check", () => {
+    const past =
+      "Anoche se fue la luz en toda la colonia. Mi vecina tocó la puerta: dijo que el transformador había explotado y que la luz no regresaría hasta el día siguiente. Le pedí que me prestara una vela. Temía que la comida del refri se echara a perder.";
+    expect(g("U67.L04.a02", past).correct).toBe(true);
+    expect(g("U67.L04.a02", past.replace("no regresaría", "no regresará")).correct).toBe(false);
+    expect(g("U67.L04.a03", "salió")).toMatchObject({ correct: false, errorTag: "pluscuamperfecto-omitido" });
+    expect(g("U67.L04.a04", "llamará")).toMatchObject({ correct: false, errorTag: "correlacion-futuro" });
+    expect(g("U67.L04.a05", "crezca")).toMatchObject({ correct: true, errorTag: "correlacion-presente-subj" });
+    expect(g("U67.L04.a12", "llegábamos")).toMatchObject({ correct: false, errorTag: "cita-modo" });
+    const interview =
+      "La licenciada le preguntó a Daniel por qué había dejado su trabajo. Él le explicó que la empresa había cerrado la oficina de Guadalajara. Ella le advirtió que tendría que viajar dos semanas al mes. Daniel le aseguró que no había problema, porque ya conocía a clientes en Monterrey. Ella prometió que lo llamarían el viernes.";
+    expect(g("U67.L04.a13", interview).correct).toBe(true);
+    expect(g("U67.L04.a13", interview.replace("lo llamarían", "lo llamarán")).correct).toBe(false);
+    expect(g("U67.L04.a13", interview.replace(" el viernes", "")).correct).toBe(false);
   });
 });

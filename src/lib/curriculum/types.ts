@@ -149,6 +149,8 @@ export interface TypeActivity extends Graded {
   placeholder?: string;
   /** A short text (a first Journal text, a longer message): a text box, up to 3,000 characters (CB2-7). */
   long?: boolean;
+  /** With long: a longer limit for this activity, up to 6,000 characters (C1 stories and essays, CC1-7). */
+  maxChars?: number;
 }
 
 /** Put items in order by tapping them (guided: the items are given). */

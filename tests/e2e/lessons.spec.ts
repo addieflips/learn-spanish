@@ -1353,6 +1353,39 @@ test("Unit 66: no es que takes the subjunctive, and el hecho de que + indicative
   await expectNoSideScroll(page);
 });
 
+test("Unit 67: the future after dijo is caught, and the long story takes up to 6,000 characters", async ({ page }) => {
+  await page.goto("/unidad/u67");
+  await expect(page.getByRole("heading", { name: "Concordancia de tiempos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u67-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Un punto de referencia en el pasado", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "se había ido" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Después de decirlo." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await next(page);
+  await page.getByRole("textbox").fill("vendrá");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/moves back to/).first()).toBeVisible();
+
+  await page.goto("/leccion/u67-l03");
+  await hydrated(page);
+  await next(page);
+  const steps = ["Situación y fondo", "Lo que había pasado antes", "Los hechos", "Lo que alguien dijo", "Lo que iba a pasar", "Cierre desde hoy"];
+  for (const step of steps) await page.getByRole("group", { name: "Words to place" }).getByRole("button", { name: new RegExp(step) }).click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("textbox")).toHaveAttribute("maxlength", "6000");
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
