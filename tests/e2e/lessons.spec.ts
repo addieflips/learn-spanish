@@ -1585,6 +1585,27 @@ test("Unit 75: the parts of an essay found, and its thesis read", async ({ page 
   await expectNoSideScroll(page);
 });
 
+test("Unit 76: the signals of a talk, and an invented figure caught", async ({ page }) => {
+  await page.goto("/unidad/u76");
+  await expect(page.getByRole("heading", { name: "Exponer", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u76-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Estructura de una exposición", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Una transición", "El énfasis: el mensaje central", "El cierre"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Tres: la pregunta, lo que encontró y las ideas para seguir.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

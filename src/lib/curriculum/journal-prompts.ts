@@ -623,6 +623,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*sostengo que…*", "*se podría objetar que…; ahora bien, …*", "*en suma*"],
     placeholder: "Sostengo que…",
   },
+  {
+    id: "J.U76",
+    unit: "U76",
+    title: "Hablar en público",
+    prompt: "A time you had to speak in front of a group: a class, a meeting, a toast. How did you prepare, what went well, and what would you do differently now?",
+    tryToUse: ["*hoy les voy a hablar de…*", "*lo que quiero que se lleven es…*", "*no tengo el dato aquí, pero se lo hago llegar*"],
+    placeholder: "La primera vez que hablé en público…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

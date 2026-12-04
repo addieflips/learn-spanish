@@ -6,6 +6,29 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 76, Exponer (December 4, 2026)
+
+`src/lib/curriculum/units/unit-76.ts` has 4 lessons (U76.L01–L04), from Unidad 76 of the C1 curriculum. New concept: F37 (prosody of formal speech). Until the voice check is validated (M6), the talk is prepared and checked in writing, and reading it aloud is practice, so F37 stays «práctica».
+
+- **L01 Estructura de una exposición (CO):** Hana's invented seminar talk on walking in central Puebla, read until there is audio. Three practice items on the signals (`transicion-cierre`), three open questions, and the learner's own opening (`partes-sin-anunciar`).
+- **L02 Prosodia del discurso (SL):** the learner marks a script with / and // and puts one to three stressed words in capitals.
+  - These activities are case-sensitive, and punctuation counts.
+  - Tags: `lectura-de-corrido`, `enfasis-exceso`.
+- **L03 Exposición (ES):** a 500–700 word script (rubric G, written part), checked for:
+  - the opening with topic and parts;
+  - three transitions;
+  - an emphasis;
+  - a closing with thanks.
+
+  Then three audience questions: rephrase and answer, a figure you don't have (`dato-inventado` catches any invented number), and a doubt to acknowledge and answer (`respuesta-seca`).
+- **L04 Comprobación de la Unidad 76:** a recycling project for the neighbours: four signals to complete, an outline with opening and closing, and two questions from the audience. It is spaced one day after the unit and never locked.
+
+The "C1 model answers" test now respects case-sensitive and punctuation activities. Vocabulary: fifteen new reviewed entries, including *la exposición oral*, *los avances*, *la diapositiva*, *el público*, *la ronda de preguntas*, *hoy les voy a hablar de*, *paso ahora a*, *esto me lleva a*, *lo que quiero que se lleven es*, *les agradezco su atención*, *es una muy buena pregunta*, *se lo hago llegar*, *si entiendo bien* and *el énfasis*. *Quedo a sus órdenes* [V] was already a card. Journal prompt: J.U76.
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 75, El ensayo (December 4, 2026)
 
 `src/lib/curriculum/units/unit-75.ts` has 6 lessons (U75.L01–L06), from Unidad 75 of the C1 curriculum, and opens course C1.3. New essay checks are in `c1.ts`: `THESIS`, `ADDITION`, `EXAMPLE`, `OBJECTION`, `REFUTE`, `CONCLUDE`, `ESSAY_PARTS`, `NO_MARKER_WITHOUT_COMMA`, `REVISION_VERB` and `LONG_TEXT`.
