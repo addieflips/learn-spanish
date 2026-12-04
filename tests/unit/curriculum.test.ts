@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -90,6 +90,7 @@ describe("lesson content", () => {
     expect(UNITS[65].lessons.map((l) => l.id)).toEqual(lessonIds("U66", 5));
     expect(UNITS[66].lessons.map((l) => l.id)).toEqual(lessonIds("U67", 4));
     expect(UNITS[67].lessons.map((l) => l.id)).toEqual(lessonIds("U68", 4));
+    expect(UNITS[68].lessons.map((l) => l.id)).toEqual(lessonIds("U69", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3702,5 +3703,85 @@ describe("grading in Unit 68", () => {
       "Según la asociación de la colonia Moderna, doce edificios transformaron sus techos en huertos que hoy comparten ochenta familias. El proyecto nació por iniciativa de unas vecinas jubiladas. Cada huerto da unos veinte kilos de verdura mensuales y además baja la temperatura de los pisos de arriba. Es decir, ayuda a comer mejor y a vivir más fresco. Sin embargo, el costo del agua y el peso de la tierra preocupan, así que la asociación pide la revisión de los techos y un descuento en el recibo del agua.";
     expect(g("U68.L04.a13", summary).correct).toBe(true);
     expect(g("U68.L04.a13", summary.replace("Es decir, ayuda", "Me parece que ayuda")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 69", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("cleft sentences, with que accepted (CC1-16)", () => {
+    expect(g("U69.L01.a02", "Fue Lucía quien propuso el cambio.").correct).toBe(true);
+    expect(g("U69.L01.a02", "Fue Lucía que propuso el cambio.")).toMatchObject({ correct: true, errorTag: "hendida-relativo" });
+    expect(g("U69.L01.a02", "Fue Lucía quien propone el cambio.")).toMatchObject({ correct: false, errorTag: "hendida-tiempo" });
+    expect(g("U69.L01.a03", "Lo que necesitamos tiempo")).toMatchObject({ correct: false, errorTag: "lo-que-sin-ser" });
+    expect(g("U69.L01.a04", "Fue en Puebla que nos conocimos.")).toMatchObject({ correct: true, errorTag: "hendida-relativo" });
+    expect(g("U69.L01.a06", "No, fue Toño quien la rompió.").correct).toBe(true);
+    expect(g("U69.L01.a06", "Toño la rompió.").correct).toBe(false);
+    expect(g("U69.L01.a07", "No, lo que me molesta no es el ruido, sino la hora.").correct).toBe(true);
+    expect(g("U69.L01.a08", "No, fue en un camión donde nos conocimos.").correct).toBe(true);
+    expect(g("U69.L01.a09", "No, fue por el horario por lo que me fui.").correct).toBe(true);
+    expect(g("U69.L01.a10", "Lo que más me gusta de mi ciudad son los mercados. Lo que más me cansa es el tráfico. Lo que más disfruto es cocinar los domingos.").correct).toBe(true);
+    expect(g("U69.L01.a10", "Me gustan los mercados de mi ciudad. Me cansa mucho el tráfico de las mañanas. Disfruto cocinar los domingos.").correct).toBe(false);
+    const reply = "Rafa, tranquilo: fue el viernes cuando se cayó el sistema, y fui yo quien mandó el reporte tarde. Hana lo terminó a tiempo. Ya le escribí al cliente.";
+    expect(g("U69.L01.a11", reply).correct).toBe(true);
+    expect(g("U69.L01.a11", "Rafa, yo mandé el reporte tarde porque se cayó el sistema el viernes. Hana lo terminó a tiempo.").correct).toBe(false);
+  });
+
+  test("word order and focus", () => {
+    expect(g("U69.L02.a03", "Las llaves las dejé en la mesa.").correct).toBe(true);
+    expect(g("U69.L02.a03", "Las llaves dejé en la mesa")).toMatchObject({ correct: false, errorTag: "anteposicion-sin-pronombre" });
+    expect(g("U69.L02.a04", "Esta decisión la tomamos todos.").correct).toBe(true);
+    expect(g("U69.L02.a05", "A mi hermano no le dije nada.").correct).toBe(true);
+    expect(g("U69.L02.a06", "No, me lo dijo la directora.").correct).toBe(true);
+    expect(g("U69.L02.a06", "No, la directora me lo dijo")).toMatchObject({ errorTag: "orden-ingles" });
+    expect(g("U69.L02.a07", "¡Ya llegó el técnico!").correct).toBe(true);
+    expect(g("U69.L02.a08", "A mí no me parece justa.").correct).toBe(true);
+    expect(g("U69.L02.a09", "Fueron los vecinos quienes pidieron el cambio. El horario de la alberca lo cambió la administración y ahora abre a las seis.").correct).toBe(true);
+    expect(g("U69.L02.a09", "Los vecinos pidieron el cambio y la administración cambió el horario. Ahora abre a las seis.").correct).toBe(false);
+    const notice = "Vecinos: lo que necesitamos es que guarden agua en sus tinacos, porque el jueves no habrá servicio de 8 a 2 por una reparación en la calle. Gracias por su paciencia.";
+    expect(g("U69.L02.a10", notice).correct).toBe(true);
+    expect(g("U69.L02.a10", "Vecinos: el jueves no habrá servicio de agua de 8 a 2 por una reparación en la calle. Guarden agua en sus tinacos, gracias.").correct).toBe(false);
+  });
+
+  test("the speech: the message, not the thanks", () => {
+    expect(g("U69.L03.a03", "Que la biblioteca es de la comunidad y que la gente venga a leer.").correct).toBe(true);
+    expect(g("U69.L03.a03", "Agradece al patronato.").correct).toBe(false);
+    expect(g("U69.L03.a04", "Al patronato por los fondos y a las maestras por catalogar.").correct).toBe(true);
+    expect(g("U69.L03.a06", "Que vengan con sus hijos.").correct).toBe(true);
+    const message = "Lo que la alcaldesa quiere es que los vecinos usen la nueva biblioteca. Según ella, el lugar le pertenece al barrio y solo tiene sentido si la gente viene a leer.";
+    expect(g("U69.L03.a07", message).correct).toBe(true);
+    expect(g("U69.L03.a07", "La alcaldesa quiere que los vecinos usen la nueva biblioteca. El lugar le pertenece al barrio y necesita lectores.").correct).toBe(false);
+    expect(g("U69.L03.a07", "Lo que importa es que esta puerta nunca se quede cerrada, dice la alcaldesa sobre la biblioteca.").correct).toBe(false);
+  });
+
+  test("C1.1 course check", () => {
+    expect(g("U69.L04.a02", "Está en contra: cada equipo debería decidir.").correct).toBe(true);
+    expect(g("U69.L04.a04", "No dice que la oficina sea mala; critica que se use para controlar.").correct).toBe(true);
+    expect(g("U69.L04.a04", "Que la oficina es mala.").correct).toBe(false);
+    expect(g("U69.L04.a07", "hizo")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U69.L04.a07", "cometió").correct).toBe(true);
+    expect(g("U69.L04.a10", "es")).toMatchObject({ correct: false, errorTag: "aunque-modo-sentido" });
+    expect(g("U69.L04.a11", "llegáramos").correct).toBe(true);
+    expect(g("U69.L04.a12", "gusta")).toMatchObject({ correct: false, errorTag: "no-es-que-indicativo" });
+    expect(g("U69.L04.a13", "necesitamos es").correct).toBe(true);
+    expect(g("U69.L04.a14", "Sí, esa columna la leí ayer.").correct).toBe(true);
+    expect(g("U69.L04.a14", "Esa columna leí ayer")).toMatchObject({ correct: false, errorTag: "anteposicion-sin-pronombre" });
+  });
+
+  test("C1.1 course check: the response essay", () => {
+    const essay =
+      "Estimada señora Montes: Leí su texto sobre el regreso obligatorio y estoy de acuerdo con usted en lo principal, aunque quiero matizar una parte. Soy enfermera y no tengo la opción de quedarme en casa, así que mi punto de vista es distinto. Lo que me preocupa es que la discusión solo piense en quienes trabajan frente a una pantalla. Muchas personas cruzamos la ciudad cada día sin que nadie nos pague el pasaje. Por eso me pareció justa su idea de que la empresa cubra el transporte. Sin embargo, no es que la presencia física sobre, sino que debe tener un propósito claro. En mi hospital, fue durante una crisis cuando entendimos el valor de estar juntos: las decisiones se tomaron en minutos y nadie se quedó sin información. Es decir, la cercanía sirve cuando hay algo urgente que resolver. Aunque sea más cómodo trabajar desde casa, hay tareas que piden otra cosa. A mi juicio, las empresas deberían tomar medidas concretas: revisar cada trimestre qué funciona y escuchar a los empleados antes de cambiar las reglas. La participación de los equipos en esa revisión evitaría muchos conflictos. También habría que llevar a cabo una evaluación honesta del costo de los traslados, porque la reducción del cansancio mejora el trabajo de todos. Si un jefe comete el error de medir el compromiso por las horas sentadas, pierde la confianza de su gente. Con mi propia experiencia lo he visto: los compañeros que se sienten vigilados se van en cuanto pueden. Por otro lado, quienes se sienten escuchados se quedan años y enseñan a los nuevos con gusto. En pocas palabras, el lugar importa menos que el trato. Una empresa que respeta el tiempo de sus empleados obtiene más de ellos que una que los obliga a estar presentes sin razón. Le agradezco su columna, que abrió una conversación necesaria en nuestra ciudad. Atentamente, Lucía Herrera, lectora de Zapopan.";
+    expect(g("U69.L04.a15", essay).correct).toBe(true);
+    // No position.
+    expect(g("U69.L04.a15", essay.replace("estoy de acuerdo con usted en lo principal", "le escribo sobre lo principal").replace("A mi juicio, las", "Las")).correct).toBe(false);
+    // No cleft sentence.
+    expect(g("U69.L04.a15", essay.replace("Lo que me preocupa es que la discusión solo piense", "Me preocupa que la discusión solo piense").replace("fue durante una crisis cuando entendimos", "durante una crisis entendimos")).correct).toBe(false);
+    // No reformulator.
+    expect(g("U69.L04.a15", essay.replace("Es decir, la cercanía", "Así, la cercanía").replace("En pocas palabras, el lugar", "Al final, el lugar")).correct).toBe(false);
+    // A copied run of six words from the column.
+    expect(g("U69.L04.a15", essay.replace("Le agradezco su columna", "Una empresa que confía en su gente no necesita verla sentada. Le agradezco su columna")).correct).toBe(false);
+    // Too short.
+    expect(g("U69.L04.a15", essay.slice(0, 900)).correct).toBe(false);
   });
 });

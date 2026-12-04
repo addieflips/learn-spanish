@@ -133,3 +133,27 @@ export const CITE = [
 ].map((v) => at(`(${v})`));
 // (*Dijo* is not in the list: it doesn't add variety. The last group is one
 // choice, so distinctN stays small: C(12, 5) combinations.)
+
+// ---------------------------------------------------------------------------
+// Unit 68 on: reformulating and the nominal style (used again in the course checks)
+
+/** Reformulators taught in U68.L01. */
+export const REFORM = "(es decir|o sea|en otras palabras|mejor dicho|m[aá]s bien|dicho de otro modo|en pocas palabras|en resumen|total que)";
+/** Nouns of the nominal style taught in U68.L02. */
+export const NOMINAL =
+  "(aumento|reducci[oó]n|cierre|apertura|llegada|falta|crecimiento|mejora|mejoras|deterioro|construcci[oó]n|propuesta|ca[ií]da|disminuci[oó]n|uso|venta|ventas|transformaci[oó]n|recuperaci[oó]n|p[eé]rdida|desaparici[oó]n|creaci[oó]n|instalaci[oó]n|ampliaci[oó]n|peatonalizaci[oó]n|regreso|salida|subida|alza|baja|inauguraci[oó]n|suspensi[oó]n|renovaci[oó]n|remodelaci[oó]n|llegada|aprobaci[oó]n|rechazo|protesta|decisi[oó]n|revisi[oó]n|producci[oó]n|participaci[oó]n|consulta|afluencia|movilidad|iniciativa)";
+
+// ---------------------------------------------------------------------------
+// Unit 69 on: cleft sentences and focus (G95, G96)
+
+/**
+ * ser + what is highlighted + a relative: *fue Lucía quien, es aquí donde, fue
+ * en 2019 cuando*. A bare *que* counts only after a place, time or reason
+ * (*fue en Puebla que, es por eso que*), so *es importante que* and *no es que*
+ * are not clefts.
+ */
+const CLEFT_SER = `(^|[ ¿¡,])(fue|fueron|es|son|era|eran|ser[aá]) (?!decir[ ,])([^.;:!?]{1,50}? (quien|quienes|el que|la que|los que|las que|donde|cuando|por lo que)|(en|por|con|desde|hasta|durante|ah[ií]|aqu[ií]|as[ií]|entonces|hoy|ayer|ahora|eso)( [^.;:!?]{0,40}?)? que)(?=[ ,])`;
+/** *Lo que* + verb + *es / fue*: *lo que necesitamos es tiempo, lo que más me preocupa es…* */
+const CLEFT_LO_QUE = `(^|[ ¿¡,])lo que [^.;:!?]{1,60}? (es|son|fue|fueron|era|ser[aá])(?=[ ,:])`;
+/** A cleft or emphatic sentence. */
+export const CLEFT = `(${CLEFT_SER}|${CLEFT_LO_QUE})`;
