@@ -1368,6 +1368,22 @@ Los 668 sentidos de Pre-A1 y A1 que no tenían definición tienen ahora, en `src
 
 **Comprobación de la palabra en el ejemplo.** Reconoce ahora el género y el número (*roja*, *malos*, *doscientas*, *peces*), los cambios de raíz (*prefiero*, *duermo*, *juego*) y las formas irregulares frecuentes (*soy*, *va*, *tengo*, *lee*). Con eso bajaron de 168 a 76 los avisos `ejemplo-sin-palabra` de las tarjetas, casi todos falsos.
 
+### 13.11 Definiciones y ejemplos de A2 a C1 (4/12/2026)
+
+Con el mismo procedimiento que la sección 13.10, los **663 sentidos de A2 a C1** que no tenían definición (A2 345, B1 103, B2 37, C1 178) tienen ahora una definición en español, dos ejemplos nuevos y colocaciones frecuentes (partes 5–8 de `level-enrichment/`).
+
+- **Límites por nivel:** la definición tiene como máximo 16 palabras hasta A1, 20 en A2 y 25 desde B1 (`definitionLimit` en `validate.ts`). La gramática de los ejemplos no supera la del nivel: A2 con pretérito e imperfecto; B1 añade perfecto, futuro, condicional y subjuntivo frecuente; B2 y C1 sin límite.
+- **C1:** muchas palabras sencillas tienen nivel C1 porque una lección de C1 las usa con un sentido o un registro avanzado (*mirar* frente a *ver*, *sentir* con subjuntivo, *madrugar* como excusa cortés). Sus ejemplos muestran ese uso, no solo gramática difícil.
+- **Revisión:** cuatro redactores escribieron los borradores; dos revisores distintos los revisaron: 607 sin cambios y 56 con correcciones. Las correcciones incluyen:
+  - ejemplos con un sentido que la tarjeta no enseña (*costar trabajo*, *saber nadar*, *pensar ir*, *hace rato que*);
+  - *abre hasta las…* (en México significa «abre a las…»);
+  - modismos conjugados con naturalidad (*se le fue la lengua*, *se puso las pilas*);
+  - una institución real quitada de un ejemplo;
+  - ejemplos repetidos.
+- **Estado:** las 663 están «revisado», ninguna «aprobado». Cada una tiene su entrada en `data/changelog.ts` (versión 2: `sentido` y `ejemplos`) y sus huellas actualizadas.
+- **Comprobación de la palabra en el ejemplo:** reconoce también los verbos conjugados dentro de expresiones (*me puse las pilas*, *échale ganas*, *metí la pata*), los pronombres pegados (*írsele*), las raíces del pasado (*estuve*, *hicimos*, *dijo*, *fue*) y los cambios de ortografía (*toque*, *empecé*, *sigo*, *murió*, *agradezco*). La prueba `tests/unit/vocabulary-shows-word.test.ts` lo fija. Los avisos falsos de `ejemplo-sin-palabra` bajaron de 82 a 31.
+- **Recomendación pendiente:** la lección U65.L01 usa *sostener* con el sentido de «afirmar» (*sostener que…*), pero la tarjeta solo enseña «sostener con las manos / apoyar». Conviene añadir ese sentido (nuevo sentido en la misma entrada, sección 16).
+
 ## 14. Validaciones y controles de calidad
 
 ### 14.1 Dos gravedades
@@ -1982,7 +1998,7 @@ Las cifras exactas y al día están siempre en `SOBREMESA_INFORME_DE_VOCABULARIO
 
 1. **Revisión humana de los 21 errores frecuentes** (falsos amigos y errores del inglés). Siguen en borrador y no se usan en el repaso hasta que una persona los revise (decisión del 3/12).
 2. **Frecuencia** (VF1): queda vacía hasta elegir una lista con licencia. La prioridad viene del currículo.
-3. **Cobertura de campos:** AFI, imágenes y audio (el audio espera Azure); definiciones y ejemplos de A2 en adelante; niveles de C1 y C2 cuando su currículo tenga lecciones.
+3. **Cobertura de campos:** AFI, imágenes y audio (el audio espera Azure); definiciones y ejemplos de C2 cuando tenga lecciones (A2–C1 hechos el 4/12, sección 13.11); niveles de C1 y C2 cuando su currículo tenga lecciones.
 4. **Guardar palabras desde lecturas y desde el tutor**, cuando existan (la llamada ya está lista).
 5. **Validación especializada** de todo lo marcado [V] (regiones, registro, variantes). Hasta entonces nada está `aprobado`.
 6. **Recepción por escrito para palabras guardadas:** hoy vuelven como recuerdo productivo; un ejercicio receptivo fiable (escribir el significado) necesita aceptar sinónimos en inglés, y se deja para el tutor.

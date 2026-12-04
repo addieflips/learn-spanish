@@ -282,7 +282,8 @@ export function validateCatalogue(c: VocabularyCatalogue): Issue[] {
     if (!STATUS.has(item.status)) add("valor-invalido", `Estado «${item.status}» en el enriquecimiento`, id);
     if (PUBLISHABLE_STATUSES.includes(item.status) && !item.review?.by) add("publicacion", "Enriquecimiento publicado sin revisión registrada", id);
     const words = item.definitionEs.split(/\s+/).length;
-    if (words > 16) add("definicion-compleja", `${words} palabras en la definición nueva`, id);
+    const maxWords = definitionLimit(m.level);
+    if (words > maxWords) add("definicion-compleja", `${words} palabras en la definición nueva (máximo ${maxWords} para ${m.level ?? "sin nivel"})`, id);
     if (fold(item.definitionEs).includes(fold(withoutArticle(m.es))) && withoutArticle(m.es).length > 3) {
       add("definicion-compleja", `La definición usa la palabra que define: «${item.definitionEs}»`, id);
     }
@@ -428,6 +429,13 @@ function checkMeaning(m: VocabularyMeaning, add: (check: string, message: string
   }
 }
 
+/** Longest definition, in words, for a level: simple at the start, richer later (standard §4). */
+export function definitionLimit(level: VocabularyMeaning["level"]): number {
+  if (!level || level === "Pre-A1" || level === "A1") return 16;
+  if (level === "A2") return 20;
+  return 25;
+}
+
 function count(text: string, ch: string): number {
   return text.split(ch).length - 1;
 }
@@ -437,64 +445,92 @@ function count(text: string, ch: string): number {
  * (pagar → pago, mesa → mesas, rojo → roja); a stem change (soltar → suelto)
  * or a different word (súper for supermercado) is left for a person to judge.
  */
-function showsWord(m: VocabularyMeaning, example: string): boolean {
+export function showsWord(m: VocabularyMeaning, example: string): boolean {
   const ex = fold(example);
   const exWords = new Set(ex.split(/[^a-zñü]+/).filter(Boolean));
   const parts = m.es.split(/\s*\/\s*/).map((p) => fold(withoutArticle(p)));
   return parts.some((part) => {
-    const words = part.split(" ").filter((w) => w.length > 2);
+    const words = part.split(" ").filter((w) => w.length > 2 || (m.pos === "verbo" && looksLikeInfinitive(w)));
     if (!words.length) return ex.includes(part);
     return words.every((w) =>
-      stems(w, m.pos).some(({ text, whole }) =>
-        // Short noun and adjective stems match the stem plus a short ending
-        // (mal → mala, malos; never maleta); irregular forms (es, va) match whole words.
+      // Inside a multi-word expression, an infinitive is a verb too (me puse las pilas, échale ganas).
+      stems(w, m.pos === "verbo" || (words.length > 1 && looksLikeInfinitive(w)) ? "verbo" : m.pos).some(({ text, whole }) =>
+        // Short noun and adjective stems match the word or the stem plus a short ending
+        // (malo → mala, malos; never maleta; mesa never mes); irregular forms (es, va) match whole words.
         whole
           ? exWords.has(text)
-          : text.length <= 3 && m.pos !== "verbo"
-            ? [...exWords].some((x) => x.startsWith(text) && x.length <= text.length + 2)
+          : text.length <= 3 && !looksLikeInfinitive(w) && m.pos !== "verbo"
+            ? [...exWords].some((x) => x === w || (x.startsWith(text) && x.length > text.length && x.length <= text.length + 2))
             : ex.includes(text),
       ),
     );
   });
 }
 
-/** Present-tense forms of common irregular verbs (folded), so «soy» shows «ser». */
+/**
+ * Forms of common irregular verbs (folded), so «soy» shows «ser» and «hicimos» shows «hacer».
+ * A form ending in "-" is a stem (hic- matches hice, hicimos); any other form is a whole word.
+ */
 const IRREGULAR: Record<string, string[]> = {
-  ser: ["soy", "eres", "es", "somos", "son", "sea"],
-  ir: ["voy", "vas", "va", "vamos", "van", "vaya"],
-  ver: ["veo", "ves", "ve", "vemos", "ven"],
-  dar: ["doy", "das", "da", "damos", "dan", "de"],
-  estar: ["estoy", "esta", "estan"],
-  haber: ["hay", "ha", "han"],
-  saber: ["se", "sabe"],
-  tener: ["tengo", "tien"],
-  venir: ["vengo", "vien"],
-  decir: ["digo", "dic", "dig"],
-  hacer: ["hago", "hac"],
-  poner: ["pongo", "pon"],
-  salir: ["salgo", "sal"],
-  traer: ["traigo", "trae"],
-  oir: ["oigo", "oy"],
+  ser: ["soy", "eres", "es", "somos", "son", "sea", "sean", "fui", "fue", "fuiste", "fuimos", "fueron", "era", "eran", "eras", "eramos"],
+  ir: ["voy", "vas", "va", "vamos", "van", "vaya", "fui", "fue", "fuiste", "fuimos", "fueron", "iba", "iban", "ibas", "ibamos"],
+  ver: ["veo", "ves", "ve", "vemos", "ven", "vi", "vio", "vimos", "vieron", "veia-"],
+  dar: ["doy", "das", "da", "damos", "dan", "de", "den", "di", "dio", "dimos", "dieron"],
+  estar: ["estoy", "esta", "estan", "estuv-"],
+  haber: ["hay", "ha", "han", "hub-"],
+  saber: ["se", "sabe-", "sup-"],
+  tener: ["tengo", "tien-", "tuv-"],
+  venir: ["vengo", "vien-", "vin-"],
+  decir: ["digo", "dic-", "dig-", "dij-"],
+  hacer: ["hago", "hac-", "hic-", "hiz-"],
+  poner: ["pongo", "pon-", "pus-"],
+  salir: ["salgo", "sal-"],
+  traer: ["traigo", "trae-", "traj-"],
+  oir: ["oigo", "oy-"],
   conocer: ["conozco"],
-  leer: ["leo", "lee", "lees", "leemos", "leen"],
-  creer: ["creo", "cree", "crees", "creemos", "creen"],
-  reir: ["rio", "rie", "ries", "reimos", "rien"],
+  leer: ["leo", "lee-", "ley-"],
+  creer: ["creo", "cree-", "crey-"],
+  reir: ["rio", "rie-"],
+  andar: ["anduv-"],
+  poder: ["pued-", "pud-"],
+  querer: ["quier-", "quis-"],
+  conducir: ["conduzc-", "conduj-"],
+  caber: ["quep-", "cup-"],
 };
+
+/** True for an infinitive, with or without attached pronouns (echar, darse, echarle, irsele, ser, ir). */
+function looksLikeInfinitive(word: string): boolean {
+  return /^(ser|ir|ver|dar)(se|me|te|nos)?(le|les|lo|la|los|las)?$/.test(word) || /^[a-zñü]{2,}(ar|er|ir)(se|me|te|nos)?(le|les|lo|la|los|las)?$/.test(word);
+}
+
+/** The bare infinitive: pronouns attached at the end come off (echarle → echar, irsele → ir). */
+function bareInfinitive(word: string): string {
+  return word.replace(/(ar|er|ir)(se|me|te|nos)?(le|les|lo|la|los|las)?$/, "$1");
+}
 
 /** Stems that count as the word: gender, number and, for verbs, stem changes and irregular forms. */
 function stems(word: string, pos: VocabularyMeaning["pos"]): { text: string; whole: boolean }[] {
   const out: { text: string; whole: boolean }[] = [];
   if (pos === "verbo") {
-    const inf = word.endsWith("se") ? word.slice(0, -2) : word;
+    const inf = bareInfinitive(word);
     let s = inf.replace(/(ar|er|ir)$/, "");
     if (s.length < 3) s = inf; // ser, ir, ver, dar: the infinitive itself
     out.push({ text: s, whole: false });
-    // e → ie / i, o → ue, u → ue in the last vowel of the stem (prefiero, pido, duermo, juego).
-    const last = Math.max(s.lastIndexOf("e"), s.lastIndexOf("o"), s.lastIndexOf("u"));
-    if (last >= 0 && s !== inf) {
-      for (const c of s[last] === "e" ? ["ie", "i"] : ["ue"]) out.push({ text: s.slice(0, last) + c + s.slice(last + 1), whole: false });
+    if (s !== inf) {
+      // Stem changes in the last vowel: e → ie / i, o → ue / u, u → ue (prefiero, sigo, duermo, murió, juego).
+      // In -guir/-quir verbs the u is silent (seguir: the e changes, sigo).
+      const core = /[gq]u$/.test(s) ? s.slice(0, -1) : s;
+      const last = Math.max(core.lastIndexOf("e"), core.lastIndexOf("o"), core.lastIndexOf("u"));
+      if (last >= 0) {
+        for (const c of core[last] === "e" ? ["ie", "i"] : core[last] === "o" ? ["ue", "u"] : ["ue"]) out.push({ text: core.slice(0, last) + c + core.slice(last + 1), whole: false });
+      }
+      // Spelling before e: toque, llegue, empecé; and -cer/-cir → zc (agradezco, conozco).
+      if (/car$/.test(inf)) out.push({ text: s.slice(0, -1) + "qu", whole: false });
+      if (/gar$/.test(inf)) out.push({ text: s + "u", whole: false });
+      if (/zar$/.test(inf)) out.push({ text: s.slice(0, -1) + "c", whole: false });
+      if (/[aeiou]c(er|ir)$/.test(inf)) out.push({ text: s.slice(0, -1) + "zc", whole: false });
     }
-    for (const form of IRREGULAR[inf] ?? []) out.push({ text: form, whole: form.length <= 3 });
+    for (const form of IRREGULAR[inf] ?? []) out.push(form.endsWith("-") ? { text: form.slice(0, -1), whole: false } : { text: form, whole: true });
   } else {
     let s = word;
     if (s.length > 3) s = s.replace(/(os|as|es|o|a|e|s)$/, "");

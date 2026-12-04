@@ -17,6 +17,25 @@
 //
 // Progress is never touched by a change: evidence stays attached to the same
 // concept id (R11).
-import type { VocabularyChange } from "../types";
+import { PUBLISHABLE_STATUSES, type VocabularyChange } from "../types";
+import { PART_5 } from "./level-enrichment/part-5";
+import { PART_6 } from "./level-enrichment/part-6";
+import { PART_7 } from "./level-enrichment/part-7";
+import { PART_8 } from "./level-enrichment/part-8";
 
-export const CHANGELOG: VocabularyChange[] = [];
+/**
+ * 4 Dec 2026: a Spanish definition and two new examples for the A2–C1 senses
+ * (standard §13.10). One entry per sense, built from the reviewed data so
+ * none is missed; each item's own review record is in its part file.
+ */
+const A2_C1_DEFINITIONS: VocabularyChange[] = Object.entries({ ...PART_5, ...PART_6, ...PART_7, ...PART_8 })
+  .filter(([, item]) => PUBLISHABLE_STATUSES.includes(item.status))
+  .map(([meaningId]) => ({
+    meaningId,
+    on: "2026-12-04",
+    fields: ["sentido", "ejemplos"],
+    summary: "Definición en español y dos ejemplos nuevos (A2–C1), con revisión editorial independiente; pendiente de validación [V].",
+    significant: false,
+  }));
+
+export const CHANGELOG: VocabularyChange[] = [...A2_C1_DEFINITIONS];
