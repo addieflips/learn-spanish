@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -102,6 +102,7 @@ describe("lesson content", () => {
     expect(UNITS[75].lessons.map((l) => l.id)).toEqual(lessonIds("U76", 4));
     expect(UNITS[76].lessons.map((l) => l.id)).toEqual(lessonIds("U77", 4));
     expect(UNITS[77].lessons.map((l) => l.id)).toEqual(lessonIds("U78", 4));
+    expect(UNITS[78].lessons.map((l) => l.id)).toEqual(lessonIds("U79", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4403,5 +4404,43 @@ describe("grading in Unit 78", () => {
     expect(g("U78.L04.a11", "El aumento del horario de las bibliotecas escolares mejoró la lectura de los alumnos.").correct).toBe(true);
     expect(g("U78.L04.a12", library.replace("Una vez analizados los datos, puede", "Después de ver los datos, puede")).correct).toBe(false);
     expect(g("U78.L04.a12", library.replace("Según la encuesta, el", "El")).correct).toBe(false); // no source cited
+  });
+});
+
+describe("grading in Unit 79", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("integration practice", () => {
+    expect(g("U79.L01.a05", "Memo says no, politely, with excuses.").correct).toBe(true);
+    const summary = "El autor se burla de la costumbre de convocar juntas para todo: un empleado promedio pierde muchas horas semanales en reuniones inútiles. Acepta que algunos asuntos difíciles requieren hablar en persona, aunque sugiere resolver casi todo por correo y dejar las reuniones para los momentos en que de verdad hacen falta.";
+    expect(g("U79.L01.a07", summary).correct).toBe(true);
+    expect(g("U79.L01.a07", summary + " Dentro de la junta todos asienten, toman notas que nunca volverán a leer.").correct).toBe(false);
+  });
+
+  test("a conversation whose register changes", () => {
+    expect(g("U79.L03.a02", "Buenas noches, licenciada Ortega. Muchas gracias por invitarnos; le deseamos lo mejor.").correct).toBe(true);
+    expect(g("U79.L03.a02", "¡Hola, Carmen! ¿Cómo estás? Te ves muy bien.").correct).toBe(false);
+    expect(g("U79.L03.a03", "Claro, Carmen, gracias. Te vamos a extrañar.").correct).toBe(true);
+    expect(g("U79.L03.a03", "Muchas gracias, licenciada. Usted siempre ha sido muy amable con nosotros.")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U79.L03.a04", "Jaja, no, Beto, ni me veas. Mejor brindemos.").correct).toBe(true);
+    expect(g("U79.L03.a06", "Ay, Carmen, qué difícil. Ojalá tu mamá se mejore pronto.").correct).toBe(true);
+    expect(g("U79.L03.a06", "Ay, qué pena. Deberías llevarla con un especialista aquí en la ciudad.")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    expect(g("U79.L03.a07", "Levanto mi copa por Carmen, una jefa que siempre nos escuchó. Que te vaya muy bien en Mérida y recuerda que aquí tienes tu casa. ¡Salud!").correct).toBe(true);
+    expect(g("U79.L03.a07", "Levanto mi copa por Carmen, una jefa que siempre nos escuchó y nos tuvo paciencia. ¡Salud!").correct).toBe(false);
+  });
+
+  test("C1 level check", () => {
+    expect(g("U79.L04.a02", "Que la pregunta es quién puede elegir el teletrabajo, porque no todos pueden.").correct).toBe(true);
+    expect(g("U79.L04.a02", "Who can choose to work from home.").correct).toBe(false); // Spanish only in the level check
+    expect(g("U79.L04.a07", "tomó").correct).toBe(true);
+    expect(g("U79.L04.a07", "hizo")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U79.L04.a08", "llueve")).toMatchObject({ correct: false, errorTag: "aunque-modo-sentido" });
+    expect(g("U79.L04.a10", "Es")).toMatchObject({ correct: false, errorTag: "hendida-tiempo" });
+    expect(g("U79.L04.a12", "Me apena mucho, licenciado, pero el sábado no voy a poder. Si le parece, puedo quedarme el viernes hasta tarde.").correct).toBe(true);
+    expect(g("U79.L04.a12", "No puedo, el sábado es mi día libre.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+    expect(g("U79.L04.a12", "Me apena mucho, pero el sábado no voy a poder. Si quieres, me quedo el viernes hasta tarde.").correct).toBe(false);
+    expect(g("U79.L04.a13", "Ay, Fer, qué coraje: no alcancé boletos, se agotaron en diez minutos. ¿Y si vemos si abren otra fecha?").correct).toBe(true);
+    expect(g("U79.L04.a13", "No, ya se agotaron.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
   });
 });
