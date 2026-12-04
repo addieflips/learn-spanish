@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -93,6 +93,7 @@ describe("lesson content", () => {
     expect(UNITS[68].lessons.map((l) => l.id)).toEqual(lessonIds("U69", 4));
     expect(UNITS[69].lessons.map((l) => l.id)).toEqual(lessonIds("U70", 7));
     expect(UNITS[70].lessons.map((l) => l.id)).toEqual(lessonIds("U71", 4));
+    expect(UNITS[71].lessons.map((l) => l.id)).toEqual(lessonIds("U72", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3942,5 +3943,66 @@ describe("grading in Unit 71", () => {
     expect(g("U71.L04.a07", "Porque va a llegar tan tarde que solo quedará el postre.").correct).toBe(true);
     expect(g("U71.L04.a08", "Me río un poco y digo: jaja, soy nuevo, yo ahí no me meto.").correct).toBe(true);
     expect(g("U71.L04.a08", "Le contesto: ¿y tú qué, pendejo?").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 72", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("sayings: fixed blocks, close variants noted, literal translations caught", () => {
+    expect(g("U72.L01.a08", "que nunca").correct).toBe(true);
+    expect(g("U72.L01.a08", "que jamás")).toMatchObject({ correct: true, errorTag: "refran-alterado" });
+    expect(g("U72.L01.a08", "que temprano")).toMatchObject({ correct: false, errorTag: "refran-literal" });
+    expect(g("U72.L01.a11", "no se le mira la boca")).toMatchObject({ correct: false, errorTag: "refran-literal" });
+    expect(g("U72.L01.a12", "que ciento volando")).toMatchObject({ correct: true, errorTag: "refran-alterado" });
+    expect(g("U72.L01.a14", "Que es fácil prometer algo pero difícil cumplirlo. Por ejemplo, mi hermano dice que va a estudiar y nunca abre un libro.").correct).toBe(true);
+    expect(g("U72.L01.a14", "Que hay mucha distancia entre un dicho y un hecho")).toMatchObject({ correct: false, errorTag: "refran-literal" });
+    const life = "El mes pasado mi jefe me regaló una bici vieja. Tenía la cadena oxidada, pero no dije nada y la arreglé yo. Ahora voy al trabajo en ella todos los días. A caballo regalado no se le ve el colmillo.";
+    expect(g("U72.L01.a15", life).correct).toBe(true);
+    expect(g("U72.L01.a15", life.replace(" A caballo regalado no se le ve el colmillo.", " Fue una buena decisión.")).correct).toBe(false);
+  });
+
+  test("idioms: fixed, Mexican ones marked, English images caught", () => {
+    expect(g("U72.L02.a05", "un pedazo de pastel")).toMatchObject({ correct: false, errorTag: "refran-literal" });
+    expect(g("U72.L02.a07", "el diez")).toMatchObject({ correct: false, errorTag: "expresion-alterada" });
+    expect(g("U72.L02.a07", "el veinte").correct).toBe(true);
+    expect(g("U72.L02.a11", "Metí la pata: le conté a Ana lo de su fiesta sorpresa.").correct).toBe(true);
+    expect(g("U72.L02.a12", "¿Me echas la mano con la mudanza el sábado?").correct).toBe(true);
+    expect(g("U72.L02.a14", "Se puso roja como un tomate cuando le cantaron.").correct).toBe(true);
+    const day = "Hoy fue un desastre. En la junta metí la pata con un cliente, luego el técnico me dio atole con el dedo con la impresora, y la comida en el centro me costó un ojo de la cara. Estoy hasta el gorro.";
+    expect(g("U72.L02.a15", day).correct).toBe(true);
+    expect(g("U72.L02.a15", "Hoy fue un desastre. En la junta me equivoqué con un cliente, luego el técnico no me ayudó con la impresora, y la comida en el centro fue muy cara. Estoy muy cansada.").correct).toBe(false);
+  });
+
+  test("sayings in context", () => {
+    expect(g("U72.L03.a05", "Duda; piensa que es fácil decirlo pero difícil hacerlo.").correct).toBe(true);
+    expect(g("U72.L03.a06", "Que es mejor el trabajo seguro: más vale pájaro en mano.").correct).toBe(true);
+    expect(g("U72.L03.a07", "Andrea, con cría fama y échate a dormir.").correct).toBe(true);
+    expect(g("U72.L03.a09", "La abuela lo apoya; el tío cree que va a fracasar y regresará al banco.").correct).toBe(true);
+    const plain = "La abuela y el tío tienen dudas porque Diego dejó un trabajo seguro en el banco. En cambio, su prima Andrea lo apoya y al final la abuela acepta su decisión.";
+    expect(g("U72.L03.a10", plain).correct).toBe(true);
+    expect(g("U72.L03.a10", plain.replace("tienen dudas porque", "dicen que del dicho al hecho hay mucho trecho porque")).correct).toBe(false);
+  });
+
+  test("the right moment and register", () => {
+    expect(g("U72.L04.a05", "¡Más vale tarde que nunca! Felicidades.").correct).toBe(true);
+    expect(g("U72.L04.a06", "¡Ánimo! No hay mal que por bien no venga.").correct).toBe(true);
+    expect(g("U72.L04.a06", "Qué mala onda, lo siento mucho.").correct).toBe(false);
+    const advice =
+      "Ay, Sofi, te quiero mucho, pero ya sabes lo que dicen: camarón que se duerme se lo lleva la corriente. Tu presentación es el lunes y todavía no tienes ni las diapositivas. Te propongo algo: hoy en la noche haces el esquema, mañana las diapositivas y el domingo ensayas dos veces en voz alta. Si quieres, el domingo te echo la mano y te escucho. Vas a ver que sí llegas, pero hoy mismo empiezas, nada de mañana. Y la próxima vez, empieza una semana antes, ¿va?";
+    expect(g("U72.L04.a09", advice).correct).toBe(true);
+    expect(g("U72.L04.a09", advice.replace("te echo la mano", "te ayudo")).correct).toBe(false);
+    expect(g("U72.L04.a09", advice.replace("Vas a ver que sí llegas", "Al mal tiempo, buena cara, del dicho al hecho hay mucho trecho, vas a ver que sí llegas")).correct).toBe(false);
+  });
+
+  test("Unit 72 check", () => {
+    expect(g("U72.L05.a02", "que por bien no venga").correct).toBe(true);
+    expect(g("U72.L05.a06", "el diez")).toMatchObject({ correct: false, errorTag: "expresion-alterada" });
+    expect(g("U72.L05.a10", "Que si haces demasiadas cosas a la vez, no haces ninguna bien.").correct).toBe(true);
+    expect(g("U72.L05.a11", "Que cuando las cosas van mal, hay que tener una actitud positiva.").correct).toBe(true);
+    expect(g("U72.L05.a11", "Que cuando hace mal tiempo hay que poner buena cara")).toMatchObject({ correct: false, errorTag: "refran-literal" });
+    expect(g("U72.L05.a12", "Hana, yo me iría. Camarón que se duerme se lo lleva la corriente, y si no te gusta, regresas.").correct).toBe(true);
+    expect(g("U72.L05.a12", "Hana, yo me iría sin pensarlo, y si no te gusta, regresas.").correct).toBe(false);
   });
 });

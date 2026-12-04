@@ -591,6 +591,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*el chiste es que…*", "*la palabra … tiene dos sentidos*", "*al pie de la letra; ¡qué malo!*"],
     placeholder: "Una vez me contaron un chiste…",
   },
+  {
+    id: "J.U72",
+    unit: "U72",
+    title: "Mi refrán",
+    prompt: "Choose the saying that best sums up a moment in your life. Tell the story, then say whether you still agree with the saying.",
+    tryToUse: ["*como dice el refrán…*", "*me cayó el veinte cuando…*", "*metí la pata; me costó un ojo de la cara*"],
+    placeholder: "Hay un refrán que resume…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
