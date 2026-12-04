@@ -10,7 +10,7 @@
 //   rules (mastery.ts): multiple choice, word banks, copying and anything
 //   answered with a hint never count.
 import { LESSONS_BY_SLUG, UNITS, UNITS_BY_SLUG } from "~/lib/curriculum";
-import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/grade";
+import { ResponseError, grade, textLimit, type ActivityResponse } from "~/lib/curriculum/grade";
 import {
   isGraded,
   type Activity,
@@ -59,7 +59,7 @@ export type PublicActivity =
   | ExplainActivity
   | WrapupActivity
   | (PublicGradedBase & { kind: "choice"; options: string[] })
-  | (PublicGradedBase & { kind: "type"; model?: string; hint?: string; placeholder?: string; caseSensitive: boolean; long?: boolean })
+  | (PublicGradedBase & { kind: "type"; model?: string; hint?: string; placeholder?: string; caseSensitive: boolean; long?: boolean; maxChars?: number })
   | (PublicGradedBase & { kind: "order"; items: string[] })
   | (PublicGradedBase & { kind: "spell"; target?: string })
   | (PublicGradedBase & { kind: "form"; fields: FormActivity["fields"] });
@@ -218,7 +218,7 @@ export function publicActivity(a: Activity): PublicActivity {
         ...(a.model ? { model: a.model } : {}),
         ...(a.hint ? { hint: a.hint } : {}),
         ...(a.placeholder ? { placeholder: a.placeholder } : {}),
-        ...(a.long ? { long: true } : {}),
+        ...(a.long ? { long: true, maxChars: textLimit(a) } : {}),
       };
     case "order":
       return { ...base, kind: "order", items: shuffled(a.items, a.id) };

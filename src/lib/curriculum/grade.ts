@@ -25,6 +25,14 @@ export class ResponseError extends Error {}
 const MAX_TEXT = 200;
 /** Short and long texts (TypeActivity.long): up to 3,000 characters for B2 argumentative texts (CB2-7). */
 const MAX_LONG_TEXT = 3000;
+/** The most any activity may raise it to (TypeActivity.maxChars): C1 stories and essays (CC1-7). */
+export const MAX_EXTENDED_TEXT = 6000;
+
+/** The character limit of a type activity's answer. */
+export function textLimit(activity: { long?: boolean; maxChars?: number }): number {
+  if (!activity.long) return MAX_TEXT;
+  return Math.min(activity.maxChars ?? MAX_LONG_TEXT, MAX_EXTENDED_TEXT);
+}
 
 /**
  * Whitespace tidied; quotes are not part of the answer, and neither are final
@@ -64,7 +72,7 @@ export function grade(activity: GradedActivity, response: ActivityResponse): Gra
     }
     case "type": {
       const r = response as Extract<ActivityResponse, { kind: "type" }>;
-      if (typeof r.text !== "string" || r.text.length > (activity.long ? MAX_LONG_TEXT : MAX_TEXT)) throw new ResponseError("Bad answer");
+      if (typeof r.text !== "string" || r.text.length > textLimit(activity)) throw new ResponseError("Bad answer");
       const caseSensitive = !!activity.caseSensitive;
       const keep = !!activity.keepPunctuation;
       const correct =

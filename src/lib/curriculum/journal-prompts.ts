@@ -551,6 +551,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*no es que… sino que…*", "*aunque sea…; por más que…*", "*me dijo que…; me pidió que…*"],
     placeholder: "No es que no quisiera…",
   },
+  {
+    id: "J.U67",
+    unit: "U67",
+    title: "Lo que me dijeron",
+    prompt: "A day someone gave you news or advice that mattered: what had happened before, what they told you, asked of you or warned you about, and what happened next.",
+    tryToUse: ["*ya había…*", "*me advirtió que…; me pidió que…*", "*iba a…; sería…*"],
+    placeholder: "Aquel día yo ya había…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

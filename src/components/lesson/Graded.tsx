@@ -503,7 +503,7 @@ function TypeInput({
       <label className="block">
         <span className="sr-only">Your answer</span>
         {activity.long ? (
-          // A short text: several sentences, up to 2,000 characters (B1 stories, CB1-12).
+          // A short text: up to 3,000 characters, or the activity's own limit (6,000 at most, CC1-7).
           <textarea
             ref={areaRef}
             lang="es"
@@ -515,7 +515,7 @@ function TypeInput({
             spellCheck={false}
             rows={6}
             placeholder={activity.placeholder ?? "your text"}
-            maxLength={3000}
+            maxLength={activity.maxChars ?? 3000}
             onChange={(e) => change(e.target.value)}
             className={`${inputClass} resize-y leading-relaxed`}
           />

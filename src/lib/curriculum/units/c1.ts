@@ -4,18 +4,21 @@
 import type { Block, TypeActivity } from "../types";
 import { loose } from "./a1";
 import { at } from "./a2";
-import { IMP_SUBJ, IND, PAST_INF, PRON } from "./b2";
+import { COND, HPART, IMP_SUBJ, IND, PAST_INF, PRON } from "./b2";
 import { CLITICS, SUBJ } from "./b1";
 
 /** The note for open texts checked with a C1 rubric (CC1-5, curriculum §10.3). */
 export const RUBRIC_NOTE_C1 =
   "C1 rubric: the points listed are checked now; overall judgement (relevance, depth, naturalness) is «pendiente de revisión» until the tutor can mark it.";
 
+/** Like a1's loose (accent marks optional), but leaves [character classes] as written. */
+export const looseKey = (key: string) => key.split(/(\[[^\]]*\])/).map((part, i) => (i % 2 ? part : loose(part))).join("");
+
 /** A word that starts with this stem, in any form: *observ* → observo, observaron… */
 export const stem = (s: string) => `${s}[a-záéíóúñü]*`;
 
 /** Every key must appear (accent marks optional): the facts a rewrite or a summary keeps (CC1-6). */
-export const keeps = (...keys: string[]) => keys.map((k) => `(?=.*(${loose(k)}))`).join("");
+export const keeps = (...keys: string[]) => keys.map((k) => `(?=.*(${looseKey(k)}))`).join("");
 
 /** None of these whole words (the general words a precise rewrite replaces). */
 export const avoids = (word: string) => `(?!.*${at(word)})`;
@@ -47,7 +50,7 @@ export function interpret(
     prompt,
     scene,
     answers: [model],
-    pattern: `^${keys.map((k) => `(?=.*(${loose(k)}))`).join("")}${not ? `(?!.*(${loose(not)}))` : ""}[\\s\\S]{1,600}$`,
+    pattern: `^${keys.map((k) => `(?=.*(${looseKey(k)}))`).join("")}${not ? `(?!.*(${looseKey(not)}))` : ""}[\\s\\S]{1,600}$`,
     placeholder: "en español (o en inglés)",
     long: true,
     explanation,
@@ -101,3 +104,32 @@ export const NO_CONCESSIVE_FUTURE = `(?!.*${at(`(${CONCESSIVE}) ${PRON}${CLITICS
 export const REQUEST_PAST = `((${PAST_INF}|dijo|dijeron|insisti[oó] en|insistieron en|avis[oó]|escribi[oó]) que|y que) ${PRON}${CLITICS}${IMP_SUBJ}`;
 /** Never a past indicative for a reported request (*pidió que llegamos, insistió en que traían*). */
 export const NO_REQUEST_PAST_IND = `(?!.*${at(`(pidi[oó]|pidieron|insisti[oó] en|insistieron en) que ${PRON}${CLITICS}(?!${IMP_SUBJ}${END})[a-záéíóúñü]+(amos|imos|aron|ieron|aba|abas|[aá]bamos|aban|[ií]a|[ií]as|[ií]amos|[ií]an|[oó]|i[oó])`)})`;
+
+// ---------------------------------------------------------------------------
+// Unit 67 on: tense agreement in a long text (G91) and reporting verbs
+
+/** Past perfect: *había salido, se habían ido, había sido*. */
+export const PLUPERF = `(hab[ií]a|hab[ií]as|hab[ií]amos|hab[ií]an) (${HPART}|ido)`;
+/** The future of the past: a conditional or *iba a* + infinitive (*vendría, iba a llegar*). */
+export const FUT_PAST = `(${COND}|(iba|ibas|[ií]bamos|iban) a [a-záéíóúñü]+(ar|er|ir)(me|te|se|lo|la|le|nos|los|las|les)?)`;
+const SAY_PAST =
+  "(dijo|dijeron|dije|pens[eé]|pens[oó]|pensaron|cre[ií]|crey[oó]|creyeron|supuse|supuso|prometi[oó]|promet[ií]|prometieron|asegur[oó]|asegur[eé]|advirti[oó]|advert[ií]|coment[oó]|coment[eé]|contest[oó]|contest[eé]|avis[oó]|avis[eé]|explic[oó]|reconoci[oó]|admiti[oó]|respondi[oó])";
+/** Never the future after a reporting verb in the past (*dijo que vendrá*). */
+export const NO_SAY_FUTURE = `(?!.*${at(`${SAY_PAST} que ${PRON}${CLITICS}([a-záéíóúñü]*(ar|er|ir|dr|br|rr)(á|án|ás|emos|é)|har[aáeé]n?|dir[aáeé]n?)`)})`;
+/** Reporting verbs (U67.L02), each its own pattern for distinctN. */
+export const CITE = [
+  "coment[oó]|coment[eé]|comentaron",
+  "asegur[oó]|asegur[eé]|aseguraron",
+  "advirti[oó]|advert[ií]|advirtieron",
+  "pregunt[oó]|pregunt[eé]|preguntaron",
+  "rog[oó]|rogu[eé]|rogaron",
+  "quej[oó]|quej[eé]|quejaron",
+  "reconoci[oó]|reconoc[ií]|reconocieron",
+  "admiti[oó]|admit[ií]|admitieron",
+  "contest[oó]|contest[eé]|contestaron|respondi[oó]|respond[ií]|respondieron",
+  "explic[oó]|expliqu[eé]|explicaron",
+  "pidi[oó]|ped[ií]|pidieron",
+  "prometi[oó]|promet[ií]|prometieron|record[oó]|record[eé]|recordaron|insisti[oó]|insist[ií]|insistieron|avis[oó]|avis[eé]|avisaron",
+].map((v) => at(`(${v})`));
+// (*Dijo* is not in the list: it doesn't add variety. The last group is one
+// choice, so distinctN stays small: C(12, 5) combinations.)
