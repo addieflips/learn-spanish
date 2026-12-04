@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -100,6 +100,7 @@ describe("lesson content", () => {
     expect(UNITS[73].lessons.map((l) => l.id)).toEqual(lessonIds("U74", 4));
     expect(UNITS[74].lessons.map((l) => l.id)).toEqual(lessonIds("U75", 6));
     expect(UNITS[75].lessons.map((l) => l.id)).toEqual(lessonIds("U76", 4));
+    expect(UNITS[76].lessons.map((l) => l.id)).toEqual(lessonIds("U77", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4320,5 +4321,41 @@ describe("grading in Unit 76", () => {
     expect(g("U76.L04.a07", "Todavía no sabemos, la administración está cotizando; en cuanto lo sepa, se lo hago llegar.").correct).toBe(true);
     expect(g("U76.L04.a07", "Van a ser como cincuenta pesos más al mes, más o menos.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
     expect(g("U76.L04.a08", "Tiene razón, el estacionamiento está lleno. Los botes van en el patio de atrás.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 77", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reading the story", () => {
+    expect(g("U77.L01.a05", "Because Julián asked her to, and she still hopes he will come back.").correct).toBe(true);
+    expect(g("U77.L01.a07", "Creo que es la esposa de Julián y su hijo, porque el niño tiene el mismo remolino.").correct).toBe(true);
+    expect(g("U77.L01.a07", "Una vecina nueva.").correct).toBe(false);
+    expect(g("U77.L01.a08", "Que Julián murió o no va a volver.").correct).toBe(true);
+    const really = "Más que de una llave, el cuento habla de la soledad de quien se queda. Doña Amparo convierte la espera en una rutina para no perder la esperanza. Al final entendemos que esa espera fue su manera de querer.";
+    expect(g("U77.L01.a10", really).correct).toBe(true);
+    expect(g("U77.L01.a10", "Más que de una llave, el cuento habla de la soledad de quien se queda y de cómo doña Amparo convierte la espera en una rutina para no perder la esperanza.").correct).toBe(false);
+    expect(g("U77.L01.a10", "Hay que cumplir siempre las promesas.")).toMatchObject({ correct: false, errorTag: "moraleja" });
+    expect(g("U77.L01.a10", "Es la historia de una señora. Doña Amparo barría el patio de la vecindad todos los días. Al final llega una muchacha y ella espera.").correct).toBe(false);
+  });
+
+  test("narrators and tones", () => {
+    expect(g("U77.L02.a08", "Es irónica: dice que el mercado se va a remodelar como cada año desde 1994.").correct).toBe(true);
+    expect(g("U77.L02.a08", "Es un mercado muy bonito.").correct).toBe(false);
+    const neutral = "Doña Licha está detrás de sus jitomates, que ordena en pirámides. Los turistas compran algo, prueban un chapulín y luego se van.";
+    expect(g("U77.L02.a10", neutral).correct).toBe(true);
+    expect(g("U77.L02.a10", neutral.replace("prueban un chapulín", "prueban un chapulín con cara de valentía")).correct).toBe(false);
+    expect(g("U77.L02.a10", "Doña Licha ya está sentada detrás de sus jitomates, que acomoda en pirámides con una precisión de arquitecta que nadie le ha pedido. Compran un recuerdo, prueban un chapulín con cara de valentía y se van convencidos de haber conocido México.")).toMatchObject({ correct: false, errorTag: "tono-ironico" });
+  });
+
+  test("Unit 77 check", () => {
+    expect(g("U77.L04.a02", "Porque don Efrén la espera.").correct).toBe(true);
+    expect(g("U77.L04.a02", "Porque corre muy rápido.").correct).toBe(false);
+    expect(g("U77.L04.a07", "First person, the nurse; the tone is tired but tender, like the bus as «una cocina encendida».").correct).toBe(true);
+    const value = "Lo más logrado del cuento es la voz de la narradora, porque nunca dice lo que siente y aun así lo entendemos todo. También me parece muy acertado el detalle del radio: un gesto pequeño cierra la historia sin palabras. Me parece menos convincente que la enfermera no sospeche nada en tres años.";
+    expect(g("U77.L04.a08", value).correct).toBe(true);
+    expect(g("U77.L04.a08", value.replace("porque nunca dice", "y nunca dice")).correct).toBe(false);
+    expect(g("U77.L04.a08", value + " Antes de llegar a la colonia ya estaba dormida, y soñé que alguien manejaba con cuidado.").correct).toBe(false);
   });
 });
