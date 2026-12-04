@@ -19,7 +19,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -87,6 +87,7 @@ describe("lesson content", () => {
     expect(UNITS[62].lessons.map((l) => l.id)).toEqual(lessonIds("U63", 5));
     expect(UNITS[63].lessons.map((l) => l.id)).toEqual(lessonIds("U64", 4));
     expect(UNITS[64].lessons.map((l) => l.id)).toEqual(lessonIds("U65", 5));
+    expect(UNITS[65].lessons.map((l) => l.id)).toEqual(lessonIds("U66", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -3490,5 +3491,87 @@ describe("grading in Unit 65", () => {
     expect(g("U65.L05.a12", notice).correct).toBe(true);
     expect(g("U65.L05.a12", notice.replace("en el salón", "en el parque")).correct).toBe(false);
     expect(g("U65.L05.a12", notice.replace("plantear una propuesta", "decir una cosa")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 66", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("aunque: a fact you tell, or something that doesn't count", () => {
+    expect(g("U66.L01.a04", "hace").correct).toBe(true);
+    expect(g("U66.L01.a04", "haga")).toMatchObject({ correct: false, errorTag: "aunque-modo-sentido" });
+    expect(g("U66.L01.a05", "lloverá")).toMatchObject({ correct: false, errorTag: "aunque-futuro" });
+    expect(g("U66.L01.a07", "fuese").correct).toBe(true);
+    expect(g("U66.L01.a08", "insistes")).toMatchObject({ correct: false, errorTag: "por-mas-que-indicativo" });
+    expect(g("U66.L01.a12", "Con es, el precio es un dato que conozco. Con sea, no sé el precio o no me importa.").correct).toBe(true);
+    expect(g("U66.L01.a12", "With es, it's a fact I know and tell you. With sea, I don't know it or it doesn't matter.").correct).toBe(true);
+    expect(g("U66.L01.a12", "Las dos oraciones son iguales, solo cambia el verbo.").correct).toBe(false);
+    const reply = "Aunque los boletos sean caros, vale la pena. Aunque llueva, el auditorio tiene techo. Por más que estés cansado, te vas a relajar.";
+    expect(g("U66.L01.a13", reply).correct).toBe(true);
+    expect(g("U66.L01.a13", reply.replace("Aunque llueva", "Aunque lloverá")).correct).toBe(false);
+    expect(g("U66.L01.a13", "Aunque los boletos son caros, vale la pena. Aunque llueve, el auditorio tiene techo. Por más que estás cansado, te vas a relajar.").correct).toBe(false);
+  });
+
+  test("reporting or asking, sensing or regretting", () => {
+    expect(g("U66.L02.a04", "vengas").correct).toBe(true);
+    expect(g("U66.L02.a04", "vienes")).toMatchObject({ correct: false, errorTag: "decir-pedir-indicativo" });
+    expect(g("U66.L02.a05", "viene").correct).toBe(true);
+    expect(g("U66.L02.a06", "revisábamos")).toMatchObject({ correct: false, errorTag: "decir-pedir-indicativo" });
+    expect(g("U66.L02.a08", "puedes")).toMatchObject({ correct: false, errorTag: "sentir-modo" });
+    expect(g("U66.L02.a09", "esté")).toMatchObject({ correct: false, errorTag: "sentir-modo" });
+    expect(g("U66.L02.a12", "Mi jefe dice que la junta es a las diez. Mi jefe dice que llegue temprano.").correct).toBe(true);
+    expect(g("U66.L02.a12", "Siento que algo no está bien. Siento mucho que estés triste.").correct).toBe(true);
+    expect(g("U66.L02.a12", "Mi jefe dice que hay café en la oficina. Mi jefe dice que es tarde.").correct).toBe(false);
+    const hana =
+      "Hana, la doctora dijo que el nuevo sistema empieza el lunes y que la farmacia va a cerrar a las ocho. Además pidió que llegáramos quince minutos antes y que actualizáramos los datos antes del viernes.";
+    expect(g("U66.L02.a13", hana).correct).toBe(true);
+    expect(g("U66.L02.a13", hana.replace("que llegáramos", "que llegamos").replace("que actualizáramos", "que actualizamos")).correct).toBe(false);
+    expect(g("U66.L02.a13", hana.replace(" antes del viernes", "")).correct).toBe(false);
+    expect(g("U66.L02.a13", hana.replace("y que actualizáramos los datos", "y dijo que hay que actualizar los datos")).correct).toBe(false);
+  });
+
+  test("no es que… sino que, el hecho de que", () => {
+    expect(g("U66.L03.a02", "quiero")).toMatchObject({ correct: false, errorTag: "no-es-que-indicativo" });
+    // El hecho de que + indicative is accepted with a note (CC1-16).
+    expect(g("U66.L03.a04", "hay")).toMatchObject({ correct: true });
+    expect(g("U66.L03.a04", "hay").feedback).toMatch(/Accepted/);
+    expect(g("U66.L03.a06", "están")).toMatchObject({ correct: false, errorTag: "no-significa-que-indicativo" });
+    expect(g("U66.L03.a08", "pero")).toMatchObject({ correct: false, errorTag: "sino-pero" });
+    const three =
+      "No es que esté enojada contigo, sino que perdí mi celular. No es que no me caiga bien la gente, sino que tenía que cuidar a mi hijo. No es que yo me haya aburrido, sino que me lastimé la rodilla.";
+    expect(g("U66.L03.a10", three).correct).toBe(true);
+    expect(g("U66.L03.a10", three.replace("No es que esté enojada", "No es que estoy enojada")).correct).toBe(false);
+    expect(g("U66.L03.a10", three.replace("sino que tenía", "pero tenía")).correct).toBe(false);
+    const party =
+      "¡Hola, Memo! Perdón por no llegar a tu fiesta. No es que no quisiera ir, sino que se me descompuso el coche en la carretera y no había señal. ¿Nos vemos el viernes y me cuentas?";
+    expect(g("U66.L03.a11", party).correct).toBe(true);
+    expect(g("U66.L03.a11", party.replace("Perdón por no llegar a tu fiesta. ", "")).correct).toBe(false);
+  });
+
+  test("reading the mood in a column", () => {
+    expect(g("U66.L04.a04", "Que la tarea sea corta y clara.").correct).toBe(true);
+    expect(g("U66.L04.a05", "Que los niños necesitan practicar.").correct).toBe(true);
+    expect(g("U66.L04.a06", "Que las tareas sean inútiles; el problema es que no se explican.").correct).toBe(true);
+    expect(g("U66.L04.a06", "Que las tareas sean inútiles.").correct).toBe(false);
+    expect(g("U66.L04.a08", "Que no duren más de media hora y que abran la biblioteca.").correct).toBe(true);
+    expect(g("U66.L04.a08", "Que no duren más de media hora.").correct).toBe(false);
+    expect(g("U66.L04.a09", "No es que la autora quiera eliminar las tareas, sino que pide que sean cortas y claras. Quiere que los niños puedan hacerlas solos.").correct).toBe(true);
+    expect(g("U66.L04.a09", "No es que la autora quiere eliminar las tareas, sino que pide que sean cortas y claras. Quiere que los niños puedan hacerlas solos.").correct).toBe(false);
+  });
+
+  test("Unit 66 check", () => {
+    expect(g("U66.L05.a02", "habrá")).toMatchObject({ correct: false, errorTag: "aunque-futuro" });
+    expect(g("U66.L05.a03", "cierra").correct).toBe(true);
+    expect(g("U66.L05.a06", "hayas enterado").correct).toBe(true);
+    expect(g("U66.L05.a10", "trajeran").correct).toBe(true);
+    expect(g("U66.L05.a10", "traían")).toMatchObject({ correct: false, errorTag: "decir-pedir-indicativo" });
+    expect(g("U66.L05.a11", "tenía").correct).toBe(true);
+    expect(g("U66.L05.a12", "Que estén en contra del progreso; el problema es que nadie les preguntó.").correct).toBe(true);
+    expect(g("U66.L05.a13", "Que el estacionamiento es necesario, y pide una junta.").correct).toBe(true);
+    const reply = "Tía, no es que no me importe la familia, sino que me toca guardia en el hospital. Aunque me duela, no puedo faltar. ¿Paso el lunes a verlos?";
+    expect(g("U66.L05.a14", reply).correct).toBe(true);
+    expect(g("U66.L05.a14", reply.replace("Aunque me duela, no", "No")).correct).toBe(false);
+    expect(g("U66.L05.a14", reply.replace("no me importe la familia", "no quiero ir")).correct).toBe(false);
   });
 });

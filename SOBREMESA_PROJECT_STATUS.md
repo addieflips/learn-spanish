@@ -6,6 +6,20 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 66, El subjuntivo que cambia el sentido (December 4, 2026)
+
+`src/lib/curriculum/units/unit-66.ts`, 5 lessons (U66.L01–L05), from Unidad 66 of the C1 curriculum. New concept G90 (the subjunctive as a system: mood that changes the meaning). New helpers in `units/c1.ts`: `moodSubj` / `moodSubjN` / `noMoodInd` (a subjunctive, present or past, after a conjunction or a verb + *que*, with a subject allowed), `CONCESSIVE`, `NO_CONCESSIVE_FUTURE`, `REQUEST_PAST` and `NO_REQUEST_PAST_IND`.
+
+- **L01 Aunque es, aunque sea (GR):** a fact you tell (indicative) or something that doesn't count (subjunctive), *aunque fuera* for a hypothesis, *por más que, por mucho que, aun cuando*; explaining the difference (Spanish or English) and answering a friend's three excuses.
+- **L02 Dice que viene, dice que vengas (GR):** reporting or asking (*decir, insistir en*), sensing or regretting (*sentir*), realising or accepting (*comprender, entender*); a pair of the learner's own, and telling a colleague what a doctor said in a meeting (two facts, two requests in the past subjunctive).
+- **L03 El hecho de que, no es que (GR):** *no es que* + subjunctive with *sino que*, *el hecho de que, que* as subject, *no significa que, no porque*; three misunderstandings and a message to a friend. *El hecho de que* + indicative is accepted with a note (CC1-16).
+- **L04 Textos de opinión (CO):** an invented column on homework by a retired teacher; open questions on what she defends, grants, rejects with *no es que* and proposes; her position in two sentences.
+- **L05 Comprobación de la Unidad 66:** interleaved forms, reported messages, an invented letter to the editor, and a reply to an aunt in the family group. Spaced one day, never locked.
+
+Vocabulary: eight new reviewed entries (*por más que, por mucho que, aun cuando, el hecho de que, no porque, a costa de, rezago, autonomía*); the rest were cards. Known limit: the generic subjunctive check can take *la* + a noun ending in *-a* for a clitic and a verb (*dice que la junta…*), as in B2; the tests use unambiguous negatives. Journal prompt J.U66. Tested: grading tests for every lesson, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 65, Palabras casi iguales (December 4, 2026)
 
 `src/lib/curriculum/units/unit-65.ts`, 5 lessons (U65.L01–L05), from Unidad 65 of the C1 curriculum, the first C1 unit (course C1.1). The Mastery level is now the only one "In preparation" on Tu camino. New shared helpers for the C1 units in `units/c1.ts`: `interpret` (open interpretation questions, up to 600 characters, Spanish or English, CC1-4), `keeps` (facts a rewrite must keep, CC1-6), `avoids`, `stem`, the restricted `COLLOCATIONS` and `NO_CALQUE`, and `RUBRIC_NOTE_C1`.
