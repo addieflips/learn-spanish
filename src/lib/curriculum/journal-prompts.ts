@@ -647,6 +647,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*el objetivo de este informe es…*", "*se observa que…*", "*se recomienda…*"],
     placeholder: "El objetivo de este informe es…",
   },
+  {
+    id: "J.U79",
+    unit: "U79",
+    title: "Lo que ya puedo hacer",
+    prompt: "Look back at your Spanish: something you can do now that you couldn't at the start, a moment when Spanish surprised you, and what you want to do next with it.",
+    tryToUse: ["*no es que…, sino que…*", "*lo que más me ha costado es…*", "*en definitiva*"],
+    placeholder: "Cuando empecé, no podía…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

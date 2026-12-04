@@ -6,6 +6,21 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 79, Comprobación de nivel C1 (December 4, 2026)
+
+`src/lib/curriculum/units/unit-79.ts` has 4 lessons (U79.L01–L04), from Unidad 79 of the C1 curriculum. No new concepts. With it, **all of C1 (Units 65–79) is built**.
+
+- **L01 Lectura y escucha auténticas (RI):** an ironic column («Esta junta pudo ser un correo», about 560 words) and a conversation among three friends with sayings and an indirect refusal, read until there is reviewed audio. Five open questions on position, tone and implicit meaning, and a 40–90 word summary of the column.
+- **L02 Ensayo (RI):** rubric E in full as a checklist, and a 500–700 word essay (same checks as Unit 75; the essay builder is now exported from `unit-75.ts`).
+- **L03 Conversación con registro cambiante (ES):** Carmen Ortega's farewell dinner: *usted* to *tú* (`tu-usted`), stepping out of a double-meaning joke with humour (CU5: recognised, never produced), a firm but friendly limit (`rechazo-seco`), condolence without advice (`pesame-consejo`), and a toast with a saying.
+- **L04 Comprobación de nivel C1:** `C1_LEVEL_CHECK` in `level-check.ts`, first in `LEVEL_CHECKS_BY_LEVEL` so Progreso shows it first. Reading 5 (a short essay on telework and the city and a story fragment; answers in Spanish only, CC1-4), writing 5 (precision, two mood items, a cleft and a 400–600 word essay; 4 of 5), written interaction 2 (declining the boss's request, giving a friend bad news; 2 of 2). Listening waits for reviewed audio and speaking is practice (M6), so both are listed as pending. Spaced one day, never locked; C2 is recommended in the skills achieved (CU3).
+
+Journal prompt: J.U79. Still open for C1: the recommended readings by Mexican authors [P], the audio for the listening parts, the tutor's judgement on rubric points marked «pendiente de revisión», and the review weighting by the learner's field (CC1-12).
+
+Tested: grading tests for every lesson, the C1 level check content tests, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 78, Lenguaje académico y especializado, and the C1.3 course check (December 4, 2026)
 
 `src/lib/curriculum/units/unit-78.ts` has 4 lessons (U78.L01–L04), from Unidad 78 of the C1 curriculum. New concept: G98 (absolute constructions, the perfect infinitive, impersonal academic forms). The field (health, education, business) is context, not a professional track (CU4). All studies and surveys are invented.

@@ -83,9 +83,9 @@ const CONCESSION = `(?=.*${moodSubj(`${CONCESSIVE}|no es que`)})`;
 /** A cleft sentence or a reformulator (U68–U69). */
 const FOCUS = `(?=.*(${CLEFT}|${at(REFORM)}))`;
 /** Everything rubric E checks in an essay, between min and max words. */
-const essay = (min: number, max: number, ...models: string[]) =>
+export const essay = (min: number, max: number, ...models: string[]) =>
   `^${words(min)}(?!(\\S+\\s+){${max + 20}})${ESSAY_PARTS}${CONCESSION}${FOCUS}${times(2, NOMINAL)}${NO_MARKER_WITHOUT_COMMA}${NO_CALQUE}${models.map((m) => noCopyFrom(m)).join("")}${notCopy(models[0])}${LONG_TEXT}$`;
-const ESSAY_CHECK =
+export const ESSAY_CHECK =
   "Rubric E, points checked now: the length; a thesis, an added argument, an example, an objection answered after it (*se podría objetar que… Sin embargo…*), and a conclusion (five different markers by construction); a concession with the subjunctive; a cleft sentence or a reformulator; two nominalisations; a comma after each opening marker; no calques and no six words in a row from the models. Depth, coherence and naturalness are «pendiente de revisión».";
 
 // ---------------------------------------------------------------------------

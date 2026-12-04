@@ -518,8 +518,45 @@ export const C1_3_COURSE_CHECK: LevelCheck = {
   pending: A1_LEVEL_CHECK.pending,
 };
 
+/**
+ * The C1 level check (U79.L04), skill by skill (CU3): reading 5 (a short
+ * essay on telework and a story fragment: position, implicit meaning, tone,
+ * narrator; answers in Spanish only), writing 5 (four precision, mood and
+ * focus gaps and a 400–600 word essay, 4 of 5), written interaction 2
+ * (declining the boss's request and giving a friend bad news, 2 of 2).
+ * Listening waits for reviewed audio and speaking is practice (M6).
+ */
+export const C1_LEVEL_CHECK: LevelCheck = {
+  lessonId: "U79.L04",
+  level: "C1",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U79.L04", 2, 6),
+      reinforce: { text: "Reading literature and what is not said", unitSlug: "u77", unitNumber: 77 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U79.L04", 7, 11),
+      reinforce: { text: "The essay", unitSlug: "u75", unitNumber: 75 },
+    },
+    {
+      id: "interaccion",
+      skill: "Interacción escrita",
+      english: "Written interaction",
+      items: ids("U79.L04", 12, 13),
+      reinforce: { text: "Register and tact", unitSlug: "u73", unitNumber: 73 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
 /** The level checks shown on Progreso, highest level first. */
-export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [B2_LEVEL_CHECK, B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
+export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [C1_LEVEL_CHECK, B2_LEVEL_CHECK, B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
 
 const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK],
@@ -538,6 +575,7 @@ const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [C1_1_COURSE_CHECK.lessonId, C1_1_COURSE_CHECK],
   [C1_2_COURSE_CHECK.lessonId, C1_2_COURSE_CHECK],
   [C1_3_COURSE_CHECK.lessonId, C1_3_COURSE_CHECK],
+  [C1_LEVEL_CHECK.lessonId, C1_LEVEL_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {
