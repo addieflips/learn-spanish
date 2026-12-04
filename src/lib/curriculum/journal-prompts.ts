@@ -567,6 +567,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*es decir…; o sea…*", "*mejor dicho…*", "*en pocas palabras…; el aumento de…, la llegada de…*"],
     placeholder: "En mi trabajo hago… es decir,…",
   },
+  {
+    id: "J.U69",
+    unit: "U69",
+    title: "Lo que importa es…",
+    prompt: "A decision you made that people misunderstood: who really made it, when and why, and what you most want them to understand now.",
+    tryToUse: ["*fui yo quien…; fue en… cuando…*", "*lo que más me importa es…*", "*esa decisión la tomé…*"],
+    placeholder: "Fui yo quien decidió…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

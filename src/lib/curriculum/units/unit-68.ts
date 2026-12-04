@@ -15,7 +15,7 @@ import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, words, wrapup, write } from "./a1";
 import { PARA, at, times } from "./a2";
 import { distinctN, noCopyFrom } from "./b2";
-import { CITE, RUBRIC_NOTE_C1, avoids, interpret, keeps, stem } from "./c1";
+import { CITE, NOMINAL, REFORM, RUBRIC_NOTE_C1, avoids, interpret, stem } from "./c1";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_68_CONTENT_KEY = "sobremesa-lesson-content-u68";
@@ -56,13 +56,8 @@ const CARD = {
 // ---------------------------------------------------------------------------
 // Shared patterns
 
-/** Reformulators taught in U68.L01. */
-const REFORM = "(es decir|o sea|en otras palabras|mejor dicho|m[aá]s bien|dicho de otro modo|en pocas palabras|en resumen|total que)";
 /** Reformulators that clarify (not those that correct). */
 const CLARIFY = "(es decir|o sea|en otras palabras|dicho de otro modo|o sea que)";
-/** Nouns of the nominal style taught in U68.L02. */
-const NOMINAL =
-  "(aumento|reducci[oó]n|cierre|apertura|llegada|falta|crecimiento|mejora|mejoras|deterioro|construcci[oó]n|propuesta|ca[ií]da|disminuci[oó]n|uso|venta|ventas|transformaci[oó]n|recuperaci[oó]n|p[eé]rdida|desaparici[oó]n|creaci[oó]n|instalaci[oó]n|ampliaci[oó]n|peatonalizaci[oó]n|regreso|salida|subida|alza|baja|inauguraci[oó]n|suspensi[oó]n|renovaci[oó]n|remodelaci[oó]n|llegada|aprobaci[oó]n|rechazo|protesta|decisi[oó]n|revisi[oó]n|producci[oó]n|participaci[oó]n|consulta|afluencia|movilidad|iniciativa)";
 /** A personal opinion, which a summary leaves out. */
 const NO_OPINION = avoids("(creo que|pienso que|en mi opini[oó]n|me parece|para m[ií]|yo creo|estoy de acuerdo|no estoy de acuerdo|considero que|opino que)");
 /** Citing the author: a reporting verb or *según*. */

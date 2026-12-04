@@ -6,6 +6,19 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 69, Lo que importa es… and the C1.1 course check (December 4, 2026)
+
+`src/lib/curriculum/units/unit-69.ts`, 4 lessons (U69.L01–L04), from Unidad 69 of the C1 curriculum. New concepts G95 (cleft sentences) and G96 (word order and focus).
+
+- **L01 Fue ella quien…, lo que pasa es que… (GR):** clefts for a person, a thing, a place, a time and a reason; four corrections with a cleft, three sentences with *lo que más… es*, and a calm reply in a work chat. *Fue en Puebla que* and *es por eso que* are accepted with a note (`hendida-relativo`, CC1-16); *lo que necesitamos tiempo* (`lo-que-sin-ser`) and a tense mismatch (`hendida-tiempo`) are marked wrong.
+- **L02 Orden y foco (GR):** known first, new last; a fronted object takes its pronoun (`anteposicion-sin-pronombre` for *las llaves dejé*); subject after the verb for news; *a mí* for contrast; a building notice rewritten, and a water-cut notice of the learner's own.
+- **L03 Un discurso público (CO):** an invented mayor's speech opening a neighbourhood library, as a script with intonation cues until its audio is reviewed; the central message (not the thanks), open questions, and a two-sentence summary with a cleft and no six words copied.
+- **L04 Comprobación del curso C1.1:** `C1_1_COURSE_CHECK` in level-check.ts. Reading 5 (an invented column on returning to the office, 4 of 5 to pass) and writing 9 (three collocation and precision items, three mood items, two focus items and a 250–350-word response checked with rubric A's countable points, 8 of 9). Spaced one day, never locked, no multiple choice. The doc's longer check (6 + 4 + 3 items) was trimmed to fit the 16-activity limit per lesson.
+
+New helper in `units/c1.ts`: `CLEFT` (a cleft with *ser* + relative, or *lo que … es*). A bare *que* only counts after a place, time or reason, and *es decir* and *no es que* are not counted as clefts. `REFORM` and `NOMINAL` moved from unit-68 into c1.ts. Vocabulary: six new reviewed entries (*lo que importa es, inaugurar, acervo, agradecimiento, patronato, sala de lectura*). Journal prompt J.U69. Tested: grading tests for every lesson and the response essay, the C1.1 course-check parts and pass marks, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 68, Decirlo con otras palabras (December 4, 2026)
 
 `src/lib/curriculum/units/unit-68.ts`, 4 lessons (U68.L01–L04), from Unidad 68 of the C1 curriculum. New concepts G93 (reformulating) and G92 (nominal style).

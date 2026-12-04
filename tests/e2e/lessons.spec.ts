@@ -1415,6 +1415,26 @@ test("Unit 68: reformulators by function, o sea pointed out but accepted", async
   await expectNoSideScroll(page);
 });
 
+test("Unit 69: cleft sentences, que accepted with a note, es never dropped", async ({ page }) => {
+  await page.goto("/unidad/u69");
+  await expect(page.getByRole("heading", { name: "Lo que importa es…", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u69-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Fue ella quien…, lo que pasa es que…", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Fue Lucía que propuso el cambio.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/Accepted in conversation/).first()).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Lo que necesitamos tiempo");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/Don't drop/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
