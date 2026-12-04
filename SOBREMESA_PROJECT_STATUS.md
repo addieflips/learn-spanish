@@ -6,6 +6,29 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 70, Decirlo sin decirlo (December 4, 2026)
+
+`src/lib/curriculum/units/unit-70.ts`, 7 lessons (U70.L01–L07), from Unidad 70 of the C1 curriculum. This is the first unit of course C1.2, *Lo implícito*. New concepts: G94 (hedging and softening) and P17 (implicature and irony).
+
+- **L01 Análisis de una conversación (CO):** an invented office script where Iván never asks directly, Lucía says a soft no, and the boss is ironic. Learners mark four lines as literal or indirect (practice), answer four open questions, and write what each person meant in one direct sentence.
+- **L02 Estrategias de atenuación (GR):** the politeness ladder (ordering, practice) and three guided softenings. Then six softenings for different people, checked for the right *tú* or *usted*. After that, a softened criticism to a boss and a request to doña Chayo about her music.
+  - New tags: `imperativo-desnudo` (a bare command), `atenuacion-registro` (*¿cómo ves si…?* or *tantito* with a client), `atenuacion-exceso` (five or more softeners in one answer) and `medio-concordancia` (*media cara*).
+- **L03 Rechazar una invitación aquí y allá (CO) [V]:** Toño's carne asada, with a direct no from Rafa (from Madrid) and a Mexican soft no from Lucía. Three "where is this typical" items (practice), three open questions and a Mexican-style refusal to a boss. Neither variety is presented as more polite.
+- **L04 Reescribir en tres registros (ES):** register pairs (*checar/revisar, chamba/trabajo, ahorita/en este momento*), an informal message rewritten for a director, and three 40–80-word versions of one message, checked with rubric F's countable points.
+  - Rubric F checks: the same data in all three, *tú* or *usted* kept throughout, two softeners in versions 2 and 3, and no colloquial words in the formal one.
+  - Tags: `registro-mezclado` (the existing tag, reused), `registro-coloquial-formal` and `registro-frio`.
+- **L05 Tres situaciones (ES):** three scenes with an obstacle (the neighbour's boxes, a colleague's weak presentation, the boss asking for Saturday). Each turn is checked for register, a softener, and a reason or an alternative. The turns are written until the scenario partner exists (CC1-9).
+- **L06 Una columna irónica (CO):** an invented column called *Elogio del bache*. Three irony items (practice), four open questions and a direct complaint of 40–80 words, with no irony and no six words copied from the column.
+- **L07 Comprobación de la Unidad 70:** four indirect or ironic lines (a family lunch and the neighbours' group chat), six softenings, and one message in two registers. It is spaced one day after the unit and never locked.
+
+Vocabulary: fourteen new reviewed entries:
+- *medio* (softener), *quería ver si…*, *habría que…*, *ahí vemos*, *a ver si llego*, *para la próxima sin falta*, *madrugar*, *checar*
+- *ironía*, *indirecta*, *bache*, *obra pública*, *asfalto*, *elogio*
+
+The rest were already cards. The journal prompt is J.U70. Tested: grading tests for every lesson, typecheck, and the lesson e2e on phone and desktop. Still to come: intonation for irony (F36) arrives with reviewed audio.
+
+---
+
 ## C1 lessons: Unit 69, Lo que importa es… and the C1.1 course check (December 4, 2026)
 
 `src/lib/curriculum/units/unit-69.ts`, 4 lessons (U69.L01–L04), from Unidad 69 of the C1 curriculum. New concepts G95 (cleft sentences) and G96 (word order and focus).
