@@ -615,6 +615,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*no es fácil decirte esto*", "*prefiero no hablar de eso, si no te molesta*", "*cuenta conmigo para lo que necesites*"],
     placeholder: "Una vez tuve que darle una mala noticia a…",
   },
+  {
+    id: "J.U75",
+    unit: "U75",
+    title: "Lo que defiendo",
+    prompt: "An idea you would defend in front of people who disagree. State it as a thesis, give your best argument, and answer the strongest objection.",
+    tryToUse: ["*sostengo que…*", "*se podría objetar que…; ahora bien, …*", "*en suma*"],
+    placeholder: "Sostengo que…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
