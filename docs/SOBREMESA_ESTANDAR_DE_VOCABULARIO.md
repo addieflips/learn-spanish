@@ -1977,20 +1977,20 @@ Probado: `tests/db/my-world.test.ts` (5), `tests/unit/vocabulary-my-world.test.t
 
 **Datos de los estudiantes:** ninguna fila existente se cambia ni se borra. Las dos migraciones nuevas solo añaden (`saved_words`; la columna `learner_preferences.life_areas`) y tienen su script para deshacerlas en `netlify/database/rollback/`.
 
-### Cifras actuales (informe del 3 de diciembre de 2026)
+### Cifras actuales (informe del 4 de diciembre de 2026)
 
 | Dato | Valor |
 |---|---|
-| Entradas / sentidos | 6.659 / 6.678 |
-| Ejemplos | 8.023 |
-| Grupos pedagógicos | 41 (10 hechos a mano y 31 de unidades) |
-| Enlaces con lecciones | 2.387 |
-| Niveles asignados (desde el currículo) | 1.195 sentidos (Pre-A1 243, A1 468, A2 345, B1 103, B2 36) |
-| Con prioridad del currículo (VF1) | 1.195 |
-| Con situación | 1.129 |
+| Entradas / sentidos | 6.740 / 6.760 |
+| Ejemplos | 8.105 |
+| Grupos pedagógicos | 49 (10 hechos a mano y 39 de unidades) |
+| Enlaces con lecciones | 2.672 |
+| Niveles asignados (desde el currículo) | 1.374 sentidos (Pre-A1 243, A1 468, A2 345, B1 103, B2 37, C1 178) |
+| Con prioridad del currículo (VF1) | 1.374 |
+| Con situación | 1.296 |
 | Itinerario profesional | 1.359 sentidos |
 | Errores frecuentes (publicados / borradores) | 0 / 21 |
-| Errores del validador / avisos | 0 / 181 |
+| Errores del validador / avisos | 0 / 192 |
 
 Las cifras exactas y al día están siempre en `SOBREMESA_INFORME_DE_VOCABULARIO.md` (`npm run report:vocabulary`).
 
@@ -1998,7 +1998,7 @@ Las cifras exactas y al día están siempre en `SOBREMESA_INFORME_DE_VOCABULARIO
 
 1. **Revisión humana de los 21 errores frecuentes** (falsos amigos y errores del inglés). Siguen en borrador y no se usan en el repaso hasta que una persona los revise (decisión del 3/12).
 2. **Frecuencia** (VF1): queda vacía hasta elegir una lista con licencia. La prioridad viene del currículo.
-3. **Cobertura de campos:** AFI, imágenes y audio (el audio espera Azure); definiciones y ejemplos de C2 cuando tenga lecciones (A2–C1 hechos el 4/12, sección 13.11); niveles de C1 y C2 cuando su currículo tenga lecciones.
+3. **Cobertura de campos:** AFI, imágenes y audio (el audio espera Azure); definiciones y ejemplos de C2 cuando tenga lecciones (A2–C1 hechos el 4/12, sección 13.11); niveles de C2 cuando su currículo tenga lecciones (C1 ya los tiene desde el 4/12: 178 sentidos).
 4. **Guardar palabras desde lecturas y desde el tutor**, cuando existan (la llamada ya está lista).
 5. **Validación especializada** de todo lo marcado [V] (regiones, registro, variantes). Hasta entonces nada está `aprobado`.
 6. **Recepción por escrito para palabras guardadas:** hoy vuelven como recuerdo productivo; un ejercicio receptivo fiable (escribir el significado) necesita aceptar sinónimos en inglés, y se deja para el tutor.

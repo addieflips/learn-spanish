@@ -6,6 +6,130 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C1 lessons: Unit 79, Comprobación de nivel C1 (December 4, 2026)
+
+`src/lib/curriculum/units/unit-79.ts` has 4 lessons (U79.L01–L04), from Unidad 79 of the C1 curriculum. No new concepts. With it, **all of C1 (Units 65–79) is built**.
+
+- **L01 Lectura y escucha auténticas (RI):** an ironic column («Esta junta pudo ser un correo», about 560 words) and a conversation among three friends with sayings and an indirect refusal, read until there is reviewed audio. Five open questions on position, tone and implicit meaning, and a 40–90 word summary of the column.
+- **L02 Ensayo (RI):** rubric E in full as a checklist, and a 500–700 word essay (same checks as Unit 75; the essay builder is now exported from `unit-75.ts`).
+- **L03 Conversación con registro cambiante (ES):** Carmen Ortega's farewell dinner: *usted* to *tú* (`tu-usted`), stepping out of a double-meaning joke with humour (CU5: recognised, never produced), a firm but friendly limit (`rechazo-seco`), condolence without advice (`pesame-consejo`), and a toast with a saying.
+- **L04 Comprobación de nivel C1:** `C1_LEVEL_CHECK` in `level-check.ts`, first in `LEVEL_CHECKS_BY_LEVEL` so Progreso shows it first. Reading 5 (a short essay on telework and the city and a story fragment; answers in Spanish only, CC1-4), writing 5 (precision, two mood items, a cleft and a 400–600 word essay; 4 of 5), written interaction 2 (declining the boss's request, giving a friend bad news; 2 of 2). Listening waits for reviewed audio and speaking is practice (M6), so both are listed as pending. Spaced one day, never locked; C2 is recommended in the skills achieved (CU3).
+
+Journal prompt: J.U79. Still open for C1: the recommended readings by Mexican authors [P], the audio for the listening parts, the tutor's judgement on rubric points marked «pendiente de revisión», and the review weighting by the learner's field (CC1-12).
+
+Tested: grading tests for every lesson, the C1 level check content tests, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
+## C1 lessons: Unit 78, Lenguaje académico y especializado, and the C1.3 course check (December 4, 2026)
+
+`src/lib/curriculum/units/unit-78.ts` has 4 lessons (U78.L01–L04), from Unidad 78 of the C1 curriculum. New concept: G98 (absolute constructions, the perfect infinitive, impersonal academic forms). The field (health, education, business) is context, not a professional track (CU4). All studies and surveys are invented.
+
+- **L01 Rasgos del registro académico (CO):** a summary of Hana's study (about 330 words; the curriculum suggested 800, shortened to keep the lesson within 16 minutes), three practice picks, two open questions, five transformations (`absoluta-concordancia`, `infinitivo-compuesto-forma`, `absoluta-ausente`), a colloquial sentence into academic register (`academico-coloquial`) and three sentences on the learner's own project.
+- **L02 Vocabulario académico y de tu campo (PE):** the common academic words and four per field; *abordar* vs the calque *dirigir* (`colocacion-calco`); ten gaps without a word bank; a problem of the learner's field in 80–130 words. Giving more review weight to the learner's own field («mi mundo», CC1-12) is not built yet: all three fields are practised.
+- **L03 Informe (ES):** Lucía's report for «Ruedas Libres» on a bike lane as the model, and the learner's own report of 400–600 words (rubric H): objective, method, results, conclusions, recommendations; two impersonal forms, two nominalisations, an absolute construction or perfect infinitive, a cited source, *se recomienda*, no *tú*, no colloquial words, nothing copied from Lucía's method and results. Objectivity in the results is «pendiente de revisión».
+- **L04 Comprobación del curso C1.3:** `C1_3_COURSE_CHECK` in `level-check.ts`. Reading 5 (a study on teenage reading in Toluca and a literary fragment: thesis, data, limitation, implicit meaning, narrator), reinforced with Unit 77. Writing 6 (punctuation, three rewrites into academic register, one nominalisation, and a 300–400 word report from survey data), 5 of 6 to pass, reinforced with Unit 78. Spaced one day, never locked.
+
+The report check uses its own *no tú* rule: b2's `NO_TU` reads *estas* (the demonstrative in *estas medidas*) as *estás*. Vocabulary: sixteen new reviewed entries (*abordar un tema, dar cuenta de, en la medida en que, se observa que, conviene destacar, tras haber revisado, una vez revisados los datos, conclusión, limitación, evaluación, rentabilidad, indicador, encuestado, se recomienda, el objetivo de este informe es…, metodología*); the rest were already cards. Journal prompt: J.U78.
+
+Tested: grading tests for every lesson, the C1.3 course check content tests, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
+## C1 lessons: Unit 77, Leer literatura (December 4, 2026)
+
+`src/lib/curriculum/units/unit-77.ts` has 4 lessons (U77.L01–L04), from Unidad 77 of the C1 curriculum. Every text is an original written for Sobremesa (CC1-11): the story «La llave del 4» (about 1,000 words, a vecindad in Puebla, open ending), three fragments with different narrators, the review «Las bugambilias» in the invented magazine *Tinta de Jacaranda*, and «El último camión» (about 570 words) for the check. Open questions on open endings accept any reading the text supports.
+
+- **L01 Leer un cuento (CO):** a glossary in the explanation (the curriculum's tap-to-gloss isn't built yet), the story, ordering five moments, two practice picks, five open questions (LG) and three sentences on what the story is really about (`moraleja`).
+- **L02 Narrador y voz (CO):** a child with humour, an ironic chronicler, a man remembering his father; free indirect style (`indirecto-libre`), narrator vs author (`autor-narrador`, `narrador-tiempo`); how each tone shows, with an example; two ironic sentences rewritten neutrally (`tono-ironico`). Reading aloud is practice (M6).
+- **L03 Reseña crítica (ES):** classifying the parts of the model review, not giving the ending away (`final-contado`), and a 300–450 word review (rubric H): a term of analysis, two valuations, a reason, a recommendation, no six words copied from the story (`resena-resumen`). The 40% summary limit is «pendiente de revisión».
+- **L04 Comprobación de la Unidad 77:** five open questions on «El último camión», narrator and tone with an example, and a valuation paragraph. Spaced one day after the unit, never locked.
+
+Vocabulary: twenty-two new reviewed entries, including *el narrador, la voz, el punto de vista, la trama, el desenlace, el lector, irónico, nostálgico, cercano, distante, lo más logrado es…, resulta convincente, recomendable, a lo largo de, el estilo indirecto libre, el final abierto* and the vecindad words (*la vecindad, el zaguán, el tendedero, el giro, empolvado, entornar*) [V]. *Personaje, nostalgia, azotea, remitente, reseña, cuento, tono* and *llave* were already cards. Journal prompt: J.U77. Still open: a list of recommended readings by Mexican authors (no fragments) [P].
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
+## C1 lessons: Unit 76, Exponer (December 4, 2026)
+
+`src/lib/curriculum/units/unit-76.ts` has 4 lessons (U76.L01–L04), from Unidad 76 of the C1 curriculum. New concept: F37 (prosody of formal speech). Until the voice check is validated (M6), the talk is prepared and checked in writing, and reading it aloud is practice, so F37 stays «práctica».
+
+- **L01 Estructura de una exposición (CO):** Hana's invented seminar talk on walking in central Puebla, read until there is audio. Three practice items on the signals (`transicion-cierre`), three open questions, and the learner's own opening (`partes-sin-anunciar`).
+- **L02 Prosodia del discurso (SL):** the learner marks a script with / and // and puts one to three stressed words in capitals.
+  - These activities are case-sensitive, and punctuation counts.
+  - Tags: `lectura-de-corrido`, `enfasis-exceso`.
+- **L03 Exposición (ES):** a 500–700 word script (rubric G, written part), checked for:
+  - the opening with topic and parts;
+  - three transitions;
+  - an emphasis;
+  - a closing with thanks.
+
+  Then three audience questions: rephrase and answer, a figure you don't have (`dato-inventado` catches any invented number), and a doubt to acknowledge and answer (`respuesta-seca`).
+- **L04 Comprobación de la Unidad 76:** a recycling project for the neighbours: four signals to complete, an outline with opening and closing, and two questions from the audience. It is spaced one day after the unit and never locked.
+
+The "C1 model answers" test now respects case-sensitive and punctuation activities. Vocabulary: fifteen new reviewed entries, including *la exposición oral*, *los avances*, *la diapositiva*, *el público*, *la ronda de preguntas*, *hoy les voy a hablar de*, *paso ahora a*, *esto me lleva a*, *lo que quiero que se lleven es*, *les agradezco su atención*, *es una muy buena pregunta*, *se lo hago llegar*, *si entiendo bien* and *el énfasis*. *Quedo a sus órdenes* [V] was already a card. Journal prompt: J.U76.
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
+## C1 lessons: Unit 75, El ensayo (December 4, 2026)
+
+`src/lib/curriculum/units/unit-75.ts` has 6 lessons (U75.L01–L06), from Unidad 75 of the C1 curriculum, and opens course C1.3. New essay checks are in `c1.ts`: `THESIS`, `ADDITION`, `EXAMPLE`, `OBJECTION`, `REFUTE`, `CONCLUDE`, `ESSAY_PARTS`, `NO_MARKER_WITHOUT_COMMA`, `REVISION_VERB` and `LONG_TEXT`.
+- `ESSAY_PARTS` asks for a thesis, an addition, an example, an objection answered after it, and a conclusion. That gives five or six different markers by construction, without a huge pattern.
+- `LONG_TEXT` lets essays use parentheses and dashes.
+
+- **L01 Anatomía de un ensayo (CO):** a 750-word model essay by an invented urbanist about the invented city of Santa María (L-6). It has three practice items on its parts and five open questions (thesis, arguments, objection and rebuttal, consequence, and "is the objection her view?"), then the thesis in the learner's own words.
+- **L02 Tesis, argumentos, contraargumentos (GR):** markers by function. There are four practice items and five gaps (`marcador-funcion`), two objections with their rebuttals (`refutacion-ausente`), and the outline of the learner's own essay.
+- **L03 Borrador (ES):** the 600–800 word essay, written as a Journal task, so the draft lands in the Journal for L05. It is checked against rubric E's verifiable points (`essay()` in the unit).
+- **L04 Puntuar un texto largo (GR):** F39, and punctuation counts here (`keepPunctuation`).
+  - Two paragraphs to punctuate, six sentences to correct, and the first paragraph of the learner's draft punctuated again.
+  - Tags: `coma-sujeto-verbo`, `marcador-sin-coma`, `punto-y-coma-ausente`, `tilde-interrogativo`.
+  - The grader strips quotation marks, so « » and “ ” are taught but not checked.
+- **L05 Revisión guiada (RI):** four revision passes. The learner finds the problems in Hana's short draft, fixes its punctuation and rewrites its conclusion, then writes the final version (a Journal task) with a note naming at least three changes.
+- **L06 Comprobación de la Unidad 75:** a paragraph to punctuate, three questions on a short column about school hours, and a 500–700 word essay on fast food in schools. It is spaced one day after the unit and never locked.
+
+Limits to know:
+- A Journal entry holds at most 5,000 characters, enough for about 800 words. The draft and final version stay at 5,000, not the 6,000 of CC1-7.
+- L05 can't compare the final version with the learner's own draft. Only the note of changes is checked; the revision itself is «pendiente de revisión».
+- The "C1 model answers" test now also removes the noCopyFrom guard that keeps long models from being copied.
+
+Vocabulary: sixteen new reviewed entries: *el contraargumento*, *la refutación*, *objetar*, *ahora bien*, *en suma*, *se podría objetar que*, *hay quien sostiene que*, *basta pensar en*, *por todo lo anterior*, *por otra parte*, *la coma*, *el punto y coma*, *los dos puntos*, *el inciso*, *las comillas* and *la banqueta* [V]. Journal prompt: J.U75.
+
+Tested: grading tests for every lesson, the model-answer test, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
+## C1 lessons: Unit 74, Temas delicados, and the C1.2 course check (December 4, 2026)
+
+`src/lib/curriculum/units/unit-74.ts` has 4 lessons (U74.L01–L04), from Unidad 74 of the C1 curriculum. The unit is taught as communication, never as a position. No text takes a political or religious side, and no check looks at the learner's opinions. Velorio and novenario are presented as customs, without assuming the learner's beliefs.
+
+- **L01 Eufemismos (PE):** euphemisms for death, illness, money, age, work and the body. There are three practice items, eight rewrites, and a message to a friend who lost their job.
+  - `eufemismo-ausente` catches blunt words such as *se murió*, *viejo* or *te corrieron*.
+  - `eufemismo-exceso` names wording that is too flowery.
+- **L02 Dar el pésame y malas noticias (PE):** fixed condolence phrases, plus short condolences to a friend (*tú*) and to the boss (*usted*). The learner then gives bad news to a client: prepare, say it clearly, offer something.
+  - `pesame-consejo` catches advice to someone grieving (*no llores, tienes que ser fuerte*).
+  - `pesame-creencia` catches *ya está en un lugar mejor*.
+  - `mala-noticia-rodeo` catches news buried in a detour.
+- **L03 Una conversación difícil (ES, scenario):** the sobremesa at Toño's birthday. A tío asks who you'll vote for and insists, a cousin's mother is ill, and Toño asks for a loan in front of everyone.
+  - `postura-politica` catches a vote, party or candidate in the answer.
+  - `rechazo-seco` catches humiliating Toño in front of everyone.
+- **L04 Comprobación del curso C1.2:** `C1_2_COURSE_CHECK` in `level-check.ts`, with two parts, each «Logrado» at 80 %.
+  - **Lectura (5 items):** an office conversation with an indirect telling-off, irony, a cut saying, *ahí vemos*, and a pun. Answers can be in Spanish or English.
+  - **Escritura (9 items):** four messages to soften, two pairs of euphemisms, a short condolence, and the same delicate message in two registers (refusing a cousin a loan; telling the boss you can't pay for the trip).
+  - The lesson is spaced one day after U74.L03 and never locked.
+
+Also changed:
+- P19's name now covers condolences as well as congratulations, which is how the curriculum uses it.
+- `NO_TU` now also catches *tú* with an accent. It used to miss *¿Y tú?*.
+
+Vocabulary: eighteen new reviewed entries, including *fallecer*, *estar delicado de salud*, *andar corto de dinero*, *una persona mayor*, *la tercera edad*, *un recorte de personal*, *quedarse sin trabajo*, *mi más sentido pésame*, *te acompaño en tu dolor*, *el velorio*, *el novenario*, *es un tema complicado*, *prefiero no hablar de eso* and *luego lo platicamos*. Journal prompt: J.U74.
+
+Tested: grading tests for every lesson, the C1.2 course check tests, typecheck, and the lesson e2e on phone and desktop.
+
+---
+
 ## C1 lessons: Unit 73, Cambiar de registro (December 4, 2026)
 
 `src/lib/curriculum/units/unit-73.ts` has 4 lessons (U73.L01–L04), from Unidad 73 of the C1 curriculum. Concepts: P18 (register) and P15 (formal writing). The shared register checks (`SOFT`, `NO_UD`, `NO_COLLOQ`) now live in `c1.ts`, and Unit 70 imports them from there.

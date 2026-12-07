@@ -124,7 +124,7 @@ export const POLITE = "(le agradecer[ií]a|les agradecer[ií]a|podr[ií]a|podr[i
 /** *Oye* the tú interjection, not the verb *oír* (*la música se oye fuerte, usted no oye*). */
 export const OYE_TU = "(?<!(se|no|lo|la|le|me|nos|ya|[eé]l|ella|usted|nadie|quien|que) )oye";
 /** No *tú* in a formal text (*¿me puedes…?, te escribo, tu pedido*). */
-export const NO_TU = `(?!.*${at(`(puedes|podr[ií]as|tienes|quieres|te|ti|tu|tus|contigo|eres|est[aá]s|sabes|mandas|env[ií]as|${OYE_TU}|querid[oa]s?)`)})`;
+export const NO_TU = `(?!.*${at(`(puedes|podr[ií]as|tienes|quieres|te|ti|t[uú]|tus|contigo|eres|est[aá]s|sabes|mandas|env[ií]as|${OYE_TU}|querid[oa]s?)`)})`;
 /** No comma after a formal greeting (*Estimado señor Ramírez,*). */
 export const NO_GREET_COMMA = `(?!.*${at(`${GREET}( [a-záéíóúñü.]+){0,4},`)})`;
 /** No shouting or insults in a complaint. */

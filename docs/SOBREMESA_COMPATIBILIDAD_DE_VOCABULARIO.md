@@ -123,22 +123,25 @@ Todas cuelgan de `learners` con `ON DELETE CASCADE`, y `learners` se enlaza con 
 | No duplicar | Validador `duplicado-probable` y `entrada-nueva`; alias en lugar de copias |
 | Preservar progreso, historial y calendarios | Ninguna escritura en `card_progress` ni `review_events` desde el vocabulario (lo comprueba `tests/db/evidence.test.ts`); el calendario antiguo se respeta al leerlo |
 | Migraciones reversibles | Cada migración nueva trae un archivo `.down.sql` documentado en `netlify/database/rollback/` (fuera de la carpeta de migraciones, para que Netlify no lo ejecute) que la deshace sin tocar tablas anteriores; como solo crean tablas, deshacer = borrar lo nuevo |
-| Verificar después de migrar | Prueba de base de datos que aplica todas las migraciones sobre datos de muestra (tarjetas en cajas, eventos, evidencia) y comprueba que filas, cajas, fechas y dominio recalculado son idénticos antes y después |
+| Verificar después de migrar | Prueba de base de datos que aplica todas las migraciones sobre datos de muestra (tarjetas en cajas, eventos, evidencia) y comprueba que filas, cajas, fechas y dominio recalculado son idénticos antes y después. **Sobre la base real** (añadido el 4/12/2026): `npm run check:integrity` comprueba en solo lectura que todo el progreso (mazos, evidencia, estados, lecciones, palabras guardadas) apunta a contenido que existe, sin mostrar datos de estudiantes (`scripts/integrity.md`) |
 | No borrar lo anterior antes de comprobar | No se borra nada: los mazos y sus tablas siguen funcionando junto al sistema nuevo |
 
 ---
 
 ## 4. Niveles: los cinco antiguos frente al MCER (§16 E)
 
-Los niveles antiguos se pusieron por mazo, no por palabra. Comparados con el nivel que el currículo da a las palabras que de verdad enseña (1.192 sentidos):
+Los niveles antiguos se pusieron por mazo, no por palabra. Comparados con el nivel que el currículo da a las palabras que de verdad enseña (1.374 sentidos; cifras actualizadas el 4/12/2026, cuando ya existían las lecciones de C1, unidades 65–73):
 
-| Nivel antiguo | Pre-A1 | A1 | A2 | B1 | B2 | Sin nivel todavía |
-|---|---|---|---|---|---|---|
-| Primer paso | 80 | 77 | 39 | 7 | 0 | 414 |
-| Segundo paso | 135 | 197 | 121 | 13 | 0 | 523 |
-| Tercer paso | 19 | 78 | 173 | 60 | 0 | 1.952 |
-| Cuarto paso | 0 | 9 | 11 | 23 | 33 | 1.236 |
-| Profesional | 0 | 4 | 1 | 0 | 0 | 1.354 |
+| Nivel antiguo | Pre-A1 | A1 | A2 | B1 | B2 | C1 | Sin nivel todavía |
+|---|---|---|---|---|---|---|---|
+| Primer paso | 80 | 77 | 39 | 7 | 0 | 2 | 412 |
+| Segundo paso | 135 | 197 | 121 | 13 | 0 | 9 | 511 |
+| Tercer paso | 19 | 78 | 173 | 60 | 1 | 41 | 1.896 |
+| Cuarto paso | 0 | 9 | 11 | 23 | 36 | 41 | 1.190 |
+| Profesional | 0 | 4 | 1 | 0 | 0 | 3 | 1.351 |
+| Entradas nuevas (sin mazo) | 9 | 103 | 0 | 0 | 0 | 82 | 7 |
+
+Las lecciones de C1 confirman la conclusión: sus 178 sentidos vienen de **todos** los niveles antiguos, incluso de Primer y Segundo paso (palabras sencillas usadas en un registro o sentido avanzado), y casi nada de Profesional.
 
 **Conclusión:** los niveles antiguos se parecen al MCER solo a grandes rasgos (Tercer paso ≈ A2–B1, Cuarto paso ≈ B1–B2), pero cada uno mezcla varios niveles. Por eso:
 
@@ -187,6 +190,10 @@ Un mazo pasa a ser **una vista** sobre sentidos, no la identidad de una palabra:
 Una tarjeta repasada bien **no** equivale a dominada: el estudio por mazos nunca cuenta como dominio y la opción múltiple tampoco (decisiones del 24/11). **Limitaciones a mejorar** (pasos C y E): los errores repetidos aún no adelantan el repaso; las palabras que se confunden solo tienen 8 relaciones; no hay tope de palabras nuevas por sesión; el estudiante no puede guardar palabras propias.
 
 ---
+
+### 6.3 Infraestructura e interfaz (§16 G)
+
+El vocabulario (datos, lógica, evidencia, temas, palabras guardadas y práctica) **no depende de ninguna pantalla**: ningún módulo de `src/lib/vocabulary/` ni el código de servidor que guarda el aprendizaje importa páginas, componentes o React, ni directa ni indirectamente. Por eso las mismas palabras ya aparecen en lecciones, *Vocabulario* por temas, *Repaso*, el diario y «Mi mundo», y el estudio por mazos es solo una de esas presentaciones: su aspecto puede cambiar o desaparecer sin tocar el contenido ni el progreso. La prueba `tests/unit/vocabulary-independence.test.ts` sigue las importaciones y falla si alguna llega a la interfaz (se añadió el 4/12/2026).
 
 ## 7. Riesgos para el progreso existente
 

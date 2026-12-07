@@ -8,27 +8,27 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6740 |
-| Sentidos (conceptos) | 6760 |
+| Entradas | 6827 |
+| Sentidos (conceptos) | 6847 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2671 |
-| Ejemplos | 9431 |
+| Formas (género, artículo, plural, verbo) | 2709 |
+| Ejemplos | 9518 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 709 |
-| Grupos pedagógicos | 49 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2672 |
-| Entradas por tipo | expresion 776 · palabra 4357 · pregunta 386 · frase 1036 · colocacion 121 · patron 64 |
+| Grupos pedagógicos | 54 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2876 |
+| Entradas por tipo | expresion 804 · palabra 4405 · pregunta 386 · frase 1036 · colocacion 122 · patron 74 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1374 |
-| Con prerrequisitos | 327 |
-| Diálogos de las lecciones indexados | 1179 (2946 líneas) |
-| Mazos como vistas (con unidades sugeridas) | 285 (85) |
+| Con prioridad del currículo (VF1) | 1505 |
+| Con prerrequisitos | 360 |
+| Diálogos de las lecciones indexados | 1283 (3586 líneas) |
+| Mazos como vistas (con unidades sugeridas) | 285 (87) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 663 (0) |
 | Errores | 0 |
-| Avisos | 130 |
+| Avisos | 131 |
 
 ## 2. Cobertura de los campos
 
@@ -36,14 +36,14 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1374 | 20 % |
-| Categoría | 6691 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 1505 | 22 % |
+| Categoría | 6778 | 99 % |
 | Definición en español | 1339 | 20 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3667 | 54 % |
+| Sílaba tónica | 3683 | 54 % |
 | Dos ejemplos o más | 1338 | 20 % |
 | Colocaciones | 478 | 7 % |
-| Situación | 1296 | 19 % |
+| Situación | 1426 | 21 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
 | Imagen | 0 | 0 % |
@@ -59,33 +59,33 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | A2 | 345 |
 | B1 | 103 |
 | B2 | 37 |
-| C1 | 178 |
+| C1 | 309 |
 | C2 | 0 |
-| Sin asignar | 5367 |
+| Sin asignar | 5323 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1357 |
-| Acciones y actividades | 929 |
-| Interacción social y conversaciones | 903 |
-| Descripciones y características | 380 |
-| Ideas y conceptos | 278 |
-| Palabras para unir y relacionar | 274 |
-| Personas y relaciones | 259 |
-| Compras y dinero | 251 |
-| Hogar y objetos cotidianos | 217 |
+| Trabajo y estudios | 1390 |
+| Acciones y actividades | 930 |
+| Interacción social y conversaciones | 917 |
+| Descripciones y características | 384 |
+| Ideas y conceptos | 283 |
+| Palabras para unir y relacionar | 282 |
+| Personas y relaciones | 261 |
+| Compras y dinero | 253 |
+| Hogar y objetos cotidianos | 220 |
 | Tiempo, fechas y calendario | 210 |
-| Salud y bienestar | 205 |
+| Salud y bienestar | 206 |
 | Tecnología y comunicación | 179 |
 | Comida y bebidas | 178 |
-| Emociones y sentimientos | 170 |
-| Ocio, deportes y cultura | 164 |
+| Ocio, deportes y cultura | 174 |
+| Emociones y sentimientos | 173 |
 | Sociedad, noticias y gobierno | 156 |
 | Naturaleza y medioambiente | 146 |
 | Transporte y desplazamientos | 108 |
-| Lugares y ubicaciones | 90 |
+| Lugares y ubicaciones | 91 |
 | Cuerpo y cuidado personal | 76 |
 | Números y cantidades | 71 |
 | (sin categoría) | 50 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 201 en total, 0 en borrador, 201 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 288 en total, 0 en borrador, 288 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 
@@ -123,7 +123,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 31 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 32 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
@@ -184,7 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `medio-mas-sustantivos-requisito` «requisito» (medio-mas-sustantivos)
 - `medio-mas-sustantivos-permiso` «permiso» (medio-mas-sustantivos)
 
-### El ejemplo no muestra la palabra (31)
+### El ejemplo no muestra la palabra (32)
 
 - `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
@@ -217,6 +217,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `v-de-a` «de a» no aparece en «Trabajo de lunes a viernes, de nueve a seis.»
 - `v-como-agua-para-chocolate` «estar como agua para chocolate» no aparece en «Cuando vio la cuenta, se puso como agua para chocolate.»
 - `v-registro-linguistico` «registro lingüístico» no aparece en «En un correo a la directora, cuida el registro.»
+- `v-abordar-un-tema` «abordar un tema» no aparece en «El estudio aborda la relación entre el transporte y la salud.»
 
 ### Traducción igual al español o verbo sin «to» (28)
 

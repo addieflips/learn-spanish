@@ -1538,6 +1538,131 @@ test("Unit 73: the register ladder put in order, a request raised, a colloquial 
   await expectNoSideScroll(page);
 });
 
+test("Unit 74: euphemisms chosen, a blunt word caught, and the C1.2 course check opens", async ({ page }) => {
+  await page.goto("/unidad/u74");
+  await expect(page.getByRole("heading", { name: "Temas delicados", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u74-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Eufemismos", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Siento mucho que su papá haya fallecido.", "Dale el asiento al señor, es una persona mayor.", "Demasiado eufemismo"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Su esposo se murió el martes.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/direct word/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+
+  await page.goto("/leccion/u74-l04");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Comprobación del curso C1.2", exact: true }).first()).toBeVisible();
+});
+
+test("Unit 75: the parts of an essay found, and its thesis read", async ({ page }) => {
+  await page.goto("/unidad/u75");
+  await expect(page.getByRole("heading", { name: "El ensayo", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u75-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Anatomía de un ensayo", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["La introducción: el contexto y la tesis", "El contraargumento y su refutación", "La conclusión"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Que la ciudad debe pensarse primero para los peatones.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 76: the signals of a talk, and an invented figure caught", async ({ page }) => {
+  await page.goto("/unidad/u76");
+  await expect(page.getByRole("heading", { name: "Exponer", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u76-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Estructura de una exposición", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Una transición", "El énfasis: el mensaje central", "El cierre"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("Tres: la pregunta, lo que encontró y las ideas para seguir.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 77: narrators and tones in three fragments", async ({ page }) => {
+  await page.goto("/unidad/u77");
+  await expect(page.getByRole("heading", { name: "Leer literatura", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u77-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Narrador y voz", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Un niño, en primera persona, con humor", "Una cronista en tercera persona, con ironía distante", "Un hombre que recuerda a su padre, en primera persona, con nostalgia", "Doña Amparo: son sus pensamientos", "El narrador"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("El niño dice que se ensució después de la iglesia, «que no es lo mismo».");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 78: features of academic register, and the C1.3 course check", async ({ page }) => {
+  await page.goto("/unidad/u78");
+  await expect(page.getByRole("heading", { name: "Lenguaje académico y especializado", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u78-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Rasgos del registro académico", exact: true })).toBeVisible();
+  await next(page);
+  for (const option of ["Una construcción absoluta", "Un infinitivo compuesto: lo que pasó antes", "Importan las entrevistas"]) {
+    await page.locator("label", { hasText: option }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.getByRole("textbox").fill("El mal estado de las banquetas.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 79: an integration practice, and the C1 level check listed", async ({ page }) => {
+  await page.goto("/unidad/u79");
+  await expect(page.getByRole("heading", { name: "Comprobación de nivel C1", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u79-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Lectura y escucha auténticas", exact: true })).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Que hay demasiadas juntas y que muchas podrían ser un correo.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

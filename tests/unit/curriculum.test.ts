@@ -6,6 +6,7 @@ import { LESSONS, UNITS } from "~/lib/curriculum";
 import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
 import { grade, isCapitalized } from "~/lib/curriculum/grade";
 import { notCopy } from "~/lib/curriculum/units/a1";
+import { noCopyFrom } from "~/lib/curriculum/units/b2";
 import { ALPHABET, letterForName, parseSpelling, spellWithNames } from "~/lib/curriculum/letters";
 import { isGraded, type GradedActivity } from "~/lib/curriculum/types";
 import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
@@ -20,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -96,6 +97,12 @@ describe("lesson content", () => {
     expect(UNITS[70].lessons.map((l) => l.id)).toEqual(lessonIds("U71", 4));
     expect(UNITS[71].lessons.map((l) => l.id)).toEqual(lessonIds("U72", 5));
     expect(UNITS[72].lessons.map((l) => l.id)).toEqual(lessonIds("U73", 4));
+    expect(UNITS[73].lessons.map((l) => l.id)).toEqual(lessonIds("U74", 4));
+    expect(UNITS[74].lessons.map((l) => l.id)).toEqual(lessonIds("U75", 6));
+    expect(UNITS[75].lessons.map((l) => l.id)).toEqual(lessonIds("U76", 4));
+    expect(UNITS[76].lessons.map((l) => l.id)).toEqual(lessonIds("U77", 4));
+    expect(UNITS[77].lessons.map((l) => l.id)).toEqual(lessonIds("U78", 4));
+    expect(UNITS[78].lessons.map((l) => l.id)).toEqual(lessonIds("U79", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4083,18 +4090,22 @@ describe("grading in Unit 73", () => {
 describe("C1 model answers", () => {
   // A model that fails its own rule means a learner who writes something like it is
   // marked wrong. notCopy(model) is taken out first: copying the model never counts.
-  // These three pass a list of texts to notCopy, so the split cannot remove it.
-  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03"]);
-  const tidy = (t: string) =>
-    t.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+  // These pass a list of texts to notCopy, or guard only part of the model with
+  // noCopyFrom, so the split cannot remove the guard.
+  const MULTI_NOT_COPY = new Set(["U65.L04.a06", "U65.L05.a12", "U67.L03.a03", "U76.L03.a03", "U78.L03.a05"]);
+  const tidy = (t: string, keep = false) => {
+    const x = t.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim();
+    return keep ? x : x.replace(/[.!]+$/, "").trim();
+  };
   test("every free-writing model in Units 65 on passes its own pattern", () => {
     const failing: string[] = [];
     for (const { lesson } of LESSONS) {
       if (Number(lesson.id.slice(1, 3)) < 65) continue;
       for (const a of lesson.activities as GradedActivity[]) {
         if (a.kind !== "type" || !a.pattern || MULTI_NOT_COPY.has(a.id)) continue;
-        const pattern = a.pattern.split(notCopy(a.answers[0])).join("");
-        if (!new RegExp(pattern, "iu").test(tidy(a.answers[0]))) failing.push(a.id);
+        // A long model is also kept out with noCopyFrom (no six words in a row).
+        const pattern = a.pattern.split(notCopy(a.answers[0])).join("").split(noCopyFrom(a.answers[0])).join("");
+        if (!new RegExp(pattern, a.caseSensitive ? "u" : "iu").test(tidy(a.answers[0], a.keepPunctuation))) failing.push(a.id);
       }
     }
     expect(failing).toEqual([]);
@@ -4109,5 +4120,327 @@ describe("C1 model answers", () => {
   test("an ellipsis character counts like three dots", () => {
     const a = LESSONS.flatMap(({ lesson }) => lesson.activities).find((x) => x.id === "U70.L07.a09") as GradedActivity;
     expect(grade(a, { kind: "type", text: "Mmm, no sé si me convence… a lo mejor otro día, ¿no?" }).correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 74", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("euphemisms", () => {
+    expect(g("U74.L01.a05", "Lamento mucho que su esposo haya fallecido el martes.").correct).toBe(true);
+    expect(g("U74.L01.a05", "Su esposo se murió el martes.")).toMatchObject({ correct: false, errorTag: "eufemismo-ausente" });
+    expect(g("U74.L01.a06", "Mi abuela no anda muy bien de salud.").correct).toBe(true);
+    expect(g("U74.L01.a07", "Fíjate que este mes no me alcanza.").correct).toBe(true);
+    expect(g("U74.L01.a07", "No tengo dinero este mes.")).toMatchObject({ correct: false, errorTag: "eufemismo-ausente" });
+    expect(g("U74.L01.a08", "Ese señor mayor necesita un lugar para estacionarse.").correct).toBe(true);
+    expect(g("U74.L01.a08", "Ese señor viejo y mayor necesita un lugar.").correct).toBe(false);
+    expect(g("U74.L01.a09", "La empresa hizo un recorte de personal.").correct).toBe(true);
+    expect(g("U74.L01.a09", "La empresa despidió a cincuenta personas en un recorte.").correct).toBe(false);
+    expect(g("U74.L01.a10", "Me quedé sin trabajo.").correct).toBe(true);
+    expect(g("U74.L01.a11", "Mi tío subió un poco de peso.").correct).toBe(true);
+    expect(g("U74.L01.a11", "Mi tío está muy gordo.").correct).toBe(false);
+    expect(g("U74.L01.a12", "Están pasando por un mal momento económico.").correct).toBe(true);
+    const beto = "Beto, supe lo del recorte en tu empresa. Lo siento mucho, de verdad. Eres muy bueno en lo que haces y seguro sale algo pronto. Si quieres, te paso el contacto de un amigo que está contratando. Aquí estoy para lo que necesites.";
+    expect(g("U74.L01.a13", beto).correct).toBe(true);
+    expect(g("U74.L01.a13", beto.replace("supe lo del recorte en tu empresa", "supe que te corrieron")).correct).toBe(false);
+    expect(g("U74.L01.a13", beto.replace(/te paso/, "le paso").replace("Aquí estoy para lo que necesites", "Cuente conmigo para lo que necesite")).correct).toBe(false);
+  });
+
+  test("condolences and bad news", () => {
+    expect(g("U74.L02.a08", "descanse").correct).toBe(true);
+    expect(g("U74.L02.a08", "descansa")).toMatchObject({ correct: false, errorTag: "deseo-indicativo" });
+    const hana = "Hana, cuánto lo siento. Sé que querías mucho a tu abuela. Te mando un abrazo muy fuerte y aquí estoy si quieres hablar.";
+    expect(g("U74.L02.a09", hana).correct).toBe(true);
+    expect(g("U74.L02.a09", "Hana, lo siento mucho. No llores, tienes que ser fuerte por tu familia. Cuenta conmigo para lo que necesites.")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    expect(g("U74.L02.a09", "Hana, lo siento mucho. Ya está en un lugar mejor, descansando. Un abrazo, aquí estoy para lo que necesites.")).toMatchObject({ correct: false, errorTag: "pesame-creencia" });
+    expect(g("U74.L02.a09", "Hana, lo siento mucho. Ya está en un lugar mejor. Un abrazo y cuenta conmigo, de verdad.").correct).toBe(false);
+    expect(g("U74.L02.a09", "Hana, lo siento mucho por lo de su abuela. Cuente conmigo para lo que necesite.").correct).toBe(false);
+    const ortega = "Licenciada Ortega: Lamento mucho el fallecimiento de su papá. La acompaño en su dolor a usted y a su familia. Si necesita algo en la oficina estos días, cuente conmigo.";
+    expect(g("U74.L02.a10", ortega).correct).toBe(true);
+    expect(g("U74.L02.a10", "Licenciada, lo siento mucho por lo de tu papá. Cuenta conmigo para lo que necesites.")).toMatchObject({ correct: false, errorTag: "registro-mezclado" });
+    const client = "Buenas tardes, señora Ibarra. Lamentablemente tengo que informarle que su comedor no llegará el viernes: la fábrica tuvo un problema y la entrega se retrasa tres semanas. Le ofrecemos un descuento del diez por ciento o la devolución de su dinero, como usted prefiera.";
+    expect(g("U74.L02.a11", client).correct).toBe(true);
+    expect(g("U74.L02.a11", client.replace("su comedor no llegará el viernes: la fábrica tuvo un problema y la entrega se retrasa tres semanas", "hubo un problema en la fábrica")).correct).toBe(false);
+    expect(g("U74.L02.a11", client.replace("Le ofrecemos un descuento del diez por ciento o la devolución de su dinero, como usted prefiera.", "Gracias por su paciencia, señora, de verdad nos apena mucho todo esto.")).correct).toBe(false);
+  });
+
+  test("a hard conversation", () => {
+    expect(g("U74.L03.a05", "Ay, don Chema, el voto es secreto. Oiga, ¿y cómo le fue en el viaje?").correct).toBe(true);
+    expect(g("U74.L03.a05", "Pues yo voy a votar por la candidata de mi partido, porque los otros son un desastre.")).toMatchObject({ correct: false, errorTag: "postura-politica" });
+    expect(g("U74.L03.a05", "Es un tema complicado, pero yo voto por el que va ganando, ¿y usted?").correct).toBe(false);
+    expect(g("U74.L03.a05", "Es un tema complicado, cada quien tiene su opinión. ¿Y tú?").correct).toBe(false);
+    expect(g("U74.L03.a06", "Con todo respeto, don Chema, prefiero no hablar de eso. Hoy es día de festejar.").correct).toBe(true);
+    expect(g("U74.L03.a07", "Ay, Lupita, qué pena. ¿Y cómo sigue tu mamá? ¿Ya está en su casa?").correct).toBe(true);
+    expect(g("U74.L03.a07", "Ay, Lupita, lo siento. Tienes que llevarla con otro doctor, ¿no crees?")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    expect(g("U74.L03.a07", "Lo siento mucho, Lupita.").correct).toBe(false);
+    expect(g("U74.L03.a08", "Toño, ahorita no, pero mañana te marco y lo platicamos, ¿va?").correct).toBe(true);
+    expect(g("U74.L03.a08", "No, Toño, siempre me pides y nunca me pagas.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+    expect(g("U74.L03.a08", "Claro, Toño, mañana te los deposito y luego lo platicamos.").correct).toBe(true);
+  });
+
+  test("C1.2 course check", () => {
+    expect(g("U74.L04.a02", "She's telling them off indirectly because they left early last Friday.").correct).toBe(true);
+    expect(g("U74.L04.a03", "Es irónico: no le gusta nada.").correct).toBe(true);
+    expect(g("U74.L04.a04", "Se lo lleva la corriente: que se ponga las pilas.").correct).toBe(true);
+    expect(g("U74.L04.a04", "Que se ponga las pilas.").correct).toBe(false);
+    expect(g("U74.L04.a05", "Probablemente no, es un no amable.").correct).toBe(true);
+    expect(g("U74.L04.a05", "Sí, mañana.").correct).toBe(false);
+    expect(g("U74.L04.a06", "Ácido suena como ha sido, ha sido un placer.").correct).toBe(true);
+    expect(g("U74.L04.a07", "Oye, ¿me podrías mandar el reporte hoy? Es que lo necesito.").correct).toBe(true);
+    expect(g("U74.L04.a07", "Mándame el reporte hoy.").correct).toBe(false);
+    expect(g("U74.L04.a08", "Disculpe, ¿podría mandar a alguien a revisar la regadera?").correct).toBe(true);
+    expect(g("U74.L04.a08", "Arregle la regadera, por favor.")).toMatchObject({ correct: false, errorTag: "imperativo-desnudo" });
+    expect(g("U74.L04.a09", "Qué pena, Caro, el sábado no voy a poder ir a tu fiesta.").correct).toBe(true);
+    expect(g("U74.L04.a10", "Licenciada, me parece que la propuesta es buena, pero no sé si nos dé tiempo.").correct).toBe(true);
+    expect(g("U74.L04.a10", "Licenciada, creo que su plan no va a funcionar.").correct).toBe(false);
+    expect(g("U74.L04.a11", "Lamento que su vecino haya fallecido anoche. Era una persona mayor que vivía sola.").correct).toBe(true);
+    expect(g("U74.L04.a11", "Su vecino se murió anoche. Era un viejo que vivía solo.")).toMatchObject({ correct: false, errorTag: "eufemismo-ausente" });
+    expect(g("U74.L04.a12", "En mi empresa hubo un recorte de personal y ahorita no me alcanza.").correct).toBe(true);
+    expect(g("U74.L04.a13", "Iván, lo siento muchísimo por lo de tu abuelo. Te mando un abrazo y cuenta conmigo.").correct).toBe(true);
+    expect(g("U74.L04.a13", "Iván, lo siento mucho. No llores, él ya no sufre. Cuenta conmigo para lo que necesites.")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    const cousin = "Beto, fíjate que esta vez no te voy a poder prestar. Este mes ando corto de dinero y no me alcanza ni para la renta. Lo siento, de verdad. Si quieres, te ayudo a buscar otra opción.";
+    expect(g("U74.L04.a14", cousin).correct).toBe(true);
+    expect(g("U74.L04.a14", cousin.replace("Lo siento, de verdad.", "Además, nunca me pagas.")).correct).toBe(false);
+    const boss = "Licenciada Ortega: Le agradezco mucho la invitación al viaje. Lamentablemente, este mes estoy un poco corto de dinero y no me será posible cooperar con los mil quinientos pesos. Espero poder acompañarlos en la comida de diciembre. Saludos cordiales.";
+    expect(g("U74.L04.a15", boss).correct).toBe(true);
+    expect(g("U74.L04.a15", boss.replace("Le agradezco", "Te agradezco")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 75", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const model = (id: string) => find(id).answers[0];
+
+  test("the anatomy of an essay", () => {
+    expect(g("U75.L01.a05", "Que en la ciudad hay que pensar primero en los peatones.").correct).toBe(true);
+    expect(g("U75.L01.a07", "That closing streets hurts shops; she answers that on Hidalgo street they got more customers.").correct).toBe(true);
+    expect(g("U75.L01.a09", "No, al contrario: los negocios tienen más clientes.").correct).toBe(true);
+    expect(g("U75.L01.a09", "Sí, perjudica a los negocios.").correct).toBe(false);
+    expect(g("U75.L01.a10", "La autora defiende que en la ciudad la prioridad deben ser los peatones, antes que los coches.").correct).toBe(true);
+    expect(g("U75.L01.a10", "Este ensayo sostiene que la ciudad debe pertenecer, antes que a nadie, al peatón.").correct).toBe(false);
+  });
+
+  test("markers for each part", () => {
+    expect(g("U75.L02.a07", "No obstante").correct).toBe(true);
+    expect(g("U75.L02.a07", "Asimismo")).toMatchObject({ correct: false, errorTag: "marcador-funcion" });
+    expect(g("U75.L02.a08", "Asimismo").correct).toBe(true);
+    expect(g("U75.L02.a08", "Sin embargo")).toMatchObject({ correct: false, errorTag: "marcador-funcion" });
+    expect(g("U75.L02.a11", "Hay quien sostiene que sin tarea los alumnos no repasan. Ahora bien, el repaso se puede hacer en clase.").correct).toBe(true);
+    expect(g("U75.L02.a11", "Se podría objetar que la tarea en casa ayuda a crear hábitos de estudio y responsabilidad en los alumnos.")).toMatchObject({ correct: false, errorTag: "refutacion-ausente" });
+    expect(g("U75.L02.a11", "Hay quien sostiene que sin tarea los alumnos no repasan. Sin embargo el repaso se puede hacer en clase.").correct).toBe(false);
+    expect(g("U75.L02.a12", "Se podría objetar que el pasaje gratis cuesta demasiado. No obstante, el tráfico cuesta todavía más.").correct).toBe(true);
+    const outline = "Tesis: considero que el turismo debe regularse en los barrios. Primero, sube las rentas. Además, cambia los negocios de toda la vida por cafés caros. Por ejemplo, en la colonia Americana cerraron tres tienditas. Objeción: hay quien sostiene que trae empleo. Respuesta: sin embargo, son empleos mal pagados.";
+    expect(g("U75.L02.a13", outline).correct).toBe(true);
+    expect(g("U75.L02.a13", outline.replace("Respuesta: sin embargo, son empleos mal pagados.", "")).correct).toBe(false);
+  });
+
+  test("an essay: the rubric points that can be checked", () => {
+    const essay = model("U75.L03.a02");
+    // The draft model is new to the Unit 75 check, so it shows what passes there.
+    expect(g("U75.L06.a06", essay).correct).toBe(true);
+    expect(g("U75.L06.a06", essay.replace("Es cierto que el uso", "El uso").replace("Hay quien sostiene que los jóvenes ya no saben", "Los jóvenes ya no saben")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.replace("Sin embargo, el problema", "Sin embargo el problema")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.replace("En definitiva, las redes", "Las redes")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.replace("Aunque esta preocupación sea exagerada", "Esta preocupación es exagerada")).correct).toBe(false);
+    expect(g("U75.L06.a06", essay.split(" ").slice(0, 420).join(" ")).correct).toBe(false);
+    // A near copy of the model (six words in a row) doesn't count.
+    expect(g("U75.L03.a02", essay.replace("Hace apenas quince años", "Hace unos quince años")).correct).toBe(false);
+  });
+
+  test("punctuation counts", () => {
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa; no obstante, es viable. Tres factores lo explican: el precio, la distancia y la seguridad.").correct).toBe(true);
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa. No obstante, es viable. Tres factores lo explican: el precio, la distancia y la seguridad.").correct).toBe(true);
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa, no obstante, es viable. Tres factores lo explican: el precio, la distancia y la seguridad.")).toMatchObject({ correct: false, errorTag: "punto-y-coma-ausente" });
+    expect(g("U75.L04.a05", "La propuesta de la doctora Salgado, que dirige el proyecto desde 2019, es ambiciosa; no obstante, es viable. Tres factores lo explican el precio, la distancia y la seguridad.").correct).toBe(false);
+    expect(g("U75.L04.a06", "Los vecinos de la colonia piden más banquetas. Sin embargo, el presupuesto es limitado. La alcaldía dice que el proyecto llamado “Calles para todos” empezará en marzo.").correct).toBe(true);
+    expect(g("U75.L04.a06", "Los vecinos de la colonia, piden más banquetas; sin embargo, el presupuesto es limitado. La alcaldía dice que el proyecto, llamado «Calles para todos», empezará en marzo.")).toMatchObject({ correct: false, errorTag: "coma-sujeto-verbo" });
+    expect(g("U75.L04.a06", "Los vecinos de la colonia piden más banquetas; sin embargo, el presupuesto es limitado. La alcaldía dice que el proyecto, llamado «Calles para todos» empezará en marzo.").correct).toBe(false);
+    expect(g("U75.L04.a07", "Los estudiantes de la preparatoria organizaron una colecta.").correct).toBe(true);
+    expect(g("U75.L04.a07", "Los estudiantes de la preparatoria, organizaron una colecta.")).toMatchObject({ correct: false, errorTag: "coma-sujeto-verbo" });
+    expect(g("U75.L04.a08", "Sin embargo el proyecto sigue adelante.")).toMatchObject({ correct: false, errorTag: "marcador-sin-coma" });
+    expect(g("U75.L04.a09", "La medida es cara. No obstante, es necesaria.").correct).toBe(true);
+    expect(g("U75.L04.a12", "Nadie sabe cuando empieza la obra.")).toMatchObject({ correct: false, errorTag: "tilde-interrogativo" });
+    const mine = "Hace unos años trabajar desde casa era raro; hoy, en cambio, es normal en muchas oficinas. Sin embargo, no todos pueden hacerlo: un cocinero o una enfermera tienen que estar ahí.";
+    expect(g("U75.L04.a13", mine).correct).toBe(true);
+    expect(g("U75.L04.a13", mine.replace("Sin embargo, no", "Sin embargo no")).correct).toBe(false);
+    expect(g("U75.L04.a13", mine.replace(";", ",").replace(":", ",")).correct).toBe(false);
+  });
+
+  test("revision and the Unit 75 check", () => {
+    expect(g("U75.L05.a05", "Los turistas que llegan a la colonia Americana gastan mucho dinero en los cafés.").correct).toBe(true);
+    expect(g("U75.L05.a06", "En suma, el turismo trae dinero, pero si los vecinos no pueden pagar la renta, el barrio perderá lo que lo hacía especial.").correct).toBe(true);
+    expect(g("U75.L05.a06", "En conclusión, el turismo es un tema muy importante hoy en día para el barrio.").correct).toBe(false);
+    expect(g("U75.L06.a02", "El director, que llegó en enero, propuso un cambio. Sin embargo, los padres pidieron más información. Su pregunta era sencilla: ¿quién cuidará a los niños de 7 a 8?").correct).toBe(true);
+    expect(g("U75.L06.a02", "El director, que llegó en enero, propuso un cambio, sin embargo, los padres pidieron más información. Su pregunta era sencilla: ¿quién cuidará a los niños de siete a ocho?")).toMatchObject({ correct: false, errorTag: "punto-y-coma-ausente" });
+    expect(g("U75.L06.a03", "Entrar a las ocho, porque los adolescentes necesitan dormir más.").correct).toBe(true);
+    expect(g("U75.L06.a04", "Parents who work; the school can open at seven for breakfast.").correct).toBe(true);
+    expect(g("U75.L06.a05", "Con en definitiva: una hora más de sueño cambia el aprendizaje.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 76", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("the structure of a talk", () => {
+    expect(g("U76.L01.a05", "Tres: la pregunta, los resultados y las ideas para seguir.").correct).toBe(true);
+    expect(g("U76.L01.a06", "That people stop walking because of bad sidewalks, not distance.").correct).toBe(true);
+    const opening = "Buenas tardes. Hoy les voy a hablar de mi trabajo en una clínica veterinaria. Voy a dividir mi exposición en tres partes: en primer lugar, qué hacemos; después, un día normal; y al final, lo más difícil.";
+    expect(g("U76.L01.a08", opening).correct).toBe(true);
+    expect(g("U76.L01.a08", opening.replace("Voy a dividir mi exposición en tres partes: en primer lugar, qué hacemos; después, un día normal; y al final, lo más difícil.", "Es un trabajo que me gusta mucho y que tiene muchas cosas interesantes que contar.")).correct).toBe(false);
+    expect(g("U76.L01.a08", "Buenas tardes a todos. Hoy les voy a hablar de cómo organizamos el trabajo desde casa en mi equipo, que es un tema que me interesa mucho y que creo que les va a gustar bastante.")).toMatchObject({ correct: false, errorTag: "partes-sin-anunciar" });
+  });
+
+  test("prosody marked in writing", () => {
+    expect(g("U76.L02.a04", "El primer HALLAZGO / me sorprendió. // Casi nadie mencionó la distancia. // Lo que importaba / era la calidad de las banquetas.").correct).toBe(true);
+    expect(g("U76.L02.a04", "El primer hallazgo me sorprendió. Casi nadie mencionó la distancia. Lo que importaba era la calidad de las banquetas.")).toMatchObject({ correct: false, errorTag: "lectura-de-corrido" });
+    expect(g("U76.L02.a04", "El primer hallazgo / me sorprendió. // Casi nadie mencionó la distancia. // Lo que importaba / era la calidad de las banquetas.").correct).toBe(false);
+    expect(g("U76.L02.a04", "EL PRIMER HALLAZGO / ME SORPRENDIÓ. // CASI NADIE mencionó la distancia. // Lo que importaba era la calidad de las banquetas.").correct).toBe(false);
+    expect(g("U76.L02.a06", "Buenos días. // Hoy les voy a hablar / de mi trabajo en el HOSPITAL. // Son tres partes.").correct).toBe(true);
+    expect(g("U76.L02.a06", "Buenos días. Hoy les voy a hablar de mi trabajo en el HOSPITAL. Son tres partes.").correct).toBe(false);
+  });
+
+  test("answers to the audience", () => {
+    expect(g("U76.L03.a04", "Si entiendo bien, me pregunta si sirve en un equipo pequeño. Sí, porque con pocas personas es más fácil ponerse de acuerdo.").correct).toBe(true);
+    expect(g("U76.L03.a04", "Sí, funciona igual en cualquier empresa, grande o chica, sin problema.").correct).toBe(false);
+    expect(g("U76.L03.a05", "No lo sé con exactitud; lo consulto y le escribo mañana.").correct).toBe(true);
+    expect(g("U76.L03.a05", "Ahorró como dos millones de pesos en un año, más o menos.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
+    expect(g("U76.L03.a05", "Es una muy buena pregunta. Más o menos un treinta por ciento, pero no tengo el dato exacto aquí.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
+    expect(g("U76.L03.a05", "No tengo el dato aquí, pero fue como el 20 %.").correct).toBe(false);
+    expect(g("U76.L03.a06", "Es cierto que es una duda común. Sin embargo, nuestros resultados no bajaron en todo el año.").correct).toBe(true);
+    expect(g("U76.L03.a06", "No, eso no es cierto. La gente trabaja igual o más desde casa.")).toMatchObject({ correct: false, errorTag: "respuesta-seca" });
+  });
+
+  test("Unit 76 check", () => {
+    expect(g("U76.L04.a02", "Hoy les voy a").correct).toBe(true);
+    expect(g("U76.L04.a03", "Para terminar")).toMatchObject({ correct: false, errorTag: "transicion-cierre" });
+    expect(g("U76.L04.a04", "lleven").correct).toBe(true);
+    const outline = "Buenas noches, vecinos. Hoy les quiero presentar el proyecto de composta del edificio. Mi exposición tiene dos partes: primero, qué es la composta; después, cómo vamos a organizarnos. Pasemos ahora a lo práctico: cada piso tendrá un bote. Lo más importante es esto: no cuesta nada. Muchas gracias por su atención.";
+    expect(g("U76.L04.a06", outline).correct).toBe(true);
+    expect(g("U76.L04.a06", outline.replace(" Muchas gracias por su atención.", "")).correct).toBe(false);
+    expect(g("U76.L04.a07", "Todavía no sabemos, la administración está cotizando; en cuanto lo sepa, se lo hago llegar.").correct).toBe(true);
+    expect(g("U76.L04.a07", "Van a ser como cincuenta pesos más al mes, más o menos.")).toMatchObject({ correct: false, errorTag: "dato-inventado" });
+    expect(g("U76.L04.a08", "Tiene razón, el estacionamiento está lleno. Los botes van en el patio de atrás.").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 77", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("reading the story", () => {
+    expect(g("U77.L01.a05", "Because Julián asked her to, and she still hopes he will come back.").correct).toBe(true);
+    expect(g("U77.L01.a07", "Creo que es la esposa de Julián y su hijo, porque el niño tiene el mismo remolino.").correct).toBe(true);
+    expect(g("U77.L01.a07", "Una vecina nueva.").correct).toBe(false);
+    expect(g("U77.L01.a08", "Que Julián murió o no va a volver.").correct).toBe(true);
+    const really = "Más que de una llave, el cuento habla de la soledad de quien se queda. Doña Amparo convierte la espera en una rutina para no perder la esperanza. Al final entendemos que esa espera fue su manera de querer.";
+    expect(g("U77.L01.a10", really).correct).toBe(true);
+    expect(g("U77.L01.a10", "Más que de una llave, el cuento habla de la soledad de quien se queda y de cómo doña Amparo convierte la espera en una rutina para no perder la esperanza.").correct).toBe(false);
+    expect(g("U77.L01.a10", "Hay que cumplir siempre las promesas.")).toMatchObject({ correct: false, errorTag: "moraleja" });
+    expect(g("U77.L01.a10", "Es la historia de una señora. Doña Amparo barría el patio de la vecindad todos los días. Al final llega una muchacha y ella espera.").correct).toBe(false);
+  });
+
+  test("narrators and tones", () => {
+    expect(g("U77.L02.a08", "Es irónica: dice que el mercado se va a remodelar como cada año desde 1994.").correct).toBe(true);
+    expect(g("U77.L02.a08", "Es un mercado muy bonito.").correct).toBe(false);
+    const neutral = "Doña Licha está detrás de sus jitomates, que ordena en pirámides. Los turistas compran algo, prueban un chapulín y luego se van.";
+    expect(g("U77.L02.a10", neutral).correct).toBe(true);
+    expect(g("U77.L02.a10", neutral.replace("prueban un chapulín", "prueban un chapulín con cara de valentía")).correct).toBe(false);
+    expect(g("U77.L02.a10", "Doña Licha ya está sentada detrás de sus jitomates, que acomoda en pirámides con una precisión de arquitecta que nadie le ha pedido. Compran un recuerdo, prueban un chapulín con cara de valentía y se van convencidos de haber conocido México.")).toMatchObject({ correct: false, errorTag: "tono-ironico" });
+  });
+
+  test("Unit 77 check", () => {
+    expect(g("U77.L04.a02", "Porque don Efrén la espera.").correct).toBe(true);
+    expect(g("U77.L04.a02", "Porque corre muy rápido.").correct).toBe(false);
+    expect(g("U77.L04.a07", "First person, the nurse; the tone is tired but tender, like the bus as «una cocina encendida».").correct).toBe(true);
+    const value = "Lo más logrado del cuento es la voz de la narradora, porque nunca dice lo que siente y aun así lo entendemos todo. También me parece muy acertado el detalle del radio: un gesto pequeño cierra la historia sin palabras. Me parece menos convincente que la enfermera no sospeche nada en tres años.";
+    expect(g("U77.L04.a08", value).correct).toBe(true);
+    expect(g("U77.L04.a08", value.replace("porque nunca dice", "y nunca dice")).correct).toBe(false);
+    expect(g("U77.L04.a08", value + " Antes de llegar a la colonia ya estaba dormida, y soñé que alguien manejaba con cuidado.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 78", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("absolute constructions and the perfect infinitive", () => {
+    expect(g("U78.L01.a07", "Concluidas las encuestas, se analizaron los datos.").correct).toBe(true);
+    expect(g("U78.L01.a07", "Terminado las encuestas, se analizaron los datos.")).toMatchObject({ correct: false, errorTag: "absoluta-concordancia" });
+    expect(g("U78.L01.a08", "Después de haber revisado la bibliografía, se planteó la hipótesis.").correct).toBe(true);
+    expect(g("U78.L01.a08", "Tras haber revisó la bibliografía, planteamos la hipótesis.")).toMatchObject({ correct: false, errorTag: "infinitivo-compuesto-forma" });
+    expect(g("U78.L01.a12", "Una vez analizados los datos, se observó que la gente camina poco.").correct).toBe(true);
+    expect(g("U78.L01.a12", "Checamos los datos y vimos que la gente casi no camina.")).toMatchObject({ correct: false, errorTag: "academico-coloquial" });
+    expect(g("U78.L01.a12", "Se revisaron los datos y vimos que la gente casi no camina.").correct).toBe(false);
+    const project = "Este trabajo analiza la participación de los vecinos en las juntas de la colonia. Tras haber revisado las actas del último año, se observa que solo asisten unas veinte personas. Cabe señalar que casi todas son mayores de sesenta años.";
+    expect(g("U78.L01.a13", project).correct).toBe(true);
+    expect(g("U78.L01.a13", project.replace("Tras haber revisado las actas del último año, se", "Revisamos las actas del último año y se")).correct).toBe(false);
+  });
+
+  test("academic vocabulary and the field", () => {
+    expect(g("U78.L02.a04", "aborda").correct).toBe(true);
+    expect(g("U78.L02.a04", "dirige")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U78.L02.a06", "en la medida en que").correct).toBe(true);
+    const field = "En la escuela primaria donde trabajo, uno de los problemas más serios es el rezago en lectura. A partir de las evaluaciones del último ciclo, se observa que casi la mitad de los alumnos de tercer grado no comprende un texto breve. En cuanto a las causas, conviene destacar la falta de libros en casa y el poco tiempo de lectura en el aula. Este problema debe abordarse pronto, en la medida en que afecta todo el aprendizaje posterior de los niños.";
+    expect(g("U78.L02.a14", field).correct).toBe(true);
+    expect(g("U78.L02.a14", field.replace("En la escuela primaria", "Neta, en la escuela primaria")).correct).toBe(false);
+  });
+
+  test("a report, and the C1.3 course check", () => {
+    const library = find("U78.L04.a12").answers[0];
+    const extra = " Discusión. Estos resultados coinciden con los de otras bibliotecas públicas del estado, donde el cambio de horario ha sido la medida más eficaz. Sin embargo, conviene recordar que la difusión requiere un presupuesto propio, que hoy no existe. Por ello, cualquier propuesta deberá acompañarse de un plan de financiamiento realista, con metas claras y con indicadores que permitan medir el número de visitantes cada mes, así como su edad y el motivo de su visita. Sin estos datos, será difícil saber si las medidas propuestas dan resultado y si conviene mantenerlas en el siguiente año.";
+    expect(g("U78.L03.a05", library + extra).correct).toBe(true);
+    expect(g("U78.L03.a05", library).correct).toBe(false); // under 400 words
+    expect(g("U78.L03.a05", (library + extra).replace(/se recomienda/g, "convendría").replace(/se sugiere/g, "convendría").replace("Recomendaciones.", "Ideas.")).correct).toBe(false);
+    expect(g("U78.L04.a02", "Por la carga de tareas.").correct).toBe(true);
+    expect(g("U78.L04.a06", "Third person; her thoughts in free indirect style.").correct).toBe(true);
+    expect(g("U78.L04.a06", "Marina, en primera persona.").correct).toBe(false);
+    expect(g("U78.L04.a07", "El estudio realizado en tres secundarias muestra una caída en la lectura. Sin embargo, los autores no la atribuyen al desinterés. Tres factores la explican: la carga de tareas, el celular y la falta de tiempo.").correct).toBe(true);
+    expect(g("U78.L04.a07", "El estudio, realizado en tres secundarias, muestra una caída en la lectura; sin embargo los autores no la atribuyen al desinterés. Tres factores la explican: la carga de tareas, el celular y la falta de tiempo.")).toMatchObject({ correct: false, errorTag: "marcador-sin-coma" });
+    expect(g("U78.L04.a10", "Se constató que los jóvenes leen bastante en el teléfono.").correct).toBe(true);
+    expect(g("U78.L04.a10", "Vimos que los chavos leen un buen de cosas en el cel.")).toMatchObject({ correct: false, errorTag: "academico-coloquial" });
+    expect(g("U78.L04.a11", "El aumento del horario de las bibliotecas escolares mejoró la lectura de los alumnos.").correct).toBe(true);
+    expect(g("U78.L04.a12", library.replace("Una vez analizados los datos, puede", "Después de ver los datos, puede")).correct).toBe(false);
+    expect(g("U78.L04.a12", library.replace("Según la encuesta, el", "El")).correct).toBe(false); // no source cited
+  });
+});
+
+describe("grading in Unit 79", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+
+  test("integration practice", () => {
+    expect(g("U79.L01.a05", "Memo says no, politely, with excuses.").correct).toBe(true);
+    const summary = "El autor se burla de la costumbre de convocar juntas para todo: un empleado promedio pierde muchas horas semanales en reuniones inútiles. Acepta que algunos asuntos difíciles requieren hablar en persona, aunque sugiere resolver casi todo por correo y dejar las reuniones para los momentos en que de verdad hacen falta.";
+    expect(g("U79.L01.a07", summary).correct).toBe(true);
+    expect(g("U79.L01.a07", summary + " Dentro de la junta todos asienten, toman notas que nunca volverán a leer.").correct).toBe(false);
+  });
+
+  test("a conversation whose register changes", () => {
+    expect(g("U79.L03.a02", "Buenas noches, licenciada Ortega. Muchas gracias por invitarnos; le deseamos lo mejor.").correct).toBe(true);
+    expect(g("U79.L03.a02", "¡Hola, Carmen! ¿Cómo estás? Te ves muy bien.").correct).toBe(false);
+    expect(g("U79.L03.a03", "Claro, Carmen, gracias. Te vamos a extrañar.").correct).toBe(true);
+    expect(g("U79.L03.a03", "Muchas gracias, licenciada. Usted siempre ha sido muy amable con nosotros.")).toMatchObject({ correct: false, errorTag: "tu-usted" });
+    expect(g("U79.L03.a04", "Jaja, no, Beto, ni me veas. Mejor brindemos.").correct).toBe(true);
+    expect(g("U79.L03.a06", "Ay, Carmen, qué difícil. Ojalá tu mamá se mejore pronto.").correct).toBe(true);
+    expect(g("U79.L03.a06", "Ay, qué pena. Deberías llevarla con un especialista aquí en la ciudad.")).toMatchObject({ correct: false, errorTag: "pesame-consejo" });
+    expect(g("U79.L03.a07", "Levanto mi copa por Carmen, una jefa que siempre nos escuchó. Que te vaya muy bien en Mérida y recuerda que aquí tienes tu casa. ¡Salud!").correct).toBe(true);
+    expect(g("U79.L03.a07", "Levanto mi copa por Carmen, una jefa que siempre nos escuchó y nos tuvo paciencia. ¡Salud!").correct).toBe(false);
+  });
+
+  test("C1 level check", () => {
+    expect(g("U79.L04.a02", "Que la pregunta es quién puede elegir el teletrabajo, porque no todos pueden.").correct).toBe(true);
+    expect(g("U79.L04.a02", "Who can choose to work from home.").correct).toBe(false); // Spanish only in the level check
+    expect(g("U79.L04.a07", "tomó").correct).toBe(true);
+    expect(g("U79.L04.a07", "hizo")).toMatchObject({ correct: false, errorTag: "colocacion-calco" });
+    expect(g("U79.L04.a08", "llueve")).toMatchObject({ correct: false, errorTag: "aunque-modo-sentido" });
+    expect(g("U79.L04.a10", "Es")).toMatchObject({ correct: false, errorTag: "hendida-tiempo" });
+    expect(g("U79.L04.a12", "Me apena mucho, licenciado, pero el sábado no voy a poder. Si le parece, puedo quedarme el viernes hasta tarde.").correct).toBe(true);
+    expect(g("U79.L04.a12", "No puedo, el sábado es mi día libre.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+    expect(g("U79.L04.a12", "Me apena mucho, pero el sábado no voy a poder. Si quieres, me quedo el viernes hasta tarde.").correct).toBe(false);
+    expect(g("U79.L04.a13", "Ay, Fer, qué coraje: no alcancé boletos, se agotaron en diez minutos. ¿Y si vemos si abren otra fecha?").correct).toBe(true);
+    expect(g("U79.L04.a13", "No, ya se agotaron.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
   });
 });
