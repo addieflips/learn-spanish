@@ -719,6 +719,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*ahora bien, …*", "*sin que eso signifique que…*", "*quizá…; todavía no sé si…*"],
     placeholder: "Cuando hablo con…",
   },
+  {
+    id: "J.U88",
+    unit: "U88",
+    title: "Una obra que me explica México",
+    prompt: "Elige una película, una canción, un libro, una pintura o un lugar de México que te haya marcado. Sitúalo (quién, cuándo), di qué te llamó la atención y qué te enseñó de México o de ti. Sin copiar letras: con tus palabras.",
+    tryToUse: ["*hay que situarla en…*", "*lo que llama la atención es…*", "*¿no es esa también una manera de…?*"],
+    placeholder: "La primera vez que vi…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

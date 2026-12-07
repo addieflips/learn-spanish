@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86", "U87"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86", "U87", "U88"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -111,6 +111,7 @@ describe("lesson content", () => {
     expect(UNITS[84].lessons.map((l) => l.id)).toEqual(lessonIds("U85", 4));
     expect(UNITS[85].lessons.map((l) => l.id)).toEqual(lessonIds("U86", 6));
     expect(UNITS[86].lessons.map((l) => l.id)).toEqual(lessonIds("U87", 4));
+    expect(UNITS[87].lessons.map((l) => l.id)).toEqual(lessonIds("U88", 5));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4888,5 +4889,63 @@ describe("grading in Unit 87", () => {
     const para = model("U87.L04.a07").replace("Cuando leí el hilo", "Al leer el hilo");
     expect(g("U87.L04.a07", para).correct).toBe(true);
     expect(g("U87.L04.a07", para.replace(/Brandon, por su parte,[^.]*\./, "").replace("Rogelio ve", "Un comentarista ve")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 88", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+  // The rubric's own rules, without the guard against copying the model (as in "C1 model answers").
+  const rule = (id: string, text: string) => {
+    const m = model(id);
+    const pattern = find(id).pattern!.split(notCopy(m)).join("").split(noCopyFrom(m)).join("");
+    const tidy = text.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+    return new RegExp(pattern, "iu").test(tidy);
+  };
+
+  test("referents, not the literal reading", () => {
+    expect(c("U88.L01.a06", 1)).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L01.a10", "Que doña Chayo fue a la Basílica.")).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L01.a10", "Que perdió su lugar porque se levantó.").correct).toBe(true);
+    expect(g("U88.L01.a11", "Celebró la Independencia.")).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L01.a11", "Se quejó muy fuerte.").correct).toBe(true);
+    expect(g("U88.L01.a13", model("U88.L01.a13").replace("Es una broma", "Es un chiste")).correct).toBe(true);
+    expect(c("U88.L02.a02", 1)).toMatchObject({ correct: false });
+  });
+
+  test("satire read as satire", () => {
+    expect(c("U88.L03.a02", 1)).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    expect(g("U88.L03.a06", "Da consejos para que los funcionarios contesten mejor.")).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    expect(g("U88.L03.a06", "Critica a los funcionarios que hablan sin decir nada.").correct).toBe(true);
+    const advice = model("U88.L03.a11").replace("lejana, redonda", "muy lejana y redonda");
+    expect(g("U88.L03.a11", advice).correct).toBe(true);
+    expect(g("U88.L03.a11", advice.replace("prometa", "promete").replace("no se preocupe", "no te preocupes")).correct).toBe(false);
+    expect(g("U88.L03.a11", `${advice} Como hace Sheinbaum.`).correct).toBe(false);
+  });
+
+  test("the cultural commentary (rubric H)", () => {
+    const mural = model("U88.L04.a04").replace("A primera vista", "Al primer vistazo");
+    expect(rule("U88.L04.a04", mural)).toBe(true);
+    expect(g("U88.L04.a04", mural).correct).toBe(false); // six words in a row from the model
+    // No context: the year and the painter removed.
+    expect(rule("U88.L04.a04", mural.replace(/desde 1987[^.]*\. Lo pintó Rosa Tejeda[^.]*\. Hay que situarlo en esa época/, "desde hace mucho. Hay que mirarlo con calma").replace("Los muralistas de la primera mitad del siglo XX", "Otros muralistas").replace("la pintora", "quien lo hizo").replace("posó para la pintora", "posó para el mural").replace("Tejeda pintó manos", "Hay manos").replace("Tejeda, en cambio, pintó", "Aquí, en cambio, aparecen"))).toBe(false);
+    // One observation only.
+    expect(rule("U88.L04.a04", mural.replace("Lo que llama la atención, en primer lugar, es", "Se ve").replace("En segundo lugar, la", "La").replace("Por otra parte, el", "El"))).toBe(false);
+    expect(g("U88.L04.a03", "Es una canción de 1955 que compuso un músico de Veracruz para una película de la Época de Oro. Hay que situarla en los años en que la radio llevaba la música jarocha a todo el país y las orquestas tocaban en los salones de baile.").correct).toBe(true);
+    expect(g("U88.L04.a03", "Es una canción muy bonita que me gusta mucho y que oigo cuando voy en el camión con mis amigos de la escuela, porque tiene un ritmo alegre que nos pone de buen humor a todos los que vamos dentro.").correct).toBe(false);
+  });
+
+  test("the C2.2 course check", () => {
+    expect(g("U88.L05.a02", "De Monterrey: dice troca y raite.").correct).toBe(true);
+    expect(g("U88.L05.a05", "Porque Quique traicionó a México.")).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L05.a07", "Que los ciudadanos deben ser más pacientes.")).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    const reflection = model("U88.L05.a10").replace("Al principio pensé", "Primero pensé");
+    expect(g("U88.L05.a10", reflection).correct).toBe(true);
+    expect(g("U88.L05.a10", reflection.replace(/\?$/, "").replace(/ Quizá por eso[^.]*\.?$/, " Por eso la sobremesa dura tanto.")).correct).toBe(false);
+    const short = model("U88.L05.a11").replace("La historia es sencilla", "El argumento es sencillo");
+    expect(rule("U88.L05.a11", short)).toBe(true);
+    expect(rule("U88.L05.a11", short.replace(/¿Dónde se juntan[^?]*\?/, "Los vecinos ya no se juntan."))).toBe(false); // no figure of its own
   });
 });
