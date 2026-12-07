@@ -8,27 +8,27 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6659 |
-| Sentidos (conceptos) | 6678 |
+| Entradas | 6740 |
+| Sentidos (conceptos) | 6760 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2637 |
-| Ejemplos | 8023 |
+| Formas (género, artículo, plural, verbo) | 2671 |
+| Ejemplos | 8105 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 354 |
-| Grupos pedagógicos | 41 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2387 |
-| Entradas por tipo | expresion 753 · palabra 4304 · pregunta 384 · frase 1036 · colocacion 121 · patron 61 |
+| Grupos pedagógicos | 49 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2672 |
+| Entradas por tipo | expresion 776 · palabra 4357 · pregunta 386 · frase 1036 · colocacion 121 · patron 64 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1195 |
-| Con prerrequisitos | 271 |
-| Diálogos de las lecciones indexados | 976 (2582 líneas) |
-| Mazos como vistas (con unidades sugeridas) | 285 (82) |
+| Con prioridad del currículo (VF1) | 1374 |
+| Con prerrequisitos | 327 |
+| Diálogos de las lecciones indexados | 1179 (2946 líneas) |
+| Mazos como vistas (con unidades sugeridas) | 285 (85) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 0 (0) |
 | Errores | 0 |
-| Avisos | 181 |
+| Avisos | 192 |
 
 ## 2. Cobertura de los campos
 
@@ -36,14 +36,14 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1195 | 18 % |
-| Categoría | 6609 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 1374 | 20 % |
+| Categoría | 6691 | 99 % |
 | Definición en español | 676 | 10 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3627 | 54 % |
+| Sílaba tónica | 3667 | 54 % |
 | Dos ejemplos o más | 675 | 10 % |
 | Colocaciones | 243 | 4 % |
-| Situación | 1129 | 17 % |
+| Situación | 1296 | 19 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
 | Imagen | 0 | 0 % |
@@ -58,34 +58,34 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | A1 | 468 |
 | A2 | 345 |
 | B1 | 103 |
-| B2 | 36 |
-| C1 | 0 |
+| B2 | 37 |
+| C1 | 178 |
 | C2 | 0 |
-| Sin asignar | 5464 |
+| Sin asignar | 5367 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1348 |
-| Acciones y actividades | 927 |
-| Interacción social y conversaciones | 873 |
-| Descripciones y características | 377 |
+| Trabajo y estudios | 1357 |
+| Acciones y actividades | 929 |
+| Interacción social y conversaciones | 903 |
+| Descripciones y características | 380 |
 | Ideas y conceptos | 278 |
-| Palabras para unir y relacionar | 265 |
-| Personas y relaciones | 258 |
-| Compras y dinero | 250 |
+| Palabras para unir y relacionar | 274 |
+| Personas y relaciones | 259 |
+| Compras y dinero | 251 |
 | Hogar y objetos cotidianos | 217 |
-| Tiempo, fechas y calendario | 206 |
+| Tiempo, fechas y calendario | 210 |
 | Salud y bienestar | 205 |
-| Tecnología y comunicación | 178 |
-| Comida y bebidas | 177 |
-| Emociones y sentimientos | 169 |
-| Ocio, deportes y cultura | 159 |
+| Tecnología y comunicación | 179 |
+| Comida y bebidas | 178 |
+| Emociones y sentimientos | 170 |
+| Ocio, deportes y cultura | 164 |
+| Sociedad, noticias y gobierno | 156 |
 | Naturaleza y medioambiente | 146 |
-| Sociedad, noticias y gobierno | 144 |
-| Transporte y desplazamientos | 107 |
-| Lugares y ubicaciones | 88 |
+| Transporte y desplazamientos | 108 |
+| Lugares y ubicaciones | 90 |
 | Cuerpo y cuidado personal | 76 |
 | Números y cantidades | 71 |
 | (sin categoría) | 50 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 119 en total, 0 en borrador, 119 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 201 en total, 0 en borrador, 201 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 
@@ -122,7 +122,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 82 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 93 |
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
@@ -131,7 +131,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `error-frecuente`, `funcion`, `cambio`, `enlace-ambiguo`.
 
-### El ejemplo no muestra la palabra (82)
+### El ejemplo no muestra la palabra (93)
 
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
 - `ciudad-supermercado` «supermercado» no aparece en «Paso al súper por leche.»
@@ -193,7 +193,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `avanzado-modismos-llover-sobre-mojado` «llover sobre mojado» no aparece en «Perdí el trabajo y luego se enfermó mi mamá: llueve sobre mojado.»
 - `avanzado-modismos-dar-en-el-clavo` «dar en el clavo» no aparece en «Diste en el clavo con el regalo; le encantó.»
 - `avanzado-modismos-estar-como-pez-en-el-agua` «estar como pez en el agua» no aparece en «En la cocina mi papá está como pez en el agua.»
-- … y 22 más.
+- … y 33 más.
 
 ### Sentido sin categoría (50)
 
