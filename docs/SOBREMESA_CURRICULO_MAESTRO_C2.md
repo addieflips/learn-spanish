@@ -215,9 +215,9 @@ Un hablante de C1 escribe un correo formal impecable, pero un contrato de renta 
 - **Objetivo:** entender un chat y unas publicaciones de redes de jóvenes mexicanos (reconocimiento).
 - **Previo:** muletillas y coloquialismos de B1–C1 (*¿neta?, ¡qué padre!, güey* solo receptivo).
 - **Concepto principal:** rasgos del habla juvenil y de internet (registro, nivel 4–5 receptivo) [V].
-- **Explicación:** «Los jóvenes no hablan "mal": hablan para su grupo, rápido y con humor. Cuatro mecanismos: acortar (*porfa, finde, profe, depa, xfa, q, tqm*), tomar del inglés y adaptarlo (*cringe, stalkear, el crush, hacer un live*), dar sentido nuevo a palabras de siempre (*está cañón, qué oso, me late, está de pelos*), y fórmulas de redes (*jajaja, alv* evitado, *ntp, ksyo*).» Se dan solo formas limpias y extendidas, cada una con etiqueta: región, registro, edad aproximada y **fecha de revisión** (CC2-10).
+- **Explicación:** «Los jóvenes no hablan "mal": hablan para su grupo, rápido y con humor. Cuatro mecanismos: acortar (*porfa, finde, profe, depa, xfa, q, tqm*), tomar del inglés y adaptarlo (*cringe, stalkear, el crush, hacer un live*), dar sentido nuevo a palabras de siempre (*está cañón, qué oso, me late, está de pelos*), y abreviaturas de chat (*jajaja, ntp, tqm*). Además, palabras de siempre con un uso propio del habla joven: *mi jefa / mi jefe* (mi mamá, mi papá).» Se dan solo formas limpias y extendidas, cada una con etiqueta: región, registro, edad aproximada y **fecha de revisión** (CC2-10).
 - **Ejemplos (texto modelo):** el chat del grupo del sobrino de Toño, Emi (16 años), organizando ir a una tocada; tres publicaciones de una cuenta de reseñas de tacos inventada. Sin groserías explícitas; donde un chat real tendría una, el texto pone *[grosería]* y la lección explica que existe sin escribirla (CU5).
-- **Vocabulario:** solo receptivo (≤14): *porfa, finde, depa, qué oso, está cañón, me late, de pelos, el crush, stalkear, cringe, ntp (no te preocupes), tqm (te quiero mucho), ksyo (qué sí o qué, interjección de duda, etiquetada [V]), la tocada*.
+- **Vocabulario:** solo receptivo (≤14): *porfa, finde, depa, qué oso, está cañón, me late, de pelos, el crush, stalkear, cringe, ntp (no te preocupes), tqm (te quiero mucho), la tocada, mi jefa* (mi mamá).
 - **Errores frecuentes:** usar estas formas fuera de su grupo o con quien no corresponde; leer *qué oso* como un animal; tomar *está cañón* como algo bueno (es «difícil, fuerte»).
 - **Práctica guiada:** emparejar abreviatura y forma completa (OM, práctica).
 - **Práctica independiente:** preguntas abiertas: ¿a qué hora quedan?, ¿por qué Emi dice *qué oso*?, ¿qué opina la cuenta de los tacos de suadero? (LG); reescribir tres mensajes del chat en español estándar (TS, la forma estándar es abierta).
@@ -258,7 +258,7 @@ Un hablante de C1 escribe un correo formal impecable, pero un contrato de renta 
 |---|---|---|
 | Contratos | *el arrendador, el arrendatario, la renta, el depósito en garantía, la cláusula, rescindir, el incumplimiento, el aval, la penalización, el plazo, el monto* | *el inmueble, la vigencia, la prórroga, subarrendar, el fiador, las partes* |
 | Fórmulas | *de conformidad con, queda obligado a, el lenguaje claro* | *por medio del presente, en lo sucesivo, sin perjuicio de, salvo pacto en contrario* |
-| Juvenil y redes | — | *porfa, finde, depa, qué oso, está cañón, me late, de pelos, el crush, stalkear, cringe, ntp, tqm, la tocada* |
+| Juvenil y redes | — | *porfa, finde, depa, qué oso, está cañón, me late, de pelos, el crush, stalkear, cringe, ntp, tqm, la tocada, mi jefa* |
 
 **Mazos de repaso:** `avanzado-lenguaje-formal`, `avanzado-negocios-y-finanzas`, `frases-avanzado-expresiones-naturales`.
 
