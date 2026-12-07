@@ -6,6 +6,54 @@ sections rather than rewriting someone else's.
 
 ---
 
+## C2 master curriculum (December 7, 2026)
+
+`docs/SOBREMESA_CURRICULO_MAESTRO_C2.md` details C2 lesson by lesson, the way
+the C1 master curriculum did C1. Documentation only: no code, database,
+screens or design changed.
+
+### What it contains
+
+- 10 units (U80–U89, numbering continues from C1) in the two Tarjeta 04
+  courses, **42 lessons**, each with the 14 fields:
+  - C2.1 «Estilo y registro», Units 80–84, 19 lessons (legal, administrative
+    and youth/internet registers, plain-language rewriting; future
+    subjunctive and literary tenses for recognition, *-ra / -se*, G100–G102;
+    rhetorical devices, G103; one text for three audiences, the *crónica*,
+    a style-revision workshop; mediation between registers and between
+    Spanish and English, written interpreting; course check U84.L03);
+  - C2.2 «Variación y cultura profunda», Units 85–89, 23 lessons (the
+    regional varieties of Mexico and the Indigenous languages; Spain, the
+    Caribbean, River Plate, Andes, Central America and US Spanish, all for
+    recognition, never marked wrong; prestige, stigma, loanwords and
+    Spanglish; historical and cultural references, film and music, political
+    satire without taking sides; final project split into three lessons;
+    course check U88.L05; C2 level check U89.L04).
+- Cross-cutting sections as in C1, plus **C2 rubrics** (§10.3, M3): C1's
+  E–H at C2 level and two new ones (I mediation, J style and rhetoric).
+
+### Decisions (recommendations applied, CC2-1 to CC2-16)
+
+Two lessons added (the final project split into three); C2.2 gets a course
+check; no English notes in explanations (English only as mediation
+material); comprehension answers always in Spanish; open objectives show
+«Logrado por reglas · pendiente de revisión» until global marking is
+validated (Tarjeta 04 §8.N); long-answer limit rises to 8,000 characters
+with U83.L02; listening to accents waits for reviewed audio and is never
+shown as achieved; real films, songs and books are named, never reproduced;
+satire is about bureaucracy in general, with no parties or real people.
+Full list in §15.2.
+
+### Still to do
+
+The lessons themselves (one PR per unit), listening parts (wait for audio,
+and C2.2 needs voices from each variety), the ◐ rubric points (wait for the
+tutor), and the specialist reviews in §15.1. Tarjeta 04 calls the Mexican
+dialectology review of Unit 85 mandatory: like earlier [V] content, the
+lessons go live marked for review, and that review is still owed.
+
+---
+
 ## C1 lessons: Unit 79, Comprobación de nivel C1 (December 4, 2026)
 
 `src/lib/curriculum/units/unit-79.ts` has 4 lessons (U79.L01–L04), from Unidad 79 of the C1 curriculum. No new concepts. With it, **all of C1 (Units 65–79) is built**.
