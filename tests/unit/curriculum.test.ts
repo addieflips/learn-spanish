@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -108,6 +108,7 @@ describe("lesson content", () => {
     expect(UNITS[81].lessons.map((l) => l.id)).toEqual(lessonIds("U82", 4));
     expect(UNITS[82].lessons.map((l) => l.id)).toEqual(lessonIds("U83", 4));
     expect(UNITS[83].lessons.map((l) => l.id)).toEqual(lessonIds("U84", 3));
+    expect(UNITS[84].lessons.map((l) => l.id)).toEqual(lessonIds("U85", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4755,3 +4756,44 @@ describe("grading in Unit 84", () => {
 });
 
 
+
+describe("grading in Unit 85", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("accents: place and a reason, never a ranking", () => {
+    expect(g("U85.L01.a08", "Del norte, de Sonora: la ch suena como sh.").correct).toBe(true);
+    expect(g("U85.L01.a08", "Del centro, de la capital.").correct).toBe(false);
+    expect(g("U85.L01.a09", "De Veracruz: se come la s final.").correct).toBe(true);
+    expect(g("U85.L01.a10", "De Yucatán, porque dice pam en vez de pan.").correct).toBe(true);
+    expect(c("U85.L01.a06", 1)).toMatchObject({ correct: false, errorTag: "variedad-jerarquia" });
+  });
+
+  test("regional words: understood, and Mexican hasta", () => {
+    expect(g("U85.L02.a04", "me dio un aventón").correct).toBe(true);
+    expect(g("U85.L02.a04", "me dio un regalo").correct).toBe(false);
+    expect(g("U85.L02.a08", "de inmediato").correct).toBe(true);
+    expect(g("U85.L02.a09", "Abre a las diez.").correct).toBe(true);
+    expect(g("U85.L02.a09", "Antes de las diez, porque a las diez cierra.")).toMatchObject({ correct: false, errorTag: "hasta-sentido" });
+    const cousin = model("U85.L02.a13");
+    expect(g("U85.L02.a13", cousin.replace(/camioneta/, "troca")).correct).toBe(false);
+  });
+
+  test("Indigenous languages are languages", () => {
+    expect(g("U85.L03.a07", "Porque tiene su propia gramática y literatura, y la ley lo reconoce como lengua nacional desde 2003.").correct).toBe(true);
+    expect(g("U85.L03.a07", "Porque es más antiguo.").correct).toBe(false);
+    expect(c("U85.L03.a04", 1)).toMatchObject({ correct: false, errorTag: "lengua-dialecto" });
+    const dialect = model("U85.L03.a11");
+    expect(g("U85.L03.a11", `${dialect} Los que dicen dialecto hablan mal.`).correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U85.L04.a05", "en una troca").correct).toBe(false);
+    expect(g("U85.L04.a06", "cocinado bajo tierra").correct).toBe(true);
+    expect(g("U85.L04.a07", "Antes de las once, porque a las once cierra.")).toMatchObject({ correct: false, errorTag: "hasta-sentido" });
+    expect(g("U85.L04.a09", "En España dicen pajita y no popote, y tomate en vez de jitomate.").correct).toBe(true);
+    expect(g("U85.L04.a09", "En España dicen popote.").correct).toBe(false);
+  });
+});

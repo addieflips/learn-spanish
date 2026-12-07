@@ -1767,6 +1767,27 @@ test("Unit 84: interpreting, with ahorita read as right now caught", async ({ pa
   await expectNoSideScroll(page);
 });
 
+test("Unit 85: accents by region, with a ranking of varieties caught", async ({ page }) => {
+  await page.goto("/unidad/u85");
+  await expect(page.getByRole("heading", { name: "Los Méxicos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u85-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Seis maneras de sonar mexicano", exact: true })).toBeVisible();
+  await next(page);
+  for (const answer of ["Del norte (Chihuahua, Sonora).", "La *s* final aspirada", "De Yucatán, por el contacto", "Del occidente (Jalisco)."]) {
+    await page.locator("label", { hasText: answer.replace(/\*/g, "") }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.locator("label", { hasText: "Que tiene razón" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

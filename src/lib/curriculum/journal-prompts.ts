@@ -695,6 +695,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*lo que quería decir era…*", "*aquí en México se acostumbra…*", "*le informamos que…; con el tiempo…*"],
     placeholder: "Una vez tuve que explicarle a…",
   },
+  {
+    id: "J.U85",
+    unit: "U85",
+    title: "Cómo se habla donde vivo",
+    prompt: "Describe cómo se habla en el lugar donde vives (o donde creciste): el acento, tres o cuatro palabras que no se usan en otras partes y qué significan, y alguna palabra que venga de una lengua originaria. ¿Cómo reacciona la gente de fuera cuando las oye?",
+    tryToUse: ["*aquí decimos… en lugar de…*", "*viene del náhuatl / del maya…*", "*se nota en que…*"],
+    placeholder: "Donde yo vivo, la gente…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
