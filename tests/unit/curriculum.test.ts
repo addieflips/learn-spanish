@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -106,6 +106,7 @@ describe("lesson content", () => {
     expect(UNITS[79].lessons.map((l) => l.id)).toEqual(lessonIds("U80", 4));
     expect(UNITS[80].lessons.map((l) => l.id)).toEqual(lessonIds("U81", 4));
     expect(UNITS[81].lessons.map((l) => l.id)).toEqual(lessonIds("U82", 4));
+    expect(UNITS[82].lessons.map((l) => l.id)).toEqual(lessonIds("U83", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4645,3 +4646,60 @@ describe("grading in Unit 82", () => {
     expect(g("U82.L04.a08", closing.replace("Vengan a comprar, vengan a platicar, vengan a enseñarles", "Compren, platiquen, enséñenles").replace(/ni las marchantas[^(]*\(enumeración\)/, "las marchantas, los diableros y los vecinos firmaron cartas al municipio y pintaron letreros")).correct).toBe(false);
   });
 });
+describe("grading in Unit 83", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("three readers: every version keeps every fact and its own form of address", () => {
+    expect(c("U83.L01.a04", 1)).toMatchObject({ correct: false, errorTag: "estilo-igual" });
+    const official = model("U83.L01.a07").replace("Sin otro particular", "Sin más por el momento");
+    expect(g("U83.L01.a07", official).correct).toBe(true);
+    // A version that loses the Sunday hours.
+    expect(g("U83.L01.a07", official.replace(" y por primera vez dará servicio los domingos, de 10:00 a 14:00 horas", "")).correct).toBe(false);
+    // tú slipping into the official letter.
+    expect(g("U83.L01.a07", official.replace("le envío un cordial saludo", "te mando un saludo")).correct).toBe(false);
+    const poster = model("U83.L01.a09").replace("¡Hola, lector o lectora!", "¡Hola, lectores!");
+    expect(g("U83.L01.a09", poster).correct).toBe(true);
+    expect(g("U83.L01.a09", poster.replace("Ven con tu familia", "Venga usted con su familia")).correct).toBe(false);
+  });
+
+  test("the two versions each carry both dates", () => {
+    const two = model("U83.L01.a05").replace("¡Regresamos más bonitos que nunca!", "¡Volvemos pronto!");
+    expect(g("U83.L01.a05", two).correct).toBe(true);
+    expect(g("U83.L01.a05", two.replace("Del 1 de marzo al 31 de mayo el mercado cierra", "Pronto el mercado cierra")).correct).toBe(false);
+  });
+
+  test("a chronicle shows scenes, a dialogue and declared figures, and is saved in the Journal", () => {
+    expect(c("U83.L02.a07", 1)).toMatchObject({ correct: false, errorTag: "cronica-sin-escena" });
+    expect(c("U83.L02.a08", 1)).toMatchObject({ correct: false, errorTag: "cronica-opinion" });
+    const chronicle = find("U83.L02.a11");
+    expect(chronicle).toMatchObject({ activityType: "JO", maxChars: 8000 });
+    const mine = model("U83.L02.a11").replace("A las siete de la mañana", "A las siete y media de la mañana");
+    expect(g("U83.L02.a11", mine).correct).toBe(true);
+    // No dialogue left.
+    const silent = mine.replace(/ —[^—]*—[^—]*—[^.]*\./g, ".").replace(/Le pregunto[^.]*\./, "").replace(/me explica que/, "cree que").replace(/me dice/g, "piensa");
+    expect(g("U83.L02.a11", silent).correct).toBe(false);
+    expect(g("U83.L02.a10", "En este texto voy a hablar de mi ciudad, que es muy bonita y tiene muchas cosas interesantes. ".repeat(6)).correct).toBe(false);
+  });
+
+  test("a revision needs three changes with their reasons", () => {
+    const revised = model("U83.L03.a07").replace("abre a las siete", "abre a las seis y media");
+    expect(g("U83.L03.a07", revised).correct).toBe(true);
+    expect(g("U83.L03.a07", revised.replace(/Cambios:.*$/, "Cambios: quité palabras y cambié otras.")).correct).toBe(false);
+    expect(find("U83.L03.a08")).toMatchObject({ activityType: "JO" });
+  });
+
+  test("the check: the fair for two readers, a scene and a revision", () => {
+    const post = model("U83.L04.a03").replace("¡Nos vemos en la plaza!", "¡Ahí nos vemos!");
+    expect(g("U83.L04.a03", post).correct).toBe(true);
+    expect(g("U83.L04.a03", post.replace("La entrada es libre.", "")).correct).toBe(false);
+    const scene = model("U83.L04.a04").replace("A las diez en punto", "A las diez y cinco");
+    expect(g("U83.L04.a04", scene).correct).toBe(true);
+    const revised = model("U83.L04.a05").replace("tres días", "tres días seguidos");
+    expect(g("U83.L04.a05", revised).correct).toBe(true);
+    expect(g("U83.L04.a05", revised.replace("llenó la plaza tres días seguidos", "estuvo muy padre y muy padre")).correct).toBe(false);
+  });
+});
+

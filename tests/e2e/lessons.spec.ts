@@ -1725,6 +1725,29 @@ test("Unit 82: figures of speech, with a comparison taken for a metaphor caught"
   await expectNoSideScroll(page);
 });
 
+test("Unit 83: three readers, with versions that only change the greeting caught", async ({ page }) => {
+  await page.goto("/unidad/u83");
+  await expect(page.getByRole("heading", { name: "Estilo propio", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u83-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Cinco preguntas antes de escribir", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Un oficio de usted" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Oraciones cortas, tú, palabras concretas" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Ninguno: el saludo basta" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

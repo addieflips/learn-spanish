@@ -9,7 +9,7 @@ import { timeLabel } from "./format";
 import { discardJournalDraft, saveJournalDraft, saveJournalEntry } from "~/server/functions";
 
 const AUTOSAVE_MS = 2000;
-export const MAX_ENTRY_CHARS = 5000;
+export const MAX_ENTRY_CHARS = 8000;
 
 type Status =
   | { kind: "idle" }

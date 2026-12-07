@@ -679,6 +679,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*¿quién no ha…?*", "*llegamos…; salimos…*", "*no es poca cosa…*"],
     placeholder: "Hace un año…",
   },
+  {
+    id: "J.U83",
+    unit: "U83",
+    title: "Lo que vi hoy",
+    prompt: "Una escena de tu día contada como crónica: un lugar, una hora, alguien que dijo algo, un detalle que se huele o se oye. Sin opinar: deja que la escena hable.",
+    tryToUse: ["*a las…, en la esquina…*", "*—…— me dijo*", "*huele a…; se oye…*"],
+    placeholder: "A las siete, en la parada del camión…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
