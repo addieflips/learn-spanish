@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -109,6 +109,7 @@ describe("lesson content", () => {
     expect(UNITS[82].lessons.map((l) => l.id)).toEqual(lessonIds("U83", 4));
     expect(UNITS[83].lessons.map((l) => l.id)).toEqual(lessonIds("U84", 3));
     expect(UNITS[84].lessons.map((l) => l.id)).toEqual(lessonIds("U85", 4));
+    expect(UNITS[85].lessons.map((l) => l.id)).toEqual(lessonIds("U86", 6));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4795,5 +4796,48 @@ describe("grading in Unit 85", () => {
     expect(g("U85.L04.a07", "Antes de las once, porque a las once cierra.")).toMatchObject({ correct: false, errorTag: "hasta-sentido" });
     expect(g("U85.L04.a09", "En España dicen pajita y no popote, y tomate en vez de jitomate.").correct).toBe(true);
     expect(g("U85.L04.a09", "En España dicen popote.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 86", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("another variety is never corrected as an error", () => {
+    expect(c("U86.L01.a02", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L01.a11", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L02.a02", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L04.a06", 1)).toMatchObject({ correct: false, errorTag: "registro" });
+  });
+
+  test("said in Mexican Spanish: Mexican words in, the other variety's out", () => {
+    expect(g("U86.L01.a12", "Se me olvidó el cel en el coche").correct).toBe(true);
+    expect(g("U86.L01.a12", "Se me olvidó el móvil en el carro").correct).toBe(false);
+    expect(g("U86.L01.a14", "¡Va! Nos vemos en mi depa y nos tomamos un jugo, ¡qué chido!").correct).toBe(true);
+    expect(g("U86.L01.a14", "¡Vale! Nos vemos en mi depa y nos tomamos un jugo, ¡qué chido!").correct).toBe(false);
+    expect(g("U86.L02.a10", "Vino con su jeva en el camión.").correct).toBe(false);
+    expect(g("U86.L03.a10", "Ven, mira: vos sabes que tienes que venir").correct).toBe(false);
+    expect(g("U86.L03.a11", "Oye, conseguí trabajo y me compré una pluma nueva.").correct).toBe(true);
+    // Mexican «mira» and «trae» are not the voseo «mirá» and «traé».
+    expect(g("U86.L03.a13", "Oye, ¿vienes el domingo a la alberca? Toma el camión de la avenida y bájate en la esquina. Trae tu pluma, que vamos a anotar los nombres del torneo. Avísame si puedes, porfa.").correct).toBe(true);
+    expect(g("U86.L03.a13", "Che, ¿vienes el domingo a la alberca? Toma el camión de la avenida y bájate en la esquina. Trae tu pluma, que vamos a anotar los nombres del torneo. Avísame si puedes, porfa.").correct).toBe(false);
+    expect(g("U86.L05.a13", "Devuélveme la llamada cuando llegue la cuenta.").correct).toBe(true);
+    expect(g("U86.L05.a13", "Llámame para atrás cuando llegue la cuenta.").correct).toBe(false);
+    expect(g("U86.L06.a08", "Les aparto lugar.").correct).toBe(true);
+  });
+
+  test("open answers: tact, tú, and the content", () => {
+    expect(g("U86.L01.a15", "Nuria, no pasa nada. En tu país coger es un verbo de todos los días, pero aquí en México tiene un sentido vulgar y por eso se rieron. Mejor di tomar el camión y todos te van a entender.").correct).toBe(true);
+    expect(g("U86.L01.a15", "Nuria, no pasa nada. En España coger es normal, pero aquí es vulgar. Mejor diga tomar el camión, usted me entiende, así todos le van a entender bien.").correct).toBe(false);
+    expect(g("U86.L02.a08", "Que salió hace poco y ya casi llega.").correct).toBe(true);
+    expect(g("U86.L02.a08", "Que va a salir más tarde.").correct).toBe(false);
+    expect(g("U86.L04.a13", "¡Sale, Héctor! A las dos te espero afuera del hotel y nos vamos a comer pupusas. ¿Vos querés que invite?").correct).toBe(false);
+    expect(g("U86.L06.a02", "De España, porque usa vosotros: venís y os.").correct).toBe(true);
+    expect(g("U86.L06.a07", "De Estados Unidos: dice parqueé la troca y mezcla inglés.").correct).toBe(true);
+    expect(g("U86.L06.a11", "Claro que sí, Florencia, te presto una pluma. Y me encantaría ir a cenar con ustedes esta noche.").correct).toBe(true);
+    expect(g("U86.L06.a11", "Claro que sí, Florencia, te presto una pluma. ¿Vos sabés a qué hora es la cena?").correct).toBe(false);
+    expect(g("U86.L06.a12", "Hola, Lucía, gracias por guardarnos sitio. Mañana llego a la sesión de las 10 sin falta.").correct).toBe(false);
   });
 });

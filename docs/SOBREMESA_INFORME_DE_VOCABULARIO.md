@@ -8,27 +8,27 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6899 |
-| Sentidos (conceptos) | 6919 |
+| Entradas | 6934 |
+| Sentidos (conceptos) | 6955 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2758 |
-| Ejemplos | 9590 |
+| Formas (género, artículo, plural, verbo) | 2780 |
+| Ejemplos | 9626 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 709 |
-| Grupos pedagógicos | 57 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 3034 |
-| Entradas por tipo | expresion 812 · palabra 4468 · pregunta 387 · frase 1036 · colocacion 122 · patron 74 |
+| Grupos pedagógicos | 58 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 3095 |
+| Entradas por tipo | expresion 815 · palabra 4500 · pregunta 387 · frase 1036 · colocacion 122 · patron 74 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1617 |
-| Con prerrequisitos | 366 |
-| Diálogos de las lecciones indexados | 1382 (4156 líneas) |
+| Con prioridad del currículo (VF1) | 1656 |
+| Con prerrequisitos | 368 |
+| Diálogos de las lecciones indexados | 1413 (4348 líneas) |
 | Mazos como vistas (con unidades sugeridas) | 285 (89) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 663 (0) |
 | Errores | 0 |
-| Avisos | 134 |
+| Avisos | 135 |
 
 ## 2. Cobertura de los campos
 
@@ -36,14 +36,14 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1617 | 23 % |
-| Categoría | 6850 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 1656 | 24 % |
+| Categoría | 6886 | 99 % |
 | Definición en español | 1339 | 19 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3736 | 54 % |
+| Sílaba tónica | 3745 | 54 % |
 | Dos ejemplos o más | 1338 | 19 % |
 | Colocaciones | 478 | 7 % |
-| Situación | 1502 | 22 % |
+| Situación | 1540 | 22 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
 | Imagen | 0 | 0 % |
@@ -60,31 +60,31 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | B1 | 103 |
 | B2 | 37 |
 | C1 | 309 |
-| C2 | 112 |
-| Sin asignar | 5283 |
+| C2 | 151 |
+| Sin asignar | 5280 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1407 |
+| Trabajo y estudios | 1408 |
+| Interacción social y conversaciones | 932 |
 | Acciones y actividades | 931 |
-| Interacción social y conversaciones | 925 |
 | Descripciones y características | 389 |
+| Ideas y conceptos | 288 |
 | Palabras para unir y relacionar | 283 |
-| Ideas y conceptos | 283 |
-| Personas y relaciones | 263 |
-| Compras y dinero | 260 |
-| Hogar y objetos cotidianos | 225 |
+| Personas y relaciones | 270 |
+| Compras y dinero | 262 |
+| Hogar y objetos cotidianos | 228 |
 | Tiempo, fechas y calendario | 213 |
 | Salud y bienestar | 208 |
-| Comida y bebidas | 181 |
-| Tecnología y comunicación | 180 |
+| Comida y bebidas | 185 |
+| Tecnología y comunicación | 183 |
 | Ocio, deportes y cultura | 178 |
 | Emociones y sentimientos | 174 |
 | Sociedad, noticias y gobierno | 166 |
 | Naturaleza y medioambiente | 146 |
-| Transporte y desplazamientos | 110 |
+| Transporte y desplazamientos | 114 |
 | Lugares y ubicaciones | 91 |
 | Cuerpo y cuidado personal | 76 |
 | Números y cantidades | 71 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 360 en total, 0 en borrador, 360 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 396 en total, 0 en borrador, 396 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 
@@ -123,7 +123,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 34 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 35 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 18 |
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
@@ -184,7 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `medio-mas-sustantivos-requisito` «requisito» (medio-mas-sustantivos)
 - `medio-mas-sustantivos-permiso` «permiso» (medio-mas-sustantivos)
 
-### El ejemplo no muestra la palabra (34)
+### El ejemplo no muestra la palabra (35)
 
 - `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
@@ -220,6 +220,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `v-abordar-un-tema` «abordar un tema» no aparece en «El estudio aborda la relación entre el transporte y la salud.»
 - `v-aspirar-la-s` «aspirar la s» no aparece en «En Veracruz mucha gente aspira la s al final de las palabras.»
 - `v-el-prestamo-linguistico` «préstamo lingüístico» no aparece en ««Tianguis» es un préstamo del náhuatl.»
+- `v-coger-el-autobus` «coger el autobús» no aparece en «Cojo el autobús a las ocho.»
 
 ### Traducción igual al español o verbo sin «to» (28)
 

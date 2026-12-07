@@ -1788,6 +1788,22 @@ test("Unit 85: accents by region, with a ranking of varieties caught", async ({ 
   await expectNoSideScroll(page);
 });
 
+test("Unit 86: another variety is never corrected as an error", async ({ page }) => {
+  await page.goto("/unidad/u86");
+  await expect(page.getByRole("heading", { name: "Las variedades del español", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u86-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "El español de España, para entenderlo", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Que es un error" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText("el perfecto se usa para lo que pasó hoy")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

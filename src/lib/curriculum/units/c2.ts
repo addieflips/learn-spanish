@@ -2,8 +2,9 @@
 // Spanish only (CC2-4), the C2 rubric note (CC2-6), and the checks for plain
 // language and mediation (rubric I). Server-only, like the units that use them.
 import type { Block, TypeActivity } from "../types";
+import { write } from "./a1";
 import { at } from "./a2";
-import { interpret } from "./c1";
+import { avoids, interpret, keeps } from "./c1";
 
 /**
  * The note for open texts checked with a C2 rubric (CC2-5, CC2-6, curriculum
@@ -124,3 +125,21 @@ export function figures(n: number): string {
 const COMMON = "(?:porque|cuando|tod[oa]s|nuestr[oa]s?|estamos|tenemos|siempre|quiero|queremos|ustedes|nosotr[oa]s|gracias|buen[oa]s|noches|tardes|hab[ií]a|desde|hasta|entre|sobre|donde|much[oa]s?|vamos|tambi[eé]n|todav[ií]a|estas?|estos?|aquí|ahora)";
 /** Rubric J, criterion 3 (speech): the last sentence repeats a word of five letters or more from the first. */
 export const OPEN_CLOSE = `(?=[^.?!]*?${EDGE_L}(?!${COMMON}${EDGE_R})(?<oc>${WORD}{5,})${EDGE_R}[\\s\\S]*[.?!:] [¡¿]?[^.?!]*${EDGE_L}\\k<oc>${EDGE_R}[^.?!]*[.?!]*$)`;
+
+// ---------------------------------------------------------------------------
+// Variation (Units 85–86): description without hierarchy.
+
+/** What a regional or foreign word or use means, written in general Spanish (TM, recognition). */
+export const meaning = (id: string, concept: string, prompt: string, model: string, pattern: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity =>
+  write(id, concept, prompt, [model], explanation, { activityType: "TM", direction: "receptiva", step: 5, placeholder: "en español general", long: true, pattern: `^${pattern}[^<>{}]{1,300}$`, ...extra });
+
+/** No hierarchy between varieties (variedad-jerarquia). */
+export const NO_HIERARCHY = avoids("(incorrect[oa]s?|mal hablad[oa]s?|hablan mal|habla mal|feo|fea|naco|naca|corrupt[oa]|peor|mejor)");
+
+/**
+ * A sentence from another variety said again in Mexican Spanish (TM,
+ * productive): every key must appear, and none of the other variety's words
+ * (`foreign`, exact whole words, accents included: *mirá* is caught, *mira* is not).
+ */
+export const inMexican = (id: string, concept: string, prompt: string, model: string, keys: string[], foreign: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity =>
+  write(id, concept, prompt, [model], explanation, { activityType: "TS", step: 5, placeholder: "en español mexicano", long: true, pattern: `^${keeps(...keys)}${avoids(foreign)}[^<>{}]{1,300}$`, ...extra });

@@ -16,9 +16,9 @@
 // interview with Yolanda Pech and the voice messages are originals.
 import { pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
-import { notCopy, own, words, wrapup, write } from "./a1";
+import { notCopy, own, words, wrapup } from "./a1";
 import { LONG_TEXT, avoids, keeps } from "./c1";
-import { understand } from "./c2";
+import { NO_HIERARCHY, meaning, understand } from "./c2";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_85_CONTENT_KEY = "sobremesa-lesson-content-u85";
@@ -66,13 +66,6 @@ const CARD = {
   tlapaleria: "local-palabras-del-nahuatl-tlapaleria",
   zacate: "v-el-zacate",
 };
-
-/** What a regional word or use means, written in general Spanish (TM, recognition). */
-const meaning = (id: string, concept: string, prompt: string, model: string, pattern: string, explanation: string, extra: Partial<TypeActivity> = {}): TypeActivity =>
-  write(id, concept, prompt, [model], explanation, { activityType: "TM", direction: "receptiva", step: 5, placeholder: "en español general", long: true, pattern: `^${pattern}[^<>{}]{1,300}$`, ...extra });
-
-/** No hierarchy between varieties (variedad-jerarquia). */
-const NO_HIERARCHY = avoids("(incorrect[oa]s?|mal hablad[oa]s?|hablan mal|habla mal|feo|fea|naco|naca|corrupt[oa]|peor|mejor)");
 
 // ---------------------------------------------------------------------------
 // U85.L01 — Mapa de acentos

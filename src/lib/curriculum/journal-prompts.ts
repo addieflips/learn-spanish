@@ -703,6 +703,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*aquí decimos… en lugar de…*", "*viene del náhuatl / del maya…*", "*se nota en que…*"],
     placeholder: "Donde yo vivo, la gente…",
   },
+  {
+    id: "J.U86",
+    unit: "U86",
+    title: "Otro español que me sorprendió",
+    prompt: "Cuenta una vez que hablaste con alguien de otro país hispanohablante (o lo oíste en una serie, una canción o un video): qué palabra o forma de hablar te sorprendió, qué creíste que significaba y qué significaba de verdad. ¿Cómo lo dirías en español mexicano?",
+    tryToUse: ["*en … se dice … y aquí decimos …*", "*pensé que significaba…*", "*tenía su lógica: …*"],
+    placeholder: "Una vez oí a alguien de…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
