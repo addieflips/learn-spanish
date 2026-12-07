@@ -123,7 +123,7 @@ Todas cuelgan de `learners` con `ON DELETE CASCADE`, y `learners` se enlaza con 
 | No duplicar | Validador `duplicado-probable` y `entrada-nueva`; alias en lugar de copias |
 | Preservar progreso, historial y calendarios | Ninguna escritura en `card_progress` ni `review_events` desde el vocabulario (lo comprueba `tests/db/evidence.test.ts`); el calendario antiguo se respeta al leerlo |
 | Migraciones reversibles | Cada migración nueva trae un archivo `.down.sql` documentado en `netlify/database/rollback/` (fuera de la carpeta de migraciones, para que Netlify no lo ejecute) que la deshace sin tocar tablas anteriores; como solo crean tablas, deshacer = borrar lo nuevo |
-| Verificar después de migrar | Prueba de base de datos que aplica todas las migraciones sobre datos de muestra (tarjetas en cajas, eventos, evidencia) y comprueba que filas, cajas, fechas y dominio recalculado son idénticos antes y después |
+| Verificar después de migrar | Prueba de base de datos que aplica todas las migraciones sobre datos de muestra (tarjetas en cajas, eventos, evidencia) y comprueba que filas, cajas, fechas y dominio recalculado son idénticos antes y después. **Sobre la base real** (añadido el 4/12/2026): `npm run check:integrity` comprueba en solo lectura que todo el progreso (mazos, evidencia, estados, lecciones, palabras guardadas) apunta a contenido que existe, sin mostrar datos de estudiantes (`scripts/integrity.md`) |
 | No borrar lo anterior antes de comprobar | No se borra nada: los mazos y sus tablas siguen funcionando junto al sistema nuevo |
 
 ---
