@@ -687,6 +687,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*a las…, en la esquina…*", "*—…— me dijo*", "*huele a…; se oye…*"],
     placeholder: "A las siete, en la parada del camión…",
   },
+  {
+    id: "J.U84",
+    unit: "U84",
+    title: "Hacer de puente",
+    prompt: "Una vez que tuviste que explicarle algo a alguien que no lo entendía (un papel, una costumbre, una palabra en otra lengua): qué era, cómo lo explicaste y si funcionó. Si quieres, escribe también cómo lo dirías hoy.",
+    tryToUse: ["*lo que quería decir era…*", "*aquí en México se acostumbra…*", "*le informamos que…; con el tiempo…*"],
+    placeholder: "Una vez tuve que explicarle a…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

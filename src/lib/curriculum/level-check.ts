@@ -555,6 +555,36 @@ export const C1_LEVEL_CHECK: LevelCheck = {
   pending: A1_LEVEL_CHECK.pending,
 };
 
+/**
+ * The C2.1 course check (U84.L03), in two parts: reading and language 7
+ * (condominium rules, a literary fragment rewritten in current Spanish, -ra
+ * and -se, and the figures of a speech; 6 of 7), and mediation and writing 3
+ * (explaining the rules to a new neighbour in English, the rules in plain
+ * language and a notice for two readers; 3 of 3). Open texts count by rule
+ * (rubrics I and J, CC2-6).
+ */
+export const C2_1_COURSE_CHECK: LevelCheck = {
+  lessonId: "U84.L03",
+  level: "C2.1",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora y lengua",
+      english: "Reading and language",
+      items: ids("U84.L03", 2, 8),
+      reinforce: { text: "Extreme registers and the tenses of other texts", unitSlug: "u81", unitNumber: 81 },
+    },
+    {
+      id: "mediacion",
+      skill: "Mediación y escritura",
+      english: "Mediation and writing",
+      items: ids("U84.L03", 9, 11),
+      reinforce: { text: "Mediating a specialised text", unitSlug: "u84", unitNumber: 84 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
 /** The level checks shown on Progreso, highest level first. */
 export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [C1_LEVEL_CHECK, B2_LEVEL_CHECK, B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
 
@@ -576,6 +606,7 @@ const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [C1_2_COURSE_CHECK.lessonId, C1_2_COURSE_CHECK],
   [C1_3_COURSE_CHECK.lessonId, C1_3_COURSE_CHECK],
   [C1_LEVEL_CHECK.lessonId, C1_LEVEL_CHECK],
+  [C2_1_COURSE_CHECK.lessonId, C2_1_COURSE_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

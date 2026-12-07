@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -107,6 +107,7 @@ describe("lesson content", () => {
     expect(UNITS[80].lessons.map((l) => l.id)).toEqual(lessonIds("U81", 4));
     expect(UNITS[81].lessons.map((l) => l.id)).toEqual(lessonIds("U82", 4));
     expect(UNITS[82].lessons.map((l) => l.id)).toEqual(lessonIds("U83", 4));
+    expect(UNITS[83].lessons.map((l) => l.id)).toEqual(lessonIds("U84", 3));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4702,4 +4703,55 @@ describe("grading in Unit 83", () => {
     expect(g("U83.L04.a05", revised.replace("llenó la plaza tres días seguidos", "estuvo muy padre y muy padre")).correct).toBe(false);
   });
 });
+describe("grading in Unit 84", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("translating by sense: calques are caught", () => {
+    expect(g("U84.L01.a07", "Le informamos que su póliza de gastos médicos vence el 31 de marzo.").correct).toBe(true);
+    expect(g("U84.L01.a07", "Por favor sea aconsejado que su póliza expira el 31 de marzo.").correct).toBe(false);
+    expect(g("U84.L01.a08", "Para renovar su cobertura, debe tramitarla en línea antes de esa fecha.").correct).toBe(true);
+    expect(g("U84.L01.a08", "Para renovar su cobertura, debe aplicar en línea antes de esa fecha.").correct).toBe(false);
+    expect(g("U84.L01.a10", "Eventualmente, la prima podría aumentar.")).toMatchObject({ correct: false, errorTag: "calco-traduccion" });
+    expect(g("U84.L01.a10", "A la larga, el costo del seguro puede subir.").correct).toBe(true);
+    expect(g("U84.L01.a11", "Entendemos que esto puede ser una molestia.").correct).toBe(true);
+  });
+
+  test("the message to señora Ortega keeps the four facts, in usted, without calques", () => {
+    const msg = model("U84.L01.a14").replace("Un abrazo, Hana", "Saludos, Hana");
+    expect(g("U84.L01.a14", msg).correct).toBe(true);
+    expect(g("U84.L01.a14", msg.replace(/500/g, "cierta cantidad de")).correct).toBe(false);
+    expect(g("U84.L01.a14", msg.replace("con el tiempo el costo", "eventualmente el costo")).correct).toBe(false);
+    expect(g("U84.L01.a14", msg.replace("Si quiere seguir", "Si quieres seguir").replace("tiene que renovarla", "tienes que renovarla")).correct).toBe(false);
+  });
+
+  test("interpreting in the first person; ahorita is not always right now", () => {
+    expect(c("U84.L02.a02", 1)).toMatchObject({ correct: false, errorTag: "interpretacion-tercera-persona" });
+    expect(c("U84.L02.a03", 1)).toMatchObject({ correct: false, errorTag: "ahorita-literal" });
+    expect(g("U84.L02.a07", "¿Tres semanas cada plato? Es muy lento. Los necesito para el 1 de mayo.").correct).toBe(true);
+    expect(g("U84.L02.a07", "Dice que tres semanas por plato es demasiado lento y que los necesita para el 1 de mayo.")).toMatchObject({ correct: false, errorTag: "interpretacion-tercera-persona" });
+    expect(g("U84.L02.a10", "I can give you each plate for 350 pesos if you pay half upfront.").correct).toBe(true);
+    expect(g("U84.L02.a10", "He says that each plate is 350 pesos if you pay half upfront.").correct).toBe(false);
+    expect(g("U84.L02.a13", "Don't worry: in Mexico «ahorita» doesn't always mean right now, it often means in a little while. The contract will be in your email tonight.").correct).toBe(true);
+  });
+
+  test("the C2.1 course check", () => {
+    expect(g("U84.L03.a04", "sea quien sea").correct).toBe(true);
+    expect(g("U84.L03.a05", "había vivido").correct).toBe(true);
+    expect(g("U84.L03.a05", "viva")).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U84.L03.a06", "fuera").correct).toBe(true);
+    const tom = model("U84.L03.a09").replace("Welcome, Tom!", "Hi Tom, welcome!");
+    expect(g("U84.L03.a09", tom).correct).toBe(true);
+    expect(g("U84.L03.a09", tom.replace(/Third[^.]*\./, "")).correct).toBe(false);
+    const poster = model("U84.L03.a10").replace("Reglas del condominio.", "Reglas de Jacarandas.");
+    expect(g("U84.L03.a10", poster).correct).toBe(true);
+    expect(g("U84.L03.a10", poster.replace("No hagas ruido fuerte", "Queda prohibido generar ruido")).correct).toBe(false);
+    const two = model("U84.L03.a11").replace("yo llevo los tamales", "yo llevo el café");
+    expect(g("U84.L03.a11", two).correct).toBe(true);
+    expect(g("U84.L03.a11", two.replace("El sábado 12 de abril lavamos", "El sábado lavamos")).correct).toBe(false);
+  });
+});
+
 

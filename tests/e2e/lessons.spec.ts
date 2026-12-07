@@ -1748,6 +1748,25 @@ test("Unit 83: three readers, with versions that only change the greeting caught
   await expectNoSideScroll(page);
 });
 
+test("Unit 84: interpreting, with ahorita read as right now caught", async ({ page }) => {
+  await page.goto("/unidad/u84");
+  await expect(page.getByRole("heading", { name: "Mediar", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 3 finished")).toBeVisible();
+
+  await page.goto("/leccion/u84-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "El intérprete habla en primera persona", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "¿Tres semanas por plato?" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "I'm sending it right now." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
