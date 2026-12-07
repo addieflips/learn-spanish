@@ -8,27 +8,27 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6934 |
-| Sentidos (conceptos) | 6955 |
+| Entradas | 6948 |
+| Sentidos (conceptos) | 6969 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2780 |
-| Ejemplos | 9626 |
+| Formas (género, artículo, plural, verbo) | 2790 |
+| Ejemplos | 9640 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 709 |
 | Grupos pedagógicos | 58 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 3095 |
-| Entradas por tipo | expresion 815 · palabra 4500 · pregunta 387 · frase 1036 · colocacion 122 · patron 74 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 3121 |
+| Entradas por tipo | expresion 815 · palabra 4514 · pregunta 387 · frase 1036 · colocacion 122 · patron 74 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1656 |
+| Con prioridad del currículo (VF1) | 1672 |
 | Con prerrequisitos | 368 |
-| Diálogos de las lecciones indexados | 1413 (4348 líneas) |
+| Diálogos de las lecciones indexados | 1429 (4457 líneas) |
 | Mazos como vistas (con unidades sugeridas) | 285 (89) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 663 (0) |
 | Errores | 0 |
-| Avisos | 135 |
+| Avisos | 138 |
 
 ## 2. Cobertura de los campos
 
@@ -36,11 +36,11 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1656 | 24 % |
-| Categoría | 6886 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 1672 | 24 % |
+| Categoría | 6900 | 99 % |
 | Definición en español | 1339 | 19 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3745 | 54 % |
+| Sílaba tónica | 3749 | 54 % |
 | Dos ejemplos o más | 1338 | 19 % |
 | Colocaciones | 478 | 7 % |
 | Situación | 1540 | 22 % |
@@ -60,8 +60,8 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | B1 | 103 |
 | B2 | 37 |
 | C1 | 309 |
-| C2 | 151 |
-| Sin asignar | 5280 |
+| C2 | 167 |
+| Sin asignar | 5278 |
 
 ## 4. Categorías
 
@@ -71,7 +71,7 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | Interacción social y conversaciones | 932 |
 | Acciones y actividades | 931 |
 | Descripciones y características | 389 |
-| Ideas y conceptos | 288 |
+| Ideas y conceptos | 302 |
 | Palabras para unir y relacionar | 283 |
 | Personas y relaciones | 270 |
 | Compras y dinero | 262 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 396 en total, 0 en borrador, 396 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 410 en total, 0 en borrador, 410 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 
@@ -123,11 +123,11 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 35 |
-| Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 36 |
+| Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 29 |
 | El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 18 |
+| Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 3 |
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
-| Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
 Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `error-frecuente`, `funcion`, `cambio`, `enlace-ambiguo`.
 
@@ -184,7 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `medio-mas-sustantivos-requisito` «requisito» (medio-mas-sustantivos)
 - `medio-mas-sustantivos-permiso` «permiso» (medio-mas-sustantivos)
 
-### El ejemplo no muestra la palabra (35)
+### El ejemplo no muestra la palabra (36)
 
 - `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
@@ -221,8 +221,9 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `v-aspirar-la-s` «aspirar la s» no aparece en «En Veracruz mucha gente aspira la s al final de las palabras.»
 - `v-el-prestamo-linguistico` «préstamo lingüístico» no aparece en ««Tianguis» es un préstamo del náhuatl.»
 - `v-coger-el-autobus` «coger el autobús» no aparece en «Cojo el autobús a las ocho.»
+- `v-la-norma` «norma lingüística» no aparece en «La norma culta mexicana no es la de Madrid.»
 
-### Traducción igual al español o verbo sin «to» (28)
+### Traducción igual al español o verbo sin «to» (29)
 
 - `basico-pronombres-me` Traducción igual al español: «me»
 - `basico-lugares-yucatan` Traducción igual al español: «Yucatán»
@@ -252,6 +253,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `avanzado-medios-y-noticias-viral` Traducción igual al español: «viral»
 - `trabajo-adjetivos-profesionales-formal` Traducción igual al español: «formal»
 - `trabajo-adjetivos-profesionales-adaptable` Traducción igual al español: «adaptable»
+- `v-haiga` Verbo sin «to»: «haya (old form, stigmatized)»
 
 ### El mismo ejemplo en varios sentidos (18)
 
@@ -274,12 +276,13 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `frases-avanzado-busco-a-alguien-que-busco-un-departamento-que-tenga-do` «busco un departamento que tenga estacionamiento» en frases-avanzado-busco-a-alguien-que-busco-un-departamento-que-tenga-do, frases-avanzado-dinero-y-vivienda-busco-un-departamento-que-acepte-mas
 - `trabajo-servicio-al-cliente-verificacion` «le enviamos un código de verificación a su celular» en trabajo-servicio-al-cliente-verificacion, trabajo-tecnologia-y-sistemas-codigo-de-verificacion
 
+### Terminación que no suele ir con ese género (puede ser una excepción real) (3)
+
+- `trabajo-contabilidad-y-finanzas-iva` «el iva»: masculino terminado en -a
+- `v-depa` «el depa»: masculino terminado en -a
+- `v-el-estigma` «el estigma»: masculino terminado en -a
+
 ### Palabra habitual en España y poco natural en México, sin etiqueta regional (2)
 
 - `basico-verbos-comunes-3-conducir` «conducir»: en México se dice «manejar»
 - `basico-transporte-y-direcciones-coche` «coche»: en México se dice «carro»
-
-### Terminación que no suele ir con ese género (puede ser una excepción real) (2)
-
-- `trabajo-contabilidad-y-finanzas-iva` «el iva»: masculino terminado en -a
-- `v-depa` «el depa»: masculino terminado en -a

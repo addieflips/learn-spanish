@@ -711,6 +711,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*en … se dice … y aquí decimos …*", "*pensé que significaba…*", "*tenía su lógica: …*"],
     placeholder: "Una vez oí a alguien de…",
   },
+  {
+    id: "J.U87",
+    unit: "U87",
+    title: "Mis lenguas y yo",
+    prompt: "¿Eres la misma persona en cada lengua que hablas? Piensa en un momento en que cambiaste de lengua (o de forma de hablar) según con quién estabas. ¿Qué ganaste o qué perdiste? No tienes que llegar a una conclusión.",
+    tryToUse: ["*ahora bien, …*", "*sin que eso signifique que…*", "*quizá…; todavía no sé si…*"],
+    placeholder: "Cuando hablo con…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

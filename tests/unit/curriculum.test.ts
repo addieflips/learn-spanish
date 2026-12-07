@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86", "U87"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -110,6 +110,7 @@ describe("lesson content", () => {
     expect(UNITS[83].lessons.map((l) => l.id)).toEqual(lessonIds("U84", 3));
     expect(UNITS[84].lessons.map((l) => l.id)).toEqual(lessonIds("U85", 4));
     expect(UNITS[85].lessons.map((l) => l.id)).toEqual(lessonIds("U86", 6));
+    expect(UNITS[86].lessons.map((l) => l.id)).toEqual(lessonIds("U87", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4839,5 +4840,53 @@ describe("grading in Unit 86", () => {
     expect(g("U86.L06.a11", "Claro que sí, Florencia, te presto una pluma. Y me encantaría ir a cenar con ustedes esta noche.").correct).toBe(true);
     expect(g("U86.L06.a11", "Claro que sí, Florencia, te presto una pluma. ¿Vos sabés a qué hora es la cena?").correct).toBe(false);
     expect(g("U86.L06.a12", "Hola, Lucía, gracias por guardarnos sitio. Mañana llego a la sesión de las 10 sin falta.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 87", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("analysis, not opinion", () => {
+    expect(c("U87.L01.a05", 1)).toMatchObject({ correct: false, errorTag: "actitud-postura" });
+    expect(g("U87.L01.a07", "Creo que exagera y que no tiene razón.")).toMatchObject({ correct: false, errorTag: "actitud-postura" });
+    expect(g("U87.L01.a07", "Que existe una forma correcta de hablar y que la lengua es un patrimonio.").correct).toBe(true);
+    expect(g("U87.L01.a07", "Que existe una forma correcta, pero creo que exagera.").correct).toBe(false);
+    expect(g("U87.L01.a11", "Haiga: es antigua, pero quedó estigmatizada por quién la usaba.").correct).toBe(true);
+    const haiga = model("U87.L01.a12").replace("Más tarde", "Con los siglos");
+    expect(g("U87.L01.a12", haiga).correct).toBe(true);
+    expect(g("U87.L01.a12", `${haiga} En mi opinión, deberíamos aceptarla.`).correct).toBe(false);
+    expect(g("U87.L01.a12", haiga.replace("con menos estudios", "ignorantes")).correct).toBe(false);
+  });
+
+  test("loanwords and calques", () => {
+    expect(c("U87.L02.a07", 1)).toMatchObject({ correct: false, errorTag: "prestamo-calco" });
+    const grandma = model("U87.L02.a14").replace("¿sale?", "¿va?");
+    expect(g("U87.L02.a14", grandma).correct).toBe(true);
+    expect(g("U87.L02.a14", grandma.replace("a la plaza", "al mall")).correct).toBe(false);
+    expect(g("U87.L02.a14", grandma.replace(/ Lo que se pierde[^.]*\./, "")).correct).toBe(false);
+  });
+
+  test("the reflective essay (rubric E)", () => {
+    const essay = model("U87.L03.a05").replace("Me lo pregunté por primera vez", "Me lo pregunté una vez");
+    expect(g("U87.L03.a05", essay).correct).toBe(true);
+    // One source only: Ríos and Quique removed.
+    expect(g("U87.L03.a05", essay.replace("Paula Ríos le responde", "Otra columnista le responde").replace("con Quique Garza", "de Mil voces").replace("Quique dice", "Él dice")).correct).toBe(false);
+    // A closed thesis instead of an open ending.
+    expect(g("U87.L03.a05", essay.replace(/¿Será que[^?]*\?$/, "Queda demostrado que la identidad es el idioma en el que una se atreve a equivocarse.")).correct).toBe(false);
+    // No nuance.
+    expect(g("U87.L03.a05", essay.replace("Ahora bien, Paula", "Paula").replace("No obstante, la", "La").replace(", sin que eso signifique que", ", y no quiero")).correct).toBe(false);
+    expect(g("U87.L03.a03", "¿Soy otra persona cuando hablo japonés?").correct).toBe(true);
+    expect(g("U87.L03.a03", "Todos deben aprender dos lenguas.").correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U87.L04.a05", "Mensajear es una palabra formada en español con -ear; textear es un préstamo del inglés.").correct).toBe(true);
+    expect(g("U87.L04.a05", "Los dos son calcos.").correct).toBe(false);
+    const para = model("U87.L04.a07").replace("Cuando leí el hilo", "Al leer el hilo");
+    expect(g("U87.L04.a07", para).correct).toBe(true);
+    expect(g("U87.L04.a07", para.replace(/Brandon, por su parte,[^.]*\./, "").replace("Rogelio ve", "Un comentarista ve")).correct).toBe(false);
   });
 });

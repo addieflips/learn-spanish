@@ -1804,6 +1804,25 @@ test("Unit 86: another variety is never corrected as an error", async ({ page })
   await expectNoSideScroll(page);
 });
 
+test("Unit 87: telling a fact from a judgement", async ({ page }) => {
+  await page.goto("/unidad/u87");
+  await expect(page.getByRole("heading", { name: "Lengua y sociedad", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u87-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Que una forma «suene mal» depende de quién la usa", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Una afirmación: se puede comprobar." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Una afirmación: se puede comprobar." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
