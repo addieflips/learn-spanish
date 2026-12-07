@@ -671,6 +671,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*donde antaño…; el otrora…*", "*apenas…, …*", "*si hubiese sabido…*"],
     placeholder: "Donde antaño había…, hoy…",
   },
+  {
+    id: "J.U82",
+    unit: "U82",
+    title: "Un brindis",
+    prompt: "Un brindis o unas palabras para alguien o algo que quieres celebrar: una persona, un lugar, un logro. Busca una imagen para el principio y vuelve a ella al final; usa una o dos figuras, no más.",
+    tryToUse: ["*¿quién no ha…?*", "*llegamos…; salimos…*", "*no es poca cosa…*"],
+    placeholder: "Hace un año…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

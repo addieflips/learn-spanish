@@ -8,22 +8,22 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6852 |
-| Sentidos (conceptos) | 6872 |
+| Entradas | 6866 |
+| Sentidos (conceptos) | 6886 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2719 |
-| Ejemplos | 9543 |
+| Formas (género, artículo, plural, verbo) | 2733 |
+| Ejemplos | 9557 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 709 |
 | Grupos pedagógicos | 55 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2927 |
-| Entradas por tipo | expresion 811 · palabra 4423 · pregunta 386 · frase 1036 · colocacion 122 · patron 74 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2952 |
+| Entradas por tipo | expresion 811 · palabra 4437 · pregunta 386 · frase 1036 · colocacion 122 · patron 74 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1542 |
+| Con prioridad del currículo (VF1) | 1557 |
 | Con prerrequisitos | 363 |
-| Diálogos de las lecciones indexados | 1319 (3810 líneas) |
+| Diálogos de las lecciones indexados | 1336 (3912 líneas) |
 | Mazos como vistas (con unidades sugeridas) | 285 (88) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 663 (0) |
@@ -36,12 +36,12 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1542 | 23 % |
-| Categoría | 6803 | 99 % |
-| Definición en español | 1339 | 20 % |
+| Nivel MCER asignado (desde el currículo) | 1557 | 23 % |
+| Categoría | 6817 | 99 % |
+| Definición en español | 1339 | 19 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3698 | 54 % |
-| Dos ejemplos o más | 1338 | 20 % |
+| Sílaba tónica | 3709 | 54 % |
+| Dos ejemplos o más | 1338 | 19 % |
 | Colocaciones | 478 | 7 % |
 | Situación | 1457 | 21 % |
 | Frecuencia y prioridad | 8 | 0 % |
@@ -60,16 +60,16 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | B1 | 103 |
 | B2 | 37 |
 | C1 | 309 |
-| C2 | 37 |
-| Sin asignar | 5311 |
+| C2 | 52 |
+| Sin asignar | 5310 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1391 |
+| Trabajo y estudios | 1404 |
 | Acciones y actividades | 931 |
-| Interacción social y conversaciones | 919 |
+| Interacción social y conversaciones | 920 |
 | Descripciones y características | 384 |
 | Palabras para unir y relacionar | 283 |
 | Ideas y conceptos | 283 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 313 en total, 0 en borrador, 313 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 327 en total, 0 en borrador, 327 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 

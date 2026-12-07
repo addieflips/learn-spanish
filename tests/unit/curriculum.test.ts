@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -105,6 +105,7 @@ describe("lesson content", () => {
     expect(UNITS[78].lessons.map((l) => l.id)).toEqual(lessonIds("U79", 4));
     expect(UNITS[79].lessons.map((l) => l.id)).toEqual(lessonIds("U80", 4));
     expect(UNITS[80].lessons.map((l) => l.id)).toEqual(lessonIds("U81", 4));
+    expect(UNITS[81].lessons.map((l) => l.id)).toEqual(lessonIds("U82", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4585,5 +4586,62 @@ describe("grading in Unit 81", () => {
     expect(g("U81.L04.a08", "Que alguien la llamara.").correct).toBe(true);
     expect(g("U81.L04.a09", "estuviera").correct).toBe(true);
     expect(g("U81.L04.a10", "trajese").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 82", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("figures read literally are tagged, and explanations need the figurative sense", () => {
+    expect(c("U82.L01.a04", 1)).toMatchObject({ correct: false, errorTag: "figura-literal" });
+    expect(c("U82.L01.a08", 1)).toMatchObject({ correct: false, errorTag: "figura-literal" });
+    expect(g("U82.L01.a11", "Que sus manos están duras por tantos años de trabajo.").correct).toBe(true);
+    expect(g("U82.L01.a11", "Que usa guantes.").correct).toBe(false);
+    expect(g("U82.L01.a14", "La gente de la ciudad, que no sabe quién trabajó toda la noche.").correct).toBe(true);
+    expect(g("U82.L01.a14", "El cronista desayuna.").correct).toBe(false);
+  });
+
+  test("the street needs two declared metaphors and a metonymy", () => {
+    const street = "Mi calle es una cinta gris que nunca se calla (metáfora). Desde temprano la esquina pide tortas y café (metonimia), y en la tarde los coches son hormigas impacientes que no avanzan (metáfora). En la noche todo se calma y se oyen los perros.";
+    expect(g("U82.L01.a15", street).correct).toBe(true);
+    expect(g("U82.L01.a15", street.replace(" (metonimia)", "")).correct).toBe(false);
+  });
+
+  test("chiasmus and the wedding lines", () => {
+    expect(g("U82.L02.a12", "vivir").correct).toBe(true);
+    expect(g("U82.L02.a14", "piensa").correct).toBe(true);
+    expect(g("U82.L02.a15", "Que se busquen en las buenas y se busquen todavía más en las malas (paralelismo). Hoy no termina nada, hoy empieza todo.").correct).toBe(true);
+    // A declared antithesis with no opposites in it does not count.
+    expect(g("U82.L02.a15", "Que se quieran mucho, que se quieran bonito y que se rían juntos (antítesis).").correct).toBe(false);
+  });
+
+  test("the flat paragraph rewritten needs a repeated structure and opposites", () => {
+    expect(g("U82.L03.a05", "Por tres meses el café tuvo ruido en vez de música, polvo en vez de aroma. Hoy vuelve la música y vuelve el aroma: lo cerrado ahora está abierto.").correct).toBe(true);
+    expect(g("U82.L03.a05", "El café estuvo cerrado tres meses por la remodelación. Hubo mucho polvo y mucho ruido. Ahora ya está terminado y los clientes pueden volver.").correct).toBe(false);
+  });
+
+  test("the toast: three figures, the visible ones real, opening and closing tied", () => {
+    const toast = find("U82.L03.a06") as { answers: string[] };
+    const model = toast.answers[0];
+    const mine = model.replace("Hace tres meses, estas mesas estaban", "Hace apenas tres meses, estas mesas viejas estaban").replace("Levantemos el café", "Levantemos la taza");
+    expect(g("U82.L03.a06", mine).correct).toBe(true);
+    // Closing that no longer returns to the opening image.
+    const noTie = mine.replace(/Hace tres meses, estas mesas tenían polvo;[\s\S]*$/, "Gracias a todos por venir esta tarde y por su cariño de siempre, que es lo que importa: ¡salud!");
+    expect(g("U82.L03.a06", noTie).correct).toBe(false);
+    // A declared rhetorical question with no question in it.
+    const fakeQuestion = mine.replace("¿Quién de ustedes no ha pasado", "Muchos de ustedes han pasado").replace("con un poco de miedo? (pregunta", "con un poco de miedo. (pregunta").replace("¿y si no vuelve a abrir?", "y si no vuelve a abrir.");
+    expect(g("U82.L03.a06", fakeQuestion).correct).toBe(false);
+  });
+
+  test("the check: anaphora and a question, and a closing with two figures", () => {
+    expect(g("U82.L04.a05", "Que se pierde muchísimo.").correct).toBe(true);
+    expect(g("U82.L04.a07", "En el mercado saben tu nombre, en el mercado te regalan fruta, en el mercado te apartan lo mejor. ¿Y en el supermercado? Nadie te mira.").correct).toBe(true);
+    expect(g("U82.L04.a07", "En el mercado saben tu nombre y te regalan fruta. En el supermercado nadie te mira.").correct).toBe(false);
+    const closing = (find("U82.L04.a08") as { answers: string[] }).answers[0].replace("Hace un año", "Hace apenas un año");
+    expect(g("U82.L04.a08", closing).correct).toBe(true);
+    // A declared anaphora with no repeated opening.
+    expect(g("U82.L04.a08", closing.replace("Vengan a comprar, vengan a platicar, vengan a enseñarles", "Compren, platiquen, enséñenles").replace(/ni las marchantas[^(]*\(enumeración\)/, "las marchantas, los diableros y los vecinos firmaron cartas al municipio y pintaron letreros")).correct).toBe(false);
   });
 });

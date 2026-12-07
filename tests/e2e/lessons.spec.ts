@@ -1706,6 +1706,25 @@ test("Unit 81: -ra and -se, with the polite quisiese caught", async ({ page }) =
   await expectNoSideScroll(page);
 });
 
+test("Unit 82: figures of speech, with a comparison taken for a metaphor caught", async ({ page }) => {
+  await page.goto("/unidad/u82");
+  await expect(page.getByRole("heading", { name: "Recursos retóricos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u82-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Decir una cosa con otra", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Una metáfora: dice que es fuerte" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Sí: compara a una persona con un árbol." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
