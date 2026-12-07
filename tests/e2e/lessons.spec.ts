@@ -1663,6 +1663,49 @@ test("Unit 79: an integration practice, and the C1 level check listed", async ({
   await expectNoSideScroll(page);
 });
 
+test("Unit 80: a lease in plain language, with a lost condition caught", async ({ page }) => {
+  await page.goto("/unidad/u80");
+  await expect(page.getByRole("heading", { name: "Registros extremos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u80-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Seis reglas del lenguaje claro", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Por favor, quiten sus cosas." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Tienes que pedir más tiempo." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Tienes que pagar la renta cada mes.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/los primeros cinco días/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 81: -ra and -se, with the polite quisiese caught", async ({ page }) => {
+  await page.goto("/unidad/u81");
+  await expect(page.getByRole("heading", { name: "Tiempos de otros textos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u81-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Dos formas, el mismo subjuntivo", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Sí: tuviese = tuviera" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Quisiese un café, por favor." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

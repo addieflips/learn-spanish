@@ -8,27 +8,27 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6827 |
-| Sentidos (conceptos) | 6847 |
+| Entradas | 6852 |
+| Sentidos (conceptos) | 6872 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2709 |
-| Ejemplos | 9518 |
+| Formas (género, artículo, plural, verbo) | 2719 |
+| Ejemplos | 9543 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 709 |
-| Grupos pedagógicos | 54 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2876 |
-| Entradas por tipo | expresion 804 · palabra 4405 · pregunta 386 · frase 1036 · colocacion 122 · patron 74 |
+| Grupos pedagógicos | 55 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2927 |
+| Entradas por tipo | expresion 811 · palabra 4423 · pregunta 386 · frase 1036 · colocacion 122 · patron 74 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1505 |
-| Con prerrequisitos | 360 |
-| Diálogos de las lecciones indexados | 1283 (3586 líneas) |
-| Mazos como vistas (con unidades sugeridas) | 285 (87) |
+| Con prioridad del currículo (VF1) | 1542 |
+| Con prerrequisitos | 363 |
+| Diálogos de las lecciones indexados | 1319 (3810 líneas) |
+| Mazos como vistas (con unidades sugeridas) | 285 (88) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 663 (0) |
 | Errores | 0 |
-| Avisos | 131 |
+| Avisos | 132 |
 
 ## 2. Cobertura de los campos
 
@@ -36,14 +36,14 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1505 | 22 % |
-| Categoría | 6778 | 99 % |
+| Nivel MCER asignado (desde el currículo) | 1542 | 23 % |
+| Categoría | 6803 | 99 % |
 | Definición en español | 1339 | 20 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3683 | 54 % |
+| Sílaba tónica | 3698 | 54 % |
 | Dos ejemplos o más | 1338 | 20 % |
 | Colocaciones | 478 | 7 % |
-| Situación | 1426 | 21 % |
+| Situación | 1457 | 21 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
 | Imagen | 0 | 0 % |
@@ -60,29 +60,29 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | B1 | 103 |
 | B2 | 37 |
 | C1 | 309 |
-| C2 | 0 |
-| Sin asignar | 5323 |
+| C2 | 37 |
+| Sin asignar | 5311 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1390 |
-| Acciones y actividades | 930 |
-| Interacción social y conversaciones | 917 |
+| Trabajo y estudios | 1391 |
+| Acciones y actividades | 931 |
+| Interacción social y conversaciones | 919 |
 | Descripciones y características | 384 |
+| Palabras para unir y relacionar | 283 |
 | Ideas y conceptos | 283 |
-| Palabras para unir y relacionar | 282 |
-| Personas y relaciones | 261 |
-| Compras y dinero | 253 |
-| Hogar y objetos cotidianos | 220 |
-| Tiempo, fechas y calendario | 210 |
+| Personas y relaciones | 263 |
+| Compras y dinero | 254 |
+| Hogar y objetos cotidianos | 224 |
+| Tiempo, fechas y calendario | 213 |
 | Salud y bienestar | 206 |
-| Tecnología y comunicación | 179 |
+| Tecnología y comunicación | 180 |
 | Comida y bebidas | 178 |
-| Ocio, deportes y cultura | 174 |
-| Emociones y sentimientos | 173 |
-| Sociedad, noticias y gobierno | 156 |
+| Ocio, deportes y cultura | 175 |
+| Emociones y sentimientos | 174 |
+| Sociedad, noticias y gobierno | 163 |
 | Naturaleza y medioambiente | 146 |
 | Transporte y desplazamientos | 108 |
 | Lugares y ubicaciones | 91 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 288 en total, 0 en borrador, 288 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 313 en total, 0 en borrador, 313 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 
@@ -125,7 +125,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
 | El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 32 |
 | Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
-| El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
+| El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 18 |
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
 | Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
@@ -250,10 +250,11 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `trabajo-adjetivos-profesionales-formal` Traducción igual al español: «formal»
 - `trabajo-adjetivos-profesionales-adaptable` Traducción igual al español: «adaptable»
 
-### El mismo ejemplo en varios sentidos (17)
+### El mismo ejemplo en varios sentidos (18)
 
 - `saludos-por-favor` «un café con leche por favor» en saludos-por-favor, palabras-con
 - `comida-desayuno` «el desayuno se sirve hasta las once» en comida-desayuno, tiempo-once
+- `gente-jefe` «mi jefa no me deja salir entre semana» en gente-jefe, v-mi-jefa
 - `frases-tengo-tengo-que-tengo-dolor-de-estomago` «tengo dolor de cabeza» en frases-tengo-tengo-que-tengo-dolor-de-estomago, cuerpo-cabeza
 - `frases-voy-vengo-vienes-conmigo` «vienes con nosotros» en frases-voy-vengo-vienes-conmigo, verbos-venir
 - `frases-hay-hay-un-bano-por-aqui` «hay un cajero por aquí» en frases-hay-hay-un-bano-por-aqui, dinero-cajero

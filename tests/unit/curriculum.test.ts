@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -103,6 +103,8 @@ describe("lesson content", () => {
     expect(UNITS[76].lessons.map((l) => l.id)).toEqual(lessonIds("U77", 4));
     expect(UNITS[77].lessons.map((l) => l.id)).toEqual(lessonIds("U78", 4));
     expect(UNITS[78].lessons.map((l) => l.id)).toEqual(lessonIds("U79", 4));
+    expect(UNITS[79].lessons.map((l) => l.id)).toEqual(lessonIds("U80", 4));
+    expect(UNITS[80].lessons.map((l) => l.id)).toEqual(lessonIds("U81", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4442,5 +4444,146 @@ describe("grading in Unit 79", () => {
     expect(g("U79.L04.a12", "Me apena mucho, pero el sábado no voy a poder. Si quieres, me quedo el viernes hasta tarde.").correct).toBe(false);
     expect(g("U79.L04.a13", "Ay, Fer, qué coraje: no alcancé boletos, se agotaron en diez minutos. ¿Y si vemos si abren otra fecha?").correct).toBe(true);
     expect(g("U79.L04.a13", "No, ya se agotaron.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+  });
+});
+
+describe("grading in Unit 80", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("reading a lease: who, what must or may be done, what happens if not", () => {
+    expect(c("U80.L01.a03", 1)).toMatchObject({ correct: false, errorTag: "juridico-poder-deber" });
+    expect(g("U80.L01.a04", "Sí pueden, si es un perro pequeño o mediano, pero pagan los daños.").correct).toBe(true);
+    expect(g("U80.L01.a04", "No pueden tener perro.").correct).toBe(false);
+    expect(g("U80.L01.a05", "Les cobran una penalización del 10 %.").correct).toBe(true);
+    expect(g("U80.L01.a05", "Nada.").correct).toBe(false);
+    expect(g("U80.L01.a06", "En los 30 días después de irse, menos los daños.").correct).toBe(true);
+    expect(g("U80.L01.a07", "No, durante el contrato de doce meses no puede subir.").correct).toBe(true);
+    expect(g("U80.L01.a07", "Sí, cuando quiera.").correct).toBe(false);
+    expect(g("U80.L01.a08", "La arrendadora, si le avisan por escrito en tres días.").correct).toBe(true);
+    expect(g("U80.L01.a08", "Toño y Mariana.").correct).toBe(false);
+    // Answers in English don't count at C2 (CC2-4).
+    expect(g("U80.L01.a08", "The landlady pays if they give written notice within three days.").correct).toBe(false);
+    expect(g("U80.L01.a09", "arrendatarios").correct).toBe(true);
+    expect(g("U80.L01.a09", "arrendadores")).toMatchObject({ correct: false, errorTag: "juridico-partes" });
+    expect(g("U80.L01.a10", "rescindir").correct).toBe(true);
+    expect(g("U80.L01.a12", "De conformidad con").correct).toBe(true);
+    expect(g("U80.L01.a13", "quedan obligados").correct).toBe(true);
+    const msg = "Ya lo leí. Hay que pagar la renta antes del día 5, porque si no nos cobran un 10 % más. Y podemos tener un perro mediano, pero si rompe algo lo pagamos nosotros.";
+    expect(g("U80.L01.a14", msg).correct).toBe(true);
+    // Legal formulas, usted, or only one clause don't count.
+    expect(g("U80.L01.a14", msg.replace("Hay que pagar", "De conformidad con la cláusula segunda, quedamos obligados a pagar")).correct).toBe(false);
+    expect(g("U80.L01.a14", "Ya lo leí todo con calma. Hay que pagar la renta antes del día 5 de cada mes, porque si no nos cobran un 10 % más cada vez.").correct).toBe(false);
+  });
+
+  test("youth and social-media Spanish, for recognition", () => {
+    expect(g("U80.L02.a04", "El sábado a las 8.").correct).toBe(true);
+    expect(g("U80.L02.a05", "Porque su mamá no lo deja salir hasta que entregue el proyecto.").correct).toBe(true);
+    expect(g("U80.L02.a06", "Porque le da vergüenza.").correct).toBe(true);
+    expect(g("U80.L02.a06", "Porque ve un oso.").correct).toBe(false);
+    expect(g("U80.L02.a07", "Los de suadero le encantan; los del lugar nuevo son caros y sin sabor.").correct).toBe(true);
+    expect(g("U80.L02.a08", "Por favor, no lleguen tarde.").correct).toBe(true);
+    expect(g("U80.L02.a08", "Porfa no lleguen tarde.").correct).toBe(false);
+    expect(g("U80.L02.a09", "No te preocupes, te ayudo el viernes.").correct).toBe(true);
+    expect(g("U80.L02.a10", "¿Nos vemos en mi departamento el fin de semana?").correct).toBe(true);
+    expect(g("U80.L02.a11", "Excelente").correct).toBe(true);
+    expect(g("U80.L02.a12", "Doña Chayo, quiere decir que está difícil, porque su mamá no le da permiso de salir.").correct).toBe(true);
+    expect(g("U80.L02.a12", "Que su jefa del trabajo es muy estricta.").correct).toBe(false);
+  });
+
+  test("plain language keeps every obligation, deadline and consequence", () => {
+    expect(c("U80.L03.a02", 1)).toMatchObject({ correct: false, errorTag: "claro-sigue-nominal" });
+    expect(c("U80.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "claro-cambia-sentido" });
+    expect(g("U80.L03.a04", "Tienes que pagar la renta en los primeros cinco días de cada mes.").correct).toBe(true);
+    expect(g("U80.L03.a04", "Paga la renta entre el día 1 y el 5 de cada mes.").correct).toBe(true);
+    expect(g("U80.L03.a04", "Tienes que pagar la renta cada mes.")).toMatchObject({ correct: false, errorTag: "claro-omite-obligacion" });
+    expect(g("U80.L03.a04", "El arrendatario queda obligado a efectuar el pago de la renta en los primeros cinco días de cada mes.").correct).toBe(false);
+    expect(g("U80.L03.a05", "Si pagas tarde, pagas un 10 % más.").correct).toBe(true);
+    expect(g("U80.L03.a05", "Si no pagas a tiempo, te cobran diez por ciento extra.").correct).toBe(true);
+    expect(g("U80.L03.a05", "Si pagas tarde, pagas una multa.")).toMatchObject({ correct: false, errorTag: "claro-omite-obligacion" });
+    expect(g("U80.L03.a06", "No puedes rentarle el departamento a otra persona sin permiso por escrito de la dueña.").correct).toBe(true);
+    expect(g("U80.L03.a06", "No puedes rentarle el departamento a otra persona.")).toMatchObject({ correct: false, errorTag: "claro-omite-obligacion" });
+    expect(g("U80.L03.a07", "Pueden tener una mascota pequeña o mediana.").correct).toBe(true);
+    expect(g("U80.L03.a07", "Deben tener una mascota pequeña o mediana.")).toMatchObject({ correct: false, errorTag: "claro-cambia-sentido" });
+    const plain =
+      "Hola, vecinos. El martes 9 de marzo van a arreglar el techo del edificio y a limpiar la cisterna, así que no va a haber agua de las 8 de la mañana a las 6 de la tarde. Les sugerimos llenar cubetas y garrafones desde el lunes. Del 9 al 11 de marzo nadie podrá subir a la azotea ni tender ropa. Por favor, quiten de allá arriba sus macetas, bicicletas o cualquier otra cosa antes del lunes 8 a las 8 de la noche; si algo se queda, lo bajarán a la bodega y la administración no responde por eso. No se preocupen por el dinero: todo se paga con el fondo de reserva y nadie tiene que pagar nada extra. Para preguntas, la oficina de la administración abre de lunes a viernes de 10 a 2. Muchas gracias por su comprensión y su paciencia durante estos días de obra en el edificio. Cualquier duda, con gusto la resolvemos en la oficina.";
+    expect(g("U80.L03.a08", plain).correct).toBe(true);
+    // A missing fact, a legal formula or a copied run doesn't count.
+    expect(g("U80.L03.a08", plain.replace("lo bajarán a la bodega", "lo tirarán")).correct).toBe(false);
+    expect(g("U80.L03.a08", plain.replace("así que no va a haber agua", "se llevará a cabo la suspensión del suministro de agua")).correct).toBe(false);
+    expect(g("U80.L03.a08", plain.replace("Les sugerimos llenar cubetas y garrafones desde el lunes.", "Se recomienda a los residentes almacenar agua con la debida anticipación.")).correct).toBe(false);
+  });
+
+  test("Unit 80 check", () => {
+    expect(g("U80.L04.a02", "No, tiene que ir con un adulto.").correct).toBe(true);
+    expect(g("U80.L04.a02", "Sí, puede entrar sola.").correct).toBe(false);
+    expect(g("U80.L04.a03", "Pierdes tu lugar en el horario, pero puedes inscribirte otra vez el siguiente periodo.").correct).toBe(true);
+    expect(g("U80.L04.a03", "Pierdes tu lugar.").correct).toBe(false);
+    expect(g("U80.L04.a04", "No, se suspende y no se repone.").correct).toBe(true);
+    expect(g("U80.L04.a05", "Se le quemó todo y le da vergüenza.").correct).toBe(true);
+    expect(g("U80.L04.a06", "Es difícil conseguir chile pasilla en Monterrey.").correct).toBe(true);
+    const poster =
+      "Reglas de la alberca. Muestra tu credencial al entrar. Ponte gorra y un traje de baño sintético; con ropa de algodón no puedes nadar. Antes de meterte al agua, báñate. Si tienes menos de 12 años, ven con un adulto que se quede contigo toda la clase. No metas comida, bebidas ni cosas de vidrio. Con 3 faltas sin justificar en un mes pierdes tu horario, aunque luego puedes volver a inscribirte. Si hay tormenta, la clase se acaba y no se repone.";
+    expect(g("U80.L04.a07", poster).correct).toBe(true);
+    expect(g("U80.L04.a07", poster.replace("Muestra tu credencial al entrar. ", "")).correct).toBe(false);
+    expect(g("U80.L04.a07", poster.replace("Antes de meterte al agua, báñate.", "Previo al ingreso, los usuarios quedan obligados a ducharse.")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 81", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("the future subjunctive is read as current Spanish", () => {
+    expect(g("U81.L01.a04", "infrinja").correct).toBe(true);
+    expect(g("U81.L01.a05", "paga").correct).toBe(true);
+    expect(g("U81.L01.a05", "pague")).toMatchObject({ correct: false, errorTag: "si-subjuntivo" });
+    expect(g("U81.L01.a06", "fuera")).toMatchObject({ correct: false, errorTag: "futuro-subj-produccion" });
+    expect(g("U81.L01.a07", "haya").correct).toBe(true);
+    expect(g("U81.L01.a10", "Todo socio que falte a tres asambleas, o que no pague su cuota, será dado de baja, salvo que justifique su ausencia.").correct).toBe(true);
+    expect(g("U81.L01.a10", "Todo socio que faltara a tres asambleas, o que no cubriera su cuota, será dado de baja, salvo que justificara su ausencia.")).toMatchObject({ correct: false, errorTag: "futuro-subj-produccion" });
+    expect(g("U81.L01.a11", "Que cuando visitas otro país tienes que adaptarte a sus costumbres.").correct).toBe(true);
+    expect(g("U81.L01.a11", "Que hay que viajar mucho.").correct).toBe(false);
+  });
+
+  test("literary tenses: the pretérito anterior and -ra as a pluperfect", () => {
+    expect(c("U81.L02.a03", 1)).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U81.L02.a06", "En cuanto firmó, se arrepintió.").correct).toBe(true);
+    expect(g("U81.L02.a07", "Apenas se habían ido los invitados, empezó a llover.").correct).toBe(true);
+    expect(g("U81.L02.a08", "El edificio, que había albergado el cine de la colonia, hoy es un estacionamiento.").correct).toBe(true);
+    expect(g("U81.L02.a08", "El edificio, que albergue el cine de la colonia, hoy es un estacionamiento.")).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U81.L02.a09", "La casa donde nació el poeta es hoy un museo.").correct).toBe(true);
+    expect(g("U81.L02.a09", "La casa donde naciera el poeta es hoy un museo.").correct).toBe(false);
+    expect(g("U81.L02.a10", "Quien había sido presidente del club murió ayer.").correct).toBe(true);
+    expect(g("U81.L02.a11", "Era el cine de los domingos de toda la colonia; hoy es un estacionamiento.").correct).toBe(true);
+    expect(g("U81.L02.a12", "Se quedó sentada, nadie quería salir.").correct).toBe(true);
+    expect(g("U81.L02.a13", "Porque suena más literario y elegante en un periódico.").correct).toBe(true);
+  });
+
+  test("-ra and -se: both correct, except in politeness and as a pluperfect", () => {
+    expect(c("U81.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "se-cortesia" });
+    expect(g("U81.L03.a04", "esperase").correct).toBe(true);
+    expect(g("U81.L03.a06", "fuésemos").correct).toBe(true);
+    expect(g("U81.L03.a06", "fuesemos").correct).toBe(true);
+    expect(g("U81.L03.a09", "llamaras").correct).toBe(true);
+    expect(c("U81.L03.a11", 1)).toMatchObject({ correct: false, errorTag: "se-pluscuamperfecto" });
+    expect(g("U81.L03.a12", "Porque es una forma de cortesía, como un condicional, y eso solo lo hace -ra.").correct).toBe(true);
+    expect(g("U81.L03.a13", "Mi abuela quería que yo estudiase medicina. Me pedía que leyese todas las noches y que no saliera con mis amigos. Si hubiera sabido lo que iba a pasar, no habría insistido tanto.").correct).toBe(true);
+    expect(g("U81.L03.a13", "Mi abuela quería que yo estudiara medicina. Me pedía que leyese todas las noches y que no saliera con mis amigos. Si hubiera sabido lo que iba a pasar, no habría insistido tanto.").correct).toBe(false);
+  });
+
+  test("Unit 81 check", () => {
+    expect(g("U81.L04.a02", "desee").correct).toBe(true);
+    expect(g("U81.L04.a03", "devuelva").correct).toBe(true);
+    expect(g("U81.L04.a04", "falta").correct).toBe(true);
+    expect(g("U81.L04.a04", "falte")).toMatchObject({ correct: false, errorTag: "si-subjuntivo" });
+    expect(g("U81.L04.a05", "Sea cual sea su condición").correct).toBe(true);
+    expect(g("U81.L04.a06", "Que nunca iba a regresar, justo al cerrar la puerta.").correct).toBe(true);
+    expect(g("U81.L04.a07", "Que había sido de sus abuelos.").correct).toBe(true);
+    expect(g("U81.L04.a08", "Que alguien la llamara.").correct).toBe(true);
+    expect(g("U81.L04.a09", "estuviera").correct).toBe(true);
+    expect(g("U81.L04.a10", "trajese").correct).toBe(true);
   });
 });

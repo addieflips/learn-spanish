@@ -655,6 +655,22 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*no es que…, sino que…*", "*lo que más me ha costado es…*", "*en definitiva*"],
     placeholder: "Cuando empecé, no podía…",
   },
+  {
+    id: "J.U80",
+    unit: "U80",
+    title: "Dos extremos",
+    prompt: "Un documento que te costó entender (un contrato, un aviso, un trámite): qué decía en su lenguaje y qué quería decir en realidad. Después, cuéntalo como se lo contarías a un amigo.",
+    tryToUse: ["*en lenguaje claro: tienes que…, puedes…, si no…*", "*sin perjuicio de…; quedan obligados a…*", "*lo que de verdad quería decir era…*"],
+    placeholder: "El contrato decía que…, o sea, que…",
+  },
+  {
+    id: "J.U81",
+    unit: "U81",
+    title: "Palabras de otro tiempo",
+    prompt: "Un lugar de tu infancia que ya no existe o cambió por completo: cómo era antaño y qué hay hoy. Si quieres, escríbelo como una crónica de periódico, con algún «-ra» o «-se» literario.",
+    tryToUse: ["*donde antaño…; el otrora…*", "*apenas…, …*", "*si hubiese sabido…*"],
+    placeholder: "Donde antaño había…, hoy…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));
