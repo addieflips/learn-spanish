@@ -170,7 +170,7 @@ describe("A2 level check content", () => {
   });
 
   test("Progreso shows the highest level check first", () => {
-    expect(LEVEL_CHECKS_BY_LEVEL.map((c) => c.level)).toEqual(["C1", "B2", "B1", "A2", "A1"]);
+    expect(LEVEL_CHECKS_BY_LEVEL.map((c) => c.level)).toEqual(["C2", "C1", "B2", "B1", "A2", "A1"]);
   });
 });
 
@@ -464,9 +464,9 @@ describe("C1 level check content", () => {
     for (const a of graded) expect(a.kind, a.id).not.toBe("choice");
   });
 
-  test("reading 5, writing 5, interaction 2, reported as C1 and listed first; listening and speaking pending", () => {
+  test("reading 5, writing 5, interaction 2, reported as C1 and listed after C2; listening and speaking pending", () => {
     expect(check.level).toBe("C1");
-    expect(LEVEL_CHECKS_BY_LEVEL[0]).toBe(check);
+    expect(LEVEL_CHECKS_BY_LEVEL[1]).toBe(check);
     expect(check.parts.map((p) => [p.id, p.items.length])).toEqual([
       ["lectura", 5],
       ["escritura", 5],
@@ -528,5 +528,36 @@ describe("C2.2 course check content", () => {
     expect(byPart(levelCheckFromRun(check, run(["U88.L05.a02"])))).toEqual({ comprension: true, escritura: true });
     expect(byPart(levelCheckFromRun(check, run(["U88.L05.a02", "U88.L05.a07"]))).comprension).toBe(false);
     expect(byPart(levelCheckFromRun(check, run(["U88.L05.a11"]))).escritura).toBe(false);
+  });
+});
+
+describe("C2 level check content", () => {
+  const check = levelCheckFor("U89.L04")!;
+  const checkLesson = LESSONS.find((l) => l.lesson.id === "U89.L04")!.lesson;
+  const graded = checkLesson.activities.filter(isGraded);
+
+  test("every graded activity of U89.L04 counts for exactly one skill, none multiple choice", () => {
+    const counted = check.parts.flatMap((p) => p.items);
+    expect(new Set(counted).size).toBe(counted.length);
+    expect([...counted].sort()).toEqual(graded.map((a) => a.id).sort());
+    for (const a of graded) expect(a.kind, a.id).not.toBe("choice");
+  });
+
+  test("reading 7, writing 1, mediation 2, interaction 3, reported as C2 and listed first; listening and speaking pending", () => {
+    expect(check.level).toBe("C2");
+    expect(LEVEL_CHECKS_BY_LEVEL[0]).toBe(check);
+    expect(check.parts.map((p) => [p.id, p.items.length])).toEqual([
+      ["lectura", 7],
+      ["escritura", 1],
+      ["mediacion", 2],
+      ["interaccion", 3],
+    ]);
+    expect(check.pending.map((p) => p.english)).toEqual(["Listening", "Speaking"]);
+    const run = (wrong: string[]) => check.parts.flatMap((p) => p.items).map((activityId) => ({ activityId, correct: !wrong.includes(activityId) }));
+    expect(byPart(levelCheckFromRun(check, run(["U89.L04.a02"])))).toEqual({ lectura: true, escritura: true, mediacion: true, interaccion: true });
+    expect(byPart(levelCheckFromRun(check, run(["U89.L04.a02", "U89.L04.a05"]))).lectura).toBe(false);
+    expect(byPart(levelCheckFromRun(check, run(["U89.L04.a09"]))).escritura).toBe(false);
+    expect(byPart(levelCheckFromRun(check, run(["U89.L04.a10"]))).mediacion).toBe(false);
+    expect(byPart(levelCheckFromRun(check, run(["U89.L04.a13"]))).interaccion).toBe(false);
   });
 });

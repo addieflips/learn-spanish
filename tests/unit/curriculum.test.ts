@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86", "U87", "U88"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86", "U87", "U88", "U89"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -112,6 +112,7 @@ describe("lesson content", () => {
     expect(UNITS[85].lessons.map((l) => l.id)).toEqual(lessonIds("U86", 6));
     expect(UNITS[86].lessons.map((l) => l.id)).toEqual(lessonIds("U87", 4));
     expect(UNITS[87].lessons.map((l) => l.id)).toEqual(lessonIds("U88", 5));
+    expect(UNITS[88].lessons.map((l) => l.id)).toEqual(lessonIds("U89", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4947,5 +4948,96 @@ describe("grading in Unit 88", () => {
     const short = model("U88.L05.a11").replace("La historia es sencilla", "El argumento es sencillo");
     expect(rule("U88.L05.a11", short)).toBe(true);
     expect(rule("U88.L05.a11", short.replace(/¿Dónde se juntan[^?]*\?/, "Los vecinos ya no se juntan."))).toBe(false); // no figure of its own
+  });
+});
+
+describe("grading in Unit 89", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+  // The rubric's own rules, without the guard against copying the model (as in "C1 model answers").
+  const rule = (id: string, text: string) => {
+    const m = model(id);
+    const pattern = find(id).pattern!.split(notCopy(m)).join("").split(noCopyFrom(m)).join("");
+    const tidy = text.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+    return new RegExp(pattern, "iu").test(tidy);
+  };
+
+  test("research questions and notes", () => {
+    expect(c("U89.L01.a02", 1)).toMatchObject({ correct: false, errorTag: "pregunta-amplia" });
+    expect(c("U89.L01.a04", 1)).toMatchObject({ correct: false, errorTag: "nota-copia" });
+    const notes = model("U89.L01.a10").replace("sin herir", "sin lastimar a nadie");
+    expect(g("U89.L01.a10", notes).correct).toBe(true);
+    // Four sources are not five notes; a sentence copied from the article is nota-copia.
+    expect(g("U89.L01.a10", notes.replace(/6\. Barrios.*$/, "").replace("5. Barrios", "5. Él")).correct).toBe(false);
+    expect(g("U89.L01.a10", `${notes} Ochoa: la terminación -ito no siempre achica: también suaviza.`).correct).toBe(false);
+    expect(g("U89.L01.a11", model("U89.L01.a11").replace("con calma", "despacio")).correct).toBe(true);
+    expect(g("U89.L01.a11", model("U89.L01.a11").replace(/¿[^?]*\?/, "el tema de ahorita.")).correct).toBe(false);
+  });
+
+  test("interview: open questions and reported speech", () => {
+    expect(c("U89.L02.a02", 1)).toMatchObject({ correct: false, errorTag: "pregunta-cerrada" });
+    const questions = model("U89.L02.a05").replace("todavía no la entiende", "no la entiende");
+    expect(g("U89.L02.a05", questions).correct).toBe(true);
+    expect(g("U89.L02.a05", questions.replace("¿Quién se la enseñó? ", "")).correct).toBe(false);
+    expect(g("U89.L02.a07", "era").correct).toBe(true);
+    expect(g("U89.L02.a07", "es").correct).toBe(true);
+    expect(g("U89.L02.a07", "fuera")).toMatchObject({ correct: false, errorTag: "cita-modo" });
+    expect(g("U89.L02.a08", "preguntara").correct).toBe(true);
+    expect(g("U89.L02.a08", "pregunte")).toMatchObject({ correct: false, errorTag: "correlacion-presente-subj" });
+    expect(g("U89.L02.a08", "preguntaba")).toMatchObject({ correct: false, errorTag: "cita-modo" });
+    expect(g("U89.L02.a09", "fueramos").correct).toBe(true);
+    expect(g("U89.L02.a09", "seamos")).toMatchObject({ correct: false, errorTag: "correlacion-presente-subj" });
+    expect(g("U89.L02.a10", "explica")).toMatchObject({ correct: false, errorTag: "correlacion-tiempos" });
+    const report = model("U89.L02.a11").replace("tiene su ciencia", "tiene mucha ciencia");
+    expect(g("U89.L02.a11", report).correct).toBe(true);
+    // Always «dijo que»: cita-repetida.
+    const flat = report.replace("me contó", "me dijo").replace("me explicó", "me dijo").replace("aseguró", "dijo").replace("aclaró", "dijo");
+    expect(g("U89.L02.a11", flat).correct).toBe(false);
+  });
+
+  test("the final project: sources, the interview, two figures", () => {
+    expect(c("U89.L03.a02", 1)).toMatchObject({ correct: false, errorTag: "cita-sin-fuente" });
+    expect(c("U89.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "retorica-exceso" });
+    const project = model("U89.L03.a04");
+    expect(rule("U89.L03.a04", project)).toBe(true);
+    expect(g("U89.L03.a04", project.replace("Esperé veinte minutos", "Esperé casi veinte minutos")).correct).toBe(false); // derived from the model
+    // Without sources named in a citing frame, or without the interview reported.
+    expect(rule("U89.L03.a04", project.replace(/Según Marta Ochoa/g, "Para una autora").replace(/Como cuenta Barrios/g, "En otra columna"))).toBe(false);
+    expect(rule("U89.L03.a04", project.replace("Me contó que", "Ella").replace("me explicó que", "y").replace("aclaró que", "dijo:"))).toBe(false);
+    // Only one figure left (the antithesis «Antes…; hoy…»): no question, no declared figure.
+    const oneFigure = project.replace(/¿[^?]*\?/g, "Esa fue mi duda.").replace(" (metáfora)", "");
+    expect(rule("U89.L03.a04", oneFigure)).toBe(false);
+    // A question brings it back to two.
+    expect(rule("U89.L03.a04", oneFigure.replace("descifrar.", "descifrar. ¿Quién me lo iba a decir?"))).toBe(true);
+    expect(rule("U89.L03.a04", project.split(" ").slice(0, 600).join(" "))).toBe(false);
+    const revision = model("U89.L03.a05").replace("sonaba forzada", "sonaba falsa");
+    expect(g("U89.L03.a05", revision).correct).toBe(true);
+    expect(g("U89.L03.a05", "Cambié el título. Quité tres adjetivos. Añadí un nombre. Moví una cita al final del texto, y eso fue todo lo que hice en la revisión de mi proyecto final, que ya estaba bastante bien desde el principio.").correct).toBe(false);
+  });
+
+  test("the C2 level check", () => {
+    expect(g("U89.L04.a03", "acredite").correct).toBe(true);
+    expect(g("U89.L04.a03", "acreditará")).toMatchObject({ correct: false, errorTag: "futuro-subj-lectura" });
+    expect(g("U89.L04.a04", "construya")).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U89.L04.a06", "Explica cómo organizar la inauguración de una banqueta.")).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    expect(g("U89.L04.a06", "A los políticos que inauguran obras para la foto.").correct).toBe(true);
+    const essay = model("U89.L04.a09");
+    expect(rule("U89.L04.a09", essay)).toBe(true);
+    expect(rule("U89.L04.a09", essay.replace("Ahora bien, eso", "Eso"))).toBe(false);
+    expect(rule("U89.L04.a09", essay.replace("Antes buscaba una sola respuesta; ahora prefiero", "Prefiero"))).toBe(false);
+    expect(g("U89.L04.a10", model("U89.L04.a10").replace("welcome to the market", "welcome")).correct).toBe(true);
+    expect(g("U89.L04.a10", model("U89.L04.a10").replace(/If you pay late.*$/, "Keep your receipts.")).correct).toBe(false);
+    const plain = model("U89.L04.a11").replace("en cualquier momento", "cuando sea");
+    expect(g("U89.L04.a11", plain).correct).toBe(true);
+    expect(g("U89.L04.a11", plain.replace("Si debes más de tres meses", "Si el adeudo excediere de tres meses")).correct).toBe(false);
+    const pilar = model("U89.L04.a12").replace("nomás guarda", "solo guarda");
+    expect(g("U89.L04.a12", pilar).correct).toBe(true);
+    expect(g("U89.L04.a12", pilar.replace("Hola, Pilar", "Hola, maja. Vosotros")).correct).toBe(false);
+    expect(g("U89.L04.a13", model("U89.L04.a13").replace("y ya", "nada más")).correct).toBe(true);
+    expect(g("U89.L04.a13", model("U89.L04.a13").replace("y ya", "nada más").replace("Tranquilo", "Che, tranquilo")).correct).toBe(false);
+    expect(g("U89.L04.a14", model("U89.L04.a14").replace("otro lugar", "un lugar")).correct).toBe(true);
+    expect(g("U89.L04.a14", model("U89.L04.a14").replace("otro lugar", "un lugar").replace("naranjas", "chinas")).correct).toBe(false);
   });
 });

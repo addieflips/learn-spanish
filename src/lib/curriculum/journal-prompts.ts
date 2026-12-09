@@ -727,6 +727,14 @@ export const JOURNAL_PROMPTS: JournalPrompt[] = [
     tryToUse: ["*hay que situarla en…*", "*lo que llama la atención es…*", "*¿no es esa también una manera de…?*"],
     placeholder: "La primera vez que vi…",
   },
+  {
+    id: "J.U89",
+    unit: "U89",
+    title: "Lo que me llevo del español",
+    prompt: "Mira hacia atrás: ¿qué palabra, conversación o persona te cambió la forma de entender el español? Cuéntalo como una escena, cita a alguien con sus palabras transmitidas (*me dijo que…*) y termina con una pregunta que todavía te hagas.",
+    tryToUse: ["*me contó que…, me aconsejó que…*", "*según…*", "*¿cuántas… más me esperan?*"],
+    placeholder: "Todavía me acuerdo de…",
+  },
 ];
 
 export const JOURNAL_PROMPTS_BY_ID = new Map(JOURNAL_PROMPTS.map((p) => [p.id, p]));

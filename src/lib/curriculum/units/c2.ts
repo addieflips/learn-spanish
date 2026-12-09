@@ -101,8 +101,9 @@ export const CONTRAST = `(${OPPOSITES.map(([a, b]) => `${EDGE_L}${a}${EDGE_R}[^.
 /**
  * Rubric J, criterion 2: at least n different figures declared in
  * parentheses, and every declared figure the rules can see really there.
+ * `tag` keeps the group names unique when one pattern calls it twice.
  */
-export function figures(n: number): string {
+export function figures(n: number, tag = ""): string {
   const names = Object.values(FIGURE_NAMES);
   const combos: string[] = [];
   const walk = (from: number, chosen: number[]) => {
@@ -114,9 +115,9 @@ export function figures(n: number): string {
   return [
     `(${combos.join("|")})`,
     real(FIGURE_NAMES.pregunta, `.*${QUESTION}`),
-    real(FIGURE_NAMES.anafora, anaphora("fa")),
-    real(FIGURE_NAMES.paralelismo, repeatedWord("fp")),
-    real(FIGURE_NAMES.quiasmo, repeatedWord("fq")),
+    real(FIGURE_NAMES.anafora, anaphora(`fa${tag}`)),
+    real(FIGURE_NAMES.paralelismo, repeatedWord(`fp${tag}`)),
+    real(FIGURE_NAMES.quiasmo, repeatedWord(`fq${tag}`)),
     real(FIGURE_NAMES.antitesis, `.*${CONTRAST}`),
   ].join("");
 }

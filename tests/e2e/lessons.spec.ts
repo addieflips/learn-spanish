@@ -1842,6 +1842,25 @@ test("Unit 88: historical referents, with a literal reading caught", async ({ pa
   await expectNoSideScroll(page);
 });
 
+test("Unit 89: a research question, with a question too broad caught", async ({ page }) => {
+  await page.goto("/unidad/u89");
+  await expect(page.getByRole("heading", { name: "Proyecto final y comprobación de nivel C2", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u89-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Tu proyecto final: una pregunta, dos textos, una entrevista", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "¿Cómo es el español de México?" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "¿Qué palabras del náhuatl se usan en la cocina de mi familia" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);
