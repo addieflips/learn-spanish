@@ -25,8 +25,8 @@ export class ResponseError extends Error {}
 const MAX_TEXT = 200;
 /** Short and long texts (TypeActivity.long): up to 3,000 characters for B2 argumentative texts (CB2-7). */
 const MAX_LONG_TEXT = 3000;
-/** The most any activity may raise it to (TypeActivity.maxChars): C1 stories and essays (CC1-7). */
-export const MAX_EXTENDED_TEXT = 6000;
+/** The most any activity may raise it to (TypeActivity.maxChars): C1 stories and essays (CC1-7), the C2 chronicle (CC2-7). */
+export const MAX_EXTENDED_TEXT = 8000;
 
 /** The character limit of a type activity's answer. */
 export function textLimit(activity: { long?: boolean; maxChars?: number }): number {

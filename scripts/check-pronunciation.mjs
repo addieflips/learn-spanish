@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
 const LIB = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "lib");
 
 /** Words whose guide may use "sh": English loanwords and the Nahuatl name. */
-const SH_ALLOWED = /(^|\s)(mexicas?|short|caché)([\s.,]|$)/i;
+const SH_ALLOWED = /(^|\s)(mexicas?|short|caché|crush|cringe|xix|spanglish)([\s.,]|$)/i;
 
 /** Pull every card's Spanish text and guide out of one content file. */
 export function readCards(source, file = "") {

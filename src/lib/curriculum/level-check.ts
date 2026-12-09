@@ -555,8 +555,114 @@ export const C1_LEVEL_CHECK: LevelCheck = {
   pending: A1_LEVEL_CHECK.pending,
 };
 
+/**
+ * The C2.1 course check (U84.L03), in two parts: reading and language 7
+ * (condominium rules, a literary fragment rewritten in current Spanish, -ra
+ * and -se, and the figures of a speech; 6 of 7), and mediation and writing 3
+ * (explaining the rules to a new neighbour in English, the rules in plain
+ * language and a notice for two readers; 3 of 3). Open texts count by rule
+ * (rubrics I and J, CC2-6).
+ */
+export const C2_1_COURSE_CHECK: LevelCheck = {
+  lessonId: "U84.L03",
+  level: "C2.1",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora y lengua",
+      english: "Reading and language",
+      items: ids("U84.L03", 2, 8),
+      reinforce: { text: "Extreme registers and the tenses of other texts", unitSlug: "u81", unitNumber: 81 },
+    },
+    {
+      id: "mediacion",
+      skill: "Mediación y escritura",
+      english: "Mediation and writing",
+      items: ids("U84.L03", 9, 11),
+      reinforce: { text: "Mediating a specialised text", unitSlug: "u84", unitNumber: 84 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
+/**
+ * The C2.2 course check (U88.L05, curriculum C2 §3 Unidad 88): part 1,
+ * comprehension and variation (the after-dinner talk, a satirical column, an
+ * article on an expression); part 2, writing (a reflection paragraph, rubric
+ * E, and a short commentary, rubric H). The listening of part 1 waits for
+ * reviewed audio.
+ */
+export const C2_2_COURSE_CHECK: LevelCheck = {
+  lessonId: "U88.L05",
+  level: "C2.2",
+  parts: [
+    {
+      id: "comprension",
+      skill: "Comprensión y variación",
+      english: "Comprehension and variation",
+      items: ids("U88.L05", 2, 9),
+      reinforce: { text: "Historical and cultural referents", unitSlug: "u88", unitNumber: 88 },
+    },
+    {
+      id: "escritura",
+      skill: "Escritura (reflexión y comentario)",
+      english: "Writing (reflection and commentary)",
+      items: ids("U88.L05", 10, 11),
+      reinforce: { text: "The reflective essay", unitSlug: "u87", unitNumber: 87 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
+/**
+ * The C2 level check (U89.L04, curriculum C2 §3 Unidad 89), skill by skill
+ * (CU3): reading 7 (municipal market rules, a story with the future
+ * subjunctive and -ra as pluperfect, a satirical column), writing 1 (a
+ * 400–600 word reflective essay, rubrics E and J), mediation 2 (the rules in
+ * English for a new vendor and two articles in plain language, rubric I) and
+ * written interaction 3 (answering three vendors from Madrid, Rosario and San
+ * Juan in Mexican Spanish and clearing up a misunderstanding). Open texts
+ * count by rule (CC2-6). Listening waits for reviewed audio (CC2-9) and
+ * speaking is practice (M6).
+ */
+export const C2_LEVEL_CHECK: LevelCheck = {
+  lessonId: "U89.L04",
+  level: "C2",
+  parts: [
+    {
+      id: "lectura",
+      skill: "Comprensión lectora",
+      english: "Reading",
+      items: ids("U89.L04", 2, 8),
+      reinforce: { text: "Extreme registers and the tenses of other texts", unitSlug: "u81", unitNumber: 81 },
+    },
+    {
+      id: "escritura",
+      skill: "Expresión escrita",
+      english: "Writing",
+      items: ids("U89.L04", 9, 9),
+      reinforce: { text: "The reflective essay", unitSlug: "u87", unitNumber: 87 },
+    },
+    {
+      id: "mediacion",
+      skill: "Mediación",
+      english: "Mediation",
+      items: ids("U89.L04", 10, 11),
+      reinforce: { text: "Mediating a specialised text", unitSlug: "u84", unitNumber: 84 },
+    },
+    {
+      id: "interaccion",
+      skill: "Interacción escrita",
+      english: "Written interaction",
+      items: ids("U89.L04", 12, 14),
+      reinforce: { text: "The varieties of Spanish", unitSlug: "u86", unitNumber: 86 },
+    },
+  ],
+  pending: A1_LEVEL_CHECK.pending,
+};
+
 /** The level checks shown on Progreso, highest level first. */
-export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [C1_LEVEL_CHECK, B2_LEVEL_CHECK, B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
+export const LEVEL_CHECKS_BY_LEVEL: readonly LevelCheck[] = [C2_LEVEL_CHECK, C1_LEVEL_CHECK, B2_LEVEL_CHECK, B1_LEVEL_CHECK, A2_LEVEL_CHECK, A1_LEVEL_CHECK];
 
 const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [A1_LEVEL_CHECK.lessonId, A1_LEVEL_CHECK],
@@ -576,6 +682,9 @@ const LEVEL_CHECKS = new Map<string, LevelCheck>([
   [C1_2_COURSE_CHECK.lessonId, C1_2_COURSE_CHECK],
   [C1_3_COURSE_CHECK.lessonId, C1_3_COURSE_CHECK],
   [C1_LEVEL_CHECK.lessonId, C1_LEVEL_CHECK],
+  [C2_1_COURSE_CHECK.lessonId, C2_1_COURSE_CHECK],
+  [C2_2_COURSE_CHECK.lessonId, C2_2_COURSE_CHECK],
+  [C2_LEVEL_CHECK.lessonId, C2_LEVEL_CHECK],
 ]);
 
 export function levelCheckFor(lessonId: string): LevelCheck | undefined {

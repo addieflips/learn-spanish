@@ -8,27 +8,27 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 
 | Dato | Valor |
 |---|---|
-| Entradas | 6827 |
-| Sentidos (conceptos) | 6847 |
+| Entradas | 6972 |
+| Sentidos (conceptos) | 6993 |
 | Alias (duplicados guardados bajo un solo concepto) | 19 |
-| Formas (género, artículo, plural, verbo) | 2709 |
-| Ejemplos | 9518 |
+| Formas (género, artículo, plural, verbo) | 2807 |
+| Ejemplos | 9664 |
 | Variantes regionales | 222 |
 | Relaciones | 8 |
 | Colocaciones | 709 |
-| Grupos pedagógicos | 54 |
-| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 2876 |
-| Entradas por tipo | expresion 804 · palabra 4405 · pregunta 386 · frase 1036 · colocacion 122 · patron 74 |
+| Grupos pedagógicos | 59 |
+| Enlaces con lecciones (Tarjeta 05 y código de las lecciones) | 3171 |
+| Entradas por tipo | expresion 818 · palabra 4535 · pregunta 387 · frase 1036 · colocacion 122 · patron 74 |
 | Especialización profesional | 1359 sentidos |
 | Con función comunicativa | 1021 |
-| Con prioridad del currículo (VF1) | 1505 |
-| Con prerrequisitos | 360 |
-| Diálogos de las lecciones indexados | 1283 (3586 líneas) |
-| Mazos como vistas (con unidades sugeridas) | 285 (87) |
+| Con prioridad del currículo (VF1) | 1701 |
+| Con prerrequisitos | 371 |
+| Diálogos de las lecciones indexados | 1478 (4828 líneas) |
+| Mazos como vistas (con unidades sugeridas) | 285 (89) |
 | Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
 | Cambios registrados (significativos) | 663 (0) |
 | Errores | 0 |
-| Avisos | 131 |
+| Avisos | 138 |
 
 ## 2. Cobertura de los campos
 
@@ -36,14 +36,14 @@ Los campos opcionales se completan poco a poco, empezando por el vocabulario de 
 
 | Campo | Sentidos con el campo | Porcentaje |
 |---|---|---|
-| Nivel MCER asignado (desde el currículo) | 1505 | 22 % |
-| Categoría | 6778 | 99 % |
-| Definición en español | 1339 | 20 % |
+| Nivel MCER asignado (desde el currículo) | 1701 | 24 % |
+| Categoría | 6924 | 99 % |
+| Definición en español | 1339 | 19 % |
 | IPA | 2 | 0 % |
-| Sílaba tónica | 3683 | 54 % |
-| Dos ejemplos o más | 1338 | 20 % |
+| Sílaba tónica | 3753 | 54 % |
+| Dos ejemplos o más | 1338 | 19 % |
 | Colocaciones | 478 | 7 % |
-| Situación | 1426 | 21 % |
+| Situación | 1565 | 22 % |
 | Frecuencia y prioridad | 8 | 0 % |
 | Audio | 0 | 0 % |
 | Imagen | 0 | 0 % |
@@ -60,31 +60,31 @@ El nivel solo se asigna con una razón (Tarjeta 06 §2E). Hoy viene del currícu
 | B1 | 103 |
 | B2 | 37 |
 | C1 | 309 |
-| C2 | 0 |
-| Sin asignar | 5323 |
+| C2 | 196 |
+| Sin asignar | 5273 |
 
 ## 4. Categorías
 
 | Categoría | Sentidos |
 |---|---|
-| Trabajo y estudios | 1390 |
-| Acciones y actividades | 930 |
-| Interacción social y conversaciones | 917 |
-| Descripciones y características | 384 |
-| Ideas y conceptos | 283 |
-| Palabras para unir y relacionar | 282 |
-| Personas y relaciones | 261 |
-| Compras y dinero | 253 |
-| Hogar y objetos cotidianos | 220 |
-| Tiempo, fechas y calendario | 210 |
-| Salud y bienestar | 206 |
-| Tecnología y comunicación | 179 |
-| Comida y bebidas | 178 |
-| Ocio, deportes y cultura | 174 |
-| Emociones y sentimientos | 173 |
-| Sociedad, noticias y gobierno | 156 |
+| Trabajo y estudios | 1410 |
+| Interacción social y conversaciones | 934 |
+| Acciones y actividades | 931 |
+| Descripciones y características | 389 |
+| Ideas y conceptos | 303 |
+| Palabras para unir y relacionar | 283 |
+| Personas y relaciones | 270 |
+| Compras y dinero | 263 |
+| Hogar y objetos cotidianos | 228 |
+| Tiempo, fechas y calendario | 214 |
+| Salud y bienestar | 208 |
+| Ocio, deportes y cultura | 192 |
+| Comida y bebidas | 185 |
+| Tecnología y comunicación | 183 |
+| Emociones y sentimientos | 174 |
+| Sociedad, noticias y gobierno | 169 |
 | Naturaleza y medioambiente | 146 |
-| Transporte y desplazamientos | 108 |
+| Transporte y desplazamientos | 114 |
 | Lugares y ubicaciones | 91 |
 | Cuerpo y cuidado personal | 76 |
 | Números y cantidades | 71 |
@@ -105,7 +105,7 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 
 **Entradas en borrador que esperan revisión (0 usos en lecciones):** ninguna
 
-**Entradas nuevas** (`data/new-entries.ts`): 288 en total, 0 en borrador, 288 revisadas, 0 aprobadas.
+**Entradas nuevas** (`data/new-entries.ts`): 434 en total, 0 en borrador, 434 revisadas, 0 aprobadas.
 
 **Términos que no son objetivos de vocabulario** (85 usos; `data/curriculum-decisions.ts`):
 
@@ -123,11 +123,11 @@ Términos que las lecciones de la Tarjeta 05 nombran y que no coinciden con ning
 | Comprobación | Área | Gravedad | Casos |
 |---|---|---|---|
 | Sentido sin categoría (`sin-categoria`) | Organización | aviso | 50 |
-| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 32 |
-| Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 28 |
-| El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 17 |
+| El ejemplo no muestra la palabra (`ejemplo-sin-palabra`) | Contenido pedagógico | aviso | 36 |
+| Traducción igual al español o verbo sin «to» (`traduccion`) | Traducciones | aviso | 29 |
+| El mismo ejemplo en varios sentidos (`ejemplo-repetido`) | Contenido pedagógico | aviso | 18 |
+| Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 3 |
 | Palabra habitual en España y poco natural en México, sin etiqueta regional (`variante-de-espana`) | Español mexicano | aviso | 2 |
-| Terminación que no suele ir con ese género (puede ser una excepción real) (`genero-dudoso`) | Gramática | aviso | 2 |
 
 Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `articulo-genero`, `registro`, `nivel-sin-fuente`, `signos`, `entrada-nueva`, `duplicado-probable`, `plural-dudoso`, `vosotros`, `definicion-compleja`, `grupo-pobre`, `error-frecuente`, `funcion`, `cambio`, `enlace-ambiguo`.
 
@@ -184,7 +184,7 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `medio-mas-sustantivos-requisito` «requisito» (medio-mas-sustantivos)
 - `medio-mas-sustantivos-permiso` «permiso» (medio-mas-sustantivos)
 
-### El ejemplo no muestra la palabra (32)
+### El ejemplo no muestra la palabra (36)
 
 - `descripciones-malo` «malo» no aparece en «Hoy fue un mal día, pero mañana será mejor.»
 - `viaje-todo-recto` «todo derecho» no aparece en «Sigue derecho hasta la plaza.»
@@ -218,8 +218,12 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `v-como-agua-para-chocolate` «estar como agua para chocolate» no aparece en «Cuando vio la cuenta, se puso como agua para chocolate.»
 - `v-registro-linguistico` «registro lingüístico» no aparece en «En un correo a la directora, cuida el registro.»
 - `v-abordar-un-tema` «abordar un tema» no aparece en «El estudio aborda la relación entre el transporte y la salud.»
+- `v-aspirar-la-s` «aspirar la s» no aparece en «En Veracruz mucha gente aspira la s al final de las palabras.»
+- `v-el-prestamo-linguistico` «préstamo lingüístico» no aparece en ««Tianguis» es un préstamo del náhuatl.»
+- `v-coger-el-autobus` «coger el autobús» no aparece en «Cojo el autobús a las ocho.»
+- `v-la-norma` «norma lingüística» no aparece en «La norma culta mexicana no es la de Madrid.»
 
-### Traducción igual al español o verbo sin «to» (28)
+### Traducción igual al español o verbo sin «to» (29)
 
 - `basico-pronombres-me` Traducción igual al español: «me»
 - `basico-lugares-yucatan` Traducción igual al español: «Yucatán»
@@ -249,11 +253,13 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `avanzado-medios-y-noticias-viral` Traducción igual al español: «viral»
 - `trabajo-adjetivos-profesionales-formal` Traducción igual al español: «formal»
 - `trabajo-adjetivos-profesionales-adaptable` Traducción igual al español: «adaptable»
+- `v-haiga` Verbo sin «to»: «haya (old form, stigmatized)»
 
-### El mismo ejemplo en varios sentidos (17)
+### El mismo ejemplo en varios sentidos (18)
 
 - `saludos-por-favor` «un café con leche por favor» en saludos-por-favor, palabras-con
 - `comida-desayuno` «el desayuno se sirve hasta las once» en comida-desayuno, tiempo-once
+- `gente-jefe` «mi jefa no me deja salir entre semana» en gente-jefe, v-mi-jefa
 - `frases-tengo-tengo-que-tengo-dolor-de-estomago` «tengo dolor de cabeza» en frases-tengo-tengo-que-tengo-dolor-de-estomago, cuerpo-cabeza
 - `frases-voy-vengo-vienes-conmigo` «vienes con nosotros» en frases-voy-vengo-vienes-conmigo, verbos-venir
 - `frases-hay-hay-un-bano-por-aqui` «hay un cajero por aquí» en frases-hay-hay-un-bano-por-aqui, dinero-cajero
@@ -270,12 +276,13 @@ Sin casos: `id-duplicado`, `valor-invalido`, `referencia-rota`, `publicacion`, `
 - `frases-avanzado-busco-a-alguien-que-busco-un-departamento-que-tenga-do` «busco un departamento que tenga estacionamiento» en frases-avanzado-busco-a-alguien-que-busco-un-departamento-que-tenga-do, frases-avanzado-dinero-y-vivienda-busco-un-departamento-que-acepte-mas
 - `trabajo-servicio-al-cliente-verificacion` «le enviamos un código de verificación a su celular» en trabajo-servicio-al-cliente-verificacion, trabajo-tecnologia-y-sistemas-codigo-de-verificacion
 
+### Terminación que no suele ir con ese género (puede ser una excepción real) (3)
+
+- `trabajo-contabilidad-y-finanzas-iva` «el iva»: masculino terminado en -a
+- `v-depa` «el depa»: masculino terminado en -a
+- `v-el-estigma` «el estigma»: masculino terminado en -a
+
 ### Palabra habitual en España y poco natural en México, sin etiqueta regional (2)
 
 - `basico-verbos-comunes-3-conducir` «conducir»: en México se dice «manejar»
 - `basico-transporte-y-direcciones-coche` «coche»: en México se dice «carro»
-
-### Terminación que no suele ir con ese género (puede ser una excepción real) (2)
-
-- `trabajo-contabilidad-y-finanzas-iva` «el iva»: masculino terminado en -a
-- `v-depa` «el depa»: masculino terminado en -a

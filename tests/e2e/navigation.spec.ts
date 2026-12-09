@@ -91,13 +91,14 @@ test("Tu camino shows the levels, Unit 1 recommended, and unbuilt levels in prep
   const unit = page.getByRole("link", { name: /Alfabeto y escritura en español/ });
   await expect(unit).toContainText("Recommended next");
   await expect(unit).toContainText("0 of 10 lessons");
-  // A1 to C1 have units; Mastery (C2) has no lessons yet, and says so without a link.
+  // Every level has units now, Mastery (C2) included: nothing is «In preparation».
   await expect(page.getByRole("link", { name: /Verbos, infinitivos y pronombres básicos/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Mi rutina/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Te cuento lo que pasó/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Para que/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Palabras casi iguales/ })).toBeVisible();
-  await expect(page.getByText("In preparation", { exact: true })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /Registros extremos/ })).toBeVisible();
+  await expect(page.getByText("In preparation", { exact: true })).toHaveCount(0);
   await expectNoSideScroll(page);
 
   await hydrated(page);

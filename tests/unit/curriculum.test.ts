@@ -21,7 +21,7 @@ const lessonIds = (unit: string, count: number) => Array.from({ length: count },
 
 describe("lesson content", () => {
   test("units are in curriculum order, each with its lessons in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79"]);
+    expect(UNITS.map((u) => u.id)).toEqual(["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10", "U11", "U12", "U13", "U14", "U15", "U16", "U17", "U18", "U19", "U20", "U21", "U22", "U23", "U24", "U25", "U26", "U27", "U28", "U29", "U30", "U31", "U32", "U33", "U34", "U35", "U36", "U37", "U38", "U39", "U40", "U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49", "U50", "U51", "U52", "U53", "U54", "U55", "U56", "U57", "U58", "U59", "U60", "U61", "U62", "U63", "U64", "U65", "U66", "U67", "U68", "U69", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "U77", "U78", "U79", "U80", "U81", "U82", "U83", "U84", "U85", "U86", "U87", "U88", "U89"]);
     expect(UNITS[0].lessons.map((l) => l.id)).toEqual(lessonIds("U01", 10));
     expect(UNITS[1].lessons.map((l) => l.id)).toEqual(lessonIds("U02", 11));
     // U03.L01–L05 and L08 are listening lessons: they wait for recorded audio.
@@ -103,6 +103,16 @@ describe("lesson content", () => {
     expect(UNITS[76].lessons.map((l) => l.id)).toEqual(lessonIds("U77", 4));
     expect(UNITS[77].lessons.map((l) => l.id)).toEqual(lessonIds("U78", 4));
     expect(UNITS[78].lessons.map((l) => l.id)).toEqual(lessonIds("U79", 4));
+    expect(UNITS[79].lessons.map((l) => l.id)).toEqual(lessonIds("U80", 4));
+    expect(UNITS[80].lessons.map((l) => l.id)).toEqual(lessonIds("U81", 4));
+    expect(UNITS[81].lessons.map((l) => l.id)).toEqual(lessonIds("U82", 4));
+    expect(UNITS[82].lessons.map((l) => l.id)).toEqual(lessonIds("U83", 4));
+    expect(UNITS[83].lessons.map((l) => l.id)).toEqual(lessonIds("U84", 3));
+    expect(UNITS[84].lessons.map((l) => l.id)).toEqual(lessonIds("U85", 4));
+    expect(UNITS[85].lessons.map((l) => l.id)).toEqual(lessonIds("U86", 6));
+    expect(UNITS[86].lessons.map((l) => l.id)).toEqual(lessonIds("U87", 4));
+    expect(UNITS[87].lessons.map((l) => l.id)).toEqual(lessonIds("U88", 5));
+    expect(UNITS[88].lessons.map((l) => l.id)).toEqual(lessonIds("U89", 4));
   });
 
   test("lesson ids, slugs and unit membership agree", () => {
@@ -4442,5 +4452,592 @@ describe("grading in Unit 79", () => {
     expect(g("U79.L04.a12", "Me apena mucho, pero el sábado no voy a poder. Si quieres, me quedo el viernes hasta tarde.").correct).toBe(false);
     expect(g("U79.L04.a13", "Ay, Fer, qué coraje: no alcancé boletos, se agotaron en diez minutos. ¿Y si vemos si abren otra fecha?").correct).toBe(true);
     expect(g("U79.L04.a13", "No, ya se agotaron.")).toMatchObject({ correct: false, errorTag: "rechazo-seco" });
+  });
+});
+
+describe("grading in Unit 80", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("reading a lease: who, what must or may be done, what happens if not", () => {
+    expect(c("U80.L01.a03", 1)).toMatchObject({ correct: false, errorTag: "juridico-poder-deber" });
+    expect(g("U80.L01.a04", "Sí pueden, si es un perro pequeño o mediano, pero pagan los daños.").correct).toBe(true);
+    expect(g("U80.L01.a04", "No pueden tener perro.").correct).toBe(false);
+    expect(g("U80.L01.a05", "Les cobran una penalización del 10 %.").correct).toBe(true);
+    expect(g("U80.L01.a05", "Nada.").correct).toBe(false);
+    expect(g("U80.L01.a06", "En los 30 días después de irse, menos los daños.").correct).toBe(true);
+    expect(g("U80.L01.a07", "No, durante el contrato de doce meses no puede subir.").correct).toBe(true);
+    expect(g("U80.L01.a07", "Sí, cuando quiera.").correct).toBe(false);
+    expect(g("U80.L01.a08", "La arrendadora, si le avisan por escrito en tres días.").correct).toBe(true);
+    expect(g("U80.L01.a08", "Toño y Mariana.").correct).toBe(false);
+    // Answers in English don't count at C2 (CC2-4).
+    expect(g("U80.L01.a08", "The landlady pays if they give written notice within three days.").correct).toBe(false);
+    expect(g("U80.L01.a09", "arrendatarios").correct).toBe(true);
+    expect(g("U80.L01.a09", "arrendadores")).toMatchObject({ correct: false, errorTag: "juridico-partes" });
+    expect(g("U80.L01.a10", "rescindir").correct).toBe(true);
+    expect(g("U80.L01.a12", "De conformidad con").correct).toBe(true);
+    expect(g("U80.L01.a13", "quedan obligados").correct).toBe(true);
+    const msg = "Ya lo leí. Hay que pagar la renta antes del día 5, porque si no nos cobran un 10 % más. Y podemos tener un perro mediano, pero si rompe algo lo pagamos nosotros.";
+    expect(g("U80.L01.a14", msg).correct).toBe(true);
+    // Legal formulas, usted, or only one clause don't count.
+    expect(g("U80.L01.a14", msg.replace("Hay que pagar", "De conformidad con la cláusula segunda, quedamos obligados a pagar")).correct).toBe(false);
+    expect(g("U80.L01.a14", "Ya lo leí todo con calma. Hay que pagar la renta antes del día 5 de cada mes, porque si no nos cobran un 10 % más cada vez.").correct).toBe(false);
+  });
+
+  test("youth and social-media Spanish, for recognition", () => {
+    expect(g("U80.L02.a04", "El sábado a las 8.").correct).toBe(true);
+    expect(g("U80.L02.a05", "Porque su mamá no lo deja salir hasta que entregue el proyecto.").correct).toBe(true);
+    expect(g("U80.L02.a06", "Porque le da vergüenza.").correct).toBe(true);
+    expect(g("U80.L02.a06", "Porque ve un oso.").correct).toBe(false);
+    expect(g("U80.L02.a07", "Los de suadero le encantan; los del lugar nuevo son caros y sin sabor.").correct).toBe(true);
+    expect(g("U80.L02.a08", "Por favor, no lleguen tarde.").correct).toBe(true);
+    expect(g("U80.L02.a08", "Porfa no lleguen tarde.").correct).toBe(false);
+    expect(g("U80.L02.a09", "No te preocupes, te ayudo el viernes.").correct).toBe(true);
+    expect(g("U80.L02.a10", "¿Nos vemos en mi departamento el fin de semana?").correct).toBe(true);
+    expect(g("U80.L02.a11", "Excelente").correct).toBe(true);
+    expect(g("U80.L02.a12", "Doña Chayo, quiere decir que está difícil, porque su mamá no le da permiso de salir.").correct).toBe(true);
+    expect(g("U80.L02.a12", "Que su jefa del trabajo es muy estricta.").correct).toBe(false);
+  });
+
+  test("plain language keeps every obligation, deadline and consequence", () => {
+    expect(c("U80.L03.a02", 1)).toMatchObject({ correct: false, errorTag: "claro-sigue-nominal" });
+    expect(c("U80.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "claro-cambia-sentido" });
+    expect(g("U80.L03.a04", "Tienes que pagar la renta en los primeros cinco días de cada mes.").correct).toBe(true);
+    expect(g("U80.L03.a04", "Paga la renta entre el día 1 y el 5 de cada mes.").correct).toBe(true);
+    expect(g("U80.L03.a04", "Tienes que pagar la renta cada mes.")).toMatchObject({ correct: false, errorTag: "claro-omite-obligacion" });
+    expect(g("U80.L03.a04", "El arrendatario queda obligado a efectuar el pago de la renta en los primeros cinco días de cada mes.").correct).toBe(false);
+    expect(g("U80.L03.a05", "Si pagas tarde, pagas un 10 % más.").correct).toBe(true);
+    expect(g("U80.L03.a05", "Si no pagas a tiempo, te cobran diez por ciento extra.").correct).toBe(true);
+    expect(g("U80.L03.a05", "Si pagas tarde, pagas una multa.")).toMatchObject({ correct: false, errorTag: "claro-omite-obligacion" });
+    expect(g("U80.L03.a06", "No puedes rentarle el departamento a otra persona sin permiso por escrito de la dueña.").correct).toBe(true);
+    expect(g("U80.L03.a06", "No puedes rentarle el departamento a otra persona.")).toMatchObject({ correct: false, errorTag: "claro-omite-obligacion" });
+    expect(g("U80.L03.a07", "Pueden tener una mascota pequeña o mediana.").correct).toBe(true);
+    expect(g("U80.L03.a07", "Deben tener una mascota pequeña o mediana.")).toMatchObject({ correct: false, errorTag: "claro-cambia-sentido" });
+    const plain =
+      "Hola, vecinos. El martes 9 de marzo van a arreglar el techo del edificio y a limpiar la cisterna, así que no va a haber agua de las 8 de la mañana a las 6 de la tarde. Les sugerimos llenar cubetas y garrafones desde el lunes. Del 9 al 11 de marzo nadie podrá subir a la azotea ni tender ropa. Por favor, quiten de allá arriba sus macetas, bicicletas o cualquier otra cosa antes del lunes 8 a las 8 de la noche; si algo se queda, lo bajarán a la bodega y la administración no responde por eso. No se preocupen por el dinero: todo se paga con el fondo de reserva y nadie tiene que pagar nada extra. Para preguntas, la oficina de la administración abre de lunes a viernes de 10 a 2. Muchas gracias por su comprensión y su paciencia durante estos días de obra en el edificio. Cualquier duda, con gusto la resolvemos en la oficina.";
+    expect(g("U80.L03.a08", plain).correct).toBe(true);
+    // A missing fact, a legal formula or a copied run doesn't count.
+    expect(g("U80.L03.a08", plain.replace("lo bajarán a la bodega", "lo tirarán")).correct).toBe(false);
+    expect(g("U80.L03.a08", plain.replace("así que no va a haber agua", "se llevará a cabo la suspensión del suministro de agua")).correct).toBe(false);
+    expect(g("U80.L03.a08", plain.replace("Les sugerimos llenar cubetas y garrafones desde el lunes.", "Se recomienda a los residentes almacenar agua con la debida anticipación.")).correct).toBe(false);
+  });
+
+  test("Unit 80 check", () => {
+    expect(g("U80.L04.a02", "No, tiene que ir con un adulto.").correct).toBe(true);
+    expect(g("U80.L04.a02", "Sí, puede entrar sola.").correct).toBe(false);
+    expect(g("U80.L04.a03", "Pierdes tu lugar en el horario, pero puedes inscribirte otra vez el siguiente periodo.").correct).toBe(true);
+    expect(g("U80.L04.a03", "Pierdes tu lugar.").correct).toBe(false);
+    expect(g("U80.L04.a04", "No, se suspende y no se repone.").correct).toBe(true);
+    expect(g("U80.L04.a05", "Se le quemó todo y le da vergüenza.").correct).toBe(true);
+    expect(g("U80.L04.a06", "Es difícil conseguir chile pasilla en Monterrey.").correct).toBe(true);
+    const poster =
+      "Reglas de la alberca. Muestra tu credencial al entrar. Ponte gorra y un traje de baño sintético; con ropa de algodón no puedes nadar. Antes de meterte al agua, báñate. Si tienes menos de 12 años, ven con un adulto que se quede contigo toda la clase. No metas comida, bebidas ni cosas de vidrio. Con 3 faltas sin justificar en un mes pierdes tu horario, aunque luego puedes volver a inscribirte. Si hay tormenta, la clase se acaba y no se repone.";
+    expect(g("U80.L04.a07", poster).correct).toBe(true);
+    expect(g("U80.L04.a07", poster.replace("Muestra tu credencial al entrar. ", "")).correct).toBe(false);
+    expect(g("U80.L04.a07", poster.replace("Antes de meterte al agua, báñate.", "Previo al ingreso, los usuarios quedan obligados a ducharse.")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 81", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("the future subjunctive is read as current Spanish", () => {
+    expect(g("U81.L01.a04", "infrinja").correct).toBe(true);
+    expect(g("U81.L01.a05", "paga").correct).toBe(true);
+    expect(g("U81.L01.a05", "pague")).toMatchObject({ correct: false, errorTag: "si-subjuntivo" });
+    expect(g("U81.L01.a06", "fuera")).toMatchObject({ correct: false, errorTag: "futuro-subj-produccion" });
+    expect(g("U81.L01.a07", "haya").correct).toBe(true);
+    expect(g("U81.L01.a10", "Todo socio que falte a tres asambleas, o que no pague su cuota, será dado de baja, salvo que justifique su ausencia.").correct).toBe(true);
+    expect(g("U81.L01.a10", "Todo socio que faltara a tres asambleas, o que no cubriera su cuota, será dado de baja, salvo que justificara su ausencia.")).toMatchObject({ correct: false, errorTag: "futuro-subj-produccion" });
+    expect(g("U81.L01.a11", "Que cuando visitas otro país tienes que adaptarte a sus costumbres.").correct).toBe(true);
+    expect(g("U81.L01.a11", "Que hay que viajar mucho.").correct).toBe(false);
+  });
+
+  test("literary tenses: the pretérito anterior and -ra as a pluperfect", () => {
+    expect(c("U81.L02.a03", 1)).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U81.L02.a06", "En cuanto firmó, se arrepintió.").correct).toBe(true);
+    expect(g("U81.L02.a07", "Apenas se habían ido los invitados, empezó a llover.").correct).toBe(true);
+    expect(g("U81.L02.a08", "El edificio, que había albergado el cine de la colonia, hoy es un estacionamiento.").correct).toBe(true);
+    expect(g("U81.L02.a08", "El edificio, que albergue el cine de la colonia, hoy es un estacionamiento.")).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U81.L02.a09", "La casa donde nació el poeta es hoy un museo.").correct).toBe(true);
+    expect(g("U81.L02.a09", "La casa donde naciera el poeta es hoy un museo.").correct).toBe(false);
+    expect(g("U81.L02.a10", "Quien había sido presidente del club murió ayer.").correct).toBe(true);
+    expect(g("U81.L02.a11", "Era el cine de los domingos de toda la colonia; hoy es un estacionamiento.").correct).toBe(true);
+    expect(g("U81.L02.a12", "Se quedó sentada, nadie quería salir.").correct).toBe(true);
+    expect(g("U81.L02.a13", "Porque suena más literario y elegante en un periódico.").correct).toBe(true);
+  });
+
+  test("-ra and -se: both correct, except in politeness and as a pluperfect", () => {
+    expect(c("U81.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "se-cortesia" });
+    expect(g("U81.L03.a04", "esperase").correct).toBe(true);
+    expect(g("U81.L03.a06", "fuésemos").correct).toBe(true);
+    expect(g("U81.L03.a06", "fuesemos").correct).toBe(true);
+    expect(g("U81.L03.a09", "llamaras").correct).toBe(true);
+    expect(c("U81.L03.a11", 1)).toMatchObject({ correct: false, errorTag: "se-pluscuamperfecto" });
+    expect(g("U81.L03.a12", "Porque es una forma de cortesía, como un condicional, y eso solo lo hace -ra.").correct).toBe(true);
+    expect(g("U81.L03.a13", "Mi abuela quería que yo estudiase medicina. Me pedía que leyese todas las noches y que no saliera con mis amigos. Si hubiera sabido lo que iba a pasar, no habría insistido tanto.").correct).toBe(true);
+    expect(g("U81.L03.a13", "Mi abuela quería que yo estudiara medicina. Me pedía que leyese todas las noches y que no saliera con mis amigos. Si hubiera sabido lo que iba a pasar, no habría insistido tanto.").correct).toBe(false);
+  });
+
+  test("Unit 81 check", () => {
+    expect(g("U81.L04.a02", "desee").correct).toBe(true);
+    expect(g("U81.L04.a03", "devuelva").correct).toBe(true);
+    expect(g("U81.L04.a04", "falta").correct).toBe(true);
+    expect(g("U81.L04.a04", "falte")).toMatchObject({ correct: false, errorTag: "si-subjuntivo" });
+    expect(g("U81.L04.a05", "Sea cual sea su condición").correct).toBe(true);
+    expect(g("U81.L04.a06", "Que nunca iba a regresar, justo al cerrar la puerta.").correct).toBe(true);
+    expect(g("U81.L04.a07", "Que había sido de sus abuelos.").correct).toBe(true);
+    expect(g("U81.L04.a08", "Que alguien la llamara.").correct).toBe(true);
+    expect(g("U81.L04.a09", "estuviera").correct).toBe(true);
+    expect(g("U81.L04.a10", "trajese").correct).toBe(true);
+  });
+});
+
+describe("grading in Unit 82", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("figures read literally are tagged, and explanations need the figurative sense", () => {
+    expect(c("U82.L01.a04", 1)).toMatchObject({ correct: false, errorTag: "figura-literal" });
+    expect(c("U82.L01.a08", 1)).toMatchObject({ correct: false, errorTag: "figura-literal" });
+    expect(g("U82.L01.a11", "Que sus manos están duras por tantos años de trabajo.").correct).toBe(true);
+    expect(g("U82.L01.a11", "Que usa guantes.").correct).toBe(false);
+    expect(g("U82.L01.a14", "La gente de la ciudad, que no sabe quién trabajó toda la noche.").correct).toBe(true);
+    expect(g("U82.L01.a14", "El cronista desayuna.").correct).toBe(false);
+  });
+
+  test("the street needs two declared metaphors and a metonymy", () => {
+    const street = "Mi calle es una cinta gris que nunca se calla (metáfora). Desde temprano la esquina pide tortas y café (metonimia), y en la tarde los coches son hormigas impacientes que no avanzan (metáfora). En la noche todo se calma y se oyen los perros.";
+    expect(g("U82.L01.a15", street).correct).toBe(true);
+    expect(g("U82.L01.a15", street.replace(" (metonimia)", "")).correct).toBe(false);
+  });
+
+  test("chiasmus and the wedding lines", () => {
+    expect(g("U82.L02.a12", "vivir").correct).toBe(true);
+    expect(g("U82.L02.a14", "piensa").correct).toBe(true);
+    expect(g("U82.L02.a15", "Que se busquen en las buenas y se busquen todavía más en las malas (paralelismo). Hoy no termina nada, hoy empieza todo.").correct).toBe(true);
+    // A declared antithesis with no opposites in it does not count.
+    expect(g("U82.L02.a15", "Que se quieran mucho, que se quieran bonito y que se rían juntos (antítesis).").correct).toBe(false);
+  });
+
+  test("the flat paragraph rewritten needs a repeated structure and opposites", () => {
+    expect(g("U82.L03.a05", "Por tres meses el café tuvo ruido en vez de música, polvo en vez de aroma. Hoy vuelve la música y vuelve el aroma: lo cerrado ahora está abierto.").correct).toBe(true);
+    expect(g("U82.L03.a05", "El café estuvo cerrado tres meses por la remodelación. Hubo mucho polvo y mucho ruido. Ahora ya está terminado y los clientes pueden volver.").correct).toBe(false);
+  });
+
+  test("the toast: three figures, the visible ones real, opening and closing tied", () => {
+    const toast = find("U82.L03.a06") as { answers: string[] };
+    const model = toast.answers[0];
+    const mine = model.replace("Hace tres meses, estas mesas estaban", "Hace apenas tres meses, estas mesas viejas estaban").replace("Levantemos el café", "Levantemos la taza");
+    expect(g("U82.L03.a06", mine).correct).toBe(true);
+    // Closing that no longer returns to the opening image.
+    const noTie = mine.replace(/Hace tres meses, estas mesas tenían polvo;[\s\S]*$/, "Gracias a todos por venir esta tarde y por su cariño de siempre, que es lo que importa: ¡salud!");
+    expect(g("U82.L03.a06", noTie).correct).toBe(false);
+    // A declared rhetorical question with no question in it.
+    const fakeQuestion = mine.replace("¿Quién de ustedes no ha pasado", "Muchos de ustedes han pasado").replace("con un poco de miedo? (pregunta", "con un poco de miedo. (pregunta").replace("¿y si no vuelve a abrir?", "y si no vuelve a abrir.");
+    expect(g("U82.L03.a06", fakeQuestion).correct).toBe(false);
+  });
+
+  test("the check: anaphora and a question, and a closing with two figures", () => {
+    expect(g("U82.L04.a05", "Que se pierde muchísimo.").correct).toBe(true);
+    expect(g("U82.L04.a07", "En el mercado saben tu nombre, en el mercado te regalan fruta, en el mercado te apartan lo mejor. ¿Y en el supermercado? Nadie te mira.").correct).toBe(true);
+    expect(g("U82.L04.a07", "En el mercado saben tu nombre y te regalan fruta. En el supermercado nadie te mira.").correct).toBe(false);
+    const closing = (find("U82.L04.a08") as { answers: string[] }).answers[0].replace("Hace un año", "Hace apenas un año");
+    expect(g("U82.L04.a08", closing).correct).toBe(true);
+    // A declared anaphora with no repeated opening.
+    expect(g("U82.L04.a08", closing.replace("Vengan a comprar, vengan a platicar, vengan a enseñarles", "Compren, platiquen, enséñenles").replace(/ni las marchantas[^(]*\(enumeración\)/, "las marchantas, los diableros y los vecinos firmaron cartas al municipio y pintaron letreros")).correct).toBe(false);
+  });
+});
+describe("grading in Unit 83", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("three readers: every version keeps every fact and its own form of address", () => {
+    expect(c("U83.L01.a04", 1)).toMatchObject({ correct: false, errorTag: "estilo-igual" });
+    const official = model("U83.L01.a07").replace("Sin otro particular", "Sin más por el momento");
+    expect(g("U83.L01.a07", official).correct).toBe(true);
+    // A version that loses the Sunday hours.
+    expect(g("U83.L01.a07", official.replace(" y por primera vez dará servicio los domingos, de 10:00 a 14:00 horas", "")).correct).toBe(false);
+    // tú slipping into the official letter.
+    expect(g("U83.L01.a07", official.replace("le envío un cordial saludo", "te mando un saludo")).correct).toBe(false);
+    const poster = model("U83.L01.a09").replace("¡Hola, lector o lectora!", "¡Hola, lectores!");
+    expect(g("U83.L01.a09", poster).correct).toBe(true);
+    expect(g("U83.L01.a09", poster.replace("Ven con tu familia", "Venga usted con su familia")).correct).toBe(false);
+  });
+
+  test("the two versions each carry both dates", () => {
+    const two = model("U83.L01.a05").replace("¡Regresamos más bonitos que nunca!", "¡Volvemos pronto!");
+    expect(g("U83.L01.a05", two).correct).toBe(true);
+    expect(g("U83.L01.a05", two.replace("Del 1 de marzo al 31 de mayo el mercado cierra", "Pronto el mercado cierra")).correct).toBe(false);
+  });
+
+  test("a chronicle shows scenes, a dialogue and declared figures, and is saved in the Journal", () => {
+    expect(c("U83.L02.a07", 1)).toMatchObject({ correct: false, errorTag: "cronica-sin-escena" });
+    expect(c("U83.L02.a08", 1)).toMatchObject({ correct: false, errorTag: "cronica-opinion" });
+    const chronicle = find("U83.L02.a11");
+    expect(chronicle).toMatchObject({ activityType: "JO", maxChars: 8000 });
+    const mine = model("U83.L02.a11").replace("A las siete de la mañana", "A las siete y media de la mañana");
+    expect(g("U83.L02.a11", mine).correct).toBe(true);
+    // No dialogue left.
+    const silent = mine.replace(/ —[^—]*—[^—]*—[^.]*\./g, ".").replace(/Le pregunto[^.]*\./, "").replace(/me explica que/, "cree que").replace(/me dice/g, "piensa");
+    expect(g("U83.L02.a11", silent).correct).toBe(false);
+    expect(g("U83.L02.a10", "En este texto voy a hablar de mi ciudad, que es muy bonita y tiene muchas cosas interesantes. ".repeat(6)).correct).toBe(false);
+  });
+
+  test("a revision needs three changes with their reasons", () => {
+    const revised = model("U83.L03.a07").replace("abre a las siete", "abre a las seis y media");
+    expect(g("U83.L03.a07", revised).correct).toBe(true);
+    expect(g("U83.L03.a07", revised.replace(/Cambios:.*$/, "Cambios: quité palabras y cambié otras.")).correct).toBe(false);
+    expect(find("U83.L03.a08")).toMatchObject({ activityType: "JO" });
+  });
+
+  test("the check: the fair for two readers, a scene and a revision", () => {
+    const post = model("U83.L04.a03").replace("¡Nos vemos en la plaza!", "¡Ahí nos vemos!");
+    expect(g("U83.L04.a03", post).correct).toBe(true);
+    expect(g("U83.L04.a03", post.replace("La entrada es libre.", "")).correct).toBe(false);
+    const scene = model("U83.L04.a04").replace("A las diez en punto", "A las diez y cinco");
+    expect(g("U83.L04.a04", scene).correct).toBe(true);
+    const revised = model("U83.L04.a05").replace("tres días", "tres días seguidos");
+    expect(g("U83.L04.a05", revised).correct).toBe(true);
+    expect(g("U83.L04.a05", revised.replace("llenó la plaza tres días seguidos", "estuvo muy padre y muy padre")).correct).toBe(false);
+  });
+});
+describe("grading in Unit 84", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("translating by sense: calques are caught", () => {
+    expect(g("U84.L01.a07", "Le informamos que su póliza de gastos médicos vence el 31 de marzo.").correct).toBe(true);
+    expect(g("U84.L01.a07", "Por favor sea aconsejado que su póliza expira el 31 de marzo.").correct).toBe(false);
+    expect(g("U84.L01.a08", "Para renovar su cobertura, debe tramitarla en línea antes de esa fecha.").correct).toBe(true);
+    expect(g("U84.L01.a08", "Para renovar su cobertura, debe aplicar en línea antes de esa fecha.").correct).toBe(false);
+    expect(g("U84.L01.a10", "Eventualmente, la prima podría aumentar.")).toMatchObject({ correct: false, errorTag: "calco-traduccion" });
+    expect(g("U84.L01.a10", "A la larga, el costo del seguro puede subir.").correct).toBe(true);
+    expect(g("U84.L01.a11", "Entendemos que esto puede ser una molestia.").correct).toBe(true);
+  });
+
+  test("the message to señora Ortega keeps the four facts, in usted, without calques", () => {
+    const msg = model("U84.L01.a14").replace("Un abrazo, Hana", "Saludos, Hana");
+    expect(g("U84.L01.a14", msg).correct).toBe(true);
+    expect(g("U84.L01.a14", msg.replace(/500/g, "cierta cantidad de")).correct).toBe(false);
+    expect(g("U84.L01.a14", msg.replace("con el tiempo el costo", "eventualmente el costo")).correct).toBe(false);
+    expect(g("U84.L01.a14", msg.replace("Si quiere seguir", "Si quieres seguir").replace("tiene que renovarla", "tienes que renovarla")).correct).toBe(false);
+  });
+
+  test("interpreting in the first person; ahorita is not always right now", () => {
+    expect(c("U84.L02.a02", 1)).toMatchObject({ correct: false, errorTag: "interpretacion-tercera-persona" });
+    expect(c("U84.L02.a03", 1)).toMatchObject({ correct: false, errorTag: "ahorita-literal" });
+    expect(g("U84.L02.a07", "¿Tres semanas cada plato? Es muy lento. Los necesito para el 1 de mayo.").correct).toBe(true);
+    expect(g("U84.L02.a07", "Dice que tres semanas por plato es demasiado lento y que los necesita para el 1 de mayo.")).toMatchObject({ correct: false, errorTag: "interpretacion-tercera-persona" });
+    expect(g("U84.L02.a10", "I can give you each plate for 350 pesos if you pay half upfront.").correct).toBe(true);
+    expect(g("U84.L02.a10", "He says that each plate is 350 pesos if you pay half upfront.").correct).toBe(false);
+    expect(g("U84.L02.a13", "Don't worry: in Mexico «ahorita» doesn't always mean right now, it often means in a little while. The contract will be in your email tonight.").correct).toBe(true);
+  });
+
+  test("the C2.1 course check", () => {
+    expect(g("U84.L03.a04", "sea quien sea").correct).toBe(true);
+    expect(g("U84.L03.a05", "había vivido").correct).toBe(true);
+    expect(g("U84.L03.a05", "viva")).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U84.L03.a06", "fuera").correct).toBe(true);
+    const tom = model("U84.L03.a09").replace("Welcome, Tom!", "Hi Tom, welcome!");
+    expect(g("U84.L03.a09", tom).correct).toBe(true);
+    expect(g("U84.L03.a09", tom.replace(/Third[^.]*\./, "")).correct).toBe(false);
+    const poster = model("U84.L03.a10").replace("Reglas del condominio.", "Reglas de Jacarandas.");
+    expect(g("U84.L03.a10", poster).correct).toBe(true);
+    expect(g("U84.L03.a10", poster.replace("No hagas ruido fuerte", "Queda prohibido generar ruido")).correct).toBe(false);
+    const two = model("U84.L03.a11").replace("yo llevo los tamales", "yo llevo el café");
+    expect(g("U84.L03.a11", two).correct).toBe(true);
+    expect(g("U84.L03.a11", two.replace("El sábado 12 de abril lavamos", "El sábado lavamos")).correct).toBe(false);
+  });
+});
+
+
+
+describe("grading in Unit 85", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("accents: place and a reason, never a ranking", () => {
+    expect(g("U85.L01.a08", "Del norte, de Sonora: la ch suena como sh.").correct).toBe(true);
+    expect(g("U85.L01.a08", "Del centro, de la capital.").correct).toBe(false);
+    expect(g("U85.L01.a09", "De Veracruz: se come la s final.").correct).toBe(true);
+    expect(g("U85.L01.a10", "De Yucatán, porque dice pam en vez de pan.").correct).toBe(true);
+    expect(c("U85.L01.a06", 1)).toMatchObject({ correct: false, errorTag: "variedad-jerarquia" });
+  });
+
+  test("regional words: understood, and Mexican hasta", () => {
+    expect(g("U85.L02.a04", "me dio un aventón").correct).toBe(true);
+    expect(g("U85.L02.a04", "me dio un regalo").correct).toBe(false);
+    expect(g("U85.L02.a08", "de inmediato").correct).toBe(true);
+    expect(g("U85.L02.a09", "Abre a las diez.").correct).toBe(true);
+    expect(g("U85.L02.a09", "Antes de las diez, porque a las diez cierra.")).toMatchObject({ correct: false, errorTag: "hasta-sentido" });
+    const cousin = model("U85.L02.a13");
+    expect(g("U85.L02.a13", cousin.replace(/camioneta/, "troca")).correct).toBe(false);
+  });
+
+  test("Indigenous languages are languages", () => {
+    expect(g("U85.L03.a07", "Porque tiene su propia gramática y literatura, y la ley lo reconoce como lengua nacional desde 2003.").correct).toBe(true);
+    expect(g("U85.L03.a07", "Porque es más antiguo.").correct).toBe(false);
+    expect(c("U85.L03.a04", 1)).toMatchObject({ correct: false, errorTag: "lengua-dialecto" });
+    const dialect = model("U85.L03.a11");
+    expect(g("U85.L03.a11", `${dialect} Los que dicen dialecto hablan mal.`).correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U85.L04.a05", "en una troca").correct).toBe(false);
+    expect(g("U85.L04.a06", "cocinado bajo tierra").correct).toBe(true);
+    expect(g("U85.L04.a07", "Antes de las once, porque a las once cierra.")).toMatchObject({ correct: false, errorTag: "hasta-sentido" });
+    expect(g("U85.L04.a09", "En España dicen pajita y no popote, y tomate en vez de jitomate.").correct).toBe(true);
+    expect(g("U85.L04.a09", "En España dicen popote.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 86", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+
+  test("another variety is never corrected as an error", () => {
+    expect(c("U86.L01.a02", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L01.a11", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L02.a02", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "variedad-error" });
+    expect(c("U86.L04.a06", 1)).toMatchObject({ correct: false, errorTag: "registro" });
+  });
+
+  test("said in Mexican Spanish: Mexican words in, the other variety's out", () => {
+    expect(g("U86.L01.a12", "Se me olvidó el cel en el coche").correct).toBe(true);
+    expect(g("U86.L01.a12", "Se me olvidó el móvil en el carro").correct).toBe(false);
+    expect(g("U86.L01.a14", "¡Va! Nos vemos en mi depa y nos tomamos un jugo, ¡qué chido!").correct).toBe(true);
+    expect(g("U86.L01.a14", "¡Vale! Nos vemos en mi depa y nos tomamos un jugo, ¡qué chido!").correct).toBe(false);
+    expect(g("U86.L02.a10", "Vino con su jeva en el camión.").correct).toBe(false);
+    expect(g("U86.L03.a10", "Ven, mira: vos sabes que tienes que venir").correct).toBe(false);
+    expect(g("U86.L03.a11", "Oye, conseguí trabajo y me compré una pluma nueva.").correct).toBe(true);
+    // Mexican «mira» and «trae» are not the voseo «mirá» and «traé».
+    expect(g("U86.L03.a13", "Oye, ¿vienes el domingo a la alberca? Toma el camión de la avenida y bájate en la esquina. Trae tu pluma, que vamos a anotar los nombres del torneo. Avísame si puedes, porfa.").correct).toBe(true);
+    expect(g("U86.L03.a13", "Che, ¿vienes el domingo a la alberca? Toma el camión de la avenida y bájate en la esquina. Trae tu pluma, que vamos a anotar los nombres del torneo. Avísame si puedes, porfa.").correct).toBe(false);
+    expect(g("U86.L05.a13", "Devuélveme la llamada cuando llegue la cuenta.").correct).toBe(true);
+    expect(g("U86.L05.a13", "Llámame para atrás cuando llegue la cuenta.").correct).toBe(false);
+    expect(g("U86.L06.a08", "Les aparto lugar.").correct).toBe(true);
+  });
+
+  test("open answers: tact, tú, and the content", () => {
+    expect(g("U86.L01.a15", "Nuria, no pasa nada. En tu país coger es un verbo de todos los días, pero aquí en México tiene un sentido vulgar y por eso se rieron. Mejor di tomar el camión y todos te van a entender.").correct).toBe(true);
+    expect(g("U86.L01.a15", "Nuria, no pasa nada. En España coger es normal, pero aquí es vulgar. Mejor diga tomar el camión, usted me entiende, así todos le van a entender bien.").correct).toBe(false);
+    expect(g("U86.L02.a08", "Que salió hace poco y ya casi llega.").correct).toBe(true);
+    expect(g("U86.L02.a08", "Que va a salir más tarde.").correct).toBe(false);
+    expect(g("U86.L04.a13", "¡Sale, Héctor! A las dos te espero afuera del hotel y nos vamos a comer pupusas. ¿Vos querés que invite?").correct).toBe(false);
+    expect(g("U86.L06.a02", "De España, porque usa vosotros: venís y os.").correct).toBe(true);
+    expect(g("U86.L06.a07", "De Estados Unidos: dice parqueé la troca y mezcla inglés.").correct).toBe(true);
+    expect(g("U86.L06.a11", "Claro que sí, Florencia, te presto una pluma. Y me encantaría ir a cenar con ustedes esta noche.").correct).toBe(true);
+    expect(g("U86.L06.a11", "Claro que sí, Florencia, te presto una pluma. ¿Vos sabés a qué hora es la cena?").correct).toBe(false);
+    expect(g("U86.L06.a12", "Hola, Lucía, gracias por guardarnos sitio. Mañana llego a la sesión de las 10 sin falta.").correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 87", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+
+  test("analysis, not opinion", () => {
+    expect(c("U87.L01.a05", 1)).toMatchObject({ correct: false, errorTag: "actitud-postura" });
+    expect(g("U87.L01.a07", "Creo que exagera y que no tiene razón.")).toMatchObject({ correct: false, errorTag: "actitud-postura" });
+    expect(g("U87.L01.a07", "Que existe una forma correcta de hablar y que la lengua es un patrimonio.").correct).toBe(true);
+    expect(g("U87.L01.a07", "Que existe una forma correcta, pero creo que exagera.").correct).toBe(false);
+    expect(g("U87.L01.a11", "Haiga: es antigua, pero quedó estigmatizada por quién la usaba.").correct).toBe(true);
+    const haiga = model("U87.L01.a12").replace("Más tarde", "Con los siglos");
+    expect(g("U87.L01.a12", haiga).correct).toBe(true);
+    expect(g("U87.L01.a12", `${haiga} En mi opinión, deberíamos aceptarla.`).correct).toBe(false);
+    expect(g("U87.L01.a12", haiga.replace("con menos estudios", "ignorantes")).correct).toBe(false);
+  });
+
+  test("loanwords and calques", () => {
+    expect(c("U87.L02.a07", 1)).toMatchObject({ correct: false, errorTag: "prestamo-calco" });
+    const grandma = model("U87.L02.a14").replace("¿sale?", "¿va?");
+    expect(g("U87.L02.a14", grandma).correct).toBe(true);
+    expect(g("U87.L02.a14", grandma.replace("a la plaza", "al mall")).correct).toBe(false);
+    expect(g("U87.L02.a14", grandma.replace(/ Lo que se pierde[^.]*\./, "")).correct).toBe(false);
+  });
+
+  test("the reflective essay (rubric E)", () => {
+    const essay = model("U87.L03.a05").replace("Me lo pregunté por primera vez", "Me lo pregunté una vez");
+    expect(g("U87.L03.a05", essay).correct).toBe(true);
+    // One source only: Ríos and Quique removed.
+    expect(g("U87.L03.a05", essay.replace("Paula Ríos le responde", "Otra columnista le responde").replace("con Quique Garza", "de Mil voces").replace("Quique dice", "Él dice")).correct).toBe(false);
+    // A closed thesis instead of an open ending.
+    expect(g("U87.L03.a05", essay.replace(/¿Será que[^?]*\?$/, "Queda demostrado que la identidad es el idioma en el que una se atreve a equivocarse.")).correct).toBe(false);
+    // No nuance.
+    expect(g("U87.L03.a05", essay.replace("Ahora bien, Paula", "Paula").replace("No obstante, la", "La").replace(", sin que eso signifique que", ", y no quiero")).correct).toBe(false);
+    expect(g("U87.L03.a03", "¿Soy otra persona cuando hablo japonés?").correct).toBe(true);
+    expect(g("U87.L03.a03", "Todos deben aprender dos lenguas.").correct).toBe(false);
+  });
+
+  test("the unit check", () => {
+    expect(g("U87.L04.a05", "Mensajear es una palabra formada en español con -ear; textear es un préstamo del inglés.").correct).toBe(true);
+    expect(g("U87.L04.a05", "Los dos son calcos.").correct).toBe(false);
+    const para = model("U87.L04.a07").replace("Cuando leí el hilo", "Al leer el hilo");
+    expect(g("U87.L04.a07", para).correct).toBe(true);
+    expect(g("U87.L04.a07", para.replace(/Brandon, por su parte,[^.]*\./, "").replace("Rogelio ve", "Un comentarista ve")).correct).toBe(false);
+  });
+});
+
+describe("grading in Unit 88", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+  // The rubric's own rules, without the guard against copying the model (as in "C1 model answers").
+  const rule = (id: string, text: string) => {
+    const m = model(id);
+    const pattern = find(id).pattern!.split(notCopy(m)).join("").split(noCopyFrom(m)).join("");
+    const tidy = text.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+    return new RegExp(pattern, "iu").test(tidy);
+  };
+
+  test("referents, not the literal reading", () => {
+    expect(c("U88.L01.a06", 1)).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L01.a10", "Que doña Chayo fue a la Basílica.")).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L01.a10", "Que perdió su lugar porque se levantó.").correct).toBe(true);
+    expect(g("U88.L01.a11", "Celebró la Independencia.")).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L01.a11", "Se quejó muy fuerte.").correct).toBe(true);
+    expect(g("U88.L01.a13", model("U88.L01.a13").replace("Es una broma", "Es un chiste")).correct).toBe(true);
+    expect(c("U88.L02.a02", 1)).toMatchObject({ correct: false });
+  });
+
+  test("satire read as satire", () => {
+    expect(c("U88.L03.a02", 1)).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    expect(g("U88.L03.a06", "Da consejos para que los funcionarios contesten mejor.")).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    expect(g("U88.L03.a06", "Critica a los funcionarios que hablan sin decir nada.").correct).toBe(true);
+    const advice = model("U88.L03.a11").replace("lejana, redonda", "muy lejana y redonda");
+    expect(g("U88.L03.a11", advice).correct).toBe(true);
+    expect(g("U88.L03.a11", advice.replace("prometa", "promete").replace("no se preocupe", "no te preocupes")).correct).toBe(false);
+    expect(g("U88.L03.a11", `${advice} Como hace Sheinbaum.`).correct).toBe(false);
+  });
+
+  test("the cultural commentary (rubric H)", () => {
+    const mural = model("U88.L04.a04").replace("A primera vista", "Al primer vistazo");
+    expect(rule("U88.L04.a04", mural)).toBe(true);
+    expect(g("U88.L04.a04", mural).correct).toBe(false); // six words in a row from the model
+    // No context: the year and the painter removed.
+    expect(rule("U88.L04.a04", mural.replace(/desde 1987[^.]*\. Lo pintó Rosa Tejeda[^.]*\. Hay que situarlo en esa época/, "desde hace mucho. Hay que mirarlo con calma").replace("Los muralistas de la primera mitad del siglo XX", "Otros muralistas").replace("la pintora", "quien lo hizo").replace("posó para la pintora", "posó para el mural").replace("Tejeda pintó manos", "Hay manos").replace("Tejeda, en cambio, pintó", "Aquí, en cambio, aparecen"))).toBe(false);
+    // One observation only.
+    expect(rule("U88.L04.a04", mural.replace("Lo que llama la atención, en primer lugar, es", "Se ve").replace("En segundo lugar, la", "La").replace("Por otra parte, el", "El"))).toBe(false);
+    expect(g("U88.L04.a03", "Es una canción de 1955 que compuso un músico de Veracruz para una película de la Época de Oro. Hay que situarla en los años en que la radio llevaba la música jarocha a todo el país y las orquestas tocaban en los salones de baile.").correct).toBe(true);
+    expect(g("U88.L04.a03", "Es una canción muy bonita que me gusta mucho y que oigo cuando voy en el camión con mis amigos de la escuela, porque tiene un ritmo alegre que nos pone de buen humor a todos los que vamos dentro.").correct).toBe(false);
+  });
+
+  test("the C2.2 course check", () => {
+    expect(g("U88.L05.a02", "De Monterrey: dice troca y raite.").correct).toBe(true);
+    expect(g("U88.L05.a05", "Porque Quique traicionó a México.")).toMatchObject({ correct: false, errorTag: "referente-literal" });
+    expect(g("U88.L05.a07", "Que los ciudadanos deben ser más pacientes.")).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    const reflection = model("U88.L05.a10").replace("Al principio pensé", "Primero pensé");
+    expect(g("U88.L05.a10", reflection).correct).toBe(true);
+    expect(g("U88.L05.a10", reflection.replace(/\?$/, "").replace(/ Quizá por eso[^.]*\.?$/, " Por eso la sobremesa dura tanto.")).correct).toBe(false);
+    const short = model("U88.L05.a11").replace("La historia es sencilla", "El argumento es sencillo");
+    expect(rule("U88.L05.a11", short)).toBe(true);
+    expect(rule("U88.L05.a11", short.replace(/¿Dónde se juntan[^?]*\?/, "Los vecinos ya no se juntan."))).toBe(false); // no figure of its own
+  });
+});
+
+describe("grading in Unit 89", () => {
+  const find = (id: string) => activities.find(({ a }) => a.id === id)!.a as GradedActivity;
+  const g = (id: string, text: string) => grade(find(id), { kind: "type", text });
+  const c = (id: string, choice: number) => grade(find(id), { kind: "choice", choice });
+  const model = (id: string) => (find(id) as { answers: string[] }).answers[0];
+  // The rubric's own rules, without the guard against copying the model (as in "C1 model answers").
+  const rule = (id: string, text: string) => {
+    const m = model(id);
+    const pattern = find(id).pattern!.split(notCopy(m)).join("").split(noCopyFrom(m)).join("");
+    const tidy = text.normalize("NFC").replace(/[“”«»"]/g, "").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/[.!]+$/, "").trim();
+    return new RegExp(pattern, "iu").test(tidy);
+  };
+
+  test("research questions and notes", () => {
+    expect(c("U89.L01.a02", 1)).toMatchObject({ correct: false, errorTag: "pregunta-amplia" });
+    expect(c("U89.L01.a04", 1)).toMatchObject({ correct: false, errorTag: "nota-copia" });
+    const notes = model("U89.L01.a10").replace("sin herir", "sin lastimar a nadie");
+    expect(g("U89.L01.a10", notes).correct).toBe(true);
+    // Four sources are not five notes; a sentence copied from the article is nota-copia.
+    expect(g("U89.L01.a10", notes.replace(/6\. Barrios.*$/, "").replace("5. Barrios", "5. Él")).correct).toBe(false);
+    expect(g("U89.L01.a10", `${notes} Ochoa: la terminación -ito no siempre achica: también suaviza.`).correct).toBe(false);
+    expect(g("U89.L01.a11", model("U89.L01.a11").replace("con calma", "despacio")).correct).toBe(true);
+    expect(g("U89.L01.a11", model("U89.L01.a11").replace(/¿[^?]*\?/, "el tema de ahorita.")).correct).toBe(false);
+  });
+
+  test("interview: open questions and reported speech", () => {
+    expect(c("U89.L02.a02", 1)).toMatchObject({ correct: false, errorTag: "pregunta-cerrada" });
+    const questions = model("U89.L02.a05").replace("todavía no la entiende", "no la entiende");
+    expect(g("U89.L02.a05", questions).correct).toBe(true);
+    expect(g("U89.L02.a05", questions.replace("¿Quién se la enseñó? ", "")).correct).toBe(false);
+    expect(g("U89.L02.a07", "era").correct).toBe(true);
+    expect(g("U89.L02.a07", "es").correct).toBe(true);
+    expect(g("U89.L02.a07", "fuera")).toMatchObject({ correct: false, errorTag: "cita-modo" });
+    expect(g("U89.L02.a08", "preguntara").correct).toBe(true);
+    expect(g("U89.L02.a08", "pregunte")).toMatchObject({ correct: false, errorTag: "correlacion-presente-subj" });
+    expect(g("U89.L02.a08", "preguntaba")).toMatchObject({ correct: false, errorTag: "cita-modo" });
+    expect(g("U89.L02.a09", "fueramos").correct).toBe(true);
+    expect(g("U89.L02.a09", "seamos")).toMatchObject({ correct: false, errorTag: "correlacion-presente-subj" });
+    expect(g("U89.L02.a10", "explica")).toMatchObject({ correct: false, errorTag: "correlacion-tiempos" });
+    const report = model("U89.L02.a11").replace("tiene su ciencia", "tiene mucha ciencia");
+    expect(g("U89.L02.a11", report).correct).toBe(true);
+    // Always «dijo que»: cita-repetida.
+    const flat = report.replace("me contó", "me dijo").replace("me explicó", "me dijo").replace("aseguró", "dijo").replace("aclaró", "dijo");
+    expect(g("U89.L02.a11", flat).correct).toBe(false);
+  });
+
+  test("the final project: sources, the interview, two figures", () => {
+    expect(c("U89.L03.a02", 1)).toMatchObject({ correct: false, errorTag: "cita-sin-fuente" });
+    expect(c("U89.L03.a03", 1)).toMatchObject({ correct: false, errorTag: "retorica-exceso" });
+    const project = model("U89.L03.a04");
+    expect(rule("U89.L03.a04", project)).toBe(true);
+    expect(g("U89.L03.a04", project.replace("Esperé veinte minutos", "Esperé casi veinte minutos")).correct).toBe(false); // derived from the model
+    // Without sources named in a citing frame, or without the interview reported.
+    expect(rule("U89.L03.a04", project.replace(/Según Marta Ochoa/g, "Para una autora").replace(/Como cuenta Barrios/g, "En otra columna"))).toBe(false);
+    expect(rule("U89.L03.a04", project.replace("Me contó que", "Ella").replace("me explicó que", "y").replace("aclaró que", "dijo:"))).toBe(false);
+    // Only one figure left (the antithesis «Antes…; hoy…»): no question, no declared figure.
+    const oneFigure = project.replace(/¿[^?]*\?/g, "Esa fue mi duda.").replace(" (metáfora)", "");
+    expect(rule("U89.L03.a04", oneFigure)).toBe(false);
+    // A question brings it back to two.
+    expect(rule("U89.L03.a04", oneFigure.replace("descifrar.", "descifrar. ¿Quién me lo iba a decir?"))).toBe(true);
+    expect(rule("U89.L03.a04", project.split(" ").slice(0, 600).join(" "))).toBe(false);
+    const revision = model("U89.L03.a05").replace("sonaba forzada", "sonaba falsa");
+    expect(g("U89.L03.a05", revision).correct).toBe(true);
+    expect(g("U89.L03.a05", "Cambié el título. Quité tres adjetivos. Añadí un nombre. Moví una cita al final del texto, y eso fue todo lo que hice en la revisión de mi proyecto final, que ya estaba bastante bien desde el principio.").correct).toBe(false);
+  });
+
+  test("the C2 level check", () => {
+    expect(g("U89.L04.a03", "acredite").correct).toBe(true);
+    expect(g("U89.L04.a03", "acreditará")).toMatchObject({ correct: false, errorTag: "futuro-subj-lectura" });
+    expect(g("U89.L04.a04", "construya")).toMatchObject({ correct: false, errorTag: "ra-pluscuamperfecto-lectura" });
+    expect(g("U89.L04.a06", "Explica cómo organizar la inauguración de una banqueta.")).toMatchObject({ correct: false, errorTag: "ironia-literal" });
+    expect(g("U89.L04.a06", "A los políticos que inauguran obras para la foto.").correct).toBe(true);
+    const essay = model("U89.L04.a09");
+    expect(rule("U89.L04.a09", essay)).toBe(true);
+    expect(rule("U89.L04.a09", essay.replace("Ahora bien, eso", "Eso"))).toBe(false);
+    expect(rule("U89.L04.a09", essay.replace("Antes buscaba una sola respuesta; ahora prefiero", "Prefiero"))).toBe(false);
+    expect(g("U89.L04.a10", model("U89.L04.a10").replace("welcome to the market", "welcome")).correct).toBe(true);
+    expect(g("U89.L04.a10", model("U89.L04.a10").replace(/If you pay late.*$/, "Keep your receipts.")).correct).toBe(false);
+    const plain = model("U89.L04.a11").replace("en cualquier momento", "cuando sea");
+    expect(g("U89.L04.a11", plain).correct).toBe(true);
+    expect(g("U89.L04.a11", plain.replace("Si debes más de tres meses", "Si el adeudo excediere de tres meses")).correct).toBe(false);
+    const pilar = model("U89.L04.a12").replace("nomás guarda", "solo guarda");
+    expect(g("U89.L04.a12", pilar).correct).toBe(true);
+    expect(g("U89.L04.a12", pilar.replace("Hola, Pilar", "Hola, maja. Vosotros")).correct).toBe(false);
+    expect(g("U89.L04.a13", model("U89.L04.a13").replace("y ya", "nada más")).correct).toBe(true);
+    expect(g("U89.L04.a13", model("U89.L04.a13").replace("y ya", "nada más").replace("Tranquilo", "Che, tranquilo")).correct).toBe(false);
+    expect(g("U89.L04.a14", model("U89.L04.a14").replace("otro lugar", "un lugar")).correct).toBe(true);
+    expect(g("U89.L04.a14", model("U89.L04.a14").replace("otro lugar", "un lugar").replace("naranjas", "chinas")).correct).toBe(false);
   });
 });

@@ -238,7 +238,9 @@ function fillPrerequisites(cat: VocabularyCatalogue) {
 
 /** True when `phrase` appears in `text` as whole words (both normalized). */
 function containsWords(text: string, phrase: string): boolean {
-  if (!phrase) return false;
+  // Most phrases are not in most lines: a plain substring test first keeps
+  // indexing fast as the lessons grow (each scene is checked against every known word).
+  if (!phrase || !text.includes(phrase)) return false;
   const esc = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(^|[^\\p{L}])${esc}($|[^\\p{L}])`, "u").test(text);
 }
@@ -270,17 +272,23 @@ function indexDialogues(cat: VocabularyCatalogue, units: Unit[], uses: Map<strin
     if (senses[0].pos === "interrogativo") continue; // ¿qué? vs ¡qué bueno!
     known.push({ m: senses[0], head });
   }
+  // A scene is repeated on every question about it: match each distinct line once.
+  const knownInText = new Map<string, typeof known>();
+  const knownIn = (text: string) => {
+    let found = knownInText.get(text);
+    if (!found) knownInText.set(text, (found = known.filter((k) => containsWords(text, k.head))));
+    return found;
+  };
   const out: VocabularyDialogue[] = [];
   for (const unit of units) {
     const level = LEVEL_BY_PATH[unit.level];
-    const knownHere = known.filter((k) => CEFR_ORDER.indexOf(k.m.level!) <= CEFR_ORDER.indexOf(level));
     for (const lesson of unit.lessons) {
       const senses = byLesson.get(lesson.id) ?? [];
       const own = new Set(senses.map((m) => m.id));
       const forms = [
         ...senses.map((m) => ({ id: m.id, parts: m.es.split(/\s*\/\s*/).map((p) => withoutArticle(p)).filter(Boolean) })),
       ];
-      const others = knownHere.filter((k) => !own.has(k.m.id));
+      const levelIndex = CEFR_ORDER.indexOf(level);
       for (const a of lesson.activities) {
         const blocks: Block[] = a.kind === "explain" ? a.blocks : a.kind === "wrapup" ? [] : a.scene ? [a.scene] : [];
         let n = 0;
@@ -296,7 +304,7 @@ function indexDialogues(cat: VocabularyCatalogue, units: Unit[], uses: Map<strin
             lines: b.lines.map((line) => {
               const text = normalize(line.es);
               const meaningIds = [...new Set(forms.filter((f) => f.parts.some((p) => containsWords(text, p))).map((f) => f.id))];
-              const knownIds = [...new Set(others.filter((k) => containsWords(text, k.head)).map((k) => k.m.id))];
+              const knownIds = [...new Set(knownIn(text).filter((k) => CEFR_ORDER.indexOf(k.m.level!) <= levelIndex && !own.has(k.m.id)).map((k) => k.m.id))];
               return { who: line.who, es: line.es, ...(line.en ? { en: line.en } : {}), meaningIds, ...(knownIds.length ? { knownIds } : {}) };
             }),
           });

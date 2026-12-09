@@ -4,7 +4,7 @@
 import type { PoolClient } from "./lesson-progress.server";
 
 /** Longest entry (Tarjeta 02 §15). */
-export const MAX_ENTRY_CHARS = 5000;
+export const MAX_ENTRY_CHARS = 8000;
 
 /** Tidies a text from the page: same line endings, no trailing spaces at the end. */
 export function cleanText(text: string): string {

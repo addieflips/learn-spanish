@@ -1663,6 +1663,204 @@ test("Unit 79: an integration practice, and the C1 level check listed", async ({
   await expectNoSideScroll(page);
 });
 
+test("Unit 80: a lease in plain language, with a lost condition caught", async ({ page }) => {
+  await page.goto("/unidad/u80");
+  await expect(page.getByRole("heading", { name: "Registros extremos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u80-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Seis reglas del lenguaje claro", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Por favor, quiten sus cosas." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Tienes que pedir más tiempo." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.getByRole("textbox").fill("Tienes que pagar la renta cada mes.");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText(/los primeros cinco días/).first()).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 81: -ra and -se, with the polite quisiese caught", async ({ page }) => {
+  await page.goto("/unidad/u81");
+  await expect(page.getByRole("heading", { name: "Tiempos de otros textos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u81-l03");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Dos formas, el mismo subjuntivo", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Sí: tuviese = tuviera" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Quisiese un café, por favor." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 82: figures of speech, with a comparison taken for a metaphor caught", async ({ page }) => {
+  await page.goto("/unidad/u82");
+  await expect(page.getByRole("heading", { name: "Recursos retóricos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u82-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Decir una cosa con otra", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Una metáfora: dice que es fuerte" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Sí: compara a una persona con un árbol." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 83: three readers, with versions that only change the greeting caught", async ({ page }) => {
+  await page.goto("/unidad/u83");
+  await expect(page.getByRole("heading", { name: "Estilo propio", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u83-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Cinco preguntas antes de escribir", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Un oficio de usted" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Oraciones cortas, tú, palabras concretas" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Ninguno: el saludo basta" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 84: interpreting, with ahorita read as right now caught", async ({ page }) => {
+  await page.goto("/unidad/u84");
+  await expect(page.getByRole("heading", { name: "Mediar", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 3 finished")).toBeVisible();
+
+  await page.goto("/leccion/u84-l02");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "El intérprete habla en primera persona", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "¿Tres semanas por plato?" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "I'm sending it right now." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 85: accents by region, with a ranking of varieties caught", async ({ page }) => {
+  await page.goto("/unidad/u85");
+  await expect(page.getByRole("heading", { name: "Los Méxicos", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u85-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Seis maneras de sonar mexicano", exact: true })).toBeVisible();
+  await next(page);
+  for (const answer of ["Del norte (Chihuahua, Sonora).", "La *s* final aspirada", "De Yucatán, por el contacto", "Del occidente (Jalisco)."]) {
+    await page.locator("label", { hasText: answer.replace(/\*/g, "") }).first().click();
+    await page.getByRole("button", { name: "Check" }).click();
+    await expect(page.getByText("¡Muy bien!")).toBeVisible();
+    await next(page);
+  }
+  await page.locator("label", { hasText: "Que tiene razón" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 86: another variety is never corrected as an error", async ({ page }) => {
+  await page.goto("/unidad/u86");
+  await expect(page.getByRole("heading", { name: "Las variedades del español", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 6 finished")).toBeVisible();
+
+  await page.goto("/leccion/u86-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "El español de España, para entenderlo", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Que es un error" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expect(page.getByText("el perfecto se usa para lo que pasó hoy")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 87: telling a fact from a judgement", async ({ page }) => {
+  await page.goto("/unidad/u87");
+  await expect(page.getByRole("heading", { name: "Lengua y sociedad", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u87-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Que una forma «suene mal» depende de quién la usa", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Una afirmación: se puede comprobar." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Una afirmación: se puede comprobar." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 88: historical referents, with a literal reading caught", async ({ page }) => {
+  await page.goto("/unidad/u88");
+  await expect(page.getByRole("heading", { name: "Cultura en profundidad", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 5 finished")).toBeVisible();
+
+  await page.goto("/leccion/u88-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "La historia que se esconde en una frase", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "La Malinche, intérprete de Hernán Cortés." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "El fin de la Revolución." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("Unit 89: a research question, with a question too broad caught", async ({ page }) => {
+  await page.goto("/unidad/u89");
+  await expect(page.getByRole("heading", { name: "Proyecto final y comprobación de nivel C2", exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 4 finished")).toBeVisible();
+
+  await page.goto("/leccion/u89-l01");
+  await hydrated(page);
+  await expect(page.getByRole("heading", { name: "Tu proyecto final: una pregunta, dos textos, una entrevista", exact: true })).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "¿Cómo es el español de México?" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "¿Qué palabras del náhuatl se usan en la cocina de mi familia" }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
 test("the A1 level check reports each skill: Logrado or Todavía no, also on Progreso", async ({ page }) => {
   await page.goto("/leccion/u15-l12");
   await hydrated(page);

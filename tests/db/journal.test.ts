@@ -100,7 +100,7 @@ describe("writing", () => {
   });
 
   test("too long or empty entries are refused with a reason", async () => {
-    await expect(journal.saveEntryData({ id: null, text: "a".repeat(5001), promptId: null })).rejects.toThrow("up to 5000 characters");
+    await expect(journal.saveEntryData({ id: null, text: "a".repeat(8001), promptId: null })).rejects.toThrow("up to 8000 characters");
     await expect(journal.saveEntryData({ id: null, text: "\n  ", promptId: null })).rejects.toThrow("Write something first");
   });
 
