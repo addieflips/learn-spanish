@@ -7,6 +7,7 @@
 import type { PublicClip } from "~/lib/audio/manifest";
 import type { Direction, Skill } from "~/lib/vocabulary/types";
 import type { PathLevelId } from "./levels";
+import type { SpeakCriterionId } from "~/lib/pronunciation/criteria";
 
 export type ConceptKind = "lexico" | "gramatica" | "sonido" | "pragmatica";
 
@@ -101,6 +102,12 @@ interface Graded extends ActivityBase {
    * Never browser speech (Tarjeta 02 §9).
    */
   listen?: ListenVersion;
+  /**
+   * Spanish text whose reviewed clip is offered AFTER answering ("now listen
+   * to the model"): read first, then compare (Tarjeta 07 §2 U9 steps 9–10).
+   * Never before the answer. No clip, no button.
+   */
+  modelAfter?: string;
 }
 
 export interface ExplainActivity extends ActivityBase {
@@ -118,6 +125,8 @@ export interface ChoiceActivity extends Graded {
   answer: number;
   /** Feedback for particular wrong options, with an error tag for review. */
   wrong?: Record<number, { feedback: string; tag?: string }>;
+  /** "syllables": the options are the syllables of one word, shown together; tap the strong one. */
+  layout?: "syllables";
 }
 
 export interface TypeActivity extends Graded {
@@ -176,13 +185,58 @@ export interface FormActivity extends Graded {
   rule: "capitalized";
 }
 
+/**
+ * Split a word into syllables by tapping between letters (Tarjeta 07 §4 D),
+ * and optionally tap the strong syllable (§4 E). Graded by rule
+ * (src/lib/pronunciation/syllables.ts) unless `answer` declares the split.
+ */
+export interface SyllablesActivity extends Graded {
+  kind: "syllables";
+  word: string;
+  answer?: string[];
+  markStress?: boolean;
+}
+
+/**
+ * Same or different? (Tarjeta 07 §4 B). Two clips: served only when both are
+ * reviewed. The pair must be a Mexican minimal pair (pairs.ts) or one word
+ * twice; never homophones. Practice (OM).
+ */
+export interface DiscriminateActivity extends Graded {
+  kind: "discriminate";
+  pair: [string, string];
+  same: boolean;
+}
+
+/**
+ * Say it out loud, optionally record yourself (kept on the device), then
+ * check concrete criteria (Tarjeta 07 §4 H, §6, §10). Spoken: never counts
+ * toward mastery until a voice check is validated (M6).
+ */
+export interface SpeakActivity extends Graded {
+  kind: "speak";
+  text: string;
+  /** A pronunciation guide (say rules). */
+  guide?: string;
+  /** 1–3 criteria from SPEAK_CRITERIA. */
+  criteria: SpeakCriterionId[];
+}
+
 export interface WrapupActivity extends ActivityBase {
   kind: "wrapup";
   learned: string[];
   comesBack: string[];
 }
 
-export type GradedActivity = ChoiceActivity | TypeActivity | OrderActivity | SpellActivity | FormActivity;
+export type GradedActivity =
+  | ChoiceActivity
+  | TypeActivity
+  | OrderActivity
+  | SpellActivity
+  | FormActivity
+  | SyllablesActivity
+  | DiscriminateActivity
+  | SpeakActivity;
 export type Activity = ExplainActivity | GradedActivity | WrapupActivity;
 
 export interface Lesson {

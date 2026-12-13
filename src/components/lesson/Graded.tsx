@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link } from "@tanstack/react-router";
 import { ListenControls } from "~/components/audio/ListenControls";
 import { BlockView } from "~/components/lesson/Blocks";
+import { DiscriminateInput, SpeakInput, SyllablesInput } from "~/components/lesson/SoundInputs";
 import { RichText, plainText } from "~/components/lesson/RichText";
 import { localDate } from "~/lib/dates";
 import { errorRef, isOffline } from "~/lib/errors";
@@ -244,7 +245,7 @@ export function GradedView({
       </div>
 
       {result ? (
-        <Feedback result={result} counts={counts} helpUsed={helpUsed || (listening && audioHelp)} />
+        <Feedback result={result} counts={counts} helpUsed={helpUsed || (listening && audioHelp)} selfCheck={activity.kind === "speak"} />
       ) : null}
 
       <div className="mt-7">
@@ -267,7 +268,7 @@ export function GradedView({
   );
 }
 
-function Feedback({ result, counts, helpUsed }: { result: AnswerResult; counts: boolean; helpUsed: boolean }) {
+function Feedback({ result, counts, helpUsed, selfCheck }: { result: AnswerResult; counts: boolean; helpUsed: boolean; selfCheck?: boolean }) {
   return (
     <div
       className="slide-in mt-6 rounded-[4px] border bg-card px-5 py-4"
@@ -276,14 +277,14 @@ function Feedback({ result, counts, helpUsed }: { result: AnswerResult; counts: 
       role="status"
     >
       <p className="display text-[1.35rem]" style={{ color: result.correct ? "var(--color-olive)" : "var(--color-terracotta)" }}>
-        {result.correct ? "¡Muy bien!" : "Not quite"}
+        {selfCheck ? (result.correct ? "¡Muy bien!" : "Good practice") : result.correct ? "¡Muy bien!" : "Not quite"}
       </p>
       {result.transcript ? (
         <p className="mt-1.5 text-ink">
           You heard: <span lang="es" className="display-italic text-[1.15rem]">{result.transcript}</span>
         </p>
       ) : null}
-      {!result.correct ? (
+      {!result.correct && !selfCheck ? (
         <p className="mt-1.5 text-ink">
           The answer: <span lang="es" className="display-italic text-[1.15rem]">{result.expected}</span>
         </p>
@@ -296,6 +297,12 @@ function Feedback({ result, counts, helpUsed }: { result: AnswerResult; counts: 
       <p className="mt-1.5 text-[0.95rem] text-ink-soft">
         <RichText text={result.explanation} />
       </p>
+      {result.model ? (
+        <div className="mt-3 border-t border-rule pt-3">
+          <p className="text-[0.92rem] text-ink">Now listen to the model and compare. One thing to fix is plenty.</p>
+          <ListenControls clip={result.model} label="Listen to the model" />
+        </div>
+      ) : null}
       {result.journalEntryId ? (
         <p className="mt-3 text-[0.95rem] text-ink">
           Your text is saved in your journal.{" "}
@@ -350,6 +357,12 @@ function AnswerInput({
       return <SpellInput activity={activity} disabled={disabled} onChange={onChange} onHelp={onHelp} />;
     case "form":
       return <FormInput activity={activity} disabled={disabled} onChange={onChange} />;
+    case "syllables":
+      return <SyllablesInput activity={activity} disabled={disabled} onChange={onChange} />;
+    case "discriminate":
+      return <DiscriminateInput activity={activity} disabled={disabled} onChange={onChange} />;
+    case "speak":
+      return <SpeakInput activity={activity} disabled={disabled} onChange={onChange} />;
   }
 }
 
@@ -384,6 +397,30 @@ function ChoiceInput({
     return () => window.removeEventListener("keydown", onKey);
   }, [activity.options.length, disabled, pick]);
   void submit;
+
+  if (activity.layout === "syllables") {
+    return (
+      <fieldset disabled={disabled} className="m-0 border-0 p-0">
+        <legend className="sr-only">{plainText(activity.prompt)}</legend>
+        <div lang="es" className="flex flex-wrap items-center justify-center gap-1.5 rounded-[4px] border border-rule bg-card px-3 py-5">
+          {activity.options.map((option, i) => (
+            <label
+              key={`${i}-${option}`}
+              className="display inline-flex min-h-[52px] min-w-[52px] cursor-pointer items-center justify-center rounded-[4px] border px-2.5 text-[1.9rem] leading-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-terracotta"
+              style={{
+                borderColor: picked === i ? "var(--color-ink)" : "transparent",
+                backgroundColor: picked === i ? "color-mix(in srgb, var(--color-marigold) 14%, var(--color-card))" : undefined,
+              }}
+            >
+              <input type="radio" name={activity.id} className="sr-only" checked={picked === i} onChange={() => pick(i)} />
+              {option}
+              {i < activity.options.length - 1 ? <span aria-hidden="true" className="ml-2 text-ink-faint">·</span> : null}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    );
+  }
 
   return (
     <fieldset disabled={disabled} className="m-0 border-0 p-0">

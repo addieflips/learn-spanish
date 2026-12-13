@@ -20,11 +20,13 @@ import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalEntryIdRouteImport } from './routes/journal.$entryId'
 import { Route as JournalNuevaRouteImport } from './routes/journal.nueva'
 import { Route as LeccionLessonSlugRouteImport } from './routes/leccion.$lessonSlug'
+import { Route as SonidosIndexRouteImport } from './routes/sonidos.index'
 import { Route as TemaGroupIdRouteImport } from './routes/tema.$groupId'
 import { Route as UnidadUnitSlugRouteImport } from './routes/unidad.$unitSlug'
 import { Route as YoIndexRouteImport } from './routes/yo.index'
 import { Route as YoAjustesRouteImport } from './routes/yo.ajustes'
 import { Route as YoProgresoRouteImport } from './routes/yo.progreso'
+import { Route as SonidosPracticaPatternIdRouteImport } from './routes/sonidos.practica.$patternId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -81,6 +83,11 @@ const LeccionLessonSlugRoute = LeccionLessonSlugRouteImport.update({
   path: '/leccion/$lessonSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SonidosIndexRoute = SonidosIndexRouteImport.update({
+  id: '/sonidos/',
+  path: '/sonidos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TemaGroupIdRoute = TemaGroupIdRouteImport.update({
   id: '/tema/$groupId',
   path: '/tema/$groupId',
@@ -106,6 +113,12 @@ const YoProgresoRoute = YoProgresoRouteImport.update({
   path: '/yo/progreso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SonidosPracticaPatternIdRoute =
+  SonidosPracticaPatternIdRouteImport.update({
+    id: '/sonidos/practica/$patternId',
+    path: '/sonidos/practica/$patternId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -123,7 +136,9 @@ export interface FileRoutesByFullPath {
   '/yo/ajustes': typeof YoAjustesRoute
   '/yo/progreso': typeof YoProgresoRoute
   '/journal/': typeof JournalIndexRoute
+  '/sonidos/': typeof SonidosIndexRoute
   '/yo/': typeof YoIndexRoute
+  '/sonidos/practica/$patternId': typeof SonidosPracticaPatternIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,7 +156,9 @@ export interface FileRoutesByTo {
   '/yo/ajustes': typeof YoAjustesRoute
   '/yo/progreso': typeof YoProgresoRoute
   '/journal': typeof JournalIndexRoute
+  '/sonidos': typeof SonidosIndexRoute
   '/yo': typeof YoIndexRoute
+  '/sonidos/practica/$patternId': typeof SonidosPracticaPatternIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,7 +177,9 @@ export interface FileRoutesById {
   '/yo/ajustes': typeof YoAjustesRoute
   '/yo/progreso': typeof YoProgresoRoute
   '/journal/': typeof JournalIndexRoute
+  '/sonidos/': typeof SonidosIndexRoute
   '/yo/': typeof YoIndexRoute
+  '/sonidos/practica/$patternId': typeof SonidosPracticaPatternIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,7 +199,9 @@ export interface FileRouteTypes {
     | '/yo/ajustes'
     | '/yo/progreso'
     | '/journal/'
+    | '/sonidos/'
     | '/yo/'
+    | '/sonidos/practica/$patternId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -198,7 +219,9 @@ export interface FileRouteTypes {
     | '/yo/ajustes'
     | '/yo/progreso'
     | '/journal'
+    | '/sonidos'
     | '/yo'
+    | '/sonidos/practica/$patternId'
   id:
     | '__root__'
     | '/'
@@ -216,7 +239,9 @@ export interface FileRouteTypes {
     | '/yo/ajustes'
     | '/yo/progreso'
     | '/journal/'
+    | '/sonidos/'
     | '/yo/'
+    | '/sonidos/practica/$patternId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -235,7 +260,9 @@ export interface RootRouteChildren {
   YoAjustesRoute: typeof YoAjustesRoute
   YoProgresoRoute: typeof YoProgresoRoute
   JournalIndexRoute: typeof JournalIndexRoute
+  SonidosIndexRoute: typeof SonidosIndexRoute
   YoIndexRoute: typeof YoIndexRoute
+  SonidosPracticaPatternIdRoute: typeof SonidosPracticaPatternIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -317,6 +344,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeccionLessonSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sonidos/': {
+      id: '/sonidos/'
+      path: '/sonidos'
+      fullPath: '/sonidos/'
+      preLoaderRoute: typeof SonidosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tema/$groupId': {
       id: '/tema/$groupId'
       path: '/tema/$groupId'
@@ -352,6 +386,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YoProgresoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sonidos/practica/$patternId': {
+      id: '/sonidos/practica/$patternId'
+      path: '/sonidos/practica/$patternId'
+      fullPath: '/sonidos/practica/$patternId'
+      preLoaderRoute: typeof SonidosPracticaPatternIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -371,7 +412,9 @@ const rootRouteChildren: RootRouteChildren = {
   YoAjustesRoute: YoAjustesRoute,
   YoProgresoRoute: YoProgresoRoute,
   JournalIndexRoute: JournalIndexRoute,
+  SonidosIndexRoute: SonidosIndexRoute,
   YoIndexRoute: YoIndexRoute,
+  SonidosPracticaPatternIdRoute: SonidosPracticaPatternIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

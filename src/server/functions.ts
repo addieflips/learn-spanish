@@ -44,6 +44,7 @@ import {
   hasPracticeData,
   submitPracticeAnswerData,
 } from "./practice.server";
+import { getTallerOverviewData, getTallerReadingVersionData, getTallerSessionData, submitTallerAnswerData } from "./taller.server";
 import {
   ensureLearnerId,
   getDeckSessionData,
@@ -149,6 +150,16 @@ function checkResponse(value: unknown): ActivityResponse {
       if (!Object.values(values).every((v) => text(v, 80))) break;
       return { kind: "form", values: values as Record<string, string> };
     }
+    case "syllables":
+      if (!Array.isArray(r.parts) || r.parts.length > 12 || !r.parts.every((p) => text(p, 40))) break;
+      if (r.stress !== undefined && (typeof r.stress !== "number" || !Number.isInteger(r.stress))) break;
+      return { kind: "syllables", parts: r.parts as string[], ...(r.stress !== undefined ? { stress: r.stress as number } : {}) };
+    case "discriminate":
+      if (typeof r.same !== "boolean") break;
+      return { kind: "discriminate", same: r.same };
+    case "speak":
+      if (!Array.isArray(r.met) || r.met.length > 6 || !r.met.every((m) => text(m, 20)) || typeof r.recorded !== "boolean") break;
+      return { kind: "speak", met: r.met as string[], recorded: r.recorded };
   }
   throw new Error("Bad answer");
 }
@@ -506,3 +517,45 @@ export const setLifeAreas = createServerFn({ method: "POST" })
       return saveLifeAreas(ensureLearnerId(), isNew, data.areas);
     }),
   );
+
+// ---------------------------------------------------------------------------
+// Taller de sonidos (Tarjeta 07)
+
+const TALLER_REF = /^taller\.[a-z-]{1,30}\.\d{2}$/;
+const PATTERN_ID = /^[a-z-]{1,30}$/;
+
+export const getTallerOverview = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("taller", () => getTallerOverviewData()),
+);
+
+export const getTallerSession = createServerFn({ method: "GET" })
+  .validator((data: { patternId: string }) => {
+    if (!data || typeof data.patternId !== "string" || !PATTERN_ID.test(data.patternId)) throw new Error("Unknown pattern");
+    return { patternId: data.patternId };
+  })
+  .handler(({ data }) => withFriendlyErrors("taller", () => getTallerSessionData(data.patternId)));
+
+export const submitTallerAnswer = createServerFn({ method: "POST" })
+  .validator(
+    (data: {
+      ref: string;
+      response: ActivityResponse;
+      helpUsed: boolean;
+      mode?: "listen" | "read";
+      audioHelp?: boolean;
+      responseMs?: number;
+      localDate: string;
+    }) => {
+      if (!data) throw new Error("Missing answer");
+      if (typeof data.ref !== "string" || !TALLER_REF.test(data.ref)) throw new Error("Unknown activity");
+      return { ref: data.ref, response: checkResponse(data.response), ...checkAnswerExtras(data) };
+    },
+  )
+  .handler(({ data }) => withFriendlyErrors("tallerAnswer", () => submitTallerAnswerData(data)));
+
+export const getTallerReadingVersion = createServerFn({ method: "GET" })
+  .validator((data: { ref: string }) => {
+    if (!data || typeof data.ref !== "string" || !TALLER_REF.test(data.ref)) throw new Error("Unknown activity");
+    return { ref: data.ref };
+  })
+  .handler(({ data }) => withFriendlyErrors("taller", async () => getTallerReadingVersionData(data)));

@@ -15,6 +15,7 @@ import {
   isGraded,
   type Activity,
   type Block,
+  type DiscriminateActivity,
   type ExplainActivity,
   type FormActivity,
   type GradedActivity,
@@ -24,6 +25,7 @@ import {
   type WrapupActivity,
 } from "~/lib/curriculum/types";
 import type { PublicClip } from "~/lib/audio/manifest";
+import { SPEAK_CRITERIA } from "~/lib/pronunciation/criteria";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 import { clipFor } from "./audio.server";
 import { loadPlacement, type Placement } from "./placement-result.server";
@@ -58,11 +60,15 @@ interface PublicGradedBase {
 export type PublicActivity =
   | ExplainActivity
   | WrapupActivity
-  | (PublicGradedBase & { kind: "choice"; options: string[] })
+  | (PublicGradedBase & { kind: "choice"; options: string[]; layout?: "syllables" })
   | (PublicGradedBase & { kind: "type"; model?: string; hint?: string; placeholder?: string; caseSensitive: boolean; long?: boolean; maxChars?: number })
   | (PublicGradedBase & { kind: "order"; items: string[] })
   | (PublicGradedBase & { kind: "spell"; target?: string })
-  | (PublicGradedBase & { kind: "form"; fields: FormActivity["fields"] });
+  | (PublicGradedBase & { kind: "form"; fields: FormActivity["fields"] })
+  | (PublicGradedBase & { kind: "syllables"; word: string; markStress: boolean })
+  /** clips is null when either recording isn't reviewed: the activity can't be answered (the Taller never serves it). */
+  | (PublicGradedBase & { kind: "discriminate"; clips: [PublicClip, PublicClip] | null })
+  | (PublicGradedBase & { kind: "speak"; text: string; guide?: string; criteria: { id: string; label: string }[] });
 
 export type LessonStatus = "nueva" | "en-curso" | "terminada";
 
@@ -121,6 +127,8 @@ export interface AnswerResult {
   recordedAs: "listening" | "reading";
   /** A Journal task's text, kept in the Journal as this entry. */
   journalEntryId?: string;
+  /** The reviewed model to compare with, offered only now that it's answered (modelAfter). */
+  model?: PublicClip;
 }
 
 export class LessonError extends Error {}
@@ -156,6 +164,23 @@ export function countsType(activityType: string): boolean {
 /** The reviewed clip for an activity's listening version, or null (then it is shown in writing). */
 export function listeningClip(a: GradedActivity): PublicClip | null {
   return a.listen ? clipFor(a.listen.text) : null;
+}
+
+export function withModel(a: GradedActivity): { model?: PublicClip } {
+  const clip = modelClip(a);
+  return clip ? { model: clip } : {};
+}
+
+/** The reviewed clip of an activity's model, offered after answering, or null. */
+export function modelClip(a: GradedActivity): PublicClip | null {
+  return a.modelAfter ? clipFor(a.modelAfter) : null;
+}
+
+/** Both reviewed clips of a same-or-different activity, or null. */
+export function pairClips(a: DiscriminateActivity): [PublicClip, PublicClip] | null {
+  const first = clipFor(a.pair[0]);
+  const second = clipFor(a.pair[1]);
+  return first && second ? [first, second] : null;
 }
 
 /** The written version of an activity: what is shown without audio. */
@@ -209,7 +234,7 @@ export function publicActivity(a: Activity): PublicActivity {
         };
   switch (a.kind) {
     case "choice":
-      return { ...base, kind: "choice", options: a.options };
+      return { ...base, kind: "choice", options: a.options, ...(a.layout ? { layout: a.layout } : {}) };
     case "type":
       return {
         ...base,
@@ -226,6 +251,18 @@ export function publicActivity(a: Activity): PublicActivity {
       return { ...base, kind: "spell", ...(a.target ? { target: a.target } : {}) };
     case "form":
       return { ...base, kind: "form", fields: a.fields };
+    case "syllables":
+      return { ...base, kind: "syllables", word: a.word, markStress: !!a.markStress };
+    case "discriminate":
+      return { ...base, kind: "discriminate", clips: pairClips(a) };
+    case "speak":
+      return {
+        ...base,
+        kind: "speak",
+        text: a.text,
+        ...(a.guide ? { guide: a.guide } : {}),
+        criteria: a.criteria.map((id) => ({ id, label: SPEAK_CRITERIA[id].label })),
+      };
   }
 }
 
@@ -637,6 +674,7 @@ export async function submitAnswerData(input: AnswerInput): Promise<AnswerResult
     ...(listened && activity.listen ? { transcript: activity.listen.text } : {}),
     recordedAs: listened ? "listening" : "reading",
     ...(journalEntryId ? { journalEntryId } : {}),
+    ...withModel(activity as GradedActivity),
   };
 }
 
