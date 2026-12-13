@@ -2,7 +2,7 @@
 
 **Tarjeta 07 · Documento de Nivel 3 (Fase 3: modelo de datos y ejercicios)**
 **Fecha:** 13 de diciembre de 2026
-**Estado:** Fase 3 de la Tarjeta 07. Describe el modelo **implementado** en esta fase (`src/lib/pronunciation/`) y los tipos de actividad que añade la Fase 4 (marcados **[F4]**). Si el código y este documento difieren, se corrige en el mismo pull request.
+**Estado:** Fases 3–6 de la Tarjeta 07, implementadas: el modelo (`src/lib/pronunciation/`), los formatos marcados **[F4]** (`src/lib/curriculum/types.ts`, `grade.ts`, `src/components/lesson/SoundInputs.tsx`), el Taller de sonidos (`patterns.ts`, `src/server/taller.server.ts`, `/sonidos`) y la lección U05.L10. Si el código y este documento difieren, se corrige en el mismo pull request.
 **Se coordina con:** [`SOBREMESA_CURRICULO_DE_PRONUNCIACION.md`](SOBREMESA_CURRICULO_DE_PRONUNCIACION.md), [`SOBREMESA_ESTANDAR_DE_PRONUNCIACION.md`](SOBREMESA_ESTANDAR_DE_PRONUNCIACION.md), `SOBREMESA_ESTANDAR_DE_VOCABULARIO.md` (evidencia y dominio), `SOBREMESA_BLUEPRINT_DE_AUDIO.md` (manifiesto).
 
 ## 0. Principio: un solo motor
@@ -202,7 +202,9 @@ Estados: los ocho de la Tarjeta 07 §5 (`SKILL_STATE_LABEL`). Ninguno se deduce 
 | Comprobación | Prueba |
 |---|---|
 | Silabeador y reglas de tilde correctas en palabras de referencia | `tests/unit/pronunciation-system.test.ts` |
-| Pares mínimos válidos; ningún homófono como contraste | ídem (y en F4, sobre todos los `discriminate`) |
-| Guías `say` de ítems y `speak` pasan `check-pronunciation` | F4 |
-| Equivalencias prohibidas ausentes de explicaciones del Taller y de U05.L10 | F4 |
+| Pares mínimos válidos; ningún homófono como contraste | ídem y, sobre todos los `discriminate`, `pronunciation-taller.test.ts` |
+| Guías `say` de ítems y `speak` pasan `check-pronunciation` | `tests/unit/pronunciation-taller.test.ts` |
+| Equivalencias prohibidas ausentes de explicaciones del Taller y de U05.L10; división y tónica de cada ítem coherentes con la regla y con su explicación; tildes de las respuestas; ningún `discriminate` en lecciones | `tests/unit/pronunciation-taller.test.ts` |
+| Disponibilidad tras la lección, evidencia separada de la posición de la lección, habla nunca cuenta | `tests/db/taller.test.ts` |
+| Pantallas en teléfono y escritorio | `tests/e2e/sonidos.spec.ts` |
 | Estados por habilidad independientes; el habla nunca llega a «Production shown» sin voz validada | ídem |

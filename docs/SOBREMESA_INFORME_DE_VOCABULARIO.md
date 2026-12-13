@@ -25,7 +25,7 @@ Regla del estándar: [SOBREMESA_ESTANDAR_DE_VOCABULARIO.md](SOBREMESA_ESTANDAR_D
 | Con prerrequisitos | 371 |
 | Diálogos de las lecciones indexados | 1478 (4828 líneas) |
 | Mazos como vistas (con unidades sugeridas) | 285 (89) |
-| Errores frecuentes del inglés (publicados / borradores) | 0 / 21 |
+| Errores frecuentes del inglés (publicados / borradores) | 0 / 34 |
 | Cambios registrados (significativos) | 663 (0) |
 | Errores | 0 |
 | Avisos | 138 |

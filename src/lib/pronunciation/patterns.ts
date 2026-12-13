@@ -211,7 +211,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
     alternative: [
       text("Put a finger on your top teeth. Say *vaso*: your teeth should not touch your lip at all. Only your two lips work, like starting a *b*."),
     ],
-    errorTags: ["v-labiodental"],
+    errorTags: ["v-labiodental", "b-v"],
     commonErrors: ["EP-03"],
     items: [
       pick("taller.b-v.01", "F09", "*tubo* (tube) and *tuvo* (had): how do they sound?", ["Exactly the same", "Different: the *v* uses the teeth"], 0, "Identical. Only the spelling differs, so it's learned word by word.", {
@@ -236,7 +236,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "sopa · zapato · cielo · cocina", en: "all with the same s sound in Mexico" }, { es: "casa · caza", en: "house · hunting: the same sound in Mexico" }),
     ],
     alternative: [text("If you hear «th» in a recording, it's from Spain. In Mexico, read every *z* and every *ce, ci* as *s*. The spelling is learned word by word.")],
-    errorTags: ["seseo", "z-inglesa"],
+    errorTags: ["seseo", "z-inglesa", "s-z", "c-s", "z-espana"],
     commonErrors: [],
     items: [
       pick("taller.seseo.01", "F17", "In Mexico, *zapato* starts with…", ["The *s* sound", "A buzzing *z*, like English *zoo*"], 0, "*z* sounds like *s* in Mexico: «sah-PAH-toh».", { wrong: { 1: { feedback: "Spanish *z* doesn't buzz. In Mexico it's *s*.", tag: "z-inglesa" } } }),
@@ -304,7 +304,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "pena · peña", en: "sorrow · rock" }, { es: "mono · moño", en: "monkey · hair bow" }),
     ],
     alternative: [text("Say *n* with the tip of your tongue. Now keep the tip down behind your lower teeth and press the middle of your tongue up: that's *ñ*.")],
-    errorTags: ["n-ñ", "ñ-omitida"],
+    errorTags: ["n-ñ", "ñ-omitida", "letra-enie"],
     commonErrors: ["EP-06"],
     items: [
       same("taller.n-enye.01", "F16", "pena", "peña", "Different: *pena* has *n*, *peña* has *ñ*."),
@@ -325,7 +325,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "queso · aquí", en: "«KEH-soh» · «ah-KEE»" }, { es: "guitarra · guerra", en: "«gee-TAH-rrah» · «GEH-rrah»" }, { es: "pingüino", en: "«peen-GWEE-noh»" }),
     ],
     alternative: [text("Think of *u* in *que, qui, gue, gui* as a fence: it stops *c* and *g* from turning soft before *e, i*. The fence is silent. *ü* is a fence you say out loud.")],
-    errorTags: ["u-muda", "lectura-inglesa"],
+    errorTags: ["u-muda", "lectura-inglesa", "gu-g", "qu-c", "ortografia-gu", "diptongo-u-muda"],
     commonErrors: ["EP-08", "EP-14"],
     items: [
       pick("taller.que-gue.01", "F07", "How is *queso* said?", ["«KEH-soh»", "«KWEH-soh»"], 0, "In *que* the *u* is silent: «KEH-soh».", { concept: "F07", wrong: { 1: { feedback: "The *u* of *que* isn't said: «KEH-soh».", tag: "u-muda" } } }),
@@ -351,7 +351,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "ca-sa · can-to · li-bro · pe-rro · ca-lle", en: "the five rules at work" }),
     ],
     alternative: [text("Find the vowels first and mark them. Then share out the consonants between them: one goes right; two split, one each way, unless they're a pair like *br* or a team like *ch*.")],
-    errorTags: ["silabeo"],
+    errorTags: ["silabeo", "silaba-digrafo", "silaba-grupo", "silaba-consonante", "digrafo-separado"],
     commonErrors: ["EP-14"],
     items: [
       split("taller.silabas.01", "chocolate", "*cho-co-la-te*: *ch* is one sound, so it stays together.", { concept: "F20" }),
@@ -375,7 +375,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "ai-re · cui-dar · le-er · dí-a · U-ru-guay", en: "together, together, apart, apart, three in one" }),
     ],
     alternative: [text("Ask two questions. Are both vowels from *a, e, o*? Then they split. Does the *i* or *u* have a mark? Then they split. Otherwise they stay together.")],
-    errorTags: ["diptongo", "hiato", "silabeo"],
+    errorTags: ["diptongo", "hiato", "diptongo-hiato"],
     commonErrors: ["EP-11"],
     items: [
       split("taller.diptongos.01", "aire", "*ai-re*: open + closed, one syllable.", { concept: "F21" }),
@@ -423,7 +423,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "café · canción · árbol · lápiz · México", en: "each one needs its mark" }, { es: "mesa · examen · reloj", en: "the rule already gets these right: no mark" }),
     ],
     alternative: [text("First find where the strength really is (the guide shows it in capitals). Then ask: would the rule put it there without help? If yes, no mark. If no, the mark goes on the strong vowel.")],
-    errorTags: ["tilde", "tilde-falta", "tilde-sobra"],
+    errorTags: ["tilde", "tilde-falta", "tilde-sobra", "tilde-aguda", "tilde-llana", "tilde-esdrujula", "tilde-omitida", "tilde-hiato"],
     commonErrors: ["EP-10"],
     items: [
       typeIt("taller.tildes.01", "F23", "Said «AHR-bohl». *Escribe* it, with a mark only if it needs one.", "arbol", ["árbol"], "Strong on *ar*, ends in *l*: the rule would say *ar-BOL*, so it needs a mark: *árbol*.", { typedWrong: [{ answer: "arbol", feedback: "Ends in *l*, so the rule would put the strength on *bol*. It's on *ar*: mark it. *árbol*.", tag: "tilde-falta" }] }),
@@ -446,7 +446,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       examples({ es: "¿Es tu café? — ¿Y tú?", en: "Is it your coffee? — And you?" }, { es: "Si llueve, no voy. — ¿Vienes? —Sí.", en: "If it rains… — Are you coming? —Yes." }),
     ],
     alternative: [text("Ask what the word means in the sentence. *you, he, yes*: mark. *your, the, if*: no mark. Asking a question: mark.")],
-    errorTags: ["tilde-diacritica", "tilde-falta"],
+    errorTags: ["tilde-diacritica", "diacritica", "tilde-tu", "tilde-el", "tilde-interrogativo", "tilde-papa", "papa-papa"],
     commonErrors: ["EP-10"],
     items: [
       pick("taller.diacriticas.01", "F24", "*¿Es ___ café?* (Is it your coffee?)", ["tu", "tú"], 0, "*tu* without a mark is «your».", { wrong: { 1: { feedback: "*tú* is «you». «Your» is *tu*.", tag: "tilde-diacritica" } } }),
@@ -499,7 +499,7 @@ export const SOUND_PATTERNS: SoundPattern[] = [
       text("A yes/no question can use exactly the same words as a statement. The melody makes the difference: *Es café.* usually goes down at the end; *¿Es café?* usually goes up. Questions with a question word (*¿Cómo te llamas?*) usually go down at the end."),
     ],
     alternative: [text("Say *Es café* as news to a friend: your voice settles down. Now say it surprised, checking: your voice lifts at the end. That lift is the question.")],
-    errorTags: ["entonacion"],
+    errorTags: ["entonacion", "signo-apertura"],
     commonErrors: ["EP-12"],
     items: [
       pick("taller.entonacion.01", "F28", "*¿Es café?* (a yes/no question): at the end, the voice usually…", ["Goes up", "Goes down"], 0, "Yes/no questions usually rise at the end.", { wrong: { 1: { feedback: "Going down sounds like a statement: *Es café.*", tag: "entonacion" } } }),
