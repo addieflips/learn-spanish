@@ -44,6 +44,7 @@ import {
   hasPracticeData,
   submitPracticeAnswerData,
 } from "./practice.server";
+import { getTallerOverviewData, getTallerReadingVersionData, getTallerSessionData, submitTallerAnswerData } from "./taller.server";
 import {
   ensureLearnerId,
   getDeckSessionData,
@@ -516,3 +517,45 @@ export const setLifeAreas = createServerFn({ method: "POST" })
       return saveLifeAreas(ensureLearnerId(), isNew, data.areas);
     }),
   );
+
+// ---------------------------------------------------------------------------
+// Taller de sonidos (Tarjeta 07)
+
+const TALLER_REF = /^taller\.[a-z-]{1,30}\.\d{2}$/;
+const PATTERN_ID = /^[a-z-]{1,30}$/;
+
+export const getTallerOverview = createServerFn({ method: "GET" }).handler(() =>
+  withFriendlyErrors("taller", () => getTallerOverviewData()),
+);
+
+export const getTallerSession = createServerFn({ method: "GET" })
+  .validator((data: { patternId: string }) => {
+    if (!data || typeof data.patternId !== "string" || !PATTERN_ID.test(data.patternId)) throw new Error("Unknown pattern");
+    return { patternId: data.patternId };
+  })
+  .handler(({ data }) => withFriendlyErrors("taller", () => getTallerSessionData(data.patternId)));
+
+export const submitTallerAnswer = createServerFn({ method: "POST" })
+  .validator(
+    (data: {
+      ref: string;
+      response: ActivityResponse;
+      helpUsed: boolean;
+      mode?: "listen" | "read";
+      audioHelp?: boolean;
+      responseMs?: number;
+      localDate: string;
+    }) => {
+      if (!data) throw new Error("Missing answer");
+      if (typeof data.ref !== "string" || !TALLER_REF.test(data.ref)) throw new Error("Unknown activity");
+      return { ref: data.ref, response: checkResponse(data.response), ...checkAnswerExtras(data) };
+    },
+  )
+  .handler(({ data }) => withFriendlyErrors("tallerAnswer", () => submitTallerAnswerData(data)));
+
+export const getTallerReadingVersion = createServerFn({ method: "GET" })
+  .validator((data: { ref: string }) => {
+    if (!data || typeof data.ref !== "string" || !TALLER_REF.test(data.ref)) throw new Error("Unknown activity");
+    return { ref: data.ref };
+  })
+  .handler(({ data }) => withFriendlyErrors("taller", async () => getTallerReadingVersionData(data)));

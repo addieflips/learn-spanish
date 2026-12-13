@@ -987,6 +987,127 @@ const L08: Lesson = {
   ],
 };
 
+/**
+ * Tarjeta 07 (currículo de pronunciación §4.2): the routine for reading a
+ * word never seen before. Real Mexican words that don't appear earlier in
+ * the course. Placed before the course check; new id, no existing id changes.
+ */
+const L10: Lesson = {
+  id: "U05.L10",
+  slug: "u05-l10",
+  title: "Leer una palabra que nunca has visto",
+  profile: "SL",
+  minutes: "7–9",
+  objective: "Read a word you've never seen by following four steps: look, split, place the strength, say it. Listen only afterwards.",
+  version: "1",
+  after: ["U05.L08"],
+  activities: [
+    {
+      id: "U05.L10.a01",
+      kind: "explain",
+      step: 1,
+      title: "Four steps for any new word",
+      concepts: ["F04", "F20", "F21", "F22", "F45"],
+      blocks: [
+        {
+          kind: "text",
+          text: "Spanish spelling tells you how to read almost any word, even one you've never seen. Here is the routine, with *chapulín* (a grasshopper; roasted, they're a snack in Oaxaca).",
+        },
+        {
+          kind: "examples",
+          items: [
+            { es: "1 · Mira: ch", en: "Look for letter teams first: ch, ll, rr, qu, gu, gü, and c or g before e, i" },
+            { es: "2 · Corta: cha-pu-lín", en: "Split into syllables; decide if two vowels go together" },
+            { es: "3 · La fuerza: cha-pu-LÍN", en: "A mark shows it. No mark? Ends in a vowel, n or s → second-to-last; anything else → last" },
+            { es: "4 · Dila: «chah-poo-LEEN»", en: "Say the whole word. Only then, if there's a recording, listen and fix one thing" },
+          ],
+        },
+        { kind: "note", text: "Don't wait for the audio: read first. Listening afterwards is for checking, not for reading for you." },
+      ],
+    },
+    check("U05.L10.a02", "F04", "*quesadilla*: which letter teams do you find first?", ["*qu* and *ll*", "None: every letter is read on its own"], 0, "*qu* (silent *u*) and *ll*, one sound each: *que-sa-di-lla*.", {
+      step: 3,
+      wrong: { 1: { feedback: "Reading letter by letter gives «kwe…» and «l-l». Find the teams first: *qu* and *ll*.", tag: "lectura-inglesa" } },
+    }),
+    {
+      id: "U05.L10.a03",
+      kind: "syllables",
+      step: 4,
+      activityType: "GU",
+      concept: "F20",
+      direction: "productiva",
+      skill: "Le",
+      prompt: "Split *guajolote* (turkey, from Nahuatl) into syllables.",
+      word: "guajolote",
+      explanation: "*gua-jo-lo-te*: *gua* is one syllable (the *u* is said before *a*), then one consonant at a time.",
+      modelAfter: "guajolote",
+    },
+    {
+      id: "U05.L10.a04",
+      kind: "syllables",
+      step: 5,
+      activityType: "TS",
+      concept: "F22",
+      direction: "productiva",
+      skill: "Le",
+      prompt: "*tianguis* (an open-air street market). Split it, then tap the strong syllable.",
+      word: "tianguis",
+      markStress: true,
+      explanation: "*TIAN-guis*: *ia* stays together; *gui* has a silent *u*; ends in *s*, so second-to-last.",
+      modelAfter: "tianguis",
+    },
+    {
+      id: "U05.L10.a05",
+      kind: "syllables",
+      step: 5,
+      activityType: "TS",
+      concept: "F22",
+      direction: "productiva",
+      skill: "Le",
+      prompt: "*jícara* (a bowl made from a gourd). Split it, then tap the strong syllable.",
+      word: "jícara",
+      markStress: true,
+      explanation: "*JÍ-ca-ra*: the mark shows the strength, three from the end.",
+      modelAfter: "jícara",
+    },
+    {
+      id: "U05.L10.a06",
+      kind: "syllables",
+      step: 5,
+      activityType: "TS",
+      concept: "F21",
+      direction: "productiva",
+      skill: "Le",
+      prompt: "*papelería* (a stationery shop). Split it into syllables.",
+      word: "papelería",
+      explanation: "*pa-pe-le-rí-a*: the mark on *í* keeps it apart from *a*.",
+      modelAfter: "papelería",
+    },
+    strong("U05.L10.a07", "aguacate", "a-gua-CA-te", "*a-gua-CA-te*: *gua* is one syllable; ends in a vowel, no mark → second-to-last.", { modelAfter: "aguacate" }),
+    {
+      id: "U05.L10.a08",
+      kind: "speak",
+      step: 6,
+      activityType: "LV",
+      concept: "F22",
+      direction: "productiva",
+      skill: "Or",
+      prompt: "Read them out loud, one at a time. Record yourself if you like: it stays on your device.",
+      text: "tianguis, jícara, papelería, aguacate",
+      criteria: ["stress", "vowels"],
+      explanation: "*TIAN-guis, JÍ-ca-ra, pa-pe-le-RÍ-a, a-gua-CA-te*.",
+      modelAfter: "tianguis, jícara, papelería, aguacate",
+    },
+    {
+      id: "U05.L10.a09",
+      kind: "wrapup",
+      step: 7,
+      learned: ["Look for teams, split, place the strength, say it: then listen.", "Spelling tells you how to read almost any Spanish word."],
+      comesBack: ["Practise with more new words in Explore → Sonidos. Next: the check of the whole first course."],
+    },
+  ],
+};
+
 const L09: Lesson = {
   id: "U05.L09",
   slug: "u05-l09",
@@ -1156,5 +1277,5 @@ export const UNIT_05: Unit = {
   english: "Reading and writing simple words",
   purpose:
     "Putting letters, sounds, syllables and accent marks together to read and write words you've never seen, typing Spanish marks, Mexican place names, signs, and your first full sentence. Ends with the check of the first course.",
-  lessons: [L01, L02, L03, L04, L05, L06, L07, L08, L09],
+  lessons: [L01, L02, L03, L04, L05, L06, L07, L08, L10, L09],
 };

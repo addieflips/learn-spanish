@@ -28,7 +28,8 @@ describe("lesson content", () => {
     expect(UNITS[2].lessons.map((l) => l.id)).toEqual(["U03.L06", "U03.L07"]);
     expect(UNITS[2].note).toMatch(/recorded Mexican voices/);
     expect(UNITS[3].lessons.map((l) => l.id)).toEqual(lessonIds("U04", 10));
-    expect(UNITS[4].lessons.map((l) => l.id)).toEqual(lessonIds("U05", 9));
+    // U05.L10 (Tarjeta 07: reading a word never seen) is taught before the course check, L09.
+    expect(UNITS[4].lessons.map((l) => l.id)).toEqual([...lessonIds("U05", 8), "U05.L10", "U05.L09"]);
     expect(UNITS[5].lessons.map((l) => l.id)).toEqual(lessonIds("U06", 12));
     expect(UNITS[6].lessons.map((l) => l.id)).toEqual(lessonIds("U07", 11));
     expect(UNITS[7].lessons.map((l) => l.id)).toEqual(lessonIds("U08", 10));

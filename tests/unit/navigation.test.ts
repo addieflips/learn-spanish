@@ -35,7 +35,7 @@ describe("the three tabs", () => {
 
 describe("Explore sections", () => {
   it("are Inicio, Tu camino and Vocabulario", () => {
-    expect(EXPLORE_SECTIONS.map((s) => s.label)).toEqual(["Inicio", "Tu camino", "Vocabulario"]);
+    expect(EXPLORE_SECTIONS.map((s) => s.label)).toEqual(["Inicio", "Tu camino", "Vocabulario", "Sonidos"]);
     expect(ME_SECTIONS.map((s) => s.label)).toEqual(["Progreso", "Ajustes"]);
   });
 

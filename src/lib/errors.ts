@@ -29,6 +29,8 @@ export const FRIENDLY_ERRORS = {
   themes: "We couldn't open this theme just now.",
   themeAnswer: "That didn't save. Try again in a moment.",
   savedWords: "That didn't save. Try again in a moment.",
+  taller: "We couldn't open your sound practice just now.",
+  tallerAnswer: "That answer didn't save.",
   rateLimit: "You're going a little fast. Wait a minute and try again; nothing was lost.",
 } as const;
 

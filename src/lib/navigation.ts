@@ -22,6 +22,7 @@ export const EXPLORE_SECTIONS = [
   { to: "/", label: "Inicio" },
   { to: "/camino", label: "Tu camino" },
   { to: "/vocabulario", label: "Vocabulario" },
+  { to: "/sonidos", label: "Sonidos" },
 ] as const;
 
 export const ME_SECTIONS = [
@@ -44,14 +45,20 @@ export function exploreSectionForPath(pathname: string): (typeof EXPLORE_SECTION
   if (pathname === "/") return "/";
   if (startsWithSegment(pathname, "/camino") || startsWithSegment(pathname, "/unidad")) return "/camino";
   if (startsWithSegment(pathname, "/vocabulario") || startsWithSegment(pathname, "/estudiar") || startsWithSegment(pathname, "/tema")) return "/vocabulario";
+  if (startsWithSegment(pathname, "/sonidos")) return "/sonidos";
   return null;
 }
 
 /**
- * The lesson player, review rounds and the check to skip Pre-A1 are full screen with their own Leave
+ * The lesson player, review rounds, sound practice and the check to skip Pre-A1 are full screen with their own Leave
  * button, so they hide the header and the tabs (§9.5 rule 3). Every other page
  * shows them.
  */
 export function hidesNavigation(pathname: string): boolean {
-  return startsWithSegment(pathname, "/leccion") || startsWithSegment(pathname, "/repaso") || startsWithSegment(pathname, "/comprobacion");
+  return (
+    startsWithSegment(pathname, "/leccion") ||
+    startsWithSegment(pathname, "/repaso") ||
+    startsWithSegment(pathname, "/comprobacion") ||
+    startsWithSegment(pathname, "/sonidos/practica")
+  );
 }
