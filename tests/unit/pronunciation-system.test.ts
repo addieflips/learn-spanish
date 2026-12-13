@@ -155,3 +155,39 @@ describe("recognition and production are separate", () => {
     expect(soundSkills("F12", events).recurringErrors).toEqual(["r-rr"]);
   });
 });
+
+describe("grading the new activity kinds", async () => {
+  const { grade } = await import("~/lib/curriculum/grade");
+  const base = { id: "t.1", step: 5 as const, activityType: "TS", concept: "F22", direction: "productiva" as const, prompt: "p", explanation: "e" };
+
+  test("syllables: split and stress by rule", () => {
+    const a = { ...base, kind: "syllables" as const, word: "molcajete", markStress: true };
+    expect(grade(a, { kind: "syllables", parts: ["mol", "ca", "je", "te"], stress: 2 })).toMatchObject({ correct: true, expected: "mol-ca-JE-te" });
+    expect(grade(a, { kind: "syllables", parts: ["mol", "ca", "je", "te"], stress: 1 })).toMatchObject({ correct: false, errorTag: "tonica" });
+    expect(grade(a, { kind: "syllables", parts: ["mo", "lca", "je", "te"], stress: 2 })).toMatchObject({ correct: false, errorTag: "silabeo" });
+    expect(() => grade(a, { kind: "syllables", parts: ["mol", "ca"], stress: 0 })).toThrow();
+  });
+
+  test("syllables: a digraph cut gets its own feedback", () => {
+    const a = { ...base, kind: "syllables" as const, word: "perro" };
+    const g = grade(a, { kind: "syllables", parts: ["per", "ro"] });
+    expect(g.correct).toBe(false);
+    expect(g.feedback).toMatch(/rr\* is one sound/);
+    expect(grade(a, { kind: "syllables", parts: ["Pe", "rro"] }).correct).toBe(true);
+  });
+
+  test("discriminate", () => {
+    const a = { ...base, activityType: "OM", direction: "receptiva" as const, kind: "discriminate" as const, pair: ["pero", "perro"] as [string, string], same: false };
+    expect(grade(a, { kind: "discriminate", same: false }).correct).toBe(true);
+    expect(grade(a, { kind: "discriminate", same: true })).toMatchObject({ correct: false, errorTag: "discriminacion" });
+  });
+
+  test("speak: self-check with concrete criteria, tip for what wasn't ticked", () => {
+    const a = { ...base, activityType: "LV", kind: "speak" as const, text: "perro", criteria: ["tap", "trill"] as ("tap" | "trill")[] };
+    expect(grade(a, { kind: "speak", met: ["tap", "trill"], recorded: false }).correct).toBe(true);
+    const g = grade(a, { kind: "speak", met: ["tap"], recorded: true });
+    expect(g).toMatchObject({ correct: false, errorTag: "r-rr" });
+    expect(g.feedback).toMatch(/Several quick taps/);
+    expect(() => grade(a, { kind: "speak", met: ["vowels"], recorded: false })).toThrow();
+  });
+});

@@ -149,6 +149,16 @@ function checkResponse(value: unknown): ActivityResponse {
       if (!Object.values(values).every((v) => text(v, 80))) break;
       return { kind: "form", values: values as Record<string, string> };
     }
+    case "syllables":
+      if (!Array.isArray(r.parts) || r.parts.length > 12 || !r.parts.every((p) => text(p, 40))) break;
+      if (r.stress !== undefined && (typeof r.stress !== "number" || !Number.isInteger(r.stress))) break;
+      return { kind: "syllables", parts: r.parts as string[], ...(r.stress !== undefined ? { stress: r.stress as number } : {}) };
+    case "discriminate":
+      if (typeof r.same !== "boolean") break;
+      return { kind: "discriminate", same: r.same };
+    case "speak":
+      if (!Array.isArray(r.met) || r.met.length > 6 || !r.met.every((m) => text(m, 20)) || typeof r.recorded !== "boolean") break;
+      return { kind: "speak", met: r.met as string[], recorded: r.recorded };
   }
   throw new Error("Bad answer");
 }

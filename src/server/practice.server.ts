@@ -44,6 +44,7 @@ import {
   countsType,
   listeningClip,
   publicActivity,
+  withModel,
   readingVersion,
   type AnswerResult,
   type PublicActivity,
@@ -505,6 +506,7 @@ export async function submitPracticeAnswerData(input: PracticeAnswerInput): Prom
     recorded: true,
     ...(listened && activity.listen ? { transcript: activity.listen.text } : {}),
     recordedAs: listened ? "listening" : "reading",
+    ...withModel(activity),
   };
 }
 

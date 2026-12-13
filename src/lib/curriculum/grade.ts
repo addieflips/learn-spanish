@@ -2,6 +2,18 @@
 // that count are corrected on the server, never trusted from the browser).
 import type { GradedActivity } from "./types";
 import { parseSpelling, spellWithNames, spellableLetters } from "./letters";
+import { SPEAK_CRITERIA } from "~/lib/pronunciation/criteria";
+import { stressIndex, syllabify } from "~/lib/pronunciation/syllables";
+
+/** The syllables of a syllables activity: declared, or by rule. */
+export function syllablesOf(activity: { word: string; answer?: string[] }): string[] {
+  return activity.answer ?? syllabify(activity.word);
+}
+
+/** The strong syllable shown in capitals: mol-ca-JE-te. */
+export function withStress(parts: string[], stressed: number): string {
+  return parts.map((p, i) => (i === stressed ? p.toLocaleUpperCase("es") : p)).join("-");
+}
 
 /** What the browser sends for each kind of activity. */
 export type ActivityResponse =
@@ -9,7 +21,10 @@ export type ActivityResponse =
   | { kind: "type"; text: string }
   | { kind: "order"; items: string[] }
   | { kind: "spell"; spelling: string; word?: string }
-  | { kind: "form"; values: Record<string, string> };
+  | { kind: "form"; values: Record<string, string> }
+  | { kind: "syllables"; parts: string[]; stress?: number }
+  | { kind: "discriminate"; same: boolean }
+  | { kind: "speak"; met: string[]; recorded: boolean };
 
 export interface Grade {
   correct: boolean;
@@ -151,7 +166,74 @@ export function grade(activity: GradedActivity, response: ActivityResponse): Gra
         errorTag: bad ? "mayuscula-nombre" : null,
       };
     }
+    case "syllables": {
+      const r = response as Extract<ActivityResponse, { kind: "syllables" }>;
+      if (!Array.isArray(r.parts) || r.parts.length === 0 || r.parts.length > 12 || !r.parts.every((p) => typeof p === "string" && p.length > 0)) {
+        throw new ResponseError("Bad syllables");
+      }
+      const lower = (t: string) => t.normalize("NFC").toLocaleLowerCase("es");
+      if (lower(r.parts.join("")) !== lower(activity.word)) throw new ResponseError("Those aren't the word's letters");
+      const expectedParts = syllablesOf(activity);
+      const stressed = stressIndex(activity.word, expectedParts);
+      const splitRight = r.parts.length === expectedParts.length && r.parts.every((p, i) => lower(p) === lower(expectedParts[i]!));
+      if (activity.markStress && (r.stress === undefined || !Number.isInteger(r.stress) || r.stress < 0 || r.stress >= r.parts.length)) {
+        throw new ResponseError("Tap the strong syllable");
+      }
+      const stressRight = !activity.markStress || (splitRight && r.stress === stressed);
+      const expected = activity.markStress ? withStress(expectedParts, stressed) : expectedParts.join("-");
+      if (!splitRight) {
+        return { correct: false, expected, feedback: splitFeedback(lower(activity.word), expectedParts.map(lower), r.parts.map(lower)), errorTag: "silabeo" };
+      }
+      if (!stressRight) {
+        return { correct: false, expected, feedback: "The split is right. The strong syllable: an accent mark shows it; with no mark, a word ending in a vowel, *n* or *s* is strong on the second-to-last syllable, any other on the last.", errorTag: "tonica" };
+      }
+      return { correct: true, expected, feedback: null, errorTag: null };
+    }
+    case "discriminate": {
+      const r = response as Extract<ActivityResponse, { kind: "discriminate" }>;
+      if (typeof r.same !== "boolean") throw new ResponseError("Bad answer");
+      const correct = r.same === activity.same;
+      return {
+        correct,
+        expected: activity.same ? "The same word" : `Different: ${activity.pair[0]} · ${activity.pair[1]}`,
+        feedback: null,
+        errorTag: correct ? null : "discriminacion",
+      };
+    }
+    case "speak": {
+      const r = response as Extract<ActivityResponse, { kind: "speak" }>;
+      if (!Array.isArray(r.met) || r.met.length > activity.criteria.length || typeof r.recorded !== "boolean") throw new ResponseError("Bad answer");
+      if (!r.met.every((m) => (activity.criteria as string[]).includes(m))) throw new ResponseError("Unknown criterion");
+      const missing = activity.criteria.filter((c) => !r.met.includes(c));
+      const first = missing[0] ? SPEAK_CRITERIA[missing[0]] : null;
+      return {
+        correct: missing.length === 0,
+        expected: activity.text,
+        feedback: first ? `Something to try next time: ${first.tip}` : null,
+        errorTag: first?.errorTag ?? null,
+      };
+    }
   }
+}
+
+/** Says which rule a wrong split broke, at the learner's level. */
+function splitFeedback(word: string, expected: string[], given: string[]): string {
+  const teams = ["ch", "ll", "rr", "qu", "gu"];
+  const cut = (parts: string[]) => {
+    const out = new Set<number>();
+    let n = 0;
+    for (const p of parts.slice(0, -1)) out.add((n += p.length));
+    return out;
+  };
+  const g = cut(given);
+  for (const at of g) {
+    if (teams.includes(word.slice(at - 1, at + 1))) return `*${word.slice(at - 1, at + 1)}* is one sound: it never splits.`;
+  }
+  const e = cut(expected);
+  for (const at of e) {
+    if (!g.has(at)) return "Every syllable has a vowel. One consonant between vowels goes with the next vowel; two usually split, one each way; *pl, br, tr*… stay together.";
+  }
+  return "Too many cuts: every syllable needs a vowel, and some vowels go together (*ai, ue, io*…).";
 }
 
 /** Small words inside names that stay lower case (de la Cruz, del Río). */
