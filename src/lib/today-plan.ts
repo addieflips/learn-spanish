@@ -9,6 +9,14 @@
 //   3. Use it: a few lines in the Journal with the prompt of the unit the
 //      learner is working in (standard and long sessions only).
 //
+// Welcome back (Blueprint §4.7; foundation blueprint §2.2 row 15): when the
+// learner's last study day was WELCOME_BACK_DAYS or more ago, the day starts
+// with a 2–3 minute gentle refresh of what they learned last instead of the
+// usual review round, then the lesson they were on. The day stays light (no
+// full review round, no Journal task) so coming back never feels like
+// catching up. Nothing counts the days away and nothing says "forgotten":
+// study days only pause (progress.server.ts).
+//
 // Nothing here is stored. The plan is worked out on each visit from data the
 // app already keeps (review answers, finished lessons, new words met, Journal
 // entries), so it follows the learner across devices and nothing piles up:
@@ -17,7 +25,7 @@
 // its own today (dates.ts).
 //
 // Shared by the server and the pages: no content and no secrets here.
-import { localDate } from "./dates";
+import { daysBetween, localDate } from "./dates";
 import { sessionLengthInfo, type SessionLength } from "./session-length";
 
 /** Fewer due items than this: no review step (the same line as the lesson warm-up). */
@@ -26,6 +34,11 @@ export const PLAN_MIN_DUE = 2;
 export const USE_IT_REPEAT_DAYS = 7;
 /** Rough minutes for the "use it" step. */
 export const USE_IT_MINUTES = 5;
+/** A gap of this many days since the last study day starts the day with a gentle refresh (Blueprint §4.7: 14+ days). */
+export const WELCOME_BACK_DAYS = 14;
+/** Fewer refresh items than this: no refresh step, just the lesson. */
+export const REFRESH_MIN_ITEMS = 2;
+export { refreshSize } from "./session-length";
 
 export interface PlanLesson {
   slug: string;
@@ -71,12 +84,17 @@ export interface TodayFacts {
   prompts: PlanPrompt[];
   /** Journal entries saved with a prompt in the last week (ISO timestamps). */
   journalSaved: { promptId: string; at: string }[];
+  /** The learner's most recent study days (local dates, newest first, at most 3). */
+  studyDays: string[];
+  /** The welcome-back refresh, when the last study day may be WELCOME_BACK_DAYS or more ago; else null. */
+  refresh: { items: number; lesson: { slug: string; title: string; unitNumber: number } | null } | null;
 }
 
 export type StepState = "hecho" | "ahora" | "despues";
 
 export type PlanStep =
   | { kind: "repaso"; state: StepState; items: number }
+  | { kind: "retomar"; state: StepState; items: number; lessonTitle: string | null }
   | { kind: "leccion"; state: StepState; lesson: PlanLesson; partOnly: boolean }
   | { kind: "leccion-hecha"; state: "hecho"; title: string }
   | { kind: "usar"; state: StepState; prompt: PlanPrompt };
@@ -92,6 +110,14 @@ export interface TodayPlan {
   /** The next lesson, for "feel like more?" once the plan is done. */
   nextLesson: PlanLesson | null;
   sessionLength: SessionLength;
+  /** Coming back after WELCOME_BACK_DAYS or more: the day eases in. Null on any other day. */
+  welcomeBack: { lastLessonTitle: string | null } | null;
+}
+
+/** Whether today follows a long enough break for the welcome-back day. */
+export function isWelcomeBack(studyDays: string[], today: string): boolean {
+  const previous = studyDays.find((d) => d < today);
+  return !!previous && daysBetween(previous, today) >= WELCOME_BACK_DAYS;
 }
 
 /** The shortest the rest of a lesson is likely to take ("8–10" → 8 when new; less part-way through). */
@@ -125,10 +151,23 @@ export function buildTodayPlan(facts: TodayFacts, today: string = localDate()): 
   const steps: PlanStep[] = [];
   const dayOf = (iso: string) => localDate(new Date(iso));
 
-  // 1. Review.
+  const back = isWelcomeBack(facts.studyDays, today);
+  const welcomeBack: TodayPlan["welcomeBack"] = back ? { lastLessonTitle: facts.refresh?.lesson?.title ?? null } : null;
+
+  // 1. Review, or after a long break the gentle refresh in its place.
   const reviewedToday = facts.review.answeredByDay[today] ?? 0;
   const roundDone = reviewedToday >= info.reviewItems;
-  if (facts.review.due >= PLAN_MIN_DUE && !roundDone) {
+  if (back) {
+    const refresh = facts.refresh;
+    if (refresh && refresh.items >= REFRESH_MIN_ITEMS) {
+      steps.push({
+        kind: "retomar",
+        state: reviewedToday >= refresh.items ? "hecho" : "ahora",
+        items: refresh.items,
+        lessonTitle: refresh.lesson?.title ?? null,
+      });
+    }
+  } else if (facts.review.due >= PLAN_MIN_DUE && !roundDone) {
     steps.push({ kind: "repaso", state: "ahora", items: Math.min(info.reviewItems, facts.review.available) });
   } else if (reviewedToday > 0) {
     steps.push({ kind: "repaso", state: "hecho", items: reviewedToday });
@@ -146,15 +185,16 @@ export function buildTodayPlan(facts: TodayFacts, today: string = localDate()): 
       // started is never held back (a lesson is never split).
       wordsResting = { count: newWordsToday, lesson: facts.lesson };
     } else {
-      const review = steps.find((s) => s.kind === "repaso" && s.state === "ahora");
-      const reviewTime = review && review.kind === "repaso" ? reviewMinutes(review.items) : 0;
+      const review = steps.find((s) => (s.kind === "repaso" || s.kind === "retomar") && s.state === "ahora");
+      const reviewTime = review && (review.kind === "repaso" || review.kind === "retomar") ? reviewMinutes(review.items) : 0;
       const partOnly = info.minutes - reviewTime + 2 < lessonMinutesLeft(facts.lesson);
       steps.push({ kind: "leccion", state: "ahora", lesson: facts.lesson, partOnly });
     }
   }
 
-  // 3. Use it (not on short days: those are for review and the lesson).
-  if (facts.sessionLength !== "corta") {
+  // 3. Use it (not on short days: those are for review and the lesson; not
+  // on the day back either, which stays light).
+  if (facts.sessionLength !== "corta" && !back) {
     const unit = chooseUnit(facts, finishedToday);
     const prompt = unit === null ? undefined : facts.prompts.find((p) => p.unitNumber === unit);
     if (prompt) {
@@ -177,10 +217,10 @@ export function buildTodayPlan(facts: TodayFacts, today: string = localDate()): 
   let minutesLeft = 0;
   for (const step of steps) {
     if (step.state === "hecho") continue;
-    if (step.kind === "repaso") minutesLeft += reviewMinutes(step.items);
+    if (step.kind === "repaso" || step.kind === "retomar") minutesLeft += reviewMinutes(step.items);
     else if (step.kind === "leccion") minutesLeft += step.partOnly ? Math.max(1, info.minutes - minutesLeft) : lessonMinutesLeft(step.lesson);
     else if (step.kind === "usar") minutesLeft += USE_IT_MINUTES;
   }
 
-  return { steps, current, wordsResting, minutesLeft, nextLesson: facts.lesson, sessionLength: facts.sessionLength };
+  return { steps, current, wordsResting, minutesLeft, nextLesson: facts.lesson, sessionLength: facts.sessionLength, welcomeBack };
 }

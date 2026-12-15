@@ -13,6 +13,7 @@ const REASON: Record<PracticeItem["reason"], string> = {
   confusion: "Often mixed up with the one before",
   extra: "Extra practice",
   guardada: "A word you saved",
+  retomar: "From your last lessons",
 };
 
 export function ReviewItemView({

@@ -13,6 +13,8 @@ function stepLabel(step: PlanStep): { text: string; es?: string } {
   switch (step.kind) {
     case "repaso":
       return step.state === "hecho" ? { text: "Review done" } : { text: `Review · ${step.items} from earlier lessons` };
+    case "retomar":
+      return step.state === "hecho" ? { text: "Eased back in" } : { text: `Ease back in · ${step.items} from your last lessons` };
     case "leccion":
       return { text: step.lesson.status === "en-curso" ? "Finish the lesson: " : "Lesson: ", es: step.lesson.title };
     case "leccion-hecha":
@@ -109,8 +111,47 @@ function CurrentStep({ plan, step }: { plan: TodayPlan; step: PlanStep }) {
           </div>
         </>
       );
+    case "retomar":
+      return (
+        <>
+          <p className="eyebrow text-azulejo">{position}Welcome back</p>
+          <h2 id="next-step-title" lang="es" className="display mt-3 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
+            Para retomar
+          </h2>
+          <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
+            Let's ease back in with {step.items} things from{" "}
+            {step.lessonTitle ? (
+              <>
+                <span lang="es" className="display-italic text-ink">
+                  {step.lessonTitle}
+                </span>
+                , your last lesson
+              </>
+            ) : (
+              "your last lessons"
+            )}
+            , typed from memory, with hints whenever you like. Then you'll carry on where you left off. Everything you've done is still
+            here.
+          </p>
+          <div className="mt-7">
+            <Link to="/repaso" search={{ hoy: true, retomar: true }} className={BUTTON}>
+              Ease back in · {reviewMinutes(step.items)} min
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </>
+      );
     case "leccion":
-      return <LessonStep lesson={step.lesson} partOnly={step.partOnly} minutes={minutes} position={position} />;
+      return (
+        <>
+          {plan.welcomeBack && !plan.steps.some((s) => s.kind === "retomar") ? (
+            <p className="mb-4 max-w-xl text-[0.95rem] text-ink-soft">
+              Welcome back. Everything you've done is still here, just as you left it.
+            </p>
+          ) : null}
+          <LessonStep lesson={step.lesson} partOnly={step.partOnly} minutes={minutes} position={position} />
+        </>
+      );
     case "usar":
       return (
         <>
@@ -187,7 +228,7 @@ function WordsResting({ resting }: { resting: NonNullable<TodayPlan["wordsRestin
 
 export function TodayCard({ plan, canReview }: { plan: TodayPlan; canReview: boolean }) {
   const accent =
-    plan.current?.kind === "repaso" ? "bg-azulejo" : plan.current?.kind === "usar" ? "bg-terracotta" : "bg-olive";
+    plan.current?.kind === "repaso" || plan.current?.kind === "retomar" ? "bg-azulejo" : plan.current?.kind === "usar" ? "bg-terracotta" : "bg-olive";
   return (
     <article
       aria-labelledby="next-step-title"

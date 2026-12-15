@@ -7,13 +7,19 @@ import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "~/components/ErrorScreen";
 import { ReviewItemView } from "~/components/lesson/Review";
 import { peekSitting, sessionLengthInfo, timeUsed, touchSitting } from "~/lib/session-length";
-import { getPracticeSession } from "~/server/functions";
+import { reviewMinutes } from "~/lib/today-plan";
+import { getPracticeSession, getRefreshSession } from "~/server/functions";
 import type { PracticeSession } from "~/server/practice.server";
 
 export const Route = createFileRoute("/repaso")({
   // hoy: opened from the "Today" plan on Inicio, so the end leads back to it.
-  validateSearch: (search: Record<string, unknown>): { hoy?: boolean } => (search.hoy === true || search.hoy === "true" ? { hoy: true } : {}),
-  loader: () => getPracticeSession(),
+  // retomar: the gentle refresh of what was learned last, after a long break.
+  validateSearch: (search: Record<string, unknown>): { hoy?: boolean; retomar?: boolean } => ({
+    ...(search.hoy === true || search.hoy === "true" ? { hoy: true } : {}),
+    ...(search.retomar === true || search.retomar === "true" ? { retomar: true } : {}),
+  }),
+  loaderDeps: ({ search }) => ({ retomar: !!search.retomar }),
+  loader: ({ deps }) => (deps.retomar ? getRefreshSession() : getPracticeSession()),
   // Always fresh: what's due changes with every answer, here or in a lesson.
   staleTime: 0,
   gcTime: 0,
@@ -45,7 +51,7 @@ function RepasoPage() {
   );
 }
 
-function TopBar({ index, total, minutes }: { index: number; total: number; minutes: number }) {
+function TopBar({ index, total, minutes, refresh }: { index: number; total: number; minutes: number; refresh: boolean }) {
   return (
     <header className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
@@ -60,7 +66,7 @@ function TopBar({ index, total, minutes }: { index: number; total: number; minut
       </div>
       <div>
         <h1 lang="es" className="display text-[1.6rem] leading-tight sm:text-[1.9rem]">
-          Repaso
+          {refresh ? "Para retomar" : "Repaso"}
         </h1>
         <div
           className="mt-3 flex gap-1"
@@ -94,6 +100,7 @@ function Round({ session, onAgain }: { session: PracticeSession; onAgain: () => 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const item = items[index];
   const last = index === items.length - 1;
+  const refresh = session.kind === "retomar";
 
   useEffect(() => {
     if (index > 0) headingRef.current?.focus();
@@ -107,10 +114,17 @@ function Round({ session, onAgain }: { session: PracticeSession; onAgain: () => 
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-10 pt-4 sm:px-8 sm:pt-6">
-      <TopBar index={index} total={items.length} minutes={sessionLengthInfo(session.sessionLength).minutes} />
+      <TopBar
+        index={index}
+        total={items.length}
+        minutes={refresh ? reviewMinutes(items.length) : sessionLengthInfo(session.sessionLength).minutes}
+        refresh={refresh}
+      />
       {index === 0 ? (
         <p className="mt-4 text-[0.95rem] text-ink-soft">
-          Things from your lessons, coming back in a new way. Type them from memory.
+          {refresh
+            ? "A few things from the last lessons you worked on, to ease back in. Take your time, and use a hint whenever you like."
+            : "Things from your lessons, coming back in a new way. Type them from memory."}
         </p>
       ) : null}
       <section className="mt-6 flex-1" aria-labelledby="activity-heading">
@@ -137,6 +151,7 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
   useEffect(() => headingRef.current?.focus(), []);
   const right = results.filter(Boolean).length;
   const { hoy } = Route.useSearch();
+  const refresh = session.kind === "retomar";
   const [timeIsUp, setTimeIsUp] = useState(false);
   useEffect(() => setTimeIsUp(timeUsed(peekSitting(), session.sessionLength)), [session.sessionLength]);
   const again = async () => {
@@ -150,7 +165,7 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
   };
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-5 py-16 sm:px-8">
-      <p className="eyebrow pop text-azulejo">Repaso terminado</p>
+      <p className="eyebrow pop text-azulejo">{refresh ? "Ya estás de vuelta" : "Repaso terminado"}</p>
       <h1 ref={headingRef} tabIndex={-1} lang="es" className="display pop mt-4 text-[2.6rem] leading-[1] outline-none sm:text-[3.2rem]">
         Bien hecho.
       </h1>
@@ -158,7 +173,9 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
         {results.length
           ? `You answered ${results.length}${right ? `, ${right} right` : ""}. `
           : ""}
-        Everything is saved. What needs more work comes back sooner; what you knew comes back later, on another day.
+        {refresh
+          ? "That's you warmed up. Everything is saved, and what needs a little more practice comes back over the next few days, a few things at a time."
+          : "Everything is saved. What needs more work comes back sooner; what you knew comes back later, on another day."}
       </p>
       {timeIsUp ? (
         <p className="mt-3 max-w-lg text-ink-soft">
@@ -173,7 +190,7 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
           >
             Done for now
           </Link>
-        ) : hoy ? (
+        ) : hoy || refresh ? (
           <Link
             to="/"
             className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
@@ -196,14 +213,16 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
             Back to Inicio <span aria-hidden="true">→</span>
           </Link>
         )}
-        <button
-          type="button"
-          onClick={() => void again()}
-          disabled={loading}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink disabled:opacity-50"
-        >
-          {loading ? "Finding more…" : "Another round"}
-        </button>
+        {refresh ? null : (
+          <button
+            type="button"
+            onClick={() => void again()}
+            disabled={loading}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink disabled:opacity-50"
+          >
+            {loading ? "Finding more…" : "Another round"}
+          </button>
+        )}
       </div>
       {timeIsUp ? null : <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. A little, often, is what makes it stick.</p>}
     </div>
@@ -224,10 +243,12 @@ function Empty({ session }: { session: PracticeSession }) {
       <div className="flex flex-1 flex-col justify-center py-12">
         <p className="eyebrow text-azulejo">Repaso</p>
         <h1 className="display mt-4 text-[2.4rem] leading-[1.02] sm:text-[3rem]">
-          {session.hasMaterial ? "Nothing needs review right now" : "Review starts after your first lessons"}
+          {session.kind === "retomar" ? "Straight back in" : session.hasMaterial ? "Nothing needs review right now" : "Review starts after your first lessons"}
         </h1>
         <p className="mt-4 max-w-lg text-ink-soft">
-          {session.hasMaterial
+          {session.kind === "retomar"
+            ? "There's nothing to go over first, so you can carry on with your lessons. Whatever is due will come back in their warm-ups."
+            : session.hasMaterial
             ? "You've practised everything recently. Things come back here when it's a good moment to remember them again, so a break is the right move. Your next lesson will warm up with whatever is due."
             : "Typed review brings back what you've written in lessons: words, sentences and answers, in a new way each time. Once you've done a lesson or two, it fills up by itself."}
         </p>

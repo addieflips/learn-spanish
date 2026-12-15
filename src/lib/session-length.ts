@@ -40,6 +40,11 @@ export function isSessionLength(value: unknown): value is SessionLength {
   return value === "corta" || value === "estandar" || value === "larga";
 }
 
+/** Items in the welcome-back refresh after a long break (today-plan.ts): about 2–3 minutes, 40 seconds an item. */
+export function refreshSize(length: SessionLength): number {
+  return length === "corta" ? 3 : 4;
+}
+
 export function sessionLengthInfo(id: SessionLength): SessionLengthInfo {
   return SESSION_LENGTHS.find((s) => s.id === id) ?? SESSION_LENGTHS[1];
 }

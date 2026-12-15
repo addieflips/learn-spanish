@@ -110,4 +110,73 @@ describe("today's facts", () => {
     const facts = await getTodayFactsData();
     expect(facts.sessionLength).toBe("corta");
   });
+
+  describe("coming back after a long break", () => {
+    const AWAY = 20;
+    const awayDay = () => dayOf(new Date(Date.now() - AWAY * 24 * HOUR));
+
+    /** Studied Unit 6 lessons 1 and 2 twenty days ago (lesson 2 last), and nothing since. */
+    async function studiedLongAgo() {
+      await lessons.continueLessonData({ lessonSlug: "u01-l01", activityId: "U01.L01.a01", localDate: awayDay() });
+      await finishLesson("U06.L01", AWAY);
+      await finishLesson("U06.L02", AWAY);
+      await q(`UPDATE lesson_progress SET completed_at = CASE WHEN completed_at IS NULL THEN NULL ELSE now() - make_interval(days => $2) END, updated_at = now() - make_interval(days => $2) - make_interval(hours => (lesson_id <> 'U06.L02')::int) WHERE learner_id = $1`, [learner(), AWAY]);
+    }
+
+    test("the facts carry the last study days and a refresh from the lesson worked on last", async () => {
+      await studiedLongAgo();
+      const facts = await getTodayFactsData();
+      expect(facts.studyDays).toEqual([awayDay()]);
+      expect(facts.refresh?.lesson).toMatchObject({ title: LESSONS_BY_ID.get("U06.L02")!.lesson.title, unitNumber: 6 });
+      expect(facts.refresh?.items).toBe(4);
+      const plan = buildTodayPlan(facts, facts.serverToday);
+      expect(plan.welcomeBack).not.toBeNull();
+      expect(plan.steps.map((s) => s.kind)).toEqual(["retomar", "leccion"]);
+    });
+
+    test("the refresh round: what was learned last, one item per concept, meaning first, nothing created or moved", async () => {
+      await studiedLongAgo();
+      const before = await q(`SELECT lesson_id, status, current_activity FROM lesson_progress ORDER BY lesson_id`);
+      const round = await practice.getRefreshData();
+      expect(round.kind).toBe("retomar");
+      expect(round.items).toHaveLength(4);
+      expect(round.items.every((i) => i.reason === "retomar")).toBe(true);
+      const entries = round.items.map((i) => practice.practiceBank().byId.get(i.ref)!);
+      expect(entries[0].lesson?.id).toBe("U06.L02");
+      expect(new Set(entries.map((e) => e.conceptId)).size).toBe(4);
+      const directions = entries.map((e) => e.activity.direction);
+      expect(directions.indexOf("productiva") === -1 || directions.lastIndexOf("receptiva") < directions.indexOf("productiva")).toBe(true);
+      expect(await q(`SELECT lesson_id, status, current_activity FROM lesson_progress ORDER BY lesson_id`)).toEqual(before);
+      // A short session gets a shorter refresh.
+      await saveSessionLength(learner(), false, "corta");
+      expect((await practice.getRefreshData()).items).toHaveLength(3);
+    });
+
+    test("answering the refresh is ordinary review evidence, and ticks the step off", async () => {
+      await studiedLongAgo();
+      const round = await practice.getRefreshData();
+      for (const item of round.items) {
+        const entry = practice.practiceBank().byId.get(item.ref)!;
+        await practice.submitPracticeAnswerData({ ref: item.ref, response: { kind: "type", text: entry.activity.answers[0] }, helpUsed: false, localDate: dayOf(new Date()) });
+      }
+      const facts = await getTodayFactsData();
+      expect(facts.studyDays[0]).toBe(dayOf(new Date()));
+      const plan = buildTodayPlan(facts, dayOf(new Date()));
+      expect(plan.welcomeBack).not.toBeNull();
+      expect(plan.steps.map((s) => `${s.kind}:${s.state}`)).toEqual(["retomar:hecho", "leccion:ahora"]);
+    });
+
+    test("a recent learner gets no refresh work at all", async () => {
+      await lessons.continueLessonData({ lessonSlug: "u01-l01", activityId: "U01.L01.a01", localDate: dayOf(new Date()) });
+      await finishLesson("U06.L01", 3);
+      const facts = await getTodayFactsData();
+      expect(facts.refresh).toBeNull();
+      expect(buildTodayPlan(facts, facts.serverToday).welcomeBack).toBeNull();
+    });
+
+    test("no learner: an empty refresh", async () => {
+      const round = await practice.getRefreshData();
+      expect(round).toMatchObject({ items: [], kind: "retomar", hasMaterial: false });
+    });
+  });
 });

@@ -65,6 +65,25 @@ async function seedFinishedToday(): Promise<string> {
   return id;
 }
 
+/** Studied Unit 6, lesson 1, twenty days ago and nothing since; plenty came due meanwhile. */
+async function seedLongBreak(): Promise<string> {
+  const id = await seedWithReview();
+  await withDb(async (client) => {
+    await client.query(
+      `UPDATE lesson_progress SET completed_at = now() - interval '20 days',
+              updated_at = now() - interval '20 days' - (CASE WHEN lesson_id = 'U06.L01' THEN interval '0' ELSE interval '1 hour' END)
+        WHERE learner_id = $1`,
+      [id],
+    );
+    await client.query(
+      `INSERT INTO evidence_events (learner_id, concept_id, direction, activity_type, result, lesson_id, activity_id, local_day, created_at)
+       VALUES ($1, 'saludos-gracias', 'productiva', 'TS', 'correcto', 'U06.L01', 'U06.L01.seed', (now() - interval '20 days')::date, now() - interval '20 days')`,
+      [id],
+    );
+  });
+  return id;
+}
+
 async function asLearner(page: Page, id: string) {
   const url = new URL(test.info().project.use.baseURL!);
   await page.context().addCookies([{ name: "sobremesa_learner", value: id, domain: url.hostname, path: "/" }]);
@@ -148,4 +167,42 @@ test("a lesson finished today ticks off, then a few lines in the Journal finish 
   await expect(plan(page).getByRole("listitem")).toHaveCount(2);
   await expect(page.getByRole("link", { name: /Next lesson:/ })).toBeVisible();
   await expectNoSideScroll(page);
+});
+
+test("after a long break: a warm welcome and a short refresh of the last lesson first, then that lesson, and nothing more", async ({ page }) => {
+  await asLearner(page, await seedLongBreak());
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "¡Qué gusto verte!" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Para retomar" })).toBeVisible();
+  await expect(page.getByText(/your last lesson,/)).toBeVisible();
+  await expect(plan(page).getByRole("listitem")).toHaveCount(2);
+  await expect(plan(page).getByRole("listitem").first()).toContainText("Ease back in");
+  // Gentle: no counting of days away, no "forgotten", no journal task today.
+  await expect(page.locator("main article").first()).not.toContainText(/forg[eo]t|missed|days? away|behind/i);
+  await expect(page.getByText(/use it in your journal/i)).toHaveCount(0);
+  await expectNoSideScroll(page);
+
+  await page.getByRole("link", { name: /Ease back in/ }).click();
+  await expect(page).toHaveURL(/\/repaso\?hoy=true&retomar=true$/);
+  await hydrated(page);
+  await expect(page.getByRole("heading", { level: 1, name: "Para retomar" })).toBeVisible();
+  await expect(page.getByText(/to ease back in/)).toBeVisible();
+  const total = await page.getByRole("progressbar", { name: "Review progress" }).getAttribute("aria-valuemax");
+  expect(Number(total)).toBeGreaterThanOrEqual(2);
+  for (let i = 0; i < Number(total); i++) {
+    await expect(page.getByText("From your last lessons")).toBeVisible();
+    const heading = (await page.locator("#activity-heading").innerText()).trim();
+    const found = ANSWERS.find(([re]) => re.test(heading));
+    await page.getByRole("textbox", { name: "Your answer" }).fill(found ? found[1] : "no sé");
+    await page.getByRole("button", { name: "Check" }).click();
+    await page.getByRole("button", { name: i === Number(total) - 1 ? /^Finish/ : /^Continue/ }).click();
+  }
+  await expect(page.getByText("Ya estás de vuelta")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Another round" })).toHaveCount(0);
+  await expectNoSideScroll(page);
+  await page.getByRole("link", { name: /Back to today's plan/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(plan(page).getByRole("listitem").first()).toContainText("Eased back in");
+  await expect(page.getByText(/Step 2 of 2/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Start lesson 1|Next lesson/ })).toBeVisible();
 });
