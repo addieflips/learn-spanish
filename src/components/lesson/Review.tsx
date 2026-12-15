@@ -10,6 +10,7 @@ import { GradedView } from "./Graded";
 const REASON: Record<PracticeItem["reason"], string> = {
   vencido: "Due for review",
   refuerzo: "Needs a little more practice",
+  patron: "A slip that has come up a few times",
   confusion: "Often mixed up with the one before",
   extra: "Extra practice",
   guardada: "A word you saved",

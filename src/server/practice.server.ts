@@ -32,7 +32,7 @@ import { LESSONS, LESSONS_BY_SLUG } from "~/lib/curriculum";
 import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/grade";
 import { isGraded, type Lesson, type TypeActivity, type Unit } from "~/lib/curriculum/types";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
-import { selectReview, type ReviewCandidate, type Schedule } from "~/lib/vocabulary/review";
+import { NOT_A_PATTERN, openMistakes, repeatedPatterns, selectReview, type ReviewCandidate, type Schedule } from "~/lib/vocabulary/review";
 import { PUBLISHABLE_STATUSES, type Direction } from "~/lib/vocabulary/types";
 import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
 import { isSavedRef, savedRef, wordActivity } from "~/lib/vocabulary/word-practice";
@@ -120,7 +120,7 @@ export function practiceBank() {
 // ---------------------------------------------------------------------------
 // What the page receives
 
-export type PracticeReason = "vencido" | "refuerzo" | "confusion" | "extra" | "guardada" | "retomar";
+export type PracticeReason = "vencido" | "refuerzo" | "patron" | "confusion" | "extra" | "guardada" | "retomar";
 
 export interface PracticeItem {
   /** The lesson activity's permanent id. */
@@ -162,8 +162,10 @@ interface LearnerView {
   states: StateRow[];
   lastActivityId: Map<string, string>;
   progress: Map<string, LessonProgressRow>;
-  /** Wrong answers per concept in the last RECENT_ERROR_DAYS days. */
+  /** Mistakes per concept in the last RECENT_ERROR_DAYS days not yet settled (review.ts openMistakes). */
   recentErrors: Map<string, number>;
+  /** Concepts whose reached activities practise a kind of mistake the learner keeps making, with that error tag. */
+  patterns: Map<string, string>;
   /** Saved words, by concept, with when they were saved. */
   saved: Map<string, Date>;
 }
@@ -185,12 +187,12 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
         FROM evidence_events
        WHERE learner_id = ${learnerId} AND result <> 'visto' AND activity_id IS NOT NULL
        ORDER BY concept_id, direction, created_at DESC, id DESC`,
-    db.sql<{ concept_id: string; n: number }>`
-      SELECT concept_id, count(*)::int AS n
+    db.sql<AttemptRow>`
+      SELECT concept_id, activity_id, result, error_tag, local_day::text AS local_day
         FROM evidence_events
-       WHERE learner_id = ${learnerId} AND result = 'incorrecto'
+       WHERE learner_id = ${learnerId} AND result <> 'visto'
          AND created_at > now() - make_interval(days => ${RECENT_ERROR_DAYS})
-       GROUP BY concept_id`,
+       ORDER BY created_at, id`,
     savedConcepts(learnerId),
   ]);
   const progress = new Map(progressRows.map((r) => [r.lesson_id, r]));
@@ -206,14 +208,80 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
     const key = `${conceptId}|productiva`;
     reached.set(key, [...(reached.get(key) ?? []), entry]);
   }
+  const { open, patterns } = mistakesFrom(errors, reached);
   return {
     reached,
     states,
     lastActivityId: new Map(last.map((r) => [`${r.concept_id}|${r.direction}`, r.activity_id])),
     progress,
-    recentErrors: new Map(errors.map((r) => [r.concept_id, r.n])),
+    recentErrors: open,
+    patterns,
     saved,
   };
+}
+
+interface AttemptRow {
+  concept_id: string;
+  activity_id: string | null;
+  result: "correcto" | "incorrecto";
+  error_tag: string | null;
+  local_day: string;
+}
+
+let tagsCache: Map<string, string[]> | null = null;
+
+/** The error tags each lesson activity can catch (its wrong and noted answers), by activity id. */
+export function activityTags(): Map<string, string[]> {
+  if (tagsCache) return tagsCache;
+  const out = new Map<string, string[]>();
+  for (const { lesson } of LESSONS) {
+    for (const a of lesson.activities) {
+      const raw =
+        a.kind === "type"
+          ? [...(a.wrong ?? []), ...(a.accepted ?? [])].map((w) => w.tag)
+          : a.kind === "choice"
+            ? Object.values(a.wrong ?? {}).map((w) => w.tag)
+            : [];
+      const tags = [...new Set(raw.filter((t): t is string => !!t && !NOT_A_PATTERN.has(t)))];
+      if (tags.length) out.set(a.id, tags);
+    }
+  }
+  tagsCache = out;
+  return out;
+}
+
+/**
+ * Repeated mistakes from the recent attempts (time order): open mistakes per
+ * concept, and for each kind of mistake the learner keeps making, the reached
+ * concepts whose activities catch it (the ones missed with it first).
+ */
+export function mistakesFrom(rows: AttemptRow[], reached: Map<string, BankEntry[]>): { open: Map<string, number>; patterns: Map<string, string> } {
+  const tags = activityTags();
+  const byConcept = new Map<string, AttemptRow[]>();
+  for (const r of rows) byConcept.set(r.concept_id, [...(byConcept.get(r.concept_id) ?? []), r]);
+  const open = new Map<string, number>();
+  for (const [conceptId, list] of byConcept) {
+    const n = openMistakes(list.map((r) => ({ result: r.result, localDay: r.local_day })));
+    if (n > 0) open.set(conceptId, n);
+  }
+  const repeated = repeatedPatterns(
+    rows.map((r) => ({
+      result: r.result,
+      localDay: r.local_day,
+      errorTag: r.error_tag,
+      // A right answer with a noted slip (an accepted answer's tag) didn't practise that slip.
+      activityTags: (r.activity_id ? (tags.get(r.activity_id) ?? []) : []).filter((t) => t !== r.error_tag),
+    })),
+  );
+  const patterns = new Map<string, string>();
+  const ranked = [...repeated].sort((a, b) => b[1] - a[1]).map(([tag]) => tag);
+  for (const tag of ranked) {
+    // Concepts missed with this tag first, then any reached activity that catches it.
+    for (const r of rows) if (r.result === "incorrecto" && r.error_tag === tag && !patterns.has(r.concept_id)) patterns.set(r.concept_id, tag);
+    for (const entries of reached.values())
+      for (const e of entries) if (!patterns.has(e.conceptId) && tags.get(e.activity.id)?.includes(tag)) patterns.set(e.conceptId, tag);
+  }
+  return { open, patterns };
 }
 
 /** A saved word's own review activity, as a bank entry with no lesson. */
@@ -261,6 +329,7 @@ function candidates(view: LearnerView, focus: Set<string>): ReviewCandidate[] {
       productiveMastered: !!p?.mastered,
       importance: focus.has(conceptId) || view.saved.has(conceptId) ? 1 : 0,
       recentErrors: view.recentErrors.get(conceptId) ?? 0,
+      ...(view.patterns.has(conceptId) ? { pattern: view.patterns.get(conceptId) } : {}),
       confusedWith: confusionPartners().get(conceptId) ?? [],
       lastActivityType: (p?.last_activity_type ?? r?.last_activity_type) || undefined,
       ...(seen.length ? { lastSeenAt: new Date(Math.max(...seen.map((d) => d.getTime()))) } : {}),
@@ -304,14 +373,32 @@ function hash(text: string): number {
 }
 
 /** The activity for a concept: a different type from last time, then a different context, then varied by day. */
-function pickEntry(view: LearnerView, conceptId: string, direction: Direction, lastType: string | undefined, now: Date, used: Set<string>): BankEntry | null {
+function pickEntry(
+  view: LearnerView,
+  conceptId: string,
+  direction: Direction,
+  lastType: string | undefined,
+  now: Date,
+  used: Set<string>,
+  pattern?: string,
+): BankEntry | null {
   const key = `${conceptId}|${direction}`;
-  const entries = (view.reached.get(key) ?? []).filter((e) => !used.has(e.activity.id));
+  let entries = (view.reached.get(key) ?? []).filter((e) => !used.has(e.activity.id));
+  // For a repeated kind of mistake: an activity that catches it, in either direction.
+  const catches = (e: BankEntry) => !!pattern && (activityTags().get(e.activity.id)?.includes(pattern) ?? false);
+  if (pattern) {
+    const other = `${conceptId}|${direction === "receptiva" ? "productiva" : "receptiva"}`;
+    const tagged = (view.reached.get(other) ?? []).filter((e) => !used.has(e.activity.id) && catches(e));
+    entries = [...entries, ...tagged];
+  }
   if (!entries.length) return null;
   const lastId = view.lastActivityId.get(key);
   const day = now.toISOString().slice(0, 10);
   const score = (e: BankEntry) =>
-    (e.activity.activityType !== lastType ? 4 : 0) + (e.activity.id !== lastId ? 2 : 0) + (hash(`${day}|${e.activity.id}`) % 1000) / 1000;
+    (catches(e) ? 8 : 0) +
+    (e.activity.activityType !== lastType ? 4 : 0) +
+    (e.activity.id !== lastId ? 2 : 0) +
+    (hash(`${day}|${e.activity.id}`) % 1000) / 1000;
   return [...entries].sort((a, b) => score(b) - score(a))[0];
 }
 
@@ -335,7 +422,7 @@ function dueItems(view: LearnerView, capacity: number, now: Date, focus: Set<str
   const concepts = new Set<string>();
   for (const item of picked) {
     if (items.length >= capacity) break;
-    const entry = pickEntry(view, item.conceptId, item.direction, byId.get(item.conceptId)?.lastActivityType, now, used);
+    const entry = pickEntry(view, item.conceptId, item.direction, byId.get(item.conceptId)?.lastActivityType, now, used, item.pattern);
     if (!entry) continue;
     used.add(entry.activity.id);
     concepts.add(item.conceptId);

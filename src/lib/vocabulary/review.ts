@@ -87,6 +87,12 @@ export interface ReviewCandidate {
    * reinforcement before it is due, in a few reserved places.
    */
   recentErrors?: number;
+  /**
+   * A kind of mistake the learner keeps making on different words (an error
+   * tag, e.g. ser-estar) that this concept's activities practise. The concept
+   * may come back for reinforcement in the same reserved places.
+   */
+  pattern?: string;
 }
 
 /** Wrong answers in the recent window that make a concept worth reinforcing. */
@@ -99,7 +105,9 @@ export interface ReviewItem {
   direction: Direction;
   /** Activity type to use, never the one used last time when there is a choice. */
   activityType: string;
-  reason: "vencido" | "refuerzo" | "confusion";
+  reason: "vencido" | "refuerzo" | "confusion" | "patron";
+  /** For "patron": the error tag the item should practise. */
+  pattern?: string;
 }
 
 export interface ReviewOptions {
@@ -136,39 +144,60 @@ export function selectReview(candidates: ReviewCandidate[], options: ReviewOptio
       const overdue = schedule ? Math.min((now.getTime() - schedule.dueAt.getTime()) / 60000 / rest, 3) : 1;
       const weakness = 1 - (schedule?.strength ?? 0) / MAX_STRENGTH;
       // A concept with repeated recent errors is more at risk.
-      const errors = (c.recentErrors ?? 0) >= REPEATED_ERRORS ? 1 : 0;
+      // So is one that practises a kind of mistake the learner keeps making.
+      const errors = (c.recentErrors ?? 0) >= REPEATED_ERRORS || c.pattern ? 1 : 0;
       return { c, dir, score: c.importance * 2 + overdue + weakness + errors };
     })
     .filter((x): x is { c: ReviewCandidate; dir: Direction; score: number } => x !== null)
     .sort((a, b) => b.score - a.score);
 
-  // Reinforcement: concepts with repeated recent errors that aren't due yet
+  // Reinforcement: concepts with repeated recent errors that aren't due yet,
+  // and concepts that practise a kind of mistake the learner keeps making,
   // get a few reserved places (about a quarter of the session), so a mistake
-  // brings a word back soon without ever turning review into a drill.
+  // brings a word back soon without ever turning review into a drill. Words
+  // missed twice come first; then one item per repeated kind of mistake.
   const dueIds = new Set(scored.map((x) => x.c.conceptId));
-  const reinforce = candidates
-    .filter(
-      (c) =>
-        (c.recentErrors ?? 0) >= REPEATED_ERRORS &&
-        !dueIds.has(c.conceptId) &&
-        (!c.lastSeenAt || (now.getTime() - c.lastSeenAt.getTime()) / 60000 >= Math.max(minGap, REINFORCE_GAP_MINUTES)),
-    )
-    .sort((a, b) => (b.recentErrors ?? 0) - (a.recentErrors ?? 0) || b.importance - a.importance)
-    .slice(0, capacity >= 3 ? Math.max(1, Math.floor(capacity / 4)) : 0);
+  const slots = capacity >= 3 ? Math.max(1, Math.floor(capacity / 4)) : 0;
+  const rested = (c: ReviewCandidate) =>
+    !dueIds.has(c.conceptId) && (!c.lastSeenAt || (now.getTime() - c.lastSeenAt.getTime()) / 60000 >= Math.max(minGap, REINFORCE_GAP_MINUTES));
+  const missed = candidates
+    .filter((c) => (c.recentErrors ?? 0) >= REPEATED_ERRORS && rested(c))
+    .sort((a, b) => (b.recentErrors ?? 0) - (a.recentErrors ?? 0) || b.importance - a.importance);
+  const reinforce: { c: ReviewCandidate; pattern?: string }[] = missed.slice(0, slots).map((c) => ({ c }));
+  const patternsUsed = new Set<string>();
+  const byPattern = candidates
+    .filter((c) => c.pattern && (c.recentErrors ?? 0) < REPEATED_ERRORS && rested(c))
+    .sort((a, b) => (b.recentErrors ?? 0) - (a.recentErrors ?? 0) || b.importance - a.importance);
+  for (const c of byPattern) {
+    if (reinforce.length >= slots) break;
+    if (patternsUsed.has(c.pattern!)) continue;
+    patternsUsed.add(c.pattern!);
+    reinforce.push({ c, pattern: c.pattern });
+  }
   const dueCapacity = capacity - reinforce.length;
 
   const items: ReviewItem[] = [];
   const chosen = new Set<string>();
-  for (const c of reinforce) {
+  for (const { c, pattern } of reinforce) {
     const dir = weakerDirection(c);
-    items.push({ conceptId: c.conceptId, direction: dir, activityType: pickActivity(dir, c.lastActivityType), reason: "refuerzo" });
+    items.push({
+      conceptId: c.conceptId,
+      direction: dir,
+      activityType: pickActivity(dir, c.lastActivityType),
+      ...(pattern ? { reason: "patron" as const, pattern } : { reason: "refuerzo" as const }),
+    });
     chosen.add(c.conceptId);
   }
   for (const { c, dir } of scored) {
     if (items.length >= capacity || items.length - reinforce.length >= dueCapacity) break;
     if (chosen.has(c.conceptId)) continue;
     const repeated = (c.recentErrors ?? 0) >= REPEATED_ERRORS;
-    items.push({ conceptId: c.conceptId, direction: dir, activityType: pickActivity(dir, c.lastActivityType), reason: repeated ? "refuerzo" : "vencido" });
+    items.push({
+      conceptId: c.conceptId,
+      direction: dir,
+      activityType: pickActivity(dir, c.lastActivityType),
+      ...(repeated ? { reason: "refuerzo" as const } : c.pattern ? { reason: "patron" as const, pattern: c.pattern } : { reason: "vencido" as const }),
+    });
     chosen.add(c.conceptId);
     for (const other of c.confusedWith ?? []) {
       if (items.length >= capacity || chosen.has(other)) continue;
@@ -198,6 +227,77 @@ function weakerDue(c: ReviewCandidate, now: Date): Direction | null {
   if (pDue) return "productiva";
   if (rDue) return "receptiva";
   return null;
+}
+
+// ---------------------------------------------------------------------------
+// Repeated mistakes (Tarjeta 06 §5D, §8)
+
+/** Correct answers on this many different days after a mistake settle it. */
+export const RESOLVE_DAYS = 2;
+
+export interface Attempt {
+  result: "correcto" | "incorrecto";
+  /** The learner's local day, YYYY-MM-DD. */
+  localDay: string;
+}
+
+/**
+ * Mistakes still open, from attempts in time order: each miss adds one; right
+ * answers on RESOLVE_DAYS different days after the latest miss settle them
+ * all (the learner has shown it again, on another day). A later miss starts
+ * a new count, so one slip after a fix is just information again.
+ */
+export function openMistakes(attempts: Attempt[]): number {
+  let open = 0;
+  let days = new Set<string>();
+  for (const a of attempts) {
+    if (a.result === "incorrecto") {
+      open++;
+      days = new Set();
+    } else if (open > 0) {
+      days.add(a.localDay);
+      if (days.size >= RESOLVE_DAYS) open = 0;
+    }
+  }
+  return open;
+}
+
+/**
+ * Error tags that mark a wrong answer, not a kind of mistake worth working
+ * back in: valid variants (never a mistake, Tarjeta 00), and tags too general
+ * to say what went wrong.
+ */
+export const NOT_A_PATTERN = new Set(["variante", "variante-regional", "respuesta-incompleta", "ortografia-palabra", "copia-modelo"]);
+
+export interface TaggedAttempt extends Attempt {
+  /** On a miss: the error tag it got. */
+  errorTag?: string | null;
+  /** Tags the answered activity can catch (on a right answer, it practised them). */
+  activityTags: readonly string[];
+}
+
+/**
+ * Kinds of mistake the learner keeps making, across different words: tags
+ * with at least REPEATED_ERRORS open misses. A right answer on an activity
+ * that catches that mistake counts toward settling it, like openMistakes.
+ */
+export function repeatedPatterns(attempts: TaggedAttempt[]): Map<string, number> {
+  const byTag = new Map<string, Attempt[]>();
+  for (const a of attempts) {
+    const tags = a.result === "incorrecto" ? (a.errorTag ? [a.errorTag] : []) : a.activityTags;
+    for (const tag of tags) {
+      if (NOT_A_PATTERN.has(tag)) continue;
+      const list = byTag.get(tag) ?? [];
+      list.push(a);
+      byTag.set(tag, list);
+    }
+  }
+  const out = new Map<string, number>();
+  for (const [tag, list] of byTag) {
+    const open = openMistakes(list);
+    if (open >= REPEATED_ERRORS) out.set(tag, open);
+  }
+  return out;
 }
 
 function pickActivity(direction: Direction, last?: string): string {

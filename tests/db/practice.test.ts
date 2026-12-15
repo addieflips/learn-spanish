@@ -178,6 +178,72 @@ describe("a practice round", () => {
   });
 });
 
+describe("repeated mistakes", () => {
+  const daysAgo = (n: number) => new Date(Date.now() - n * 24 * HOUR);
+  async function miss(ref: string, at: Date, errorTag?: string) {
+    const a = practice.practiceBank().byId.get(ref)!.activity;
+    await recordEvidence(learner(), {
+      conceptId: a.concept, direction: a.direction, activityType: a.activityType, result: "incorrecto",
+      activityId: ref, localDay: at.toISOString().slice(0, 10), at, ...(errorTag ? { errorTag } : {}),
+    });
+  }
+  async function right(ref: string, at: Date) {
+    const a = practice.practiceBank().byId.get(ref)!.activity;
+    await recordEvidence(learner(), {
+      conceptId: a.concept, direction: a.direction, activityType: a.activityType, result: "correcto",
+      activityId: ref, localDay: at.toISOString().slice(0, 10), at,
+    });
+  }
+
+  test("a word missed twice comes back early, and stops once it's right on two different days", async () => {
+    await startLearner();
+    await finishLesson("U06.L01", 10);
+    const ref = "U06.L01.a07";
+    const concept = practice.practiceBank().byId.get(ref)!.conceptId;
+    await miss(ref, daysAgo(6));
+    await miss(ref, daysAgo(5));
+    await q(`UPDATE concept_state SET due_at = now() + interval '7 days' WHERE learner_id = $1`, [learner()]);
+    const reasons = async () => {
+      const items = (await practice.getPracticeSessionData()).items;
+      return items.filter((i) => practice.practiceBank().byId.get(i.ref)!.conceptId === concept).map((i) => i.reason);
+    };
+    expect(await reasons()).toEqual(["refuerzo"]);
+    // Right on one day: still open. Right on a second day: settled, back to its usual rest.
+    await right(ref, daysAgo(3));
+    await q(`UPDATE concept_state SET due_at = now() + interval '7 days' WHERE learner_id = $1`, [learner()]);
+    expect(await reasons()).toEqual(["refuerzo"]);
+    await right(ref, daysAgo(2));
+    await q(`UPDATE concept_state SET due_at = now() + interval '7 days' WHERE learner_id = $1`, [learner()]);
+    expect(await reasons()).not.toContain("refuerzo");
+  });
+
+  test("the same kind of mistake on different words brings back an activity that catches it", async () => {
+    await startLearner();
+    await finishLesson("U03.L07", 10);
+    // One saludo-hora slip on each of two greetings: no word was missed twice.
+    await miss("U03.L07.a06", daysAgo(4), "saludo-hora");
+    await miss("U03.L07.a07", daysAgo(3), "saludo-hora");
+    await q(`UPDATE concept_state SET due_at = now() + interval '7 days' WHERE learner_id = $1`, [learner()]);
+    const items = (await practice.getPracticeSessionData()).items;
+    expect(items.filter((i) => i.reason === "refuerzo")).toEqual([]);
+    const patron = items.filter((i) => i.reason === "patron");
+    expect(patron).toHaveLength(1); // one per kind of mistake, never a drill
+    expect(practice.activityTags().get(patron[0].ref)).toContain("saludo-hora");
+    // Not exposed to the page.
+    expect(JSON.stringify(items)).not.toContain("saludo-hora");
+  });
+
+  test("valid variants are never treated as a mistake to work back in", async () => {
+    await startLearner();
+    await finishLesson("U03.L07", 10);
+    await miss("U03.L07.a06", daysAgo(4), "variante-regional");
+    await miss("U03.L07.a07", daysAgo(3), "variante-regional");
+    await q(`UPDATE concept_state SET due_at = now() + interval '7 days' WHERE learner_id = $1`, [learner()]);
+    const items = (await practice.getPracticeSessionData()).items;
+    expect(items.some((i) => i.reason === "patron" || i.reason === "refuerzo")).toBe(false);
+  });
+});
+
 describe("answering in review", () => {
   test("a right typed answer is one evidence event with its activity and no lesson; lesson positions don't move", async () => {
     await startLearner();
