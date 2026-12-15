@@ -28,6 +28,8 @@ import type { LessonSession, PublicActivity } from "~/server/lessons.server";
 import type { PracticeItem } from "~/server/practice.server";
 
 export const Route = createFileRoute("/leccion/$lessonSlug")({
+  // hoy: opened from the "Today" plan on Inicio, so the end leads back to it.
+  validateSearch: (search: Record<string, unknown>): { hoy?: boolean } => (search.hoy === true || search.hoy === "true" ? { hoy: true } : {}),
   loader: async ({ params }) => {
     const session = await getLessonSession({ data: { lessonSlug: params.lessonSlug } });
     if (!session) throw notFound();
@@ -476,6 +478,7 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
     setEnoughWords(n >= sessionLengthInfo(session.sessionLength).newWords ? n : 0);
   }, [session]);
   const restNow = timeIsUp || enoughWords > 0;
+  const { hoy } = Route.useSearch();
   const minutes = sessionLengthInfo(session.sessionLength).minutes;
   const check = levelCheckFor(session.lesson.id);
   const checkParts = useMemo(() => (check ? levelCheckFromRun(check, results) : null), [check, results]);
@@ -510,13 +513,20 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
           >
             Done for now
           </Link>
+        ) : hoy ? (
+          <Link
+            to="/"
+            className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            Back to today's plan <span aria-hidden="true">→</span>
+          </Link>
         ) : null}
         {session.next ? (
           <Link
             to="/leccion/$lessonSlug"
             params={{ lessonSlug: session.next.slug }}
             className={
-              restNow
+              restNow || hoy
                 ? "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule px-6 py-3 text-ink transition-colors hover:border-ink-faint"
                 : "letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
             }
@@ -540,7 +550,7 @@ function Finished({ session, results, onAgain, restarting }: { session: LessonPa
           {restarting ? "Starting…" : "Do this lesson again"}
         </button>
       </div>
-      {session.next && !restNow ? (
+      {session.next && !restNow && !hoy ? (
         <p className="mt-6 text-[0.88rem] text-ink-faint">Stopping here is fine too. Short and often beats long and rare.</p>
       ) : null}
       <p className="mt-3 text-[0.88rem] text-ink-faint">

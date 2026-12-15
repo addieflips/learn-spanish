@@ -14,7 +14,11 @@ import type { EntryDetail } from "~/server/journal.server";
 // (drafts autosave, each save keeps a version), or delete it. Only its owner
 // can open it; anyone else gets "not here".
 export const Route = createFileRoute("/journal/$entryId")({
-  validateSearch: (search: Record<string, unknown>): { guardada?: boolean } => (search.guardada === true || search.guardada === "true" ? { guardada: true } : {}),
+  validateSearch: (search: Record<string, unknown>): { guardada?: boolean; hoy?: boolean } => ({
+    ...(search.guardada === true || search.guardada === "true" ? { guardada: true } : {}),
+    // Written from the "Today" plan on Inicio: the saved note leads back to it.
+    ...(search.hoy === true || search.hoy === "true" ? { hoy: true } : {}),
+  }),
   loader: async ({ params }) => {
     const entry = await getJournalEntry({ data: { id: params.entryId } });
     if (!entry) throw notFound();
@@ -35,7 +39,7 @@ function EntryPage() {
 
 function Entry({ entry }: { entry: EntryDetail }) {
   const router = useRouter();
-  const { guardada } = Route.useSearch();
+  const { guardada, hoy } = Route.useSearch();
   // Unsaved work (a draft, or changes to a saved entry) opens straight in the editor.
   const [editing, setEditing] = useState(entry.savedAt === null || entry.draftBody !== null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -68,6 +72,14 @@ function Entry({ entry }: { entry: EntryDetail }) {
       {guardada && !editing ? (
         <p className="pop mt-4 rounded-[3px] border border-olive/50 bg-olive/10 px-4 py-2.5 text-[0.92rem]" role="status">
           Saved in your journal.
+          {hoy ? (
+            <>
+              {" "}
+              <Link to="/" className="underline decoration-rule underline-offset-4 hover:text-terracotta">
+                Back to today's plan <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          ) : null}
         </p>
       ) : null}
 

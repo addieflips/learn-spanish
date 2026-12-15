@@ -4,36 +4,40 @@ import { ErrorScreen } from "~/components/ErrorScreen";
 import { ProgressBar } from "~/components/ProgressBar";
 import { ExploreNav } from "~/components/SectionNav";
 import { SessionLengthChoice } from "~/components/SessionLengthChoice";
+import { TodayCard } from "~/components/TodayCard";
 import { PATH_LEVELS } from "~/lib/curriculum/levels";
+import { useLocalToday } from "~/lib/dates";
 import { pickNextDeck } from "~/lib/next-deck";
 import { sessionLengthInfo, type SessionLength } from "~/lib/session-length";
-import { getHome, getNextLesson, getPlacementStatus, getSessionLength, hasPractice } from "~/server/functions";
+import { buildTodayPlan } from "~/lib/today-plan";
+import { getHome, getNextLesson, getPlacementStatus, getTodayFacts } from "~/server/functions";
 import type { NextLesson } from "~/server/lessons.server";
 
 // Explore → Inicio (Foundation blueprint §9.2): one recommended next step and
-// nothing else. No grid of decks, no review list, no dashboard. The learner's
-// time for today (session length) sits quietly under it and shapes it.
+// nothing else. No grid of decks, no review list, no dashboard. The step is
+// the "Today" plan (today-plan.ts): review that's due, then the next lesson,
+// then a short task that puts it to use, sized by the learner's time for
+// today (session length), which sits quietly under it.
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [nextLesson, placement, sessionLength] = await Promise.all([getNextLesson(), getPlacementStatus(), getSessionLength()]);
+    const [nextLesson, placement, today] = await Promise.all([getNextLesson(), getPlacementStatus(), getTodayFacts()]);
+    const sessionLength = today.sessionLength;
     // While the next lesson is in Foundations and the check hasn't been
     // finished, a quiet line offers it (D3): never a second card.
     const offerCheck = !!nextLesson && nextLesson.unitLevel === "pre-a1" && placement.status !== "terminada";
     const checkInProgress = placement.inProgress;
-    if (nextLesson) return { nextLesson, practice: null, review: false, offerCheck, checkInProgress, sessionLength };
+    const base = { nextLesson, today, offerCheck, checkInProgress, sessionLength };
+    if (nextLesson || today.lessonsCompleted.length) return { ...base, practice: null, review: false };
     // Every built lesson is finished: the next step is typed review of what the
     // lessons taught, or, with nothing to review, keeping words fresh in a deck.
-    if (await hasPractice()) return { nextLesson: null, practice: null, review: true, offerCheck: false, checkInProgress: false, sessionLength };
+    if (today.review.available > 0) return { ...base, practice: null, review: true };
     const home = await getHome();
     const summaries = new Map(home.summaries.map((d) => [d.slug, d]));
     const deck = pickNextDeck(home.decks, summaries, home.cardsSeen);
     const summary = summaries.get(deck.slug);
     return {
-      nextLesson: null,
+      ...base,
       review: false,
-      offerCheck: false,
-      checkInProgress: false,
-      sessionLength,
       practice: { slug: deck.slug, title: deck.title, english: deck.english, due: summary?.due ?? 0 },
     };
   },
@@ -46,63 +50,6 @@ export const Route = createFileRoute("/")({
 function levelLabel(id: NextLesson["unitLevel"]) {
   const level = PATH_LEVELS.find((l) => l.id === id);
   return level ? `${level.name} · ${level.code}` : "";
-}
-
-/** The shortest the rest of the lesson is likely to take ("8–10" → 8 when new; less when part-way through). */
-function minutesLeft(lesson: NextLesson["lesson"]): number {
-  const low = Number(/\d+/.exec(lesson.minutes)?.[0] ?? 0);
-  if (lesson.status !== "en-curso" || lesson.total === 0) return low;
-  return Math.max(1, Math.round((low * (lesson.total - lesson.done)) / lesson.total));
-}
-
-function NextLessonCard({ next, sessionLength }: { next: NextLesson; sessionLength: SessionLength }) {
-  const inProgress = next.lesson.status === "en-curso";
-  const brandNew = next.lessonsFinished === 0 && !inProgress;
-  const action = inProgress ? "Continue the lesson" : brandNew ? "Start lesson 1" : "Next lesson";
-  const left = minutesLeft(next.lesson);
-  const today = sessionLengthInfo(sessionLength).minutes;
-  // Less time than the lesson needs: do part of it today, with no pressure to finish.
-  const partOnly = today + 2 < left;
-
-  return (
-    <article
-      aria-labelledby="next-step-title"
-      className="relative overflow-hidden rounded-[4px] border border-rule bg-card px-6 py-7 shadow-[0_30px_50px_-40px_rgba(36,28,21,0.55)] sm:px-10 sm:py-9"
-    >
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-olive" />
-      <p className="eyebrow text-olive">
-        {inProgress ? "Pick up where you left off" : "Your next lesson"} · Unidad {next.unitNumber}
-      </p>
-      <h2 id="next-step-title" lang="es" className="display mt-3 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
-        {next.lesson.title}
-      </h2>
-      <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
-        {brandNew
-          ? "New to Spanish? Start at the very beginning: the letters, their names and spelling your name."
-          : next.lesson.objective}
-      </p>
-      <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          to="/leccion/$lessonSlug"
-          params={{ lessonSlug: next.lesson.slug }}
-          className="letterpress inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1.02rem] text-paper transition-transform duration-200 hover:-translate-y-0.5"
-        >
-          {action} · {next.lesson.minutes} min
-          <span aria-hidden="true">→</span>
-        </Link>
-        <p className="font-mono text-[0.74rem] uppercase tracking-[0.1em] text-ink-faint">
-          {inProgress
-            ? `${next.lesson.done} of ${next.lesson.total} steps done`
-            : `Lesson ${next.lessonNumber} of ${next.lessonsInUnit}`}
-        </p>
-      </div>
-      {partOnly ? (
-        <p className="mt-5 max-w-xl text-[0.92rem] text-ink-soft">
-          With {today} minutes you'll do part of it. Stop after any step: it picks up right where you left off.
-        </p>
-      ) : null}
-    </article>
-  );
 }
 
 function PracticeCard({ practice }: { practice: { slug: string; title: string; english: string; due: number } }) {
@@ -179,7 +126,13 @@ function CheckOffer({ inProgress }: { inProgress: boolean }) {
 }
 
 function InicioPage() {
-  const { nextLesson, practice, review, offerCheck, checkInProgress, sessionLength } = Route.useLoaderData();
+  const { nextLesson, today, practice, review, offerCheck, checkInProgress, sessionLength } = Route.useLoaderData();
+  // The learner's own day (the server's until the browser knows it).
+  const day = useLocalToday(today.serverToday);
+  const plan = buildTodayPlan(today, day);
+  const showPlan = plan.steps.length > 0 || plan.wordsResting !== null;
+  const brandNew = today.lesson?.brandNew ?? false;
+  const resuming = today.lesson?.status === "en-curso";
 
   return (
     <main>
@@ -191,22 +144,22 @@ function InicioPage() {
         <div className="relative mx-auto max-w-3xl px-5 pb-10 pt-10 sm:px-8 sm:pt-14">
           <p className="eyebrow text-terracotta">Inicio</p>
           <h1 lang="es" className="display mt-4 text-[2.6rem] leading-[0.95] sm:text-[3.4rem]">
-            {nextLesson === null
-              ? "Lo que sigue."
-              : nextLesson.lessonsFinished === 0 && nextLesson.lesson.status === "nueva"
-                ? "Empecemos por el principio."
-                : "Sigue donde te quedaste."}
+            {!showPlan ? "Lo que sigue." : brandNew ? "Empecemos por el principio." : plan.current === null ? "Listo por hoy." : resuming ? "Sigue donde te quedaste." : "Tu plan de hoy."}
           </h1>
           <p className="mt-3 text-[1.02rem] text-ink-soft">
-            {nextLesson === null
+            {!showPlan
               ? "What comes next."
-              : nextLesson.lessonsFinished === 0 && nextLesson.lesson.status === "nueva"
+              : brandNew
                 ? "Let's start at the beginning."
-                : "Carry on where you left off."}
+                : plan.current === null
+                  ? "Ready for today."
+                  : resuming
+                    ? "Carry on where you left off."
+                    : "Your plan for today."}
           </p>
           <div className="mt-8">
-            {nextLesson ? (
-              <NextLessonCard next={nextLesson} sessionLength={sessionLength} />
+            {showPlan ? (
+              <TodayCard plan={plan} canReview={today.review.available > 0} />
             ) : review ? (
               <ReviewCard sessionLength={sessionLength} />
             ) : practice ? (
