@@ -41,6 +41,7 @@ import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerDat
 import {
   getPracticeReadingVersionData,
   getPracticeSessionData,
+  getRefreshData,
   getWarmupData,
   hasPracticeData,
   submitPracticeAnswerData,
@@ -265,6 +266,9 @@ export const restartLesson = createServerFn({ method: "POST" })
 export const getPracticeSession = createServerFn({ method: "GET" }).handler(() =>
   withFriendlyErrors("practice", () => getPracticeSessionData()),
 );
+
+// The gentle refresh after a long break (Blueprint §4.7), opened from the Today plan.
+export const getRefreshSession = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("practice", () => getRefreshData()));
 
 // Session length (Blueprint §4.4; Tarjeta 02 S3): chosen on Inicio or in Ajustes, any time.
 export const getSessionLength = createServerFn({ method: "GET" }).handler(() =>

@@ -133,6 +133,7 @@ function InicioPage() {
   const showPlan = plan.steps.length > 0 || plan.wordsResting !== null;
   const brandNew = today.lesson?.brandNew ?? false;
   const resuming = today.lesson?.status === "en-curso";
+  const welcomeBack = plan.welcomeBack !== null;
 
   return (
     <main>
@@ -144,7 +145,17 @@ function InicioPage() {
         <div className="relative mx-auto max-w-3xl px-5 pb-10 pt-10 sm:px-8 sm:pt-14">
           <p className="eyebrow text-terracotta">Inicio</p>
           <h1 lang="es" className="display mt-4 text-[2.6rem] leading-[0.95] sm:text-[3.4rem]">
-            {!showPlan ? "Lo que sigue." : brandNew ? "Empecemos por el principio." : plan.current === null ? "Listo por hoy." : resuming ? "Sigue donde te quedaste." : "Tu plan de hoy."}
+            {!showPlan
+              ? "Lo que sigue."
+              : brandNew
+                ? "Empecemos por el principio."
+                : plan.current === null
+                  ? "Listo por hoy."
+                  : welcomeBack
+                    ? "¡Qué gusto verte!"
+                    : resuming
+                      ? "Sigue donde te quedaste."
+                      : "Tu plan de hoy."}
           </h1>
           <p className="mt-3 text-[1.02rem] text-ink-soft">
             {!showPlan
@@ -153,7 +164,9 @@ function InicioPage() {
                 ? "Let's start at the beginning."
                 : plan.current === null
                   ? "Ready for today."
-                  : resuming
+                  : welcomeBack
+                    ? "Good to see you. Today eases you back in."
+                    : resuming
                     ? "Carry on where you left off."
                     : "Your plan for today."}
           </p>

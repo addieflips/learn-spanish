@@ -2,7 +2,7 @@
 // then a short task that puts it to use, sized by session length, respecting
 // the day's new words, and ticking off from what the learner already did.
 import { describe, expect, test } from "vitest";
-import { buildTodayPlan, lessonMinutesLeft, type PlanLesson, type TodayFacts } from "~/lib/today-plan";
+import { WELCOME_BACK_DAYS, buildTodayPlan, isWelcomeBack, lessonMinutesLeft, refreshSize, type PlanLesson, type TodayFacts } from "~/lib/today-plan";
 
 const TODAY = "2026-12-15";
 // Noon UTC, so the local day is the same in any test time zone within ±11 h.
@@ -36,6 +36,8 @@ const facts = (over: Partial<TodayFacts> = {}): TodayFacts => ({
     { id: "J.U06", title: "Lo que hay a mi alrededor", unitNumber: 6 },
   ],
   journalSaved: [],
+  studyDays: ["2026-12-14", "2026-12-13"],
+  refresh: null,
   ...over,
 });
 
@@ -152,5 +154,60 @@ describe("today plan", () => {
   test("lesson minutes left: full when new, the share left when part-way", () => {
     expect(lessonMinutesLeft({ minutes: "8–10", status: "nueva", done: 0, total: 12 })).toBe(8);
     expect(lessonMinutesLeft({ minutes: "8–10", status: "en-curso", done: 9, total: 12 })).toBe(2);
+  });
+
+  describe("welcome back after a long break", () => {
+    const REFRESH = { items: 4, lesson: { slug: "u06-l02", title: "En la tienda", unitNumber: 6 } };
+    const back = (over: Partial<TodayFacts> = {}) => facts({ studyDays: ["2026-11-20", "2026-11-19"], refresh: REFRESH, ...over });
+
+    test("14 days or more since the last study day is a day back; 13 is not", () => {
+      expect(WELCOME_BACK_DAYS).toBe(14);
+      expect(isWelcomeBack(["2026-12-01"], TODAY)).toBe(true);
+      expect(isWelcomeBack(["2026-12-02"], TODAY)).toBe(false);
+      expect(isWelcomeBack([], TODAY)).toBe(false);
+    });
+
+    test("the day starts with a gentle refresh of the last lessons, then the lesson; no full review, no journal task", () => {
+      const plan = buildTodayPlan(back(), TODAY);
+      expect(plan.steps.map((s) => `${s.kind}:${s.state}`)).toEqual(["retomar:ahora", "leccion:despues"]);
+      expect(plan.steps[0]).toMatchObject({ items: 4, lessonTitle: "En la tienda" });
+      expect(plan.welcomeBack).toEqual({ lastLessonTitle: "En la tienda" });
+      // About 3 minutes for the refresh, then the lesson.
+      expect(plan.minutesLeft).toBeLessThan(15);
+    });
+
+    test("studying today keeps it a day back (the last day before today counts), and the refresh ticks off once answered", () => {
+      const plan = buildTodayPlan(back({ studyDays: [TODAY, "2026-11-20"], review: { due: 30, available: 8, answeredByDay: { [TODAY]: 4 } } }), TODAY);
+      expect(plan.steps.map((s) => `${s.kind}:${s.state}`)).toEqual(["retomar:hecho", "leccion:ahora"]);
+      expect(plan.current?.kind).toBe("leccion");
+    });
+
+    test("halfway through the refresh it's still the step to do", () => {
+      const plan = buildTodayPlan(back({ studyDays: [TODAY, "2026-11-20"], review: { due: 30, available: 8, answeredByDay: { [TODAY]: 2 } } }), TODAY);
+      expect(plan.current?.kind).toBe("retomar");
+    });
+
+    test("nothing to refresh: straight to the lesson, still a welcome-back day", () => {
+      const plan = buildTodayPlan(back({ refresh: { items: 1, lesson: REFRESH.lesson } }), TODAY);
+      expect(plan.steps.map((s) => s.kind)).toEqual(["leccion"]);
+      expect(plan.welcomeBack).not.toBeNull();
+    });
+
+    test("the next day is a usual day again", () => {
+      const plan = buildTodayPlan(back({ studyDays: ["2026-12-14", "2026-11-20"] }), TODAY);
+      expect(plan.welcomeBack).toBeNull();
+      expect(plan.steps[0].kind).toBe("repaso");
+    });
+
+    test("a short break changes nothing, and a brand-new learner is never welcomed back", () => {
+      expect(buildTodayPlan(facts({ studyDays: ["2026-12-05"] }), TODAY).welcomeBack).toBeNull();
+      expect(buildTodayPlan(facts({ studyDays: [] }), TODAY).welcomeBack).toBeNull();
+    });
+
+    test("refresh size: about 2–3 minutes", () => {
+      expect(refreshSize("corta")).toBe(3);
+      expect(refreshSize("estandar")).toBe(4);
+      expect(refreshSize("larga")).toBe(4);
+    });
   });
 });

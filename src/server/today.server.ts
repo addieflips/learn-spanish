@@ -6,10 +6,12 @@
 // plan can't drift from what those screens do.
 import { LESSONS_BY_ID, UNITS } from "~/lib/curriculum";
 import { JOURNAL_PROMPTS } from "~/lib/curriculum/journal-prompts";
-import type { PlanLesson, PlanPrompt, TodayFacts } from "~/lib/today-plan";
+import { daysBetween } from "~/lib/dates";
+import { WELCOME_BACK_DAYS, refreshSize, type PlanLesson, type PlanPrompt, type TodayFacts } from "~/lib/today-plan";
 import { db as getDatabase } from "./db.server";
 import { getNextLessonData } from "./lessons.server";
-import { getPracticeSessionData } from "./practice.server";
+import type { LessonProgressRow } from "./lesson-progress.server";
+import { chooseRefresh, getPracticeSessionData } from "./practice.server";
 import { loadSessionLength } from "./preferences.server";
 import { readLearnerId } from "./progress.server";
 
@@ -23,7 +25,7 @@ export async function getTodayFactsData(now: Date = new Date()): Promise<TodayFa
   const since = new Date(now.getTime() - RECENT_DAYS * 86_400_000);
   const weekAgo = new Date(now.getTime() - 8 * 86_400_000);
 
-  const [next, practice, sessionLength, reviewRows, completedRows, wordRows, journalRows, finishedCount] = await Promise.all([
+  const [next, practice, sessionLength, reviewRows, completedRows, wordRows, journalRows, finishedCount, dayRows] = await Promise.all([
     getNextLessonData(learnerId),
     getPracticeSessionData(now),
     loadSessionLength(learnerId),
@@ -60,7 +62,32 @@ export async function getTodayFactsData(now: Date = new Date()): Promise<TodayFa
     learnerId
       ? db.sql<{ n: number }>`SELECT count(*)::int AS n FROM lesson_progress WHERE learner_id = ${learnerId} AND status = 'terminada'`
       : [{ n: 0 }],
+    // The latest study days, counted as Mi progreso counts them (loadStreak):
+    // deck practice, lesson work and typed review.
+    learnerId
+      ? db.sql<{ day: string }>`
+          SELECT to_char(day, 'YYYY-MM-DD') AS day FROM (
+            SELECT reviewed_on AS day FROM review_events WHERE learner_id = ${learnerId}
+            UNION
+            SELECT local_day AS day FROM evidence_events
+             WHERE learner_id = ${learnerId} AND (lesson_id IS NOT NULL OR activity_id IS NOT NULL)
+          ) days
+           ORDER BY day DESC
+           LIMIT 3`
+      : [],
   ]);
+  const studyDays = dayRows.map((r) => r.day);
+
+  // The welcome-back refresh is only worked out when the break may be long
+  // enough. The page decides with its own local date (today-plan.ts), so this
+  // allows a day's slack for time zones; the newest day may be today already.
+  let refresh: TodayFacts["refresh"] = null;
+  const mayBeBack = studyDays.slice(0, 2).some((d) => daysBetween(d, serverToday) >= WELCOME_BACK_DAYS - 1);
+  if (learnerId && mayBeBack) {
+    const rows = await db.sql<LessonProgressRow>`SELECT * FROM lesson_progress WHERE learner_id = ${learnerId}`;
+    const choice = chooseRefresh(new Map(rows.map((r) => [r.lesson_id, r])), refreshSize(sessionLength));
+    refresh = { items: choice.entries.length, lesson: choice.lastLesson };
+  }
 
   const lessonsCompleted = completedRows.flatMap((r) => {
     const found = LESSONS_BY_ID.get(r.lesson_id);
@@ -111,5 +138,7 @@ export async function getTodayFactsData(now: Date = new Date()): Promise<TodayFa
     newWordsByDay: Object.fromEntries(wordRows.map((r) => [r.day, Number(r.n)])),
     prompts,
     journalSaved: journalRows.map((r) => ({ promptId: r.prompt_id, at: new Date(r.saved_at).toISOString() })),
+    studyDays,
+    refresh,
   };
 }

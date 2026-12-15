@@ -52,7 +52,7 @@ import {
 } from "./lessons.server";
 import { loadPlacement } from "./placement-result.server";
 import { loadSessionLength } from "./preferences.server";
-import { DEFAULT_SESSION_LENGTH, sessionLengthInfo, type SessionLength } from "~/lib/session-length";
+import { DEFAULT_SESSION_LENGTH, refreshSize, sessionLengthInfo, type SessionLength } from "~/lib/session-length";
 import { ensureLearnerId, limitAnswer, markStudyDay, readLearnerId } from "./progress.server";
 
 /** Warm-up size for the default (standard) session; short and long sessions use sessionLengthInfo(). */
@@ -120,7 +120,7 @@ export function practiceBank() {
 // ---------------------------------------------------------------------------
 // What the page receives
 
-export type PracticeReason = "vencido" | "refuerzo" | "confusion" | "extra" | "guardada";
+export type PracticeReason = "vencido" | "refuerzo" | "confusion" | "extra" | "guardada" | "retomar";
 
 export interface PracticeItem {
   /** The lesson activity's permanent id. */
@@ -133,6 +133,8 @@ export interface PracticeItem {
 
 export interface PracticeSession {
   items: PracticeItem[];
+  /** "retomar": the gentle refresh after a long break (getRefreshData); otherwise a usual round. */
+  kind?: "retomar";
   /** False until the learner has reached any typed activity in a lesson. */
   hasMaterial: boolean;
   /** The lesson to suggest when there's nothing to practise. */
@@ -418,6 +420,69 @@ export async function getWarmupData(lessonSlug: string, now: Date = new Date()):
   const focus = new Set(lesson.activities.filter(isGraded).map((a) => conceptIdFor(a.concept)));
   const { items } = dueItems(view, sessionLengthInfo(sessionLength).warmupItems, now, focus);
   return items.length >= WARMUP_MIN_DUE ? items : [];
+}
+
+// ---------------------------------------------------------------------------
+// Coming back after a long break (Blueprint §4.7; foundation blueprint §2.2
+// row 15): "a 2–3 minute gentle refresh of what was last learned comes first".
+
+export interface RefreshChoice {
+  entries: BankEntry[];
+  /** The lesson worked on most recently, which the refresh starts from. */
+  lastLesson: { slug: string; title: string; unitNumber: number } | null;
+}
+
+/**
+ * What was learned last: the typed activities already reached in the lessons
+ * worked on most recently (newest first), one per concept, up to `size`.
+ * Meaning-first items (type what it means) lead, as the gentler way back in.
+ * Due or not doesn't matter here: answers before a concept is due are
+ * practice and leave its schedule alone (review.ts), so nothing is rushed.
+ */
+export function chooseRefresh(progress: Map<string, LessonProgressRow>, size: number): RefreshChoice {
+  const rows = [...progress.values()].sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
+  const bank = [...practiceBank().byId.values()];
+  const entries: BankEntry[] = [];
+  const concepts = new Set<string>();
+  let lastLesson: RefreshChoice["lastLesson"] = null;
+  for (const row of rows) {
+    const found = LESSONS.find(({ lesson }) => lesson.id === row.lesson_id);
+    if (!found) continue;
+    lastLesson ??= { slug: found.lesson.slug, title: found.lesson.title, unitNumber: found.unit.number };
+    const reached = bank
+      .filter((e) => e.lesson?.id === row.lesson_id && isReached(e, row))
+      .sort((a, b) => a.index - b.index);
+    for (const entry of reached) {
+      if (entries.length >= size) break;
+      if (concepts.has(entry.conceptId)) continue;
+      concepts.add(entry.conceptId);
+      entries.push(entry);
+    }
+    if (entries.length >= size) break;
+  }
+  const meaningFirst = [...entries].sort((a, b) => Number(a.activity.direction !== "receptiva") - Number(b.activity.direction !== "receptiva"));
+  return { entries: meaningFirst, lastLesson };
+}
+
+/** The refresh round itself, for /repaso?retomar=true. */
+export async function getRefreshData(): Promise<PracticeSession> {
+  const learnerId = readLearnerId();
+  if (!learnerId) return { items: [], kind: "retomar", hasMaterial: false, nextLesson: firstUnfinished(new Map()), sessionLength: DEFAULT_SESSION_LENGTH };
+  const db = getDatabase();
+  const [progressRows, placement, sessionLength] = await Promise.all([
+    db.sql<LessonProgressRow>`SELECT * FROM lesson_progress WHERE learner_id = ${learnerId}`,
+    loadPlacement(learnerId),
+    loadSessionLength(learnerId),
+  ]);
+  const progress = new Map(progressRows.map((r) => [r.lesson_id, r]));
+  const { entries } = chooseRefresh(progress, refreshSize(sessionLength));
+  return {
+    items: entries.map((e) => toItem(e, "retomar")),
+    kind: "retomar",
+    hasMaterial: entries.length > 0,
+    nextLesson: firstUnfinished(progress, placement.assumedUnits),
+    sessionLength,
+  };
 }
 
 /** Whether a practice round would have anything in it (for the next step on Inicio). */
