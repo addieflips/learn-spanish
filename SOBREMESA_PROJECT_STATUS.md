@@ -2106,3 +2106,28 @@ Details are in the vocabulary standard §13.11.
   day, lesson then Journal).
 - **Not part of this:** the welcome-back mode after a gap, smarter review of
   repeated mistakes, and speaking practice.
+
+## Welcome-back mode after a long break (December 15, 2026)
+
+- **What it is:** the approved "returning after a break" journey (Blueprint
+  §4.7; foundation blueprint §2.2 row 15). When the learner's last study day
+  was 14 or more days ago, Inicio says *¡Qué gusto verte!* and Tu plan de hoy
+  becomes:
+  1. *Para retomar*: a 2–3 minute refresh (3 items on short sessions, 4
+     otherwise) of what they learned last, taken from the lessons they worked
+     on most recently, one item per concept, meaning-first items leading;
+  2. their lesson, picking up exactly where they left off.
+  That day has no full review round and no Journal task, so coming back never
+  feels like catching up. The next day is an ordinary plan again.
+- **Tone:** nothing counts the days away or says anything was "forgotten";
+  study days stay paused, never reset. If there's nothing typed to refresh,
+  the plan goes straight to the lesson with a short welcome line.
+- **How it works:** no new table or migration. `isWelcomeBack` and the
+  `retomar` step live in `src/lib/today-plan.ts`; the refresh round is
+  `getRefreshData` / `chooseRefresh` in `src/server/practice.server.ts`, shown
+  by `/repaso?retomar=true`. Its answers are ordinary review evidence: right
+  answers to concepts not yet due are practice and leave schedules alone.
+- **Tested:** unit (plan rules, 14-day line, ticking off), database (facts,
+  refresh choice, nothing moved, short sessions) and browser tests on phone and
+  desktop (welcome, refresh round, back to the plan).
+- **Tunable:** `WELCOME_BACK_DAYS` (14) and `refreshSize` are single constants.
