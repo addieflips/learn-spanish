@@ -2,7 +2,7 @@
 // reserved places, never as a drill), confusable words come back together,
 // and lessons suggest a rest once a day has brought enough new words.
 import { describe, expect, test } from "vitest";
-import { REINFORCE_GAP_MINUTES, selectReview, type ReviewCandidate } from "~/lib/vocabulary/review";
+import { REINFORCE_GAP_MINUTES, openMistakes, repeatedPatterns, selectReview, type ReviewCandidate } from "~/lib/vocabulary/review";
 import { SESSION_LENGTHS, newWordsReached } from "~/lib/session-length";
 import { confusionPartners } from "~/server/practice.server";
 import { vocabularyCatalogue } from "~/lib/vocabulary/catalog";
@@ -53,6 +53,81 @@ describe("reinforcement after repeated errors", () => {
   test("a due word with repeated errors ranks higher and says why", () => {
     const items = selectReview([due("plain"), due("missed", { recentErrors: 2 })], { now, capacity: 1 });
     expect(items).toEqual([expect.objectContaining({ conceptId: "missed", reason: "refuerzo" })]);
+  });
+});
+
+describe("settling a mistake (Dec 15 2026)", () => {
+  const no = (localDay: string) => ({ result: "incorrecto" as const, localDay });
+  const yes = (localDay: string) => ({ result: "correcto" as const, localDay });
+
+  test("misses stay open until the word is right on two different days", () => {
+    expect(openMistakes([no("2026-12-01"), no("2026-12-02")])).toBe(2);
+    expect(openMistakes([no("2026-12-01"), no("2026-12-02"), yes("2026-12-03"), yes("2026-12-03")])).toBe(2);
+    expect(openMistakes([no("2026-12-01"), no("2026-12-02"), yes("2026-12-03"), yes("2026-12-05")])).toBe(0);
+  });
+
+  test("a slip after a fix starts a new count: one slip is just information", () => {
+    expect(openMistakes([no("2026-12-01"), no("2026-12-02"), yes("2026-12-03"), yes("2026-12-04"), no("2026-12-06")])).toBe(1);
+  });
+
+  test("a miss in between resets the right answers so far", () => {
+    expect(openMistakes([no("2026-12-01"), yes("2026-12-02"), no("2026-12-03"), yes("2026-12-04")])).toBe(2);
+  });
+});
+
+describe("kinds of mistake across words", () => {
+  const miss = (day: string, errorTag: string) => ({ result: "incorrecto" as const, localDay: day, errorTag, activityTags: [] });
+  const ok = (day: string, activityTags: string[]) => ({ result: "correcto" as const, localDay: day, activityTags });
+
+  test("the same tag missed on two words is a pattern; a single miss isn't", () => {
+    expect(repeatedPatterns([miss("2026-12-01", "ser-estar"), miss("2026-12-02", "ser-estar"), miss("2026-12-02", "tilde")])).toEqual(
+      new Map([["ser-estar", 2]]),
+    );
+  });
+
+  test("right answers on activities that catch it, on two days, settle it", () => {
+    const base = [miss("2026-12-01", "ser-estar"), miss("2026-12-02", "ser-estar")];
+    expect(repeatedPatterns([...base, ok("2026-12-03", ["ser-estar"])]).size).toBe(1);
+    expect(repeatedPatterns([...base, ok("2026-12-03", ["ser-estar"]), ok("2026-12-04", ["ser-estar"])]).size).toBe(0);
+    // Right answers elsewhere don't settle it.
+    expect(repeatedPatterns([...base, ok("2026-12-03", ["tilde"]), ok("2026-12-04", [])]).size).toBe(1);
+  });
+
+  test("valid variants and catch-all tags are never patterns", () => {
+    expect(repeatedPatterns([miss("2026-12-01", "variante-regional"), miss("2026-12-02", "variante-regional")]).size).toBe(0);
+    expect(repeatedPatterns([miss("2026-12-01", "respuesta-incompleta"), miss("2026-12-02", "respuesta-incompleta")]).size).toBe(0);
+  });
+
+  test("a pattern word comes back early in a reserved place, one per kind of mistake", () => {
+    const items = selectReview(
+      [
+        notDue("a", { pattern: "ser-estar", recentErrors: 1, lastSeenAt: past }),
+        notDue("b", { pattern: "ser-estar", lastSeenAt: past }),
+        notDue("c", { pattern: "tilde", lastSeenAt: past }),
+        ...Array.from({ length: 10 }, (_, i) => due(`d${i}`)),
+      ],
+      { now, capacity: 8 },
+    );
+    const patron = items.filter((i) => i.reason === "patron");
+    expect(patron.map((i) => [i.conceptId, i.pattern])).toEqual([
+      ["a", "ser-estar"],
+      ["c", "tilde"],
+    ]);
+    expect(items).toHaveLength(8);
+  });
+
+  test("words missed twice keep their places first", () => {
+    const items = selectReview(
+      [notDue("p", { pattern: "ser-estar", lastSeenAt: past }), notDue("m", { recentErrors: 2, lastSeenAt: past }), due("d1"), due("d2"), due("d3")],
+      { now, capacity: 4 },
+    );
+    expect(items.filter((i) => i.reason === "refuerzo" || i.reason === "patron").map((i) => i.conceptId)).toEqual(["m"]);
+  });
+
+  test("a due word that practises a repeated mistake says so", () => {
+    expect(selectReview([due("x", { pattern: "ser-estar" })], { now, capacity: 1 })).toEqual([
+      expect.objectContaining({ conceptId: "x", reason: "patron", pattern: "ser-estar" }),
+    ]);
   });
 });
 

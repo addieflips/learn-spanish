@@ -2131,3 +2131,39 @@ Details are in the vocabulary standard §13.11.
   refresh choice, nothing moved, short sessions) and browser tests on phone and
   desktop (welcome, refresh round, back to the plan).
 - **Tunable:** `WELCOME_BACK_DAYS` (14) and `refreshSize` are single constants.
+
+## Smarter review of repeated mistakes (December 15, 2026)
+
+- **What was there:** since the vocabulary work of December 3, a word missed
+  twice in 30 days came back early in a few reserved places of a review round
+  (about a quarter), along with words often confused with it.
+- **What changed:**
+  1. **A fixed mistake clears.** Mistakes on a word are settled once the
+     learner answers it right on two different days after the latest miss.
+     Before, a word kept coming back as "needs a little more practice" for the
+     whole 30 days even after it was fixed. A slip after a fix starts a new
+     count, so one slip is just information again.
+  2. **Kinds of mistake across words.** Lessons already tag wrong answers by
+     kind (ser/estar, *buenos días* vs *buenas tardes*, a missing ñ…). When
+     the same tag has 2 open misses, even on different words, review brings
+     back an activity built to catch that mistake: the words missed with it
+     first, then other reached activities with that tag. One item per kind of
+     mistake per round, inside the same reserved places, never a drill. It is
+     settled by right answers on activities that catch it on two different
+     days. The item says "A slip that has come up a few times".
+  3. Valid variants (`variante`, `variante-regional`) and catch-all tags
+     (`respuesta-incompleta`, `ortografia-palabra`, `copia-modelo`) are never
+     treated as mistakes to work back in.
+- **How it works:** no new table, screen or setting, and no migration. Rules
+  are pure functions in `src/lib/vocabulary/review.ts` (`openMistakes`,
+  `repeatedPatterns`, `selectReview`); `src/server/practice.server.ts` reads the
+  last 30 days of answers (`mistakesFrom`, `activityTags`) and prefers an
+  activity that catches the mistake. Repaso, the lesson warm-up and the Today
+  plan all use it.
+- **Tested:** unit tests for settling and patterns, database tests (a word
+  settles after two right days; one slip on each of two greetings brings back
+  a *saludo-hora* activity; variants never do), the full suite, and the review
+  and Today browser tests.
+- **Noted, not changed:** some multiple-choice options tagged
+  `variante-regional` are still graded wrong (e.g. U18 "¿Aló?"); they never
+  count as a mistake here, but their grading is a separate content question.
