@@ -34,6 +34,7 @@ import { SAVE_SOURCES, listSavedWordsData, saveWordData, unsaveWordData, wordsIn
 import { loadLifeAreas, loadSessionLength, saveLifeAreas, saveSessionLength } from "./preferences.server";
 import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
+import { getTodayFactsData } from "./today.server";
 import { loadLevelCheck } from "./level-check.server";
 import { deleteAllData, exportAllData, isConsentKind, loadConsents, setConsent as saveConsent, type ConsentKind } from "./my-data.server";
 import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerData } from "./placement.server";
@@ -281,6 +282,9 @@ export const setSessionLength = createServerFn({ method: "POST" })
       return saveSessionLength(ensureLearnerId(), isNew, data.length);
     }),
   );
+
+// The "Today" plan on Inicio: the facts it is worked out from (today-plan.ts).
+export const getTodayFacts = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("inicio", () => getTodayFactsData()));
 
 export const hasPractice = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("inicio", () => hasPracticeData()));
 

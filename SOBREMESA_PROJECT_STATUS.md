@@ -2079,3 +2079,30 @@ Details are in the vocabulary standard §13.11.
   False warnings fell from 82 to 31, and a new test pins the behaviour.
 - **Recommended next:** add the "afirmar" sense of *sostener*, which a C1
   lesson (U65.L01) uses.
+
+## The "Today" plan on Inicio (December 15, 2026)
+
+- **What it is:** Inicio's one next step is now a plan for the day, with one
+  button that always opens the next step:
+  1. Repaso, when at least 2 things are due (the usual round: 5 / 8 / 12);
+  2. the next lesson, or part of it when the time is short;
+  3. "use it": a few lines in the Journal with the prompt of the unit the
+     learner is working in (standard and long sessions only).
+  With more than one step, a short numbered list ticks off as the day goes.
+  When everything is done the card says so and offers more, with no pressure.
+- **Sizing and limits:** short sessions get review and the lesson only. When
+  today's new words already reach the day's amount (6 / 10 / 15), the lesson
+  waits for tomorrow, but it is never locked and a lesson already started is
+  never held back. Use-it never picks a unit the learner hasn't started, and a
+  prompt written in the last week isn't suggested again.
+- **How it works:** nothing new is stored and there is no migration. The plan
+  is worked out on each visit (`src/lib/today-plan.ts`) from data the app
+  already keeps (`src/server/today.server.ts`): review answers per local day,
+  lessons finished, new words first met, and Journal entries. Days follow the
+  learner's own time zone. Repaso, the lesson wrap-up and a saved Journal entry
+  opened from the plan (`?hoy=true`) lead back to it.
+- **Tests:** unit tests for the plan rules, database tests for the facts, and
+  browser tests on phone and desktop (new learner, review then lesson, short
+  day, lesson then Journal).
+- **Not part of this:** the welcome-back mode after a gap, smarter review of
+  repeated mistakes, and speaking practice.

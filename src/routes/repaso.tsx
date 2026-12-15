@@ -11,6 +11,8 @@ import { getPracticeSession } from "~/server/functions";
 import type { PracticeSession } from "~/server/practice.server";
 
 export const Route = createFileRoute("/repaso")({
+  // hoy: opened from the "Today" plan on Inicio, so the end leads back to it.
+  validateSearch: (search: Record<string, unknown>): { hoy?: boolean } => (search.hoy === true || search.hoy === "true" ? { hoy: true } : {}),
   loader: () => getPracticeSession(),
   // Always fresh: what's due changes with every answer, here or in a lesson.
   staleTime: 0,
@@ -134,6 +136,7 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   const right = results.filter(Boolean).length;
+  const { hoy } = Route.useSearch();
   const [timeIsUp, setTimeIsUp] = useState(false);
   useEffect(() => setTimeIsUp(timeUsed(peekSitting(), session.sessionLength)), [session.sessionLength]);
   const again = async () => {
@@ -169,6 +172,13 @@ function Summary({ session, results, onAgain }: { session: PracticeSession; resu
             className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
           >
             Done for now
+          </Link>
+        ) : hoy ? (
+          <Link
+            to="/"
+            className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            Back to today's plan <span aria-hidden="true">→</span>
           </Link>
         ) : session.nextLesson ? (
           <Link
