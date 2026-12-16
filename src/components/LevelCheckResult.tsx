@@ -2,6 +2,7 @@
 // what to reinforce, and the skills that don't count yet. No overall score
 // (curriculum §11.3, CU3); nothing is locked either way (M2).
 import { Link } from "@tanstack/react-router";
+import { useT, useUiLang } from "~/lib/ui-language";
 import type { LevelCheckPartResult } from "~/lib/curriculum/level-check";
 
 interface Props {
@@ -12,11 +13,13 @@ interface Props {
   title?: string;
 }
 
-export function LevelCheckResult({ level, parts, pending, headingId, title = "Skill by skill" }: Props) {
+export function LevelCheckResult({ level, parts, pending, headingId, title }: Props) {
+  const lang = useUiLang();
+  const t = useT();
   return (
     <section aria-labelledby={headingId} className="w-full">
       <h2 id={headingId} className="display text-[1.6rem]">
-        {title}
+        {title ?? t("Skill by skill", "Habilidad por habilidad")}
       </h2>
       <ul className="mt-4 divide-y divide-rule border-y border-rule">
         {parts.map((part) => (
@@ -25,10 +28,10 @@ export function LevelCheckResult({ level, parts, pending, headingId, title = "Sk
               <p lang="es" className="text-[1.05rem] text-ink">
                 {part.skill}
               </p>
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">{part.english}</p>
+              {lang === "en" ? <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">{part.english}</p> : null}
               {part.achieved === false ? (
                 <p className="mt-2 text-[0.88rem] text-ink-soft">
-                  To reinforce: {part.reinforce.text.toLowerCase()} in{" "}
+                  {t("To reinforce:", "Para reforzar:")} {part.reinforce.text.toLowerCase()} {t("in", "en")}{" "}
                   <Link
                     to="/unidad/$unitSlug"
                     params={{ unitSlug: part.reinforce.unitSlug }}
@@ -36,13 +39,13 @@ export function LevelCheckResult({ level, parts, pending, headingId, title = "Sk
                   >
                     Unidad {part.reinforce.unitNumber}
                   </Link>
-                  . After a few days of practice, try this part again.
+                  {t(". After a few days of practice, try this part again.", [". Después de unos días de práctica, intenta esta parte otra vez.", ". Después de unos días de práctica, intente esta parte otra vez."])}
                 </p>
               ) : null}
             </div>
             <div className="sm:text-right">
               {part.achieved === null ? (
-                <p className="text-[0.95rem] text-ink-faint">Not finished yet</p>
+                <p className="text-[0.95rem] text-ink-faint">{t("Not finished yet", "Sin terminar todavía")}</p>
               ) : (
                 <p
                   lang="es"
@@ -54,7 +57,7 @@ export function LevelCheckResult({ level, parts, pending, headingId, title = "Sk
               )}
               {part.achieved !== null ? (
                 <p className="text-[0.8rem] text-ink-faint">
-                  {part.correct} of {part.total} right
+                  {t(`${part.correct} of ${part.total} right`, `${part.correct} de ${part.total} bien`)}
                 </p>
               ) : null}
             </div>
@@ -73,8 +76,7 @@ export function LevelCheckResult({ level, parts, pending, headingId, title = "Sk
         ))}
       </ul>
       <p className="mt-3 max-w-2xl text-[0.82rem] text-ink-soft">
-        Each skill counts on its own, with no overall score. «Logrado» needs about 80% of that part right. Nothing is locked
-        whatever the result, and a check alone isn't mastery: what you can do keeps being checked in practice on other days.
+        {t("Each skill counts on its own, with no overall score. «Logrado» needs about 80% of that part right. Nothing is locked whatever the result, and a check alone isn't mastery: what you can do keeps being checked in practice on other days.", ["Cada habilidad cuenta por separado, sin nota global. «Logrado» necesita cerca del 80 % de esa parte bien. Nada se bloquea sea cual sea el resultado, y una comprobación sola no es dominio: lo que sabes hacer se sigue comprobando en la práctica otros días.", "Cada habilidad cuenta por separado, sin nota global. «Logrado» necesita cerca del 80 % de esa parte bien. Nada se bloquea sea cual sea el resultado, y una comprobación sola no es dominio: lo que sabe hacer se sigue comprobando en la práctica otros días."])}
       </p>
     </section>
   );

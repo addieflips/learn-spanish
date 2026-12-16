@@ -10,6 +10,7 @@ import { errorRef, isOffline } from "~/lib/errors";
 import { RECOGNITION_MAX_BOX, boxName, restLabel, type Rating, type StudyMode } from "~/lib/scheduling";
 import type { StudyCard, StudyDeck } from "~/server/catalog.server";
 import { getDeckSession, recordReview } from "~/server/functions";
+import { useT, type Es } from "~/lib/ui-language";
 import type { DeckSummary, QueueItem } from "~/server/progress.server";
 
 export const Route = createFileRoute("/estudiar/$deckSlug")({
@@ -33,10 +34,10 @@ export const Route = createFileRoute("/estudiar/$deckSlug")({
   ),
 });
 
-const RATING_BUTTONS: { rating: Rating; label: string; hint: string; key: string }[] = [
-  { rating: "again", label: "Missed it", hint: "back in 10 min", key: "1" },
-  { rating: "good", label: "Got it", hint: "moves up one box", key: "2" },
-  { rating: "easy", label: "Too easy", hint: "skips a box", key: "3" },
+const RATING_BUTTONS: { rating: Rating; label: [string, Es]; hint: [string, Es]; key: string }[] = [
+  { rating: "again", label: ["Missed it", "Fallada"], hint: ["back in 10 min", "vuelve en 10 min"], key: "1" },
+  { rating: "good", label: ["Got it", "Acertada"], hint: ["moves up one box", "sube una caja"], key: "2" },
+  { rating: "easy", label: ["Too easy", "Muy fácil"], hint: ["skips a box", "salta una caja"], key: "3" },
 ];
 
 // Type sizes for card text, stepped down as the text gets longer so full
@@ -106,6 +107,7 @@ function StudySession({
   counts: DeckSummary;
   isExtraPass: boolean;
 }) {
+  const t = useT();
   const color = accentColor(deck.accent);
 
   const [mode, setMode] = useState<StudyMode>("flip");
@@ -142,8 +144,8 @@ function StudySession({
         const ref = errorRef(caught);
         setError(
           isOffline()
-            ? "That answer didn't save because you seem to be offline. Your place is kept: reconnect and choose again."
-            : `That answer didn't save. Your place is kept, so try choosing again in a moment.${ref ? ` (Reference ${ref})` : ""}`,
+            ? t("That answer didn't save because you seem to be offline. Your place is kept: reconnect and choose again.", ["Esa respuesta no se guardó porque parece que no tienes conexión. Tu lugar se mantiene: vuelve a conectarte y elige otra vez.", "Esa respuesta no se guardó porque parece que no tiene conexión. Su lugar se mantiene: vuelva a conectarse y elija otra vez."])
+            : t("That answer didn't save. Your place is kept, so try choosing again in a moment.", ["Esa respuesta no se guardó. Tu lugar se mantiene, así que vuelve a elegir en un momento.", "Esa respuesta no se guardó. Su lugar se mantiene, así que vuelva a elegir en un momento."]) + (ref ? t(` (Reference ${ref})`, ` (Referencia ${ref})`) : ""),
         );
       } finally {
         setSaving(false);
@@ -215,11 +217,11 @@ function StudySession({
             {deck.title}
           </h1>
           <p className="mt-1.5 font-mono text-[0.82rem] text-ink-soft">
-            Card {index + 1} of {queue.length}
-            {isExtraPass ? " · practice round, nothing was due" : ""}
+            {t(`Card ${index + 1} of ${queue.length}`, `Tarjeta ${index + 1} de ${queue.length}`)}
+            {isExtraPass ? t(" · practice round, nothing was due", " · ronda de práctica, no había nada pendiente") : ""}
           </p>
         </div>
-        <div role="group" aria-label="Study mode" className="flex rounded-full border border-rule bg-card p-0.5">
+        <div role="group" aria-label={t("Study mode", "Modo de estudio")} className="flex rounded-full border border-rule bg-card p-0.5">
           {(["flip", "choice"] as const).map((m) => (
             <button
               key={m}
@@ -234,7 +236,7 @@ function StudySession({
                 mode === m ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
               }`}
             >
-              {m === "flip" ? "Flashcards" : "Multiple choice"}
+              {m === "flip" ? t("Flashcards", "Tarjetas") : t("Multiple choice", "Opción múltiple")}
             </button>
           ))}
         </div>
@@ -242,8 +244,8 @@ function StudySession({
 
       {mode === "choice" ? (
         <p className="mt-3 text-[0.85rem] text-ink-soft">
-          Multiple choice is practice: it can build a card up to <em>{boxName(RECOGNITION_MAX_BOX)}</em>. Recalling it
-          from memory in Flashcards on different days takes it further.
+          {t("Multiple choice is practice: it can build a card up to", "La opción múltiple es práctica: puede llevar una tarjeta hasta")} <em>{boxName(RECOGNITION_MAX_BOX)}</em>.{" "}
+          {t("Recalling it from memory in Flashcards on different days takes it further.", "Recordarla de memoria en Tarjetas en días distintos la lleva más lejos.")}
         </p>
       ) : null}
 
@@ -289,7 +291,7 @@ function StudySession({
                 {card.es}
               </p>
               <span className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ink-faint">
-                {isDrill ? "Answer out loud, then tap or press space" : "Tap or press space to turn over"}
+                {isDrill ? t("Answer out loud, then tap or press space", ["Responde en voz alta y luego toca o pulsa espacio", "Responda en voz alta y luego toque o pulse espacio"]) : t("Tap or press space to turn over", ["Toca o pulsa espacio para voltear", "Toque o pulse espacio para voltear"])}
               </span>
             </button>
             <div
@@ -325,18 +327,18 @@ function StudySession({
                     className="group rounded-[3px] border border-rule bg-card px-4 py-3.5 text-left transition-colors duration-200 hover:border-ink-faint disabled:opacity-50"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="text-ink">{b.label}</span>
+                      <span className="text-ink">{t(...b.label)}</span>
                       <span className="font-mono text-[0.7rem] text-ink-faint">{b.key}</span>
                     </span>
                     <span className="mt-0.5 block font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">
-                      {isExtraPass && b.rating !== "again" ? "practice, no change" : b.hint}
+                      {isExtraPass && b.rating !== "again" ? t("practice, no change", "práctica, sin cambio") : t(...b.hint)}
                     </span>
                   </button>
                 ))}
               </div>
             ) : (
               <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-ink-faint">
-                {isDrill ? "Make the form before you turn it over" : "Say it out loud first"}
+                {isDrill ? t("Make the form before you turn it over", ["Forma la palabra antes de voltear", "Forme la palabra antes de voltear"]) : t("Say it out loud first", ["Primero dilo en voz alta", "Primero dígalo en voz alta"])}
               </p>
             )}
           </div>
@@ -347,7 +349,7 @@ function StudySession({
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48" style={{ color }}>
               <Azulejo size={46} opacity={0.16} />
             </div>
-            <span className="eyebrow text-ink-faint">{isDrill ? "Pick the right form" : "What does this mean?"}</span>
+            <span className="eyebrow text-ink-faint">{isDrill ? t("Pick the right form", ["Elige la forma correcta", "Elija la forma correcta"]) : t("What does this mean?", "¿Qué significa?")}</span>
             <p lang="es" className={`display mt-3 text-balance break-words text-ink ${cardTextSize(card.es, "choice")}`}>
               {card.article ? <span className="display-italic text-[0.55em] text-ink-faint">{card.article} </span> : null}
               {card.es}
@@ -390,7 +392,7 @@ function StudySession({
             {chosen ? (
               <div className="slide-in rounded-[3px] border border-rule bg-card px-5 py-4" aria-live="polite">
                 <p className="display text-[1.35rem]" style={{ color: pickedRight ? color : "var(--color-terracotta)" }}>
-                  {pickedRight ? "¡Correcto!" : "Not this time"}
+                  {pickedRight ? "¡Correcto!" : t("Not this time", "Esta vez no")}
                 </p>
                 <p lang="es" className="display-italic mt-2 text-[1.15rem] text-ink">
                   {card.example.es}
@@ -402,13 +404,13 @@ function StudySession({
                   onClick={() => void submit(pickedRight ? "good" : "again", "choice")}
                   className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.92rem] text-paper transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-50"
                 >
-                  {index + 1 === queue.length ? "Finish session" : "Next card"}
+                  {index + 1 === queue.length ? t("Finish session", "Terminar sesión") : t("Next card", "Siguiente tarjeta")}
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
             ) : (
               <p className="text-center font-mono text-[0.78rem] uppercase tracking-[0.14em] text-ink-faint">
-                Pick one, or press 1–{choices.length}
+                {t(`Pick one, or press 1–${choices.length}`, [`Elige una o pulsa 1–${choices.length}`, `Elija una o pulse 1–${choices.length}`])}
               </p>
             )}
           </div>
@@ -428,25 +430,28 @@ function StudySession({
 }
 
 function NothingDue({ deck, counts }: { deck: StudyDeck; counts: DeckSummary }) {
+  const t = useT();
   return (
     <div className="mx-auto w-full max-w-2xl px-5 py-24 text-center sm:px-8">
       <p className="eyebrow" style={{ color: accentColor(deck.accent) }}>
         {deck.title}
       </p>
-      <h1 className="display mt-4 text-[2.8rem] leading-[1]">Nothing due here</h1>
+      <h1 className="display mt-4 text-[2.8rem] leading-[1]">{t("Nothing due here", "Aquí no hay nada pendiente")}</h1>
       <p className="mx-auto mt-4 max-w-md text-ink-soft">
-        All {counts.total} cards in this deck are resting. They will resurface as their intervals run out — the next
-        one is on its way.
+        {t(
+          `All ${counts.total} cards in this deck are resting. They will resurface as their intervals run out — the next one is on its way.`,
+          `Las ${counts.total} tarjetas de este mazo están descansando. Volverán cuando se cumpla su intervalo; la siguiente ya viene.`,
+        )}
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-4">
         <Link to="/vocabulario" className="rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5">
-          Pick another deck
+          {t("Pick another deck", ["Elige otro mazo", "Elija otro mazo"])}
         </Link>
         <Link
           to="/yo/progreso"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
-          See your progress
+          {t("See your progress", ["Ver tu progreso", "Ver su progreso"])}
         </Link>
       </div>
     </div>
@@ -464,6 +469,7 @@ function SessionSummary({
   onRestart: () => void;
   canRestart: boolean;
 }) {
+  const t = useT();
   const color = accentColor(deck.accent);
   const right = answers.filter((a) => a.correct).length;
   const percent = answers.length ? Math.round((right / answers.length) * 100) : 0;
@@ -476,17 +482,23 @@ function SessionSummary({
       </p>
       <h1 className="display pop mt-4 text-[3rem] leading-[0.98] sm:text-[3.8rem]">
         {right === answers.length && answers.length > 0
-          ? "Clean sweep."
+          ? t("Clean sweep.", "Todas bien.")
           : answers.length === 0
-            ? "Nothing reviewed."
-            : `${right} of ${answers.length} right.`}
+            ? t("Nothing reviewed.", "Nada repasado.")
+            : t(`${right} of ${answers.length} right.`, `${right} de ${answers.length} bien.`)}
       </h1>
       <p className="mt-4 max-w-lg text-ink-soft">
         {answers.length === 0
-          ? "You left before grading anything, so nothing changed."
+          ? t("You left before grading anything, so nothing changed.", ["Saliste antes de calificar nada, así que nada cambió.", "Salió antes de calificar nada, así que nada cambió."])
           : practice === answers.length
-            ? `${percent}% on this practice round. These cards weren't due yet, so their schedule stays as it was (a missed card still comes back soon).`
-            : `${percent}% accuracy on this pass. Each card below now rests for as long as its stage says.`}
+            ? t(
+                `${percent}% on this practice round. These cards weren't due yet, so their schedule stays as it was (a missed card still comes back soon).`,
+                `${percent}% en esta ronda de práctica. Estas tarjetas aún no tocaban, así que su calendario sigue igual (una tarjeta fallada vuelve pronto de todos modos).`,
+              )
+            : t(
+                `${percent}% accuracy on this pass. Each card below now rests for as long as its stage says.`,
+                `${percent}% de aciertos en esta pasada. Cada tarjeta de abajo descansa ahora lo que dice su etapa.`,
+              )}
       </p>
       {answers.length > 0 ? (
         <ul className="mt-9 divide-y divide-rule border-y border-rule">
@@ -500,7 +512,7 @@ function SessionSummary({
                 <span style={{ color: answer.correct ? color : "var(--color-terracotta)" }}>{boxName(answer.stage)}</span>
                 <span className="text-ink-faint">
                   {" · "}
-                  {answer.counted ? restLabel(answer.stage) : "practice"}
+                  {answer.counted ? restLabel(answer.stage) : t("practice", "práctica")}
                 </span>
               </span>
             </li>
@@ -514,25 +526,25 @@ function SessionSummary({
             onClick={onRestart}
             className="rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
           >
-            Practise these again
+            {t("Practise these again", "Practicar estas otra vez")}
           </button>
         ) : null}
         <Link
           to="/vocabulario"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
-          Another deck
+          {t("Another deck", "Otro mazo")}
         </Link>
         <Link
           to="/yo/progreso"
           className="rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
-          Progress
+          {t("Progress", "Progreso")}
         </Link>
       </div>
       {canRestart ? (
         <p className="mt-4 text-[0.85rem] text-ink-faint">
-          Practising again is good for memory, but it won't move cards forward early: they move up only when they're due.
+          {t("Practising again is good for memory, but it won't move cards forward early: they move up only when they're due.", "Practicar otra vez es bueno para la memoria, pero no adelanta las tarjetas: solo suben cuando les toca.")}
         </p>
       ) : null}
     </div>
@@ -540,9 +552,10 @@ function SessionSummary({
 }
 
 function StudyPending() {
+  const t = useT();
   return (
     <StudyShell>
-      <div className="mx-auto w-full max-w-3xl px-5 pt-8 sm:px-8" aria-busy="true" aria-label="Loading your cards">
+      <div className="mx-auto w-full max-w-3xl px-5 pt-8 sm:px-8" aria-busy="true" aria-label={t("Loading your cards", ["Cargando tus tarjetas", "Cargando sus tarjetas"])}>
         <div className="h-4 w-40 animate-pulse rounded bg-paper-deep" />
         <div className="mt-5 flex gap-1">
           {Array.from({ length: 12 }, (_, i) => (
@@ -561,17 +574,18 @@ function StudyPending() {
 }
 
 function DeckNotFound() {
+  const t = useT();
   return (
     <StudyShell>
       <div className="mx-auto max-w-xl px-5 py-28 text-center sm:px-8">
         <p className="eyebrow text-terracotta">Mazo no encontrado</p>
-        <h1 className="display mt-4 text-[2.8rem]">No deck by that name</h1>
-        <p className="mt-4 text-ink-soft">The link may be out of date. Every deck is listed on the home page.</p>
+        <h1 className="display mt-4 text-[2.8rem]">{t("No deck by that name", "No hay ningún mazo con ese nombre")}</h1>
+        <p className="mt-4 text-ink-soft">{t("The link may be out of date. Every deck is listed in Vocabulario.", "Puede que el enlace sea antiguo. Todos los mazos están en Vocabulario.")}</p>
         <Link
           to="/vocabulario"
           className="mt-8 inline-block rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
         >
-          Back to the decks
+          {t("Back to the decks", "Volver a los mazos")}
         </Link>
       </div>
     </StudyShell>

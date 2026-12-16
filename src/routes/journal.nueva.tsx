@@ -2,6 +2,7 @@ import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { ErrorScreen } from "~/components/ErrorScreen";
 import { Editor } from "~/components/journal/Editor";
 import { BackToJournal, PromptPanel } from "~/components/journal/PromptPanel";
+import { useEs, useUiLang } from "~/lib/ui-language";
 import { getJournalPrompt } from "~/server/functions";
 
 // A new Journal entry (Tarjeta 02 §5: /journal/nueva), free or with a prompt
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/journal/nueva")({
 });
 
 function NewEntryPage() {
+  const es = useEs();
+  const lang = useUiLang();
   const { prompt } = Route.useLoaderData();
   const router = useRouter();
   const { hoy } = Route.useSearch();
@@ -29,9 +32,9 @@ function NewEntryPage() {
       <BackToJournal />
       <p className="eyebrow mt-7 text-terracotta">Nueva entrada</p>
       <h1 lang="es" className="display mt-2 text-[2.2rem] leading-[1] sm:text-[2.7rem]">
-        {prompt ? prompt.title : "Escribe libremente"}
+        {prompt ? prompt.title : es(["Escribe libremente", "Escriba libremente"])}
       </h1>
-      <p className="mt-2 text-ink-soft">{prompt ? "A new entry" : "A free entry: write about anything."}</p>
+      {lang === "en" ? <p className="mt-2 text-ink-soft">{prompt ? "A new entry" : "A free entry: write about anything."}</p> : null}
       {prompt ? (
         <div className="mt-6">
           <PromptPanel title={null} text={prompt.prompt} tryToUse={prompt.tryToUse} />

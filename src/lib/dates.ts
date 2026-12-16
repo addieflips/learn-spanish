@@ -57,3 +57,10 @@ export function rachaHint(status: RachaStatus) {
   if (status.state === "today") return "Today counts";
   return "Paused. It picks up whenever you're back";
 }
+
+/** rachaHint in the learner's interface language (t from ui-language's useT). */
+export function rachaHintIn(status: RachaStatus, t: (en: string, es: string | readonly [string, string]) => string) {
+  if (status.state === "new") return t(rachaHint(status), ["Responde una tarjeta para empezar", "Responda una tarjeta para empezar"]);
+  if (status.state === "today") return t(rachaHint(status), "Hoy cuenta");
+  return t(rachaHint(status), ["En pausa. Sigue cuando vuelvas", "En pausa. Sigue cuando vuelva"]);
+}

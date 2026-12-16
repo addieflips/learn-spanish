@@ -8,6 +8,7 @@ import { EntryWords } from "~/components/journal/EntryWords";
 import { ErrorNote } from "~/components/lesson/Graded";
 import { errorRef, isOffline } from "~/lib/errors";
 import { deleteJournalEntry, getJournalEntry } from "~/server/functions";
+import { useT } from "~/lib/ui-language";
 import type { EntryDetail } from "~/server/journal.server";
 
 // One Journal entry (Tarjeta 02 §5: /journal/$entryId): read it, edit it
@@ -38,6 +39,7 @@ function EntryPage() {
 }
 
 function Entry({ entry }: { entry: EntryDetail }) {
+  const t = useT();
   const router = useRouter();
   const { guardada, hoy } = Route.useSearch();
   // Unsaved work (a draft, or changes to a saved entry) opens straight in the editor.
@@ -48,13 +50,13 @@ function Entry({ entry }: { entry: EntryDetail }) {
   const from =
     entry.source === "leccion" && entry.lesson ? (
       <>
-        From Unidad {entry.lesson.unitNumber} ·{" "}
+        {t("From Unidad", "De la Unidad")} {entry.lesson.unitNumber} ·{" "}
         <Link to="/leccion/$lessonSlug" params={{ lessonSlug: entry.lesson.slug }} lang="es" className="underline decoration-rule underline-offset-4 hover:text-terracotta">
           {entry.lesson.title}
         </Link>
       </>
     ) : entry.prompt ? (
-      "Prompt"
+      t("Prompt", "Idea")
     ) : null;
 
   const reload = () => router.invalidate();
@@ -63,7 +65,7 @@ function Entry({ entry }: { entry: EntryDetail }) {
     <main className="mx-auto max-w-2xl px-5 pb-12 pt-6 sm:px-8 sm:pt-10">
       <BackToJournal />
       <p className="eyebrow mt-7 text-terracotta" suppressHydrationWarning>
-        {entry.savedAt ? dateLabel(entry.savedAt) : "Draft"}
+        {entry.savedAt ? dateLabel(entry.savedAt) : t("Draft", "Borrador")}
       </p>
       <h1 ref={headingRef} tabIndex={-1} lang={entry.prompt?.title ? "es" : undefined} className="display mt-2 text-[2.2rem] leading-[1] outline-none sm:text-[2.7rem]">
         {entry.prompt?.title ?? (entry.lesson ? "Texto de la lección" : "Entrada libre")}
@@ -71,12 +73,12 @@ function Entry({ entry }: { entry: EntryDetail }) {
 
       {guardada && !editing ? (
         <p className="pop mt-4 rounded-[3px] border border-olive/50 bg-olive/10 px-4 py-2.5 text-[0.92rem]" role="status">
-          Saved in your journal.
+          {t("Saved in your journal.", ["Guardado en tu diario.", "Guardado en su diario."])}
           {hoy ? (
             <>
               {" "}
               <Link to="/" className="underline decoration-rule underline-offset-4 hover:text-terracotta">
-                Back to today's plan <span aria-hidden="true">→</span>
+                {t("Back to today's plan", "Volver al plan de hoy")} <span aria-hidden="true">→</span>
               </Link>
             </>
           ) : null}
@@ -94,7 +96,7 @@ function Entry({ entry }: { entry: EntryDetail }) {
           <>
             {entry.draftBody !== null && entry.savedAt !== null ? (
               <p className="mb-3 text-[0.9rem] text-ink-soft" suppressHydrationWarning>
-                You have changes from {dateLabel(entry.updatedAt)}, {timeLabel(entry.updatedAt)} that aren't saved yet.
+                {t(`You have changes from ${dateLabel(entry.updatedAt)}, ${timeLabel(entry.updatedAt)} that aren't saved yet.`, [`Tienes cambios del ${dateLabel(entry.updatedAt)}, ${timeLabel(entry.updatedAt)} que aún no se guardan.`, `Tiene cambios del ${dateLabel(entry.updatedAt)}, ${timeLabel(entry.updatedAt)} que aún no se guardan.`])}
               </p>
             ) : null}
             <Editor
@@ -122,6 +124,7 @@ function Entry({ entry }: { entry: EntryDetail }) {
 }
 
 function Reading({ entry, onEdit }: { entry: EntryDetail; onEdit: () => void }) {
+  const t = useT();
   return (
     <>
       <article lang="es" className="whitespace-pre-wrap break-words rounded-[4px] border border-rule bg-card px-5 py-6 text-[1.15rem] leading-relaxed sm:px-7">
@@ -133,13 +136,13 @@ function Reading({ entry, onEdit }: { entry: EntryDetail; onEdit: () => void }) 
           onClick={onEdit}
           className="letterpress inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5"
         >
-          Edit
+          {t("Edit", "Editar")}
         </button>
         <Link
           to="/journal/nueva"
           className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
         >
-          Write a new entry
+          {t("Write a new entry", ["Escribe una entrada nueva", "Escriba una entrada nueva"])}
         </Link>
       </div>
       {entry.savedAt ? <EntryWords entryId={entry.id} /> : null}
@@ -150,16 +153,17 @@ function Reading({ entry, onEdit }: { entry: EntryDetail; onEdit: () => void }) 
 }
 
 function Versions({ versions }: { versions: EntryDetail["versions"] }) {
+  const t = useT();
   return (
     <details className="mt-10 border-t border-rule pt-5">
       <summary className="cursor-pointer text-[0.95rem] text-ink-soft hover:text-ink">
-        Earlier versions · {versions.length}
+        {t("Earlier versions", "Versiones anteriores")} · {versions.length}
       </summary>
       <ol className="mt-4 space-y-4">
         {versions.map((v, i) => (
           <li key={`${v.savedAt}-${i}`}>
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-faint" suppressHydrationWarning>
-              Saved {dateLabel(v.savedAt)}, {timeLabel(v.savedAt)}
+              {t("Saved", "Guardado")} {dateLabel(v.savedAt)}, {timeLabel(v.savedAt)}
             </p>
             <p lang="es" className="mt-1 whitespace-pre-wrap break-words border-l-2 border-rule pl-4 text-ink-soft">
               {v.body}
@@ -173,6 +177,7 @@ function Versions({ versions }: { versions: EntryDetail["versions"] }) {
 
 /** Deleting asks once, inline (no browser dialog), and is for good. */
 function DeleteEntry({ id }: { id: string }) {
+  const t = useT();
   const router = useRouter();
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -192,8 +197,8 @@ function DeleteEntry({ id }: { id: string }) {
       const ref = errorRef(caught);
       setError(
         isOffline()
-          ? "It wasn't deleted because you seem to be offline. Try again when you're back."
-          : `It wasn't deleted just now. Try again in a moment.${ref ? ` (Reference ${ref})` : ""}`,
+          ? t("It wasn't deleted because you seem to be offline. Try again when you're back.", ["No se borró porque parece que no tienes conexión. Inténtalo otra vez cuando vuelvas.", "No se borró porque parece que no tiene conexión. Inténtelo otra vez cuando vuelva."])
+          : t("It wasn't deleted just now. Try again in a moment.", ["No se borró. Inténtalo de nuevo en un momento.", "No se borró. Inténtelo de nuevo en un momento."]) + (ref ? t(` (Reference ${ref})`, ` (Referencia ${ref})`) : ""),
       );
       setBusy(false);
     }
@@ -201,8 +206,8 @@ function DeleteEntry({ id }: { id: string }) {
   return (
     <div className="mt-10 border-t border-rule pt-5">
       {asking ? (
-        <div role="group" aria-label="Delete this entry?">
-          <p className="text-[0.95rem]">Delete this entry and its earlier versions? This can't be undone.</p>
+        <div role="group" aria-label={t("Delete this entry?", "¿Borrar esta entrada?")}>
+          <p className="text-[0.95rem]">{t("Delete this entry and its earlier versions? This can't be undone.", "¿Borrar esta entrada y sus versiones anteriores? No se puede deshacer.")}</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <button
               ref={confirmRef}
@@ -211,7 +216,7 @@ function DeleteEntry({ id }: { id: string }) {
               disabled={busy}
               className="inline-flex min-h-[44px] items-center rounded-full border border-terracotta px-5 py-2 text-[0.93rem] text-terracotta transition-colors hover:bg-terracotta hover:text-paper disabled:opacity-50"
             >
-              {busy ? "Deleting…" : "Yes, delete it"}
+              {busy ? t("Deleting…", "Borrando…") : t("Yes, delete it", ["Sí, bórrala", "Sí, bórrela"])}
             </button>
             <button
               type="button"
@@ -219,7 +224,7 @@ function DeleteEntry({ id }: { id: string }) {
               disabled={busy}
               className="inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-[0.93rem] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink"
             >
-              Keep it
+              {t("Keep it", "Conservarla")}
             </button>
           </div>
         </div>
@@ -229,7 +234,7 @@ function DeleteEntry({ id }: { id: string }) {
           onClick={() => setAsking(true)}
           className="text-[0.9rem] text-ink-faint underline decoration-rule underline-offset-4 hover:text-terracotta"
         >
-          Delete this entry
+          {t("Delete this entry", "Borrar esta entrada")}
         </button>
       )}
       <ErrorNote error={error} />
@@ -238,15 +243,16 @@ function DeleteEntry({ id }: { id: string }) {
 }
 
 function EntryNotFound() {
+  const t = useT();
   return (
     <main className="mx-auto max-w-xl px-5 py-24 text-center sm:px-8">
       <p className="eyebrow text-terracotta">Entrada no encontrada</p>
-      <h1 className="display mt-4 text-[2.4rem] leading-[1]">This entry isn't here</h1>
+      <h1 className="display mt-4 text-[2.4rem] leading-[1]">{t("This entry isn't here", "Esta entrada no está aquí")}</h1>
       <p className="mx-auto mt-4 max-w-md text-ink-soft">
-        It may have been deleted, or it belongs to a different sign-in. Journal entries can only be opened by the person who wrote them.
+        {t("It may have been deleted, or it belongs to a different sign-in. Journal entries can only be opened by the person who wrote them.", "Puede que se haya borrado, o que pertenezca a otra sesión. Las entradas del diario solo las puede abrir quien las escribió.")}
       </p>
       <Link to="/journal" className="mt-9 inline-block rounded-full bg-ink px-6 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5">
-        Go to your journal
+        {t("Go to your journal", ["Ir a tu diario", "Ir a su diario"])}
       </Link>
     </main>
   );

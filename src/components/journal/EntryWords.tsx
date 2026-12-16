@@ -6,9 +6,11 @@ import { Link } from "@tanstack/react-router";
 import { SaveWordButton } from "~/components/vocabulary/SaveWord";
 import { friendlyError } from "~/components/lesson/Graded";
 import { getEntryWords } from "~/server/functions";
+import { useT } from "~/lib/ui-language";
 import type { WordInText } from "~/server/saved-words.server";
 
 export function EntryWords({ entryId }: { entryId: string }) {
+  const t = useT();
   const [words, setWords] = useState<WordInText[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +28,7 @@ export function EntryWords({ entryId }: { entryId: string }) {
   if (words === null) {
     return (
       <p className="mt-8 text-[0.9rem] text-ink-faint" aria-live="polite">
-        Looking for words to keep…
+        {t("Looking for words to keep…", "Buscando palabras para guardar…")}
       </p>
     );
   }
@@ -35,14 +37,14 @@ export function EntryWords({ entryId }: { entryId: string }) {
   return (
     <section aria-labelledby="entry-words" className="mt-10 border-t border-rule pt-6">
       <h2 id="entry-words" className="display text-[1.4rem]">
-        Words to keep
+        {t("Words to keep", "Palabras para guardar")}
       </h2>
       <p className="mt-1 text-[0.92rem] text-ink-soft">
-        Words from your entry you're still getting to know. Save one and it comes back in{" "}
+        {t("Words from your entry you're still getting to know. Save one and it comes back in", ["Palabras de tu entrada que todavía estás conociendo. Guarda una y vuelve en", "Palabras de su entrada que todavía está conociendo. Guarde una y vuelve en"])}{" "}
         <Link to="/repaso" className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
           Repaso
         </Link>
-        , no deck needed.
+        {t(", no deck needed.", ", sin necesidad de baraja.")}
       </p>
       <ul className="mt-4">
         {words.map((w) => (
