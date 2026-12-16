@@ -91,7 +91,9 @@ export async function getTodayFactsData(now: Date = new Date()): Promise<TodayFa
 
   const lessonsCompleted = completedRows.flatMap((r) => {
     const found = LESSONS_BY_ID.get(r.lesson_id);
-    return found ? [{ slug: found.lesson.slug, title: found.lesson.title, unitNumber: found.unit.number, at: new Date(r.completed_at).toISOString() }] : [];
+    return found
+      ? [{ slug: found.lesson.slug, title: found.lesson.title, unitNumber: found.unit.number, at: new Date(r.completed_at).toISOString() }]
+      : [];
   });
 
   const lesson: PlanLesson | null = next
@@ -128,11 +130,7 @@ export async function getTodayFactsData(now: Date = new Date()): Promise<TodayFa
   return {
     sessionLength,
     serverToday,
-    review: {
-      due,
-      available: practice.items.length,
-      answeredByDay: Object.fromEntries(reviewRows.map((r) => [r.day, Number(r.n)])),
-    },
+    review: { due, available: practice.items.length, answeredByDay: Object.fromEntries(reviewRows.map((r) => [r.day, Number(r.n)])) },
     lesson,
     lessonsCompleted,
     newWordsByDay: Object.fromEntries(wordRows.map((r) => [r.day, Number(r.n)])),
@@ -140,5 +138,6 @@ export async function getTodayFactsData(now: Date = new Date()): Promise<TodayFa
     journalSaved: journalRows.map((r) => ({ promptId: r.prompt_id, at: new Date(r.saved_at).toISOString() })),
     studyDays,
     refresh,
+    help: practice.helpOffer ?? null,
   };
 }

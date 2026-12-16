@@ -30,7 +30,17 @@
 //   word not practised yet is due at once and comes back as «A word you saved».
 import { LESSONS, LESSONS_BY_SLUG } from "~/lib/curriculum";
 import { ResponseError, grade, type ActivityResponse } from "~/lib/curriculum/grade";
-import { isGraded, type Lesson, type TypeActivity, type Unit } from "~/lib/curriculum/types";
+import { isGraded, type ExplainActivity, type Lesson, type TypeActivity, type Unit } from "~/lib/curriculum/types";
+import { CURRICULUM_CONCEPTS_BY_ID } from "~/lib/curriculum/concepts";
+import { REQUIRED_PREREQUISITES } from "~/lib/curriculum/prerequisites";
+import {
+  HELP_ITEMS,
+  firstStruggle,
+  struggleFrom,
+  weakestPrerequisite,
+  type PrerequisiteView,
+  type Struggle,
+} from "~/lib/vocabulary/struggle";
 import { ACTIVITY_TYPES } from "~/lib/vocabulary/mastery";
 import { NOT_A_PATTERN, openMistakes, repeatedPatterns, selectReview, type ReviewCandidate, type Schedule } from "~/lib/vocabulary/review";
 import { PUBLISHABLE_STATUSES, type Direction } from "~/lib/vocabulary/types";
@@ -88,14 +98,7 @@ export interface BankEntry {
 /** Whether a lesson activity can come back in review. */
 export function inPracticeBank(activity: TypeActivity): boolean {
   const type = ACTIVITY_TYPES[activity.activityType];
-  return (
-    !!type &&
-    type.counts &&
-    !type.spoken &&
-    !activity.model &&
-    !activity.long &&
-    !NEEDS_LESSON_CONTEXT.test(activity.prompt)
-  );
+  return !!type && type.counts && !type.spoken && !activity.model && !activity.long && !NEEDS_LESSON_CONTEXT.test(activity.prompt);
 }
 
 let bankCache: { byId: Map<string, BankEntry>; byKey: Map<string, BankEntry[]> } | null = null;
@@ -120,7 +123,7 @@ export function practiceBank() {
 // ---------------------------------------------------------------------------
 // What the page receives
 
-export type PracticeReason = "vencido" | "refuerzo" | "patron" | "confusion" | "extra" | "guardada" | "retomar";
+export type PracticeReason = "vencido" | "refuerzo" | "patron" | "confusion" | "extra" | "guardada" | "retomar" | "ayuda";
 
 export interface PracticeItem {
   /** The lesson activity's permanent id. */
@@ -133,8 +136,16 @@ export interface PracticeItem {
 
 export interface PracticeSession {
   items: PracticeItem[];
-  /** "retomar": the gentle refresh after a long break (getRefreshData); otherwise a usual round. */
-  kind?: "retomar";
+  /**
+   * "retomar": the gentle refresh of what was learned last, after a long break (getRefreshData).
+   * "ayuda": a short refresher for a concept that keeps slipping (getHelpData).
+   * Otherwise a usual round.
+   */
+  kind?: "retomar" | "ayuda";
+  /** With kind "ayuda": what the refresher is about, and its explanation. */
+  help?: HelpSummary & { explain: { title: string; blocks: ExplainActivity["blocks"] } | null };
+  /** A usual round only: the struggle help the Today plan can offer, or null. */
+  helpOffer?: HelpSummary | null;
   /** False until the learner has reached any typed activity in a lesson. */
   hasMaterial: boolean;
   /** The lesson to suggest when there's nothing to practise. */
@@ -168,6 +179,8 @@ interface LearnerView {
   patterns: Map<string, string>;
   /** Saved words, by concept, with when they were saved. */
   saved: Map<string, Date>;
+  /** Answers of the last RECENT_ERROR_DAYS days, in time order (struggle help). */
+  attempts: AttemptRow[];
 }
 
 /** The window for "repeated errors" (Tarjeta 06 §5D). */
@@ -188,7 +201,7 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
        WHERE learner_id = ${learnerId} AND result <> 'visto' AND activity_id IS NOT NULL
        ORDER BY concept_id, direction, created_at DESC, id DESC`,
     db.sql<AttemptRow>`
-      SELECT concept_id, activity_id, result, error_tag, local_day::text AS local_day
+      SELECT concept_id, activity_id, lesson_id, result, error_tag, local_day::text AS local_day
         FROM evidence_events
        WHERE learner_id = ${learnerId} AND result <> 'visto'
          AND created_at > now() - make_interval(days => ${RECENT_ERROR_DAYS})
@@ -217,12 +230,14 @@ async function learnerView(learnerId: string, exceptLesson?: string): Promise<Le
     recentErrors: open,
     patterns,
     saved,
+    attempts: errors,
   };
 }
 
 interface AttemptRow {
   concept_id: string;
   activity_id: string | null;
+  lesson_id: string | null;
   result: "correcto" | "incorrecto";
   error_tag: string | null;
   local_day: string;
@@ -255,7 +270,10 @@ export function activityTags(): Map<string, string[]> {
  * concept, and for each kind of mistake the learner keeps making, the reached
  * concepts whose activities catch it (the ones missed with it first).
  */
-export function mistakesFrom(rows: AttemptRow[], reached: Map<string, BankEntry[]>): { open: Map<string, number>; patterns: Map<string, string> } {
+export function mistakesFrom(
+  rows: AttemptRow[],
+  reached: Map<string, BankEntry[]>,
+): { open: Map<string, number>; patterns: Map<string, string> } {
   const tags = activityTags();
   const byConcept = new Map<string, AttemptRow[]>();
   for (const r of rows) byConcept.set(r.concept_id, [...(byConcept.get(r.concept_id) ?? []), r]);
@@ -277,7 +295,8 @@ export function mistakesFrom(rows: AttemptRow[], reached: Map<string, BankEntry[
   const ranked = [...repeated].sort((a, b) => b[1] - a[1]).map(([tag]) => tag);
   for (const tag of ranked) {
     // Concepts missed with this tag first, then any reached activity that catches it.
-    for (const r of rows) if (r.result === "incorrecto" && r.error_tag === tag && !patterns.has(r.concept_id)) patterns.set(r.concept_id, tag);
+    for (const r of rows)
+      if (r.result === "incorrecto" && r.error_tag === tag && !patterns.has(r.concept_id)) patterns.set(r.concept_id, tag);
     for (const entries of reached.values())
       for (const e of entries) if (!patterns.has(e.conceptId) && tags.get(e.activity.id)?.includes(tag)) patterns.set(e.conceptId, tag);
   }
@@ -351,7 +370,10 @@ export function confusionPartners(): Map<string, string[]> {
   const out = new Map<string, string[]>();
   const pair = (a: string, b: string) => {
     if (a === b) return;
-    for (const [x, y] of [[a, b], [b, a]]) {
+    for (const [x, y] of [
+      [a, b],
+      [b, a],
+    ]) {
       const list = out.get(x) ?? [];
       if (!list.includes(y)) out.set(x, [...list, y]);
     }
@@ -470,7 +492,11 @@ function firstUnfinished(progress: Map<string, LessonProgressRow>, assumed: stri
 export async function getPracticeSessionData(now: Date = new Date()): Promise<PracticeSession> {
   const learnerId = readLearnerId();
   if (!learnerId) return { items: [], hasMaterial: false, nextLesson: firstUnfinished(new Map()), sessionLength: DEFAULT_SESSION_LENGTH };
-  const [view, placement, sessionLength] = await Promise.all([learnerView(learnerId), loadPlacement(learnerId), loadSessionLength(learnerId)]);
+  const [view, placement, sessionLength] = await Promise.all([
+    learnerView(learnerId),
+    loadPlacement(learnerId),
+    loadSessionLength(learnerId),
+  ]);
   const size = sessionLengthInfo(sessionLength).reviewItems;
   const due = dueItems(view, size, now, new Set());
   const used = new Set(due.items.map((i) => i.ref));
@@ -480,6 +506,7 @@ export async function getPracticeSessionData(now: Date = new Date()): Promise<Pr
     hasMaterial: view.reached.size > 0,
     nextLesson: firstUnfinished(view.progress, placement.assumedUnits),
     sessionLength,
+    helpOffer: summary(chooseHelp(view)),
   };
 }
 
@@ -536,9 +563,7 @@ export function chooseRefresh(progress: Map<string, LessonProgressRow>, size: nu
     const found = LESSONS.find(({ lesson }) => lesson.id === row.lesson_id);
     if (!found) continue;
     lastLesson ??= { slug: found.lesson.slug, title: found.lesson.title, unitNumber: found.unit.number };
-    const reached = bank
-      .filter((e) => e.lesson?.id === row.lesson_id && isReached(e, row))
-      .sort((a, b) => a.index - b.index);
+    const reached = bank.filter((e) => e.lesson?.id === row.lesson_id && isReached(e, row)).sort((a, b) => a.index - b.index);
     for (const entry of reached) {
       if (entries.length >= size) break;
       if (concepts.has(entry.conceptId)) continue;
@@ -547,14 +572,23 @@ export function chooseRefresh(progress: Map<string, LessonProgressRow>, size: nu
     }
     if (entries.length >= size) break;
   }
-  const meaningFirst = [...entries].sort((a, b) => Number(a.activity.direction !== "receptiva") - Number(b.activity.direction !== "receptiva"));
+  const meaningFirst = [...entries].sort(
+    (a, b) => Number(a.activity.direction !== "receptiva") - Number(b.activity.direction !== "receptiva"),
+  );
   return { entries: meaningFirst, lastLesson };
 }
 
 /** The refresh round itself, for /repaso?retomar=true. */
 export async function getRefreshData(): Promise<PracticeSession> {
   const learnerId = readLearnerId();
-  if (!learnerId) return { items: [], kind: "retomar", hasMaterial: false, nextLesson: firstUnfinished(new Map()), sessionLength: DEFAULT_SESSION_LENGTH };
+  if (!learnerId)
+    return {
+      items: [],
+      kind: "retomar",
+      hasMaterial: false,
+      nextLesson: firstUnfinished(new Map()),
+      sessionLength: DEFAULT_SESSION_LENGTH,
+    };
   const db = getDatabase();
   const [progressRows, placement, sessionLength] = await Promise.all([
     db.sql<LessonProgressRow>`SELECT * FROM lesson_progress WHERE learner_id = ${learnerId}`,
@@ -576,6 +610,168 @@ export async function getRefreshData(): Promise<PracticeSession> {
 export async function hasPracticeData(now: Date = new Date()): Promise<boolean> {
   const session = await getPracticeSessionData(now);
   return session.items.length > 0;
+}
+
+// ---------------------------------------------------------------------------
+// Struggle help (Blueprint §4.6; rules in vocabulary/struggle.ts)
+
+export interface HelpSummary {
+  /** The concept that keeps slipping. */
+  concept: string;
+  conceptName: string;
+  /** The name is Spanish (a word), not an English concept name. */
+  conceptEs: boolean;
+  /** What the refresher is on: a weak prerequisite, or the concept itself. */
+  focus: string;
+  focusName: string;
+  focusEs: boolean;
+  /** True when no prerequisite is weak and the concept is explained again. */
+  reteach: boolean;
+  items: number;
+  /** Local days with review answers (not lessons) on the concept or its focus: help already given those days. */
+  reviewedDays: string[];
+}
+
+export interface HelpChoice extends HelpSummary {
+  explain: ExplainActivity | null;
+  entries: BankEntry[];
+}
+
+/** A concept's name for the learner: the Spanish form of a word, or the short name of a curriculum concept (in English, lower case, for inside a sentence). */
+export function conceptName(conceptId: string): { name: string; es: boolean } {
+  const meaning = vocabularyCatalogue().meaningsById.get(conceptId);
+  if (meaning) return { name: meaning.es, es: true };
+  // "Agreement of adjectives with the noun (gender and number)" → "agreement of adjectives with the noun", to sit inside a sentence.
+  const name = CURRICULUM_CONCEPTS_BY_ID.get(conceptId)?.name.split(":")[0].split(" (")[0].trim();
+  if (!name) return { name: conceptId, es: false };
+  return { name: /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name, es: false };
+}
+
+/** Required prerequisites: the dependencies doc for grammar, sounds and pragmatics; the catalogue for words. */
+export function prerequisitesOf(conceptId: string): string[] {
+  const listed = REQUIRED_PREREQUISITES[conceptId] ?? vocabularyCatalogue().meaningsById.get(conceptId)?.prerequisites ?? [];
+  return [...new Set(listed.map(conceptIdFor))].filter((p) => p !== conceptId);
+}
+
+/**
+ * The explanation to show: one the learner has already reached in a lesson.
+ * For a prerequisite, where it was first taught; to explain a concept again,
+ * the latest lesson that explains it (a different explanation and examples
+ * when there is more than one).
+ */
+function explanationFor(view: LearnerView, conceptId: string, reteach: boolean): ExplainActivity | null {
+  const found: ExplainActivity[] = [];
+  for (const { lesson } of LESSONS) {
+    const row = view.progress.get(lesson.id);
+    if (!row) continue;
+    const position =
+      row.status === "terminada" || row.current_activity === null
+        ? Infinity
+        : lesson.activities.findIndex((a) => a.id === row.current_activity);
+    lesson.activities.forEach((a, i) => {
+      if (a.kind === "explain" && i < position && a.concepts.map(conceptIdFor).includes(conceptId)) found.push(a);
+    });
+  }
+  if (!found.length) return null;
+  return reteach ? found[found.length - 1] : found[0];
+}
+
+/** Reached entries for a concept, recognition first, never one of the activities missed. */
+function helpEntries(view: LearnerView, conceptId: string, skip: Set<string>): BankEntry[] {
+  const out: BankEntry[] = [];
+  for (const direction of ["receptiva", "productiva"] as const) {
+    for (const e of view.reached.get(`${conceptId}|${direction}`) ?? []) if (!skip.has(e.activity.id)) out.push(e);
+  }
+  return out;
+}
+
+/** The struggle to help with now, and the refresher for it; null when nothing keeps slipping. */
+export function chooseHelp(view: LearnerView): HelpChoice | null {
+  const byConcept = new Map<string, AttemptRow[]>();
+  for (const r of view.attempts) byConcept.set(r.concept_id, [...(byConcept.get(r.concept_id) ?? []), r]);
+  const struggles = new Map<string, Struggle>();
+  for (const [conceptId, list] of byConcept) {
+    const s = struggleFrom(list.map((r) => ({ result: r.result, localDay: r.local_day })));
+    if (s) struggles.set(conceptId, s);
+  }
+  while (struggles.size) {
+    const concept = firstStruggle(struggles)!;
+    struggles.delete(concept);
+    const missed = new Set(
+      (byConcept.get(concept) ?? []).filter((r) => r.result === "incorrecto" && r.activity_id).map((r) => r.activity_id as string),
+    );
+    const prerequisites: PrerequisiteView[] = prerequisitesOf(concept).map((p) => {
+      const rows = view.states.filter((r) => r.concept_id === p);
+      return {
+        conceptId: p,
+        reached: view.reached.has(`${p}|receptiva`) || view.reached.has(`${p}|productiva`),
+        strength: rows.length ? Math.max(...rows.map((r) => r.review_strength)) : null,
+        mastered: rows.length > 0 && rows.every((r) => r.mastered),
+        openMistakes: view.recentErrors.get(p) ?? 0,
+      };
+    });
+    const weak = weakestPrerequisite(prerequisites);
+    const focus = weak ?? concept;
+    // A fresh activity on the concept itself: never one of the ones missed.
+    const fresh = helpEntries(view, concept, missed);
+    const entries = weak ? [...helpEntries(view, weak, new Set()).slice(0, HELP_ITEMS), ...fresh.slice(0, 1)] : fresh.slice(0, HELP_ITEMS);
+    // Help needs a fresh activity to end on and at least one more before it.
+    if (!fresh.length || entries.length < 2) continue;
+    return {
+      concept,
+      conceptName: conceptName(concept).name,
+      conceptEs: conceptName(concept).es,
+      focus,
+      focusName: conceptName(focus).name,
+      focusEs: conceptName(focus).es,
+      reteach: !weak,
+      items: entries.length,
+      reviewedDays: [
+        ...new Set(
+          view.attempts.filter((r) => r.lesson_id === null && (r.concept_id === concept || r.concept_id === focus)).map((r) => r.local_day),
+        ),
+      ],
+      explain: explanationFor(view, focus, !weak),
+      entries,
+    };
+  }
+  return null;
+}
+
+function summary(choice: HelpChoice | null): HelpSummary | null {
+  if (!choice) return null;
+  const { explain: _explain, entries: _entries, ...rest } = choice;
+  return rest;
+}
+
+/** The refresher itself, for /repaso?ayuda=true: the explanation, a few items, then a fresh one on the concept. */
+export async function getHelpData(): Promise<PracticeSession> {
+  const learnerId = readLearnerId();
+  if (!learnerId)
+    return { items: [], kind: "ayuda", hasMaterial: false, nextLesson: firstUnfinished(new Map()), sessionLength: DEFAULT_SESSION_LENGTH };
+  const [view, placement, sessionLength] = await Promise.all([
+    learnerView(learnerId),
+    loadPlacement(learnerId),
+    loadSessionLength(learnerId),
+  ]);
+  const choice = chooseHelp(view);
+  return {
+    items: choice ? choice.entries.map((e) => toItem(e, "ayuda")) : [],
+    kind: "ayuda",
+    ...(choice
+      ? {
+          help: {
+            ...summary(choice)!,
+            explain: choice.explain
+              ? { title: choice.explain.title, blocks: (publicActivity(choice.explain) as ExplainActivity).blocks }
+              : null,
+          },
+        }
+      : {}),
+    hasMaterial: view.reached.size > 0,
+    nextLesson: firstUnfinished(view.progress, placement.assumedUnits),
+    sessionLength,
+  };
 }
 
 // ---------------------------------------------------------------------------

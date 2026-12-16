@@ -41,6 +41,7 @@ import { getPlacementSessionData, restartPlacementData, submitPlacementAnswerDat
 import {
   getPracticeReadingVersionData,
   getPracticeSessionData,
+  getHelpData,
   getRefreshData,
   getWarmupData,
   hasPracticeData,
@@ -269,6 +270,9 @@ export const getPracticeSession = createServerFn({ method: "GET" }).handler(() =
 
 // The gentle refresh after a long break (Blueprint §4.7), opened from the Today plan.
 export const getRefreshSession = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("practice", () => getRefreshData()));
+
+// Struggle help (Blueprint §4.6): a short refresher when a concept keeps slipping, opened from the Today plan.
+export const getHelpSession = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("practice", () => getHelpData()));
 
 // Session length (Blueprint §4.4; Tarjeta 02 S3): chosen on Inicio or in Ajustes, any time.
 export const getSessionLength = createServerFn({ method: "GET" }).handler(() =>

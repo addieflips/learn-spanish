@@ -7,7 +7,13 @@ import { USE_IT_MINUTES, reviewMinutes, type PlanLesson, type PlanStep, type Tod
 
 const BUTTON =
   "letterpress inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1.02rem] text-paper transition-transform duration-200 hover:-translate-y-0.5";
-const QUIET_LINK = "inline-flex min-h-[44px] items-center gap-1 text-ink underline decoration-rule underline-offset-4 hover:text-terracotta";
+const QUIET_LINK =
+  "inline-flex min-h-[44px] items-center gap-1 text-ink underline decoration-rule underline-offset-4 hover:text-terracotta";
+
+/** For a name that starts a sentence. */
+function capitalize(text: string): string {
+  return text ? text[0].toLocaleUpperCase("es") + text.slice(1) : text;
+}
 
 function stepLabel(step: PlanStep): { text: string; es?: string } {
   switch (step.kind) {
@@ -15,6 +21,8 @@ function stepLabel(step: PlanStep): { text: string; es?: string } {
       return step.state === "hecho" ? { text: "Review done" } : { text: `Review · ${step.items} from earlier lessons` };
     case "retomar":
       return step.state === "hecho" ? { text: "Eased back in" } : { text: `Ease back in · ${step.items} from your last lessons` };
+    case "ayuda":
+      return step.conceptEs ? { text: "A little help with ", es: step.conceptName } : { text: `A little help with ${step.conceptName}` };
     case "leccion":
       return { text: step.lesson.status === "en-curso" ? "Finish the lesson: " : "Lesson: ", es: step.lesson.title };
     case "leccion-hecha":
@@ -66,7 +74,9 @@ function LessonStep({ lesson, partOnly, minutes, position }: { lesson: PlanLesso
         {lesson.title}
       </h2>
       <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
-        {lesson.brandNew ? "New to Spanish? Start at the very beginning: the letters, their names and spelling your name." : lesson.objective}
+        {lesson.brandNew
+          ? "New to Spanish? Start at the very beginning: the letters, their names and spelling your name."
+          : lesson.objective}
       </p>
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Link to="/leccion/$lessonSlug" params={{ lessonSlug: lesson.slug }} search={{ hoy: true }} className={BUTTON}>
@@ -101,11 +111,44 @@ function CurrentStep({ plan, step }: { plan: TodayPlan; step: PlanStep }) {
           </h2>
           <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
             A short round of {step.items} things from your lessons, typed from memory. Bringing them back now, just as they start to fade,
-            is what makes them stick{open > 1 ? ", and it warms you up for what comes next" : ""}.
+            is what makes them stick
+            {open > 1 ? ", and it warms you up for what comes next" : ""}.
           </p>
           <div className="mt-7">
             <Link to="/repaso" search={{ hoy: true }} className={BUTTON}>
               {open > 1 ? "Start today's session" : "Start the review"} · {reviewMinutes(step.items)} min
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </>
+      );
+    case "ayuda":
+      return (
+        <>
+          <p className="eyebrow text-azulejo">{position}A little help first</p>
+          <h2 id="next-step-title" lang="es" className="display mt-3 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
+            Una ayuda
+          </h2>
+          <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
+            <span lang={step.conceptEs ? "es" : undefined} className="display-italic text-ink">
+              {capitalize(step.conceptName)}
+            </span>{" "}
+            has slipped a few times. That's normal, and usually something earlier needs a quick look.{" "}
+            {step.reteach ? (
+              "Here it is again, explained another way, with a few questions you haven't had yet."
+            ) : (
+              <>
+                It builds on{" "}
+                <span lang={step.focusEs ? "es" : undefined} className="display-italic text-ink">
+                  {step.focusName}
+                </span>
+                , so a short refresher on that first, then one more try.
+              </>
+            )}
+          </p>
+          <div className="mt-7">
+            <Link to="/repaso" search={{ hoy: true, ayuda: true }} className={BUTTON}>
+              Start the refresher · {reviewMinutes(step.items) + 1} min
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -186,8 +229,8 @@ function AllDone({ plan, canReview }: { plan: TodayPlan; canReview: boolean }) {
         Bien hecho.
       </h2>
       <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
-        Stopping here is a good choice: what you practised today comes back on another day, and that's what makes it stick. Tomorrow's
-        plan will be ready when you are.
+        Stopping here is a good choice: what you practised today comes back on another day, and that's what makes it stick. Tomorrow's plan
+        will be ready when you are.
       </p>
       {more || canReview ? (
         <p className="mt-5 max-w-xl text-[0.95rem] text-ink-soft">
@@ -214,8 +257,7 @@ function AllDone({ plan, canReview }: { plan: TodayPlan; canReview: boolean }) {
 function WordsResting({ resting }: { resting: NonNullable<TodayPlan["wordsResting"]> }) {
   return (
     <p className="mt-5 max-w-xl text-[0.95rem] text-ink-soft">
-      You've met {resting.count} new words today, plenty for one day. They stick better with a rest, so the next lesson waits for
-      tomorrow.{" "}
+      You've met {resting.count} new words today, plenty for one day. They stick better with a rest, so the next lesson waits for tomorrow.{" "}
       <Link to="/leccion/$lessonSlug" params={{ lessonSlug: resting.lesson.slug }} className={QUIET_LINK}>
         <span>
           Open <span lang="es">{resting.lesson.title}</span> anyway
@@ -228,7 +270,11 @@ function WordsResting({ resting }: { resting: NonNullable<TodayPlan["wordsRestin
 
 export function TodayCard({ plan, canReview }: { plan: TodayPlan; canReview: boolean }) {
   const accent =
-    plan.current?.kind === "repaso" || plan.current?.kind === "retomar" ? "bg-azulejo" : plan.current?.kind === "usar" ? "bg-terracotta" : "bg-olive";
+    plan.current?.kind === "repaso" || plan.current?.kind === "retomar" || plan.current?.kind === "ayuda"
+      ? "bg-azulejo"
+      : plan.current?.kind === "usar"
+        ? "bg-terracotta"
+        : "bg-olive";
   return (
     <article
       aria-labelledby="next-step-title"

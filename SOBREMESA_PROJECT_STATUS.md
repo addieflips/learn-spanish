@@ -2235,3 +2235,38 @@ Details are in the vocabulary standard §13.11.
   step LV/DV with valid criteria, say-it steps hide the model, never counts
   without voice validation); browser tests (new `speaking.spec.ts` on phone
   and desktop, plus the lessons, Sonidos, placement, Today and review specs).
+
+## Struggle help with short refreshers (template review fix 4, December 16, 2026)
+
+- **Problem:** Blueprint §4.6 (and Tarjeta 00 §7): when a learner keeps
+  missing something, look for the missing earlier knowledge instead of just
+  repeating the question. Review already brought repeated mistakes back, but
+  nothing checked prerequisites and there was no short refresher.
+- **What changed:**
+  1. A concept is a struggle with 3 open mistakes on at least 2 different
+     days, when the latest answer on it is still a miss (open mistakes settle
+     as in review: right answers on two days). Rules in
+     `src/lib/vocabulary/struggle.ts`.
+  2. Required prerequisites come from the dependencies doc §3 «Obligatorios»
+     (`src/lib/curriculum/prerequisites.ts`; a unit test re-reads the doc so
+     they can't drift), and from the catalogue for words. The weakest one the
+     learner has met is chosen: open mistakes first, then review strength 0.
+  3. The Today plan opens with one optional step, «Una ayuda» (about 3–4
+     minutes): `/repaso?ayuda=true` shows that prerequisite's explanation from
+     the lesson that taught it, up to 3 items on it, then a fresh activity on
+     the struggling concept, never one of the ones missed. If no prerequisite
+     is weak, the concept is explained again from the latest lesson that
+     explains it, with activities other than the ones missed.
+  4. Once a day at most: after review answers on it today, the step shows as
+     done and the day moves on. Not on the welcome-back day.
+- **How it works:** no new table, migration, screen or setting.
+  `chooseHelp`/`getHelpData` in `src/server/practice.server.ts` (reads the same
+  30 days of answers review already reads), `helpOffer` on the practice round
+  feeds the Today facts; `TodayCard.tsx` and `repaso.tsx` show it. Answers are
+  ordinary review answers.
+- **Tested:** unit tests (`struggle-help.test.ts`: doc parity, struggle rule,
+  weakest prerequisite, Today step), database tests (`tests/db/struggle-help.test.ts`:
+  prerequisite refresher, re-teach, settles after a right answer, once a day,
+  no new table), browser tests (`struggle-help.spec.ts` on phone and desktop,
+  plus Today, review and session-length specs), full unit and database suite.
+- **Not yet:** the AI tutor (when it exists) can use the same struggle list.

@@ -88,6 +88,16 @@ export interface TodayFacts {
   studyDays: string[];
   /** The welcome-back refresh, when the last study day may be WELCOME_BACK_DAYS or more ago; else null. */
   refresh: { items: number; lesson: { slug: string; title: string; unitNumber: number } | null } | null;
+  /** Struggle help (Blueprint §4.6): a concept that keeps slipping and its short refresher; else null. */
+  help?: {
+    conceptName: string;
+    conceptEs: boolean;
+    focusName: string;
+    focusEs: boolean;
+    reteach: boolean;
+    items: number;
+    reviewedDays: string[];
+  } | null;
 }
 
 export type StepState = "hecho" | "ahora" | "despues";
@@ -95,6 +105,16 @@ export type StepState = "hecho" | "ahora" | "despues";
 export type PlanStep =
   | { kind: "repaso"; state: StepState; items: number }
   | { kind: "retomar"; state: StepState; items: number; lessonTitle: string | null }
+  | {
+      kind: "ayuda";
+      state: StepState;
+      items: number;
+      conceptName: string;
+      conceptEs: boolean;
+      focusName: string;
+      focusEs: boolean;
+      reteach: boolean;
+    }
   | { kind: "leccion"; state: StepState; lesson: PlanLesson; partOnly: boolean }
   | { kind: "leccion-hecha"; state: "hecho"; title: string }
   | { kind: "usar"; state: StepState; prompt: PlanPrompt };
@@ -154,6 +174,23 @@ export function buildTodayPlan(facts: TodayFacts, today: string = localDate()): 
   const back = isWelcomeBack(facts.studyDays, today);
   const welcomeBack: TodayPlan["welcomeBack"] = back ? { lastLessonTitle: facts.refresh?.lesson?.title ?? null } : null;
 
+  // 0. Struggle help: one short refresher when a concept keeps slipping
+  // (Blueprint §4.6). Once a day at most: after review answers on it today,
+  // it waits for another day. Not on the day back, which stays light.
+  const help = facts.help;
+  if (help && !back) {
+    steps.push({
+      kind: "ayuda",
+      state: help.reviewedDays.includes(today) ? "hecho" : "ahora",
+      items: help.items,
+      conceptName: help.conceptName,
+      conceptEs: help.conceptEs,
+      focusName: help.focusName,
+      focusEs: help.focusEs,
+      reteach: help.reteach,
+    });
+  }
+
   // 1. Review, or after a long break the gentle refresh in its place.
   const reviewedToday = facts.review.answeredByDay[today] ?? 0;
   const roundDone = reviewedToday >= info.reviewItems;
@@ -185,8 +222,9 @@ export function buildTodayPlan(facts: TodayFacts, today: string = localDate()): 
       // started is never held back (a lesson is never split).
       wordsResting = { count: newWordsToday, lesson: facts.lesson };
     } else {
-      const review = steps.find((s) => (s.kind === "repaso" || s.kind === "retomar") && s.state === "ahora");
-      const reviewTime = review && (review.kind === "repaso" || review.kind === "retomar") ? reviewMinutes(review.items) : 0;
+      const reviewTime = steps
+        .filter((s) => (s.kind === "repaso" || s.kind === "retomar" || s.kind === "ayuda") && s.state === "ahora")
+        .reduce((sum, s) => sum + (s.kind === "repaso" || s.kind === "retomar" || s.kind === "ayuda" ? reviewMinutes(s.items) : 0), 0);
       const partOnly = info.minutes - reviewTime + 2 < lessonMinutesLeft(facts.lesson);
       steps.push({ kind: "leccion", state: "ahora", lesson: facts.lesson, partOnly });
     }
@@ -217,8 +255,9 @@ export function buildTodayPlan(facts: TodayFacts, today: string = localDate()): 
   let minutesLeft = 0;
   for (const step of steps) {
     if (step.state === "hecho") continue;
-    if (step.kind === "repaso" || step.kind === "retomar") minutesLeft += reviewMinutes(step.items);
-    else if (step.kind === "leccion") minutesLeft += step.partOnly ? Math.max(1, info.minutes - minutesLeft) : lessonMinutesLeft(step.lesson);
+    if (step.kind === "repaso" || step.kind === "retomar" || step.kind === "ayuda") minutesLeft += reviewMinutes(step.items);
+    else if (step.kind === "leccion")
+      minutesLeft += step.partOnly ? Math.max(1, info.minutes - minutesLeft) : lessonMinutesLeft(step.lesson);
     else if (step.kind === "usar") minutesLeft += USE_IT_MINUTES;
   }
 
