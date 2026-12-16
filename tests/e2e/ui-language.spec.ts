@@ -96,3 +96,25 @@ test("after the A1 level check, Spanish with usted reaches Inicio, the menus, Re
   await expect(page.getByText("Saved. Change it whenever you like.").first()).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("the rest of the app follows too: Diario, Vocabulario, Progreso, Tu camino and Sonidos in Spanish with tú", async ({ page }) => {
+  await asLearner(page, await seed(["U01.L01", "U15.L12"]));
+  await page.goto("/yo/ajustes");
+  await hydrated(page);
+  await page.getByText("Español", { exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+
+  const pages: [string, RegExp][] = [
+    ["/journal", /Escribe sobre esto|Escribe lo que quieras/],
+    ["/vocabulario", /Mazos de palabras para repasar más/],
+    ["/yo/progreso", /Lecciones terminadas hasta ahora/],
+    ["/camino", /El curso completo, desde tus primeras letras/],
+    ["/sonidos", /Práctica corta con los sonidos/],
+  ];
+  for (const [url, text] of pages) {
+    await page.goto(url);
+    await hydrated(page);
+    await expect(page.getByText(text).first(), url).toBeVisible();
+    await expectNoSideScroll(page);
+  }
+});

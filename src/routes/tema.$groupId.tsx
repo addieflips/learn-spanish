@@ -10,6 +10,7 @@ import { localDate } from "~/lib/dates";
 import { friendlyError } from "~/components/lesson/Graded";
 import { SaveWordButton } from "~/components/vocabulary/SaveWord";
 import { getTheme, submitSort } from "~/server/functions";
+import { useEs, useT, useUiLang } from "~/lib/ui-language";
 import type { SortResult, SortRound, ThemeWord } from "~/server/themes.server";
 
 export const Route = createFileRoute("/tema/$groupId")({
@@ -65,6 +66,9 @@ function WordRow({ word }: { word: ThemeWord }) {
 }
 
 function ThemePage() {
+  const es = useEs();
+  const lang = useUiLang();
+  const t = useT();
   const { theme, sort } = Route.useLoaderData();
   const total = theme.sections.reduce((n, s) => n + s.words.length, 0);
   const known = theme.counts["Lo entiendo"] + theme.counts["Lo uso"];
@@ -76,20 +80,21 @@ function ThemePage() {
           ← Vocabulario
         </Link>
         <p className="eyebrow mt-6 text-terracotta">
-          {theme.unit ? `Unidad ${theme.unit.number}` : theme.id === "mi-mundo" ? "Tuyo" : "Escena"}
+          {theme.unit ? `Unidad ${theme.unit.number}` : theme.id === "mi-mundo" ? es(["Tuyo", "Suyo"]) : "Escena"}
           {theme.level ? ` · ${theme.level}` : ""}
         </p>
         <h1 lang="es" className="display mt-3 text-[2.6rem] leading-[1] sm:text-[3.2rem]">
           {theme.titleEs}
         </h1>
-        <p className="mt-2 text-ink-soft">{theme.titleEn}</p>
+        {lang === "en" ? <p className="mt-2 text-ink-soft">{theme.titleEn}</p> : null}
         <p className="mt-4 text-[0.92rem] text-ink-faint">
-          {total} words{known ? ` · ${known} you understand or use` : ""}
-          {theme.counts.Practicando ? ` · ${theme.counts.Practicando} in practice` : ""}
+          {t(`${total} words`, `${total} palabras`)}
+          {known ? t(` · ${known} you understand or use`, [` · ${known} que entiendes o usas`, ` · ${known} que entiende o usa`]) : ""}
+          {theme.counts.Practicando ? t(` · ${theme.counts.Practicando} in practice`, ` · ${theme.counts.Practicando} en práctica`) : ""}
         </p>
         {theme.unit ? (
           <p className="mt-2 text-[0.92rem] text-ink-soft">
-            Taught in{" "}
+            {t("Taught in", "Se enseña en")}{" "}
             <Link
               to="/unidad/$unitSlug"
               params={{ unitSlug: theme.unit.slug }}
@@ -101,9 +106,9 @@ function ThemePage() {
           </p>
         ) : theme.id === "mi-mundo" ? (
           <p className="mt-2 text-[0.92rem] text-ink-soft">
-            From the parts of life you chose, at your level, leaving out what you already understand.{" "}
+            {t("From the parts of life you chose, at your level, leaving out what you already understand.", ["De las partes de tu vida que elegiste, a tu nivel, sin lo que ya entiendes.", "De las partes de su vida que eligió, a su nivel, sin lo que ya entiende."])}{" "}
             <Link to="/yo/ajustes" hash="mi-mundo" className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
-              Change them
+              {t("Change them", ["Cámbialas", "Cámbielas"])}
             </Link>
             .
           </p>
@@ -132,6 +137,7 @@ function ThemePage() {
 }
 
 function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
+  const t = useT();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<SortResult | null>(null);
   const [saving, setSaving] = useState(false);
@@ -154,7 +160,7 @@ function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
       });
       setResult(r);
     } catch (e) {
-      setError(friendlyError(e, "themeAnswer"));
+      setError(friendlyError(e, ["Your answers", ["Tus respuestas", "Sus respuestas"]], t));
     } finally {
       setSaving(false);
     }
@@ -167,7 +173,7 @@ function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
         ¿Dónde va cada palabra?
       </h2>
       <p className="mt-1 text-[0.92rem] text-ink-soft">
-        Put each word in its part of the scene. It's practice for noticing, not a test: it never changes what counts as known.
+        {t("Put each word in its part of the scene. It's practice for noticing, not a test: it never changes what counts as known.", ["Pon cada palabra en su parte de la escena. Es práctica para fijarse, no un examen: nunca cambia lo que cuenta como sabido.", "Ponga cada palabra en su parte de la escena. Es práctica para fijarse, no un examen: nunca cambia lo que cuenta como sabido."])}
       </p>
       <ul className="mt-5 flex flex-col gap-4">
         {round.words.map((w) => {
@@ -204,9 +210,9 @@ function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
               </fieldset>
               {r ? (
                 <p className={`mt-1.5 text-[0.86rem] ${r.correct ? "text-olive" : "text-terracotta"}`}>
-                  {r.correct ? "✓ Yes." : (
+                  {r.correct ? t("✓ Yes.", "✓ Sí.") : (
                     <>
-                      It goes in <span lang="es">{nameOf(r.section)}</span>.
+                      {t("It goes in", "Va en")} <span lang="es">{nameOf(r.section)}</span>.
                     </>
                   )}
                 </p>
@@ -222,7 +228,13 @@ function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
       ) : null}
       {result ? (
         <p ref={resultRef} tabIndex={-1} className="mt-6 text-ink outline-none" aria-live="polite">
-          {right} of {result.results.length} in the right place. These words come back in your lessons and review, in new sentences.
+          {t(
+            `${right} of ${result.results.length} in the right place. These words come back in your lessons and review, in new sentences.`,
+            [
+              `${right} de ${result.results.length} en su lugar. Estas palabras vuelven en tus lecciones y en el repaso, en oraciones nuevas.`,
+              `${right} de ${result.results.length} en su lugar. Estas palabras vuelven en sus lecciones y en el repaso, en oraciones nuevas.`,
+            ],
+          )}
         </p>
       ) : (
         <button
@@ -231,7 +243,7 @@ function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
           disabled={!done || saving}
           className="letterpress mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full bg-ink px-7 py-3 text-paper transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0"
         >
-          {saving ? "Checking…" : "Check"}
+          {saving ? t("Checking…", "Comprobando…") : t("Check", ["Comprueba", "Compruebe"])}
         </button>
       )}
     </section>
@@ -239,22 +251,24 @@ function Sort({ groupId, round }: { groupId: string; round: SortRound }) {
 }
 
 function ThemePending() {
+  const t = useT();
   return (
     <main className="mx-auto w-full max-w-3xl px-5 pt-14 sm:px-8">
       <p className="eyebrow text-ink-faint" aria-live="polite">
-        Opening the theme…
+        {t("Opening the theme…", "Abriendo el tema…")}
       </p>
     </main>
   );
 }
 
 function ThemeNotFound() {
+  const t = useT();
   return (
     <main className="mx-auto w-full max-w-3xl px-5 pt-14 sm:px-8">
-      <h1 className="display text-[2.2rem]">That theme isn't here.</h1>
+      <h1 className="display text-[2.2rem]">{t("That theme isn't here.", "Ese tema no está aquí.")}</h1>
       <p className="mt-3 text-ink-soft">
         <Link to="/vocabulario" className="underline decoration-rule underline-offset-4 hover:text-terracotta">
-          See all themes in Vocabulario
+          {t("See all themes in Vocabulario", "Ver todos los temas en Vocabulario")}
         </Link>
         .
       </p>

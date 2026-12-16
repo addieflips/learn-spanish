@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ErrorNote, PrimaryButton, SpecialKeys } from "~/components/lesson/Graded";
 import { errorRef, isOffline } from "~/lib/errors";
 import { timeLabel } from "./format";
+import { useEs, useT, type Es } from "~/lib/ui-language";
 import { discardJournalDraft, saveJournalDraft, saveJournalEntry } from "~/server/functions";
 
 const AUTOSAVE_MS = 2000;
@@ -45,14 +46,22 @@ const backup = {
   },
 };
 
-function failure(caught: unknown, what: string) {
+function failure(caught: unknown, what: readonly [string, Es], t: (en: string, es: Es) => string) {
   console.error("[sobremesa] journal save failed", caught);
   const message = caught instanceof Error ? caught.message : "";
   if (/going a little fast|Write something first|up to \d+ characters|isn't here/.test(message)) return message.replace(/ \(ref [A-Z0-9]{6}\)$/, "");
   const ref = errorRef(caught);
+  const [en, es] = what;
+  const whatEs = t("", es);
   return isOffline()
-    ? `${what} didn't save because you seem to be offline. Your text is kept on this device; it saves when you're back.`
-    : `${what} didn't save just now. Your text is kept on this device, so nothing is lost.${ref ? ` (Reference ${ref})` : ""}`;
+    ? t(`${en} didn't save because you seem to be offline. Your text is kept on this device; it saves when you're back.`, [
+        `${whatEs} no se guardó porque parece que no tienes conexión. Tu texto se queda en este dispositivo; se guarda cuando vuelvas.`,
+        `${whatEs} no se guardó porque parece que no tiene conexión. Su texto se queda en este dispositivo; se guarda cuando vuelva.`,
+      ])
+    : t(`${en} didn't save just now. Your text is kept on this device, so nothing is lost.`, [
+        `${whatEs} no se guardó. Tu texto se queda en este dispositivo, así que no se pierde nada.`,
+        `${whatEs} no se guardó. Su texto se queda en este dispositivo, así que no se pierde nada.`,
+      ]) + (ref ? t(` (Reference ${ref})`, ` (Referencia ${ref})`) : "");
 }
 
 export function Editor({
@@ -81,6 +90,8 @@ export function Editor({
   /** Stop editing a saved entry without changes. */
   onCancel?: () => void;
 }) {
+  const es = useEs();
+  const t = useT();
   const [text, setText] = useState(initialText);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [error, setError] = useState<string | null>(null);
@@ -125,7 +136,7 @@ export function Editor({
           backup.clear(backupKey.current);
           setStatus({ kind: "draft-saved", at: saved.updatedAt });
         } catch (caught) {
-          setStatus({ kind: "failed", message: failure(caught, "Your draft") });
+          setStatus({ kind: "failed", message: failure(caught, ["Your draft", ["Tu borrador", "Su borrador"]], t) });
         }
       };
       queue.current = queue.current.then(run, run);
@@ -176,7 +187,7 @@ export function Editor({
       backup.clear(backup.key(saved.id, promptId));
       onSaved(saved.id);
     } catch (caught) {
-      setError(failure(caught, "Your entry"));
+      setError(failure(caught, ["Your entry", ["Tu entrada", "Su entrada"]], t));
       backup.write(backupKey.current, text);
     } finally {
       setSaving(false);
@@ -195,7 +206,7 @@ export function Editor({
       backup.clear(backupKey.current);
       onDiscarded(deleted);
     } catch (caught) {
-      setError(failure(caught, "That"));
+      setError(failure(caught, ["That", "Eso"], t));
     } finally {
       setDiscarding(false);
     }
@@ -214,7 +225,9 @@ export function Editor({
     >
       {restore ? (
         <div className="mb-4 rounded-[3px] border border-marigold/60 bg-marigold/10 px-4 py-3 text-[0.92rem]" role="status">
-          <p>This device kept some writing from {timeLabel(restore.at)} that hadn't reached the server.</p>
+          <p>
+            {t(`This device kept some writing from ${timeLabel(restore.at)} that hadn't reached the server.`, `Este dispositivo guardó algo de texto de las ${timeLabel(restore.at)} que no había llegado al servidor.`)}
+          </p>
           <div className="mt-2 flex flex-wrap gap-4">
             <button
               type="button"
@@ -224,7 +237,7 @@ export function Editor({
                 setRestore(null);
               }}
             >
-              Put it back
+              {t("Put it back", "Recuperarlo")}
             </button>
             <button
               type="button"
@@ -234,21 +247,21 @@ export function Editor({
                 setRestore(null);
               }}
             >
-              Keep what's here
+              {t("Keep what's here", "Quedarse con lo de ahora")}
             </button>
           </div>
         </div>
       ) : null}
 
       <label className="block">
-        <span className="sr-only">Your entry, in Spanish</span>
+        <span className="sr-only">{t("Your entry, in Spanish", ["Tu entrada, en español", "Su entrada, en español"])}</span>
         <textarea
           ref={areaRef}
           lang="es"
           value={text}
           onChange={(e) => change(e.target.value)}
           rows={10}
-          placeholder={placeholder ?? "Escribe aquí…"}
+          placeholder={placeholder ?? es(["Escribe aquí…", "Escriba aquí…"])}
           autoCapitalize="sentences"
           autoCorrect="off"
           spellCheck={false}
@@ -260,19 +273,25 @@ export function Editor({
 
       <p id="journal-save-status" className="mt-3 min-h-[1.4em] text-[0.88rem] text-ink-faint" role="status" aria-live="polite">
         {tooLong
-          ? `An entry can be up to ${MAX_ENTRY_CHARS.toLocaleString()} characters. This one has ${text.length.toLocaleString()}.`
+          ? t(
+              `An entry can be up to ${MAX_ENTRY_CHARS.toLocaleString()} characters. This one has ${text.length.toLocaleString()}.`,
+              `Una entrada puede tener hasta ${MAX_ENTRY_CHARS.toLocaleString("es-MX")} caracteres. Esta tiene ${text.length.toLocaleString("es-MX")}.`,
+            )
           : status.kind === "saving"
-            ? "Saving your draft…"
+            ? t("Saving your draft…", ["Guardando tu borrador…", "Guardando su borrador…"])
             : status.kind === "draft-saved"
-              ? `Draft saved at ${timeLabel(status.at)}. You can leave and come back to it.`
+              ? t(`Draft saved at ${timeLabel(status.at)}. You can leave and come back to it.`, [
+                  `Borrador guardado a las ${timeLabel(status.at)}. Puedes salir y volver a él.`,
+                  `Borrador guardado a las ${timeLabel(status.at)}. Puede salir y volver a él.`,
+                ])
               : status.kind === "failed"
                 ? status.message
-                : "Your draft saves as you write."}
+                : t("Your draft saves as you write.", ["Tu borrador se guarda mientras escribes.", "Su borrador se guarda mientras escribe."])}
       </p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <PrimaryButton type="submit" disabled={!text.trim() || tooLong || unchanged} busy={saving}>
-          {saving ? "Saving…" : savedBody === null ? "Save entry" : "Save changes"}
+          {saving ? t("Saving…", "Guardando…") : savedBody === null ? t("Save entry", "Guardar entrada") : t("Save changes", "Guardar cambios")}
         </PrimaryButton>
         {savedBody !== null && unchanged && onCancel ? (
           <button
@@ -280,7 +299,7 @@ export function Editor({
             onClick={onCancel}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-rule px-6 py-3 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
           >
-            Done
+            {t("Done", "Listo")}
           </button>
         ) : null}
         {savedBody !== null && !unchanged ? (
@@ -290,7 +309,7 @@ export function Editor({
             disabled={discarding}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full px-4 py-3 text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink disabled:opacity-50"
           >
-            {discarding ? "Going back…" : "Go back to the saved version"}
+            {discarding ? t("Going back…", "Volviendo…") : t("Go back to the saved version", "Volver a la versión guardada")}
           </button>
         ) : null}
         {savedBody === null && (isDraftOnly || hasSomething) ? (
@@ -300,7 +319,7 @@ export function Editor({
             disabled={discarding}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full px-4 py-3 text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink disabled:opacity-50"
           >
-            {discarding ? "Deleting…" : "Delete this draft"}
+            {discarding ? t("Deleting…", "Borrando…") : t("Delete this draft", "Borrar este borrador")}
           </button>
         ) : null}
       </div>

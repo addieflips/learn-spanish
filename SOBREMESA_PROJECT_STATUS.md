@@ -2295,8 +2295,14 @@ Details are in the vocabulary standard §13.11.
      Repaso, unit pages, menus, footer, error pages and all of Ajustes
      (including account and data panels). `<html lang>` follows the choice.
      Tab labels become Explorar / Diario / Yo in Spanish.
-- **Not yet:** Diario, Vocabulario, Progreso, Tu camino, Sonidos and the
-  placement check stay in English (second PR). Sign-in error messages from
+- **Second part (same day, second PR):** Diario (list, entry, editor, words to
+  keep), Vocabulario (themes, saved words, decks, deck study), Progreso, Tu
+  camino, Sonidos and the level-check result switch too. Fixed on the way: a
+  failed save in a theme sort or a word save showed an internal key
+  («themeAnswer didn't save…») instead of a sentence.
+- **Not yet:** the placement check (/comprobacion) stays in English: it is for
+  learners before A2, when Spanish can't be chosen. Deck and unit content
+  (deck blurbs, English glosses) stays as written. Sign-in error messages from
   the sign-in provider stay in English. Requirements S3 acceptance (b), usted
   changing the register of examples inside lessons, isn't done: lesson
   content is written in tú and would need usted versions (a curriculum task).
