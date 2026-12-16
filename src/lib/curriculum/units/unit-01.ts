@@ -13,6 +13,7 @@
 // learner actually did (reading a name and writing the letter: TM).
 import { ALPHABET } from "../letters";
 import type { Activity, Block, Lesson, TypeActivity, Unit } from "../types";
+import { aloud } from "../build";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_01_CONTENT_KEY = "sobremesa-lesson-content-u01";
@@ -391,6 +392,7 @@ const L02: Lesson = {
     letterToName("U01.L02.a11", "j"),
     spelledToWord("U01.L02.a12", "be, e, te, o", "Beto"),
     spelledToWord("U01.L02.a13", "ge, i, ele", "Gil"),
+    aloud("U01.L02.a15", "F02", "Spell the name *Lola* out loud, letter by letter, with the Spanish letter names. Record yourself if you like: it stays on your device.", "ele, o, ele, a", ["vowels"], "*ele · o · ele · a*: short, steady vowels. Not «ee» or «eye» for *e* and *i*.", { guide: "EH-leh · oh · EH-leh · ah" }),
     {
       id: "U01.L02.a14",
       kind: "wrapup",

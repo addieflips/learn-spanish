@@ -185,10 +185,14 @@ export function SpeakInput({
   return (
     <div>
       <div className="rounded-[4px] border border-rule bg-card px-5 py-5 text-center">
-        <p lang="es" className="display break-words text-[1.9rem] leading-tight sm:text-[2.3rem]">
-          <RichText text={activity.text} />
-        </p>
-        {activity.guide ? (
+        {activity.recall && !said ? (
+          <p className="text-ink-soft">Say it from memory first. The model appears here once you tick «I said it out loud».</p>
+        ) : (
+          <p lang="es" className="display break-words text-[1.9rem] leading-tight sm:text-[2.3rem]">
+            <RichText text={activity.text} />
+          </p>
+        )}
+        {activity.guide && (!activity.recall || said) ? (
           <p lang="en" className="mt-2 font-mono text-[0.9rem] tracking-wide text-ink-soft">
             «{activity.guide}»
           </p>
@@ -238,8 +242,12 @@ export function Recorder({ disabled, onRecorded }: { disabled: boolean; onRecord
   const chunks = useRef<Blob[]>([]);
   const stopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const supported =
-    typeof window !== "undefined" && typeof window.MediaRecorder === "function" && !!navigator.mediaDevices?.getUserMedia;
+  // Checked after mounting, so the server and the first browser render agree
+  // (a lesson can open straight on a speaking step).
+  const [supported, setSupported] = useState(true);
+  useEffect(() => {
+    setSupported(typeof window.MediaRecorder === "function" && !!navigator.mediaDevices?.getUserMedia);
+  }, []);
 
   const release = () => {
     stream.current?.getTracks().forEach((t) => t.stop());

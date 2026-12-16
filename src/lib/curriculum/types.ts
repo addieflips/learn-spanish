@@ -220,6 +220,11 @@ export interface SpeakActivity extends Graded {
   guide?: string;
   /** 1–3 criteria from SPEAK_CRITERIA. */
   criteria: SpeakCriterionId[];
+  /**
+   * Say it from memory (DV): the prompt gives the situation, and the Spanish
+   * text stays hidden until the learner has said it, then shows as the model.
+   */
+  recall?: boolean;
 }
 
 export interface WrapupActivity extends ActivityBase {

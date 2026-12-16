@@ -8,7 +8,7 @@
 // and practised, but reach mastery only through use in A1. Adjectives as
 // vocabulary can reach mastery here. U09.L08 is the course-mode final check of
 // Pre-A1; its skip mode (D3) is src/lib/curriculum/placement.ts (/comprobacion).
-import { bank, check, fromGuide, meaning, pick, say } from "../build";
+import { aloud, bank, check, fromGuide, meaning, pick, say, sayIt } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -402,6 +402,7 @@ const L05: Lesson = {
       wrong: [{ answer: "el señor grande", feedback: "In Mexico *grande* about a person can mean grown-up. Tall: *alto*.", tag: "grande-alto" }],
       placeholder: "el señor…",
     }),
+    aloud("U09.L05.a15", "basico-adjetivos-1-chico", "Read the pairs of opposites out loud.", "grande, chico; largo, corto; nuevo, viejo", ["vowels", "tap"], "*GRAN-de, CHI-co; LAR-go, COR-to; NUE-vo, VIE-jo*: *r* before a consonant is one tap."),
     wrapup("U09.L05.a13", ["*nuevo/viejo, caro/barato, alto/bajo, bonito/feo, bueno/malo, joven/mayor, rico*.", "People: *mayor*, not *viejo*. *Largo* = long."], ["Next: describing with whole sentences."]),
   ],
 };
@@ -461,6 +462,7 @@ const L06: Lesson = {
       wrong: [{ answer: "El cuarto es chica, pero es bonita", ...gender("*Cuarto* is masculine: *chico*, *bonito*.") }],
       placeholder: "El cuarto es…",
     }),
+    aloud("U09.L06.a11", "G04", "Read the two sentences out loud, as one piece each.", "La casa es grande. Las casas son grandes.", ["linking"], "Join the words: *la-ca-sa-es-GRAN-de*, *las-ca-sas-son-GRAN-des*."),
     wrapup("U09.L06.a10", ["Article, noun and adjective all match, also after *es/son*.", "*es* for one, *son* for more than one."], ["Next: describing a whole scene."]),
   ],
 };
@@ -541,6 +543,8 @@ const L07: Lesson = {
         placeholder: "Hay dos…",
       },
     ),
+    aloud("U09.L07.a11", "G04", "Read the scene out loud.", "Hay dos gatos blancos. El parque es grande y bonito.", ["linking", "vowels"], "*Hay dos GA-tos BLAN-cos. El PAR-que es GRAN-de y bo-NI-to.*"),
+    sayIt("U09.L07.a12", "G04", "Now look at a room near you. Say two sentences about it out loud: one with *Hay…*, one with *Es…* or *Son…*", "Hay una mesa. Las sillas son nuevas.", ["linking"], "Any true sentences work, for example: *Hay una mesa. Las sillas son nuevas.* Check the agreement."),
     wrapup("U09.L07.a09", ["Name, count, describe, join: a whole scene in Spanish."], ["Next: the final check of Pre-A1, after at least a day."]),
   ],
 };

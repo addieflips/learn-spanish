@@ -18,7 +18,7 @@
 // (vowels, c/qu, g/gu, r/rr, ñ, d, g). Where it isn't (b/v, s/c/z, y/ll, j/g,
 // h), only words already shown in the lesson are asked, and the evidence goes
 // to that word's card, not to a spelling rule (U02-o3).
-import { bank, check, fromGuide, meaning, soundIn } from "../build";
+import { aloud, bank, check, fromGuide, meaning, soundIn } from "../build";
 import type { Lesson, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -158,6 +158,7 @@ const L01: Lesson = {
     fromGuide("U02.L01.a08", "OH-soh", "oso", "F01", "*oso* (bear): «oh» is *o*, twice.", { step: 6 }),
     fromGuide("U02.L01.a09", "AH-lah", "ala", "F01", "*ala* (wing): «ah» is *a*, twice.", { step: 6 }),
     meaning("U02.L01.a10", "agua", CARD.agua, ["water"], "*agua* is water: «AH-gwah»."),
+    aloud("U02.L01.a12", "F01", "Read the five words out loud, one at a time. Keep every vowel short and steady.", "agua, mesa, uva, oso, uno", ["vowels"], "*A-gwa, ME-sa, U-va, O-so, U-no*: no glide at the end of *e* or *o*.", { guide: "AH-gwah · MEH-sah · OO-bah · OH-soh · OO-noh" }),
     {
       id: "U02.L01.a11",
       kind: "wrapup",
@@ -447,6 +448,7 @@ const L04: Lesson = {
       explanation: "*Mucho gusto* («MOO-choh GOOS-toh») is what you say when you meet someone.",
     },
     meaning("U02.L04.a10", "mano", CARD.mano, ["hand", "the hand", "a hand"], "*mano* is hand."),
+    aloud("U02.L04.a12", "F05", "Read them out loud. The *s* is always a clear «s», never «z».", "mamá, mano, luna, sol, casa", ["vowels"], "*ma-MÁ, MA-no, LU-na, SOL, CA-sa*: *casa* with a clear s.", { guide: "mah-MAH · MAH-noh · LOO-nah · sohl · KAH-sah" }),
     {
       id: "U02.L04.a11",
       kind: "wrapup",
@@ -557,6 +559,7 @@ const L05: Lesson = {
       wrong: [{ answer: "keso", feedback: "*k* is only for a few borrowed words. Before *e*, write *qu*.", tag: "qu-c" }],
     }),
     meaning("U02.L05.a10", "papá", CARD.papa, ["dad", "father", "daddy", "my dad", "papa"], "*papá* is dad."),
+    aloud("U02.L05.a12", "F06", "Hold a tissue in front of your mouth and read these out loud. It should barely move.", "papá, tomate, queso, casa", ["noPuff", "silentU"], "*pa-PÁ, to-MA-te, QUE-so, CA-sa*: no puff on *p, t, k*, and the *u* in *queso* is silent.", { guide: "pah-PAH · toh-MAH-teh · KEH-soh · KAH-sah" }),
     {
       id: "U02.L05.a11",
       kind: "wrapup",
@@ -640,6 +643,7 @@ const L06: Lesson = {
       wrong: [{ answer: "baso", feedback: "Right sound! But this word is spelled with *v*: *vaso*. b/v spelling is learned word by word.", tag: "b-v" }],
     }),
     meaning("U02.L06.a10", "amigo", CARD.amigo, ["friend", "a friend", "male friend"], "*amigo* is friend."),
+    aloud("U02.L06.a12", "F09", "Read them out loud. *b* and *v* are the same sound, and *d* is soft between vowels.", "un vaso, un beso, nada, amigo", ["bv"], "*un BA-so, un BE-so*: the same first sound, lips only. *NA-da, a-MI-go*: soft *d* and *g*.", { guide: "oon BAH-soh · oon BEH-soh · NAH-dah · ah-MEE-goh" }),
     {
       id: "U02.L06.a11",
       kind: "wrapup",
@@ -741,6 +745,7 @@ const L07: Lesson = {
       placeholder: "in English",
       explanation: "*¡Cuidado con el perro!* Beware of the dog.",
     },
+    aloud("U02.L07.a11", "F12", "Read the pair out loud, then the phrase. One tap for *r*, several for *rr*.", "pero, perro. Un carro rojo.", ["tap", "trill"], "*PE-ro* (one tap), *PE-rro* (trill). *ca-rro RO-jo*: *rr* and an *r* at the start both trill.", { guide: "PEH-roh · PEH-rroh · oon KAH-rroh RROH-hoh" }),
     {
       id: "U02.L07.a10",
       kind: "wrapup",
@@ -971,6 +976,7 @@ const L09: Lesson = {
         lines: [{ who: "Beto", es: "Hola, Lupe. Hoy no puedo. ¿Mañana?" }],
       },
     }),
+    aloud("U02.L09.a11", "F16", "Read them out loud: no *h* sound, and *ñ* as one sound.", "hola, hoy, calle, niño, mañana", ["silentH", "enye"], "*O-la, OY, CA-lle, NI-ño, ma-ÑA-na*.", { guide: "OH-lah · oy · KAH-yeh · NEE-nyoh · mah-NYAH-nah" }),
     {
       id: "U02.L09.a10",
       kind: "wrapup",
@@ -1065,6 +1071,7 @@ const L10: Lesson = {
       explanation: "*Xochimilco*: «soh-chee-MEEL-koh».",
     },
     meaning("U02.L10.a08", "tlapalería", CARD.tlapaleria, ["hardware store", "a hardware store", "hardware shop", "paint store", "hardware and paint store"], "A *tlapalería* is a small hardware and paint store. It's a Mexican word."),
+    aloud("U02.L10.a10", "F18", "Read the Mexican names out loud: *x* as «h» in *México*, «ks» in *taxi*, «s» in *Xochimilco*; *tl* together.", "México, taxi, Xochimilco, Tlaxcala", ["stress"], "*MÉ-xi-co* («MEH-hee-koh»), *TA-xi* («TAHK-see»), *Xo-chi-MIL-co* («soh-chee-MEEL-koh»), *Tlax-CA-la* («tlahs-KAH-lah»).", { guide: "MEH-hee-koh · TAHK-see · soh-chee-MEEL-koh · tlahs-KAH-lah" }),
     {
       id: "U02.L10.a09",
       kind: "wrapup",

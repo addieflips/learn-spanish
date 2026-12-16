@@ -13,7 +13,7 @@
 // A2.2 language (CA2-3): short Spanish instructions, English explanations.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { bank, pick } from "../build";
+import { aloud, bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { IMPF, NO_IMPF_SLIPS, PARA, PRET, at, dictation, strictAccents, times } from "./a2";
@@ -169,6 +169,7 @@ const L01: Lesson = {
       "What counts: three years or more and three past-tense verbs.",
       { long: true, wrong: [{ answer: "Mi abuela nació en diecinueve cincuenta.", ...calco("One number: *mil novecientos cincuenta*.") }] },
     ),
+    aloud("U25.L01.a15", "F42", "Read the years out loud, as one number each.", "1907, 1985, 2026", ["linking"], "*mil novecientos siete, mil novecientos ochenta y cinco, dos mil veintiséis*."),
     wrapup("U25.L01.a14", ["Years are one number: *mil novecientos siete, dos mil veintiséis*.", "*Mil* without *un*; *un millón de* + noun; *casarse con*."], ["Next: *empezó a pintar, dejó de fumar*."]),
   ],
 };

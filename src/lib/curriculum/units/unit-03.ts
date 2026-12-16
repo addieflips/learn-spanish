@@ -12,6 +12,7 @@
 // says so (Unit.note).
 import { beforeAccents } from "../answers";
 import type { ChoiceActivity, Lesson, TypeActivity, Unit } from "../types";
+import { sayIt } from "../build";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
 export const UNIT_03_CONTENT_KEY = "sobremesa-lesson-content-u03";
@@ -218,6 +219,7 @@ const L06: Lesson = {
       target: "Juárez",
       explanation: "*jota, u, a, ere, e, zeta*: Juárez.",
     },
+    sayIt("U03.L06.a13", "P04", "The clerk says the teacher's name very fast. Out loud, ask them, politely, to say it again more slowly.", "¿Mande? Más despacio, por favor.", ["vowels", "melody"], "*¿Mande?* goes up at the end, like a question; *Más despacio, por favor* comes down. *Otra vez, por favor* also works."),
     {
       id: "U03.L06.a12",
       kind: "wrapup",
@@ -358,6 +360,7 @@ const L07: Lesson = {
       step: 6,
       prompt: "It's 12:15. You go into the corner shop, the *tiendita*. *Escribe* your greeting.",
     }),
+    sayIt("U03.L07.a12", "saludos-buenas-tardes", "It's 5 p.m. and you walk into the doctor's waiting room. Greet everyone out loud.", "Buenas tardes.", ["vowels", "linking"], "*Buenas tardes*, said as one piece: «BWEH-nahs TAHR-dehs». A single *r* in *tardes*: one tap."),
     {
       id: "U03.L07.a11",
       kind: "wrapup",

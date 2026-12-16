@@ -10,7 +10,7 @@
 // (C05-M1): a wrong or missing article is tagged «articulo» and the word still
 // counts. Regional variants (tomate, banana, bolígrafo, marrón, beber) are
 // accepted with a note, never marked wrong (Tarjeta 04 §10.6).
-import { bank, check, meaning, noun, pick, say, tiles } from "../build";
+import { bank, check, meaning, noun, pick, say, sayIt, tiles } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -309,6 +309,7 @@ const L01: Lesson = {
         wrong: [{ answer: "Perdón", feedback: "Before passing, *Con permiso*.", tag: "cortesia-situacion" }],
       },
     ),
+    sayIt("U06.L01.a14", "P03", "A full bus. Your stop is coming and people stand between you and the door. Say it out loud.", "Con permiso.", ["vowels"], "*Con permiso*: «kohn pehr-MEE-soh». The answer you'll hear: *Pásele* or *Adelante*."),
     {
       id: "U06.L01.a13",
       kind: "wrapup",
@@ -432,6 +433,7 @@ const L02: Lesson = {
         placeholder: "Buenas tardes…",
       },
     ),
+    sayIt("U06.L02.a14", "P02", "At the hotel front desk, introduce yourself to the older receptionist and ask her name. Say it out loud.", "Buenas tardes. Me llamo… ¿Cómo se llama?", ["melody", "linking"], "With *usted*: *¿Cómo se llama?* Any greeting for the time of day works, and use your own name."),
     {
       id: "U06.L02.a13",
       kind: "wrapup",
@@ -636,6 +638,7 @@ const L04: Lesson = {
       "*Tres limones*: three.",
       { scene: { kind: "dialogue", lines: [{ who: "Tendero", es: "Dos aguas, un pan y tres limones." }, { who: "Tendero", es: "¿Cuántos limones? ¿Tres?" }] } },
     ),
+    sayIt("U06.L04.a16", "tiempo-tres", "Count out loud from cero to diez, then back down to cero.", "cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez", ["vowels", "tap"], "*cuatro* and *tres* have one tap; *siete*: «SYEH-teh»."),
     {
       id: "U06.L04.a14",
       kind: "wrapup",

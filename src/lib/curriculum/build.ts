@@ -1,6 +1,7 @@
 // Builders for common activity shapes, shared by the unit files. Content
 // only: no answers are computed here, and nothing reaches the browser.
-import type { ChoiceActivity, OrderActivity, SyllablesActivity, TypeActivity } from "./types";
+import type { SpeakCriterionId } from "~/lib/pronunciation/criteria";
+import type { ChoiceActivity, OrderActivity, SpeakActivity, SyllablesActivity, TypeActivity } from "./types";
 
 /**
  * Reading version of a dictation: the learner sees the pronunciation guide
@@ -252,4 +253,37 @@ export function tiles(id: string, concept: string, prompt: string, items: string
 /** Tap between the letters to split a word into syllables (graded by rule). */
 export function split(id: string, concept: string, prompt: string, word: string, explanation: string, extra: Partial<SyllablesActivity> = {}): SyllablesActivity {
   return { id, kind: "syllables", step: 4, activityType: "GU", concept, direction: "productiva", skill: "Le", prompt, word, explanation, ...extra };
+}
+
+/**
+ * Read it out loud (LV): the Spanish text is on screen, with an optional
+ * private recording and a self-check. Practice only until the voice check is
+ * validated (M6): spoken evidence never counts toward mastery yet.
+ */
+export function aloud(
+  id: string,
+  concept: string,
+  prompt: string,
+  text: string,
+  criteria: SpeakCriterionId[],
+  explanation: string,
+  extra: Partial<SpeakActivity> = {},
+): SpeakActivity {
+  return { id, kind: "speak", step: 6, activityType: "LV", concept, direction: "productiva", skill: "Or", prompt, text, criteria, explanation, modelAfter: text, ...extra };
+}
+
+/**
+ * Say it from memory (DV): the prompt gives the situation in English; the
+ * Spanish model appears only after the learner has said it. Practice only (M6).
+ */
+export function sayIt(
+  id: string,
+  concept: string,
+  prompt: string,
+  text: string,
+  criteria: SpeakCriterionId[],
+  explanation: string,
+  extra: Partial<SpeakActivity> = {},
+): SpeakActivity {
+  return { ...aloud(id, concept, prompt, text, criteria, explanation, extra), step: 5, activityType: "DV", recall: true, ...extra };
 }

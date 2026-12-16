@@ -10,7 +10,7 @@
 // DI. Clapping syllables and hearing the strong one are covered in writing:
 // dividing written words and marking the strong syllable in capitals.
 import { beforeAccents } from "../answers";
-import { bank, check, fromGuide, meaning, split } from "../build";
+import { aloud, bank, check, fromGuide, meaning, split } from "../build";
 import type { ChoiceActivity, Lesson, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -298,6 +298,7 @@ const L01: Lesson = {
       answers: [...divisions("Mi-ran-da"), ...divisions("mi-ran-da")],
     }),
     meaning("U04.L01.a11", "árbol", CARD.arbol, ["tree", "a tree", "the tree"], "*árbol* (*ár-bol*) is tree."),
+    aloud("U04.L01.a15", "F20", "Read each word out loud, clapping once for each syllable.", "ventana, sol, tomate, lápiz", ["stress"], "*ven-TA-na* (3), *SOL* (1), *to-MA-te* (3), *LÁ-piz* (2): one clap, one vowel."),
     {
       id: "U04.L01.a12",
       kind: "wrapup",
@@ -646,6 +647,7 @@ const L05: Lesson = {
     }),
     strong("U04.L05.a10", "Cancún", "Can-CÚN", "*Can-CÚN*.", { step: 6, prompt: "And this one: in syllables, with the strong one in CAPITALS." }),
     meaning("U04.L05.a11", "reloj", CARD.reloj, ["clock", "watch", "a clock", "a watch", "the clock", "clock, watch", "watch, clock"], "*reloj* is clock or watch."),
+    aloud("U04.L05.a14", "F22", "Read them out loud, a little longer on the strong syllable.", "casa, ciudad, plátano", ["stress"], "*CA-sa* (second from the end), *ciu-DAD* (last), *PLÁ-ta-no* (third from the end)."),
     {
       id: "U04.L05.a12",
       kind: "wrapup",
@@ -725,6 +727,7 @@ const L06: Lesson = {
     }),
     strong("U04.L06.a11", "Tepic", "Te-PIC", "No mark, ends in *c*: last, *Te-PIC*.", { step: 6, prompt: "And this one, in syllables with the strong one in CAPITALS." }),
     strong("U04.L06.a12", "Hermosillo", "Her-mo-SI-llo", "No mark, ends in a vowel: second-to-last, *Her-mo-SI-llo*. (*ll* stays together.)", { step: 6, prompt: "One more from the board, in syllables with the strong one in CAPITALS." }),
+    aloud("U04.L06.a15", "F22", "Use the two steps, then read these place names out loud with the strong syllable in place.", "Durango, Morelos, Querétaro, Mazatlán", ["stress"], "*Du-RAN-go* and *Mo-RE-los* (llana: no mark, vowel or *s*), *Que-RÉ-ta-ro* (esdrújula), *Ma-zat-LÁN* (the mark)."),
     {
       id: "U04.L06.a13",
       kind: "wrapup",

@@ -11,7 +11,7 @@
 // counts as evidence; free text counts for the target element that rules can
 // check (Tarjeta 03 §3.13 F). Speaking stays practice until voice is
 // validated (M6), so this unit has no spoken items yet.
-import { bank, check, pick, say, tiles } from "../build";
+import { bank, check, pick, say, sayIt, tiles } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { INF, TEXT, TU, UD, W, YO_ANY, agree, build, copied, form, journal, notCopy, own, pre, read, serEstar, sp, tuQuestion, tuUsted, turn, udQuestion, words, wrapup, write } from "./a1";
 
@@ -225,6 +225,7 @@ const L01: Lesson = {
         wrong: [{ answer: "Soy de Canadá.", feedback: "And where you live? *Vivo en…*", tag: "respuesta-incompleta" }],
       },
     ),
+    sayIt("U14.L01.a15", "P02", "At the reception desk: say out loud your name, where you're from and where you live, with *usted* if you ask anything back.", "Buenos días. Me llamo… Soy de… Vivo en…", ["linking"], "Your own details: *Me llamo… Soy de… Vivo en…* Ask back with *usted*: *¿Y usted?*"),
     wrapup("U14.L01.a14", ["Your answers stay the same; your questions change: *¿Cómo se llama?* (usted), *¿Cómo te llamas?* (tú).", "*Soy de* (origin), *tengo … años* (age), *vivo en, trabajo en*."], ["Next: presenting your family from a photo."]),
   ],
 };
@@ -302,6 +303,7 @@ const L02: Lesson = {
     turn("U14.L02.a13", "G16", "Ask your friend a question back: do they have brothers or sisters?", "¿Y tú tienes hermanos?", `^(?=¿)(?=.*tienes)(?=.*herman)${TEXT}$`, "*¿Y tú tienes hermanos?*", {
       wrong: [{ answer: "¿Tengo hermanos?", ...person("Asking a friend: *¿Tienes hermanos?*") }],
     }),
+    sayIt("U14.L02.a16", "G19", "Point at a photo of people close to you (or picture one) and present two of them out loud.", "Esta es mi hermana. Tiene treinta años. Estos son mis tíos.", ["linking"], "For example: *Esta es mi hermana. Tiene treinta años.* *mi* for one, *mis* for several."),
     wrapup("U14.L02.a14", ["*mi / mis*: it depends on the people: *mi hermana, mis hermanas*.", "*Este es* (a man), *esta es* (a woman), *estos son* (several)."], ["Next: describing someone so others recognise them."]),
   ],
 };
@@ -403,6 +405,7 @@ const L03: Lesson = {
         ],
       },
     ),
+    sayIt("U14.L03.a14", "G04", "Describe someone you know out loud, so a friend could pick them out: looks and character.", "Mi prima es alta y tiene el pelo largo. Es muy platicadora.", ["linking"], "For example: *Mi prima es alta y tiene el pelo largo. Es muy platicadora.* Adjectives agree with the person."),
     wrapup("U14.L03.a12", ["*Es alta. Tiene el pelo corto. Usa lentes.*", "The describing word agrees: *alta, el pelo negro, los ojos verdes*.", "Neutral features with people you don't know."], ["Next: your home, by message."]),
   ],
 };
@@ -664,6 +667,7 @@ const L06: Lesson = {
       wrong: [{ answer: "Quiero un café y un pan dulce.", feedback: "This one with *Quisiera…*, the extra-polite chunk.", tag: "bloque" }],
     }),
     own("U14.L06.a12", "P05", "Your table has no tortillas. Ask for some, politely.", "¿Me trae unas tortillas, por favor?", `^(?=.*tortillas)(?=.*${POLITE})${ORDER}${TEXT}$`, "*¿Me trae (unas / más) tortillas, por favor?*"),
+    sayIt("U14.L06.a14", "P05", "At a café, order a coffee and ask for the bill, out loud, to a waiter you don't know.", "¿Me da un café, por favor? ¿Me trae la cuenta, por favor?", ["melody"], "*¿Me da…?* and *¿Me trae la cuenta?* with *por favor*: polite, and the usual way in Mexico."),
     wrapup("U14.L06.a13", ["*¿Me da…? ¿Me trae…? Quisiera…*: polite orders; *¿Me pasas…?* with a friend.", "Not *¿Puedo tener…?*; *un agua*."], ["Next: a whole meal at a fonda."]),
   ],
 };
@@ -919,6 +923,7 @@ const L09: Lesson = {
     ),
     read("U14.L09.a11", "G22", "Where is the café?", SECOND_WAY, ["jardin|garden|park|square"], "In front of the garden.", "*El café está enfrente del jardín.* A *jardín* here is a small public square with trees."),
     turn("U14.L09.a12", "P03", "Thank her.", "Muchas gracias, señora.", `^(?=.*gracias)${TEXT}$`, "*Muchas gracias.*"),
+    sayIt("U14.L09.a14", "G20", "You're lost. Stop a stranger and ask, out loud, where the metro is.", "Disculpe, ¿me puede decir dónde está el metro?", ["melody", "linking"], "*Disculpe* first, then *¿me puede decir dónde está…?* With a question word, the voice usually comes down at the end."),
     wrapup("U14.L09.a13", ["*Disculpe, ¿me puede decir dónde está…? / ¿Hay un… por aquí?*", "Check the key part: *¿Dos cuadras y a la izquierda?*, then thank them."], ["Next: inviting, accepting and saying no."]),
   ],
 };
