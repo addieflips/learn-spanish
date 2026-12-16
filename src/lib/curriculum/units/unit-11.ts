@@ -11,7 +11,7 @@
 // on question words is the objective (F40, M5), so unmarked forms are wrong.
 // Listening steps are written as reading until reviewed clips exist; number
 // and question items carry a dictation version.
-import { bank, check, pick, say, tiles } from "../build";
+import { bank, check, pick, say, sayIt, tiles } from "../build";
 import type { Lesson, TypeActivity, Unit } from "../types";
 import { EL, ELLOS, NUMBER, W, WORDS, YO, agree, build, marked, own, serEstar, subjectVerb, tuUsted, turn, wrapup, write } from "./a1";
 
@@ -398,6 +398,7 @@ const L04: Lesson = {
       placeholder: "¿…?",
     }),
     turn("U11.L04.a13", "G16", "Then ask whether the person has a dog.", "¿Tiene un perro?", `^¿?tiene (un )?perro\\??$`, "*¿Tiene un perro?*", { placeholder: "¿…?" }),
+    sayIt("U11.L04.a16", "G16", "Ask a new friend, out loud, whether they have brothers or sisters. Make your voice go up at the end.", "¿Tienes hermanos?", ["melody"], "The same words as *Tienes hermanos.*, with the voice going up at the end."),
     wrapup("U11.L04.a14", ["Yes/no questions: same words, ¿ ?, voice up. No “do”.", "*…, ¿verdad?* / *…, ¿no?* to check."], ["Next: question words: *qué, quién, dónde…*"]),
   ],
 };

@@ -68,7 +68,7 @@ export type PublicActivity =
   | (PublicGradedBase & { kind: "syllables"; word: string; markStress: boolean })
   /** clips is null when either recording isn't reviewed: the activity can't be answered (the Taller never serves it). */
   | (PublicGradedBase & { kind: "discriminate"; clips: [PublicClip, PublicClip] | null })
-  | (PublicGradedBase & { kind: "speak"; text: string; guide?: string; criteria: { id: string; label: string }[] });
+  | (PublicGradedBase & { kind: "speak"; text: string; guide?: string; recall?: boolean; criteria: { id: string; label: string }[] });
 
 export type LessonStatus = "nueva" | "en-curso" | "terminada";
 
@@ -261,6 +261,7 @@ export function publicActivity(a: Activity): PublicActivity {
         kind: "speak",
         text: a.text,
         ...(a.guide ? { guide: a.guide } : {}),
+        ...(a.recall ? { recall: true } : {}),
         criteria: a.criteria.map((id) => ({ id, label: SPEAK_CRITERIA[id].label })),
       };
   }

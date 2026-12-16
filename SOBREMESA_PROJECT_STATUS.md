@@ -2208,3 +2208,30 @@ Details are in the vocabulary standard §13.11.
   supported steps already play that role.
 - **Tested:** typecheck, the full unit and database suite, and the lessons and
   Sonidos browser tests (updated to answer the new steps).
+
+## Speaking practice in A1–A2 lessons (template review fix 3, December 16, 2026)
+
+- **Problem:** the A1 and A2 curriculum docs ask many lessons for a spoken
+  step: read it out loud (LV) or say it from memory (DV). Only U05.L10 had one.
+- **What changed:** 31 lessons from U01 to U25 now end their practice with a
+  speaking step, right before the wrap-up. Sound lessons (U01–U05) read words
+  aloud with the pronunciation guide; situation lessons (greetings, courtesy,
+  ordering, asking the way, introducing yourself and your family) ask the
+  learner to say it from memory. New helpers `aloud` and `sayIt` in
+  `src/lib/curriculum/build.ts`; a say-it step (`recall: true`) keeps the
+  Spanish hidden until the learner ticks «I said it out loud», then shows it
+  as the model. Each step uses the existing optional private recorder and the
+  self-check criteria (vowels, stress, r/rr, melody…).
+- **Rules kept:** speaking stays practice only until a voice check is
+  validated (M6): LV/DV evidence never counts toward mastery, and the screen
+  says so. Recordings never leave the device.
+- **Also fixed:** the recorder decided whether the browser can record while
+  rendering, which made the server and browser disagree when a lesson opened
+  straight on a speaking step. It now checks after loading.
+- **Not added:** unit and course checks (their speaking part waits for the
+  voice check, like the level checks) and lessons already at the 16-activity
+  limit (U01.L03, U06.L06, U10.L03).
+- **Tested:** typecheck; unit tests (new `speaking-practice.test.ts`: every
+  step LV/DV with valid criteria, say-it steps hide the model, never counts
+  without voice validation); browser tests (new `speaking.spec.ts` on phone
+  and desktop, plus the lessons, Sonidos, placement, Today and review specs).

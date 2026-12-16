@@ -9,7 +9,7 @@
 // voice check exists (M6), so it's suggested in the explanations but never
 // asked for as an answer. U05.L09 is the cumulative check of course PA.1.
 import { beforeAccents } from "../answers";
-import { bank, check, fromGuide, meaning, tiles } from "../build";
+import { aloud, bank, check, fromGuide, meaning, tiles } from "../build";
 import type { ChoiceActivity, Lesson, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -268,6 +268,7 @@ const L01: Lesson = {
       placeholder: "in English",
       explanation: "*queso* is cheese. (*leche*: milk; *pan*: bread; *uvas*: grapes; *jitomate*: tomato.)",
     },
+    aloud("U05.L01.a15", "F22", "Put the syllables together and read the new words out loud, with the stress in place.", "tomate, pelota, camino, sábado", ["stress", "vowels"], "*to-MA-te, pe-LO-ta, ca-MI-no*: no mark, so second from the end. *SÁ-ba-do*: the mark."),
     {
       id: "U05.L01.a12",
       kind: "wrapup",
@@ -338,6 +339,7 @@ const L02: Lesson = {
       wrong: [{ answer: "temp-ra-no", feedback: "*p + r* stays together: *tem-pra-no*.", tag: "silaba-grupo" }],
     }),
     meaning("U05.L02.a12", "libro", CARD.libro, ["book", "a book", "the book"], "*libro* is book."),
+    aloud("U05.L02.a14", "F25", "Read them out loud without adding a vowel inside the pair: *tres*, not «teres».", "tres, plato, libro, problema", ["stress", "tap"], "*TRES, PLA-to, LI-bro, pro-BLE-ma*: *tr, pl, br, bl* stay together."),
     {
       id: "U05.L02.a13",
       kind: "wrapup",
@@ -787,6 +789,7 @@ const L06: Lesson = {
       placeholder: "the place",
       explanation: "*Tlaxcala*: *tl* together, and here the *x* sounds «s».",
     },
+    aloud("U05.L06.a11", "F22", "Read the places out loud, one at a time.", "Monterrey, Chihuahua, Oaxaca, Toluca", ["stress", "silentH"], "*Mon-te-RREY*, *Chi-HUA-hua* (the *h* is silent: «chee-WAH-wah»), *Oa-XA-ca* («wah-HAH-kah»), *To-LU-ca*."),
     {
       id: "U05.L06.a10",
       kind: "wrapup",
@@ -980,6 +983,7 @@ const L08: Lesson = {
       placeholder: "Hola, buenas tardes…",
       explanation: "*Hola, buenas tardes. ¿Dónde está el baño?* The answer might be *Allá, a la derecha* (over there, on the right), with a gesture.",
     },
+    aloud("U05.L08.a09", "F28", "Read the two lines out loud as one piece each: the first goes up at the end, the second comes down.", "¿Hay baño? ¿Dónde está el baño?", ["melody", "linking"], "*¿Hay baño?* is yes/no: up at the end. *¿Dónde está el baño?* has a question word: usually down."),
     {
       id: "U05.L08.a08",
       kind: "wrapup",

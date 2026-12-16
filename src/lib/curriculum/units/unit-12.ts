@@ -12,7 +12,7 @@
 // *un cuarto para* [V]. Socially loaded words for people (güero, moreno,
 // chaparro, gordito) are for recognition only. The first text (L12) is
 // kept in the Journal; until the tutor exists it counts through what rules can check.
-import { bank, check, fromGuide, meaning, pick } from "../build";
+import { aloud, bank, check, fromGuide, meaning, pick } from "../build";
 import type { Lesson, TypeActivity, Unit } from "../types";
 import { INF, NUMBER, TEXT, W, WORDS, YO, ac, agree, build, form, irregular, marked, own, serEstar, subjectVerb, tuUsted, turn, words, wrapup, write } from "./a1";
 
@@ -1383,6 +1383,7 @@ const L12: Lesson = {
         wrong: [{ answer: "Leer.", feedback: "Understood! As a sentence: *Me gusta leer.*", tag: "respuesta-completa" }],
       },
     ),
+    aloud("U12.L12.a13", "F39", "Read your text out loud from the start, as if you were sending a voice message to your partner. Pause at each comma and full stop.", "Hola, me llamo… Soy de… y vivo en…", ["linking", "melody"], "Read your own text. Short pauses at commas, the voice coming down at each full stop."),
     wrapup("U12.L12.a12", ["Your first text: greeting, one sentence per topic, *y / pero / porque*, a goodbye.", "Check: verbs with their subjects, describing words with their nouns, full stops, a comma before *pero*."], ["Next, after at least a day: the A1.1 course check.", "Your text comes back in Unit 14, to compare with a new one."]),
   ],
 };
