@@ -53,7 +53,7 @@ function ssmlFor(text, speed) {
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="es-MX"><voice name="${voiceName}">${body}</voice></speak>`;
 }
 
-const hashOf = (speed, ssml) => createHash("sha256").update(`${voice}|${speed}|${ssml}`).digest("hex").slice(0, 20);
+const hashOf = (speed, ssml) => createHash("sha256").update(`${voice}|${speed}|${PROCESSING}|${ssml}`).digest("hex").slice(0, 20);
 
 async function synthesize(ssml) {
   const key = process.env.AZURE_SPEECH_KEY;
@@ -79,11 +79,19 @@ async function synthesize(ssml) {
   }
 }
 
-/** −16 LUFS, 100 ms of silence at each end, MP3 mono 24 kHz 48 kbps. Returns the duration. */
+// Trim both ends to 100 ms of silence, normalise to −16 LUFS, trim again:
+// loudnorm pads short clips with over a second of trailing silence, which
+// made a one-word clip seem to keep playing.
+const TRIM = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1,areverse";
+const AUDIO_FILTER = [TRIM, TRIM, "loudnorm=I=-16:TP=-1.5:LRA=11", TRIM, TRIM].join(",");
+// Part of each file's hash: bump it when AUDIO_FILTER or the format changes, so every clip is made again.
+const PROCESSING = "p2";
+
+/** MP3 mono 24 kHz 48 kbps through AUDIO_FILTER. Returns the duration. */
 function finish(input, output) {
   execFileSync("ffmpeg", [
     "-v", "error", "-y", "-i", input,
-    "-af", "adelay=100,apad=pad_dur=0.1,loudnorm=I=-16:TP=-1.5:LRA=11",
+    "-af", AUDIO_FILTER,
     "-ac", "1", "-ar", "24000", "-b:a", "48k", output,
   ]);
   const seconds = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", output]).toString().trim();
