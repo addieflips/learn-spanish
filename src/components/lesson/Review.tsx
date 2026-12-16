@@ -15,6 +15,7 @@ const REASON: Record<PracticeItem["reason"], string> = {
   extra: "Extra practice",
   guardada: "A word you saved",
   retomar: "From your last lessons",
+  ayuda: "A short refresher",
 };
 
 export function ReviewItemView({
