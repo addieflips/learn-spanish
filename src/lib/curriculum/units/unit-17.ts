@@ -14,7 +14,7 @@
 // A2.1 language (CA2-3): short Spanish instructions, English explanations.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { check, meaning, pick } from "../build";
+import { bank, check, meaning, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, form, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { DAY, LINE, PARA, TIME, at, dictation, times } from "./a2";
@@ -139,6 +139,7 @@ const L01: Lesson = {
       wrong: { 1: regularised("With *yo*: *pongo*."), 2: regularised("With *yo*: *pongo*.") },
     }),
     check("U17.L01.a03", "G123", "*¿Me da un kilo de jitomate?* Which verb is *da*?", ["dar", "decir", "deber"], 0, "*Da* is *dar* with *usted*: «Will you give me…?»"),
+    bank("U17.L01.a15", "G123", "*poner* → *pongo*. So *salir* with *yo* is…", ["salo", "salgo", "sallo"], 1, "Like *pongo*, *salir* takes a *g* only in the *yo* form: *salgo*.", { wrong: { 0: { feedback: "*salir* is one of the *-go* verbs: *salgo*.", tag: "yo-irregular-regularizado" } } }),
     form("U17.L01.a04", "G123", "salir", "to go out, to leave", "yo", "salgo", "*Salgo*.", { wrong: [{ answer: "salo", ...regularised("With *yo*: *salgo*.") }] }),
     form("U17.L01.a05", "G123", "traer", "to bring", "yo", "traigo", "*Traigo*: with an *i* before the *-go*.", { wrong: [{ answer: "trao", ...regularised("With *yo*: *traigo*.") }, { answer: "trago", feedback: "Close: *traigo*, with an *i*. (*Trago* is «I swallow».)", tag: "yo-irregular-regularizado" }] }),
     form("U17.L01.a06", "G123", "dar", "to give", "yo", "doy", "*Doy*, like *soy, estoy, voy*.", { wrong: [{ answer: "do", ...regularised("With *yo*: *doy*.") }] }),
@@ -220,6 +221,7 @@ const L02: Lesson = {
     },
     pick("U17.L02.a02", "G30", "*Completa*: *Nosotros ___ ir a Oaxaca.* (pensar)", ["pensamos", "piensamos"], 0, "*Pensamos*: the stress falls on the ending (*pen-SA-mos*), so the stem keeps its *e*.", { wrong: { 1: bootNosotros("*Nosotros* is outside the boot: *pensamos*.") } }),
     pick("U17.L02.a03", "G30", "*Completa*: *Yo ___ el té.* (preferir)", ["prefiero", "prefero"], 0, "*Prefiero*: the stress falls on the stem (*pre-FIE-ro*), so *e* becomes *ie*.", { wrong: { 1: noChange("*Yo* is inside the boot: *prefiero*.") } }),
+    bank("U17.L02.a14", "G30", "The boot: *e → ie* in every form except *nosotros*. *pensar* with *ellos*:", ["pensan", "piensan", "piensamos"], 1, "*ellos* is inside the boot: *piensan*.", { wrong: { 0: { feedback: "*ellos* is inside the boot, so the *e* becomes *ie*.", tag: "sin-cambio-de-raiz" } } }),
     form("U17.L02.a04", "G30", "empezar (ie)", "to start", "yo", "empiezo", "*Empiezo*.", { wrong: [{ answer: "empezo", ...noChange("Inside the boot: *empiezo*.") }] }),
     form("U17.L02.a05", "G30", "entender (ie)", "to understand", "ellos", "entienden", "*Entienden*.", { wrong: [{ answer: "entenden", ...noChange("Inside the boot: *entienden*.") }] }),
     form("U17.L02.a06", "G30", "cerrar (ie)", "to close", "la tienda", "cierra", "*La tienda cierra*.", { wrong: [{ answer: "cerra", ...noChange("Inside the boot: *cierra*.") }] }),
@@ -295,6 +297,7 @@ const L03: Lesson = {
     },
     pick("U17.L03.a02", "G30", "*Completa*: *Nosotros ___ fútbol los domingos.* (jugar)", ["jugamos", "juegamos"], 0, "*Jugamos*: stressed on the ending (*ju-GA-mos*), so no change.", { wrong: { 1: bootNosotros("*Nosotros* is outside the boot: *jugamos*.") } }),
     pick("U17.L03.a03", "G30", "*Completa*: *Yo ___ siete horas.* (dormir)", ["duermo", "dormo"], 0, "*Duermo*: stressed on the stem (*DUER-mo*), so *o* becomes *ue*.", { wrong: { 1: noChange("Inside the boot: *duermo*.") } }),
+    bank("U17.L03.a14", "G30", "The boot with *o → ue*: *volver* with *nosotros*:", ["vuelvemos", "volvemos", "vuelven"], 1, "*nosotros* is outside the boot, so no change: *volvemos*.", { wrong: { 0: { feedback: "*nosotros* stays outside the boot: *volvemos*.", tag: "bota-nosotros" } } }),
     form("U17.L03.a04", "G30", "poder (ue)", "can", "tú", "puedes", "*Puedes*.", { wrong: [{ answer: "podes", ...noChange("Inside the boot: *puedes*. (*Podés* is used in Argentina, with *vos*.)") }] }),
     form("U17.L03.a05", "G30", "volver (ue)", "to come back", "yo", "vuelvo", "*Vuelvo*.", { wrong: [{ answer: "volvo", ...noChange("Inside the boot: *vuelvo*.") }] }),
     form("U17.L03.a06", "G30", "costar (ue)", "to cost", "los tacos", "cuestan", "*Los tacos cuestan*: several things.", { wrong: [{ answer: "cuesta", feedback: "*Los tacos* are several: *cuestan*.", tag: "sujeto-verbo" }, { answer: "costan", ...noChange("Inside the boot: *cuestan*.") }] }),
@@ -366,6 +369,7 @@ const L04: Lesson = {
     },
     pick("U17.L04.a02", CARD.pedir, "*Completa*: *En la fonda, ___ la cuenta.*", ["pido", "pregunto"], 0, "Asking for something: *pido la cuenta*.", { wrong: { 1: pedirPreguntar("Asking *for* something is *pedir*: *pido la cuenta*.") } }),
     pick("U17.L04.a03", CARD.preguntar, "*Completa*: *___ la hora a un señor en la calle.*", ["Pregunto", "Pido"], 0, "A question: *pregunto la hora*.", { wrong: { 1: pedirPreguntar("A question is *preguntar*: *pregunto la hora*.") } }),
+    bank("U17.L04.a15", "verbos-servir", "At the fonda: *El mesero nos ___ el café.* (*servir*)", ["serve", "sirve", "sierve"], 1, "*servir* changes *e → i*: *sirve*.", { wrong: { 0: { feedback: "*servir* is an *e → i* verb: *sirve*.", tag: "sin-cambio-de-raiz" }, 2: { feedback: "This one changes to *i*, not *ie*: *sirve*.", tag: "cambio-de-mas" } } }),
     form("U17.L04.a04", "G30", "pedir (i)", "to ask for, to order", "ellos", "piden", "*Piden*.", { wrong: [{ answer: "peden", ...noChange("Inside the boot: *piden*.") }] }),
     form("U17.L04.a05", "G30", "pedir (i)", "to ask for, to order", "nosotros", "pedimos", "*Pedimos*: outside the boot.", { wrong: [{ answer: "pidimos", ...bootNosotros("*Nosotros* keeps the *e*: *pedimos*.") }] }),
     form("U17.L04.a06", "G30", "servir (i)", "to serve", "el mesero", "sirve", "*Sirve*.", { wrong: [{ answer: "serve", ...noChange("Inside the boot: *sirve*.") }] }),

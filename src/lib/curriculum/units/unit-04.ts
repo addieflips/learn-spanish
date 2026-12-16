@@ -10,7 +10,7 @@
 // DI. Clapping syllables and hearing the strong one are covered in writing:
 // dividing written words and marking the strong syllable in capitals.
 import { beforeAccents } from "../answers";
-import { check, fromGuide, meaning } from "../build";
+import { bank, check, fromGuide, meaning, split } from "../build";
 import type { ChoiceActivity, Lesson, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -255,6 +255,8 @@ const L01: Lesson = {
       wrong: { 0: { feedback: "In Spanish the final *e* is always said: *to-ma-te*, three beats.", tag: "e-final" } },
     }),
     pick("U04.L01.a03", "F46", "*sol* is one syllable. Is it open or closed?", ["open", "closed"], 1, "It ends in a consonant, *l*: closed."),
+    split("U04.L01.a13", "F20", "Tap between the letters to split *ventana* (window) into syllables. One beat, one vowel.", "ventana", "*ven-ta-na*: three vowels, three beats."),
+    bank("U04.L01.a14", "F46", "*lápiz* has two syllables, *lá* and *piz*. Which one is closed (ends in a consonant)?", ["lá", "piz"], 1, "*piz* ends in *z*, a consonant, so it is closed; *lá* ends in a vowel, so it is open."),
     count("U04.L01.a04", "chocolate", 4, "*cho-co-la-te*: four vowels, four beats."),
     count("U04.L01.a05", "pan", 1, "*pan*: one vowel, one beat."),
     count("U04.L01.a06", "zapato", 3, "*za-pa-to*: three."),
@@ -360,6 +362,7 @@ const L02: Lesson = {
     check("U04.L02.a04", "F20", "Which division is right?", ["per-ro", "pe-rro"], 1, "*rr* is one sound and never splits: *pe-rro*.", {
       wrong: { 0: { feedback: "*rr* is one sound: it stays together. *pe-rro*.", tag: "silaba-digrafo" } },
     }),
+    split("U04.L02.a14", "F20", "Split *camisa* (shirt) into syllables. One consonant between vowels goes with the next vowel.", "camisa", "*ca-mi-sa*: each single consonant starts a new syllable."),
     divide("U04.L02.a05", "camino", "ca-mi-no", "*ca-mi-no*: each consonant starts the next syllable.", {
       wrong: [{ answer: "cam-in-o", feedback: "A lone consonant goes with the next vowel: *ca-mi-no*.", tag: "silaba-consonante" }],
     }),
@@ -453,6 +456,7 @@ const L03: Lesson = {
         { kind: "note", text: "In writing, *Luis* is one syllable, even though some people say it in two. *Paraguay* and *Uruguay* end in three vowels in one beat (a triphthong): just notice it." },
       ],
     },
+    bank("U04.L03.a14", "F21", "Clap it out: which word has two vowels in one beat (a diphthong)?", ["fe-o", "bue-no", "ca-er"], 1, "In *bue-no*, *u* is a closed vowel, so *ue* is said in one beat. *e-o* and *a-e* are two open vowels: two beats.", { wrong: { 0: { feedback: "*e* and *o* are both open vowels, so they split: *fe-o*.", tag: "diptongo-hiato" }, 2: { feedback: "*a* and *e* are both open vowels, so they split: *ca-er*.", tag: "diptongo-hiato" } } }),
     count("U04.L03.a04", "guitarra", 3, "*gui-ta-rra*: the *u* is silent, so *gui* is one simple syllable.", {
       concept: "F21",
       wrong: [{ answer: "4", feedback: "The *u* in *gui* is silent, not a vowel: *gui-ta-rra*.", tag: "diptongo-u-muda" }],
@@ -532,6 +536,7 @@ const L04: Lesson = {
     pick("U04.L04.a04", "F21", "*país*: do the vowels go together or separate?", ["together: one beat", "separate: pa-ís"], 1, "The accent mark on *í* tells you it stands alone: *pa-ís*.", {
       wrong: { 0: { feedback: "The mark on *í* means the *i* is its own beat: *pa-ís*.", tag: "diptongo-hiato" } },
     }),
+    bank("U04.L04.a15", "F21", "*poeta* (poet): which split is right?", ["poe-ta", "po-e-ta", "p-oe-ta"], 1, "*o* and *e* are both open vowels, so they go in different syllables: *po-e-ta*.", { wrong: { 0: { feedback: "Two open vowels never share a beat: *o* and *e* split.", tag: "diptongo-hiato" } } }),
     divide("U04.L04.a05", "León", "Le-ón", "Two open vowels split: *Le-ón*.", {
       concept: "F21",
       answers: [...divisions("Le-ón"), ...divisions("le-ón")],
@@ -614,6 +619,7 @@ const L05: Lesson = {
     pick("U04.L05.a03", "F22", "*ciudad* is said «syoo-DAHD». Where is the strong syllable, counting from the end?", ["last", "second-to-last"], 0, "*ciu-DAD*: the diphthong counts as one syllable.", {
       wrong: { 1: { feedback: "*ciu* is one syllable: *ciu-DAD*, two syllables, stressed on the last.", tag: "tonica" } },
     }),
+    bank("U04.L05.a13", "F22", "Say *plátano* (banana) slowly: *pla-ta-no*. Which syllable is strong?", ["ta", "no", "plá"], 2, "*PLÁ-ta-no*: the first syllable is strong, third from the end, and the mark shows it."),
     strong("U04.L05.a04", "teléfono", "te-LÉ-fo-no", "*te-LÉ-fo-no*: the mark shows the strong syllable."),
     strong("U04.L05.a05", "sábado", "SÁ-ba-do", "*SÁ-ba-do* (Saturday)."),
     strong("U04.L05.a06", "reloj", "re-LOJ", "*re-LOJ* (clock, watch): «reh-LOH»."),
@@ -706,6 +712,7 @@ const L06: Lesson = {
         2: { feedback: "A final vowel with no mark means second-to-last, not last.", tag: "tonica" },
       },
     }),
+    bank("U04.L06.a14", "F22", "Follow the two steps for *Morelos*. Step 1: no accent mark. Step 2: it ends in *s*. So…", ["aguda: mo-re-LOS", "llana: mo-RE-los"], 1, "No mark and it ends in *n*, *s* or a vowel: second-to-last is strong. *mo-RE-los*.", { wrong: { 0: { feedback: "Only words ending in a consonant other than *n* or *s* are strong at the end without a mark.", tag: "tilde-llana" } } }),
     kind("U04.L06.a04", "Toluca", "llana", "No mark, ends in a vowel: *To-LU-ca*, llana."),
     kind("U04.L06.a05", "Veracruz", "aguda", "No mark, ends in *z*: *Ve-ra-CRUZ*, aguda."),
     kind("U04.L06.a06", "plátano", "esdrújula", "The mark is on the third-to-last: *PLÁ-ta-no*, esdrújula."),
@@ -1031,6 +1038,7 @@ const L09: Lesson = {
         2: { feedback: "At the start of a sentence, a capital after *¿*.", tag: "mayuscula" },
       },
     }),
+    bank("U04.L09.a12", "F26", "A friend's chat is missing its signs: *Dónde estás*. Which is right?", ["Dónde estás?", "¿Dónde estás?", "¿Dónde estás¿"], 1, "Spanish opens a question with *¿* and closes it with *?*.", { wrong: { 0: { feedback: "The opening *¿* is missing.", tag: "signo-apertura" }, 2: { feedback: "The question closes with *?*, not another *¿*.", tag: "signo-punto" } } }),
     punctuate("U04.L09.a04", "Write it as a question, with its signs.", "es agua", ["¿Es agua?"], "*¿Es agua?*: signs at both ends and a capital at the start."),
     punctuate("U04.L09.a05", "Write it as an exclamation, with its signs.", "buenas noches", ["¡Buenas noches!"], "*¡Buenas noches!*"),
     punctuate("U04.L09.a06", "Write it as a statement: capital and full stop.", "es jugo", ["Es jugo."], "*Es jugo.*: a statement ends with a full stop."),

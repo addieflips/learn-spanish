@@ -10,7 +10,7 @@
 // irregulars are learned as forms with concrete uses (stem changes are A2).
 // Listening steps that need a voice («oír…») are written as reading until
 // reviewed clips exist; a few sentences carry a dictation version.
-import { check, pick } from "../build";
+import { bank, check, pick } from "../build";
 import type { Lesson, Unit } from "../types";
 import { NUMBER, STATE, W, WORDS, agree, build, form, group, irregular, own, serEstar, subjectVerb, tuUsted, turn, wrapup, write } from "./a1";
 
@@ -141,6 +141,7 @@ const L01: Lesson = {
       "*Usted* depends on the relationship, not on whether the person is a man or a woman.",
     ),
     pick("U10.L01.a07", "G05", "*Luis* → which word?", ["él", "ella", "usted"], 0, "One man: *él*."),
+    bank("U10.L01.a16", "G05", "Talking *about* Dr. Ruiz (a woman) to a friend: which word?", ["usted", "ella", "él"], 1, "Talking about her: *ella*. Talking *to* her: *usted*.", { wrong: { 0: { feedback: "*usted* is for talking *to* someone. About her: *ella*.", tag: "tu-usted" } } }),
     write("U10.L01.a08", "G05", "Talking about Lupe: *escribe* the word for “she”.", ["ella"], "*ella*: *Ella es Lupe.*", { placeholder: "she" }),
     write("U10.L01.a09", "G05", "Talking about Mr. Ramírez: *escribe* the word for “he”.", ["él"], "*él*, with the accent mark: *el* without it is “the”.", {
       wrong: [{ answer: "el", feedback: "“He” takes the accent mark: *él*. *el* is “the”.", tag: "tilde-el" }],
@@ -447,6 +448,7 @@ const L04: Lesson = {
     pick("U10.L04.a05", "G115", "Which group is *vivir*?", ["-ir", "-er", "-ar"], 0, "*viv-ir*."),
     pick("U10.L04.a06", "G115", "Which group is *vender* (to sell)?", ["-er", "-ir", "-ar"], 0, "*vend-er*."),
     pick("U10.L04.a07", "G115", "Is *hablar* how you say “I speak”?", ["No: it's the infinitive, the dictionary form", "Yes"], 0, "The infinitive names the action; the next lessons change the ending for each person."),
+    bank("U10.L04.a16", "G115", "Where does the line go in *caminar*?", ["cami- + -nar", "camin- + -ar", "ca- + -minar"], 1, "The ending is the last two letters, *-ar*; the rest is the stem: *camin-*."),
     write("U10.L04.a08", "G115", "*comprar* (to buy): *escribe* the stem.", ["compr-", "compr"], "*compr-ar*: the stem is *compr-*.", {
       wrong: [{ answer: "com-", feedback: "Everything before the last two letters: *compr-*.", tag: "raiz-corte" }, { answer: "comp-", feedback: "Everything before the last two letters: *compr-*.", tag: "raiz-corte" }],
       placeholder: "the stem",
@@ -788,6 +790,7 @@ const L08: Lesson = {
     check("U10.L08.a03", "G06", "*Ella es ___* (Mexican).", ["mexicana", "mexicano", "Mexicana"], 0, "Small letter, and it agrees: *mexicana*.", {
       wrong: { 1: agree("*ella* → *mexicana*."), 2: { feedback: "Nationalities take a small letter: *mexicana*.", tag: "nacionalidad-mayuscula" } },
     }),
+    bank("U10.L08.a16", "G06", "*Yo soy mexicana.* → *Ellas ___ mexicanas.*", ["es", "son", "somos"], 1, "*ellas* takes *son*: *Ellas son mexicanas.*", { wrong: { 0: { feedback: "*es* is for one person. *Ellas*: *son*.", tag: "persona" }, 2: { feedback: "*somos* is for *nosotros*.", tag: "persona" } } }),
     form("U10.L08.a04", "G06", "ser", "to be", "yo", "soy", "*soy*."),
     form("U10.L08.a05", "G06", "ser", "to be", "tú", "eres", "*eres*.", { wrong: [{ answer: "es", ...subjectVerb("*tú* → *eres*.") }] }),
     form("U10.L08.a06", "G06", "ser", "to be", "nosotros", "somos", "*somos*."),
@@ -878,6 +881,7 @@ const L09: Lesson = {
     check("U10.L09.a04", "G07", "*El gato ___ en la cama.*", ["está", "esta"], 0, "*está*, with the mark: “is”. *esta* is “this”.", {
       wrong: { 1: { feedback: "Without the mark, *esta* is “this”. “Is”: *está*.", tag: "tilde-esta" } },
     }),
+    bank("U10.L09.a16", "G07", "*Las niñas ___ cansadas.*", ["está", "estamos", "están"], 2, "*Las niñas* = *ellas*: *están*. And the adjective agrees: *cansadas*.", { wrong: { 0: { feedback: "Several girls: *están*.", tag: "persona" }, 1: { feedback: "*estamos* is for *nosotros*.", tag: "persona" } } }),
     form("U10.L09.a05", "G07", "estar", "to be: where, how", "yo", "estoy", "*estoy*."),
     form("U10.L09.a06", "G07", "estar", "to be: where, how", "nosotros", "estamos", "*estamos*."),
     form("U10.L09.a07", "G07", "estar", "to be: where, how", "ella", "está", "*está*, with the accent mark.", {
@@ -1041,6 +1045,7 @@ const L11: Lesson = {
       wrong: { 1: irregular("*nosotros* keeps *ten-*: *tenemos*."), 2: subjectVerb("*nosotros* → *tenemos*.") },
     }),
     check("U10.L11.a04", "G09", "*Yo ___ un carro rojo.*", ["tengo", "teno", "tieno"], 0, "*yo* → *tengo*, with a *g*.", { wrong: { 1: irregular("A *g* in the *yo* form: *tengo*."), 2: irregular("*yo* → *tengo*.") } }),
+    bank("U10.L11.a16", "G09", "From the family tree: *Mi hermana ___ dos hijos.*", ["tiene", "tienes", "tengo"], 0, "*mi hermana* = *ella*: *tiene*.", { wrong: { 1: { feedback: "*tienes* is for *tú*.", tag: "persona" }, 2: { feedback: "*tengo* is for *yo*.", tag: "persona" } } }),
     form("U10.L11.a05", "G09", "tener", "to have", "tú", "tienes", "*tienes*.", { wrong: [{ answer: "tenes", ...irregular("*ten-* → *tien-*: *tienes*.") }] }),
     form("U10.L11.a06", "G09", "tener", "to have", "ellos", "tienen", "*tienen*."),
     form("U10.L11.a07", "G09", "tener", "to have", "yo", "tengo", "*tengo*.", { wrong: [{ answer: "teno", ...irregular("A *g*: *tengo*.") }, { answer: "tieno", ...irregular("*yo* → *tengo*.") }] }),

@@ -13,7 +13,7 @@
 // key word where it helps.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6). Shops and brands are made up.
-import { pick } from "../build";
+import { bank, pick, tiles } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, agree, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, dictation, times } from "./a2";
@@ -123,6 +123,7 @@ const L01: Lesson = {
     },
     pick("U26.L01.a02", "G41", "*Lee* the chat: in «La compré en el tianguis», *la* es…", ["la chamarra", "Ana", "la tienda"], 0, "*La* = *la chamarra*: Ana asked about it.", { scene: ROOMIE }),
     pick("U26.L01.a03", "G41", "*Completa*: *—¿Tienes las llaves? —Sí, aquí ___ tengo.*", ["las", "los", "la"], 0, "*Las llaves → las.*", { wrong: { 1: odGender("*Llaves* es femenino: *las*."), 2: odNumber("*Llaves* es plural: *las*.") } }),
+    bank("U26.L01.a15", "G41", "In the chat: *—¿Y los boletos? —Ya los compré.* Here *los* is…", ["los boletos", "the people", "el cine"], 0, "*los* replaces a masculine plural thing already mentioned: *los boletos*."),
     answerWith("U26.L01.a04", "¿Compraste el pan?", "sí", ["Sí, lo compré", "Lo compré", "Sí, ya lo compré", "Ya lo compré"], "*El pan → lo: sí, lo compré.*", {
       wrong: [
         { answer: "Sí, compré lo", ...after("El pronombre va antes: *lo compré*.") },
@@ -208,6 +209,7 @@ const L02: Lesson = {
     },
     pick("U26.L02.a02", "G41", "*Elige* the correct sentence.", ["Voy a comprarlo.", "Voy lo a comprar.", "Lo voy a comprarlo."], 0, "*Voy a comprarlo* (or *lo voy a comprar*).", { wrong: { 1: middle("Nunca en medio: *lo voy a comprar / voy a comprarlo*."), 2: twice("Una vez: *lo voy a comprar* o *voy a comprarlo*.") } }),
     pick("U26.L02.a03", "G41", "*Completa*: *Las fotos… ___ tengo que imprimir.*", ["las", "los", "la"], 0, "*Las fotos → las.*", { wrong: { 1: odGender("*Fotos* es femenino: *las*."), 2: odNumber("*Fotos* es plural: *las*.") } }),
+    tiles("U26.L02.a14", "G41", "Move the pronoun to the end: *Lo tengo que llamar.* → build it.", ["Tengo", "que", "llamarlo."], "With two verbs, the pronoun goes before both or joined to the infinitive: *Tengo que llamarlo.*"),
     otherWay("U26.L02.a04", "Lo voy a comprar.", ["Voy a comprarlo"], "*Voy a comprarlo.*", { wrong: [{ answer: "Voy a comprar lo", feedback: "Pegado: *comprarlo*, una palabra.", tag: "od-separado" }, { answer: "Voy lo a comprar", ...middle("Nunca en medio: *voy a comprarlo*.") }] }),
     otherWay("U26.L02.a05", "Quiero probarla.", ["La quiero probar"], "*La quiero probar.*", { wrong: [{ answer: "Quiero la probar", ...middle("Antes del primero: *la quiero probar*.") }] }),
     otherWay("U26.L02.a06", "La estoy buscando.", ["Estoy buscándola"], "*Estoy buscándola*, with an accent mark.", { wrong: [{ answer: "Estoy la buscando", ...middle("Pegado: *estoy buscándola*.") }] }),
@@ -349,6 +351,7 @@ const L04: Lesson = {
     },
     pick("U26.L04.a02", "G41", "*Lee*: in «no **lo** encuentro», *lo* es…", ["el ticket", "el dinero", "don Ernesto"], 0, "*Lo* = *el ticket*.", { scene: RETURN }),
     pick("U26.L04.a03", "G41", "*Lee*: in «puedo cambiar**la**», *la* es…", ["la licuadora", "la compra", "la empleada"], 0, "*Cambiarla* = cambiar la licuadora.", { scene: RETURN }),
+    bank("U26.L04.a11", "G41", "In «¿me **la** puede cambiar?», *la* is…", ["la licuadora", "la tienda", "la señora"], 0, "Don Ernesto wants the blender changed: *la* = *la licuadora*."),
     read("U26.L04.a04", CARD.licuadora, "*Lee* (soon: listen) *y contesta*: what does don Ernesto want to return, and why?", RETURN, ["(blender|licuadora)", "(work|sirve|broken|funciona)"], "The blender: it doesn't work.", "*Compré esta licuadora… y no sirve.*"),
     read("U26.L04.a05", CARD.recibo, "*Lee y contesta*: what's the problem with the receipt?", RETURN, ["(find|encuentr|lost|perd|threw|tir|bin)"], "He can't find it; he thinks he threw it away.", "*No lo encuentro. Creo que lo tiré.*"),
     read("U26.L04.a06", "G41", "*Lee y contesta*: what can the shop do without a receipt?", RETURN, ["(exchange|change|cambi|swap)"], "Only exchange it, not refund it.", "*Sin ticket no puedo hacer un reembolso… puedo cambiarla.*"),

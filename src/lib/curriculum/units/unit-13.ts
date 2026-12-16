@@ -14,7 +14,7 @@
 // version that becomes dictation (DI) with a reviewed clip. New theme words
 // are receptive here and become productive in Unit 14, except the months,
 // numbers to 1,000 and the eight fonda words.
-import { check, meaning, pick, say } from "../build";
+import { bank, check, meaning, pick, say, tiles } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { TEXT, W, build, read, wrapup, write } from "./a1";
 
@@ -238,6 +238,7 @@ const L01: Lesson = {
     pick("U13.L01.a03", "G119", "*Todos me dicen Fer* means…", ["Everyone calls me Fer.", "Everyone tells me Fer.", "My name is Fernanda."], 0, "*Me dicen* = people call me.", {
       wrong: { 1: { feedback: "Here *me dicen* means «they call me»: a nickname.", tag: "me-dicen" } },
     }),
+    bank("U13.L01.a15", "G119", "*Me llamo Fernanda, pero todos me ___ Fer.*", ["dice", "dicen", "llamo"], 1, "*todos* (everyone) takes *dicen*: *todos me dicen Fer*."),
     read("U13.L01.a04", "G06", "Where is Rodrigo from?", MEETING, ["puebla"], "From Puebla.", "*Soy de Puebla.* He lives in Mexico City, but he's from Puebla.", {
       not: "ciudad de mexico|mexico city|cdmx",
       wrong: [copiedWord("Ciudad de México", "That's where he lives. Where is he *from*? *Soy de…*")],
@@ -423,6 +424,7 @@ const L03: Lesson = {
       wrong: { 1: { feedback: "*López* is the second surname, her mother's (*materno*).", tag: "apellido-orden" }, 2: { feedback: "*Guadalupe* is her second first name.", tag: "apellido-orden" } },
     }),
     pick("U13.L03.a04", CARD.domicilio, "*¿Me da su domicilio?* asks for…", ["your address", "your signature", "your date of birth"], 0, "*El domicilio*: the address on forms."),
+    bank("U13.L03.a15", "v-domicilio", "A form asks for your *domicilio*. From the bank, what goes there?", ["ana.ruiz@correo.mx", "Calle Hidalgo 45", "33 12 45 67 89"], 1, "*Domicilio* is the address: *Calle Hidalgo 45*."),
     write("U13.L03.a05", CARD.arroba, "How do you say *@* in Spanish?", ["arroba"], "*arroba*.", { placeholder: "…" }),
     write("U13.L03.a06", "F02", "And *_* (in an email)?", ["guion bajo"], "*guion bajo*.", {
       accepted: [{ answer: "guión bajo", feedback: "Right. Today it's written without the mark: *guion*.", tag: "tilde" }],
@@ -617,6 +619,7 @@ const L05: Lesson = {
     },
     check("U13.L05.a02", "G25", "*18:00 hrs.* is…", ["6 in the evening", "8 in the evening", "6 in the morning"], 0, "18 − 12 = 6: *las seis de la tarde*."),
     pick("U13.L05.a03", "G25", "*Un cuarto para las once* is…", ["10:45", "11:15"], 0, "*Para* = before: a quarter before eleven.", { wrong: { 1: para("*Para* means before: 10:45.") } }),
+    bank("U13.L05.a15", "G25", "With help: *20:00 hrs.* is 8…", ["de la mañana", "de la tarde", "de la noche"], 2, "20:00 is 8 p.m.: *las ocho de la noche*."),
     read("U13.L05.a04", CARD.horario, "It's 3 p.m. on Saturday. Is the pharmacy open? Why?", PHARMACY, ["^no|cerrad|closed|not open|no est", "2|dos|two|14"], "No, on Saturdays it closes at 2.", "*Sábados de 10:00 a 14:00*: it closed at 2."),
     read("U13.L05.a05", CARD.horario, "It's 5 p.m. on Wednesday. Is it open?", PHARMACY, ["^s(i|í)|^yes|abiert|open"], "Yes, until 6.", "*Lunes a viernes de 9:00 a 18:00*: open until 6.", { not: "^no|cerrad|closed" }),
     read("U13.L05.a06", CARD.horario, "And on Sunday?", PHARMACY, ["cerrad|closed|^no"], "Closed.", "*Domingos cerrado.*", { not: "abiert|^open" }),
@@ -1009,6 +1012,7 @@ const L09: Lesson = {
       wrong: { 1: { feedback: "*¿A cómo…?* asks for the price, not «how».", tag: "a-como" } },
     }),
     pick("U13.L09.a05", CARD.papa, "*Un kilo de papa*: *la papa* is…", ["potato", "dad"], 0, "*la papa* = potato; *el papá* = dad.", { wrong: { 1: { feedback: "Stress on the first syllable, *PA-pa*: potato.", tag: "papa-papa" } } }),
+    bank("U13.L09.a16", "comida-cebolla", "The picture shows onions. *Un kilo de ___, por favor.*", ["cilantro", "cebolla", "elote"], 1, "*la cebolla* is onion. At the market you ask by the kilo: *un kilo de cebolla*."),
     meaning("U13.L09.a06", "los nopales", CARD.nopal, ["cactus", "cactus pads", "cactus paddles", "cactus leaves", "nopales", "prickly pear cactus", "the cactus pads", "cactus pad", "nopal"], "*los nopales*: the pads of the prickly pear cactus, eaten as a vegetable."),
     meaning("U13.L09.a07", "el elote", CARD.elote, ["corn", "corn on the cob", "sweetcorn", "sweet corn", "ear of corn", "an ear of corn", "corncob", "maize", "the corn"], "*el elote*: corn on the cob."),
     read("U13.L09.a08", CARD.kilo, "The first purchase. What does she buy? Name the three products.", STALL, ["aguacate|avocado", "jitomate|tomato", "nopal|cactus"], "Avocado, tomatoes and nopales.", "*Medio kilo* of avocado, *un kilo de jitomate y unos nopales*."),
@@ -1103,6 +1107,7 @@ const L10: Lesson = {
     }),
     check("U13.L10.a03", "G28", "*Dé vuelta a la izquierda* means…", ["Turn left.", "Turn right.", "Go back."], 0, "*izquierda* = left."),
     pick("U13.L10.a04", "G28", "Why does *dé* in *dé vuelta* have an accent mark?", ["To tell it apart from *de* (of, from)", "Because it's a question"], 0, "Like *tú/tu* and *sí/si*: the mark separates two words."),
+    bank("U13.L10.a16", "G28", "Follow the map (*usted*): two blocks straight, then right. *Siga derecho dos cuadras y ___ a la derecha.*", ["pare", "siga", "dé vuelta"], 2, "To turn: *dé vuelta*. *Siga* is keep going; *pare* is stop."),
     meaning("U13.L10.a05", "la cuadra", CARD.cuadra, ["block", "a block", "city block", "the block"], "*la cuadra*: a block, from corner to corner."),
     read("U13.L10.a06", CARD.cuadra, "How many blocks does the tourist go straight on?", ASKING, ["(^|\\D)2(\\D|$)|dos|two"], "Two.", "*Siga derecho dos cuadras.*"),
     read("U13.L10.a07", CARD.izquierda, "At the corner, which way does the tourist turn?", ASKING, ["izquierd|left"], "Left.", "*En la esquina, dé vuelta a la izquierda.*", {
@@ -1167,6 +1172,7 @@ const L11: Lesson = {
     },
     pick("U13.L11.a02", "G47", "*SE RENTA* on a window means…", ["For rent", "Rent yourself", "Sold"], 0, "*Se renta* = for rent; *se vende* = for sale.", { wrong: { 1: { feedback: "It's a chunk: «for rent».", tag: "se-renta" } } }),
     pick("U13.L11.a03", "G122", "*Favor de cerrar la puerta* means…", ["Please close the door.", "Do me a favour: the door."], 0, "*Favor de* + infinitive = please (do something).", { wrong: { 1: { feedback: "*Favor de…* = please…", tag: "favor-de" } } }),
+    bank("U13.L11.a15", "v-se-renta", "*Se renta depa, 2 recámaras, $8,500, col. Roma.* Which part is the price?", ["2 recámaras", "$8,500", "col. Roma"], 1, "The rent is *$8,500*; *2 recámaras* are the bedrooms and *col. Roma* the neighbourhood."),
     read("U13.L11.a04", CARD.recamara, "Ad A. How many bedrooms?", ADA, ["(^|\\D)2(\\D|$)|dos|two"], "Two.", "*2 recámaras*. The *sala-comedor* is the living and dining room, not a bedroom.", {
       not: "(^|\\D)3(\\D|$)|tres|three",
       wrong: [{ answer: "3", feedback: "*2 recámaras*: the *sala* is a living room, not a bedroom.", tag: "recamara" }],
@@ -1262,6 +1268,7 @@ const L12: Lesson = {
     pick("U13.L12.a02", "P10", "Dani writes *Va, el domingo a las 5.* Here *va* means…", ["OK", "goes"], 0, "Among friends, *va* = OK.", { wrong: { 1: { feedback: "Here *va* just means «OK».", tag: "va-sale" } } }),
     pick("U13.L12.a03", "P10", "Memo answers *Sale.* He means…", ["OK, deal.", "He's leaving."], 0, "*Sale* = OK, deal.", { wrong: { 1: { feedback: "Here *sale* means «deal», not «leaves».", tag: "va-sale" } } }),
     pick("U13.L12.a04", "P09", "*¿Te late?* means…", ["Do you fancy it?", "Are you late?"], 0, "*¿Te late?*: an informal way to invite, in Mexico."),
+    tiles("U13.L12.a16", "P10", "Put the group messages in order: a plan, a change, an OK.", ["¿Vamos al cine el sábado?", "No puedo el sábado. ¿El domingo?", "Va, el domingo a las 5."], "First the plan, then the change (*¿El domingo?*), then *Va*: OK."),
     read("U13.L12.a05", "P09", "Read the whole chat. What's the final plan: what, and which day?", COUSINS, ["cine|movie|film|pelicula", "domingo|sunday"], "The cinema on Sunday.", "Paola can't on Saturday, so: *Va, el domingo a las 5*.", {
       wrong: [{ answer: "cine el sábado", feedback: "That was the first plan. Read to the end: it changes.", tag: "plan-final" }],
     }),
@@ -1345,6 +1352,7 @@ const L13: Lesson = {
       ],
     },
     pick("U13.L13.a02", CARD.haceCalor, "*Hace calor* means…", ["It's hot.", "It makes heat."], 0, "Weather goes with *hace*: *hace calor* = it's hot.", { wrong: { 1: { feedback: "It's a chunk: «it's hot».", tag: "hace-clima" } } }),
+    bank("U13.L13.a16", "ropa-chamarra", "The forecast says *Hace frío*. What do you take?", ["la playera", "la chamarra", "las sandalias"], 1, "When it's cold, *la chamarra* (jacket, in Mexico)."),
     read("U13.L13.a03", CARD.clima, "Where does it rain today?", FORECAST, ["ciudad de mexico|mexico city|cdmx|capital"], "In Mexico City, in the afternoon.", "*Ciudad de México… en la tarde llueve.*", { not: "monterrey|merida" }),
     read("U13.L13.a04", CARD.clima, "What's the temperature in Monterrey?", FORECAST, ["37|treinta y siete|thirty.seven"], "37 degrees.", "*Monterrey: hace mucho calor y sol. 37 grados.*"),
     read("U13.L13.a05", CARD.paraguas, "You're going to Mexico City. What do you take, and why?", FORECAST, ["paraguas|umbrella|sombrilla", "llueve|lluvia|rain"], "An umbrella, because it rains in the afternoon.", "*En la tarde llueve… Lleve paraguas.*"),

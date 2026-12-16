@@ -15,7 +15,7 @@
 // its English version until «translation on tap» exists.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, TIME, DAY, at, dictation, times } from "./a2";
@@ -139,6 +139,7 @@ const L01: Lesson = {
     },
     pick("U29.L01.a02", CARD.receta, "*Lee*: where is dialogue 1?", ["en la farmacia", "en el banco", "en la tintorería"], 0, "*Receta, medicina*: the chemist's.", { scene: PLACES }),
     pick("U29.L01.a03", CARD.hacerFila, "*Completa*: *Hay que hacer ___ en la ventanilla 2.*", ["fila", "línea"], 0, "*Hacer fila.*", { wrong: { 1: { feedback: "From English *line*: in Spanish, *hacer fila*.", tag: "hacer-linea" } } }),
+    bank("U29.L01.a14", "basico-salud-receta", "Match the errand and the paper: at the pharmacy, for some medicines you need…", ["la receta", "la cita", "el recibo de luz"], 0, "For prescription medicine you show *la receta*."),
     write("U29.L01.a04", CARD.cita, "*Escribe* in Spanish: «the appointment»", ["la cita"], "*La cita.*"),
     write("U29.L01.a05", CARD.consultorio, "*Escribe* in Spanish: «the doctor's office»", ["el consultorio"], "*El consultorio.*"),
     write("U29.L01.a06", CARD.identificacion, "*Escribe* in Spanish: «proof of address»", ["el comprobante de domicilio", "un comprobante de domicilio"], "*El comprobante de domicilio* (a recent bill, for example)."),
@@ -196,6 +197,7 @@ const L02: Lesson = {
       ],
     },
     pick("U29.L02.a02", "G44", "*Completa*: *Estudio español ___ trabajar en México.*", ["para", "por"], 0, "A goal: *para trabajar*.", { wrong: { 1: purpose("A goal (what for?): *para trabajar*.") } }),
+    bank("U29.L02.a12", "G44", "Sort by use: *Este regalo es para Ana.*", ["para quién", "para qué", "para cuándo"], 0, "*para Ana*: who it's for."),
     write("U29.L02.a03", "G44", "*Escribe* in Spanish: «I need my ID to open the account.»", ["Necesito mi INE para abrir la cuenta", "Necesito mi identificación para abrir la cuenta", "Necesito la INE para abrir la cuenta", "Necesito una identificación para abrir la cuenta"], "*Para abrir la cuenta.*", {
       wrong: [{ answer: "Necesito mi INE por abrir la cuenta", ...purpose("What for: *para abrir la cuenta*.") }],
     }),
@@ -325,6 +327,7 @@ const L04: Lesson = {
       ],
     },
     pick("U29.L04.a02", "G45", "*Completa*: *—¿Hay alguien en la ventanilla? —No, no hay ___.*", ["nadie", "alguien", "nada"], 0, "*No hay nadie.*", { wrong: { 1: doubleNeg("After *no*: *nadie*."), 2: { feedback: "*Nada* = nothing; *nadie* = no one.", tag: "nada-nadie" } } }),
+    bank("U29.L04.a12", "G45", "Make it negative: *Hay alguien en la puerta.* → *No hay ___ en la puerta.*", ["alguien", "nadie", "nada"], 1, "*alguien* → *nadie*. In Spanish the double negative is right: *No hay nadie*."),
     no("U29.L04.a03", "¿Necesita algo más?", ["No, nada, gracias", "No, no necesito nada", "No, nada más, gracias", "No, gracias, nada más", "No, no necesito nada más"], "*No, nada.*", { wrong: [{ answer: "No, no necesito algo", ...doubleNeg("After *no*: *nada*.") }] }),
     no("U29.L04.a04", "¿Vino alguien?", ["No, no vino nadie", "No, nadie vino", "No, nadie"], "*No vino nadie / nadie vino.*", { wrong: [{ answer: "No, nadie no vino", ...doubleNeg("*Nadie* before the verb: no *no*. *Nadie vino*.") }, { answer: "No, vino nadie", ...doubleNeg("After the verb, *no* first: *no vino nadie*.") }] }),
     no("U29.L04.a05", "¿Tienes alguna cita esta semana?", ["No, no tengo ninguna cita", "No, no tengo ninguna", "No, ninguna"], "*No tengo ninguna.*", { wrong: [{ answer: "No, no tengo ningunas citas", feedback: "*Ninguna*, in the singular.", tag: "ningunos" }] }),
@@ -458,6 +461,7 @@ const L06: Lesson = {
         { kind: "note", text: "**In English:** read (soon: listen) for three things: the times offered, the one he picks, and what he has to bring. *Los estudios* are medical test results in Mexico." },
       ],
     },
+    bank("U29.L06.a09", "basico-salud-cita", "Fill in the appointment card: which day does he choose?", ["el martes a las 10", "el jueves a las 4:30"], 1, "He works in the mornings, so he takes Thursday at 4:30."),
     read("U29.L06.a02", CARD.cita, "*Lee y contesta*: which two times does the receptionist offer?", CALL, ["(tuesday|martes)", "(thursday|jueves)"], "Tuesday at 10, or Thursday at 4:30 in the afternoon.", "*El martes a las diez o el jueves… a las cuatro y media.*"),
     read("U29.L06.a03", CARD.cita, "*Lee y contesta*: which one does he choose, and why?", CALL, ["(thursday|jueves)", "(work|trabaj|morning|manana)"], "Thursday: he works in the mornings.", "*El jueves, por favor. En la mañana trabajo.*"),
     read("U29.L06.a04", "G124", "*Lee y contesta*: what must he do before the appointment?", CALL, ["(early|antes|15|fifteen|quince|results|estudios|tests|form|ficha)"], "Arrive 15 minutes early to fill in his form, and bring his test results.", "*Llegue quince minutos antes… y traiga sus estudios.*"),

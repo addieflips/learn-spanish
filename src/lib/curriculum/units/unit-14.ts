@@ -11,7 +11,7 @@
 // counts as evidence; free text counts for the target element that rules can
 // check (Tarjeta 03 §3.13 F). Speaking stays practice until voice is
 // validated (M6), so this unit has no spoken items yet.
-import { check, pick, say } from "../build";
+import { bank, check, pick, say, tiles } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { INF, TEXT, TU, UD, W, YO_ANY, agree, build, copied, form, journal, notCopy, own, pre, read, serEstar, sp, tuQuestion, tuUsted, turn, udQuestion, words, wrapup, write } from "./a1";
 
@@ -270,6 +270,7 @@ const L02: Lesson = {
     },
     check("U14.L02.a02", "G18", "Which is right?", ["mis hermanos", "mi hermanos"], 0, "More than one brother: *mis hermanos*.", { wrong: { 1: possNumber("Two or more people: *mis*.") } }),
     pick("U14.L02.a03", "G19", "Pointing at your dad in the photo:", ["Este es mi papá.", "Esta es mi papá."], 0, "*Este* for a man, *esta* for a woman.", { wrong: { 1: demo("*Esta* points to a woman. Your dad: *Este es mi papá.*") } }),
+    bank("U14.L02.a15", "basico-familia-y-personas-tio", "From the family tree: your mom's brother is your…", ["primo", "abuelo", "tío"], 2, "Your parents' brother is your *tío*; his children are your *primos*."),
     say("U14.L02.a04", "*Escribe* the family word.", ["tío", "mi tío", "el tío"], CARD.tio, "*mi tío*.", { cue: "your mother's brother" }),
     say("U14.L02.a05", "*Escribe* the family word.", ["prima", "mi prima", "la prima"], CARD.prima, "*mi prima*.", { cue: "your aunt's daughter" }),
     say("U14.L02.a06", "*Escribe* the family word (the usual one in Mexico).", ["papás", "mis papás", "los papás"], CARD.papas, "*mis papás*.", {
@@ -355,6 +356,7 @@ const L03: Lesson = {
       ],
     },
     check("U14.L03.a02", "G04", "*Mi prima es ___.* (tall)", ["alta", "alto"], 0, "A woman: *alta*.", { wrong: { 1: agree("Your cousin is a woman: *alta*.") } }),
+    bank("U14.L03.a13", "medio-adjetivos-utiles-1-platicador", "*Mis primos son ___.* (talkative)", ["platicadores", "platicadoras", "platicador"], 0, "*primos* is masculine plural: *platicadores*.", { wrong: { 1: { feedback: "*primos* is masculine: *platicadores*.", tag: "concordancia-adj" }, 2: { feedback: "Several cousins: plural.", tag: "concordancia-adj" } } }),
     write("U14.L03.a03", "G04", "*Tiene los ojos ___.* (green)", ["verdes"], "*los ojos verdes*: plural, like *ojos*.", { wrong: [{ answer: "verde", ...agree("*Ojos* is plural: *verdes*.") }], placeholder: "…" }),
     write("U14.L03.a04", "G04", "*Tiene el pelo ___.* (black)", ["negro"], "*el pelo negro*: like *pelo*, masculine.", { wrong: [{ answer: "negra", ...agree("*Pelo* is masculine: *negro*.") }], placeholder: "…" }),
     say("U14.L03.a05", "*Escribe* the describing word.", ["platicadora"], CARD.platicador, "*platicadora*: talkative, a word you'll hear a lot in Mexico.", {
@@ -536,6 +538,7 @@ const L05: Lesson = {
         { kind: "note", text: `If you don't understand: *¿Mande? ¿Más despacio, por favor?* ${SPEAKING_NOTE}` },
       ],
     },
+    tiles("U14.L05.a15", "G11", "*Trabajo en un hospital.* Now ask your friend the same, with the tiles.", ["¿Trabajas", "en", "un", "hospital?"], "*yo trabajo → tú trabajas*: *¿Trabajas en un hospital?*"),
     write("U14.L05.a02", "G16", "Complete the question: *¿___ hora comes?*", ["A qué"], "*¿A qué hora…?*: with *a*.", { wrong: [{ answer: "Qué", feedback: "Time questions start with *a*: *¿A qué hora comes?*", tag: "hora-a" }], placeholder: "…" }),
     write("U14.L05.a03", "G16", "*¿___ trabajas?* (where)", ["Dónde"], "*¿Dónde trabajas?*", { placeholder: "…" }),
     form("U14.L05.a04", "G12", "comer", "to eat", "tú", "comes", "*tú comes*."),
@@ -1034,6 +1037,7 @@ const L11: Lesson = {
       ],
     },
     pick("U14.L11.a02", "G09", "*La sopa está fría.* It's about…", ["a thing", "the weather", "how a person feels"], 0, "A thing: *estar*. Weather: *hace*. A person: *tener*."),
+    bank("U14.L11.a15", "ropa-chamarra", "From the picture: something warm to wear over your shirt when it's cold.", ["la playera", "la chamarra", "las sandalias"], 1, "*la chamarra* is a jacket; *la playera* a T-shirt."),
     say("U14.L11.a03", "*Escribe* the clothes word (Mexico).", ["chamarra", "la chamarra", "una chamarra"], CARD.chamarra, "*la chamarra*.", {
       cue: "jacket",
       accepted: [{ answer: "chaqueta", feedback: "Understood everywhere; in Mexico you'll hear *chamarra* more.", tag: "variante" }, { answer: "la chaqueta", feedback: "Understood everywhere; in Mexico you'll hear *chamarra* more.", tag: "variante" }],

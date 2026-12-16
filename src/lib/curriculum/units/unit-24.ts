@@ -14,7 +14,7 @@
 // A2.2 language (CA2-3): short Spanish instructions, English explanations.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { IMPF, NO_IMPF_SLIPS, PARA, at, dictation, strictAccents, times } from "./a2";
@@ -115,6 +115,7 @@ const L01: Lesson = {
         { kind: "note", text: "*High school* is *la prepa* (*preparatoria*), never «escuela alta». In Mexico *un colegio* is usually a private school. *En el recreo comíamos tortas*: *comíamos* is next lesson's form." },
       ],
     },
+    bank("U24.L01.a11", "basico-escuela-recreo", "Label the scene: children playing in the schoolyard between classes.", ["la tarea", "el recreo", "el kínder"], 1, "The break between classes is *el recreo*."),
     read("U24.L01.a02", CARD.colonia, "*Lee y contesta*: what was Memo's favourite game?", GAMES, ["(trompo|spinning top|top)"], "The spinning top (*el trompo*).", "*Mi juego favorito era el trompo.*"),
     read("U24.L01.a03", CARD.recreo, "*Lee y contesta*: where and when did Lucía play hide-and-seek?", GAMES, ["(school|primaria|patio|playground)", "(break|recreo|recess)"], "In the primary school playground, at break.", "*En el patio de la primaria, en el recreo.*"),
     write("U24.L01.a04", CARD.primaria, "*Escribe* in Spanish: «primary school»", ["la primaria", "la escuela primaria"], "*La primaria.*"),
@@ -176,6 +177,7 @@ const L02: Lesson = {
     },
     pick("U24.L02.a02", "G38", "*Completa*: *Todos los días ___ a la escuela.* (yo, *caminar*)", ["caminaba", "caminía", "caminé"], 0, "*-ar*: *caminaba*.", { wrong: { 1: ending("*-ar* verbs take *-aba*: *caminaba*."), 2: habitPret("Something you did every day, as a habit: *caminaba*.") } }),
     pick("U24.L02.a03", "G38", "*Completa*: *En el recreo ___ tortas.* (nosotros, *comer*)", ["comíamos", "comábamos", "comimos"], 0, "*-er*: *comíamos*.", { wrong: { 1: ending("*-er* verbs take *-ía*: *comíamos*."), 2: habitPret("A habit (every break): *comíamos*.") } }),
+    bank("U24.L02.a14", "G38", "Grandpa's text: *De niño, ___ en el río todos los días.* (*nadar*)", ["nadé", "nadaba", "nado"], 1, "Every day, back then: imperfect, *nadaba*.", { wrong: { 0: { feedback: "*todos los días* is a habit in the past: imperfect.", tag: "preterito-por-habito" } } }),
     used("U24.L02.a04", "jugar", "to play", "tú", "jugabas", "*Jugabas*.", { wrong: [{ answer: "jugías", ...ending("*-ar*: *jugabas*.") }] }),
     used("U24.L02.a05", "vivir", "to live", "ellos", "vivían", "*Vivían*.", { wrong: [{ answer: "vivaban", ...ending("*-ir*: *vivían*.") }] }),
     used("U24.L02.a06", "cocinar", "to cook", "ella", "cocinaba", "*Cocinaba*."),
@@ -249,6 +251,7 @@ const L03: Lesson = {
     },
     pick("U24.L03.a02", "G38", "*Completa*: *Mi abuelo ___ alto y muy serio.*", ["era", "seía", "fue"], 0, "Describing: *era*.", { wrong: { 1: eraIba("*Ser* is irregular: *era*."), 2: { feedback: "Describing what someone was like: *era*.", tag: "preterito-por-descripcion" } } }),
     pick("U24.L03.a03", "G38", "*Completa*: *Todos los veranos ___ a la playa.* (nosotros)", ["íbamos", "iíamos", "fuimos"], 0, "A habit: *íbamos*.", { wrong: { 1: eraIba("*Ir* is irregular: *íbamos*."), 2: habitPret("Every summer, a habit: *íbamos*.") } }),
+    bank("U24.L03.a13", "G38", "An old photo: *La casa ___ blanca y ___ un jardín.*", ["fue … tuvo", "era … tenía", "es … tiene"], 1, "Describing how something was: imperfect, *era… tenía*."),
     used("U24.L03.a04", "ser", "to be", "yo", "era", "*Era*.", { wrong: [{ answer: "seía", ...eraIba("*Era*.") }] }),
     used("U24.L03.a05", "ir", "to go", "ellos", "iban", "*Iban*.", { wrong: [{ answer: "iían", ...eraIba("*Iban*.") }] }),
     used("U24.L03.a06", "ver", "to watch", "tú", "veías", "*Veías*.", { wrong: [{ answer: "vías", ...eraIba("*Ver* keeps its *e*: *veías*.") }] }),
@@ -335,6 +338,7 @@ const L04: Lesson = {
     },
     pick("U24.L04.a02", "G38", "*Completa*: *Antes ___ en un banco; ahora soy maestra.*", ["trabajaba", "trabajo"], 0, "*Antes* + imperfect.", { wrong: { 1: antesPresent("With *antes*: *trabajaba*.") } }),
     pick("U24.L04.a03", "G38", "*Completa*: *___ juego fútbol: me duele la rodilla.*", ["Ya no", "Todavía no"], 0, "No longer: *ya no*.", { wrong: { 1: { feedback: "*Todavía no* = not yet. No longer: *ya no*.", tag: "ya-todavia" } } }),
+    bank("U24.L04.a11", "G38", "The same street, 1990 and today: *Antes ___ una tiendita; ahora hay un Oxxo.*", ["había", "hay", "hubo"], 0, "How it was before: *había*."),
     own(
       "U24.L04.a04",
       "G38",
@@ -404,6 +408,7 @@ const L05: Lesson = {
         },
       ],
     },
+    bank("U24.L05.a10", "G38", "Sort the memory: *Un día llegó un circo al pueblo.*", ["how it was (imperfect)", "what happened one day (preterite)"], 1, "*Un día… llegó*: one event, so preterite."),
     read("U24.L05.a02", "G38", "*Lee y contesta*: what was her house like?", ROSA, ["(adobe|mud|brick)"], "It was made of adobe, with no electricity.", "*Nuestra casa era de adobe y no teníamos luz.*"),
     read("U24.L05.a03", "G38", "*Lee y contesta*: what did they use to do on Sundays?", ROSA, ["(square|plaza|music|musica|kiosk|kiosco)"], "They went to the town square: music, elotes, young people walking round the bandstand.", "*Los domingos íbamos a la plaza.*"),
     read("U24.L05.a04", "G35", "*Lee y contesta*: what happened one day?", ROSA, ["(circus|circo|elephant|elefante)"], "A circus came and she saw an elephant for the first time.", "*Un día llegó un circo… vi un elefante por primera vez.*"),

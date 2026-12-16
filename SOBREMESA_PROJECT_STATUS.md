@@ -2183,3 +2183,28 @@ Details are in the vocabulary standard §13.11.
   and bundle check pass; in a browser the home page loads all four font
   faces with no request leaving the site and no console errors.
 - **Status:** Completed, Tested.
+
+## Guided practice steps in lessons (template review fix 2, December 16, 2026)
+
+- **Problem:** the curriculum docs give many lessons a guided-practice step
+  (GU, method step 4: the learner builds the answer with help in view) between
+  recognition and independent practice. The December 15 review found it built
+  in only some lessons; about 112 lessons went straight from recognition to
+  typed recall.
+- **What changed:** 131 guided steps in 123 lessons, from Pre-A1 (U02) to C2
+  (U89). Each one keeps the rule or table of the lesson in view and asks the
+  learner to complete it: a word bank (`bank`), tiles to put in order
+  (`tiles`) or a word to split into syllables (`split`), new helpers in
+  `src/lib/curriculum/build.ts`. They sit right before the lesson's first
+  independent step; in reading lessons, after the reading questions and
+  before the writing task, so they never give away a reading answer.
+- **Rules kept:** guided steps are productive practice that never counts
+  toward mastery (`GU`, `counts: false`); wrong options reuse existing error
+  tags so smarter review can bring a repeated mistake back; existing activity
+  ids are unchanged (new ids continue each lesson's numbering).
+- **Not added:** lessons already at the 16-activity limit (for example
+  U06.L06, U06.L09, U06.L11, U10.L05–L07, U10.L10, U10.L12, U10.L13, U11.L05,
+  U11.L09, U12.L02, U12.L03) keep their current shape; their existing
+  supported steps already play that role.
+- **Tested:** typecheck, the full unit and database suite, and the lessons and
+  Sonidos browser tests (updated to answer the new steps).

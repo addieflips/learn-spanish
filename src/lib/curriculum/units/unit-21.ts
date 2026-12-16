@@ -14,7 +14,7 @@
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6). Every preterite in the texts is regular except
 // *fue, hizo, hiciste, hice*, glossed or learned as chunks.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, PAST_MARKER, PRET, at, dictation, strictAccents, times } from "./a2";
@@ -186,6 +186,7 @@ const L02: Lesson = {
     },
     pick("U21.L02.a02", "G35", "*Completa*: *Ayer yo ___ hasta las siete.*", ["trabajé", "trabajo", "trabajó"], 0, "*Ayer* + *yo*: *trabajé*.", { wrong: { 1: presentForPast("*Ayer*: the past. *Trabajo* is the present."), 2: { feedback: "*Trabajó* is *él / ella*. With *yo*: *trabajé*.", tag: "persona-preterito" } } }),
     pick("U21.L02.a03", "G35", "*Completa*: *Mis papás ___ el domingo.*", ["regresaron", "regresamos", "regresó"], 0, "*Ellos*: *regresaron*.", { wrong: { 1: { feedback: "*Regresamos* is *nosotros*.", tag: "persona-preterito" }, 2: { feedback: "*Regresó* is one person; *mis papás* are two: *regresaron*.", tag: "persona-preterito" } } }),
+    bank("U21.L02.a14", "G35", "Fill the gap in the table: *hablar*, *él*:", ["hablo", "habló", "hablé"], 1, "*él* in the past: *habló*, with the accent on the last syllable.", { wrong: { 0: { feedback: "Without the mark it's the present *yo hablo*.", tag: "preterito-tilde" }, 2: { feedback: "*hablé* is *yo*.", tag: "persona" } } }),
     past("U21.L02.a04", "cenar", "to have dinner", "tú", "cenaste", "*Cenaste*.", { accepted: [hablastes("cenastes", "cenaste")] }),
     past("U21.L02.a05", "llamar", "to call", "él", "llamó", "*Llamó*: the accent mark is on the last syllable."),
     past("U21.L02.a06", "bailar", "to dance", "nosotros", "bailamos", "*Bailamos*: the same as the present."),
@@ -250,6 +251,7 @@ const L03: Lesson = {
     },
     pick("U21.L03.a02", "G35", "*Completa*: *Anoche ___ tacos.* (yo)", ["comí", "comé", "como"], 0, "*-er*, *yo*: *comí*.", { wrong: { 1: arInEr("*-é* is for *-ar* verbs. *Comer*: *comí*."), 2: presentForPast("*Anoche*: the past. *Comí*.") } }),
     pick("U21.L03.a03", "G35", "*Completa*: *¿A qué hora ___ ayer?* (tú)", ["saliste", "sales", "salgaste"], 0, "*Saliste*.", { wrong: { 1: presentForPast("*Ayer*: *saliste*."), 2: { feedback: "No *g* in the past: *saliste*.", tag: "salgue" } } }),
+    bank("U21.L03.a14", "G35", "The mixed table: *escribir*, *ellos*:", ["escribaron", "escribieron", "escribió"], 1, "*-er* and *-ir* share endings: *-ieron* for *ellos*.", { wrong: { 0: { feedback: "*-aron* is only for *-ar* verbs.", tag: "terminacion-grupo" } } }),
     past("U21.L03.a04", "comer", "to eat", "ella", "comió", "*Comió*.", { wrong: [{ answer: "comó", ...arInEr("*-ó* alone is for *-ar*. *Comer*: *comió*.") }] }),
     past("U21.L03.a05", "vivir", "to live", "ellos", "vivieron", "*Vivieron*.", { wrong: [{ answer: "viveron", feedback: "*-ieron*: *vivieron*.", tag: "preterito-ar-en-er" }] }),
     past("U21.L03.a06", "salir", "to go out", "yo", "salí", "*Salí*.", { wrong: [{ answer: "salgué", feedback: "No *g* in the past: *salí*.", tag: "salgue" }, { answer: "salgí", feedback: "No *g* in the past: *salí*.", tag: "salgue" }] }),

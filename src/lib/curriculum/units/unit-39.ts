@@ -15,7 +15,7 @@
 // (CB1-3); comprehension answers in Spanish or English (CB1-4); open
 // writing checked by target elements, rubric pending (CB1-9). The app and
 // the forums are made up.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, times } from "./a2";
@@ -509,6 +509,7 @@ const L05: Lesson = {
     read("U39.L05.a05", CARD.puedeSer, "*Contesta*: ¿doña Leti está a favor o en contra?", FORUM, ["(parte|partly|partial|both|ambos|depende|mixed|some|half|mitad|pero|but)"], "En parte: le gusta la idea, pero ella necesita salir en coche.", "*En parte estoy de acuerdo… Sin embargo, yo vivo en esa avenida.*", { not: "(totalmente a favor|completely for|totally against|totalmente en contra)" }),
     read("U39.L05.a06", "G67", "*¿Por qué crees que* don Rubén está molesto?", FORUM, ["(dinero|money|trabajo|work|cliente|customer|gan|earn|domingo|sunday|pierd)"], "Porque el domingo es cuando más trabaja y perdería dinero.", "*El domingo es cuando más trabajo… Pierdo dinero.*"),
     read("U39.L05.a07", "G67", "*¿Para qué* escribe el moderador?", FORUM, ["(resum|summar|alcald|city|council|mand|send|vot|vote|agradec|thank)"], "Para resumir las opiniones y decir que las va a mandar a la alcaldía.", "*Resumen: … Vamos a mandar sus comentarios a la alcaldía.*"),
+    bank("U39.L05.a10", "G67", "Para decir con quién estás de acuerdo y por qué: *Estoy de acuerdo con doña Leti ___ la idea es buena, pero no para todos.*", ["porque", "aunque", "para que"], 0, "Das la razón: *porque*."),
     own(
       "U39.L05.a08",
       "G67",

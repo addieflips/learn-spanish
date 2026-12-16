@@ -14,7 +14,7 @@
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6). Bus lines, hostels and hotels are made up
 // («Autobuses del Sur», «Hostal La Ceiba»); prices are illustrative.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, PRET, at, dictation, strictAccents, times } from "./a2";
@@ -195,6 +195,7 @@ const L02: Lesson = {
     },
     pick("U23.L02.a02", "G37", "*Completa*: *Ayer ___ a Oaxaca a las seis.* (yo)", ["llegué", "llegé"], 0, "*G → gu*: *llegué*.", { wrong: { 1: ortho("*Ge* would sound like *he*: write *llegué* to keep the *g* sound.") } }),
     pick("U23.L02.a03", "G37", "*Completa*: *Mi hermano ___ a las ocho.*", ["llegó", "llegüó", "llegué"], 0, "Only *yo* changes: *llegó*.", { wrong: { 1: ortho("Only *yo* changes: *él llegó*."), 2: { feedback: "*Llegué* is *yo*. *Mi hermano llegó*.", tag: "persona-preterito" } } }),
+    bank("U23.L02.a15", "G37", "Complete the table: *tocar* (yo) keeps the k sound before *é*:", ["tocé", "toqué", "toké"], 1, "*c* before *e* would sound like s, so it becomes *qu*: *toqué*.", { wrong: { 0: { feedback: "*cé* sounds like s. To keep the k sound: *qué*.", tag: "ortografia-c-qu" } } }),
     past("U23.L02.a04", "G37", "buscar", "to look for", "yo", "busqué", "*Busqué*.", { wrong: [{ answer: "buscé", ...ortho("*Ce* sounds like *se*: *busqué*.") }] }),
     past("U23.L02.a05", "G37", "pagar", "to pay", "yo", "pagué", "*Pagué*.", { wrong: [{ answer: "pagé", ...ortho("*Ge* sounds like *he*: *pagué*.") }] }),
     past("U23.L02.a06", "G37", "empezar", "to start", "yo", "empecé", "*Empecé*.", { wrong: [{ answer: "empezé", ...ortho("Before *e*, *z* becomes *c*: *empecé*.") }] }),
@@ -251,6 +252,7 @@ const L03: Lesson = {
       ],
     },
     pick("U23.L03.a02", "G37", "*Completa*: *Mi hija ___ todo el libro en el autobús.*", ["leyó", "leió", "leó"], 0, "*Leyó*.", { wrong: { 1: yVowels("Between vowels, *i* becomes *y*: *leyó*."), 2: { feedback: "*-er* takes *-ió*, and between vowels *y*: *leyó*.", tag: "preterito-ar-en-er" } } }),
+    bank("U23.L03.a11", "G37", "*Mis papás no me ___.* (*creer*)", ["creieron", "creyeron", "creeron"], 1, "An *i* between two vowels becomes *y*: *creyeron*."),
     past("U23.L03.a03", "G37", "leer", "to read", "ellos", "leyeron", "*Leyeron*.", { wrong: [{ answer: "leieron", ...yVowels("*Leyeron*.") }] }),
     past("U23.L03.a04", "G37", "oír", "to hear", "ustedes", "oyeron", "*Oyeron*.", { wrong: [{ answer: "oieron", ...yVowels("*Oyeron*.") }] }),
     past("U23.L03.a05", "G37", "creer", "to believe", "él", "creyó", "*Creyó*.", { wrong: [{ answer: "creió", ...yVowels("*Creyó*.") }] }),
@@ -313,6 +315,7 @@ const L04: Lesson = {
     pick("U23.L04.a02", "G37", "*Completa*: *El mesero nos ___ rápido.*", ["sirvió", "servió"], 0, "*Servir*, *él*: *sirvió*.", { wrong: { 1: stemIr("*-ir* stem change in *él*: *sirvió*.") } }),
     pick("U23.L04.a03", "G37", "*Completa*: *Yo ___ tacos al pastor.*", ["pedí", "pidí"], 0, "*Yo pedí*: no change.", { wrong: { 1: stemIr("Only *él / ellos* change: *yo pedí*.") } }),
     pick("U23.L04.a04", "G37", "*Completa*: *Mi papá ___ tarde.* (*volver*)", ["volvió", "vuelvió"], 0, "*-er*: no change in the past: *volvió*.", { wrong: { 1: tooMuch("*-er* verbs don't change in the past: *volvió*.") } }),
+    bank("U23.L04.a14", "G37", "Changes or not? *volver* in the past (*él*):", ["changes: vulvió", "doesn't change: volvió"], 1, "Only *-ir* verbs change in the past (*pidió, durmió*). *volver* is *-er*: *volvió*."),
     past("U23.L04.a05", "G37", "pedir", "to order, to ask for", "ellos", "pidieron", "*Pidieron*.", { wrong: [{ answer: "pedieron", ...stemIr("*Pidieron*.") }] }),
     past("U23.L04.a06", "G37", "dormir", "to sleep", "él", "durmió", "*Durmió*.", { wrong: [{ answer: "dormió", ...stemIr("*O → u*: *durmió*.") }, { answer: "duermió", ...tooMuch("Not *ue* in the past: *durmió*.") }] }),
     past("U23.L04.a07", "G37", "sentirse", "to feel", "ella", "se sintió", "*Se sintió*.", { wrong: [{ answer: "se sentió", ...stemIr("*Se sintió*.") }, { answer: "sintió", feedback: "Keep the pronoun: *se sintió*.", tag: "reflexivo-sin-pronombre" }] }),

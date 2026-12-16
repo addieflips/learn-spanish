@@ -15,7 +15,7 @@
 // B1 language (CB1-3); comprehension answers in Spanish or English (CB1-4);
 // open writing checked by target elements, rubric pending (CB1-9). The
 // magazine, the columnist and the forum are made up.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, dictation, strictAccents, times } from "./a2";
@@ -461,6 +461,7 @@ const L04: Lesson = {
       "Kind: *se nota que quieres mucho a Paty*, soft advice, and *ánimo* at the end.",
       { not: "(es dura|is harsh|harsh|strict|mean|severa)" },
     ),
+    bank("U38.L04.a11", "P12", "Para dar un consejo amable, como Mariana: *Yo que tú, le ___ a Paty rentar el vestido.*", ["propongo", "propondría", "propuse"], 1, "*Yo que tú* va con condicional: *propondría*. Suena suave, no es una orden."),
     own(
       "U38.L04.a09",
       "P12",

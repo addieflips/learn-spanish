@@ -16,7 +16,7 @@
 // episode, El Licenciado Sinfín's columns, the strip, the mural, the film
 // and the after-dinner conversation are originals; the mural and the film are
 // invented works. Historical notes are marked for cultural review [V].
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { journal, notCopy, own, words, wrapup } from "./a1";
 import { at, times } from "./a2";
@@ -284,6 +284,7 @@ const L03: Lesson = {
     understand("U88.L03.a08", P17, "¿Por qué el título es irónico?", MANUAL, ["(critic|burla|lo contrario|no es (un )?manual|no aconseja|denuncia|se r[ií]e)"], "Porque no es un manual de verdad: se burla de quienes no contestan y critica esa costumbre.", "Ironía sostenida."),
     understand("U88.L03.a09", P16, "¿Qué exageración hay en el sexto consejo?", MANUAL, ["(martes|10:15|quince minutos|excepto|copias|nunca abre)"], "La ventanilla abre quince minutos los martes, excepto los martes: o sea, nunca.", "Hipérbole hasta el absurdo."),
     understand("U88.L03.a10", CARD.tramite, "¿Qué tiene de absurdo la tira?", MANUAL, ["(c[ií]rculo|copia|constancia|nunca termina|vuelta|barba|canas|r[aá]pido|una pide la otra)"], "Cada ventanilla pide lo que da la otra, así que el trámite nunca termina, y el letrero dice «Trámite rápido».", "El círculo burocrático."),
+    bank("U88.L03.a13", "v-la-satira", "Un consejo más, en la misma voz: ¿cuál sigue el estilo del manual?", ["Octavo: conteste con claridad y dé una fecha.", "Octavo: prometa una fecha. Que sea lejana, redonda y, de preferencia, imposible de verificar.", "Octavo: los funcionarios no deberían hacer eso."], 1, "La sátira mantiene la ironía: un consejo «útil» que en realidad critica.", { wrong: { 0: { feedback: "Es un consejo de verdad: se pierde la ironía.", tag: "ironia-literal" } } }),
     own(
       "U88.L03.a11",
       CARD.satira,
@@ -350,6 +351,7 @@ const L04: Lesson = {
       ],
     },
     pick("U88.L04.a02", CARD.obra, "¿Cuál de estas frases comenta y no solo resume?", ["Que casi no se vean caras convierte el mercado en una red de trabajo.", "En el mural hay una fila de personas y unos volcanes."], 0, "Explica qué efecto tiene una decisión de la pintora.", { wrong: { 1: { feedback: "Eso solo describe. El comentario dice qué significa lo que se ve.", tag: "resena-resumen" } } }),
+    bank("U88.L04.a06", "v-situar", "El párrafo de contexto *sitúa* la obra. ¿Qué incluye?", ["Qué es, quién la hizo, cuándo y dónde", "Todo lo que pasa en la obra, en orden", "Si te gustó o no"], 0, "Situar es dar época, autor y contexto; el análisis viene después.", { wrong: { 1: { feedback: "Contarla entera es resumir, no situar.", tag: "resena-resumen" } } }),
     own(
       "U88.L04.a03",
       CARD.situar,

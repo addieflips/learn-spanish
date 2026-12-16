@@ -14,7 +14,7 @@
 // B1 language (CB1-3); comprehension answers in Spanish or English (CB1-4);
 // open writing checked by target elements, rubric pending (CB1-9). The
 // magazine and the festival are made up; the horoscope is humorous.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, dictation, strictAccents, times } from "./a2";
@@ -445,6 +445,7 @@ const L05: Lesson = {
       "It's humorous: *número de la suerte: el 7 (o el que tú quieras)*, *tomarás más café del necesario*.",
       { not: "(si es serio|yes it is serious|it is serious|es serio)" },
     ),
+    bank("U37.L05.a10", "G55", "Una predicción para tu amigo: *Esta semana ___ a alguien interesante.* (*conocer*)", ["conocerá", "conoció", "conocería"], 0, "El horóscopo habla del futuro: *conocerá*."),
     own(
       "U37.L05.a08",
       "G55",

@@ -15,7 +15,7 @@
 // speaking is practice (M6). Families in the examples are diverse, without
 // comment; the quinceañera and the compadrazgo are common customs, not
 // universal ones, and the text says so.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, agree, build, notCopy, own, read, serEstar, turn, words, wrapup, write } from "./a1";
 import { PARA, at, times } from "./a2";
@@ -156,6 +156,7 @@ const L01: Lesson = {
     },
     pick("U20.L01.a02", CARD.compadre, "*Mi compadre Toño* is…", ["the godfather of my child (or a very close friend)", "my cousin", "my boss"], 0, "Toño is the *padrino* of Lupita's daughter, so they are *compadres*."),
     pick("U20.L01.a03", CARD.embarazada, "*Mi cuñada está embarazada* means…", ["My sister-in-law is pregnant.", "My sister-in-law is embarrassed."], 0, "*Embarazada* = pregnant.", { wrong: { 1: falseFriend("A false friend: *embarazada* = pregnant. Embarrassed: *le da pena*.") } }),
+    bank("U20.L01.a15", "basico-familia-y-personas-suegra", "Lupita's map: *La mamá de mi esposo es mi ___.*", ["cuñada", "suegra", "comadre"], 1, "Your spouse's mother is your *suegra*; your spouse's sister is your *cuñada*."),
     read("U20.L01.a04", CARD.compadre, "*Lee y contesta*: who is Toño to Lupita?", LUPITA, ["(compadre|compa|godfather|godparent|padrino)"], "Her compadre: the godfather of her daughter.", "*Toño es mi compadre: es el padrino de mi hija.*"),
     read("U20.L01.a05", CARD.companero, "*Lee y contesta*: who is Ana to Lupita? (two things)", LUPITA, ["(work|trabajo|colleague|coworker|co-worker|companera)", "(neighbo|vecina)"], "Her coworker and her neighbour.", "*Mi compañera de trabajo y también mi vecina.*"),
     read("U20.L01.a06", CARD.suegra, "*Lee y contesta*: who is doña Carmen?", LUPITA, ["(mother-in-law|mother in law|suegra|husband's mo|husbands mo)"], "Her mother-in-law.", "*Mi suegra, la mamá de mi esposo.*"),
@@ -393,6 +394,7 @@ const L04: Lesson = {
     pick("U20.L04.a02", "G48", "Which one is right?", ["Visito a mis abuelos los domingos.", "Visito mis abuelos los domingos."], 0, "People: *visito a mis abuelos*.", { wrong: { 1: aMissing("*Mis abuelos* are people: *visito a mis abuelos*.") } }),
     pick("U20.L04.a03", "G48", "Which one is right?", ["Veo la tele en la noche.", "Veo a la tele en la noche."], 0, "A thing: no *a*.", { wrong: { 1: aThing("*La tele* is a thing: no *a*.") } }),
     pick("U20.L04.a04", "G48", "Which one is right?", ["Tengo dos hermanos.", "Tengo a dos hermanos."], 0, "With *tener*: no *a*.", { wrong: { 1: aThing("With *tener*, usually no *a*: *tengo dos hermanos*.") } }),
+    bank("U20.L04.a14", "G48", "*a* or nothing? *Visito ___ mi abuela los domingos.*", ["(nothing)", "a"], 1, "A specific person after the verb takes *a*: *Visito a mi abuela*.", { wrong: { 0: { feedback: "Your grandmother is a person, so you need the personal *a*.", tag: "a-personal-omitida" } } }),
     gap("U20.L04.a05", "G48", "¿Conoces ___ novio de Paty?", ["al"], "*A* + *el* = *al*.", {
       wrong: [
         { answer: "a el", feedback: "*A* + *el* join: *al novio*.", tag: "a-el" },
@@ -566,6 +568,7 @@ const L06: Lesson = {
         { kind: "note", text: "A *quinceañera* is a common custom in Mexico, not a universal one: many families have a Mass, a waltz and godparents who help pay for parts of the party; others just have a big dinner. The Mass here is about the time and the place." },
       ],
     },
+    bank("U20.L06.a11", "P19", "Fill in the invitation card: whose party is it? *Los XV años de ___*", ["Valeria", "la familia", "Reforma"], 0, "The invitation is for Valeria's fifteenth birthday: *los XV años de Valeria*."),
     read("U20.L06.a02", "P19", "*Lee y contesta*: whose party is it, and how old is she turning?", INVITATION, ["valeria", "(15|quince|fifteen|xv)"], "Valeria's; she's turning fifteen.", "*Mis XV años*: XV is *quince*."),
     read("U20.L06.a03", "G126", "*Lee y contesta*: what time is the Mass?", INVITATION, ["(6|18|seis|six)"], "At 6 p.m.", "*Misa: 6:00 p. m.* The party is later, at eight.", { not: "(8|ocho|eight|20)" }),
     read("U20.L06.a04", "G126", "*Lee y contesta*: where is the party?", INVITATION, ["(jardines|reforma|salon|hall)"], "At the Salón Los Jardines, avenida Reforma 210.", "*Recepción: Salón Los Jardines.*", { not: "(parroquia|church)" }),

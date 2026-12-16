@@ -1,6 +1,6 @@
 // Builders for common activity shapes, shared by the unit files. Content
 // only: no answers are computed here, and nothing reaches the browser.
-import type { ChoiceActivity, TypeActivity } from "./types";
+import type { ChoiceActivity, OrderActivity, SyllablesActivity, TypeActivity } from "./types";
 
 /**
  * Reading version of a dictation: the learner sees the pronunciation guide
@@ -224,4 +224,32 @@ export function pick(
   extra: Partial<ChoiceActivity> = {},
 ): ChoiceActivity {
   return { ...check(id, concept, prompt, options, answer, explanation, extra), step: 3, activityType: "OM", ...extra };
+}
+
+// ---------------------------------------------------------------------------
+// Guided practice (GU, step 4; Blueprint §5.3, Tarjeta 03 §4): the learner
+// builds the answer with support (a word bank, tiles, syllables to tap) before
+// recalling it alone in step 5. Practice only: GU never counts toward mastery.
+
+/** Choose the missing piece from a small word bank. */
+export function bank(
+  id: string,
+  concept: string,
+  prompt: string,
+  options: string[],
+  answer: number,
+  explanation: string,
+  extra: Partial<ChoiceActivity> = {},
+): ChoiceActivity {
+  return { ...check(id, concept, prompt, options, answer, explanation), step: 4, activityType: "GU", direction: "productiva", skill: "Es", ...extra };
+}
+
+/** Put word or syllable tiles in order (the page shuffles them). */
+export function tiles(id: string, concept: string, prompt: string, items: string[], explanation: string, extra: Partial<OrderActivity> = {}): OrderActivity {
+  return { id, kind: "order", step: 4, activityType: "GU", concept, direction: "productiva", skill: "Es", prompt, items, explanation, ...extra };
+}
+
+/** Tap between the letters to split a word into syllables (graded by rule). */
+export function split(id: string, concept: string, prompt: string, word: string, explanation: string, extra: Partial<SyllablesActivity> = {}): SyllablesActivity {
+  return { id, kind: "syllables", step: 4, activityType: "GU", concept, direction: "productiva", skill: "Le", prompt, word, explanation, ...extra };
 }

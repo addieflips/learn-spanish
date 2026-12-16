@@ -14,7 +14,7 @@
 // doctor (review by a health professional is pending). Protección Civil is a
 // public institution, a reference, not a brand. B1 language (CB1-3); open
 // writing checked by target elements, rubric pending (CB1-9).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at } from "./a2";
@@ -268,6 +268,7 @@ const L03: Lesson = {
     ),
     read("U43.L03.a06", "G60", "*Contesta*: ¿qué nunca hay que hacer con un niño?", LEAFLET, ["(coche|car|auto|carro)"], "Dejarlo dentro de un coche, ni por unos minutos.", "*Nunca deje a un niño dentro de un coche.*"),
     read("U43.L03.a07", "G60", "*¿Para qué* dice el folleto que «no sustituye la consulta con su médico»?", LEAFLET, ["(medic|doctor|general|consult|replace|sustitu|no es|isnt|is not|serio|serious|ir al|go to)"], "Para dejar claro que son consejos generales: si alguien se siente mal, tiene que ir al médico.", "*Estas recomendaciones son generales y no sustituyen la consulta con su médico.*"),
+    bank("U43.L03.a10", "frases-avanzado-de-usted-1-es-importante-que-tome-mucha-agua", "Para doña Chayo, de *usted*: *Le recomiendo que ___ a la sombra.* (*estar*)", ["está", "esté", "estés"], 1, "*Le recomiendo que* + subjuntivo, con *usted*: *esté*.", { wrong: { 2: { feedback: "*estés* es de *tú*; a doña Chayo se le habla de *usted*: *esté*.", tag: "tu-usted" } } }),
     own(
       "U43.L03.a08",
       CARD.tomeAgua,

@@ -13,7 +13,7 @@
 // A2.2 language (CA2-3): short Spanish instructions, English explanations.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { IMPF, NO_IMPF_SLIPS, PARA, PRET, at, dictation, strictAccents, times } from "./a2";
@@ -214,6 +214,7 @@ const L02: Lesson = {
     pick("U25.L02.a02", "G49", "*Completa*: *Empecé ___ estudiar español en enero.*", ["a", "de", "en"], 0, "*Empezar a.*", { wrong: { 1: phasePrep("Starting takes *a*: *empecé a estudiar*."), 2: phasePrep("*Empezar a.*") } }),
     pick("U25.L02.a03", "G49", "*Completa*: *Mi papá dejó ___ fumar en 2010.*", ["de", "a"], 0, "*Dejar de.*", { wrong: { 1: phasePrep("Stopping takes *de*: *dejó de fumar*.") } }),
     pick("U25.L02.a04", "G49", "*Completa*: *—¿Quieres un taco? —No, gracias, acabo ___ comer.*", ["de", "a"], 0, "*Acabar de.*", { wrong: { 1: phasePrep("*Acabar de*: *acabo de comer*.") } }),
+    bank("U25.L02.a13", "G49", "*Mi hermana empezó ___ correr en enero.*", ["de", "a", "(nothing)"], 1, "*empezar a* + infinitive: *empezó a correr*.", { wrong: { 0: { feedback: "*dejar de*, but *empezar a*.", tag: "perifrasis-a" }, 2: { feedback: "*empezar* needs *a* before the infinitive.", tag: "perifrasis-a" } } }),
     write("U25.L02.a05", "G49", "*Escribe* in Spanish: «I've just arrived.» (a minute ago)", ["Acabo de llegar"], "*Acabo de llegar.*", {
       accepted: [{ answer: "Ya llegué", feedback: "Correct and very Mexican for «I'm here». To say *just*: *acabo de llegar*.", tag: "otra-forma" }],
       wrong: [

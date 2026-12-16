@@ -10,7 +10,7 @@
 // (C05-M1): a wrong or missing article is tagged «articulo» and the word still
 // counts. Regional variants (tomate, banana, bolígrafo, marrón, beber) are
 // accepted with a note, never marked wrong (Tarjeta 04 §10.6).
-import { check, meaning, noun, pick, say } from "../build";
+import { bank, check, meaning, noun, pick, say, tiles } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -508,6 +508,7 @@ const L03: Lesson = {
       wrong: { 1: { feedback: "The ending fools you here: it's *el papá*.", tag: "articulo" } },
     }),
     pick("U06.L03.a04", CARD.hijo, "*El hijo* means…", ["son", "child (any child)", "brother"], 0, "*El hijo*: someone's son. Any child is *el niño* / *la niña*."),
+    bank("U06.L03.a15", "basico-familia-y-personas-abuelo", "Label the family tree. Your dad's dad is…", ["el papá", "el abuelo", "el hijo"], 1, "Your parents' father is *el abuelo*; their mother is *la abuela*."),
     noun("U06.L03.a05", "Mom", "la mamá", CARD.mama, "*la mamá*", { answers: ["mamá"] }),
     noun("U06.L03.a06", "The brother", "el hermano", CARD.hermano, "*el hermano*: the *h* is silent."),
     noun("U06.L03.a07", "The sister", "la hermana", CARD.hermana, "*la hermana*"),
@@ -613,6 +614,7 @@ const L04: Lesson = {
     check("U06.L04.a04", CARD.uno, "Which is right?", ["un gato", "uno gato"], 0, "Before a word, *uno* becomes *un*: *un gato*.", {
       wrong: { 1: { feedback: "*Uno* is for counting. Before a word: *un gato*.", tag: "uno-un" } },
     }),
+    bank("U06.L04.a15", "tiempo-tres", "Count the cups on the table: ☕ ☕ ☕. *Hay ___ tazas.*", ["dos", "trece", "tres"], 2, "Three cups: *tres tazas*. (*trece* is 13.)"),
     inWords("U06.L04.a05", "5", "cinco", CARD.cinco, "*cinco*, with c (not *sinco*).", { wrong: [{ answer: "sinco", feedback: "Same sound, other letter: *cinco* is written with c.", tag: "ortografia-palabra" }] }),
     inWords("U06.L04.a06", "9", "nueve", CARD.nueve, "*nueve*, with v.", {
       wrong: [
@@ -708,6 +710,7 @@ const L05: Lesson = {
       wrong: { 1: { feedback: "That's the English order. In Spanish the colour comes after: *la mochila azul*.", tag: "color-antepuesto" } },
     }),
     pick("U06.L05.a04", CARD.cafeColor, "*Una mochila café* is…", ["a brown backpack", "a coffee backpack", "a black backpack"], 0, "*Café* as a colour is brown, in Mexico."),
+    tiles("U06.L05.a16", "basico-escuela-libro", "Someone points at a green book. Answer *¿Qué es?* with the tiles.", ["Es", "un", "libro", "verde"], "*Es un libro verde*: the block *Es un…*, the thing, then its colour."),
     say("U06.L05.a05", "Red — *escribe* the colour in Spanish.", ["rojo", "roja"], CARD.rojo, "*rojo* (*roja* with a *la*-word)."),
     say("U06.L05.a06", "Blue — *escribe* the colour in Spanish.", ["azul"], CARD.azul, "*azul*: the same with *el* and *la*."),
     say("U06.L05.a07", "Yellow — *escribe* the colour in Spanish.", ["amarillo", "amarilla"], CARD.amarillo, "*amarillo*, with ll."),
@@ -909,6 +912,7 @@ const L07: Lesson = {
     },
     pick("U06.L07.a03", CARD.limon, "At a Mexican market you ask for *limones*. You get…", ["small green limes", "big yellow lemons"], 0, "In Mexico, *el limón* is the small green lime."),
     pick("U06.L07.a04", CARD.jitomate, "In Mexico City you want red tomatoes. The safest word is…", ["jitomate", "tomate"], 0, "In central Mexico, *tomate* can get you the green tomatillo. Ask for *jitomate*."),
+    bank("U06.L07.a15", "basico-comida-fruta", "Sort the bag: which one is *not* a fruit?", ["el plátano", "los frijoles", "la manzana"], 1, "*Los frijoles* (beans) aren't fruit; *el plátano* and *la manzana* are."),
     noun("U06.L07.a05", "The (red) tomato, as it's called in central Mexico", "el jitomate", CARD.jitomate, "*el jitomate*: «hee-toh-MAH-teh».", {
       accepted: [{ answer: "el tomate", feedback: "Correct in many places. In central Mexico, *tomate* is often the green tomatillo; for the red one, *jitomate*.", tag: "variante" }],
     }),
@@ -997,6 +1001,7 @@ const L08: Lesson = {
     check("U06.L08.a04", CARD.hay, "Which is right?", ["Hay una cama.", "Es hay una cama."], 0, "*Hay una cama.* *Hay* on its own does the work.", {
       wrong: { 1: { feedback: "Use one block: *Hay una cama* (there's a bed).", tag: "bloque-mezclado" } },
     }),
+    bank("U06.L08.a15", "verbos-hay", "Two chairs in the kitchen. Complete with a tile: *Hay ___ sillas.*", ["dos", "una", "un"], 0, "*Hay dos sillas*: *hay* works for one thing and for many."),
     noun("U06.L08.a05", "The kitchen", "la cocina", CARD.cocina, "*la cocina*; to cook is *cocinar*."),
     noun("U06.L08.a06", "The bed", "la cama", CARD.cama, "*la cama*"),
     noun("U06.L08.a07", "The chair", "la silla", CARD.silla, "*la silla*, with ll."),

@@ -221,9 +221,9 @@ test("Unit 6: a word without its el/la still counts, with a note", async ({ page
   await next(page);
   await expect(page.getByRole("heading", { name: "Hay: there is, there are" })).toBeVisible();
   await next(page);
-  for (const heading of [/Hay dos sillas/, /Which is right/]) {
+  for (const [heading, key] of [[/Hay dos sillas/, "1"], [/Which is right/, "1"], [/Complete with a tile/, "1"]] as const) {
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-    await page.keyboard.press("1");
+    await page.keyboard.press(key);
     await page.getByRole("button", { name: "Check" }).click();
     await expect(page.getByText("¡Muy bien!")).toBeVisible();
     await next(page);
@@ -248,6 +248,12 @@ test("Unit 7: a word's job can be answered in plain words", async ({ page }) => 
   await next(page);
   await expect(page.getByRole("heading", { name: "Words change form, and sometimes job" })).toBeVisible();
   await next(page);
+  // Guided first, with the table in view (GU), then on their own.
+  await expect(page.getByRole("heading", { name: /With the table in front of you/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
   await expect(page.getByRole("heading", { name: /what job does café do/ })).toBeVisible();
   await page.getByRole("textbox").fill("it describes the dog");
   await page.getByRole("button", { name: "Check" }).click();
@@ -266,9 +272,9 @@ test("Unit 8: the article is the objective now", async ({ page }) => {
   await next(page);
   await expect(page.getByRole("heading", { name: "El agua is feminine" })).toBeVisible();
   await next(page);
-  for (const heading of [/strong syllable is A/, /strong syllable is BUE/, /Which is right/]) {
+  for (const [heading, key] of [[/strong syllable is A/, "1"], [/strong syllable is BUE/, "1"], [/Which is right/, "1"], [/the motorbike/, "2"]] as const) {
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-    await page.keyboard.press("1");
+    await page.keyboard.press(key);
     await page.getByRole("button", { name: "Check" }).click();
     await expect(page.getByText("¡Muy bien!")).toBeVisible();
     await next(page);
@@ -328,6 +334,11 @@ test("Unit 10: tú or usted, and the accent mark on él", async ({ page }) => {
     await expect(page.getByText("¡Muy bien!")).toBeVisible();
     await next(page);
   }
+  await expect(page.getByRole("heading", { name: /Dr\. Ruiz \(a woman\)/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
   await expect(page.getByRole("heading", { name: /Talking about Lupe/ })).toBeVisible();
   await page.getByRole("textbox").fill("ella");
   await page.getByRole("button", { name: "Check" }).click();
@@ -455,6 +466,11 @@ test("Unit 13: a transcript to read, and open answers in English or Spanish", as
   await page.keyboard.press("1");
   await page.getByRole("button", { name: "Check" }).click();
   await next(page);
+  await expect(page.getByRole("heading", { name: /todos me ___ Fer|todos me/ })).toBeVisible();
+  await page.keyboard.press("2");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
   await expect(page.getByRole("heading", { name: /Where is Rodrigo from/ })).toBeVisible();
   await page.getByRole("textbox").fill("Ciudad de México");
   await page.getByRole("button", { name: "Check" }).click();
@@ -517,6 +533,11 @@ test("Unit 15: answer and ask back, in the right register", async ({ page }) => 
   await next(page);
   await expect(page.getByRole("heading", { name: /Aquí nomás/ })).toBeVisible();
   await page.keyboard.press("1");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
+  await next(page);
+  await expect(page.getByRole("heading", { name: /Your older neighbour: / })).toBeVisible();
+  await page.keyboard.press("2");
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("¡Muy bien!")).toBeVisible();
   await next(page);
@@ -1679,6 +1700,10 @@ test("Unit 80: a lease in plain language, with a lost condition caught", async (
   await page.locator("label", { hasText: "Tienes que pedir más tiempo." }).first().click();
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("Not quite")).toBeVisible();
+  await next(page);
+  await page.locator("label", { hasText: "Te entregamos las llaves el lunes." }).first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("¡Muy bien!")).toBeVisible();
   await next(page);
   await page.getByRole("textbox").fill("Tienes que pagar la renta cada mes.");
   await page.getByRole("button", { name: "Check" }).click();

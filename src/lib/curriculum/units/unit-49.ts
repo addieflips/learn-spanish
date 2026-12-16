@@ -12,7 +12,7 @@
 // for the same person. Then Hana's move: a schedule negotiated with
 // conditions. Mexican usage [V]: *apenas* as a time word (*apenas llegues*),
 // *el flete* (a removal van), *el camión* (bus). B2 language (CB2-3).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, turn, wrapup, write } from "./a1";
 import { PARA, at, dictation } from "./a2";
@@ -318,6 +318,7 @@ const L04: Lesson = {
         { kind: "note", text: "**In English:** *entregar las llaves hasta el domingo* in Mexico means she gets them only on Sunday, not before [V]. Every time clause about the plan is still to come: subjunctive." },
       ],
     },
+    bank("U49.L04.a07", "G71", "Antes de proponer: *En cuanto ___ las cajas, empezamos a empacar.* (*llegar*)", ["llegan", "lleguen", "llegaron"], 1, "*En cuanto* habla de algo que todavía no pasa: subjuntivo, *lleguen*."),
     turn(
       "U49.L04.a02",
       "G71",

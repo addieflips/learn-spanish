@@ -12,7 +12,7 @@
 // (quisiera) and the pluperfect value are -ra only. The club rules, the
 // library's founding record, the cinema chronicle and the novel fragment
 // are originals written for Sobremesa.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, words, wrapup, write } from "./a1";
 import { PARA } from "./a2";
@@ -78,6 +78,7 @@ const L01: Lesson = {
     },
     pick("U81.L01.a02", CARD.fueres, "«Adonde fueres, haz lo que vieres» quiere decir…", ["Adonde vayas, haz lo que veas.", "Adonde fuiste, hiciste lo que viste."], 0, "*Fueres* y *vieres* son futuro de subjuntivo: hoy, *vayas* y *veas*."),
     pick("U81.L01.a03", G100, "«Los que no **estuvieren** de acuerdo podrán presentar una queja.» ¿Qué forma es *estuvieren*?", ["Futuro de subjuntivo de *estar* (hoy: *estén*)", "Pretérito de *estar* (hoy: *estuvieron*)"], 0, "*Estuvie-**re**-n*: el futuro de subjuntivo. Hoy: *los que no estén de acuerdo*."),
+    bank("U81.L01.a13", "G100", "*-ra* → *-re*: si *tuviera* da *tuviere*, ¿qué da *hiciera*?", ["haciere", "hiciere", "hiciré"], 1, "Se cambia solo la terminación: *hicie-ra* → *hicie-re*."),
     write("U81.L01.a04", CARD.infringir, "*Escribe* en español actual el verbo marcado: «El que **infringiere** esta disposición será sancionado.»", ["infrinja"], "Hoy: *el que infrinja* (presente de subjuntivo).", { ...TM, placeholder: "el verbo", accepted: [{ answer: "infringe", feedback: "Se entiende; para algo que puede pasar en el futuro, lo más natural es *el que infrinja*." }] }),
     write("U81.L01.a05", G100, "*Escribe* en español actual el verbo marcado: «Si el arrendatario no **pagare** a tiempo, se aplicará una penalización.»", ["paga"], "Después de *si*, indicativo: *si no paga a tiempo*.", { ...TM, placeholder: "el verbo", wrong: [{ answer: "pague", feedback: "Después de *si* (condición real), indicativo: *si no paga*.", tag: "si-subjuntivo" }] }),
     write("U81.L01.a06", CARD.seaCual, "*Escribe* en español actual el verbo marcado: «Sea cual **fuere** el resultado, seguiremos adelante.»", ["sea"], "Hoy: *sea cual sea el resultado*.", { ...TM, placeholder: "el verbo", wrong: [{ answer: "fuera", feedback: "*Fuere* no es *fuera*: aquí habla del futuro. Hoy: *sea cual sea*.", tag: "futuro-subj-produccion" }] }),
@@ -224,6 +225,7 @@ const L03: Lesson = {
     },
     pick("U81.L03.a02", G102, "«Si tuviese tiempo, iría contigo.» ¿Es correcto?", ["Sí: *tuviese* = *tuviera*", "No: en México solo se dice *tuviera*"], 0, "Las dos son correctas; en México *tuviera* es más frecuente al hablar.", { wrong: { 1: { feedback: "*-se* es tan correcto como *-ra*; en México solo es menos frecuente al hablar." } } }),
     pick("U81.L03.a03", G102, "Para pedir un café con cortesía:", ["Quisiera un café, por favor.", "Quisiese un café, por favor."], 0, "Como cortesía (en lugar de *querría*), solo *quisiera*.", { wrong: { 1: { feedback: "Como cortesía, solo *-ra*: *quisiera*.", tag: "se-cortesia" } } }),
+    bank("U81.L03.a15", "G102", "*-ra* → *-se*: *tuviera* → *tuviese*. ¿Y *pudiera*?", ["pudiese", "pudese", "podiese"], 0, "Se cambia solo *-ra* por *-se*: *pudie-se*."),
     write("U81.L03.a04", G102, "*Escribe* la forma en *-se*: «Le pedí que me **esperara**.»", ["esperase"], "*Esperara → esperase*.", { placeholder: "la forma en -se" }),
     write("U81.L03.a05", G102, "*Escribe* la forma en *-se*: «Ojalá **lloviera** esta noche.»", ["lloviese"], "*Lloviera → lloviese*.", { placeholder: "la forma en -se" }),
     write("U81.L03.a06", G102, "*Escribe* la forma en *-se*: «Nos dijo que **fuéramos** temprano.»", ["fuésemos"], "*Fuéramos → fuésemos* (con tilde, como *fuéramos*).", { placeholder: "la forma en -se", accepted: [{ answer: "fuesemos", feedback: "Lleva tilde, como *fuéramos*: *fuésemos*.", tag: "tilde" }] }),

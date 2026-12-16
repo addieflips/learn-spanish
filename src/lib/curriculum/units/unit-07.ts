@@ -10,7 +10,7 @@
 // G concepts is recorded, but no grammar point of this unit is mastered in
 // Pre-A1: it reaches mastery through use in A1 (Units 10–12). Vocabulary
 // written here still counts for its words.
-import { check, meaning, noun, pick, say } from "../build";
+import { bank, check, meaning, noun, pick, say } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -262,6 +262,8 @@ const L02: Lesson = {
       wrong: { 1: { feedback: "Nouns don't have to be things you can touch: *el amor* names an idea.", tag: "categoria" } },
     }),
     pick("U07.L02.a05", "G106", "*Ana* takes no *el* or *la*. Is it a noun?", ["Yes: it names a person.", "No: it fails the article test."], 0, "*Ana* names a person, so it's a noun. The test doesn't work for people's names."),
+    bank("U07.L02.a12", "G106", "Which basket does *perro* go in?", ["persona", "animal", "lugar", "cosa"], 1, "*El perro* names an animal, so it's a noun in the animal basket."),
+    bank("U07.L02.a13", "G106", "The article test: which word can't take *el* or *la*?", ["mesa", "perro", "muy"], 2, "*la mesa*, *el perro*… but never *el muy*: *muy* isn't a noun."),
     find("U07.L02.a06", "G106", "*La niña come pan.* *Escribe* the two nouns, separated by a comma.", ["niña, pan"], "*Niña* and *pan* name something.", {
       answers: ["niña, pan", "pan, niña", "niña y pan", "la niña, pan", "la niña, el pan"],
     }),
@@ -483,6 +485,7 @@ const L06: Lesson = {
     check("U07.L06.a05", "G109", "Talking about a red book. Which is natural Spanish?", ["Es rojo.", "Él es rojo."], 0, "For a thing, no pronoun: *Es rojo.*", {
       wrong: { 1: { feedback: "*Él* is for a person (he). For a thing, leave it out: *Es rojo.*", tag: "it-el" } },
     }),
+    bank("U07.L06.a10", "G109", "*Beto come tacos.* → *___ come tacos.*", ["Ella", "Él", "El"], 1, "Beto is a man: *Él*, with its accent mark.", { wrong: { 0: { feedback: "*Ella* is for a woman or girl.", tag: "genero-persona" }, 2: { feedback: "*El* without the mark is the article (*el perro*). The pronoun is *Él*.", tag: "el-él" } } }),
     {
       // The mark is the point here (él / el), so no mark-less answer is accepted.
       ...find("U07.L06.a06", "G109", "*El muchacho camina.* → *___ camina.* *Escribe* the pronoun.", ["Él", "él"], "*Él camina*: he walks.", {
@@ -549,6 +552,7 @@ const L07: Lesson = {
     check("U07.L07.a04", "G110", "Which is right?", ["una casa muy bonita", "una casa muya bonita"], 0, "*Muy* never changes.", {
       wrong: { 1: { feedback: "*Muy* doesn't change its ending: *muy bonita*.", tag: "muy-cambia" } },
     }),
+    bank("U07.L07.a11", "G110", "Which question does *mañana* (tomorrow) answer?", ["¿dónde?", "¿cómo?", "¿cuándo?", "¿cuánto?"], 2, "*Mañana* says when: *¿Cuándo?* — *Mañana.*"),
     say("U07.L07.a05", "*¿Dónde está el libro?* It's right here, next to you. *Escribe* the word.", ["aquí"], CARD.aqui, "*aquí*: here.", {
       accepted: [{ answer: "Está aquí", feedback: "Right: *Está aquí*." }],
     }),
@@ -734,6 +738,7 @@ const L10: Lesson = {
         { kind: "text", text: "To know a word's job, look at what it's doing in the sentence, not just at the word." },
       ],
     },
+    bank("U07.L10.a12", "G107", "With the table in front of you: in *La niña come pan.*, *come* is…", ["a noun: it names something", "a verb: it says what happens", "an adjective: it describes"], 1, "*come* (eats) is what happens: a verb."),
     job("U07.L10.a03", "El perro café duerme en la cama.", "café", "adjective", "Here *café* describes the dog: brown. In *Hay café en la cocina*, it names the drink."),
     job("U07.L10.a04", "Hay café en la cocina.", "café", "noun", "Here *café* names the drink."),
     job("U07.L10.a05", "Hay escuela mañana en la mañana.", "mañana", "adverb", "The first *mañana*, without *la*, says when: tomorrow.", {

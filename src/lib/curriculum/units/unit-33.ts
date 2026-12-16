@@ -14,7 +14,7 @@
 // (CB1-9). Santa María la Ribera and its Moorish kiosk are real places; the
 // bakery and the beach are made up. Doña Chayo's opinion is her own and
 // balanced (some changes good, some not).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { IMPF, NO_IMPF_SLIPS, PARA, at, times } from "./a2";
@@ -351,6 +351,7 @@ const L03: Lesson = {
       "Las dos cosas: le gusta ver la colonia con vida, pero le da tristeza no ver a sus vecinos.",
       "Both: *unos sí y otros no*. She likes the life and the new businesses, and misses her old neighbours.",
     ),
+    bank("U33.L03.a11", "G52", "Antes de escribir, ordena una idea en tus dos columnas: *En 1975 ___ un cine; ahora hay departamentos.*", ["hubo", "había", "hay"], 1, "Para describir cómo era antes, imperfecto: *había un cine*.", { wrong: { 0: { feedback: "Es una descripción del pasado, no un hecho puntual: *había*.", tag: "preterito-por-habito" } } }),
     own(
       "U33.L03.a09",
       "G52",
