@@ -4,17 +4,27 @@
 import { useState } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { setLifeAreas } from "~/server/functions";
+import { useT, useUiLang, type Es } from "~/lib/ui-language";
 import { errorRef, isOffline } from "~/lib/errors";
 
-function saveError(caught: unknown) {
+function saveError(caught: unknown, t: (en: string, es: Es) => string) {
   const message = caught instanceof Error ? caught.message : "";
   if (/going a little fast/.test(message)) return message;
-  if (isOffline()) return "That didn't save because you seem to be offline. Reconnect and try again.";
+  if (isOffline())
+    return t("That didn't save because you seem to be offline. Reconnect and try again.", [
+      "No se guardó porque parece que no tienes conexión. Vuelve a conectarte e inténtalo otra vez.",
+      "No se guardó porque parece que no tiene conexión. Vuelva a conectarse e inténtelo otra vez.",
+    ]);
   const ref = errorRef(caught);
-  return `That didn't save. Try again in a moment.${ref ? ` (Reference ${ref})` : ""}`;
+  return (
+    t("That didn't save. Try again in a moment.", ["No se guardó. Inténtalo de nuevo en un momento.", "No se guardó. Inténtelo de nuevo en un momento."]) +
+    (ref ? t(` (Reference ${ref})`, ` (Referencia ${ref})`) : "")
+  );
 }
 
 export function LifeAreasChoice({ chosen: initial, options }: { chosen: string[]; options: { id: string; es: string; en: string }[] }) {
+  const t = useT();
+  const lang = useUiLang();
   const router = useRouter();
   const [chosen, setChosen] = useState<string[]>(initial);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -34,13 +44,13 @@ export function LifeAreasChoice({ chosen: initial, options }: { chosen: string[]
     } catch (caught) {
       setChosen(previous);
       setStatus("error");
-      setError(saveError(caught));
+      setError(saveError(caught, t));
     }
   };
 
   return (
     <fieldset>
-      <legend className="sr-only">Parts of your life</legend>
+      <legend className="sr-only">{t("Parts of your life", ["Partes de tu vida", "Partes de su vida"])}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => {
           const on = chosen.includes(o.id);
@@ -53,24 +63,24 @@ export function LifeAreasChoice({ chosen: initial, options }: { chosen: string[]
             >
               <input type="checkbox" className="sr-only" checked={on} onChange={() => void toggle(o.id)} />
               <span lang="es">{o.es}</span>
-              <span className={on ? "text-paper/70" : "text-ink-faint"}>· {o.en}</span>
+              {lang === "en" ? <span className={on ? "text-paper/70" : "text-ink-faint"}>· {o.en}</span> : null}
             </label>
           );
         })}
       </div>
       <p className="mt-3 min-h-[1.4em] text-[0.86rem] text-ink-faint" role="status" aria-live="polite">
         {status === "saving" ? (
-          "Saving…"
+          t("Saving…", "Guardando…")
         ) : status === "saved" ? (
           chosen.length ? (
             <>
-              Saved.{" "}
+              {t("Saved.", "Guardado.")}{" "}
               <Link to="/tema/$groupId" params={{ groupId: "mi-mundo" }} className="text-ink underline decoration-rule underline-offset-4 hover:text-terracotta">
-                Open Mi mundo
+                {t("Open Mi mundo", ["Abre Mi mundo", "Abra Mi mundo"])}
               </Link>
             </>
           ) : (
-            "Saved. Mi mundo is hidden until you choose something."
+            t("Saved. Mi mundo is hidden until you choose something.", ["Guardado. Mi mundo queda oculto hasta que elijas algo.", "Guardado. Mi mundo queda oculto hasta que elija algo."])
           )
         ) : status === "error" ? (
           <span className="text-terracotta">{error}</span>

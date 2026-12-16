@@ -31,7 +31,8 @@ import { MAX_ENTRY_CHARS } from "./journal-store.server";
 import { MY_WORLD_ID, getMyWorldData, getThemeData, getThemesData, sortRound, submitSortData } from "./themes.server";
 import { LIFE_AREAS, isLifeArea } from "~/lib/vocabulary/my-world";
 import { SAVE_SOURCES, listSavedWordsData, saveWordData, unsaveWordData, wordsInEntryData, type SaveSource } from "./saved-words.server";
-import { loadLifeAreas, loadSessionLength, saveLifeAreas, saveSessionLength } from "./preferences.server";
+import { loadLifeAreas, loadSessionLength, loadUiPrefs, saveLifeAreas, saveSessionLength, saveUiPrefs } from "./preferences.server";
+import { isAddress, isInterfaceLanguage, type Address, type InterfaceLanguage } from "~/lib/ui-prefs";
 import { isSessionLength } from "~/lib/session-length";
 import { loadPlacement } from "./placement-result.server";
 import { getTodayFactsData } from "./today.server";
@@ -288,6 +289,24 @@ export const setSessionLength = createServerFn({ method: "POST" })
     withFriendlyErrors("preferences", () => {
       const isNew = readLearnerId() === null;
       return saveSessionLength(ensureLearnerId(), isNew, data.length);
+    }),
+  );
+
+// Interface language and tú/usted (D2; template review fix 5). Read on every
+// page by the root route; saved from Ajustes.
+export const getUiPrefs = createServerFn({ method: "GET" }).handler(() => withFriendlyErrors("preferences", () => loadUiPrefs(readLearnerId())));
+
+export const setUiPrefs = createServerFn({ method: "POST" })
+  .validator((data: { address?: string; language?: string }) => {
+    if (!data || (data.address === undefined && data.language === undefined)) throw new Error("Nothing to change");
+    if (data.address !== undefined && !isAddress(data.address)) throw new Error("Unknown choice");
+    if (data.language !== undefined && !isInterfaceLanguage(data.language)) throw new Error("Unknown language");
+    return { address: data.address as Address | undefined, language: data.language as InterfaceLanguage | undefined };
+  })
+  .handler(({ data }) =>
+    withFriendlyErrors("preferences", () => {
+      const isNew = readLearnerId() === null;
+      return saveUiPrefs(ensureLearnerId(), isNew, data);
     }),
   );
 

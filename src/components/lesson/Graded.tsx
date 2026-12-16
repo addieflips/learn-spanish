@@ -11,6 +11,10 @@ import { localDate } from "~/lib/dates";
 import { errorRef, isOffline } from "~/lib/errors";
 import type { ActivityResponse } from "~/lib/curriculum/grade";
 import type { AnswerResult, PublicActivity, ReadingVersion } from "~/server/lessons.server";
+import { useT, type Es } from "~/lib/ui-language";
+
+type T = (en: string, es: Es) => string;
+const english: T = (en) => en;
 
 export type GradedPublicActivity = Exclude<PublicActivity, { kind: "explain" } | { kind: "wrapup" }>;
 
@@ -27,14 +31,23 @@ export interface SubmittedAnswer {
 // ---------------------------------------------------------------------------
 // Saving
 
-export function friendlyError(caught: unknown, what: string) {
+/** `what` names the thing that didn't save: English, or [English, Spanish] with `t` for the learner's interface. */
+export function friendlyError(caught: unknown, what: string | readonly [en: string, es: Es], t: T = english) {
   console.error("[sobremesa] lesson save failed", caught);
   const ref = errorRef(caught);
   const message = caught instanceof Error ? caught.message : "";
   if (/going a little fast/.test(message)) return message;
+  const [en, es] = typeof what === "string" ? [what, what] : what;
+  const whatEs = t("", es);
   return isOffline()
-    ? `${what} didn't save because you seem to be offline. Your place is kept: reconnect and try again.`
-    : `${what} didn't save. Your place is kept, so try again in a moment.${ref ? ` (Reference ${ref})` : ""}`;
+    ? t(`${en} didn't save because you seem to be offline. Your place is kept: reconnect and try again.`, [
+        `${whatEs} no se guardó porque parece que no tienes conexión. Tu lugar se mantiene: vuelve a conectarte e inténtalo otra vez.`,
+        `${whatEs} no se guardó porque parece que no tiene conexión. Su lugar se mantiene: vuelva a conectarse e inténtelo otra vez.`,
+      ])
+    : t(`${en} didn't save. Your place is kept, so try again in a moment.`, [
+        `${whatEs} no se guardó. Tu lugar se mantiene, así que inténtalo de nuevo en un momento.`,
+        `${whatEs} no se guardó. Su lugar se mantiene, así que inténtelo de nuevo en un momento.`,
+      ]) + (ref ? t(` (Reference ${ref})`, ` (Referencia ${ref})`) : "");
 }
 
 export function PrimaryButton({
@@ -90,7 +103,7 @@ export function GradedView({
   loadReading,
   onAnswered,
   onDone,
-  doneLabel = "Continue",
+  doneLabel,
   children,
 }: {
   activity: GradedPublicActivity;
@@ -105,6 +118,7 @@ export function GradedView({
   /** Shown under the heading (e.g. where a review item comes from). */
   children?: ReactNode;
 }) {
+  const t = useT();
   const [response, setResponse] = useState<ActivityResponse | null>(null);
   const [helpUsed, setHelpUsed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -134,7 +148,7 @@ export function GradedView({
       setReading(await loadReading());
       headingRef.current?.focus();
     } catch (caught) {
-      setError(friendlyError(caught, "The written version"));
+      setError(friendlyError(caught, ["The written version", "La versión escrita"], t));
     } finally {
       setReadingBusy(false);
     }
@@ -143,7 +157,7 @@ export function GradedView({
   const check = async () => {
     if (!response || busy || result) return;
     if (listening && plays === 0) {
-      setError("Press Listen first: this one is answered from what you hear.");
+      setError(t("Press Listen first: this one is answered from what you hear.", ["Primero pulsa Escuchar: esta se responde con lo que oyes.", "Primero pulse Escuchar: esta se responde con lo que oye."]));
       return;
     }
     setBusy(true);
@@ -160,7 +174,7 @@ export function GradedView({
       setResult(r);
       onAnswered(r.correct);
     } catch (caught) {
-      setError(friendlyError(caught, "That answer"));
+      setError(friendlyError(caught, ["That answer", "Esa respuesta"], t));
     } finally {
       setBusy(false);
     }
@@ -185,11 +199,11 @@ export function GradedView({
       {children}
       {activity.readingVersion ? (
         <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
-          Reading version · the audio for this step is still being checked
+          {t("Reading version · the audio for this step is still being checked", "Versión para leer · el audio de este paso aún se está revisando")}
         </p>
       ) : reading ? (
         <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
-          Reading version · saved as reading practice, not listening
+          {t("Reading version · saved as reading practice, not listening", "Versión para leer · se guarda como práctica de lectura, no de escucha")}
         </p>
       ) : null}
       {listening && activity.listen ? (
@@ -207,7 +221,10 @@ export function GradedView({
           />
           {!result ? (
             <p className="mt-1 text-[0.85rem] text-ink-soft">
-              Listening again or slowly is fine. The answer is then saved as practice with help.
+              {t("Listening again or slowly is fine. The answer is then saved as practice with help.", [
+                "Puedes volver a escuchar o escuchar despacio. La respuesta se guarda entonces como práctica con ayuda.",
+                "Puede volver a escuchar o escuchar despacio. La respuesta se guarda entonces como práctica con ayuda.",
+              ])}
             </p>
           ) : null}
           {!result ? (
@@ -217,7 +234,9 @@ export function GradedView({
               disabled={readingBusy}
               className={`mt-3 text-left text-[0.88rem] underline underline-offset-4 hover:text-terracotta ${audioFailed ? "font-medium text-ink decoration-terracotta" : "text-ink-soft decoration-rule"}`}
             >
-              {readingBusy ? "Opening the written version…" : "Can't listen right now? Read it instead"}
+              {readingBusy
+                ? t("Opening the written version…", "Abriendo la versión escrita…")
+                : t("Can't listen right now? Read it instead", ["¿No puedes escuchar ahora? Léelo", "¿No puede escuchar ahora? Léalo"])}
             </button>
           ) : null}
         </div>
@@ -232,7 +251,7 @@ export function GradedView({
           <p lang="en" className="display break-words text-[2rem] leading-tight tracking-wide sm:text-[2.4rem]">
             «{cue}»
           </p>
-          <figcaption className="mt-1 text-[0.85rem] text-ink-soft">Pronunciation guide · capitals mark the strong syllable</figcaption>
+          <figcaption className="mt-1 text-[0.85rem] text-ink-soft">{t("Pronunciation guide · capitals mark the strong syllable", "Guía de pronunciación · las mayúsculas marcan la sílaba fuerte")}</figcaption>
         </figure>
       ) : cue ? (
         <p lang="es" className="display mt-5 break-words rounded-[4px] border border-rule bg-card px-5 py-6 text-center text-[2rem] leading-tight sm:text-[2.6rem]">
@@ -255,11 +274,11 @@ export function GradedView({
             type="submit"
             className="letterpress inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1rem] text-paper transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
           >
-            {doneLabel} <span aria-hidden="true">→</span>
+            {doneLabel ?? t("Continue", ["Sigue", "Siga"])} <span aria-hidden="true">→</span>
           </button>
         ) : (
           <PrimaryButton type="submit" disabled={!response} busy={busy}>
-            {busy ? "Checking…" : "Check"}
+            {busy ? t("Checking…", "Comprobando…") : t("Check", ["Comprueba", "Compruebe"])}
           </PrimaryButton>
         )}
       </div>
@@ -269,6 +288,7 @@ export function GradedView({
 }
 
 function Feedback({ result, counts, helpUsed, selfCheck }: { result: AnswerResult; counts: boolean; helpUsed: boolean; selfCheck?: boolean }) {
+  const t = useT();
   return (
     <div
       className="slide-in mt-6 rounded-[4px] border bg-card px-5 py-4"
@@ -277,16 +297,16 @@ function Feedback({ result, counts, helpUsed, selfCheck }: { result: AnswerResul
       role="status"
     >
       <p className="display text-[1.35rem]" style={{ color: result.correct ? "var(--color-olive)" : "var(--color-terracotta)" }}>
-        {selfCheck ? (result.correct ? "¡Muy bien!" : "Good practice") : result.correct ? "¡Muy bien!" : "Not quite"}
+        {result.correct ? "¡Muy bien!" : selfCheck ? t("Good practice", "Buena práctica") : t("Not quite", "Casi")}
       </p>
       {result.transcript ? (
         <p className="mt-1.5 text-ink">
-          You heard: <span lang="es" className="display-italic text-[1.15rem]">{result.transcript}</span>
+          {t("You heard:", ["Escuchaste:", "Escuchó:"])} <span lang="es" className="display-italic text-[1.15rem]">{result.transcript}</span>
         </p>
       ) : null}
       {!result.correct && !selfCheck ? (
         <p className="mt-1.5 text-ink">
-          The answer: <span lang="es" className="display-italic text-[1.15rem]">{result.expected}</span>
+          {t("The answer:", "La respuesta:")} <span lang="es" className="display-italic text-[1.15rem]">{result.expected}</span>
         </p>
       ) : null}
       {result.feedback ? (
@@ -299,32 +319,37 @@ function Feedback({ result, counts, helpUsed, selfCheck }: { result: AnswerResul
       </p>
       {result.model ? (
         <div className="mt-3 border-t border-rule pt-3">
-          <p className="text-[0.92rem] text-ink">Now listen to the model and compare. One thing to fix is plenty.</p>
-          <ListenControls clip={result.model} label="Listen to the model" />
+          <p className="text-[0.92rem] text-ink">
+            {t("Now listen to the model and compare. One thing to fix is plenty.", [
+              "Ahora escucha el modelo y compara. Con una cosa que corregir basta.",
+              "Ahora escuche el modelo y compare. Con una cosa que corregir basta.",
+            ])}
+          </p>
+          <ListenControls clip={result.model} label={t("Listen to the model", ["Escucha el modelo", "Escuche el modelo"])} />
         </div>
       ) : null}
       {result.journalEntryId ? (
         <p className="mt-3 text-[0.95rem] text-ink">
-          Your text is saved in your journal.{" "}
+          {t("Your text is saved in your journal.", ["Tu texto está guardado en tu diario.", "Su texto está guardado en su diario."])}{" "}
           <Link
             to="/journal/$entryId"
             params={{ entryId: result.journalEntryId }}
             target="_blank"
             className="underline decoration-rule underline-offset-4 hover:text-terracotta"
           >
-            Open it
+            {t("Open it", ["Ábrelo", "Ábralo"])}
           </Link>{" "}
-          any time to read it again or keep working on it.
+          {t("any time to read it again or keep working on it.", "cuando quieras para releerlo o seguir trabajándolo.")}
         </p>
       ) : null}
       <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-faint">
         {result.countsTowardMastery
-          ? "Saved as evidence · mastery needs success on several different days"
+          ? t("Saved as evidence · mastery needs success on several different days", "Guardado como evidencia · el dominio necesita aciertos en varios días distintos")
           : !counts
-            ? "Practice · helps you learn, doesn't count toward mastery"
+            ? t("Practice · helps you learn, doesn't count toward mastery", "Práctica · ayuda a aprender, no cuenta para el dominio")
             : helpUsed
-              ? "Answered with help · saved as guided practice"
-              : "Saved · this comes back in review"}
+              ? t("Answered with help · saved as guided practice", "Respondida con ayuda · guardada como práctica guiada")
+              : t("Saved · this comes back in review", "Guardado · esto vuelve en el repaso")}
       </p>
     </div>
   );
@@ -459,6 +484,7 @@ const SPECIAL = ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"];
 
 /** Buttons that type Spanish letters a keyboard may not have. A keyboard, not a hint. */
 export function SpecialKeys({ target, disabled }: { target: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>; disabled: boolean }) {
+  const t = useT();
   const [upper, setUpper] = useState(false);
   const insert = (ch: string) => {
     const input = target.current;
@@ -475,7 +501,7 @@ export function SpecialKeys({ target, disabled }: { target: React.RefObject<HTML
     input.setSelectionRange(start + 1, start + 1);
   };
   return (
-    <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Spanish letters">
+    <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("Spanish letters", "Letras del español")}>
       {SPECIAL.map((ch) => {
         const letter = upper ? ch.toLocaleUpperCase("es") : ch;
         return (
@@ -485,7 +511,7 @@ export function SpecialKeys({ target, disabled }: { target: React.RefObject<HTML
             disabled={disabled}
             onClick={() => insert(letter)}
             className="min-h-[40px] min-w-[40px] rounded-[3px] border border-rule bg-card px-2 text-[1.05rem] text-ink transition-colors hover:border-ink-faint disabled:opacity-40"
-            aria-label={`Type ${letter}`}
+            aria-label={t(`Type ${letter}`, `Escribir ${letter}`)}
           >
             {letter}
           </button>
@@ -519,6 +545,7 @@ function TypeInput({
   onChange: (r: ActivityResponse | null) => void;
   onHelp: () => void;
 }) {
+  const t = useT();
   const [text, setText] = useState("");
   const [hintOpen, setHintOpen] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
@@ -538,7 +565,7 @@ function TypeInput({
         </p>
       ) : null}
       <label className="block">
-        <span className="sr-only">Your answer</span>
+        <span className="sr-only">{t("Your answer", ["Tu respuesta", "Su respuesta"])}</span>
         {activity.long ? (
           // A short text: up to 3,000 characters, or the activity's own limit (6,000 at most, CC1-7).
           <textarea
@@ -551,7 +578,7 @@ function TypeInput({
             autoCorrect="off"
             spellCheck={false}
             rows={6}
-            placeholder={activity.placeholder ?? "your text"}
+            placeholder={activity.placeholder ?? t("your text", ["tu texto", "su texto"])}
             maxLength={activity.maxChars ?? 3000}
             onChange={(e) => change(e.target.value)}
             className={`${inputClass} resize-y leading-relaxed`}
@@ -566,20 +593,20 @@ function TypeInput({
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
-            placeholder={activity.placeholder ?? "your answer"}
+            placeholder={activity.placeholder ?? t("your answer", ["tu respuesta", "su respuesta"])}
             maxLength={200}
             onChange={(e) => change(e.target.value)}
             className={inputClass}
           />
         )}
       </label>
-      {activity.long ? <p className="mt-1 text-right text-[0.85rem] text-ink-faint">{text.trim() ? text.trim().split(/\s+/).length : 0} words</p> : null}
+      {activity.long ? <p className="mt-1 text-right text-[0.85rem] text-ink-faint">{text.trim() ? text.trim().split(/\s+/).length : 0} {t("words", "palabras")}</p> : null}
       <SpecialKeys target={activity.long ? areaRef : ref} disabled={disabled} />
       {activity.hint ? (
         <div className="mt-3">
           {hintOpen ? (
             <p className="text-[0.95rem] text-ink-soft" role="status">
-              <span className="eyebrow mr-2 text-marigold">Hint</span>
+              <span className="eyebrow mr-2 text-marigold">{t("Hint", "Pista")}</span>
               <RichText text={activity.hint} />
             </p>
           ) : (
@@ -592,7 +619,7 @@ function TypeInput({
               }}
               className="text-[0.9rem] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink disabled:opacity-40"
             >
-              Show a hint (the answer then counts as practice)
+              {t("Show a hint (the answer then counts as practice)", "Ver una pista (la respuesta cuenta entonces como práctica)")}
             </button>
           )}
         </div>
@@ -610,6 +637,7 @@ function OrderInput({
   disabled: boolean;
   onChange: (r: ActivityResponse | null) => void;
 }) {
+  const t = useT();
   const [placed, setPlaced] = useState<string[]>([]);
   const remaining = activity.items.filter((item) => !placed.includes(item));
   const update = (next: string[]) => {
@@ -619,13 +647,13 @@ function OrderInput({
   return (
     <div>
       <p className="eyebrow text-ink-faint" id={`${activity.id}-order`}>
-        Your order
+        {t("Your order", ["Tu orden", "Su orden"])}
       </p>
       <ol
         aria-labelledby={`${activity.id}-order`}
         className="mt-2 flex min-h-[58px] flex-wrap gap-2 rounded-[4px] border border-dashed border-rule bg-paper-deep/40 p-2.5"
       >
-        {placed.length === 0 ? <li className="self-center px-2 text-[0.9rem] text-ink-faint">Tap the words below in order.</li> : null}
+        {placed.length === 0 ? <li className="self-center px-2 text-[0.9rem] text-ink-faint">{t("Tap the words below in order.", ["Toca las palabras de abajo en orden.", "Toque las palabras de abajo en orden."])}</li> : null}
         {placed.map((item, i) => (
           <li key={item}>
             <button
@@ -633,7 +661,7 @@ function OrderInput({
               disabled={disabled}
               onClick={() => update(placed.filter((p) => p !== item))}
               className="min-h-[44px] rounded-[3px] border border-ink/30 bg-card px-3.5 text-[1.05rem] text-ink"
-              aria-label={`${i + 1}: ${item}. Tap to take it back.`}
+              aria-label={t(`${i + 1}: ${item}. Tap to take it back.`, [`${i + 1}: ${item}. Tócala para quitarla.`, `${i + 1}: ${item}. Tóquela para quitarla.`])}
             >
               <span className="mr-1.5 font-mono text-[0.7rem] text-ink-faint">{i + 1}</span>
               <span lang="es">{item}</span>
@@ -641,7 +669,7 @@ function OrderInput({
           </li>
         ))}
       </ol>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Words to place">
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("Words to place", "Palabras para colocar")}>
         {remaining.map((item) => (
           <button
             key={item}
@@ -669,6 +697,7 @@ function SpellInput({
   onChange: (r: ActivityResponse | null) => void;
   onHelp: () => void;
 }) {
+  const t = useT();
   const [word, setWord] = useState("");
   const [spelling, setSpelling] = useState("");
   const [namesOpen, setNamesOpen] = useState(false);
@@ -693,7 +722,7 @@ function SpellInput({
             disabled={disabled}
             autoComplete="given-name"
             maxLength={60}
-            placeholder="your first name"
+            placeholder={t("your first name", ["tu nombre", "su nombre"])}
             onChange={(e) => {
               setWord(e.target.value);
               emit(e.target.value, spelling);
@@ -703,7 +732,7 @@ function SpellInput({
         </label>
       ) : (
         <p className="text-ink-soft">
-          Spell: <span lang="es" className="display text-[1.8rem] text-ink">{activity.target}</span>
+          {t("Spell:", ["Deletrea:", "Deletree:"])} <span lang="es" className="display text-[1.8rem] text-ink">{activity.target}</span>
         </p>
       )}
       <label className="block">
@@ -727,7 +756,10 @@ function SpellInput({
         />
       </label>
       <p id={`${activity.id}-spell-help`} className="text-[0.88rem] text-ink-soft">
-        Write each letter's Spanish name, separated by commas.
+        {t("Write each letter's Spanish name, separated by commas.", [
+          "Escribe el nombre de cada letra en español, separados por comas.",
+          "Escriba el nombre de cada letra en español, separados por comas.",
+        ])}
       </p>
       <SpecialKeys target={spellRef} disabled={disabled} />
       {namesOpen ? (
@@ -745,7 +777,7 @@ function SpellInput({
           }}
           className="text-[0.9rem] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink disabled:opacity-40"
         >
-          Show the letter names (the answer then counts as practice)
+          {t("Show the letter names (the answer then counts as practice)", "Ver los nombres de las letras (la respuesta cuenta entonces como práctica)")}
         </button>
       )}
     </div>

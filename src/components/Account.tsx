@@ -4,6 +4,7 @@ import type { User } from "firebase/auth";
 import { authErrorMessage, loadAuth } from "~/lib/firebase-client";
 import { AUTH_ENABLED } from "~/lib/firebase-config";
 import { signIn as linkAccount, signOut as unlinkAccount } from "~/server/functions";
+import { useEs, useT } from "~/lib/ui-language";
 
 // Account and sign-in. Per the Foundation blueprint §9.5 rule 1, the account
 // lives in Me → Ajustes, not in a header menu; the provider below keeps the
@@ -137,6 +138,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
 /** The account section of Me → Ajustes: sign in when signed out; who you are and sign out when signed in. */
 export function AccountPanel() {
+  const t = useT();
   const { enabled, ready, user, linkFailed, retryLink, signOut } = useAccount();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(false);
@@ -145,14 +147,17 @@ export function AccountPanel() {
   if (!enabled) {
     return (
       <p className="text-ink-soft">
-        Accounts aren't switched on for this site yet. Your progress is saved to this browser.
+        {t("Accounts aren't switched on for this site yet. Your progress is saved to this browser.", [
+          "Las cuentas aún no están activadas en este sitio. Tu progreso se guarda en este navegador.",
+          "Las cuentas aún no están activadas en este sitio. Su progreso se guarda en este navegador.",
+        ])}
       </p>
     );
   }
 
   if (!ready) {
     return (
-      <div aria-busy="true" aria-label="Checking whether you're signed in">
+      <div aria-busy="true" aria-label={t("Checking whether you're signed in", ["Comprobando si iniciaste sesión", "Comprobando si inició sesión"])}>
         <div className="h-4 w-48 animate-pulse rounded bg-paper-deep" />
         <div className="mt-4 h-10 w-36 animate-pulse rounded-full bg-paper-deep/70" />
       </div>
@@ -162,44 +167,51 @@ export function AccountPanel() {
   if (!user) {
     return (
       <div>
-        <p className="font-medium text-ink">You're not signed in</p>
+        <p className="font-medium text-ink">{t("You're not signed in", ["No has iniciado sesión", "No ha iniciado sesión"])}</p>
         <p className="mt-1.5 max-w-lg text-ink-soft">
-          Your progress is saved to this browser. Sign in to keep it in an account, so it follows you to your phone and
-          any computer. What you've studied here comes with you.
+          {t(
+            "Your progress is saved to this browser. Sign in to keep it in an account, so it follows you to your phone and any computer. What you've studied here comes with you.",
+            [
+              "Tu progreso se guarda en este navegador. Inicia sesión para guardarlo en una cuenta, así te acompaña al teléfono y a cualquier computadora. Lo que has estudiado aquí se va contigo.",
+              "Su progreso se guarda en este navegador. Inicie sesión para guardarlo en una cuenta, así lo acompaña al teléfono y a cualquier computadora. Lo que ha estudiado aquí se va con usted.",
+            ],
+          )}
         </p>
         <button
           type="button"
           onClick={() => dialogRef.current?.showModal()}
           className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-ink px-6 py-2.5 text-paper transition-transform duration-200 hover:-translate-y-0.5"
         >
-          Sign in or create an account
+          {t("Sign in or create an account", ["Inicia sesión o crea una cuenta", "Inicie sesión o cree una cuenta"])}
         </button>
         <SignInDialog dialogRef={dialogRef} />
       </div>
     );
   }
 
-  const label = user.displayName || user.email || "Your account";
+  const label = user.displayName || user.email || t("Your account", ["Tu cuenta", "Su cuenta"]);
   return (
     <div>
-      <p className="eyebrow text-ink-faint">Signed in as</p>
+      <p className="eyebrow text-ink-faint">{t("Signed in as", "Sesión iniciada como")}</p>
       <p className="mt-1 break-all text-[1.02rem] text-ink">{user.email ?? label}</p>
       {linkFailed ? (
         <div role="alert" className="mt-4 max-w-lg rounded-[3px] border border-terracotta/40 bg-terracotta/10 px-4 py-3">
           <p className="text-[0.92rem] text-ink">
-            You're signed in, but we couldn't connect your progress to this account yet. Answers still save to this
-            browser.
+            {t("You're signed in, but we couldn't connect your progress to this account yet. Answers still save to this browser.", [
+              "Iniciaste sesión, pero aún no pudimos conectar tu progreso a esta cuenta. Las respuestas se siguen guardando en este navegador.",
+              "Inició sesión, pero aún no pudimos conectar su progreso a esta cuenta. Las respuestas se siguen guardando en este navegador.",
+            ])}
           </p>
           <button
             type="button"
             onClick={() => void retryLink()}
             className="mt-2 min-h-[44px] text-[0.92rem] text-terracotta underline underline-offset-4"
           >
-            Try again
+            {t("Try again", ["Inténtalo de nuevo", "Inténtelo de nuevo"])}
           </button>
         </div>
       ) : (
-        <p className="mt-2 text-ink-soft">Your progress is saved to this account on every device.</p>
+        <p className="mt-2 text-ink-soft">{t("Your progress is saved to this account on every device.", ["Tu progreso se guarda en esta cuenta en todos tus dispositivos.", "Su progreso se guarda en esta cuenta en todos sus dispositivos."])}</p>
       )}
       {error ? (
         <p role="alert" className="mt-3 text-[0.9rem] text-terracotta">
@@ -216,20 +228,22 @@ export function AccountPanel() {
             await signOut();
           } catch (e) {
             console.error("[sobremesa] signing out failed", e);
-            setError("We couldn't sign you out just now. Please try again in a moment.");
+            setError(t("We couldn't sign you out just now. Please try again in a moment.", ["No pudimos cerrar tu sesión ahora. Inténtalo de nuevo en un momento.", "No pudimos cerrar su sesión ahora. Inténtelo de nuevo en un momento."]));
           } finally {
             setBusy(false);
           }
         }}
         className="mt-5 inline-flex min-h-[44px] items-center rounded-full border border-rule px-6 py-2.5 text-ink-soft transition-colors hover:border-ink-faint hover:text-ink disabled:opacity-60"
       >
-        {busy ? "Signing out…" : "Sign out"}
+        {busy ? t("Signing out…", "Cerrando sesión…") : t("Sign out", "Cerrar sesión")}
       </button>
     </div>
   );
 }
 
 function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement | null> }) {
+  const es = useEs();
+  const t = useT();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -267,7 +281,7 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
       const [fb, auth] = await Promise.all([import("firebase/auth"), loadAuth()]);
       if (mode === "reset") {
         await fb.sendPasswordResetEmail(auth, email);
-        setNotice("Check your email for a link to set a new password.");
+        setNotice(t("Check your email for a link to set a new password.", ["Revisa tu email: te llegará un enlace para poner una contraseña nueva.", "Revise su email: le llegará un enlace para poner una contraseña nueva."]));
         setMode("signin");
       } else if (mode === "signup") {
         await fb.createUserWithEmailAndPassword(auth, email, password);
@@ -283,7 +297,12 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
     }
   }
 
-  const title = mode === "signup" ? "Create an account" : mode === "reset" ? "Reset your password" : "Sign in";
+  const title =
+    mode === "signup"
+      ? t("Create an account", ["Crea una cuenta", "Cree una cuenta"])
+      : mode === "reset"
+        ? t("Reset your password", ["Cambia tu contraseña", "Cambie su contraseña"])
+        : t("Sign in", "Iniciar sesión");
 
   return (
     <dialog
@@ -297,7 +316,7 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
       <div className="px-6 pb-6 pt-6 sm:px-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="eyebrow text-terracotta">Tu cuenta</p>
+            <p className="eyebrow text-terracotta">{es(["Tu cuenta", "Su cuenta"])}</p>
             <h2 id="signin-title" className="display mt-1.5 text-[1.9rem] leading-none">
               {title}
             </h2>
@@ -305,15 +324,20 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
           <button
             type="button"
             onClick={close}
-            aria-label="Close"
+            aria-label={t("Close", "Cerrar")}
             className="-mr-2 flex h-8 w-8 items-center justify-center rounded-full text-ink-faint hover:bg-paper-deep hover:text-ink"
           >
             ×
           </button>
         </div>
         <p className="mt-3 text-[0.9rem] text-ink-soft">
-          Save your progress to an account so it follows you to your phone and any computer. What you've studied in
-          this browser comes with you.
+          {t(
+            "Save your progress to an account so it follows you to your phone and any computer. What you've studied in this browser comes with you.",
+            [
+              "Guarda tu progreso en una cuenta para que te acompañe al teléfono y a cualquier computadora. Lo que has estudiado en este navegador se va contigo.",
+              "Guarde su progreso en una cuenta para que lo acompañe al teléfono y a cualquier computadora. Lo que ha estudiado en este navegador se va con usted.",
+            ],
+          )}
         </p>
 
         {mode !== "reset" ? (
@@ -325,7 +349,7 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
               className="mt-5 flex w-full items-center justify-center gap-3 rounded-full border border-rule bg-paper px-5 py-2.5 text-[0.95rem] transition-colors hover:border-ink-faint disabled:opacity-60"
             >
               <GoogleMark />
-              Continue with Google
+              {t("Continue with Google", ["Sigue con Google", "Siga con Google"])}
             </button>
             <div className="my-5 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">
               <span className="h-px flex-1 bg-rule" />o con email<span className="h-px flex-1 bg-rule" />
@@ -347,7 +371,7 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
           </label>
           {mode !== "reset" ? (
             <label className="flex flex-col gap-1.5 text-[0.85rem] text-ink-soft">
-              Password
+              {t("Password", "Contraseña")}
               <input
                 type="password"
                 required
@@ -370,7 +394,13 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
             disabled={busy}
             className="mt-1 rounded-full bg-ink px-5 py-2.5 text-[0.95rem] text-paper transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
-            {busy ? "One moment…" : mode === "signup" ? "Create account" : mode === "reset" ? "Send reset link" : "Sign in"}
+            {busy
+              ? t("One moment…", "Un momento…")
+              : mode === "signup"
+                ? t("Create account", "Crear cuenta")
+                : mode === "reset"
+                  ? t("Send reset link", "Enviar enlace")
+                  : t("Sign in", "Iniciar sesión")}
           </button>
         </form>
 
@@ -378,15 +408,15 @@ function SignInDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElem
           {mode === "signin" ? (
             <>
               <button type="button" className="text-ink-soft underline-offset-4 hover:underline" onClick={() => setMode("signup")}>
-                New here? Create an account
+                {t("New here? Create an account", ["¿Eres nuevo? Crea una cuenta", "¿Es nuevo? Cree una cuenta"])}
               </button>
               <button type="button" className="text-ink-faint underline-offset-4 hover:underline" onClick={() => setMode("reset")}>
-                Forgot password?
+                {t("Forgot password?", ["¿Olvidaste la contraseña?", "¿Olvidó la contraseña?"])}
               </button>
             </>
           ) : (
             <button type="button" className="text-ink-soft underline-offset-4 hover:underline" onClick={() => setMode("signin")}>
-              Back to sign in
+              {t("Back to sign in", "Volver a iniciar sesión")}
             </button>
           )}
         </div>

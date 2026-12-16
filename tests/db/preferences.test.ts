@@ -163,3 +163,64 @@ describe("review fits the session length", () => {
     }
   });
 });
+
+describe("tú/usted and the Spanish interface (D2)", () => {
+  async function chooseUi(change: { address?: "tu" | "usted"; language?: "en" | "es" }) {
+    const isNew = readLearnerId() === null;
+    return prefs.saveUiPrefs(ensureLearnerId(), isNew, change);
+  }
+  async function markLesson(lessonId: string, status: "en-curso" | "terminada") {
+    const { lesson } = LESSONS_BY_ID.get(lessonId)!;
+    await q(
+      `INSERT INTO lesson_progress (learner_id, lesson_id, status, current_activity, content_version, completed_at, times_completed)
+       VALUES ($1, $2, $3, NULL, $4, now(), 1)`,
+      [learner(), lessonId, status, lesson.version],
+    );
+  }
+
+  test("a new learner gets English and tú; tú/usted can be chosen any time", async () => {
+    expect(await prefs.loadUiPrefs(null)).toEqual({ language: "en", address: "tu", spanishAvailable: false });
+    const saved = await chooseUi({ address: "usted" });
+    expect(saved).toEqual({ language: "en", address: "usted", spanishAvailable: false });
+    expect(await prefs.loadUiPrefs(learner())).toEqual(saved);
+  });
+
+  test("Spanish is refused before A2, and nothing is saved", async () => {
+    await chooseUi({ address: "usted" });
+    await markLesson("U15.L11", "terminada");
+    await expect(chooseUi({ language: "es" })).rejects.toThrow(/A2/);
+    expect((await prefs.loadUiPrefs(learner())).language).toBe("en");
+  });
+
+  test("finishing the A1 level check opens Spanish; choosing it keeps tú/usted", async () => {
+    await chooseUi({ address: "usted" });
+    await markLesson("U15.L12", "en-curso");
+    expect(await prefs.reachedA2(learner())).toBe(false);
+    await q(`UPDATE lesson_progress SET status = 'terminada' WHERE learner_id = $1`, [learner()]);
+    expect(await prefs.reachedA2(learner())).toBe(true);
+    expect(await chooseUi({ language: "es" })).toEqual({ language: "es", address: "usted", spanishAvailable: true });
+  });
+
+  test("any A2 lesson started also counts as reaching A2", async () => {
+    const a2 = [...LESSONS_BY_ID.values()].find((l) => l.unit.level === "a2")!;
+    await chooseUi({ address: "tu" });
+    await markLesson(a2.lesson.id, "en-curso");
+    expect((await prefs.loadUiPrefs(learner())).spanishAvailable).toBe(true);
+  });
+
+  test("the choices follow the learner when they sign in, with the session length", async () => {
+    await choose("larga");
+    await markLesson("U15.L12", "terminada");
+    await chooseUi({ address: "usted", language: "es" });
+    await signInData("uid-ui");
+    const prefsNow = await prefs.loadUiPrefs(learner());
+    expect(prefsNow).toMatchObject({ language: "es", address: "usted" });
+    expect(await prefs.loadSessionLength(learner())).toBe("larga");
+  });
+
+  test("the database only accepts known values", async () => {
+    await chooseUi({ address: "tu" });
+    await expect(q(`UPDATE learner_preferences SET address = 'vos' WHERE learner_id = $1`, [learner()])).rejects.toThrow();
+    await expect(q(`UPDATE learner_preferences SET interface_language = 'fr' WHERE learner_id = $1`, [learner()])).rejects.toThrow();
+  });
+});

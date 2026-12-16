@@ -1,3 +1,4 @@
+import { inSpanish, useEs, useT, useUiPrefs } from "~/lib/ui-language";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Azulejo } from "~/components/Azulejo";
 import { ErrorScreen } from "~/components/ErrorScreen";
@@ -35,11 +36,7 @@ export const Route = createFileRoute("/")({
     const summaries = new Map(home.summaries.map((d) => [d.slug, d]));
     const deck = pickNextDeck(home.decks, summaries, home.cardsSeen);
     const summary = summaries.get(deck.slug);
-    return {
-      ...base,
-      review: false,
-      practice: { slug: deck.slug, title: deck.title, english: deck.english, due: summary?.due ?? 0 },
-    };
+    return { ...base, review: false, practice: { slug: deck.slug, title: deck.title, english: deck.english, due: summary?.due ?? 0 } };
   },
   staleTime: 0,
   component: InicioPage,
@@ -53,30 +50,41 @@ function levelLabel(id: NextLesson["unitLevel"]) {
 }
 
 function PracticeCard({ practice }: { practice: { slug: string; title: string; english: string; due: number } }) {
+  const t = useT();
   return (
     <article
       aria-labelledby="next-step-title"
       className="relative overflow-hidden rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-10 sm:py-9"
     >
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-azulejo" />
-      <p className="eyebrow text-azulejo">Every lesson ready so far is finished</p>
+      <p className="eyebrow text-azulejo">
+        {t("Every lesson ready so far is finished", ["Ya terminaste todas las lecciones listas", "Ya terminó todas las lecciones listas"])}
+      </p>
       <h2 id="next-step-title" className="display mt-3 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
-        Keep your words fresh
+        {t("Keep your words fresh", ["Mantén frescas tus palabras", "Mantenga frescas sus palabras"])}
       </h2>
       <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
-        The next unit is in preparation. Until it's ready, a short round in{" "}
+        {t(
+          "The next unit is in preparation. Until it's ready, a short round in",
+          "La siguiente unidad está en preparación. Mientras tanto, una ronda corta de",
+        )}{" "}
         <span lang="es" className="display-italic text-ink">
           {practice.title}
         </span>{" "}
-        ({practice.english.toLowerCase()}) keeps what you've learned from fading.
-        {practice.due > 0 ? ` ${practice.due} ${practice.due === 1 ? "word is" : "words are"} due for review.` : ""}
+        {t(`(${practice.english.toLowerCase()}) keeps what you've learned from fading.`, [
+          "evita que se te olvide lo que aprendiste.",
+          "evita que se le olvide lo que aprendió.",
+        ])}
+        {practice.due > 0
+          ? ` ${practice.due} ${practice.due === 1 ? t("word is due for review.", "palabra toca repasar.") : t("words are due for review.", "palabras tocan repasar.")}`
+          : ""}
       </p>
       <Link
         to="/estudiar/$deckSlug"
         params={{ deckSlug: practice.slug }}
         className="letterpress mt-7 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1.02rem] text-paper transition-transform duration-200 hover:-translate-y-0.5"
       >
-        Practise {practice.title}
+        {t("Practise", ["Practica", "Practique"])} {practice.title}
         <span aria-hidden="true">→</span>
       </Link>
     </article>
@@ -84,25 +92,33 @@ function PracticeCard({ practice }: { practice: { slug: string; title: string; e
 }
 
 function ReviewCard({ sessionLength }: { sessionLength: SessionLength }) {
+  const t = useT();
   return (
     <article
       aria-labelledby="next-step-title"
       className="relative overflow-hidden rounded-[4px] border border-rule bg-card px-6 py-7 sm:px-10 sm:py-9"
     >
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-azulejo" />
-      <p className="eyebrow text-azulejo">Every lesson ready so far is finished</p>
+      <p className="eyebrow text-azulejo">
+        {t("Every lesson ready so far is finished", ["Ya terminaste todas las lecciones listas", "Ya terminó todas las lecciones listas"])}
+      </p>
       <h2 id="next-step-title" lang="es" className="display mt-3 text-[2rem] leading-[1.02] sm:text-[2.6rem]">
         Repaso
       </h2>
       <p className="mt-3 max-w-xl text-[1.02rem] text-ink-soft">
-        The next unit is in preparation. Until it's ready, a short round of typed review brings back what your lessons taught, in a new
-        way each time, so it stays with you.
+        {t(
+          "The next unit is in preparation. Until it's ready, a short round of typed review brings back what your lessons taught, in a new way each time, so it stays with you.",
+          [
+            "La siguiente unidad está en preparación. Mientras tanto, una ronda corta de repaso escrito trae de vuelta lo que enseñaron tus lecciones, cada vez de otra forma, para que no se te olvide.",
+            "La siguiente unidad está en preparación. Mientras tanto, una ronda corta de repaso escrito trae de vuelta lo que enseñaron sus lecciones, cada vez de otra forma, para que no se le olvide.",
+          ],
+        )}
       </p>
       <Link
         to="/repaso"
         className="letterpress mt-7 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-[1.02rem] text-paper transition-transform duration-200 hover:-translate-y-0.5"
       >
-        Start a review · {sessionLengthInfo(sessionLength).minutes} min
+        {t("Start a review", ["Empieza un repaso", "Empiece un repaso"])} · {sessionLengthInfo(sessionLength).minutes} min
         <span aria-hidden="true">→</span>
       </Link>
     </article>
@@ -111,14 +127,25 @@ function ReviewCard({ sessionLength }: { sessionLength: SessionLength }) {
 
 /** The check to skip Pre-A1 (D3), offered quietly under the one next step. */
 function CheckOffer({ inProgress }: { inProgress: boolean }) {
+  const t = useT();
   return (
     <p className="mt-5 max-w-xl text-[0.95rem] text-ink-soft">
-      {inProgress ? "You started the check to skip Foundations. " : "Already read some Spanish? "}
+      {inProgress
+        ? t("You started the check to skip Foundations. ", [
+            "Empezaste la comprobación para saltar los Fundamentos. ",
+            "Empezó la comprobación para saltar los Fundamentos. ",
+          ])
+        : t("Already read some Spanish? ", ["¿Ya lees algo de español? ", "¿Ya lee algo de español? "])}
       <Link
         to="/comprobacion"
         className="inline-flex min-h-[44px] items-center gap-1 text-ink underline decoration-rule underline-offset-4 hover:text-terracotta"
       >
-        {inProgress ? "Pick it up where you left off" : "A short check (10–12 min) can start you further along"}
+        {inProgress
+          ? t("Pick it up where you left off", ["Sigue donde te quedaste", "Siga donde se quedó"])
+          : t("A short check (10–12 min) can start you further along", [
+              "Una comprobación corta (10–12 min) puede ponerte más adelante",
+              "Una comprobación corta (10–12 min) puede ponerlo más adelante",
+            ])}
         <span aria-hidden="true">→</span>
       </Link>
     </p>
@@ -134,6 +161,9 @@ function InicioPage() {
   const brandNew = today.lesson?.brandNew ?? false;
   const resuming = today.lesson?.status === "en-curso";
   const welcomeBack = plan.welcomeBack !== null;
+  const prefs = useUiPrefs();
+  const t = useT();
+  const es = useEs();
 
   return (
     <main>
@@ -152,12 +182,12 @@ function InicioPage() {
                 : plan.current === null
                   ? "Listo por hoy."
                   : welcomeBack
-                    ? "¡Qué gusto verte!"
+                    ? es(["¡Qué gusto verte!", "¡Qué gusto verlo!"])
                     : resuming
-                      ? "Sigue donde te quedaste."
-                      : "Tu plan de hoy."}
+                      ? es(["Sigue donde te quedaste.", "Siga donde se quedó."])
+                      : es(["Tu plan de hoy.", "Su plan de hoy."])}
           </h1>
-          <p className="mt-3 text-[1.02rem] text-ink-soft">
+          <p className={`mt-3 text-[1.02rem] text-ink-soft${inSpanish(prefs) ? " sr-only" : ""}`}>
             {!showPlan
               ? "What comes next."
               : brandNew
@@ -167,8 +197,8 @@ function InicioPage() {
                   : welcomeBack
                     ? "Good to see you. Today eases you back in."
                     : resuming
-                    ? "Carry on where you left off."
-                    : "Your plan for today."}
+                      ? "Carry on where you left off."
+                      : "Your plan for today."}
           </p>
           <div className="mt-8">
             {showPlan ? (
@@ -187,7 +217,7 @@ function InicioPage() {
       <section aria-labelledby="where-you-are" className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="border-t border-rule pt-7">
           <h2 id="where-you-are" className="eyebrow text-ink-faint">
-            Where you are
+            {t("Where you are", ["Dónde vas", "Dónde va"])}
           </h2>
           {nextLesson ? (
             <div className="mt-3">
@@ -211,29 +241,36 @@ function InicioPage() {
                   className="flex-1 text-ink"
                 />
                 <span className="shrink-0 font-mono text-[0.74rem] text-ink-faint">
-                  {nextLesson.lessonsFinished} of {nextLesson.lessonsInUnit} lessons
+                  {nextLesson.lessonsFinished} {t("of", "de")} {nextLesson.lessonsInUnit} {t("lessons", "lecciones")}
                 </span>
               </div>
             </div>
           ) : (
-            <p className="mt-3 text-ink-soft">You've finished every lesson that's ready. New units arrive on Tu camino as they're built.</p>
+            <p className="mt-3 text-ink-soft">
+              {t("You've finished every lesson that's ready. New units arrive on Tu camino as they're built.", [
+                "Terminaste todas las lecciones listas. Las unidades nuevas llegan a Tu camino conforme se construyen.",
+                "Terminó todas las lecciones listas. Las unidades nuevas llegan a Tu camino conforme se construyen.",
+              ])}
+            </p>
           )}
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
             <li>
               <Link to="/camino" className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-soft hover:text-terracotta">
-                See the whole path <span aria-hidden="true">→</span>
+                {t("See the whole path", ["Ve todo el camino", "Vea todo el camino"])} <span aria-hidden="true">→</span>
               </Link>
             </li>
             {nextLesson ? (
               <li>
                 <Link to="/repaso" className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-soft hover:text-terracotta">
-                  Review what you've learned <span aria-hidden="true">→</span>
+                  {t("Review what you've learned", ["Repasa lo que has aprendido", "Repase lo que ha aprendido"])}{" "}
+                  <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ) : null}
             <li>
               <Link to="/vocabulario" className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-soft hover:text-terracotta">
-                Practise words in Vocabulario <span aria-hidden="true">→</span>
+                {t("Practise words in Vocabulario", ["Practica palabras en Vocabulario", "Practique palabras en Vocabulario"])}{" "}
+                <span aria-hidden="true">→</span>
               </Link>
             </li>
           </ul>
@@ -244,8 +281,9 @@ function InicioPage() {
 }
 
 function InicioPending() {
+  const t = useT();
   return (
-    <main aria-busy="true" aria-label="Loading your next step">
+    <main aria-busy="true" aria-label={t("Loading your next step", "Cargando el siguiente paso")}>
       <div className="mx-auto max-w-3xl px-5 pt-16 sm:px-8 sm:pt-20">
         <div className="h-3 w-24 animate-pulse rounded bg-paper-deep" />
         <div className="mt-5 h-12 w-3/4 animate-pulse rounded bg-paper-deep" />

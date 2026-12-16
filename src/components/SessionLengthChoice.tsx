@@ -6,17 +6,26 @@ import { useRouter } from "@tanstack/react-router";
 import { SESSION_LENGTHS, type SessionLength } from "~/lib/session-length";
 import { setSessionLength } from "~/server/functions";
 import { errorRef, isOffline } from "~/lib/errors";
+import { useT, type Es } from "~/lib/ui-language";
 
-function saveError(caught: unknown) {
+function saveError(caught: unknown, t: (en: string, es: Es) => string) {
   const message = caught instanceof Error ? caught.message : "";
   if (/going a little fast/.test(message)) return message;
-  if (isOffline()) return "That didn't save because you seem to be offline. Reconnect and try again.";
+  if (isOffline())
+    return t("That didn't save because you seem to be offline. Reconnect and try again.", [
+      "No se guardó porque parece que no tienes conexión. Vuelve a conectarte e inténtalo otra vez.",
+      "No se guardó porque parece que no tiene conexión. Vuelva a conectarse e inténtelo otra vez.",
+    ]);
   const ref = errorRef(caught);
-  return `That didn't save. Try again in a moment.${ref ? ` (Reference ${ref})` : ""}`;
+  return (
+    t("That didn't save. Try again in a moment.", ["No se guardó. Inténtalo de nuevo en un momento.", "No se guardó. Inténtelo de nuevo en un momento."]) +
+    (ref ? t(` (Reference ${ref})`, ` (Referencia ${ref})`) : "")
+  );
 }
 
 export function SessionLengthChoice({ value, variant }: { value: SessionLength; variant: "compact" | "full" }) {
   const router = useRouter();
+  const t = useT();
   const name = useId();
   const [chosen, setChosen] = useState<SessionLength>(value);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -40,17 +49,23 @@ export function SessionLengthChoice({ value, variant }: { value: SessionLength; 
     } catch (caught) {
       setChosen(previous);
       setStatus("error");
-      setError(saveError(caught));
+      setError(saveError(caught, t));
     }
   };
 
   const message =
-    status === "saving" ? "Saving…" : status === "saved" ? "Saved. Change it whenever you like." : status === "error" ? error : null;
+    status === "saving"
+      ? t("Saving…", "Guardando…")
+      : status === "saved"
+        ? t("Saved. Change it whenever you like.", ["Guardado. Cámbialo cuando quieras.", "Guardado. Cámbielo cuando quiera."])
+        : status === "error"
+          ? error
+          : null;
 
   if (variant === "compact") {
     return (
       <fieldset className="mt-5">
-        <legend className="float-left mr-3 flex min-h-[40px] items-center text-[0.95rem] text-ink-soft">Time today</legend>
+        <legend className="float-left mr-3 flex min-h-[40px] items-center text-[0.95rem] text-ink-soft">{t("Time today", "Tiempo hoy")}</legend>
         <div className="flex flex-wrap items-center gap-2">
           {SESSION_LENGTHS.map((s) => (
             <label
@@ -68,7 +83,7 @@ export function SessionLengthChoice({ value, variant }: { value: SessionLength; 
                 className="sr-only"
               />
               <span>{s.minutes} min</span>
-              <span className="sr-only">, {s.label.toLowerCase()} session</span>
+              <span className="sr-only">{t(`, ${s.label.toLowerCase()} session`, `, sesión ${s.labelEs.toLowerCase()}`)}</span>
             </label>
           ))}
         </div>
@@ -81,7 +96,7 @@ export function SessionLengthChoice({ value, variant }: { value: SessionLength; 
 
   return (
     <fieldset>
-      <legend className="sr-only">Session length</legend>
+      <legend className="sr-only">{t("Session length", "Duración de la sesión")}</legend>
       <div className="grid gap-3 sm:grid-cols-3">
         {SESSION_LENGTHS.map((s) => (
           <label
@@ -92,14 +107,14 @@ export function SessionLengthChoice({ value, variant }: { value: SessionLength; 
           >
             <input type="radio" name={name} value={s.id} checked={chosen === s.id} onChange={() => void choose(s.id)} className="sr-only" />
             <span className="flex items-center justify-between gap-2">
-              <span className="text-[1.02rem] text-ink">{s.label}</span>
+              <span className="text-[1.02rem] text-ink">{t(s.label, s.labelEs)}</span>
               <span
                 aria-hidden="true"
                 className={`h-3.5 w-3.5 rounded-full border ${chosen === s.id ? "border-ink bg-ink" : "border-ink-faint bg-transparent"}`}
               />
             </span>
-            <span className="mt-1 font-mono text-[0.74rem] uppercase tracking-[0.1em] text-ink-faint">About {s.minutes} minutes</span>
-            <span className="mt-2 text-[0.9rem] text-ink-soft">{s.holds}</span>
+            <span className="mt-1 font-mono text-[0.74rem] uppercase tracking-[0.1em] text-ink-faint">{t(`About ${s.minutes} minutes`, `Unos ${s.minutes} minutos`)}</span>
+            <span className="mt-2 text-[0.9rem] text-ink-soft">{t(s.holds, s.holdsEs)}</span>
           </label>
         ))}
       </div>
