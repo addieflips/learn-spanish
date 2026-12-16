@@ -2167,3 +2167,19 @@ Details are in the vocabulary standard §13.11.
 - **Noted, not changed:** some multiple-choice options tagged
   `variante-regional` are still graded wrong (e.g. U18 "¿Aló?"); they never
   count as a mistake here, but their grading is a separate content question.
+
+## Fonts served from the site (decision R28, December 16, 2026)
+
+- **Why:** the December 15 review of every template found that pages still
+  loaded Fraunces, Instrument Sans and Spline Sans Mono from Google Fonts,
+  which sends each learner's IP address to Google (Tarjeta 02 R28, audit §17).
+- **What changed:** the fonts come from the `@fontsource-variable/*`
+  packages and are bundled with the site's own stylesheet (`src/styles.css`).
+  The Google Fonts links are gone from `__root.tsx`, and the Content Security
+  Policy now allows fonts and styles from the site only. Same families, same
+  axes (Fraunces optical size and italics), so the look does not change.
+- **Tested:** a unit test (`tests/unit/fonts.test.ts`) checks that no page
+  links to Google Fonts and that the policy allows only the site; the build
+  and bundle check pass; in a browser the home page loads all four font
+  faces with no request leaving the site and no console errors.
+- **Status:** Completed, Tested.
