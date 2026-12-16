@@ -4,6 +4,8 @@ import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-r
 import { SiteFooter } from "~/components/SiteFooter";
 import { AccountProvider } from "~/components/Account";
 import { BottomTabs, SiteHeader } from "~/components/SiteHeader";
+import { DEFAULT_UI_PREFS, UiPrefsContext, inSpanish } from "~/lib/ui-language";
+import { getUiPrefs } from "~/server/functions";
 import appCss from "~/styles.css?url";
 
 export const Route = createRootRoute({
@@ -24,24 +26,32 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico" },
     ],
   }),
+  // Interface language and tú/usted (D2). Kept until a setting changes
+  // (Ajustes invalidates the router); a failure falls back to the defaults,
+  // so no page ever fails because of it.
+  loader: () => getUiPrefs().catch(() => DEFAULT_UI_PREFS),
+  staleTime: Infinity,
   shellComponent: RootDocument,
   component: Outlet,
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const prefs = Route.useLoaderData() ?? DEFAULT_UI_PREFS;
   return (
-    <html lang="en">
+    <html lang={inSpanish(prefs) ? "es" : "en"}>
       <head>
         <HeadContent />
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <div className="grain" />
-        <AccountProvider>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-          <BottomTabs />
-        </AccountProvider>
+        <UiPrefsContext.Provider value={prefs}>
+          <AccountProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+            <BottomTabs />
+          </AccountProvider>
+        </UiPrefsContext.Provider>
         <Scripts />
       </body>
     </html>

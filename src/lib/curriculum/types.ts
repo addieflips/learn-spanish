@@ -31,6 +31,17 @@ export const STEP_NAMES: Record<LessonStep, string> = {
   7: "Wrap-up",
 };
 
+/** The step names in the Spanish interface. */
+export const STEP_NAMES_ES: Record<LessonStep, string> = {
+  1: "Presentación",
+  2: "Comprensión",
+  3: "Reconocimiento",
+  4: "Práctica guiada",
+  5: "Por tu cuenta",
+  6: "Úsalo",
+  7: "Cierre",
+};
+
 // ---------------------------------------------------------------------------
 // Explanation blocks
 

@@ -2270,3 +2270,41 @@ Details are in the vocabulary standard §13.11.
   no new table), browser tests (`struggle-help.spec.ts` on phone and desktop,
   plus Today, review and session-length specs), full unit and database suite.
 - **Not yet:** the AI tutor (when it exists) can use the same struggle list.
+
+## Tú/usted and the Spanish interface (template review fix 5, December 16, 2026)
+
+- **Problem:** Blueprint §12.3 (decision D2) and the product requirements
+  (S3, §16): the learner chooses tú or usted, and from A2 can switch the
+  interface to Spanish. Neither existed.
+- **What changed:**
+  1. Two new preferences in `learner_preferences`: `address` (`tu`/`usted`,
+     default `tu`) and `interface_language` (`en`/`es`, default `en`), with
+     check constraints. Migration `20261216120000_address_and_interface`
+     (additive; rollback script in `netlify/database/rollback/`). They follow
+     the learner when they sign in, like the session length.
+  2. Me → Ajustes has two new sections, «¿Tú o usted?» and «Idioma». Spanish
+     is disabled, with a note, until the learner reaches A2: the A1 level
+     check (U15.L12) finished, or any A2+ lesson started. The server refuses
+     Spanish before A2 too.
+  3. `src/lib/ui-language.ts`: `t(english, spanish)` where Spanish is one
+     string or `[tú, usted]`; `es([tú, usted])` for the app's own Spanish
+     shown in either language (for example «Lo que aprendiste/aprendió»).
+     Strings live next to the component that shows them.
+  4. First part, as Addie chose on Dec 16 ("Daily screens first"): Inicio and
+     the Today plan, lessons (player, graded steps, sound steps, warm-up),
+     Repaso, unit pages, menus, footer, error pages and all of Ajustes
+     (including account and data panels). `<html lang>` follows the choice.
+     Tab labels become Explorar / Diario / Yo in Spanish.
+- **Not yet:** Diario, Vocabulario, Progreso, Tu camino, Sonidos and the
+  placement check stay in English (second PR). Sign-in error messages from
+  the sign-in provider stay in English. Requirements S3 acceptance (b), usted
+  changing the register of examples inside lessons, isn't done: lesson
+  content is written in tú and would need usted versions (a curriculum task).
+  Lessons always teach and accept both forms.
+- **Tested:** unit tests (`ui-language.test.ts`: picking text, and a source
+  scan that no [tú, usted] pair repeats itself or slips tú words into the
+  usted text), database tests (`preferences.test.ts`: defaults, Spanish
+  refused before A2, opened by the A1 check or an A2 lesson, carried on sign
+  in, database rejects unknown values), browser tests (`ui-language.spec.ts`
+  on phone and desktop: closed before A2, then Spanish with usted on Inicio,
+  menus, Repaso and a lesson, and back to English), full suites.

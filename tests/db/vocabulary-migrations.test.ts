@@ -11,7 +11,7 @@ import { MIGRATIONS_DIR } from "../helpers/test-db";
 import { closeDatabase } from "~/server/db.server";
 
 const BEFORE = "20261201210000_tutor";
-const NEW = ["20261203120000_saved_words", "20261203130000_life_areas"];
+const NEW = ["20261203120000_saved_words", "20261203130000_life_areas", "20261216120000_address_and_interface"];
 const ROLLBACK_DIR = path.resolve(MIGRATIONS_DIR, "../rollback");
 
 let db: NetlifyDB;

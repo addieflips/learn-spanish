@@ -6,15 +6,20 @@ export type TabId = "explore" | "journal" | "me";
 export interface Tab {
   id: TabId;
   label: string;
+  /** The label in the Spanish interface (D2, from A2). */
+  es: string;
   /** Where tapping the tab goes. */
   to: "/" | "/journal" | "/yo/progreso";
 }
 
-/** Tab labels stay in English, as Addie named them (Foundation blueprint §9.5 rule 6). */
+/**
+ * Tab labels stay in English, as Addie named them (Foundation blueprint §9.5
+ * rule 6); the Spanish interface (D2, optional from A2) shows `es`.
+ */
 export const TABS: readonly Tab[] = [
-  { id: "explore", label: "Explore", to: "/" },
-  { id: "journal", label: "Journal", to: "/journal" },
-  { id: "me", label: "Me", to: "/yo/progreso" },
+  { id: "explore", label: "Explore", es: "Explorar", to: "/" },
+  { id: "journal", label: "Journal", es: "Diario", to: "/journal" },
+  { id: "me", label: "Me", es: "Yo", to: "/yo/progreso" },
 ];
 
 /** Sections inside a tab, shown as a small second row. */

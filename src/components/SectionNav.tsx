@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { EXPLORE_SECTIONS, ME_SECTIONS, exploreSectionForPath } from "~/lib/navigation";
+import { useT } from "~/lib/ui-language";
 
 type Section = { to: string; label: string };
 
@@ -31,12 +32,14 @@ function SectionLinks({ label, sections, current }: { label: string; sections: r
 /** Explore's three places: Inicio, Tu camino, Vocabulario (Foundation blueprint §9.2). */
 export function ExploreNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  return <SectionLinks label="Explore" sections={EXPLORE_SECTIONS} current={exploreSectionForPath(pathname)} />;
+  const t = useT();
+  return <SectionLinks label={t("Explore", "Explorar")} sections={EXPLORE_SECTIONS} current={exploreSectionForPath(pathname)} />;
 }
 
 /** Me's two places: Progreso, Ajustes (Foundation blueprint §9.4). */
 export function MeNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const current = ME_SECTIONS.find((s) => pathname === s.to || pathname.startsWith(`${s.to}/`))?.to ?? null;
-  return <SectionLinks label="Me" sections={ME_SECTIONS} current={current} />;
+  const t = useT();
+  return <SectionLinks label={t("Me", "Yo")} sections={ME_SECTIONS} current={current} />;
 }

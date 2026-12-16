@@ -12,10 +12,13 @@ export type SessionLength = "corta" | "estandar" | "larga";
 export interface SessionLengthInfo {
   id: SessionLength;
   minutes: number;
-  /** English label (the interface language for now). */
+  /** English label. */
   label: string;
+  /** The label in the Spanish interface. */
+  labelEs: string;
   /** What a session of this length usually holds. */
   holds: string;
+  holdsEs: string;
   /** Items in a Repaso round. */
   reviewItems: number;
   /** Most items in a lesson warm-up. */
@@ -29,9 +32,9 @@ export interface SessionLengthInfo {
 }
 
 export const SESSION_LENGTHS: readonly SessionLengthInfo[] = [
-  { id: "corta", minutes: 5, label: "Short", holds: "Part of a lesson or a short review", reviewItems: 5, warmupItems: 2, newWords: 6 },
-  { id: "estandar", minutes: 15, label: "Standard", holds: "A lesson or two, with a warm-up", reviewItems: 8, warmupItems: 3, newWords: 10 },
-  { id: "larga", minutes: 30, label: "Long", holds: "Several lessons and a longer review", reviewItems: 12, warmupItems: 4, newWords: 15 },
+  { id: "corta", minutes: 5, label: "Short", labelEs: "Corta", holds: "Part of a lesson or a short review", holdsEs: "Parte de una lección o un repaso corto", reviewItems: 5, warmupItems: 2, newWords: 6 },
+  { id: "estandar", minutes: 15, label: "Standard", labelEs: "Estándar", holds: "A lesson or two, with a warm-up", holdsEs: "Una lección o dos, con calentamiento", reviewItems: 8, warmupItems: 3, newWords: 10 },
+  { id: "larga", minutes: 30, label: "Long", labelEs: "Larga", holds: "Several lessons and a longer review", holdsEs: "Varias lecciones y un repaso más largo", reviewItems: 12, warmupItems: 4, newWords: 15 },
 ];
 
 export const DEFAULT_SESSION_LENGTH: SessionLength = "estandar";

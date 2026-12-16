@@ -7,6 +7,7 @@
 //   (Blueprint §5.3: playing again or slowly is help).
 import { useEffect, useRef, useState } from "react";
 import type { PublicClip } from "~/lib/audio/manifest";
+import { useT } from "~/lib/ui-language";
 import { audioFor, playAudio, stopAudio } from "~/lib/audio/player";
 
 type Status = "idle" | "loading" | "playing" | "error";
@@ -21,7 +22,7 @@ const LOAD_TIMEOUT_MS = 10_000;
 
 export function ListenControls({
   clip,
-  label = "Listen",
+  label,
   onPlay,
   onFailed,
   disabled = false,
@@ -34,6 +35,7 @@ export function ListenControls({
   onFailed?: () => void;
   disabled?: boolean;
 }) {
+  const t = useT();
   const [status, setStatus] = useState<Status>("idle");
   const [plays, setPlays] = useState(0);
   const [active, setActive] = useState<"natural" | "lenta" | null>(null);
@@ -108,7 +110,7 @@ export function ListenControls({
   const busy = status === "loading";
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Audio">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("Audio", "Audio")}>
         <button
           type="button"
           onClick={() => void play("natural")}
@@ -117,7 +119,7 @@ export function ListenControls({
           className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-ink bg-card px-5 py-2.5 text-[1rem] text-ink transition-colors duration-200 hover:bg-paper-deep disabled:opacity-45"
         >
           <SpeakerIcon playing={active === "natural" && status === "playing"} />
-          {plays === 0 ? label : "Listen again"}
+          {plays === 0 ? (label ?? t("Listen", ["Escucha", "Escuche"])) : t("Listen again", ["Escucha otra vez", "Escuche otra vez"])}
         </button>
         {clip.slow ? (
           <button
@@ -127,17 +129,20 @@ export function ListenControls({
             aria-pressed={active === "lenta" && status === "playing"}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rule px-4 py-2 text-[0.92rem] text-ink-soft transition-colors duration-200 hover:border-ink-faint hover:text-ink disabled:opacity-45"
           >
-            <span aria-hidden="true" className="font-mono text-[0.75rem]">½×</span> Slowly
+            <span aria-hidden="true" className="font-mono text-[0.75rem]">½×</span> {t("Slowly", "Despacio")}
           </button>
         ) : null}
       </div>
       <p className="min-h-[1.25rem] text-[0.85rem] text-ink-soft" aria-live="polite">
-        {busy ? "Loading the audio…" : status === "playing" ? "Playing…" : ""}
+        {busy ? t("Loading the audio…", "Cargando el audio…") : status === "playing" ? t("Playing…", "Sonando…") : ""}
       </p>
-      <p className="text-[0.75rem] text-ink-faint">Computer-generated Mexican Spanish voice, checked by ear.</p>
+      <p className="text-[0.75rem] text-ink-faint">{t("Computer-generated Mexican Spanish voice, checked by ear.", "Voz de español mexicano generada por computadora, revisada de oído.")}</p>
       {status === "error" ? (
         <p role="alert" className="rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-4 py-2.5 text-[0.9rem] text-ink">
-          The audio didn't play. Check your connection or sound, then press Listen to try again.
+          {t("The audio didn't play. Check your connection or sound, then press Listen to try again.", [
+            "El audio no sonó. Revisa tu conexión o el sonido y pulsa Escucha para intentarlo otra vez.",
+            "El audio no sonó. Revise su conexión o el sonido y pulse Escuche para intentarlo otra vez.",
+          ])}
         </p>
       ) : null}
     </div>

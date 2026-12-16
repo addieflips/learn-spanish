@@ -675,8 +675,8 @@ Cada ficha sigue los 11 apartados de la Tarjeta 02, §17. Para no repetir, los a
 6. **Funcionales:** valores por defecto sensatos; los cambios se aplican de inmediato.
 7. **No funcionales:** lectura en la misma consulta que el inicio.
 8. **Aceptación:** (a) elegir «corta» hace que la sesión siguiente dure 5 ± 2 minutos en una prueba guiada; (b) elegir *usted* cambia los ejemplos de registro en la siguiente lección; (c) las preferencias se conservan al cambiar de dispositivo con la misma cuenta.
-9. **Estado:** *Parcial*: duración de sesión hecha (1 dic 2026, tabla `learner_preferences`, Inicio y Ajustes); lo demás *Inexistente*.
-10. **Pendiente:** tú/usted, velocidad del audio, idioma de interfaz, movimiento; elegir la duración en la bienvenida (P3-2).
+9. **Estado:** *Parcial*: duración de sesión hecha (1 dic 2026, tabla `learner_preferences`, Inicio y Ajustes); tú/usted e idioma de interfaz hechos (16 dic 2026, columnas `address` e `interface_language`; el español se abre desde A2, D2; primera parte: Inicio, plan de hoy, lecciones, Repaso, unidades, menús y Ajustes). Hoy tú/usted cambia el español propio de la app, no el contenido de las lecciones.
+10. **Pendiente:** aceptación (b), que *usted* cambie los ejemplos de registro dentro de las lecciones (necesita versiones en usted del contenido); interfaz en español para Diario, Vocabulario, Progreso, Tu camino y Sonidos; velocidad del audio, movimiento; elegir la duración en la bienvenida (P3-2).
 11. **Decisiones:** R5 (tabla), R12.
 
 ### S4. Currículo

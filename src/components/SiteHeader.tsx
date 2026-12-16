@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { TABS, hidesNavigation, tabForPath, type TabId } from "~/lib/navigation";
+import { useT } from "~/lib/ui-language";
 import { useAccount } from "./Account";
 
 function Mark({ className = "h-7 w-7" }: { className?: string }) {
@@ -57,10 +58,11 @@ function TabIcon({ id }: { id: TabId }) {
 
 /** A small dot on Me when signed in but progress isn't connected (details in Me → Ajustes). */
 function AttentionDot() {
+  const t = useT();
   return (
     <>
       <span aria-hidden="true" className="absolute -right-1.5 -top-0.5 h-2 w-2 rounded-full bg-terracotta" />
-      <span className="sr-only"> (your progress isn't connected to your account)</span>
+      <span className="sr-only"> {t("(your progress isn't connected to your account)", ["(tu progreso no está conectado a tu cuenta)", "(su progreso no está conectado a su cuenta)"])}</span>
     </>
   );
 }
@@ -68,6 +70,7 @@ function AttentionDot() {
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { linkFailed } = useAccount();
+  const t = useT();
   // The lesson player is full screen with its own bar (Leave saves).
   if (hidesNavigation(pathname)) return null;
   const active = tabForPath(pathname);
@@ -75,13 +78,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/85 text-ink backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:gap-6 sm:px-8 sm:py-3.5">
-        <Link to="/" className="group flex min-w-0 items-baseline gap-2 sm:gap-2.5" aria-label="Sobremesa, Explore home">
+        <Link to="/" className="group flex min-w-0 items-baseline gap-2 sm:gap-2.5" aria-label={t("Sobremesa, Explore home", "Sobremesa, inicio")}>
           <Mark className="h-[22px] w-[22px] shrink-0 translate-y-[3px] text-terracotta transition-transform duration-500 group-hover:rotate-[-6deg]" />
           <span className="display text-[1.2rem] tracking-[-0.03em] sm:text-[1.35rem]">Sobremesa</span>
           <span className="eyebrow hidden text-ink-faint sm:inline">español</span>
         </Link>
         {/* Desktop and tablet: the three tabs live in the header. Phones get the bottom bar. */}
-        <nav aria-label="Main" className="hidden shrink-0 items-center gap-1 sm:flex">
+        <nav aria-label={t("Main", "Principal")} className="hidden shrink-0 items-center gap-1 sm:flex">
           {TABS.map((tab) => {
             const current = tab.id === active;
             return (
@@ -93,7 +96,7 @@ export function SiteHeader() {
                   current ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep/60 hover:text-ink"
                 }`}
               >
-                {tab.label}
+                {t(tab.label, tab.es)}
                 {tab.id === "me" && linkFailed ? <AttentionDot /> : null}
               </Link>
             );
@@ -108,6 +111,7 @@ export function SiteHeader() {
 export function BottomTabs() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { linkFailed } = useAccount();
+  const t = useT();
   if (hidesNavigation(pathname)) return null;
   const active = tabForPath(pathname);
 
@@ -116,7 +120,7 @@ export function BottomTabs() {
       {/* Keeps the end of the page clear of the bar. */}
       <div aria-hidden="true" className="h-[calc(64px+env(safe-area-inset-bottom))] sm:hidden" />
       <nav
-      aria-label="Main"
+      aria-label={t("Main", "Principal")}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-rule bg-paper/95 backdrop-blur sm:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
@@ -136,7 +140,7 @@ export function BottomTabs() {
                   <TabIcon id={tab.id} />
                   {tab.id === "me" && linkFailed ? <AttentionDot /> : null}
                 </span>
-                <span className={current ? "font-medium" : undefined}>{tab.label}</span>
+                <span className={current ? "font-medium" : undefined}>{t(tab.label, tab.es)}</span>
                 <span
                   aria-hidden="true"
                   className={`mt-0.5 h-[2px] w-5 rounded-full ${current ? "bg-terracotta" : "bg-transparent"}`}
