@@ -1,5 +1,6198 @@
 {
   "key": "sobremesa-audio-manifest",
   "version": 1,
-  "clips": []
+  "clips": [
+    {
+      "ref": "a",
+      "text": "a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/878c9340aeca99f5dc75.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "a",
+      "text": "a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/65a5901bc5e828aaffe2.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "be",
+      "text": "be",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/eb03315efd323f221164.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "be",
+      "text": "be",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/eae641a6852cd9ab1c59.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "be-grande",
+      "text": "be grande",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/39a39351056b38391939.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "be-grande",
+      "text": "be grande",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9994654e40cf8cbdae90.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "be-larga",
+      "text": "be larga",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c50839b896bd0d064673.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "be-larga",
+      "text": "be larga",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b8cdcfa27f65f2fac5f3.mp3",
+      "durationMs": 2552,
+      "status": "borrador"
+    },
+    {
+      "ref": "ce",
+      "text": "ce",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/dedec8c3a631b904b3fd.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ce",
+      "text": "ce",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/db7d43489848e1a1e14a.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "de",
+      "text": "de",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8ef8b56b64a3844eb800.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "de",
+      "text": "de",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bf0836cd198d21715f0d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "e",
+      "text": "e",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/203a63b7791bcb25cc8a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "e",
+      "text": "e",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/922f5455c051b5b8acb2.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "efe",
+      "text": "efe",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/609fa5957292421db53a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "efe",
+      "text": "efe",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/917e2f84f99aa1440b95.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "ge",
+      "text": "ge",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1e73a604b0bb79a177ac.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ge",
+      "text": "ge",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9636a115fe587d2c8ab9.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "hache",
+      "text": "hache",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1e79a2665e1f4b7c4b5e.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "hache",
+      "text": "hache",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/16a8ced14879a9bd288b.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "i",
+      "text": "i",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6531183544a608f871dd.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "i",
+      "text": "i",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9059acd673ea531b0614.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "jota",
+      "text": "jota",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/61b04160167ddb3b1611.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "jota",
+      "text": "jota",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/57a5083e4b0df82345c8.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "ka",
+      "text": "ka",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0bf7db97f9fcea556889.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ka",
+      "text": "ka",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/199d57040e323bde06cd.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ele",
+      "text": "ele",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8f5538d4ebee3522f067.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ele",
+      "text": "ele",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/98d6f2e5731a925e894b.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "eme",
+      "text": "eme",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c642d44f72b35dad30d5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "eme",
+      "text": "eme",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/414984b490a40b5b7a29.mp3",
+      "durationMs": 2096,
+      "status": "borrador"
+    },
+    {
+      "ref": "be-e-te-o",
+      "text": "be, e, te, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/62e58c2af1e15bd09f79.mp3",
+      "durationMs": 2888,
+      "status": "borrador"
+    },
+    {
+      "ref": "be-e-te-o",
+      "text": "be, e, te, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e4132a52a261a46c351e.mp3",
+      "durationMs": 3752,
+      "status": "borrador"
+    },
+    {
+      "ref": "ge-i-ele",
+      "text": "ge, i, ele",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/05831173b207b63d12ac.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "ge-i-ele",
+      "text": "ge, i, ele",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7a8fd384b617863e4b51.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "ene",
+      "text": "ene",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ba4f53d2417977cb563a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ene",
+      "text": "ene",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8219a4ff8fab3cc30a2d.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "eñe",
+      "text": "eñe",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c8653053917875164f7b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "eñe",
+      "text": "eñe",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bb7cac4bb33f3413bba3.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "o",
+      "text": "o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/10d819e46e92db51d912.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "o",
+      "text": "o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fdccc0f69b3d59c56cc1.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "pe",
+      "text": "pe",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c85aec708862fe8c83e3.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "pe",
+      "text": "pe",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e18eb389f17da906e56b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cu",
+      "text": "cu",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2830c8507f4dbcf16720.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cu",
+      "text": "cu",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/abb955a9f46958bd7454.mp3",
+      "durationMs": 2480,
+      "status": "borrador"
+    },
+    {
+      "ref": "erre",
+      "text": "erre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3ef5e0e5eb5f98640020.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "erre",
+      "text": "erre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5b6607ea593e713c6211.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "ese",
+      "text": "ese",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/607f26ffde6add2c0a28.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ese",
+      "text": "ese",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a8f58517eb4b65279346.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "te",
+      "text": "te",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3165343b19ed4b455341.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "te",
+      "text": "te",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5290e851546954217dde.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "u",
+      "text": "u",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f31574454ee9763a3dd6.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "u",
+      "text": "u",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/673f4dc13d4e4aa592ad.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "uve",
+      "text": "uve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/75613ba8aca7f5c02e5f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "uve",
+      "text": "uve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2fcc22b3cfbe5ed3bf04.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ve-chica",
+      "text": "ve chica",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/610c03894c977ebb0e10.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ve-chica",
+      "text": "ve chica",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b2f75cc40290a028f050.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "ve-corta",
+      "text": "ve corta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/790c05813a5c127c7202.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ve-corta",
+      "text": "ve corta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/86b466fe680904965ad0.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "uve-doble",
+      "text": "uve doble",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b046fb3a0152929666d3.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "uve-doble",
+      "text": "uve doble",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/aef0841b115533fd2f9e.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "doble-u",
+      "text": "doble u",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e5107db8f9bb84697134.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "doble-u",
+      "text": "doble u",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0b5b478150b136eec8e6.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "doble-ve",
+      "text": "doble ve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a7ab582d5564e4a64213.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "doble-ve",
+      "text": "doble ve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d9fa46a41e946575dc95.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "equis",
+      "text": "equis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/18fb1ba7746ca58038c4.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "equis",
+      "text": "equis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/eeeca298e1137d46b314.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "ye",
+      "text": "ye",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1757783735978946160e.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ye",
+      "text": "ye",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e4d6f6502bad31112609.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "i-griega",
+      "text": "i griega",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6acbaf0bc0f868d6d248.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "i-griega",
+      "text": "i griega",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/42aac63c5db1b24035b7.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "zeta",
+      "text": "zeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1e21a96f0ef06bd19532.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "zeta",
+      "text": "zeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/251be6c4c8c795085ade.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "pe-a-ce-o",
+      "text": "pe, a, ce, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/5b208b05c05a6d491bf4.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "pe-a-ce-o",
+      "text": "pe, a, ce, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4b58e3ddddefa2d7dadc.mp3",
+      "durationMs": 4352,
+      "status": "borrador"
+    },
+    {
+      "ref": "ve-chica-e-ere-o",
+      "text": "ve chica, e, ere, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d55138f5d9261063a32a.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "ve-chica-e-ere-o",
+      "text": "ve chica, e, ere, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/091760849982665f5470.mp3",
+      "durationMs": 4448,
+      "status": "borrador"
+    },
+    {
+      "ref": "ye-a-zeta",
+      "text": "ye, a, zeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/106e8fd13198d34bb97b.mp3",
+      "durationMs": 2912,
+      "status": "borrador"
+    },
+    {
+      "ref": "ye-a-zeta",
+      "text": "ye, a, zeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c9ee03a0c2d767c4f47b.mp3",
+      "durationMs": 3800,
+      "status": "borrador"
+    },
+    {
+      "ref": "chocolate",
+      "text": "chocolate",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d48a5cb237bc37124b71.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "chocolate",
+      "text": "chocolate",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/6da320221361391b5fa6.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "perro",
+      "text": "perro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/bcb2de6676b31eda5f28.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "perro",
+      "text": "perro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/209e39acf0760b8b34fd.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "queso",
+      "text": "queso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8a11bcdf8822e147e951.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "queso",
+      "text": "queso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cd3a83bf381830886a5f.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "llave",
+      "text": "llave",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f3406e23ece8c794f75f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "llave",
+      "text": "llave",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/93532f53e7a6f6eb2b26.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "eme-a-eñe-a-ene-a",
+      "text": "eme, a, eñe, a, ene, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3358da1bb4770d055f37.mp3",
+      "durationMs": 4040,
+      "status": "borrador"
+    },
+    {
+      "ref": "eme-a-eñe-a-ene-a",
+      "text": "eme, a, eñe, a, ene, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/6ed3523566d859d939fa.mp3",
+      "durationMs": 5288,
+      "status": "borrador"
+    },
+    {
+      "ref": "ene-i-eñe-o",
+      "text": "ene, i, eñe, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1c11d2a0d7b21e479766.mp3",
+      "durationMs": 2984,
+      "status": "borrador"
+    },
+    {
+      "ref": "ene-i-eñe-o",
+      "text": "ene, i, eñe, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5cdd260fc185c8ec0609.mp3",
+      "durationMs": 3896,
+      "status": "borrador"
+    },
+    {
+      "ref": "pe-i-eñe-a",
+      "text": "pe, i, eñe, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3d136da2d2667cb15310.mp3",
+      "durationMs": 3008,
+      "status": "borrador"
+    },
+    {
+      "ref": "pe-i-eñe-a",
+      "text": "pe, i, eñe, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/be17235e99b08d7822ad.mp3",
+      "durationMs": 3920,
+      "status": "borrador"
+    },
+    {
+      "ref": "hache-u-ge-o",
+      "text": "hache, u, ge, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6a3b3ce61189206bfa7d.mp3",
+      "durationMs": 3056,
+      "status": "borrador"
+    },
+    {
+      "ref": "hache-u-ge-o",
+      "text": "hache, u, ge, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/70e51e04b764ab68dde9.mp3",
+      "durationMs": 3992,
+      "status": "borrador"
+    },
+    {
+      "ref": "te-o-eñe-o",
+      "text": "te, o, eñe, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/36cf4d234fff24c1925f.mp3",
+      "durationMs": 3032,
+      "status": "borrador"
+    },
+    {
+      "ref": "te-o-eñe-o",
+      "text": "te, o, eñe, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f0a2cbaf470d363c72e1.mp3",
+      "durationMs": 3944,
+      "status": "borrador"
+    },
+    {
+      "ref": "ce-a-ere-ele-o-ese",
+      "text": "ce, a, ere, ele, o, ese",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/095132ac690a83553a95.mp3",
+      "durationMs": 4496,
+      "status": "borrador"
+    },
+    {
+      "ref": "ce-a-ere-ele-o-ese",
+      "text": "ce, a, ere, ele, o, ese",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/74af11c8f9e0f90103c6.mp3",
+      "durationMs": 5888,
+      "status": "borrador"
+    },
+    {
+      "ref": "equis-i-eme-e-ene-a",
+      "text": "equis, i, eme, e, ene, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b67c30448da0dc604e87.mp3",
+      "durationMs": 4136,
+      "status": "borrador"
+    },
+    {
+      "ref": "equis-i-eme-e-ene-a",
+      "text": "equis, i, eme, e, ene, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/21d0ced6a7ed39535af9.mp3",
+      "durationMs": 5432,
+      "status": "borrador"
+    },
+    {
+      "ref": "ere-o-ge-e-ele-i-o",
+      "text": "ere, o, ge, e, ele, i, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3b510aa799612d21a881.mp3",
+      "durationMs": 4520,
+      "status": "borrador"
+    },
+    {
+      "ref": "ere-o-ge-e-ele-i-o",
+      "text": "ere, o, ge, e, ele, i, o",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b46fe897361e0e2813bc.mp3",
+      "durationMs": 5936,
+      "status": "borrador"
+    },
+    {
+      "ref": "eme-u-eñe-o-zeta",
+      "text": "eme, u, eñe, o, zeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c34714484b408cc7565f.mp3",
+      "durationMs": 3656,
+      "status": "borrador"
+    },
+    {
+      "ref": "eme-u-eñe-o-zeta",
+      "text": "eme, u, eñe, o, zeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a6bdc5b6c6ea4f86a785.mp3",
+      "durationMs": 4784,
+      "status": "borrador"
+    },
+    {
+      "ref": "me",
+      "text": "me",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f3f839fe348d8f0e133f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "me",
+      "text": "me",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/415897d1d11fc04666bc.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi",
+      "text": "mi",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d5f4fae855250f7fdb76.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi",
+      "text": "mi",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3315490fb815e03f77f6.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mu",
+      "text": "mu",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8f8976d8445b311a07b5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mu",
+      "text": "mu",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4c8ae4ecd035e987dd23.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "oso",
+      "text": "oso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/311a3622f6022602f5ee.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "oso",
+      "text": "oso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7b389ad52df06af443cd.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "ala",
+      "text": "ala",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f4a6c17a5508132b214a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ala",
+      "text": "ala",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/882928d6116bd32202d9.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "misa",
+      "text": "misa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/604304f517c2cb7bc735.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "misa",
+      "text": "misa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/517a49e45894055a41d8.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "paso",
+      "text": "paso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/93cb233b07db053f64e5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "paso",
+      "text": "paso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/57b11d85940897ae7fba.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "puso",
+      "text": "puso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7cb2ac80eac7785b9f7b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "puso",
+      "text": "puso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2c4e5c45697d6d49b933.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "toco",
+      "text": "toco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/82083fce84f9d5ae6b39.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "toco",
+      "text": "toco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1fdc114bd9a723397d71.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "masa",
+      "text": "masa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1b36c52ff079dee0a84d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "masa",
+      "text": "masa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b74c9126a9ba194024e5.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "mano",
+      "text": "mano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/026090dda28e2e5d7c9d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mano",
+      "text": "mano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8e9448b7ea59ea46337b.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "luna",
+      "text": "luna",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/71da7c1153d2a80de65c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "luna",
+      "text": "luna",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/111ea6f622f2fe181007.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "foto",
+      "text": "foto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d36d9f500c2058c1c6e5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "foto",
+      "text": "foto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4e54beeecdc4f2b56bb0.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "chile",
+      "text": "chile",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8f5a4ea3f374fbd6fbe6.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "chile",
+      "text": "chile",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1dde3b86933cb94e98cb.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "mucho",
+      "text": "mucho",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d41ac5f171bb82e58e0a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mucho",
+      "text": "mucho",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5c1cd369e2921a59017c.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "quema",
+      "text": "quema",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8744df55c11e2d3be72c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "quema",
+      "text": "quema",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c250f59058fa2bac37f2.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuna",
+      "text": "cuna",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/56e2960c3682b4807caf.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuna",
+      "text": "cuna",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ef428108e02ebf77dd88.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "coco",
+      "text": "coco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c89e46771da64837a7f8.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "coco",
+      "text": "coco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/905e302f0c98812fabcf.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "quieto",
+      "text": "quieto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/5482dba949c04c780550.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "quieto",
+      "text": "quieto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/880b4e22f482517f9405.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "nado",
+      "text": "nado",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/391ad95367b7b2b9b29d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "nado",
+      "text": "nado",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e4292dffa47c675ba3ff.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "todo",
+      "text": "todo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e59d6ce7f2ca9e25addc.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "todo",
+      "text": "todo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d64b7959e05e84067c44.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "lago",
+      "text": "lago",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7cda580487f29c05ff4c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "lago",
+      "text": "lago",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e7dcc5f3d854a1c215b5.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "mago",
+      "text": "mago",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/10f39355842162583757.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mago",
+      "text": "mago",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c0ddd564f9048c11275d.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "vaso",
+      "text": "vaso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c9b90f57bcf27f55f5a4.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "vaso",
+      "text": "vaso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4f032f2dfd71287b38e1.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "cara",
+      "text": "cara",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d511187c21ebf5b79fdd.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cara",
+      "text": "cara",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/33834af35a20ba3c4fea.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "barro",
+      "text": "barro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b26dfd8863b76d47646a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "barro",
+      "text": "barro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5dd01ebd7343eb646ccf.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "rana",
+      "text": "rana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/cc954afbac429d914250.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "rana",
+      "text": "rana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b4548dac4f8fbd54a18d.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "enrique",
+      "text": "Enrique",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/36cc0c910d098194987a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "enrique",
+      "text": "Enrique",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e14e6f6efb780d8a4322.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "guiso",
+      "text": "guiso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b1b44c692b1aeb6c4809.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "guiso",
+      "text": "guiso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/36bdc6f871ef132d754a.mp3",
+      "durationMs": 2240,
+      "status": "borrador"
+    },
+    {
+      "ref": "gota",
+      "text": "gota",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e738007711d5983371f3.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "gota",
+      "text": "gota",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7f6dc06474fc26c4c726.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "guerra",
+      "text": "guerra",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b729896813a624c59b05.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "guerra",
+      "text": "guerra",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1997291181998209d530.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "caña",
+      "text": "caña",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/459d1f93dfa2df804d82.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "caña",
+      "text": "caña",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ea40a51ed292734be9b8.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "moño",
+      "text": "moño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d8a4d033a4542f353e0b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "moño",
+      "text": "moño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5fe92a30d93433587e5c.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "sueño",
+      "text": "sueño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b9db9d0782b664992d9f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "sueño",
+      "text": "sueño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/45b4afa7d6352fe288a3.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "peca",
+      "text": "peca",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/36c8e7efc8aca86a4f06.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "peca",
+      "text": "peca",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a513a6d311fcec4975aa.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "queda",
+      "text": "queda",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/19d0abd2211f29df5ea4.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "queda",
+      "text": "queda",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/020ab86bc1c9e8a3cf2d.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "miga",
+      "text": "miga",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a2b85eb76db6b1f78abf.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "miga",
+      "text": "miga",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8b31fa3b8e205c74c5c5.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "guisa",
+      "text": "guisa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b98d107869ee60e864f1.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "guisa",
+      "text": "guisa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4cedc92626825de783ea.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "torre",
+      "text": "torre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/fb2d0cf640c6ab4d6923.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "torre",
+      "text": "torre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7059247ff4aca5395631.mp3",
+      "durationMs": 2096,
+      "status": "borrador"
+    },
+    {
+      "ref": "risa",
+      "text": "risa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/873da114e07010fe98cd.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "risa",
+      "text": "risa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cb32c936aecc88a93e31.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "toño",
+      "text": "Toño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c44d7d450f422ff0630d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "toño",
+      "text": "Toño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5c9b02770054d513d5ee.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuatro",
+      "text": "cuatro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6a644ffc81dbccee31b5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuatro",
+      "text": "cuatro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/58ad94b1dfa1eca26177.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "puerta",
+      "text": "puerta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b0d97ed60d30680a646d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "puerta",
+      "text": "puerta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9e13ee5641c5b9f43530.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "claudia",
+      "text": "Claudia",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b9848801749afa7cc67c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "claudia",
+      "text": "Claudia",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/10db7da1e838d3f22451.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "tío",
+      "text": "tío",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9034975eca96e10418cf.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "tío",
+      "text": "tío",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/891c8251db22149963b5.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "frío",
+      "text": "frío",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d231077ce34f64163688.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "frío",
+      "text": "frío",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/917178526de658cffea1.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "leer",
+      "text": "leer",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7f9b059d87238db61db5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "leer",
+      "text": "leer",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e943226535f09b730968.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "maría",
+      "text": "María",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b3e1d52334cf8dd17b8a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "maría",
+      "text": "María",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/689090756cfdf2e81641.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "limón",
+      "text": "limón",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2d72ed55771c58da301c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "limón",
+      "text": "limón",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e38c2f3b916fe71c1443.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "útil",
+      "text": "útil",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6c7d642223c54deb8f8e.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "útil",
+      "text": "útil",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/24d367368a982018f6bc.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "número",
+      "text": "número",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2d4d5b05727dffa5d406.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "número",
+      "text": "número",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fd1d6304b2f0f90dad7a.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "dedo",
+      "text": "dedo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d5c4d2d61055d26d8aa3.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "dedo",
+      "text": "dedo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/864229a792cfdc0c9d58.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "comer",
+      "text": "comer",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f1fda08ee5a2da603d44.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "comer",
+      "text": "comer",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9a3355a82344ff179203.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "pájaro",
+      "text": "pájaro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/588e3e5a3524d3cf72f3.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "pájaro",
+      "text": "pájaro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bb06eacfda05babb3b0f.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "menú",
+      "text": "menú",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/20972c27681d183bfcb7.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "menú",
+      "text": "menú",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e63c15b1d94b60753f7d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "lópez",
+      "text": "López",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b84a6c2a50a6ddb7288b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "lópez",
+      "text": "López",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5398de73241c4910b5f3.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "ratón",
+      "text": "ratón",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e24f98cb8ada93f39f47.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ratón",
+      "text": "ratón",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a89d99455cb26dea93ee.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "tímido",
+      "text": "tímido",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/27f3545223030ce5bb46.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "tímido",
+      "text": "tímido",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ee3618837360db6e6c70.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "túnel",
+      "text": "túnel",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/91edc4c1dc95dd24724e.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "túnel",
+      "text": "túnel",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/970f9dcb2474f5c78707.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "pelota",
+      "text": "pelota",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/aeb99764e57ae64a5025.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "pelota",
+      "text": "pelota",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/27accaad48d3864bf429.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "lata",
+      "text": "lata",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d35b62c886a246ca797a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "lata",
+      "text": "lata",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fe41179da505b1a1510b.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "nudo",
+      "text": "nudo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/44338cac57e0cfb2e23a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "nudo",
+      "text": "nudo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/332a7f0df2db6069de2f.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "tela",
+      "text": "tela",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/5760938471f6bf87d4b7.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "tela",
+      "text": "tela",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d4a0dd8b160b95b8525d.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "moto",
+      "text": "moto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3dfa2c3641e3d3acc7ce.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "moto",
+      "text": "moto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2c961c4355d9000c1a0a.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "trigo",
+      "text": "trigo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/af23a481728ac1bca221.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "trigo",
+      "text": "trigo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a80e1cbd8eccece5f968.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "frente",
+      "text": "frente",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/375690c6bfeba826d8cb.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "frente",
+      "text": "frente",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/07627835e6a7b8c829ef.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "crema",
+      "text": "crema",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/158c3124d47eb4739bc6.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "crema",
+      "text": "crema",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2ee5084767069096db66.mp3",
+      "durationMs": 2240,
+      "status": "borrador"
+    },
+    {
+      "ref": "letra",
+      "text": "letra",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/5ca88de5efdc56182443.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "letra",
+      "text": "letra",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e682045d65c141b21767.mp3",
+      "durationMs": 2240,
+      "status": "borrador"
+    },
+    {
+      "ref": "flaco",
+      "text": "flaco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/4e38456b9ebde1302d0c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "flaco",
+      "text": "flaco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fceb0d725f6564e95185.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "manguera",
+      "text": "manguera",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b019957bd8b9b5eb3903.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "manguera",
+      "text": "manguera",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7d6edf5c11ee13a6ddea.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "máquina",
+      "text": "máquina",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c782da72ea4ddb9ca974.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "máquina",
+      "text": "máquina",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0655da457724047063ea.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "juguete",
+      "text": "juguete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/17ac3c7f8935ecb2b626.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "juguete",
+      "text": "juguete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8091bdd1f12aee34092f.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "pera",
+      "text": "pera",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/91cd4ec3d0d2b01e731b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "pera",
+      "text": "pera",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/05e682ae5080674acfca.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "pequeño",
+      "text": "pequeño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/96173e17da4836a76af9.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "pequeño",
+      "text": "pequeño",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ee4a4d21a9efdf382f96.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "camisa",
+      "text": "camisa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/793d63641565c3f1ba1d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "camisa",
+      "text": "camisa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c80ba921e9360138c18c.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuchara-plátano-queso",
+      "text": "cuchara, plátano, queso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b3111f5bb00294d80b0e.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuchara-plátano-queso",
+      "text": "cuchara, plátano, queso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8d3d6506a37788e8b78c.mp3",
+      "durationMs": 4376,
+      "status": "borrador"
+    },
+    {
+      "ref": "zapatos",
+      "text": "zapatos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/fbb22670b56253dc596d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "zapatos",
+      "text": "zapatos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f168030553f8e6117bd5.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "taza",
+      "text": "taza",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/77c5c4ee1fa480e260ed.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "taza",
+      "text": "taza",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f8b14bbaffb0bf7785fe.mp3",
+      "durationMs": 2240,
+      "status": "borrador"
+    },
+    {
+      "ref": "hijo",
+      "text": "hijo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c08c43a52b506ce44cb9.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "hijo",
+      "text": "hijo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b39ba070bd36ef0f8506.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "querétaro",
+      "text": "Querétaro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9ecb6adc93139fb1392b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "querétaro",
+      "text": "Querétaro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/63f7ba2361d6f917a75a.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "mazatlán",
+      "text": "Mazatlán",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ec1fc12a53c64c2639dc.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mazatlán",
+      "text": "Mazatlán",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/302650119be72af0c8b5.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "oaxaca",
+      "text": "Oaxaca",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8a83eee3047b2e0d45db.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "oaxaca",
+      "text": "Oaxaca",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/65be421f159f85672d21.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "tlaxcala",
+      "text": "Tlaxcala",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/299c797b2cab15c982e0.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "tlaxcala",
+      "text": "Tlaxcala",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fe7ab0dfff55c273653b.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "dónde-está-la-salida",
+      "text": "¿Dónde está la salida?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/deea1944b4830ba7384c.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "dónde-está-la-salida",
+      "text": "¿Dónde está la salida?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cceee5e8ed27e9afb82f.mp3",
+      "durationMs": 3200,
+      "status": "borrador"
+    },
+    {
+      "ref": "está-cerrado",
+      "text": "Está cerrado.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a5a216bc9e0cc05772a2.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "está-cerrado",
+      "text": "Está cerrado.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/79dd22853aa9c2894bbd.mp3",
+      "durationMs": 2744,
+      "status": "borrador"
+    },
+    {
+      "ref": "hay-baño",
+      "text": "¿Hay baño?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/5f88d2de7c1745b69da4.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "hay-baño",
+      "text": "¿Hay baño?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/51a277f31f637a78215b.mp3",
+      "durationMs": 2288,
+      "status": "borrador"
+    },
+    {
+      "ref": "ye-o-ele-a-ene-de-a",
+      "text": "ye, o, ele, a, ene, de, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/cdae9edeef505daa007a.mp3",
+      "durationMs": 4664,
+      "status": "borrador"
+    },
+    {
+      "ref": "ye-o-ele-a-ene-de-a",
+      "text": "ye, o, ele, a, ene, de, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5e8127cfd1d7f1d867ed.mp3",
+      "durationMs": 6152,
+      "status": "borrador"
+    },
+    {
+      "ref": "ge-i-ese-e-ele-a",
+      "text": "ge, i, ese, e, ele, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/04426105b9a8fa881f83.mp3",
+      "durationMs": 4136,
+      "status": "borrador"
+    },
+    {
+      "ref": "ge-i-ese-e-ele-a",
+      "text": "ge, i, ese, e, ele, a",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/87e24832c6b98e592a4d.mp3",
+      "durationMs": 5432,
+      "status": "borrador"
+    },
+    {
+      "ref": "fleco",
+      "text": "fleco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/03b4f8dd7a2cf924ffa7.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "fleco",
+      "text": "fleco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/deaecc9df02a32ed96e9.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "mueca",
+      "text": "mueca",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e65e18193d66cb797b3a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "mueca",
+      "text": "mueca",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f9f27cdef2a0645dcc9e.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "flepo",
+      "text": "flepo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/626c9d44cff35eeba22b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "flepo",
+      "text": "flepo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3d24c30076a0cf1cc8b9.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "guerrero",
+      "text": "guerrero",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9c8ec473b2c53f658acd.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "guerrero",
+      "text": "guerrero",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4f5bd6da104996a83d0a.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "carreta",
+      "text": "carreta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d2b070288fcb20d84605.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "carreta",
+      "text": "carreta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a0c47f9d315fd73c9d5b.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "calendario",
+      "text": "calendario",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2993dd6acf8b712b76c4.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "calendario",
+      "text": "calendario",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9867ae0a232b105e7665.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "perú",
+      "text": "Perú",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0fe40c704d3cc014cea5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "perú",
+      "text": "Perú",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/85b20a99ff0b1f8b2b12.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mamá",
+      "text": "la mamá",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/faa307b578bea10cd55c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mamá",
+      "text": "la mamá",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e8eeba4a94f4058a2d2a.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-hermano",
+      "text": "el hermano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/50143cad64d80bd38dbc.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-hermano",
+      "text": "el hermano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5b0e458062ab38366aef.mp3",
+      "durationMs": 2480,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-hermana",
+      "text": "la hermana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f33bf10ceead28cba8f1.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-hermana",
+      "text": "la hermana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/278fd27f15524359cfc1.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-niña",
+      "text": "la niña",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c656859fa847b539d018.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-niña",
+      "text": "la niña",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0f18f4293e1ae329b85f.mp3",
+      "durationMs": 2480,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-amigo",
+      "text": "el amigo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d39d5c1e1ecb2221e92d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-amigo",
+      "text": "el amigo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ddf9e189843d3a0a1fe0.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-familia",
+      "text": "la familia",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1adc8b63b85835b62ae9.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-familia",
+      "text": "la familia",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/056cfdec5fd8b6e89f19.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-señor",
+      "text": "el señor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/dc384e6d9870d58f15ea.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-señor",
+      "text": "el señor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ef632437b8d6c84f00cf.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "cinco",
+      "text": "cinco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/99bda659b43ef8f974f0.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cinco",
+      "text": "cinco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d233888d6a5fdb4bed34.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "nueve",
+      "text": "nueve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a9ecb2c1789944bcd94c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "nueve",
+      "text": "nueve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9b06a4510a0c6e6dbde6.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "diez",
+      "text": "diez",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/46700484d278556eb905.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "diez",
+      "text": "diez",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b05cabb91a59165ecf9c.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "seis",
+      "text": "seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e0c768d7522852009077.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "seis",
+      "text": "seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/15dbef8a90caf1aabe79.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "siete",
+      "text": "siete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e4a26dc561c74efadbe5.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "siete",
+      "text": "siete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fa036ddc4bf898691af5.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-celular",
+      "text": "el celular",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/33367b994eaf62f5c964.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-celular",
+      "text": "el celular",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b58c492a91f0f7f028e7.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mochila",
+      "text": "la mochila",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e66de06f95deef31db4f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mochila",
+      "text": "la mochila",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/85f27864a6f968bad5b5.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-lápiz",
+      "text": "el lápiz",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a3d812340b2156fb3c60.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-lápiz",
+      "text": "el lápiz",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/14721d8a8f50567d4a47.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-café",
+      "text": "el café",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a0e48a9b1e61bd489f1f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-café",
+      "text": "el café",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8f90f7a83d74d047d66f.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-agua",
+      "text": "el agua",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ad2910fc0043bd88af62.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-agua",
+      "text": "el agua",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b2f7aec584a1bcbab4be.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-jugo",
+      "text": "el jugo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/029668d5d6b4eb8c66d6.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-jugo",
+      "text": "el jugo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3c6fe2920767340c5c50.mp3",
+      "durationMs": 2480,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-leche",
+      "text": "la leche",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/4412749ee9138d774185.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-leche",
+      "text": "la leche",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/24a031a4ea6c8e7473de.mp3",
+      "durationMs": 2528,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-pan",
+      "text": "el pan",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/690ac89f46601c12262b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-pan",
+      "text": "el pan",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7c92d787aea039817513.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-taza",
+      "text": "la taza",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/54f257b2ee74b684a727.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-taza",
+      "text": "la taza",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8dbdce1a5ebf331129e1.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-vaso",
+      "text": "el vaso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e678d611767dc97e23fe.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-vaso",
+      "text": "el vaso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e318bb169343ce25cfc7.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-cuenta",
+      "text": "la cuenta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8b598a27720401880485.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-cuenta",
+      "text": "la cuenta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0409573e3013b7a621cc.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-jitomate",
+      "text": "el jitomate",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/69a1e792bb3465115cde.mp3",
+      "durationMs": 2120,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-jitomate",
+      "text": "el jitomate",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2f0b336fd2ed1be3518b.mp3",
+      "durationMs": 2720,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-aguacate",
+      "text": "el aguacate",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/40aa3d65dcc721d098f5.mp3",
+      "durationMs": 2096,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-aguacate",
+      "text": "el aguacate",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a1d97237ccdb6ac3d115.mp3",
+      "durationMs": 2696,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-limón",
+      "text": "el limón",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6462e65af51688ca7e53.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-limón",
+      "text": "el limón",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/00369fd0026e6151dfcf.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-plátano",
+      "text": "el plátano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2f217d9a2e7c40b0a878.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-plátano",
+      "text": "el plátano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9f7c75dce2fcc3f87430.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-manzana",
+      "text": "la manzana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/09f724a586a1aa4035bf.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-manzana",
+      "text": "la manzana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2e50b3e4a7e5ef3c082e.mp3",
+      "durationMs": 2672,
+      "status": "borrador"
+    },
+    {
+      "ref": "los-frijoles",
+      "text": "los frijoles",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2e2b492b5ab5284e6a8a.mp3",
+      "durationMs": 2192,
+      "status": "borrador"
+    },
+    {
+      "ref": "los-frijoles",
+      "text": "los frijoles",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f6e36da93a060aed50ce.mp3",
+      "durationMs": 2840,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-fruta",
+      "text": "la fruta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d9aabe1beb549a1bf7f1.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-fruta",
+      "text": "la fruta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a59b47a272b25b93bfe1.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-cocina",
+      "text": "la cocina",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/44d4af99dbbc22a44a1d.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-cocina",
+      "text": "la cocina",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/866a7706261b0440af6f.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-cama",
+      "text": "la cama",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/dc5a1d0da7ae0ac70032.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-cama",
+      "text": "la cama",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9f8c10a399e0b9b8109f.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-silla",
+      "text": "la silla",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/58ca70438f968bfbe8c0.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-silla",
+      "text": "la silla",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e00c35f7cc4235e953f4.mp3",
+      "durationMs": 2528,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-puerta",
+      "text": "la puerta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d512f48aa79bf5199bb7.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-puerta",
+      "text": "la puerta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/756acd1307412db9fecf.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-ventana",
+      "text": "la ventana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/62828a578a88117c6e1a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-ventana",
+      "text": "la ventana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/45b63662a58edd4dab65.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-cuarto",
+      "text": "el cuarto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/61417008ce6f3afbd9a0.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-cuarto",
+      "text": "el cuarto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c13fca37829cafbedb5c.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mesa",
+      "text": "la mesa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e0a4513f49e84d77614f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mesa",
+      "text": "la mesa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/77c88693071d3626f638.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-tienda",
+      "text": "la tienda",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/38f7288d3da1bbb78630.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-tienda",
+      "text": "la tienda",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bc5bfa876c75fe1eda73.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-escuela",
+      "text": "la escuela",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/383386d312e70551acb3.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-escuela",
+      "text": "la escuela",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1f9c9972391594332d54.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-parque",
+      "text": "el parque",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/966340aebb31cead4b22.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-parque",
+      "text": "el parque",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2be16ad50dccde82e86a.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-farmacia",
+      "text": "la farmacia",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/022d02d6d34e9178c862.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-farmacia",
+      "text": "la farmacia",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4e12023007e8caa24fe7.mp3",
+      "durationMs": 2672,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-calle",
+      "text": "la calle",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/bea387d79624ec7be81c.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-calle",
+      "text": "la calle",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d0347b45d94b7cbd6cbc.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-perro",
+      "text": "el perro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2ecf2e66e62cb01e160b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-perro",
+      "text": "el perro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/374a79bbed906e0da5ee.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-pájaro",
+      "text": "el pájaro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d1b00f553616291d0fee.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-pájaro",
+      "text": "el pájaro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/306ec7b6379755eed9a4.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-caballo",
+      "text": "el caballo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/33e9b8d8c4340bf27a3e.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-caballo",
+      "text": "el caballo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c0dc5cc844228c9e3199.mp3",
+      "durationMs": 2552,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-pez",
+      "text": "el pez",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/283a8f47c1fd19a5db06.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-pez",
+      "text": "el pez",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e66f5ee55f2d3738e1b5.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-llave",
+      "text": "la llave",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/18b17ba2163a0ed0d4d9.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-llave",
+      "text": "la llave",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0fff4fc094e7f70e34ef.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "lupe-vive-en-oaxaca",
+      "text": "Lupe vive en Oaxaca.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/11fc2a838e8b723ccbd6.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "lupe-vive-en-oaxaca",
+      "text": "Lupe vive en Oaxaca.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/50637ca0dd1c9a464b4f.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-lunes-hay-escuela",
+      "text": "El lunes hay escuela.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/558480ceea75923578c9.mp3",
+      "durationMs": 2384,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-lunes-hay-escuela",
+      "text": "El lunes hay escuela.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/76e9cdd1eaa8ef33d534.mp3",
+      "durationMs": 3080,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-plato",
+      "text": "el plato",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/92edf4b852e0539e5f28.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-plato",
+      "text": "el plato",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/84f980577106e308c024.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-luna",
+      "text": "la luna",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9f67ded4701eda4b6735.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-luna",
+      "text": "la luna",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/aaa750f2a9b9e2c96873.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-día",
+      "text": "el día",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3be9737f989b80806ca9.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-día",
+      "text": "el día",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/de361e4bbb8f8aa46f91.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mano",
+      "text": "la mano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/78253ad94c0c3a30edb1.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-mano",
+      "text": "la mano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1081ea43a89605dc06ce.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-mapa",
+      "text": "el mapa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/66700d9ca8472d99601e.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-mapa",
+      "text": "el mapa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8bf71cd0d3d05747792e.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-foto",
+      "text": "la foto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d5249c48744400a6f92a.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-foto",
+      "text": "la foto",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e4c9cd0e04c923046144.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-problema",
+      "text": "el problema",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/268ff67f72c4beb5a136.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-problema",
+      "text": "el problema",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cdbd660cbbf86d4456c8.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-señora",
+      "text": "la señora",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/23cbbb26f983f9fb89ff.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-señora",
+      "text": "la señora",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fded4c6becc3f5cd7d5d.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "tres-limones",
+      "text": "tres limones",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/29b8578d4f99e04a08ca.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "tres-limones",
+      "text": "tres limones",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5043a8976b1e79d564d6.mp3",
+      "durationMs": 2888,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-flor",
+      "text": "la flor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d94157bdaefebb6dabd1.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-flor",
+      "text": "la flor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c85ec84fb962a07f59c1.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "beto-vive-en-mérida",
+      "text": "Beto vive en Mérida.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b6f64bca685101e1690e.mp3",
+      "durationMs": 2528,
+      "status": "borrador"
+    },
+    {
+      "ref": "beto-vive-en-mérida",
+      "text": "Beto vive en Mérida.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cc6cacd8944b905a290e.mp3",
+      "durationMs": 3296,
+      "status": "borrador"
+    },
+    {
+      "ref": "las-sillas-azules",
+      "text": "las sillas azules",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/48c0c99791c583d54725.mp3",
+      "durationMs": 2552,
+      "status": "borrador"
+    },
+    {
+      "ref": "las-sillas-azules",
+      "text": "las sillas azules",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/66c0e60bac787058efef.mp3",
+      "durationMs": 3320,
+      "status": "borrador"
+    },
+    {
+      "ref": "unos-libros-difíciles",
+      "text": "unos libros difíciles",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9ab73053ba2a01166255.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "unos-libros-difíciles",
+      "text": "unos libros difíciles",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0cc9af202ec80b1868ce.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "los-plátanos-son-baratos",
+      "text": "Los plátanos son baratos.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b62918d3c97957ef5fda.mp3",
+      "durationMs": 2768,
+      "status": "borrador"
+    },
+    {
+      "ref": "los-plátanos-son-baratos",
+      "text": "Los plátanos son baratos.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3f135cb93a13730d8907.mp3",
+      "durationMs": 3584,
+      "status": "borrador"
+    },
+    {
+      "ref": "quesadilla",
+      "text": "quesadilla",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/647e9928adbb05b8ec21.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "quesadilla",
+      "text": "quesadilla",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a438c85312294c58ec77.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "jirafa",
+      "text": "jirafa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3ac20f47570d24b7aad8.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "jirafa",
+      "text": "jirafa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/dafb8fc54b17fdc0b6e6.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "cafetería",
+      "text": "cafetería",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8765bfdbed8886bf1dbb.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cafetería",
+      "text": "cafetería",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/455f6145b5563f00df02.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "vivimos-en-méxico",
+      "text": "Vivimos en México.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/91e1361e97437fac10b3.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "vivimos-en-méxico",
+      "text": "Vivimos en México.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cff7706b85deb05e224e.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "venden-fruta-en-el-mercado",
+      "text": "Venden fruta en el mercado.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6c76877de7017900e65e.mp3",
+      "durationMs": 2720,
+      "status": "borrador"
+    },
+    {
+      "ref": "venden-fruta-en-el-mercado",
+      "text": "Venden fruta en el mercado.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/66e1b708aeb3d3250071.mp3",
+      "durationMs": 3536,
+      "status": "borrador"
+    },
+    {
+      "ref": "de-dónde-es-usted",
+      "text": "¿De dónde es usted?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/00d36400604fe9e37470.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "de-dónde-es-usted",
+      "text": "¿De dónde es usted?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/131713442f84a000e719.mp3",
+      "durationMs": 3056,
+      "status": "borrador"
+    },
+    {
+      "ref": "catorce",
+      "text": "catorce",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9b1abf7b5cec65623e5b.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "catorce",
+      "text": "catorce",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3cb233d111a33495a493.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "veintidós",
+      "text": "veintidós",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b43fd3a0f5e38fe967b7.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "veintidós",
+      "text": "veintidós",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/29987c10b4e347c2d7ec.mp3",
+      "durationMs": 2552,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuarenta-y-cinco",
+      "text": "cuarenta y cinco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/954d0545f55a01fa5e74.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuarenta-y-cinco",
+      "text": "cuarenta y cinco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/41b95da792fc0717521b.mp3",
+      "durationMs": 2816,
+      "status": "borrador"
+    },
+    {
+      "ref": "sesenta-y-siete",
+      "text": "sesenta y siete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b577e2618735a9f0436d.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "sesenta-y-siete",
+      "text": "sesenta y siete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e1f3ff66f261fcd9ddf0.mp3",
+      "durationMs": 2936,
+      "status": "borrador"
+    },
+    {
+      "ref": "cien",
+      "text": "cien",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/75da56edb72778f0f810.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "cien",
+      "text": "cien",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b4ec5b01ecc153b00408.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "setenta-y-ocho",
+      "text": "setenta y ocho",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3bf4861156cc8d424e8c.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "setenta-y-ocho",
+      "text": "setenta y ocho",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/34365ec7662707d194b4.mp3",
+      "durationMs": 2816,
+      "status": "borrador"
+    },
+    {
+      "ref": "setenta-y-seis",
+      "text": "setenta y seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/fd51458e4d94e3612909.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "setenta-y-seis",
+      "text": "setenta y seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3392874111189f53f89d.mp3",
+      "durationMs": 3008,
+      "status": "borrador"
+    },
+    {
+      "ref": "veintiséis",
+      "text": "veintiséis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f649d8007d62b07256be.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "veintiséis",
+      "text": "veintiséis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/6bb51baf9267e8124048.mp3",
+      "durationMs": 2768,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-las-cuatro-y-cuarto",
+      "text": "Son las cuatro y cuarto.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d630024f719496b70f1f.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-las-cuatro-y-cuarto",
+      "text": "Son las cuatro y cuarto.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/982898d28f21041263c3.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "es-la-una-y-media",
+      "text": "Es la una y media.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/63673bb4aae86274b9d4.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "es-la-una-y-media",
+      "text": "Es la una y media.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/db812897c71763e4dee8.mp3",
+      "durationMs": 3152,
+      "status": "borrador"
+    },
+    {
+      "ref": "es-un-cuarto-para-las-tres",
+      "text": "Es un cuarto para las tres.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/eab583cd171b0532fe5a.mp3",
+      "durationMs": 2768,
+      "status": "borrador"
+    },
+    {
+      "ref": "es-un-cuarto-para-las-tres",
+      "text": "Es un cuarto para las tres.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d6397677686b27794365.mp3",
+      "durationMs": 3608,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-cinco-para-las-ocho",
+      "text": "Son cinco para las ocho.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0e733ef4b271bad777bc.mp3",
+      "durationMs": 2744,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-cinco-para-las-ocho",
+      "text": "Son cinco para las ocho.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/df59487db5f30de1e4ae.mp3",
+      "durationMs": 3560,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-las-nueve-de-la-noche",
+      "text": "Son las nueve de la noche.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ca77f8218fd8ea44d997.mp3",
+      "durationMs": 2720,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-las-nueve-de-la-noche",
+      "text": "Son las nueve de la noche.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8e353b7f0ffa0012fcbe.mp3",
+      "durationMs": 3536,
+      "status": "borrador"
+    },
+    {
+      "ref": "quiosco",
+      "text": "quiosco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8e51e105670a753fe09f.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "quiosco",
+      "text": "quiosco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9eb7e87acd3d61d29659.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-diez-para-las-cinco",
+      "text": "Son diez para las cinco.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/724371c53250ee841ff9.mp3",
+      "durationMs": 2624,
+      "status": "borrador"
+    },
+    {
+      "ref": "son-diez-para-las-cinco",
+      "text": "Son diez para las cinco.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9da2328dbf93d12a9774.mp3",
+      "durationMs": 3416,
+      "status": "borrador"
+    },
+    {
+      "ref": "cincuenta-y-cinco-cuarenta-y-dos-dieciocho-setenta-cero-tres",
+      "text": "cincuenta y cinco, cuarenta y dos, dieciocho, setenta, cero tres",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d5c7c8bada3f38f95cae.mp3",
+      "durationMs": 5960,
+      "status": "borrador"
+    },
+    {
+      "ref": "cincuenta-y-cinco-cuarenta-y-dos-dieciocho-setenta-cero-tres",
+      "text": "cincuenta y cinco, cuarenta y dos, dieciocho, setenta, cero tres",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8231f0d3e703b0b619b3.mp3",
+      "durationMs": 7856,
+      "status": "borrador"
+    },
+    {
+      "ref": "lupe-guion-bajo-hernandez-arroba-correo-punto-eme-equis",
+      "text": "lupe, guion bajo, hernandez, arroba, correo, punto, eme equis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b2254c8eecd64022a386.mp3",
+      "durationMs": 6680,
+      "status": "borrador"
+    },
+    {
+      "ref": "lupe-guion-bajo-hernandez-arroba-correo-punto-eme-equis",
+      "text": "lupe, guion bajo, hernandez, arroba, correo, punto, eme equis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/840af2f3214865ddcd4c.mp3",
+      "durationMs": 8816,
+      "status": "borrador"
+    },
+    {
+      "ref": "ochenta-y-uno-treinta-y-tres-cero-cinco-sesenta-y-siete-noventa",
+      "text": "ochenta y uno, treinta y tres, cero cinco, sesenta y siete, noventa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8130d87a378af1991850.mp3",
+      "durationMs": 5936,
+      "status": "borrador"
+    },
+    {
+      "ref": "ochenta-y-uno-treinta-y-tres-cero-cinco-sesenta-y-siete-noventa",
+      "text": "ochenta y uno, treinta y tres, cero cinco, sesenta y siete, noventa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2c8cf9bf49c424ee7d8b.mp3",
+      "durationMs": 7832,
+      "status": "borrador"
+    },
+    {
+      "ref": "beto-punto-ramos-arroba-correo-punto-com",
+      "text": "beto, punto, ramos, arroba, correo, punto, com",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9940195134fa35720cbf.mp3",
+      "durationMs": 5840,
+      "status": "borrador"
+    },
+    {
+      "ref": "beto-punto-ramos-arroba-correo-punto-com",
+      "text": "beto, punto, ramos, arroba, correo, punto, com",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/dfd9e1be2764d4c73eff.mp3",
+      "durationMs": 7688,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-dieciséis-de-septiembre",
+      "text": "el dieciséis de septiembre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7f948f3e0787871a24b8.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-dieciséis-de-septiembre",
+      "text": "el dieciséis de septiembre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fe3053bfc0365349292a.mp3",
+      "durationMs": 3440,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-dos-de-febrero",
+      "text": "el dos de febrero",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ba9a27cb778e9432fe4e.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-dos-de-febrero",
+      "text": "el dos de febrero",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8a23566a57eebeda9ac9.mp3",
+      "durationMs": 3008,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-1o-de-mayo",
+      "text": "el 1o de mayo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/24b33caf6c7c58bdd10e.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-1o-de-mayo",
+      "text": "el 1o de mayo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5712da6a697715d2b690.mp3",
+      "durationMs": 3008,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-veinticinco-de-diciembre",
+      "text": "el veinticinco de diciembre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e076742dd7353418816c.mp3",
+      "durationMs": 2720,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-veinticinco-de-diciembre",
+      "text": "el veinticinco de diciembre",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c0bf93baaddbb93999a2.mp3",
+      "durationMs": 3536,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-tres-de-abril",
+      "text": "el tres de abril",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0040cc18d17ffabdae93.mp3",
+      "durationMs": 2168,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-tres-de-abril",
+      "text": "el tres de abril",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ca7310f625ce9aca3a1f.mp3",
+      "durationMs": 2816,
+      "status": "borrador"
+    },
+    {
+      "ref": "a-las-cuatro-y-media-de-la-tarde",
+      "text": "a las cuatro y media de la tarde",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/cb05a1694c51f65661fe.mp3",
+      "durationMs": 2960,
+      "status": "borrador"
+    },
+    {
+      "ref": "a-las-cuatro-y-media-de-la-tarde",
+      "text": "a las cuatro y media de la tarde",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e5aa261f0e91de38ae46.mp3",
+      "durationMs": 3848,
+      "status": "borrador"
+    },
+    {
+      "ref": "salida-a-las-diez-cuarenta-y-cinco",
+      "text": "salida a las diez cuarenta y cinco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/eee31679417b0f42580c.mp3",
+      "durationMs": 3224,
+      "status": "borrador"
+    },
+    {
+      "ref": "salida-a-las-diez-cuarenta-y-cinco",
+      "text": "salida a las diez cuarenta y cinco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2b4c3659a4dae279c462.mp3",
+      "durationMs": 4208,
+      "status": "borrador"
+    },
+    {
+      "ref": "a-un-cuarto-para-las-once",
+      "text": "a un cuarto para las once",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/563d57710dd6f5aa6884.mp3",
+      "durationMs": 2720,
+      "status": "borrador"
+    },
+    {
+      "ref": "a-un-cuarto-para-las-once",
+      "text": "a un cuarto para las once",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bd7ec418567b580c2b4b.mp3",
+      "durationMs": 3536,
+      "status": "borrador"
+    },
+    {
+      "ref": "ciento-veinte-pesos",
+      "text": "ciento veinte pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/96a1d3c07ae07684659a.mp3",
+      "durationMs": 2600,
+      "status": "borrador"
+    },
+    {
+      "ref": "ciento-veinte-pesos",
+      "text": "ciento veinte pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/dc61bd50d6e28fd8a87e.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "trescientos-ochenta-pesos",
+      "text": "trescientos ochenta pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8847c25bddba43737317.mp3",
+      "durationMs": 2864,
+      "status": "borrador"
+    },
+    {
+      "ref": "trescientos-ochenta-pesos",
+      "text": "trescientos ochenta pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f15a7f289b230b2a75e1.mp3",
+      "durationMs": 3728,
+      "status": "borrador"
+    },
+    {
+      "ref": "quinientos-cincuenta-y-cinco-pesos",
+      "text": "quinientos cincuenta y cinco pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d1610816da30ad057ec5.mp3",
+      "durationMs": 3152,
+      "status": "borrador"
+    },
+    {
+      "ref": "quinientos-cincuenta-y-cinco-pesos",
+      "text": "quinientos cincuenta y cinco pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/424c6a2244f90e4ee3b4.mp3",
+      "durationMs": 4112,
+      "status": "borrador"
+    },
+    {
+      "ref": "setecientos-pesos",
+      "text": "setecientos pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/61c750f35acbdd0480bc.mp3",
+      "durationMs": 2528,
+      "status": "borrador"
+    },
+    {
+      "ref": "setecientos-pesos",
+      "text": "setecientos pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0964619bacb7341a1f44.mp3",
+      "durationMs": 3296,
+      "status": "borrador"
+    },
+    {
+      "ref": "novecientos-sesenta-pesos",
+      "text": "novecientos sesenta pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/78d16ab61cc9298c92a6.mp3",
+      "durationMs": 2936,
+      "status": "borrador"
+    },
+    {
+      "ref": "novecientos-sesenta-pesos",
+      "text": "novecientos sesenta pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e9de03e5ff3a67edfb43.mp3",
+      "durationMs": 3824,
+      "status": "borrador"
+    },
+    {
+      "ref": "mil-pesos",
+      "text": "mil pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7e81ea0a0b20a5fc5ee6.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "mil-pesos",
+      "text": "mil pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/392cba6276498931d554.mp3",
+      "durationMs": 2768,
+      "status": "borrador"
+    },
+    {
+      "ref": "ciento-sesenta-y-siete",
+      "text": "ciento sesenta y siete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ffee786213c491bc0ec4.mp3",
+      "durationMs": 2528,
+      "status": "borrador"
+    },
+    {
+      "ref": "ciento-sesenta-y-siete",
+      "text": "ciento sesenta y siete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3a34d8d8ab4859089851.mp3",
+      "durationMs": 3296,
+      "status": "borrador"
+    },
+    {
+      "ref": "treinta-y-tres-veintiuno-sesenta-cuarenta-y-cuatro-diecisiete",
+      "text": "treinta y tres, veintiuno, sesenta, cuarenta y cuatro, diecisiete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0eeb46b6a0d594953e5f.mp3",
+      "durationMs": 5792,
+      "status": "borrador"
+    },
+    {
+      "ref": "treinta-y-tres-veintiuno-sesenta-cuarenta-y-cuatro-diecisiete",
+      "text": "treinta y tres, veintiuno, sesenta, cuarenta y cuatro, diecisiete",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bcf047e44be7489c3971.mp3",
+      "durationMs": 7640,
+      "status": "borrador"
+    },
+    {
+      "ref": "dani-punto-ramirez-arroba-correo-punto-com",
+      "text": "dani, punto, ramirez, arroba, correo, punto, com",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ee6624aae0ec07a769a6.mp3",
+      "durationMs": 5888,
+      "status": "borrador"
+    },
+    {
+      "ref": "dani-punto-ramirez-arroba-correo-punto-com",
+      "text": "dani, punto, ramirez, arroba, correo, punto, com",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/57d2e69d7e79473273c2.mp3",
+      "durationMs": 7760,
+      "status": "borrador"
+    },
+    {
+      "ref": "quinientos-noventa-pesos",
+      "text": "quinientos noventa pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3cc230afd0a81fba9191.mp3",
+      "durationMs": 2840,
+      "status": "borrador"
+    },
+    {
+      "ref": "quinientos-noventa-pesos",
+      "text": "quinientos noventa pesos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/170723a4258996f2bea5.mp3",
+      "durationMs": 3704,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-ocho-de-marzo",
+      "text": "el ocho de marzo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/80a21d3cf6709ba18eb9.mp3",
+      "durationMs": 2240,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-ocho-de-marzo",
+      "text": "el ocho de marzo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ba813c1c9f7e2f1dbeaf.mp3",
+      "durationMs": 2912,
+      "status": "borrador"
+    },
+    {
+      "ref": "me-baño-en-la-mañana",
+      "text": "Me baño en la mañana.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/637c0aa72da5c6204f05.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "me-baño-en-la-mañana",
+      "text": "Me baño en la mañana.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d6b23d69c709cc975c82.mp3",
+      "durationMs": 3056,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuando-llego-a-casa-me-quito-los-zapatos",
+      "text": "Cuando llego a casa, me quito los zapatos.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/86df80a5de176b49f538.mp3",
+      "durationMs": 3680,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuando-llego-a-casa-me-quito-los-zapatos",
+      "text": "Cuando llego a casa, me quito los zapatos.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c435724de3c192648821.mp3",
+      "durationMs": 4832,
+      "status": "borrador"
+    },
+    {
+      "ref": "se-levanta-a-las-cuatro-de-la-tarde",
+      "text": "Se levanta a las cuatro de la tarde.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/39461bf811911d1b58cd.mp3",
+      "durationMs": 3152,
+      "status": "borrador"
+    },
+    {
+      "ref": "se-levanta-a-las-cuatro-de-la-tarde",
+      "text": "Se levanta a las cuatro de la tarde.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bfe87c148c8882e7ae82.mp3",
+      "durationMs": 4112,
+      "status": "borrador"
+    },
+    {
+      "ref": "nos-levantamos-temprano-y-nos-vamos-a-las-siete",
+      "text": "Nos levantamos temprano y nos vamos a las siete.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/efa969ff6c9bf686899e.mp3",
+      "durationMs": 3728,
+      "status": "borrador"
+    },
+    {
+      "ref": "nos-levantamos-temprano-y-nos-vamos-a-las-siete",
+      "text": "Nos levantamos temprano y nos vamos a las siete.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4e0843f868f20fc93d12.mp3",
+      "durationMs": 4880,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hijo-come-tranquilamente-pero-siempre-llega-a-tiempo",
+      "text": "Mi hijo come tranquilamente, pero siempre llega a tiempo.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/bc6e1ad17682b3f29a01.mp3",
+      "durationMs": 4640,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hijo-come-tranquilamente-pero-siempre-llega-a-tiempo",
+      "text": "Mi hijo come tranquilamente, pero siempre llega a tiempo.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/afbbf8ec78247b1a34c6.mp3",
+      "durationMs": 6104,
+      "status": "borrador"
+    },
+    {
+      "ref": "los-viernes-salgo-con-mis-amigos",
+      "text": "Los viernes salgo con mis amigos.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/914c45157f40bd9f58b3.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "los-viernes-salgo-con-mis-amigos",
+      "text": "Los viernes salgo con mis amigos.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5c3e928abe28f573e19c.mp3",
+      "durationMs": 4160,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-abuela-dice-que-hace-frío",
+      "text": "Mi abuela dice que hace frío.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/90406fc1f268a3ffc85e.mp3",
+      "durationMs": 2816,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-abuela-dice-que-hace-frío",
+      "text": "Mi abuela dice que hace frío.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/076068ef522005072099.mp3",
+      "durationMs": 3680,
+      "status": "borrador"
+    },
+    {
+      "ref": "salgo-de-la-oficina-a-las-seis-y-vuelvo-a-casa-a-las-siete",
+      "text": "Salgo de la oficina a las seis y vuelvo a casa a las siete.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/221859b97998926d1d6a.mp3",
+      "durationMs": 4328,
+      "status": "borrador"
+    },
+    {
+      "ref": "salgo-de-la-oficina-a-las-seis-y-vuelvo-a-casa-a-las-siete",
+      "text": "Salgo de la oficina a las seis y vuelvo a casa a las siete.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b29c93d5fbcde7af7b7e.mp3",
+      "durationMs": 5696,
+      "status": "borrador"
+    },
+    {
+      "ref": "mis-hijos-prefieren-jugar-en-el-parque",
+      "text": "Mis hijos prefieren jugar en el parque.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/14858b9eed20442a0a9a.mp3",
+      "durationMs": 3224,
+      "status": "borrador"
+    },
+    {
+      "ref": "mis-hijos-prefieren-jugar-en-el-parque",
+      "text": "Mis hijos prefieren jugar en el parque.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b5e20ce3ff1e06c0a8f5.mp3",
+      "durationMs": 4208,
+      "status": "borrador"
+    },
+    {
+      "ref": "de-parte-de-quién",
+      "text": "¿De parte de quién?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d40203d0074597af1d8e.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "de-parte-de-quién",
+      "text": "¿De parte de quién?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d91c71000d4085621ab5.mp3",
+      "durationMs": 2864,
+      "status": "borrador"
+    },
+    {
+      "ref": "habla-sam-está-ana",
+      "text": "Habla Sam. ¿Está Ana?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b0c50438e120c5e2e432.mp3",
+      "durationMs": 3728,
+      "status": "borrador"
+    },
+    {
+      "ref": "habla-sam-está-ana",
+      "text": "Habla Sam. ¿Está Ana?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/535e8a80571de917f536.mp3",
+      "durationMs": 4904,
+      "status": "borrador"
+    },
+    {
+      "ref": "cincuenta-y-cinco-treinta-y-uno-veinte-cuarenta-y-cuatro-setenta-y-ocho",
+      "text": "cincuenta y cinco, treinta y uno, veinte, cuarenta y cuatro, setenta y ocho",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9a88c2e073a63f025667.mp3",
+      "durationMs": 6104,
+      "status": "borrador"
+    },
+    {
+      "ref": "cincuenta-y-cinco-treinta-y-uno-veinte-cuarenta-y-cuatro-setenta-y-ocho",
+      "text": "cincuenta y cinco, treinta y uno, veinte, cuarenta y cuatro, setenta y ocho",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cfcb12672dea714df723.mp3",
+      "durationMs": 8048,
+      "status": "borrador"
+    },
+    {
+      "ref": "cincuenta-y-cinco-cuarenta-y-dos-diez-ochenta-y-ocho-treinta-y-seis",
+      "text": "cincuenta y cinco, cuarenta y dos, diez, ochenta y ocho, treinta y seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ddc29c760c24895ea754.mp3",
+      "durationMs": 5984,
+      "status": "borrador"
+    },
+    {
+      "ref": "cincuenta-y-cinco-cuarenta-y-dos-diez-ochenta-y-ocho-treinta-y-seis",
+      "text": "cincuenta y cinco, cuarenta y dos, diez, ochenta y ocho, treinta y seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1c56b92d0b67d3238e3c.mp3",
+      "durationMs": 7904,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-semana-pasada-fue-mi-cumpleaños",
+      "text": "La semana pasada fue mi cumpleaños",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ba69972f1c153092b278.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "la-semana-pasada-fue-mi-cumpleaños",
+      "text": "La semana pasada fue mi cumpleaños",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/aa8ef268a4066f91592e.mp3",
+      "durationMs": 4376,
+      "status": "borrador"
+    },
+    {
+      "ref": "ayer-juan-compró-el-pan",
+      "text": "Ayer Juan compró el pan",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/faa1d241b517818c1ef9.mp3",
+      "durationMs": 2624,
+      "status": "borrador"
+    },
+    {
+      "ref": "ayer-juan-compró-el-pan",
+      "text": "Ayer Juan compró el pan",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e9019a8e055d48055b17.mp3",
+      "durationMs": 3416,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hermano-llegó-ayer",
+      "text": "Mi hermano llegó ayer",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/50050e6ba5a8597511cb.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hermano-llegó-ayer",
+      "text": "Mi hermano llegó ayer",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f16e7bd209bf3275e3f7.mp3",
+      "durationMs": 3464,
+      "status": "borrador"
+    },
+    {
+      "ref": "tomé-el-metro",
+      "text": "Tomé el metro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/8bc7c37086f2b1dc82b8.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "tomé-el-metro",
+      "text": "Tomé el metro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/316c9b3a59725cb98a42.mp3",
+      "durationMs": 2672,
+      "status": "borrador"
+    },
+    {
+      "ref": "cantó-en-la-fiesta",
+      "text": "Cantó en la fiesta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ce8583fed926dc243382.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "cantó-en-la-fiesta",
+      "text": "Cantó en la fiesta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cf49d0f4f96884e3f756.mp3",
+      "durationMs": 2984,
+      "status": "borrador"
+    },
+    {
+      "ref": "habló-con-la-maestra",
+      "text": "Habló con la maestra",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f9d5b6dafb22f0dd96de.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "habló-con-la-maestra",
+      "text": "Habló con la maestra",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f90a8fa30fd87eefff35.mp3",
+      "durationMs": 3200,
+      "status": "borrador"
+    },
+    {
+      "ref": "visitamos-un-museo",
+      "text": "Visitamos un museo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7825553497078c06c82e.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "visitamos-un-museo",
+      "text": "Visitamos un museo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/391437b18e14c8f0a87f.mp3",
+      "durationMs": 3272,
+      "status": "borrador"
+    },
+    {
+      "ref": "cenó-en-casa-de-sus-papás",
+      "text": "Cenó en casa de sus papás",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c728f5375e40a0a4d4d4.mp3",
+      "durationMs": 2984,
+      "status": "borrador"
+    },
+    {
+      "ref": "cenó-en-casa-de-sus-papás",
+      "text": "Cenó en casa de sus papás",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bd9ea3eaf9540823d207.mp3",
+      "durationMs": 3896,
+      "status": "borrador"
+    },
+    {
+      "ref": "trabajó-el-sábado",
+      "text": "Trabajó el sábado",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d82bbdfa90b1c5ae3c6c.mp3",
+      "durationMs": 2312,
+      "status": "borrador"
+    },
+    {
+      "ref": "trabajó-el-sábado",
+      "text": "Trabajó el sábado",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/6ec3c7f653a31746840b.mp3",
+      "durationMs": 3008,
+      "status": "borrador"
+    },
+    {
+      "ref": "compré-tortillas",
+      "text": "Compré tortillas",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a0001e520ee14df2c9fe.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "compré-tortillas",
+      "text": "Compré tortillas",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/6697d3926571c348660a.mp3",
+      "durationMs": 3200,
+      "status": "borrador"
+    },
+    {
+      "ref": "ya-comiste",
+      "text": "¿Ya comiste?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/dc0af91ca0f85d8e9d23.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "ya-comiste",
+      "text": "¿Ya comiste?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7c46c99db71d8632ac51.mp3",
+      "durationMs": 2480,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hijo-llegó-anoche",
+      "text": "Mi hijo llegó anoche",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/57b95c668a610a758158.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hijo-llegó-anoche",
+      "text": "Mi hijo llegó anoche",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d8298541a3f1087fd325.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "trabajó-y-luego-tuvo-que-salir",
+      "text": "Trabajó y luego tuvo que salir",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/53c0ff243c04b467da6e.mp3",
+      "durationMs": 3056,
+      "status": "borrador"
+    },
+    {
+      "ref": "trabajó-y-luego-tuvo-que-salir",
+      "text": "Trabajó y luego tuvo que salir",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1b2c930b5c997868034f.mp3",
+      "durationMs": 3968,
+      "status": "borrador"
+    },
+    {
+      "ref": "hablé-con-ella-y-le-dije-todo",
+      "text": "Hablé con ella y le dije todo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/08b7f162bd0d226003d2.mp3",
+      "durationMs": 2984,
+      "status": "borrador"
+    },
+    {
+      "ref": "hablé-con-ella-y-le-dije-todo",
+      "text": "Hablé con ella y le dije todo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/dd8948161f4fd6a196c7.mp3",
+      "durationMs": 3872,
+      "status": "borrador"
+    },
+    {
+      "ref": "vino-y-trajo-tamales",
+      "text": "Vino y trajo tamales",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/07b24466a73e51aa1648.mp3",
+      "durationMs": 2792,
+      "status": "borrador"
+    },
+    {
+      "ref": "vino-y-trajo-tamales",
+      "text": "Vino y trajo tamales",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/2dff71cb62b9981712b1.mp3",
+      "durationMs": 3632,
+      "status": "borrador"
+    },
+    {
+      "ref": "llegamos-tarde-y-ella-cocinó",
+      "text": "Llegamos tarde y ella cocinó",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0a7cf841b8f7b38818fd.mp3",
+      "durationMs": 2984,
+      "status": "borrador"
+    },
+    {
+      "ref": "llegamos-tarde-y-ella-cocinó",
+      "text": "Llegamos tarde y ella cocinó",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/6d88aed3d273b2d10b0e.mp3",
+      "durationMs": 3896,
+      "status": "borrador"
+    },
+    {
+      "ref": "ayer-no-pude-salir",
+      "text": "Ayer no pude salir",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/1740a5cc383dbc5d051f.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "ayer-no-pude-salir",
+      "text": "Ayer no pude salir",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4f5ced4c118eb8344657.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "un-boleto-redondo-a-guanajuato-por-favor",
+      "text": "Un boleto redondo a Guanajuato, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/3510d88ef124d471f15f.mp3",
+      "durationMs": 3728,
+      "status": "borrador"
+    },
+    {
+      "ref": "un-boleto-redondo-a-guanajuato-por-favor",
+      "text": "Un boleto redondo a Guanajuato, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9583a208afb2953f1d5e.mp3",
+      "durationMs": 4880,
+      "status": "borrador"
+    },
+    {
+      "ref": "llegué-a-las-seis",
+      "text": "Llegué a las seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c9acf228725328e691bb.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "llegué-a-las-seis",
+      "text": "Llegué a las seis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9f58c51d0288f7d517e7.mp3",
+      "durationMs": 3248,
+      "status": "borrador"
+    },
+    {
+      "ref": "pagué-con-tarjeta",
+      "text": "Pagué con tarjeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/de977e931778582c5907.mp3",
+      "durationMs": 2360,
+      "status": "borrador"
+    },
+    {
+      "ref": "pagué-con-tarjeta",
+      "text": "Pagué con tarjeta",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9cc94ee95a18c7e8a0ca.mp3",
+      "durationMs": 3056,
+      "status": "borrador"
+    },
+    {
+      "ref": "saqué-muchas-fotos",
+      "text": "Saqué muchas fotos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a99432d2898852f48e15.mp3",
+      "durationMs": 2552,
+      "status": "borrador"
+    },
+    {
+      "ref": "saqué-muchas-fotos",
+      "text": "Saqué muchas fotos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/099e0c59ae0d6f3cbca5.mp3",
+      "durationMs": 3320,
+      "status": "borrador"
+    },
+    {
+      "ref": "hizo-mucho-calor-todos-los-días",
+      "text": "Hizo mucho calor todos los días",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/deb50d158b42502edef3.mp3",
+      "durationMs": 3200,
+      "status": "borrador"
+    },
+    {
+      "ref": "hizo-mucho-calor-todos-los-días",
+      "text": "Hizo mucho calor todos los días",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/08d7e4647cb473570fc5.mp3",
+      "durationMs": 4184,
+      "status": "borrador"
+    },
+    {
+      "ref": "busqué-el-hotel",
+      "text": "Busqué el hotel",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/28868c45f85c34f6aa34.mp3",
+      "durationMs": 2264,
+      "status": "borrador"
+    },
+    {
+      "ref": "busqué-el-hotel",
+      "text": "Busqué el hotel",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/cad62e24dedd93f8a995.mp3",
+      "durationMs": 2936,
+      "status": "borrador"
+    },
+    {
+      "ref": "empecé-a-las-nueve",
+      "text": "Empecé a las nueve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/86790d5bb80f536d56c7.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "empecé-a-las-nueve",
+      "text": "Empecé a las nueve",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1a7b152e1c9bb7a79350.mp3",
+      "durationMs": 3152,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-niño-durmió-en-el-carro",
+      "text": "El niño durmió en el carro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6b3c08f287f4a7e8dde7.mp3",
+      "durationMs": 2792,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-niño-durmió-en-el-carro",
+      "text": "El niño durmió en el carro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f22c018c186dd974f09d.mp3",
+      "durationMs": 3632,
+      "status": "borrador"
+    },
+    {
+      "ref": "leyó-todo-el-libro",
+      "text": "Leyó todo el libro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c2b55a7dd77cec9a93f0.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "leyó-todo-el-libro",
+      "text": "Leyó todo el libro",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fc7f1dd7907fbb212e31.mp3",
+      "durationMs": 3104,
+      "status": "borrador"
+    },
+    {
+      "ref": "comíamos-en-casa-de-mi-abuela-todos-los-domingos",
+      "text": "Comíamos en casa de mi abuela todos los domingos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7d5d36f9c8641195bf0f.mp3",
+      "durationMs": 3968,
+      "status": "borrador"
+    },
+    {
+      "ref": "comíamos-en-casa-de-mi-abuela-todos-los-domingos",
+      "text": "Comíamos en casa de mi abuela todos los domingos",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5944fc0c9afb13ed842a.mp3",
+      "durationMs": 5216,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-papá-trabajaba-en-un-banco",
+      "text": "Mi papá trabajaba en un banco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d14464230dea969d95ba.mp3",
+      "durationMs": 3032,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-papá-trabajaba-en-un-banco",
+      "text": "Mi papá trabajaba en un banco",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d55e21a3a1f630a2a75d.mp3",
+      "durationMs": 3968,
+      "status": "borrador"
+    },
+    {
+      "ref": "frida-kahlo-nació-en-1907",
+      "text": "Frida Kahlo nació en 1907",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/aff9a0314b982d536763.mp3",
+      "durationMs": 3680,
+      "status": "borrador"
+    },
+    {
+      "ref": "frida-kahlo-nació-en-1907",
+      "text": "Frida Kahlo nació en 1907",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/824cf403c69af48d03e4.mp3",
+      "durationMs": 4808,
+      "status": "borrador"
+    },
+    {
+      "ref": "frida-murió-en-1954",
+      "text": "Frida murió en 1954",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/cf86b11a964912acd532.mp3",
+      "durationMs": 3824,
+      "status": "borrador"
+    },
+    {
+      "ref": "frida-murió-en-1954",
+      "text": "Frida murió en 1954",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/22341be76b8f66085d9c.mp3",
+      "durationMs": 5000,
+      "status": "borrador"
+    },
+    {
+      "ref": "se-casó-con-diego-rivera-en-1929",
+      "text": "Se casó con Diego Rivera en 1929",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2994a5751dc5545d6cfe.mp3",
+      "durationMs": 4352,
+      "status": "borrador"
+    },
+    {
+      "ref": "se-casó-con-diego-rivera-en-1929",
+      "text": "Se casó con Diego Rivera en 1929",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3aa085c3d7c7ac1c0283.mp3",
+      "durationMs": 5720,
+      "status": "borrador"
+    },
+    {
+      "ref": "busqué-el-hotel-y-pagué-en-efectivo",
+      "text": "Busqué el hotel y pagué en efectivo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c2234dedbcd658eab4be.mp3",
+      "durationMs": 3224,
+      "status": "borrador"
+    },
+    {
+      "ref": "busqué-el-hotel-y-pagué-en-efectivo",
+      "text": "Busqué el hotel y pagué en efectivo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/53911acd0c93e5a8b71a.mp3",
+      "durationMs": 4208,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-abuela-hacía-tortillas-a-mano",
+      "text": "Mi abuela hacía tortillas a mano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0d96ddf9a4ede2d05a9d.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-abuela-hacía-tortillas-a-mano",
+      "text": "Mi abuela hacía tortillas a mano",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a050af40c0b545105617.mp3",
+      "durationMs": 4160,
+      "status": "borrador"
+    },
+    {
+      "ref": "quiero-cambiar-esta-chamarra-me-queda-grande",
+      "text": "Quiero cambiar esta chamarra: me queda grande",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/ddd9532a0a01fa5bdfb5.mp3",
+      "durationMs": 3656,
+      "status": "borrador"
+    },
+    {
+      "ref": "quiero-cambiar-esta-chamarra-me-queda-grande",
+      "text": "Quiero cambiar esta chamarra: me queda grande",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9050f566a1059bd2874b.mp3",
+      "durationMs": 4784,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hermana-compró-esto-para-mí",
+      "text": "Mi hermana compró esto para mí",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/0b3cd3a8b23eee301d59.mp3",
+      "durationMs": 2864,
+      "status": "borrador"
+    },
+    {
+      "ref": "mi-hermana-compró-esto-para-mí",
+      "text": "Mi hermana compró esto para mí",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5f5ecb5896fa7efc43eb.mp3",
+      "durationMs": 3752,
+      "status": "borrador"
+    },
+    {
+      "ref": "llámame-mañana",
+      "text": "Llámame mañana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/da0f1e340d43a5bc15a6.mp3",
+      "durationMs": 2216,
+      "status": "borrador"
+    },
+    {
+      "ref": "llámame-mañana",
+      "text": "Llámame mañana",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3f8c6d9c8eda063e4f05.mp3",
+      "durationMs": 2888,
+      "status": "borrador"
+    },
+    {
+      "ref": "siéntese-por-favor",
+      "text": "Siéntese, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/98213f12d4a8b323aa89.mp3",
+      "durationMs": 2720,
+      "status": "borrador"
+    },
+    {
+      "ref": "siéntese-por-favor",
+      "text": "Siéntese, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/660be853a14a37986728.mp3",
+      "durationMs": 3536,
+      "status": "borrador"
+    },
+    {
+      "ref": "dígale-que-ya-llegué",
+      "text": "Dígale que ya llegué",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/51b64fbda22a30def1a2.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "dígale-que-ya-llegué",
+      "text": "Dígale que ya llegué",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b6d5f7baaac5ee48be03.mp3",
+      "durationMs": 3200,
+      "status": "borrador"
+    },
+    {
+      "ref": "tráiganlos-el-lunes",
+      "text": "Tráiganlos el lunes",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/953492b2033c66c46f2a.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "tráiganlos-el-lunes",
+      "text": "Tráiganlos el lunes",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c1000221fac3cdba9ac3.mp3",
+      "durationMs": 3272,
+      "status": "borrador"
+    },
+    {
+      "ref": "cómpralo-en-el-mercado",
+      "text": "Cómpralo en el mercado",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/e66dbeed62c2297b25e8.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "cómpralo-en-el-mercado",
+      "text": "Cómpralo en el mercado",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9b3b245c4fae97827071.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "apúrate",
+      "text": "¡Apúrate!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/994574e1cec480858a29.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "apúrate",
+      "text": "¡Apúrate!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/bac3a96fc27d8ede84f4.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "espéreme-tantito",
+      "text": "Espéreme tantito",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/783636f2977a48d136d7.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "espéreme-tantito",
+      "text": "Espéreme tantito",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/81cc2ea0622b6c6a3aaa.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "dime-la-verdad",
+      "text": "Dime la verdad",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c8b60c2d619ae9219171.mp3",
+      "durationMs": 2144,
+      "status": "borrador"
+    },
+    {
+      "ref": "dime-la-verdad",
+      "text": "Dime la verdad",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7778bfaae869b7a29dc4.mp3",
+      "durationMs": 2768,
+      "status": "borrador"
+    },
+    {
+      "ref": "tengo-cita-con-el-dentista-el-jueves",
+      "text": "Tengo cita con el dentista el jueves",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/09c79ae14a4d87203d12.mp3",
+      "durationMs": 3320,
+      "status": "borrador"
+    },
+    {
+      "ref": "tengo-cita-con-el-dentista-el-jueves",
+      "text": "Tengo cita con el dentista el jueves",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/78d0355071daf34cc2a0.mp3",
+      "durationMs": 4328,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-jueves-a-las-cuatro-y-media",
+      "text": "El jueves a las cuatro y media",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/5a215b6f3a6f414ed043.mp3",
+      "durationMs": 2888,
+      "status": "borrador"
+    },
+    {
+      "ref": "el-jueves-a-las-cuatro-y-media",
+      "text": "El jueves a las cuatro y media",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/e1bb56c74e34dfbde792.mp3",
+      "durationMs": 3752,
+      "status": "borrador"
+    },
+    {
+      "ref": "tráelo-mañana-por-favor",
+      "text": "Tráelo mañana, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c5cb7386301c48141e47.mp3",
+      "durationMs": 3008,
+      "status": "borrador"
+    },
+    {
+      "ref": "tráelo-mañana-por-favor",
+      "text": "Tráelo mañana, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b9b633d14964aef3b16d.mp3",
+      "durationMs": 3920,
+      "status": "borrador"
+    },
+    {
+      "ref": "llénelo-y-fírmelo",
+      "text": "Llénelo y fírmelo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/4d655425bf313ea20087.mp3",
+      "durationMs": 2432,
+      "status": "borrador"
+    },
+    {
+      "ref": "llénelo-y-fírmelo",
+      "text": "Llénelo y fírmelo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/752479820e5235674ab7.mp3",
+      "durationMs": 3152,
+      "status": "borrador"
+    },
+    {
+      "ref": "llegué-tarde-y-no-hablé-con-nadie",
+      "text": "Llegué tarde y no hablé con nadie",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/383b65bf4c9b2437c19b.mp3",
+      "durationMs": 3200,
+      "status": "borrador"
+    },
+    {
+      "ref": "llegué-tarde-y-no-hablé-con-nadie",
+      "text": "Llegué tarde y no hablé con nadie",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/9e969b3487bdb543686c.mp3",
+      "durationMs": 4184,
+      "status": "borrador"
+    },
+    {
+      "ref": "cómprala-en-el-tianguis",
+      "text": "Cómprala en el tianguis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2dec5c7722f8d7b696d0.mp3",
+      "durationMs": 2672,
+      "status": "borrador"
+    },
+    {
+      "ref": "cómprala-en-el-tianguis",
+      "text": "Cómprala en el tianguis",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/3dc3c229d2380c4172d6.mp3",
+      "durationMs": 3488,
+      "status": "borrador"
+    },
+    {
+      "ref": "pase-y-siéntese-por-favor",
+      "text": "Pase y siéntese, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/4ba3bc6844dd8ddfff1b.mp3",
+      "durationMs": 3056,
+      "status": "borrador"
+    },
+    {
+      "ref": "pase-y-siéntese-por-favor",
+      "text": "Pase y siéntese, por favor",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fdef914ab6340da0d3a3.mp3",
+      "durationMs": 3992,
+      "status": "borrador"
+    },
+    {
+      "ref": "de-repente-se-fue-la-luz",
+      "text": "De repente se fue la luz.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/4d9926e4bc19d773aae1.mp3",
+      "durationMs": 2768,
+      "status": "borrador"
+    },
+    {
+      "ref": "de-repente-se-fue-la-luz",
+      "text": "De repente se fue la luz.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1b259708d3d4f5710d7f.mp3",
+      "durationMs": 3584,
+      "status": "borrador"
+    },
+    {
+      "ref": "era-diciembre-y-hacía-un-frío-tremendo",
+      "text": "Era diciembre y hacía un frío tremendo.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/f58b66ed1462e686686c.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "era-diciembre-y-hacía-un-frío-tremendo",
+      "text": "Era diciembre y hacía un frío tremendo.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/7293cc2bb92e204cd94f.mp3",
+      "durationMs": 4424,
+      "status": "borrador"
+    },
+    {
+      "ref": "estábamos-cenando-cuando-tembló-todos-salimos-a-la-calle",
+      "text": "Estábamos cenando cuando tembló. Todos salimos a la calle.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/97b2bee324b01f3da483.mp3",
+      "durationMs": 5168,
+      "status": "borrador"
+    },
+    {
+      "ref": "estábamos-cenando-cuando-tembló-todos-salimos-a-la-calle",
+      "text": "Estábamos cenando cuando tembló. Todos salimos a la calle.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/05ff2a0d8c21b03b1619.mp3",
+      "durationMs": 6800,
+      "status": "borrador"
+    },
+    {
+      "ref": "has-visto-mis-llaves",
+      "text": "¿Has visto mis llaves?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/18519577767baf05dbb4.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "has-visto-mis-llaves",
+      "text": "¿Has visto mis llaves?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/271dc81674e5958bd0c3.mp3",
+      "durationMs": 3104,
+      "status": "borrador"
+    },
+    {
+      "ref": "ya-hice-la-tarea",
+      "text": "Ya hice la tarea.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2e5be39de949807557c8.mp3",
+      "durationMs": 2456,
+      "status": "borrador"
+    },
+    {
+      "ref": "ya-hice-la-tarea",
+      "text": "Ya hice la tarea.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c3a63d83f18d93bc9257.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "nunca-he-visto-el-mar-alguna-vez-has-probado-el-mole-hemos-vuelto-a-casa",
+      "text": "Nunca he visto el mar. ¿Alguna vez has probado el mole? Hemos vuelto a casa.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/caf969e96740149ca236.mp3",
+      "durationMs": 5792,
+      "status": "borrador"
+    },
+    {
+      "ref": "nunca-he-visto-el-mar-alguna-vez-has-probado-el-mole-hemos-vuelto-a-casa",
+      "text": "Nunca he visto el mar. ¿Alguna vez has probado el mole? Hemos vuelto a casa.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/ce35eac42aa3cec86abe.mp3",
+      "durationMs": 7640,
+      "status": "borrador"
+    },
+    {
+      "ref": "mañana-lloverá-en-el-centro-del-país",
+      "text": "Mañana lloverá en el centro del país.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/9c938f963866337b29d7.mp3",
+      "durationMs": 3488,
+      "status": "borrador"
+    },
+    {
+      "ref": "mañana-lloverá-en-el-centro-del-país",
+      "text": "Mañana lloverá en el centro del país.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/fbbaf7e0a71dd44dfda7.mp3",
+      "durationMs": 4568,
+      "status": "borrador"
+    },
+    {
+      "ref": "me-ayudarás-con-la-mudanza",
+      "text": "¿Me ayudarás con la mudanza?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a8fdef4325ecf5891f13.mp3",
+      "durationMs": 2672,
+      "status": "borrador"
+    },
+    {
+      "ref": "me-ayudarás-con-la-mudanza",
+      "text": "¿Me ayudarás con la mudanza?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/c1eb855cd6d3f178e669.mp3",
+      "durationMs": 3488,
+      "status": "borrador"
+    },
+    {
+      "ref": "me-gustaría-vivir-cerca-del-mar",
+      "text": "Me gustaría vivir cerca del mar.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/a4806530739d10302c16.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "me-gustaría-vivir-cerca-del-mar",
+      "text": "Me gustaría vivir cerca del mar.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/f56a6f889cc5505fe44f.mp3",
+      "durationMs": 4160,
+      "status": "borrador"
+    },
+    {
+      "ref": "podrías-ayudarme",
+      "text": "¿Podrías ayudarme?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2498933e112438da302e.mp3",
+      "durationMs": 2336,
+      "status": "borrador"
+    },
+    {
+      "ref": "podrías-ayudarme",
+      "text": "¿Podrías ayudarme?",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/56db29ad8923d273256f.mp3",
+      "durationMs": 3032,
+      "status": "borrador"
+    },
+    {
+      "ref": "que-duermas-bien",
+      "text": "¡Que duermas bien!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/af32fa3e419d9b7984b4.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "que-duermas-bien",
+      "text": "¡Que duermas bien!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/33850cc73147d51d360e.mp3",
+      "durationMs": 2648,
+      "status": "borrador"
+    },
+    {
+      "ref": "que-tengas-buen-viaje",
+      "text": "¡Que tengas buen viaje!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/447501e52e0c85874bd4.mp3",
+      "durationMs": 2408,
+      "status": "borrador"
+    },
+    {
+      "ref": "que-tengas-buen-viaje",
+      "text": "¡Que tengas buen viaje!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/8cb3d269221565d9626c.mp3",
+      "durationMs": 3104,
+      "status": "borrador"
+    },
+    {
+      "ref": "espero-que-estés-mejor",
+      "text": "Espero que estés mejor.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2556e33645963cf5de46.mp3",
+      "durationMs": 2576,
+      "status": "borrador"
+    },
+    {
+      "ref": "espero-que-estés-mejor",
+      "text": "Espero que estés mejor.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/68dd1a150d56d8d310b6.mp3",
+      "durationMs": 3344,
+      "status": "borrador"
+    },
+    {
+      "ref": "ojalá-que-no-llueva-el-sábado",
+      "text": "Ojalá que no llueva el sábado.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/081f2275d7697da31ef1.mp3",
+      "durationMs": 2912,
+      "status": "borrador"
+    },
+    {
+      "ref": "ojalá-que-no-llueva-el-sábado",
+      "text": "Ojalá que no llueva el sábado.",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/81a366003d739bfaf76e.mp3",
+      "durationMs": 3800,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-te-preocupes-todo-está-bien",
+      "text": "No te preocupes, todo está bien",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/224f6cf4157379c000bc.mp3",
+      "durationMs": 3320,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-te-preocupes-todo-está-bien",
+      "text": "No te preocupes, todo está bien",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/a8bd7d0d35031754f06c.mp3",
+      "durationMs": 4352,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-toques-la-estufa-está-caliente",
+      "text": "No toques la estufa, está caliente",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b76b8087a528b3fcf9f4.mp3",
+      "durationMs": 3392,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-toques-la-estufa-está-caliente",
+      "text": "No toques la estufa, está caliente",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/5f8ecdafb3616d289aca.mp3",
+      "durationMs": 4448,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-me-lo-digas",
+      "text": "¡No me lo digas!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/39d4af8f3ce8e0f03c30.mp3",
+      "durationMs": 2072,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-me-lo-digas",
+      "text": "¡No me lo digas!",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/aeb46c09b782a74b8674.mp3",
+      "durationMs": 2672,
+      "status": "borrador"
+    },
+    {
+      "ref": "pruébatela-te-va-a-quedar-bien",
+      "text": "Pruébatela, te va a quedar bien",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/c3167e042f867337e455.mp3",
+      "durationMs": 3152,
+      "status": "borrador"
+    },
+    {
+      "ref": "pruébatela-te-va-a-quedar-bien",
+      "text": "Pruébatela, te va a quedar bien",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/d7d1401c64d83d0dcc11.mp3",
+      "durationMs": 4136,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-se-lo-cuentes-a-nadie",
+      "text": "No se lo cuentes a nadie",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/70cefcfd4b812619d860.mp3",
+      "durationMs": 2504,
+      "status": "borrador"
+    },
+    {
+      "ref": "no-se-lo-cuentes-a-nadie",
+      "text": "No se lo cuentes a nadie",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0f994c4320924448255b.mp3",
+      "durationMs": 3272,
+      "status": "borrador"
+    },
+    {
+      "ref": "te-lo-explico-para-que-no-te-confundas",
+      "text": "Te lo explico para que no te confundas",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/4f8dc5d2adeb141e9e2f.mp3",
+      "durationMs": 3320,
+      "status": "borrador"
+    },
+    {
+      "ref": "te-lo-explico-para-que-no-te-confundas",
+      "text": "Te lo explico para que no te confundas",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/b534c84080514d194266.mp3",
+      "durationMs": 4328,
+      "status": "borrador"
+    },
+    {
+      "ref": "en-cuanto-sepa-algo-te-aviso",
+      "text": "En cuanto sepa algo, te aviso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/b588b2d23251b2c35a51.mp3",
+      "durationMs": 3176,
+      "status": "borrador"
+    },
+    {
+      "ref": "en-cuanto-sepa-algo-te-aviso",
+      "text": "En cuanto sepa algo, te aviso",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/19ee8a4489dcb3aaa2c3.mp3",
+      "durationMs": 4160,
+      "status": "borrador"
+    },
+    {
+      "ref": "aunque-llueva-vamos-a-ir",
+      "text": "Aunque llueva, vamos a ir",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/d8fce05b65a831bae8bd.mp3",
+      "durationMs": 2840,
+      "status": "borrador"
+    },
+    {
+      "ref": "aunque-llueva-vamos-a-ir",
+      "text": "Aunque llueva, vamos a ir",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/1505622172de4d35d5c5.mp3",
+      "durationMs": 3704,
+      "status": "borrador"
+    },
+    {
+      "ref": "ojalá-tuviéramos-más-tiempo",
+      "text": "Ojalá tuviéramos más tiempo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/6880d12e279b3cd0b608.mp3",
+      "durationMs": 2936,
+      "status": "borrador"
+    },
+    {
+      "ref": "ojalá-tuviéramos-más-tiempo",
+      "text": "Ojalá tuviéramos más tiempo",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/dceb7314e9d4098c571b.mp3",
+      "durationMs": 3848,
+      "status": "borrador"
+    },
+    {
+      "ref": "si-tuviera-dinero-compraría-una-casa",
+      "text": "Si tuviera dinero, compraría una casa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/cc60143732a511ca1fc7.mp3",
+      "durationMs": 3776,
+      "status": "borrador"
+    },
+    {
+      "ref": "si-tuviera-dinero-compraría-una-casa",
+      "text": "Si tuviera dinero, compraría una casa",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4fb4bf01f1c29eab8c82.mp3",
+      "durationMs": 4952,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuando-llegué-ya-se-habían-ido",
+      "text": "Cuando llegué, ya se habían ido",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/2b2851066d0aa6a6d27b.mp3",
+      "durationMs": 3224,
+      "status": "borrador"
+    },
+    {
+      "ref": "cuando-llegué-ya-se-habían-ido",
+      "text": "Cuando llegué, ya se habían ido",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/239d0874272bf28d2367.mp3",
+      "durationMs": 4208,
+      "status": "borrador"
+    },
+    {
+      "ref": "le-escribo-para-solicitar-más-información-sobre-el-envío",
+      "text": "Le escribo para solicitar más información sobre el envío",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/7a40bb97f7fe5562ca4f.mp3",
+      "durationMs": 4184,
+      "status": "borrador"
+    },
+    {
+      "ref": "le-escribo-para-solicitar-más-información-sobre-el-envío",
+      "text": "Le escribo para solicitar más información sobre el envío",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/0bc299e1264822a3703b.mp3",
+      "durationMs": 5504,
+      "status": "borrador"
+    },
+    {
+      "ref": "le-agradecería-que-me-confirmara-la-fecha",
+      "text": "Le agradecería que me confirmara la fecha",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "natural",
+      "file": "a/cc78bf968263a03082c0.mp3",
+      "durationMs": 3536,
+      "status": "borrador"
+    },
+    {
+      "ref": "le-agradecería-que-me-confirmara-la-fecha",
+      "text": "Le agradecería que me confirmara la fecha",
+      "voice": "azure:es-MX-DaliaNeural",
+      "speed": "lenta",
+      "file": "a/4e6ec4e6055331e336e5.mp3",
+      "durationMs": 4616,
+      "status": "borrador"
+    }
+  ]
 }
