@@ -8,7 +8,7 @@
 // and practised, but reach mastery only through use in A1. Adjectives as
 // vocabulary can reach mastery here. U09.L08 is the course-mode final check of
 // Pre-A1; its skip mode (D3) is src/lib/curriculum/placement.ts (/comprobacion).
-import { check, fromGuide, meaning, pick, say } from "../build";
+import { bank, check, fromGuide, meaning, pick, say } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -244,6 +244,7 @@ const L03: Lesson = {
       wrong: { 1: { feedback: "*Grande* doesn't change for feminine.", tag: "concordancia-genero" } },
     }),
     check("U09.L03.a03", "G02", "Blue chairs:", ["sillas azules", "sillas azuls"], 0, "After a consonant: *-es*, *azules*.", { wrong: { 1: { feedback: "After a consonant: *azules*.", tag: "plural-consonante" } } }),
+    bank("U09.L03.a12", "G04", "*verde*: four forms or two?", ["four: verdo, verda, verdos, verdas", "two: verde, verdes"], 1, "Adjectives ending in *-e* have two forms: *un libro verde, una casa verde, unos libros verdes*."),
     phrase("U09.L03.a04", "*la silla azul* → more than one. *Escribe* the phrase.", ["las sillas azules"], "*las sillas azules*", {
       listen: { text: "las sillas azules", prompt: "*Escucha*. *Escribe* the phrase.", note: "A noun phrase; the plural -s clearly audible." },
       wrong: [{ answer: "las sillas azuls", feedback: "After a consonant: *azules*.", tag: "plural-consonante" }, { answer: "las sillas azul", ...number("Plural: *azules*.") }],
@@ -379,6 +380,7 @@ const L05: Lesson = {
       wrong: { 1: { feedback: "*Vieja* about a person can sound rude. Say *mayor*.", tag: "registro-viejo" } },
     }),
     pick("U09.L05.a04", CARD.largo, "*Una calle larga* is…", ["a long street", "a large street"], 0, "*Largo* = long. Large is *grande*."),
+    bank("U09.L05.a14", "basico-adjetivos-1-chico", "*un perro grande* → the opposite: *un perro ___*", ["chica", "chico", "chicos"], 1, "*perro* is masculine and singular, so *chico*.", { wrong: { 0: { feedback: "*perro* is masculine: *chico*.", tag: "concordancia-adj" }, 2: { feedback: "One dog: singular *chico*.", tag: "concordancia-adj" } } }),
     say("U09.L05.a05", "*una mesa alta* → the opposite. *Escribe* it.", ["una mesa baja"], CARD.bajo, "*una mesa baja*", {
       wrong: [{ answer: "una mesa bajo", ...gender("*Mesa* is feminine: *baja*.") }],
     }),
@@ -515,6 +517,7 @@ const L07: Lesson = {
       placeholder: "dos…",
       explanation: "*dos gatos blancos*",
     },
+    bank("U09.L07.a10", "G04", "A similar park: two white cats. *Hay dos gatos ___.*", ["blanco", "blancas", "blancos"], 2, "*gatos* is masculine plural, so *blancos*.", { wrong: { 0: { feedback: "Two cats: plural *blancos*.", tag: "concordancia-adj" }, 1: { feedback: "*gatos* is masculine: *blancos*.", tag: "concordancia-adj" } } }),
     phrase("U09.L07.a04", "The market: there are many red chiles. *Escribe* it with *Hay*.", ["Hay muchos chiles rojos."], "*Hay muchos chiles rojos.*", {
       wrong: [{ answer: "Hay muchos rojos chiles", feedback: "Colour after the noun.", tag: "posicion-adj" }],
       placeholder: "Hay…",

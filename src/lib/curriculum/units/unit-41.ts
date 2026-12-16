@@ -14,7 +14,7 @@
 // (B1_2_COURSE_CHECK in level-check.ts), reported part by part.
 // Listening in L01 is a transcript (LG) until reviewed audio is ready.
 // The café, the company, the cooking workshop and the forum are made up.
-import { pick } from "../build";
+import { pick, tiles } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, times } from "./a2";
@@ -311,6 +311,7 @@ const L03: Lesson = {
       "Sí: tiene más de un año de experiencia, curso de barismo y disponibilidad; solo falta el manejo de caja.",
       "Any reasoned answer from the texts counts: experience, barista course, weekends; but no cash handling.",
     ),
+    tiles("U41.L03.a10", "medio-trabajo-y-oficina-curriculum", "Arma una frase de perfil para tu CV.", ["He", "trabajado", "dos", "años", "en", "atención", "al", "cliente."], "En el perfil, *he trabajado* + tiempo + área: *He trabajado dos años en atención al cliente.*"),
     own(
       "U41.L03.a08",
       CARD.curriculum,

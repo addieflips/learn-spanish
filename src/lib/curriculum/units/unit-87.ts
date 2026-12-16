@@ -13,7 +13,7 @@
 // history, never mocked [V]. The two columns in «La Voz de Santa María», the
 // second part of Quique's interview, Hana's essay and the comment thread
 // (with an invented dictionary entry) are originals.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { journal, notCopy, own, words, wrapup } from "./a1";
 import { at } from "./a2";
@@ -127,6 +127,7 @@ const L01: Lesson = {
     understand("U87.L01.a09", CARD.actitud, "¿Qué palabra o frase muestra la actitud de Villaseñor hacia los cambios?", COLUMNS, ["(derrota|descuidad|dejamos de saber|ya nadie sabe|me temo|patrimonio|se pierde)"], "«Una pequeña derrota» (también «descuidada», «dejamos de saber hablar»).", "Ve los cambios como pérdidas.", { not: OPINION }),
     understand("U87.L01.a10", CARD.norma, "¿Qué supone Ríos sobre la lengua y la norma?", COLUMNS, ["(cambi|historia|uso|hablantes|registran|describ)"], "Que la lengua siempre cambia, y que la norma describe el uso de los hablantes cultos de cada país.", "Párrafos 3 y 5.", { not: OPINION }),
     understand("U87.L01.a11", CARD.estigma, "¿Qué ejemplo usa Ríos para mostrar que el estigma depende de quién habla?", COLUMNS, ["(haiga|haber)", "(antigu|siglo|qui[eé]n la usaba|escolaridad|cambi[oó] qui[eé]n)"], "*Haiga*: una forma antigua que quedó estigmatizada cuando la usaban sobre todo hablantes con poca escolaridad.", "«No cambió la forma: cambió quién la usaba.»", { not: OPINION }),
+    bank("U87.L01.a14", "extra-ideas-y-conceptos-1-actitud", "Antes de escribir sin opinar: ¿cuál de estas frases describe y no juzga?", ["*Haiga* es una forma fea que hay que corregir.", "*Haiga* se usaba en textos clásicos y hoy está estigmatizada.", "Quien dice *haiga* no sabe hablar."], 1, "Describe lo que se puede comprobar, sin valorar.", { wrong: { 0: { feedback: "*fea* y *hay que corregir* son valoraciones.", tag: "actitud-postura" }, 2: { feedback: "Eso es un juicio sobre las personas.", tag: "actitud-postura" } } }),
     own(
       "U87.L01.a12",
       CARD.estigma,
@@ -285,6 +286,7 @@ const L03: Lesson = {
       ],
     },
     pick("U87.L03.a02", CARD.identidad, "¿Cuál sirve para empezar un ensayo de reflexión?", ["¿En qué idioma soy yo cuando hablo con mi familia?", "El spanglish debe enseñarse en todas las escuelas."], 0, "Una pregunta que se explora.", { wrong: { 1: { feedback: "Es una tesis para defender, no una pregunta para explorar.", tag: "ensayo-tesis-cerrada" } } }),
+    bank("U87.L03.a07", "avanzado-sustantivos-abstractos-1-identidad", "Para el matiz de tu ensayo: «Villaseñor ve la lengua como un patrimonio. ___, Ríos le responde con la historia.»", ["Ahora bien", "Por lo tanto", "En resumen"], 0, "*Ahora bien* introduce un matiz o una idea que cambia la dirección."),
     own(
       "U87.L03.a03",
       CARD.identidad,

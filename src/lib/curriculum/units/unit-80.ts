@@ -12,7 +12,7 @@
 // taco account. Youth words are clean, widespread forms, dated for yearly
 // review; nothing vulgar appears (CU5). Explanations and feedback are in
 // Spanish (CC2-3); comprehension answers are in Spanish (CC2-4).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, words, wrapup, write } from "./a1";
 import { PARA, at } from "./a2";
@@ -138,6 +138,7 @@ const L01: Lesson = {
     understand("U80.L01.a06", CARD.deposito, "¿Cuándo les devuelven el depósito, y les pueden devolver menos?", LEASE, ["(treinta|30)", "(da[ñn]o|descont|descuent|desgaste|menos)"], "Dentro de los 30 días después de entregar el departamento; pueden descontar los daños que pasen del desgaste normal.", "Cláusula tercera: 30 días; se descuentan los daños, no el desgaste normal."),
     understand("U80.L01.a07", CARD.vigencia, "¿Puede la arrendadora subirles la renta a los seis meses?", LEASE, ["(^|[ ,¿¡])no([ ,.;:!?]|$)", "(vigencia|contrato|doce meses|12 meses|un a[ñn]o|primer a[ñn]o|durante|renov|pr[oó]rroga)"], "No: durante la vigencia del contrato (doce meses) la renta no puede subir; solo en una prórroga, y no más que la inflación.", "Cláusula cuarta: no durante la vigencia; en la prórroga, como máximo la inflación."),
     understand("U80.L01.a08", CARD.obligado, "Se rompe la tubería del baño. ¿Quién paga la reparación, y qué tienen que hacer Toño y Mariana?", LEASE, ["(arrendadora|due[ñn]a|elvira|cu[eé]llar|casera)", "(avis|escrito|tres d[ií]as|3 d[ií]as)"], "La paga la arrendadora (la señora Elvira), pero ellos tienen que avisarle por escrito en tres días como máximo.", "Cláusula quinta: la tubería es reparación mayor; aviso por escrito en tres días."),
+    bank("U80.L01.a16", "v-el-arrendatario", "En el contrato, ¿quién es la *arrendadora*?", ["La persona que renta el departamento para vivir ahí", "La dueña que da el departamento en renta", "La persona que firma como testigo"], 1, "La *arrendadora* (la señora Elvira) da en renta; los *arrendatarios* (Toño y Mariana) rentan."),
     write("U80.L01.a09", CARD.arrendatario, "*Completa*: «Los ___ se obligan a pagar la renta.» (las personas que rentan el departamento)", ["arrendatarios"], "*Los arrendatarios* rentan; *el arrendador* (o *la arrendadora*) es la dueña que renta.", { placeholder: "la palabra", wrong: [{ answer: "arrendadores", feedback: "*El arrendador* es quien da en renta (la dueña). Quien renta es *el arrendatario*.", tag: "juridico-partes" }] }),
     write("U80.L01.a10", CARD.rescindir, "*Completa* con un verbo: «La falta de pago de dos mensualidades es causa para ___ el contrato.» (terminarlo antes de tiempo porque alguien no cumplió)", ["rescindir"], "*Rescindir el contrato*; el sustantivo es *la rescisión*.", { placeholder: "el verbo", accepted: [{ answer: "cancelar", feedback: "Se entiende, pero en un contrato se dice *rescindir*.", tag: "claro-sigue-nominal" }] }),
     write("U80.L01.a11", CARD.penalizacion, "*Completa*: «La falta de pago oportuno dará lugar a una ___ del diez por ciento.»", ["penalización"], "*Una penalización*: lo que se paga por no cumplir.", { placeholder: "la palabra", accepted: [{ answer: "multa", feedback: "Se entiende; en el contrato dice *penalización*.", tag: "juridico-partes" }] }),
@@ -296,6 +297,7 @@ const L03: Lesson = {
     },
     pick("U80.L03.a02", CARD.claro, "«Se solicita a los residentes retirar sus objetos personales.» En lenguaje claro:", ["Por favor, quiten sus cosas.", "Se les solicita el retiro de objetos."], 0, "Voz activa, palabras comunes, quien lee sabe qué hacer.", { wrong: { 1: { feedback: "Sigue siendo nominal (*el retiro*): *quiten sus cosas*.", tag: "claro-sigue-nominal" } } }),
     pick("U80.L03.a03", CARD.claro, "«Los usuarios podrán solicitar una prórroga.» ¿Qué versión conserva el sentido?", ["Puedes pedir más tiempo.", "Tienes que pedir más tiempo."], 0, "*Podrán* es posibilidad; *tienes que* lo convierte en obligación.", { wrong: { 1: { feedback: "*Podrán* = pueden, no *tienen que*.", tag: "claro-cambia-sentido" } } }),
+    bank("U80.L03.a11", "v-el-lenguaje-claro", "Paso 3, verbos en vez de sustantivos: «Se efectuará la entrega de las llaves el lunes.»", ["La entrega de las llaves será efectuada el lunes.", "Te entregamos las llaves el lunes.", "El lunes se realizará la entrega."], 1, "Quién hace qué, con un verbo: *Te entregamos las llaves el lunes.*"),
     write("U80.L03.a04", CARD.claro, "*Reescribe* en lenguaje claro (para el inquilino, de *tú* o de *usted*): «El arrendatario queda obligado a efectuar el pago de la renta dentro de los primeros cinco días naturales de cada mes.»", ["Tienes que pagar la renta en los primeros cinco días de cada mes."], "*Tienes que pagar la renta en los primeros cinco días de cada mes.*", {
       long: true,
       placeholder: "en lenguaje claro",

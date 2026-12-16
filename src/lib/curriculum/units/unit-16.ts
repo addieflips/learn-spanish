@@ -16,7 +16,7 @@
 // explanations and feedback stay in plain English with the Spanish forms.
 // Listening parts are transcripts read on the page until reviewed audio is
 // ready (CA2-11), and speaking is practice (M6).
-import { check, pick } from "../build";
+import { bank, check, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, YO_ANY, build, form, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { LINE, PARA, TIME, at, dictation, times } from "./a2";
@@ -478,6 +478,7 @@ const L04: Lesson = {
     pick("U16.L04.a03", CARD.quitarse, "*Completa*: *Llego a casa y ___ los zapatos.*", ["me quito", "me pongo", "quito"], 0, "Arriving home: *me quito los zapatos*.", {
       wrong: { 2: noPronoun("Your own shoes: *me quito*.") },
     }),
+    bank("U16.L04.a15", "G31", "It's hot in the office. *Mi compañera ___ el suéter.*", ["se pone", "se quita", "me quito"], 1, "Hot, so she takes it off: *se quita*. With *ella* the pronoun is *se*.", { wrong: { 0: { feedback: "When it's hot you take it off: *quitarse*.", tag: "reflexivo-concordancia" }, 2: { feedback: "*me quito* is for *yo*; for her, *se quita*.", tag: "reflexivo-concordancia" } } }),
     read("U16.L04.a04", CARD.ponerse, "*Lee y contesta*: what does Toño put on?", MORNING_KIDS, ["(jacket|chamarra|chaqueta|coat)"], "His jacket.", "*Toño se pone la chamarra.*", { not: "gorra|cap|hat" }),
     read("U16.L04.a05", CARD.ponerse, "*Lee y contesta*: what doesn't Toño want to put on?", MORNING_KIDS, ["(cap|hat|gorra)"], "The cap.", "*No quiere ponerse la gorra.*"),
     read("U16.L04.a06", CARD.tenis, "*Lee y contesta*: why does Mom put on sneakers?", MORNING_KIDS, ["(walk|caminando|camina|foot|pie)"], "They're walking to school.", "*Porque vamos caminando a la escuela.*"),
@@ -668,6 +669,7 @@ const L06: Lesson = {
     pick("U16.L06.a02", "G46", "*rápido* → ?", ["rápidamente", "rápidomente", "rapidomente"], 0, "From the feminine: *rápida → rápidamente*.", {
       wrong: { 1: fromMasculine("Start from the feminine: *rápida → rápidamente*."), 2: fromMasculine("Start from the feminine, and keep the accent: *rápidamente*.") },
     }),
+    bank("U16.L06.a12", "G46", "Build the adverb: *tranquilo* → feminine form + *-mente*.", ["tranquilomente", "tranquilamente", "tranquilmente"], 1, "Start from the feminine, *tranquila*, then add *-mente*: *tranquilamente*.", { wrong: { 0: { feedback: "*-mente* is added to the feminine form: *tranquila-*.", tag: "mente-desde-masculino" } } }),
     adverb("U16.L06.a03", "tranquilo", "calm", "tranquilamente", "*Tranquila → tranquilamente*.", { wrong: [{ answer: "tranquilomente", ...fromMasculine("Start from the feminine: *tranquilamente*.") }] }),
     adverb("U16.L06.a04", "fácil", "easy", "fácilmente", "*Fácil* doesn't change: *fácilmente*, with its accent."),
     adverb("U16.L06.a05", "lento", "slow", "lentamente", "*Lenta → lentamente*.", { wrong: [{ answer: "lentomente", ...fromMasculine("Start from the feminine: *lentamente*.") }] }),

@@ -13,7 +13,7 @@
 // a transcript until reviewed audio exists.
 // «La Voz de Santa María» is a made-up paper; *alcaldía* is Mexico City's
 // borough (elsewhere, *municipio*) [V]. Low-drama local news only.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { IMPF, NO_IMPF_SLIPS, PARA, PRET, at, times } from "./a2";
@@ -184,6 +184,7 @@ const L02: Lesson = {
       "Para pedir a los lectores fotos o información.",
       "*¿Usted vio algo o tiene fotos? Escríbanos*: the paper wants readers' photos and information.",
     ),
+    bank("U36.L02.a12", "G51", "Un titular dice lo esencial en pocas palabras. ¿Cuál funciona como titular?", ["Ayer en la tarde hubo una tormenta y entonces pasó que un árbol se cayó", "Árbol enfermo cae sobre dos coches en Sabino", "Los vecinos están molestos"], 1, "Un titular dice qué pasó, a qué y dónde, sin palabras de más: *Árbol enfermo cae sobre dos coches en Sabino*."),
     own("U36.L02.a10", "G51", "*Escribe* tu propio titular para la noticia.", HEADLINE, `^${words(3)}(?=.*(arbol|árbol|[aá]rboles|tormenta|sabino|coches))${notCopy(HEADLINE, "Cae un árbol sobre dos coches en la calle Sabino")}.{1,90}$`, "What counts: a short headline (3+ words) about the tree or the storm, in your words.", {
       long: true,
       scene: TREE,

@@ -14,7 +14,7 @@
 // its English version until «translation on tap» exists.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6). The washing machine brand is made up.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { ATTACHED, CMD_TU, CMD_UD, CMD_UDS, CONNECTOR, PARA, at, dictation, strictAccents, times } from "./a2";
@@ -124,6 +124,7 @@ const L01: Lesson = {
     },
     pick("U28.L01.a02", "G43", "*Completa*: *Tienes que llamar a tu mamá.* → *¡___ a tu mamá!*", ["Llama", "Llamas", "Llamar"], 0, "The *él* form: *¡Llama!*", { wrong: { 1: tuForm("Command: the *él* form, *llama*."), 2: infinitive("Command: *llama*. The infinitive is for signs.") } }),
     pick("U28.L01.a03", "G43", "*Completa* (*pensar*): *¡___ bien antes de contestar!*", ["Piensa", "Pensa"], 0, "*Piensa*: the stem change stays.", { wrong: { 1: stem("*Pensar* changes *e → ie*: *piensa*.") } }),
+    bank("U28.L01.a13", "G43", "*Tienes que estudiar.* → *¡___!*", ["Estudias", "Estudia", "Estudiar"], 1, "The *tú* command looks like the *él* form: *¡Estudia!*"),
     read("U28.L01.a04", "G43", "*Lee* (soon: listen) *y contesta*: what must Beto do first and second?", MOM, ["(dish|plato|wash|lava)", "(rubbish|trash|garbage|basura|bin)"], "Wash the dishes, then take out the rubbish.", "*Primero lava los platos. Luego saca la basura.*"),
     tell("U28.L01.a05", "G43", "abrir la ventana", ["Abre la ventana", "Abre la ventana, por favor"], "*Abre.*", { wrong: [{ answer: "Abres la ventana", ...tuForm("Command: *abre*.") }, { answer: "Abrir la ventana", ...infinitive("Command: *abre*.") }] }),
     tell("U28.L01.a06", "G43", "pedir la cuenta", ["Pide la cuenta"], "*Pide*: *e → i*.", { wrong: [{ answer: "Pede la cuenta", ...stem("*Pedir* changes *e → i*: *pide*.") }] }),
@@ -178,6 +179,7 @@ const L02: Lesson = {
       ],
     },
     pick("U28.L02.a02", "G43", "*Completa* (*hacer*): *¡___ la tarea ya!*", ["Haz", "Hace", "Haces"], 0, "*Haz.*", { wrong: { 1: irregular("*Hacer* has a short command: *haz*."), 2: tuForm("Command: *haz*.") } }),
+    bank("U28.L02.a13", "G43", "*tener* → the *tú* command:", ["tiene", "ten", "tengas"], 1, "*tener* has a short command: *¡Ten cuidado!*"),
     tell("U28.L02.a03", CARD.venAqui, "venir acá", ["Ven acá", "Ven aquí", "Ven"], "*Ven.*", { accepted: [voseo("Vení acá", "ven acá")], wrong: [{ answer: "Viene acá", ...irregular("*Venir* → *ven*.") }] }),
     tell("U28.L02.a04", CARD.ponloMesa, "poner la mesa", ["Pon la mesa"], "*Pon.*", { accepted: [voseo("Poné la mesa", "pon la mesa")], wrong: [{ answer: "Pone la mesa", ...irregular("*Poner* → *pon*.") }] }),
     tell("U28.L02.a05", CARD.dimeVerdad, "decir la verdad", ["Di la verdad"], "*Di*, with no accent mark.", { wrong: [{ answer: "Dice la verdad", ...irregular("*Decir* → *di*.") }, { answer: "Dí la verdad", ...accent("One syllable: *di*, no accent mark.") }] }),
@@ -238,6 +240,7 @@ const L03: Lesson = {
       ],
     },
     pick("U28.L03.a02", "G43", "*Completa*, to a lady: *Señora, ___ derecho dos cuadras.*", ["siga", "sigue", "seguir"], 0, "*Usted*: *siga*.", { wrong: { 1: usted("*Sigue* is for *tú*; for *usted*: *siga*."), 2: infinitive("Command for *usted*: *siga*.") } }),
+    bank("U28.L03.a13", "G43", "From *tú* to *ustedes*: *Pasa* → *___*", ["Pasan", "Pasen", "Pase"], 1, "*ustedes* command: *Pasen*. (*Pase* is *usted*.)", { wrong: { 0: { feedback: "*pasan* describes; the command for *ustedes* is *pasen*.", tag: "mandato-usted" } } }),
     read("U28.L03.a03", "G28", "*Lee* (soon: listen) *y contesta*: which exit, and where does she turn?", DIRECTIONS, ["(2|two|dos)", "(right|derecha|morelos)"], "Exit 2; turn right on Calle Morelos.", "*Salga… por la salida 2… dé vuelta a la derecha en la calle Morelos.*"),
     formal("U28.L03.a04", "a customer (*usted*)", "tomar asiento", ["Tome asiento", "Tome asiento, por favor"], "*Tome asiento.*", { wrong: [{ answer: "Toma asiento", ...usted("For *usted*: *tome*.") }] }),
     formal("U28.L03.a05", "a lady (*usted*)", "ir a la ventanilla 3", ["Vaya a la ventanilla 3", "Vaya a la ventanilla tres"], "*Vaya.*", { wrong: [{ answer: "Va a la ventanilla 3", ...irregular("*Ir* for *usted*: *vaya*.") }, { answer: "Ve a la ventanilla 3", ...usted("*Ve* is for *tú*; for *usted*: *vaya*.") }] }),
@@ -302,6 +305,7 @@ const L04: Lesson = {
       ],
     },
     pick("U28.L04.a02", "G43", "*Completa*, to a visitor: *Señor, ___, por favor.* (sit down)", ["siéntese", "se siente", "sientese"], 0, "*Siéntese*: pronoun at the end, with an accent mark.", { wrong: { 1: before("Affirmative command: the pronoun at the end, *siéntese*."), 2: accent("The stress stays on *sién-*: *siéntese*.") } }),
+    bank("U28.L04.a12", "F23", "Add the pronoun to *Compra* → *Compra + lo*. With the rule in view:", ["Compralo", "Cómpralo"], 1, "Adding *lo* makes it *CÓM-pra-lo*: third from the end, so it needs a mark.", { wrong: { 0: { feedback: "Three syllables, strong on the first: esdrújula, always a mark.", tag: "tilde-esdrujula" } } }),
     strictAccents(dictation("U28.L04.a03", "G43", "Call me tomorrow.", ["Llámame mañana", "Mañana llámame"], "*Llámame.*", { wrong: [{ answer: "Me llama mañana", ...before("Affirmative command: *llámame*.") }] }), STRICT, "tilde-mandato"),
     strictAccents(dictation("U28.L04.a04", "G43", "Sit down, please. (*usted*)", ["Siéntese, por favor", "Siéntese por favor", "Por favor, siéntese"], "*Siéntese.*"), STRICT, "tilde-mandato"),
     strictAccents(dictation("U28.L04.a05", "G42", "Tell him I've arrived. (*usted*)", ["Dígale que ya llegué"], "*Dígale que ya llegué.*"), STRICT, "tilde-mandato"),
@@ -363,6 +367,7 @@ const L05: Lesson = {
       ],
     },
     pick("U28.L05.a02", "P05", "*Elige* the best way to ask a waiter.", ["¿Me pasa la salsa, por favor?", "Pásame la salsa.", "Dame la salsa."], 0, "To a waiter: a question with *usted*.", { wrong: { 1: blunt("To a waiter that sounds rude: *¿Me pasa la salsa, por favor?*"), 2: blunt("To a waiter that sounds rude: *¿Me pasa la salsa, por favor?*") } }),
+    bank("U28.L05.a11", "P05", "Most to least polite: which is the most polite way to ask a waiter for salt?", ["Dame la sal.", "¿Me pasa la sal, por favor?", "Pásame la sal."], 1, "A question with *usted* and *por favor* is the softest: *¿Me pasa la sal, por favor?*"),
     own("U28.L05.a03", "P05", "*Pídele* to your mum: pass you the tortillas.", "Mamá, pásame las tortillas, porfa.", `^(?=.*(porfa|por favor|¿))${PARA}$`, "What counts: a command or question with *porfa / por favor*.", { long: true }),
     own("U28.L05.a04", "P05", "*Pídele* to a waiter: bring you another coffee.", "¿Me trae otro café, por favor?", `^(?=.*¿)(?=.*${at("(me|nos) (trae|da|pasa|puede|podr[ií]a|regala)")})(?!.*${at("(tr[aá]eme|dame|p[aá]same)")})${PARA}$`, "What counts: a question with *usted* (*¿Me trae…?*), not a bare command.", {
       long: true,

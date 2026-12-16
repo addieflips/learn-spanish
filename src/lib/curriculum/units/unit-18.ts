@@ -14,7 +14,7 @@
 // A2.1 language (CA2-3): short Spanish instructions, English explanations.
 // Voice messages are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, YO_ANY, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { LINE, PARA, TIME, at, dictation, times } from "./a2";
@@ -225,6 +225,7 @@ const L02: Lesson = {
     },
     pick("U18.L02.a02", "G32", "*Completa*: *Mañana ___ para Monterrey.*", ["salgo", "estoy saliendo"], 0, "A plan for tomorrow: *salgo* (or *voy a salir*).", { wrong: { 1: progFuture("For the future, not the progressive: *Mañana salgo* or *voy a salir*.") } }),
     pick("U18.L02.a03", "G32", "«I have a car.»", ["Tengo un carro.", "Estoy teniendo un carro."], 0, "*Tener* almost never goes in the progressive: *Tengo un carro*.", { wrong: { 1: progState("*Tener* almost never goes in the progressive: *Tengo un carro*.") } }),
+    bank("U18.L02.a15", "G32", "*oír* → the *-iendo* form, with *y* between vowels:", ["oíendo", "oyendo", "oiyendo"], 1, "Like *leyendo*, the *i* between vowels becomes *y*: *oyendo*."),
     gerund("U18.L02.a04", "leer", "to read", "leyendo", "Vowel + *-iendo* → *leyendo*.", { wrong: [{ answer: "leiendo", ...irregularGer("Between two vowels, *i* becomes *y*: *leyendo*.") }] }),
     gerund("U18.L02.a05", "dormir", "to sleep", "durmiendo", "*o → u*: *durmiendo*.", { wrong: [{ answer: "dormiendo", ...irregularGer("*Dormir* changes: *durmiendo*.") }] }),
     gerund("U18.L02.a06", "decir", "to say", "diciendo", "*e → i*: *diciendo*.", { wrong: [{ answer: "deciendo", ...irregularGer("*Decir* changes: *diciendo*.") }] }),

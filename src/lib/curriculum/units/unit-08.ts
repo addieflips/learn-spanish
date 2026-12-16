@@ -9,7 +9,7 @@
 // but gender, number and agreement reach mastery only through use in A1.
 // Nouns written with their article count as vocabulary; capitals on names
 // and small letters on days (F41) can reach mastery here, being spelling.
-import { check, meaning, pick, say } from "../build";
+import { bank, check, meaning, pick, say, tiles } from "../build";
 import type { Lesson, OrderActivity, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -193,6 +193,8 @@ const L01: Lesson = {
     check("U08.L01.a03", "F41", "Which is written right?", ["Vivo en la calle Morelos.", "Vivo en la Calle Morelos."], 0, "*Calle* is a common noun: small letter. *Morelos* is the name: capital.", {
       wrong: { 1: { feedback: "Only the name takes a capital: *la calle Morelos*.", tag: "mayuscula-propio" } },
     }),
+    bank("U08.L01.a09", "G106", "Common or proper? *Monterrey*", ["common: small letter", "proper: capital letter"], 1, "*Monterrey* is the name of one city, so it is proper and takes a capital."),
+    bank("U08.L01.a10", "F41", "Common or proper? *martes* (Tuesday)", ["common: small letter", "proper: capital letter"], 0, "Days of the week are common nouns in Spanish: *el martes*, small letter.", { wrong: { 1: { feedback: "In English days take a capital; in Spanish they don't.", tag: "dia-mayuscula" } } }),
     say("U08.L01.a04", "Write this correctly, with capitals only where they belong: *lupe vive en oaxaca.*", ["Lupe vive en Oaxaca."], "F41", "*Lupe vive en Oaxaca.* Capitals: the first word, the person and the city.", {
       caseSensitive: true,
       listen: { text: "Lupe vive en Oaxaca.", prompt: "*Escucha*. *Escribe* the sentence, with capitals where they belong.", note: "A short statement." },
@@ -266,6 +268,7 @@ const L02: Lesson = {
     pick("U08.L02.a03", "G01", "*La mesa* is feminine. That means…", ["it's in the group that takes la", "tables are thought of as female"], 0, "For things the group is only a label: it decides *el* or *la*.", {
       wrong: { 1: { feedback: "For things, the group has nothing to do with male or female.", tag: "genero-por-sexo" } },
     }),
+    bank("U08.L02.a12", "G01", "*sol* (sun) goes in the basket of…", ["la", "el"], 1, "*el sol*: masculine. The moon is *la luna*. You learn each with its article."),
     which("U08.L02.a04", "G01", "vaso", "el", "*el vaso*"),
     which("U08.L02.a05", "G01", "taza", "la", "*la taza*"),
     art("U08.L02.a06", "The plate", "el plato", CARD.plato, "*el plato*"),
@@ -315,6 +318,8 @@ const L03: Lesson = {
       ],
     },
     pick("U08.L03.a02", "G01", "*-e* words: *el café, la leche, el parque, la noche*. So for a new *-e* word…", ["there's no clue: learn its article", "it's masculine", "it's feminine"], 0, "*-e* gives no reliable clue."),
+    bank("U08.L03.a12", "G01", "*canción* (song): which group?", ["clue: masculine", "clue: feminine", "no clue: learn its article"], 1, "Words ending in *-ción* are feminine: *la canción*."),
+    bank("U08.L03.a13", "G01", "*noche* (night): which group?", ["clue: masculine", "clue: feminine", "no clue: learn its article"], 2, "*-e* gives no clue: *la noche*, but *el parque*."),
     which("U08.L03.a03", "G01", "queso", "el", "*-o*: *el queso*."),
     which("U08.L03.a04", "G01", "sopa", "la", "*-a*: *la sopa*."),
     which("U08.L03.a05", "G01", "estación", "la", "*-ción*: *la estación*."),
@@ -385,6 +390,7 @@ const L04: Lesson = {
     pick("U08.L04.a05", CARD.agua, "Which is right?", ["el agua fría", "el agua frío"], 0, "*Agua* stays feminine: *fría*. (Describing words, Unit 9.)", {
       wrong: { 1: { feedback: "*El* doesn't make *agua* masculine: *el agua fría*.", tag: "el-agua" } },
     }),
+    bank("U08.L04.a14", "G01", "Complete with a tile: *___ moto* (the motorbike)", ["el", "la"], 1, "*moto* is short for *motocicleta*, so it keeps *la*: *la moto*.", { wrong: { 0: { feedback: "It ends in *-o* but it's short for *la motocicleta*.", tag: "excepcion-dia-mano" } } }),
     art("U08.L04.a06", "The day", "el día", CARD.dia, "*el día*, as in *buenos días*.", {
       wrong: [
         { answer: "la día", feedback: "It's *el día*: think of *buenos días*.", tag: "excepcion-dia-mano" },
@@ -503,6 +509,7 @@ const L06: Lesson = {
     check("U08.L06.a03", "G02", "*lápiz* → more than one:", ["lápices", "lápizes"], 0, "*-z* becomes *-ces*: *lápices*.", {
       wrong: { 1: { feedback: "Spanish writes *ce*, not *ze*: *lápices*.", tag: "plural-z" } },
     }),
+    bank("U08.L06.a15", "G02", "*el mes* (the month) → more than one:", ["los mess", "los meses", "los mes"], 1, "Ends in a consonant: add *-es*. *los meses*.", { wrong: { 0: { feedback: "After a consonant the plural adds *-es*.", tag: "plural-consonante" }, 2: { feedback: "*mes* is strong on its only syllable, so it changes: *meses*.", tag: "plural-consonante" } } }),
     plural("U08.L06.a04", "la casa", "las casas", "After a vowel: *-s*."),
     plural("U08.L06.a05", "el limón", "los limones", "*-es*, and the mark goes: *limones*.", {
       accepted: [{ answer: "los limónes", feedback: "Right plural. No mark now: *limones* (Unit 4).", tag: "tilde" }, { answer: "limónes", feedback: "Right plural. No mark now: *limones*.", tag: "tilde" }],
@@ -625,6 +632,8 @@ const L08: Lesson = {
     },
     check("U08.L08.a02", "G03", "Which is right?", ["Hay un gato.", "Hay el gato."], 0, "With *hay*: *un*, not *el*.", { wrong: { 1: { feedback: "With *hay*, use *un/una*: *Hay un gato*.", tag: "hay-el" } } }),
     pick("U08.L08.a03", "G03", "*unos gatos* means…", ["some cats", "one cat", "the cats"], 0, "*unos*: some, a few."),
+    bank("U08.L08.a10", "G03", "A two-line story: *Hay ___ gato en la calle. ___ gato es negro.*", ["el … Un", "un … El", "una … La"], 1, "First mention, something new: *un gato*. Then it's known: *el gato*."),
+    tiles("U08.L08.a11", "G03", "Put the tiles in order: there are some dogs in the park.", ["Hay", "unos", "perros", "en", "el", "parque"], "*Hay unos perros en el parque*: *unos* for some, *el* for the known park."),
     say("U08.L08.a04", "*Hay ___ farmacia en la calle.* (not mentioned before) *Escribe* the missing word.", ["una"], "G03", "Something new, feminine: *una farmacia*.", {
       wrong: [{ answer: "un", feedback: "*Farmacia* is feminine: *una*.", tag: "articulo-concordancia" }, { answer: "la", feedback: "With *hay* and something new: *una*.", tag: "hay-el" }],
       placeholder: "un / una / unos / unas",
@@ -682,6 +691,8 @@ const L09: Lesson = {
         },
       ],
     },
+    bank("U08.L09.a10", "G03", "*el vaso* → more than one:", ["las vasos", "los vasos", "los vaso"], 1, "Article and noun change together: *los vasos*."),
+    bank("U08.L09.a11", "G03", "*una mesa* → more than one:", ["unas mesas", "unos mesas", "unas mesa"], 0, "Feminine plural: *unas mesas*."),
     say("U08.L09.a02", "*la mano* → more than one. *Escribe* it with its article.", ["las manos"], "G03", "*las manos*", {
       wrong: [{ answer: "los manos", feedback: "*Mano* is feminine: *las manos*.", tag: "articulo-concordancia" }, { answer: "las mano", feedback: "Both change: *las manos*.", tag: "plural-s" }],
     }),

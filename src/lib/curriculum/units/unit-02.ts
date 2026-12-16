@@ -18,7 +18,7 @@
 // (vowels, c/qu, g/gu, r/rr, ñ, d, g). Where it isn't (b/v, s/c/z, y/ll, j/g,
 // h), only words already shown in the lesson are asked, and the evidence goes
 // to that word's card, not to a spelling rule (U02-o3).
-import { check, fromGuide, meaning, soundIn } from "../build";
+import { bank, check, fromGuide, meaning, soundIn } from "../build";
 import type { Lesson, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -324,6 +324,7 @@ const L03: Lesson = {
       answer: 0,
       explanation: "*cena* starts with c, but it sounds «s».",
     },
+    bank("U02.L03.a10", "F45", "Sort by sound, not by letter. *cena* goes in the box with…", ["casa", "sopa", "kilo"], 1, "*ce* sounds like *s*, so *cena* starts with the same sound as *sopa*, even though it shares its letter with *casa*.", { wrong: { 0: { feedback: "Same letter, different sound: *ca* is a k sound, *ce* is an s sound.", tag: "qu-c" }, 2: { feedback: "*kilo* starts with a k sound; *cena* starts with an s sound.", tag: "qu-c" } } }),
     {
       id: "U02.L03.a05",
       kind: "type",
@@ -809,6 +810,8 @@ const L08: Lesson = {
         { kind: "note", text: "In Mexico it's *jugo*; *zumo* is the word in Spain. Whether to write j or g before e, i is learned word by word." },
       ],
     },
+    bank("U02.L08.a13", "F13", "Sort by the first sound. *gente* goes in the box with…", ["gato", "jugo", "sopa"], 1, "*ge* sounds like Spanish *j* (a soft h), so *gente* goes with *jugo*.", { wrong: { 0: { feedback: "*ga* is a hard g; *ge* sounds like *j*.", tag: "g-j" } } }),
+    bank("U02.L08.a14", "F17", "And *zapato* goes in the box with…", ["jugo", "gato", "sopa"], 2, "In Mexico *z* sounds like *s*, so *zapato* goes with *sopa*.", { wrong: { 0: { feedback: "*z* is never an h sound; in Mexico it sounds like *s*.", tag: "g-j" } } }),
     soundIn("U02.L08.a04", "gente", "g", ["h", "j"], "F13", "*g* before *e* sounds like Spanish *j*: «HEHN-teh».", {
       wrong: [{ answer: "g", feedback: "Before *e* and *i*, *g* sounds like a strong «h», as in *jugo*.", tag: "g-j" }],
     }),

@@ -12,7 +12,7 @@
 // A2.1 language (CA2-3): short Spanish instructions, English explanations.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { LINE, PARA, at, times } from "./a2";
@@ -193,6 +193,7 @@ const L02: Lesson = {
     },
     pick("U19.L02.a02", "G33", "*Completa*: *Mi hijo es ___ alto ___ yo.*", ["tan … como", "tanto … como", "tan … que"], 0, "*Tan* + adjective + *como*.", { wrong: { 1: { feedback: "Before an adjective, *tan*: *tan alto como*.", tag: "tanto-tan" }, 2: tanQue("*Tan* goes with *como*.") } }),
     pick("U19.L02.a03", "G33", "*Completa*: *Hoy no hay ___ gente como ayer.*", ["tanta", "tanto", "tan"], 0, "*La gente*: *tanta gente*.", { wrong: { 1: agree("*Gente* is feminine: *tanta gente*."), 2: { feedback: "Before a noun, *tanto / tanta*: *tanta gente*.", tag: "tanto-tan" } } }),
+    bank("U19.L02.a11", "G33", "*No tengo ___ paciencia como tú.*", ["tan", "tanto", "tanta"], 2, "Before a noun, *tanto* agrees: *paciencia* is feminine singular, so *tanta*.", { wrong: { 0: { feedback: "*tan* goes before adjectives and adverbs; before a noun, *tanto/a/os/as*.", tag: "tanto-tan" }, 1: { feedback: "*paciencia* is feminine: *tanta*.", tag: "tanto-tan" } } }),
     gap("U19.L02.a04", "G33", "En Guadalajara no hay ___ tráfico como en la Ciudad de México.", ["tanto"], "*El tráfico*: *tanto tráfico*.", { wrong: [{ answer: "tan", feedback: "Before a noun: *tanto tráfico*.", tag: "tanto-tan" }] }),
     gap("U19.L02.a05", "G33", "No tengo ___ horas libres como tú.", ["tantas"], "*Las horas*: *tantas horas*.", { wrong: [{ answer: "tanto", ...agree("*Horas* is feminine plural: *tantas*.") }] }),
     gap("U19.L02.a06", "G33", "Trabajo ___ tú.", ["tanto como"], "With a verb: *tanto como*.", { wrong: [{ answer: "tan como", feedback: "With a verb: *tanto como*.", tag: "tanto-tan" }] }),
@@ -267,6 +268,7 @@ const L03: Lesson = {
     },
     pick("U19.L03.a02", "G33", "*Completa*: *Los tacos de aquí son ___ que los de allá.*", ["mejores", "más mejores", "mejor"], 0, "Plural, with *los tacos*: *mejores*.", { wrong: { 1: masMejor("*Mejor* already means «more good»: *mejores*."), 2: agree("With *los tacos*: *mejores*.") } }),
     pick("U19.L03.a03", "G33", "*Completa*: *Mis hermanas cantan ___ que yo.*", ["mejor", "mejores"], 0, "With a verb, *mejor* doesn't change.", { wrong: { 1: { feedback: "With a verb (*cantan*), *mejor* doesn't change.", tag: "mejor-adverbio" } } }),
+    bank("U19.L03.a13", "G33", "*Mi hermano ___ tiene veinte años; yo tengo veinticinco.*", ["mayor", "menor", "peor"], 1, "He's younger than you: *mi hermano menor*."),
     read("U19.L03.a04", CARD.mayor, "*Lee y contesta*: who is older, Pablo or Sofi?", GRANDMA, ["pablo"], "Pablo (15).", "*Pablo es el mayor.*", { not: "sofi" }),
     read("U19.L03.a05", CARD.mejor, "*Lee y contesta*: who cooks better?", GRANDMA, ["sofi"], "Sofi.", "*Sofi cocina mejor que su hermano.*", { not: "pablo" }),
     read("U19.L03.a06", CARD.peor, "*Lee y contesta*: how is Pablo doing at school?", GRANDMA, ["(worse|peor|bad|not well|badly)"], "Worse than last year.", "*Va peor que el año pasado.*"),
@@ -471,6 +473,7 @@ const L06: Lesson = {
       ],
     },
     pick("U19.L06.a02", "G33", "*Lee*: which city is more traditional?", ["Guadalajara", "Monterrey"], 0, "*Guadalajara es más tradicional.*", { scene: BLOG }),
+    bank("U19.L06.a11", "G33", "Fill the two columns: Monterrey is hotter than Guadalajara. *Monterrey es ___ caluroso que Guadalajara.*", ["más", "tan", "menos"], 0, "To say *hotter than*: *más caluroso que*."),
     read("U19.L06.a03", "G33", "*Lee y contesta*: which city is hotter in summer?", BLOG, ["monterrey"], "Monterrey.", "*En verano hace muchísimo calor, más que en Guadalajara.*", { not: "guadalajara" }),
     read("U19.L06.a04", CARD.renta, "*Lee y contesta*: how much is a two-bedroom flat in Guadalajara?", BLOG, ["(10|diez|ten)"], "About 10,000 pesos.", "*En Guadalajara, como diez mil.*", { not: "12|doce|twelve" }),
     read("U19.L06.a05", "G33", "*Lee y contesta*: what is the text about, in one line?", BLOG, ["(monterrey|guadalajara|two cities|dos ciudades|cities|ciudades)"], "Comparing Monterrey and Guadalajara as places to live.", "The writer compares the two cities she lived in."),

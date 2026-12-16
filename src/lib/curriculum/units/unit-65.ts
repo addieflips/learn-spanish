@@ -12,7 +12,7 @@
 // so the words are linked to the lessons (Tarjeta 06). The restaurant, the
 // newspaper and the theatre company are invented. *Codo* and *metiche* are
 // colloquial Mexican words for recognition only.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, words, wrapup, write } from "./a1";
 import { PARA, at } from "./a2";
@@ -384,6 +384,7 @@ const L04: Lesson = {
         { kind: "note", text: RUBRIC_NOTE_C1 },
       ],
     },
+    bank("U65.L04.a08", "extra-verbos-1-cometer", "Pareja fija: *Iván ___ un error en el pedido.*", ["hizo", "cometió", "puso"], 1, "Con *error*, la pareja fija es *cometer*: *cometió un error*."),
     own(
       "U65.L04.a02",
       CARD.marcha,

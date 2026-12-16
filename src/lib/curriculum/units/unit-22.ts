@@ -14,7 +14,7 @@
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6). Texts avoid the spelling-change preterites of
 // Unit 23 (llegué, pidió) except with a gloss.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { IRR_PRET, PARA, PRET, at, dictation, strictAccents, times } from "./a2";
@@ -164,6 +164,7 @@ const L02: Lesson = {
     },
     pick("U22.L02.a02", "G36", "*Completa*: *Ayer ___ una reunión larga.* (*tener*, yo)", ["tuve", "tení", "tuvé"], 0, "*Tuve*.", { wrong: { 1: regularised("*Tener* has a new stem in the past: *tuv-*: *tuve*."), 2: accentIrr("These endings have no accent mark: *tuve*.") } }),
     pick("U22.L02.a03", "G36", "*Completa*: *Mi mamá ___ a verme.* (*venir*)", ["vino", "venió", "vinó"], 0, "*Vino*.", { wrong: { 1: regularised("*Venir* → *vin-*: *vino*."), 2: accentIrr("No accent mark: *vino*.") } }),
+    bank("U22.L02.a15", "G36", "Sort by the stem vowel: *poder* → *pud-*. Which group?", ["-u-: pude, pudo", "-i-: pide, pido"], 0, "*poder*, *poner*, *saber*, *estar* and *tener* take *u* in the stem: *pude*."),
     past("U22.L02.a04", "estar", "to be", "tú", "estuviste", "*Estuviste*.", { wrong: [{ answer: "estaste", ...regularised("*Estar* → *estuv-*: *estuviste*.") }] }),
     past("U22.L02.a05", "poder", "to be able", "yo", "pude", "*Pude*.", { wrong: [{ answer: "podí", ...regularised("*Poder* → *pud-*: *pude*.") }, { answer: "pudé", ...accentIrr("No accent mark: *pude*.") }] }),
     past("U22.L02.a06", "poner", "to put", "tú", "pusiste", "*Pusiste*.", { wrong: [{ answer: "poniste", ...regularised("*Poner* → *pus-*: *pusiste*.") }] }),
@@ -238,6 +239,7 @@ const L03: Lesson = {
     },
     pick("U22.L03.a02", "G36", "*Completa*: *Mis papás ___ pan dulce.*", ["trajeron", "trajieron", "traeron"], 0, "*Trajeron*.", { wrong: { 1: jieron("After *j*, *-eron*: *trajeron*."), 2: regularised("*Traer* → *traj-*: *trajeron*.") } }),
     pick("U22.L03.a03", "G36", "*Completa*: *¿Qué te ___ el doctor?*", ["dijo", "dició", "dijó"], 0, "*Dijo*.", { wrong: { 1: regularised("*Decir* → *dij-*: *dijo*."), 2: accentIrr("No accent mark: *dijo*.") } }),
+    bank("U22.L03.a14", "G36", "*Ayer mi hermana me ___ un regalo.* (*dar*)", ["dio", "dió", "dao"], 0, "*dar* in the past: *di, diste, dio*. One syllable, so no accent mark.", { wrong: { 1: { feedback: "*dio* has one syllable: no accent mark.", tag: "tilde-monosilabo" } } }),
     past("U22.L03.a04", "decir", "to say", "ellos", "dijeron", "*Dijeron*.", { wrong: [{ answer: "dijieron", ...jieron("After *j*, *-eron*: *dijeron*.") }] }),
     past("U22.L03.a05", "traer", "to bring", "yo", "traje", "*Traje*.", { wrong: [{ answer: "traí", ...regularised("*Traer* → *traj-*: *traje*.") }] }),
     past("U22.L03.a06", "dar", "to give", "yo", "di", "*Di*: no accent mark.", { accepted: [diVi("dí", "di")] }),

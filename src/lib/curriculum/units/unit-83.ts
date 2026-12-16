@@ -15,7 +15,7 @@
 // chronicle, the book fair and the paragraphs to revise are originals; the
 // list of Mexican chroniclers to read waits for validation [P] and is not
 // shown yet.
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, words, wrapup } from "./a1";
 import { at } from "./a2";
@@ -128,6 +128,7 @@ const L01: Lesson = {
     pick("U83.L01.a02", CARD.registro, "Hay que pedirle a la alcaldía permiso para cerrar la calle el día de la fiesta del barrio. ¿Qué texto?", ["Un oficio de *usted*: asunto, datos completos y un cierre formal.", "Un mensaje de *tú*, corto y con emojis."], 0, "Autoridad, petición formal: oficio."),
     pick("U83.L01.a03", CARD.registro, "Un cartel para niñas y niños de primaria sobre la hora del cuento. ¿Cómo?", ["Oraciones cortas, *tú*, palabras concretas y una invitación directa.", "Oraciones largas e impersonales: *se informa a los usuarios…*"], 0, "Lectores pequeños: frases cortas, trato cercano, algo que hacer."),
     pick("U83.L01.a04", CARD.registro, "Tres versiones de un aviso cambian solo el saludo: «Estimados señores», «Vecinos», «¡Hola!». El resto es igual. ¿Qué problema tienen?", ["Son iguales por dentro: el léxico, el largo y el tono no cambiaron.", "Ninguno: el saludo basta para cambiar de público."], 0, "Cambiar de público es cambiar todo el texto, no la primera palabra.", { wrong: { 1: { feedback: "Solo cambió el saludo: el resto sigue hablándole a otro público.", tag: "estilo-igual" } } }),
+    bank("U83.L01.a12", "v-registro-linguistico", "Mismos datos, otro público. Para el cartel infantil, ¿qué versión de «El horario se amplía a partir del lunes 3 de febrero» sirve?", ["¡Desde el lunes 3 de febrero, tu biblioteca abre más horas!", "Se informa que el horario será ampliado a partir del 3 de febrero.", "¡Tu biblioteca abre más horas!"], 0, "Cambia el tono y el trato (*tú*, frase corta), pero conserva la fecha. La tercera pierde el dato.", { wrong: { 2: { feedback: "Cambió el tono, pero se perdió la fecha.", tag: "estilo-datos-cambian" } } }),
     own(
       "U83.L01.a05",
       CARD.oficio,
@@ -360,6 +361,7 @@ const L03: Lesson = {
     pick("U83.L03.a04", CARD.pulir, "«Es un lugar que a mí me gusta mucho que exista, porque es un lugar que tiene vida y que tiene historia.» ¿Qué sobra?", ["Los *que* encadenados (y *un lugar* repetido): la oración se enreda.", "Nada: cuantos más *que*, más formal."], 0, "Quinta pasada: lo que sobra."),
     pick("U83.L03.a05", CARD.registro, "«Asimismo, cabe señalar que los precios son baratos.» ¿Qué problema tiene en este párrafo?", ["El registro cambia: suena a informe académico en un texto cercano.", "Ninguno: subir el registro siempre mejora."], 0, "Cuarta pasada: registro constante.", { wrong: { 1: { feedback: "En un texto cercano, *asimismo, cabe señalar* rompe el tono.", tag: "registro-mezcla" } } }),
     pick("U83.L03.a06", CARD.ritmo, "Casi todas las oraciones del párrafo tienen el mismo largo y la misma forma (*Es… Tiene… Hace…*). ¿Qué propone la segunda pasada?", ["Alternar oraciones largas y cortas.", "Hacerlas todas igual de cortas."], 0, "El ritmo nace del contraste: una larga, una corta."),
+    bank("U83.L03.a10", "v-pulir", "Pasada 3, palabras generales: «Es un lugar muy interesante.» ¿Qué cambio la pule?", ["Es un lugar muy, muy interesante.", "El tianguis ocupa seis cuadras y tiene doscientos puestos.", "Es un lugar sumamente interesante."], 1, "Un dato concreto dice más que *interesante*."),
     own(
       "U83.L03.a07",
       CARD.pulir,

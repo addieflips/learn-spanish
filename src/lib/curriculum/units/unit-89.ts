@@ -15,7 +15,7 @@
 // Hana's notes, interview and project, the market rules of an invented
 // municipality, the story, El Licenciado Sinfín's column and the vendors'
 // chat. Sample topics avoid politics and religion as debate (CC2-12).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { journal, notCopy, own, turn, words, wrapup, write } from "./a1";
 import { at, times } from "./a2";
@@ -127,6 +127,7 @@ const L01: Lesson = {
     understand("U89.L01.a07", CARD.ahorita, "Texto 1: ¿qué explicación fácil rechaza Ochoa, y qué propone en su lugar?", TEXTS, ["(impuntual|puntual)", "(ofend|cortes|amable|brusco|rechaz|aplaz|puerta abierta|cuidado)"], "Rechaza que *ahorita* pruebe que los mexicanos son impuntuales; propone que sirve para aplazar o rechazar algo sin ofender.", "¶5."),
     understand("U89.L01.a08", CARD.ahorita, "Texto 2: ¿qué entendió Barrios de grande sobre el *ahorita* de su abuela?", TEXTS, ["(negoci|intenci[oó]n|no ment|no prometía una hora)"], "Que no mentía: negociaba, y con *ahorita* prometía una intención, no una hora.", "¶2 de la columna."),
     understand("U89.L01.a09", CARD.ahorita, "Los dos textos: ¿en qué coinciden Ochoa y Barrios sobre cómo se pide precisión?", TEXTS, ["(repet|ahorita ahorita|ahorita de ahorita|dos veces|preguntar)"], "Los dos muestran que se pide precisión repitiendo la palabra: *ahorita ahorita*, *ahorita de ahorita*.", "Ochoa ¶3 y Barrios ¶2 y ¶4."),
+    bank("U89.L01.a13", "v-la-nota-apunte", "Texto de Ochoa: «El diminutivo no achica el tiempo: suaviza la promesa.» ¿Qué nota escribes?", ["El diminutivo no achica el tiempo: suaviza la promesa.", "Ochoa: *-ita* vuelve la promesa más amable, no más corta.", "Diminutivo."], 1, "Con tus palabras y con la fuente al lado.", { wrong: { 0: { feedback: "Es la frase copiada, sin fuente.", tag: "nota-copia" } } }),
     own(
       "U89.L01.a10",
       CARD.nota,
@@ -215,6 +216,7 @@ const L02: Lesson = {
       concepts: [],
       blocks: [{ kind: "text", text: "Hana entrevista a doña Chayo sobre *ahorita*. Con el audio revisado, se podrá oír. Después, transmite sus respuestas." }, INTERVIEW],
     },
+    bank("U89.L02.a13", "G81", "Doña Chayo: «Vivo aquí desde 1970.» → *Me contó que ___ ahí desde 1970.*", ["vive", "vivía", "viviera"], 1, "Con *me contó que*, el presente pasa a imperfecto: *vivía*."),
     write("U89.L02.a07", G81, "Doña Chayo: «*Ahorita* es una palabra amable.» → Insistió en que *ahorita* ___ una palabra amable. *Escribe* el verbo.", ["era"], "En el relato en pasado, *es* → *era*.", {
       placeholder: "el verbo",
       scene: INTERVIEW,

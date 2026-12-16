@@ -12,7 +12,7 @@
 // *un cuarto para* [V]. Socially loaded words for people (güero, moreno,
 // chaparro, gordito) are for recognition only. The first text (L12) is
 // kept in the Journal; until the tutor exists it counts through what rules can check.
-import { check, fromGuide, meaning, pick } from "../build";
+import { bank, check, fromGuide, meaning, pick } from "../build";
 import type { Lesson, TypeActivity, Unit } from "../types";
 import { INF, NUMBER, TEXT, W, WORDS, YO, ac, agree, build, form, irregular, marked, own, serEstar, subjectVerb, tuUsted, turn, words, wrapup, write } from "./a1";
 
@@ -581,6 +581,7 @@ const L05: Lesson = {
       wrong: { 1: { feedback: "No *a* after *necesito*: *Necesito comprar pan.*", tag: "necesitar-a" }, 2: infinitive("The second verb stays in the dictionary form: *comprar*.") },
     }),
     pick("U12.L05.a04", "G118", "*Estoy cansada.* What does she need?", ["Necesito descansar.", "Necesito un taxi.", "Tengo que comprar pan."], 0, "Tired → *Necesito descansar.*"),
+    bank("U12.L05.a16", "G23", "Your to-do list says *la tarea*. *Tengo que ___ la tarea.*", ["hago", "hacer", "haces"], 1, "After *tengo que*, the verb stays in the dictionary form: *hacer*."),
     form("U12.L05.a05", CARD.necesitar, "necesitar", "to need", "tú", "necesitas", "*-ar* with *tú*: *necesitas*."),
     write("U12.L05.a06", "G23", "“I have to study for the exam.”", ["Tengo que estudiar para el examen."], "*Tengo que estudiar para el examen.*", {
       wrong: [
@@ -838,6 +839,7 @@ const L07: Lesson = {
     check("U12.L07.a03", "G27", "*—No me gustan los perros.* You don't like them either:", ["A mí tampoco.", "A mí también."], 0, "Both don't: *A mí tampoco.*", { wrong: { 1: tambienTampoco("To agree with a negative: *A mí tampoco.*") } }),
     check("U12.L07.a04", "G27", "*—No me gusta el frío.* But you do like it:", ["A mí sí.", "A mí no.", "A mí también."], 0, "You disagree, you do: *A mí sí.*"),
     check("U12.L07.a05", "G27", "*—Trabajo aquí.* You do too:", ["Yo también.", "A mí también."], 0, "*Trabajo* is an ordinary verb: *Yo también.*", { wrong: { 1: { feedback: "*A mí* is for *gustar*. With *trabajo*: *Yo también.*", tag: "a-mi-yo" } } }),
+    bank("U12.L07.a16", "G27", "*—Me encanta bailar.* You don't like it:", ["A mí no.", "A mí tampoco.", "A mí sí."], 0, "They like it and you don't: *A mí no.* (*tampoco* answers a *no*.)", { wrong: { 1: { feedback: "*tampoco* agrees with a negative. Here they said they love it.", tag: "tambien-tampoco" } } }),
     write("U12.L07.a06", "G27", "React: *—Me gusta caminar.* You like it too.", ["A mí también.", "A mí también me gusta."], "*A mí también.*", {
       accepted: [
         { answer: "Yo también.", feedback: "Understood, and you'll hear it. With *gustar*: *A mí también.*", tag: "variante" },

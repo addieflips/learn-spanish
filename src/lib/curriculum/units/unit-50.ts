@@ -14,7 +14,7 @@
 // (grey areas are noted for ELE review [V]). Mexican usage [V]: *el camión*
 // (bus), *la ciclovía*. B2 language (CB2-3); the scene is checked by the B2
 // argument rubric's rule-checkable points (CB2-5).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, Unit } from "../types";
 import { notCopy, own, turn, wrapup, write } from "./a1";
 import { PARA, at, dictation } from "./a2";
@@ -239,6 +239,7 @@ const L03: Lesson = {
         { kind: "note", text: `**In English:** *tienes razón en que* = you're right that… *Es cierto que* + indicative. ${RUBRIC_NOTE}` },
       ],
     },
+    bank("U50.L03.a06", "G72", "Reconoce y mantén: *Tienes razón en que el camión tarda. ___, un coche te va a costar mucho.*", ["Aun así", "Por eso", "Así que"], 0, "*Aun así* mantiene tu idea después de reconocer la del otro. *Por eso* y *así que* le darían la razón."),
     turn(
       "U50.L03.a02",
       "G72",

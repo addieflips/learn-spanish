@@ -14,7 +14,7 @@
 // its English version until «translation on tap» exists.
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { PARA, at, dictation, strictAccents } from "./a2";
@@ -195,6 +195,7 @@ const L02: Lesson = {
     },
     pick("U27.L02.a02", "G42", "*Completa*: *___ di el libro a Juan.*", ["Le", "Lo", "La"], 0, "*Le di el libro a Juan.*", { wrong: { 1: loForLe("*A Juan* = a quién: *le*."), 2: laForLe("*A Juan* = a quién: *le*.") } }),
     pick("U27.L02.a03", "G42", "*Completa*: *¿Ya ___ escribiste a tus abuelos?*", ["les", "los", "le"], 0, "*A tus abuelos*: *les*.", { wrong: { 1: loForLe("A quién: *les escribiste*."), 2: lePlural("Heard a lot in Mexico; in writing, for several people: *les*.") } }),
+    bank("U27.L02.a11", "G42", "Add *le* or *les*: *___ mandé un mensaje a mis primos.*", ["Le", "Les", "Los"], 1, "To several people: *les*, even when *a mis primos* comes later.", { wrong: { 0: { feedback: "*mis primos* is plural: *les*.", tag: "le-plural" }, 2: { feedback: "*los* is for the thing; for the people you send it *to*, *les*.", tag: "oi-lo-por-le" } } }),
     write("U27.L02.a04", CARD.preguntar, "*Escribe* in Spanish: «I asked the teacher.» (a woman)", ["Le pregunté a la maestra", "Le pregunté a la profesora", "Le pregunté a la miss"], "*Le pregunté a la maestra.*", {
       accepted: [{ answer: "Pregunté a la maestra", ...leOmitted("Correct, but it sounds formal. Every day: *le pregunté a la maestra*.") }],
       wrong: [{ answer: "La pregunté a la maestra", ...laForLe("A quién: *le pregunté*.") }, { answer: "Lo pregunté a la maestra", ...loForLe("A quién: *le pregunté*.") }],
@@ -276,6 +277,7 @@ const L03: Lesson = {
         { kind: "note", text: "**In English:** these verbs work like *gustar*: the thing is the subject, the person is *me, te, le…*, and the verb agrees with the thing. ✗ *Yo falto pan* → *me falta pan*. ✗ *Me queda grandes los zapatos* → *me quedan grandes*. *Estoy interesado en…* is also correct. *Quedar* has other meanings (*quedar con alguien*, *¿dónde queda?*): just notice them." },
       ],
     },
+    bank("U27.L03.a14", "G42", "*Me ___ grandes los pantalones.*", ["queda", "quedan", "quedo"], 1, "The verb agrees with the thing: *los pantalones* → *quedan*.", { wrong: { 0: { feedback: "It agrees with *los pantalones* (plural).", tag: "gustar-concordancia" } } }),
     read("U27.L03.a02", CARD.quedar, "*Lee* (soon: listen) *y contesta*: how do the trousers and the blouse fit Carla?", FITTING, ["(long|largo)", "(perfect|perfecta|well|bien|fine|fits)"], "The trousers are too long; the blouse fits perfectly.", "*Los pantalones me quedan largos y la blusa me queda perfecta.*"),
     read("U27.L03.a03", CARD.faltar, "*Lee y contesta*: what's the problem with the belt?", FITTING, ["(100|hundred|cien)"], "She's a hundred pesos short.", "*Me faltan cien pesos para el cinturón.*"),
     pick("U27.L03.a04", "G42", "*Completa*: *Me ___ chicos los zapatos.*", ["quedan", "queda"], 0, "*Los zapatos* (plural): *me quedan*.", { wrong: { 1: likeAgree("El verbo va con la cosa: *los zapatos me quedan*.") } }),
@@ -357,6 +359,7 @@ const L04: Lesson = {
     },
     pick("U27.L04.a02", "G50", "*Completa*: *¿Vienes ___ al cine?*", ["conmigo", "con mí", "con yo"], 0, "*Conmigo.*", { wrong: { 1: withMe("Una palabra: *conmigo*."), 2: withMe("Una palabra: *conmigo*.") } }),
     pick("U27.L04.a03", "G50", "*Completa*: *Este pastel es para ___.* (you)", ["ti", "tú", "te"], 0, "*Para ti.*", { wrong: { 1: { feedback: "Después de *para*: *ti*.", tag: "pronombre-preposicion" }, 2: { feedback: "Después de *para*: *ti*.", tag: "pronombre-preposicion" } } }),
+    bank("U27.L04.a12", "G50", "*¿Quieres ir al cine ___?* (with me)", ["con mí", "conmigo", "con yo"], 1, "With me is one word: *conmigo*."),
     write("U27.L04.a04", "G50", "*Escribe* in Spanish: «This is for you.» (*tú*)", ["Esto es para ti", "Este es para ti", "Es para ti"], "*Es para ti.*", {
       wrong: [{ answer: "Esto es para tú", feedback: "Después de *para*: *ti*.", tag: "pronombre-preposicion" }, { answer: "Esto es para tí", feedback: "*Ti* never has an accent mark.", tag: "ti-tilde" }],
     }),
@@ -428,6 +431,7 @@ const L05: Lesson = {
         { kind: "note", text: "**In English:** read (soon: listen) for who the present is for, what she likes, the ideas, and why they're turned down. In Mexico, Mother's Day is always 10 May." },
       ],
     },
+    bank("U27.L05.a10", "G42", "Ideas and objections: *¿Una blusa? No sabemos su talla y ___ puede quedar grande.*", ["la", "le", "les"], 1, "Something fits *her*: *le queda*."),
     read("U27.L05.a02", CARD.diaMadres, "*Lee y contesta*: who is the present for, and when?", SIBLINGS, ["(mom|mum|mother|mama|madre)", "(10|ten|diez|may|mayo|mother)"], "For their mum, on 10 May (Mother's Day).", "*El 10 de mayo… ¿Qué le regalamos a mamá?*"),
     read("U27.L05.a03", "G42", "*Lee y contesta*: why not a blouse?", SIBLINGS, ["(size|talla|fit|big|grande)"], "They don't know her size; it might be too big.", "*No sabemos su talla, y luego le queda grande.*"),
     read("U27.L05.a04", "G42", "*Lee y contesta*: why not dinner out?", SIBLINGS, ["(night|noche|go out|salir|feet|pies|hurt|duel)"], "She doesn't like going out at night: her feet hurt.", "*A mamá no le gusta salir en la noche… le duelen los pies.*"),

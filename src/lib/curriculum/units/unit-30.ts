@@ -15,7 +15,7 @@
 // Listening parts are transcripts until reviewed audio is ready (CA2-11);
 // speaking is practice (M6). Buildings, shops, the café and the chat app
 // («Platícame») are made up. No vulgar abbreviation is taught (CU5).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { W, build, journal, notCopy, own, read, turn, words, wrapup, write } from "./a1";
 import { ATTACHED, CMD_TU, CMD_UD, CONNECTOR, IMPF, LINE, PARA, PRET, TIME, at, dictation, strictAccents, times } from "./a2";
@@ -201,6 +201,7 @@ const L02: Lesson = {
       ],
     },
     pick("U30.L02.a02", CARD.aviso, "*Lee el aviso*: when is there no water?", ["El jueves 14, de 9 a 3", "El jueves 14, todo el día", "El sábado 16, a las 11"], 0, "*De 9:00 a 15:00 h*: from 9 to 3.", { scene: WATER }),
+    bank("U30.L02.a14", "medio-mas-sustantivos-aviso", "Fill in the card *qué / cuándo / qué hacer*. *Qué hacer:*", ["guardar agua", "llamar al metro", "pagar la luz"], 0, "The notice asks neighbours to store water (*guardar agua*) before it's cut off."),
     read("U30.L02.a03", CARD.aviso, "*Lee y contesta*: what is happening, and why?", WATER, ["(water|agua)", "(cistern|cisterna|tank|maintenance|mantenimiento|repair|clean|work)"], "No water on Thursday the 14th, because of maintenance on the water tank.", "*Se suspende el servicio de agua… por mantenimiento de la cisterna.*"),
     read("U30.L02.a04", "G122", "*Lee y contesta*: what do the neighbours have to do?", WATER, ["(save|keep|store|guard|collect|fill|llen|reserve|stock)"], "Store water before it is cut off.", "*Favor de guardar agua.*"),
     read("U30.L02.a05", "G122", "*Lee y contesta*: why do you think they ask you to store water?", WATER, ["(no water|sin agua|cut|off|without|need|necesit|cook|cocin|shower|bano|wash|lav|drink|toilet|suspend|six|seis|hours|horas|all day)"], "Because there will be no water for six hours, and you need it to cook, wash or flush.", "Six hours with no water: you need some for cooking, washing and the toilet."),

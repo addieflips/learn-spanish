@@ -11,7 +11,7 @@
 // on question words is the objective (F40, M5), so unmarked forms are wrong.
 // Listening steps are written as reading until reviewed clips exist; number
 // and question items carry a dictation version.
-import { check, pick, say } from "../build";
+import { bank, check, pick, say, tiles } from "../build";
 import type { Lesson, TypeActivity, Unit } from "../types";
 import { EL, ELLOS, NUMBER, W, WORDS, YO, agree, build, marked, own, serEstar, subjectVerb, tuUsted, turn, wrapup, write } from "./a1";
 
@@ -373,6 +373,7 @@ const L04: Lesson = {
     pick("U11.L04.a02", "G16", "To turn *Tienes hermanos* into a question, you need…", ["¿ ? in writing, and the voice going up", "a word for “do”"], 0, "No “do”: *¿Tienes hermanos?*"),
     check("U11.L04.a03", "G16", "Which is right?", ["¿Ana vive aquí?", "¿Hace Ana vive aquí?"], 0, "No “do” in Spanish.", { wrong: { 1: { feedback: "No “do” in Spanish: *¿Ana vive aquí?*", tag: "calco-do" } } }),
     check("U11.L04.a04", "G16", "Where does ¿ go?", ["Y tú, ¿tienes hermanos?", "¿Y tú, tienes hermanos?"], 0, "¿ opens where the question starts.", { wrong: { 1: { feedback: "¿ opens where the question starts: *Y tú, ¿tienes…?*", tag: "signos" } } }),
+    tiles("U11.L04.a15", "G16", "Turn *Usted vive aquí.* into a question with the tiles.", ["¿Vive", "usted", "aquí?"], "*¿Vive usted aquí?* The signs and the rising voice make it a question; the verb often comes first."),
     write("U11.L04.a05", "G16", "Your new neighbour, an older man: ask if he has a car (*usted*).", ["¿Tiene carro?", "¿Usted tiene carro?", "¿Tiene usted carro?", "¿Tiene un carro?", "¿Usted tiene un carro?", "¿Tiene usted un carro?"], "*¿Tiene carro?*", {
       wrong: [{ answer: "¿Tienes carro?", ...tuUsted("An older neighbour: *usted*, *¿Tiene carro?*") }],
       placeholder: "¿…?",
@@ -534,6 +535,7 @@ const L06: Lesson = {
     check("U11.L06.a05", "F42", "32 in words:", ["treinta y dos", "treintaidós", "treinta dos"], 0, "From 31: three words, *treinta y dos*.", {
       wrong: { 1: { feedback: "From 31, three words: *treinta y dos*.", tag: "numero-dieci-veinti" }, 2: { feedback: "With *y*: *treinta y dos*.", tag: "numero-dieci-veinti" } },
     }),
+    bank("U11.L06.a16", "G21", "With support: 47 = *cuarenta ___ siete*", ["más", "y", "e"], 1, "From 31 on, tens and units are joined with *y*: *cuarenta y siete*."),
     inWords("U11.L06.a06", "14", ["catorce"], CARD.catorce, "*catorce*."),
     inWords("U11.L06.a07", "22", ["veintidós"], "G21", "*veintidós*: one word, with the mark.", {
       wrong: [{ answer: "veinte y dos", feedback: "One word today: *veintidós*.", tag: "numero-dieci-veinti" }],
@@ -690,6 +692,7 @@ const L08: Lesson = {
     check("U11.L08.a03", "G24", "*La farmacia está al lado ___ banco.*", ["del", "de el", "de la"], 0, "*de + el = del*.", { wrong: { 1: deEl("*de + el* join: *del banco*."), 2: { feedback: "*Banco* is masculine: *del banco*.", tag: "articulo-concordancia" } } }),
     check("U11.L08.a04", "G24", "*El mercado está cerca ___ escuela.*", ["de la", "del"], 0, "*de la* doesn't change.", { wrong: { 1: { feedback: "*Escuela* is feminine: *de la escuela*.", tag: "articulo-concordancia" } } }),
     check("U11.L08.a05", "G22", "Which is right?", ["El banco está al lado del parque.", "El banco es al lado del parque."], 0, "Where: *estar*.", { wrong: { 1: serEstar("Where something is: *está*.") } }),
+    bank("U11.L08.a16", "G24", "*El banco está enfrente ___ parque.*", ["de la", "del", "de el"], 1, "*de + el* always joins: *del parque*.", { wrong: { 0: { feedback: "*parque* is masculine: *el parque*, so *del*.", tag: "del" }, 2: { feedback: "*de el* joins into *del*.", tag: "de-el" } } }),
     write("U11.L08.a06", "G22", "“The cat is under the chair.”", ["El gato está debajo de la silla."], "*El gato está debajo de la silla.*", {
       accepted: [{ answer: "El gato está abajo de la silla.", feedback: "Right: very common in Mexico. Also: *debajo de la silla*.", tag: "variante" }],
       wrong: [{ answer: "El gato está debajo la silla.", feedback: "Keep the *de*: *debajo de la silla*.", tag: "de-omitido" }],
@@ -859,6 +862,7 @@ const L10: Lesson = {
       wrong: { 1: { feedback: "No *'s* in Spanish: *la casa de Ana*.", tag: "posesion-de" }, 2: { feedback: "The thing first: *la casa de Ana*.", tag: "posesion-de" } },
     }),
     check("U11.L10.a04", "G24", "*el carro ___ maestro*", ["del", "de el"], 0, "*de + el = del*.", { wrong: { 1: deEl("*de + el* join: *del maestro*.") } }),
+    bank("U11.L10.a16", "G117", "In the office, the laptop belongs to Sofía: *Es la computadora ___ Sofía.*", ["de", "del", "de la"], 0, "Before a name, just *de*: *la computadora de Sofía*."),
     write("U11.L10.a05", "G09", "Ask a friend: “How old are you?”", ["¿Cuántos años tienes?"], "*¿Cuántos años tienes?*", {
       wrong: [{ answer: "¿Cuántos años eres?", feedback: "Age uses *tener*: *¿Cuántos años tienes?*", tag: "edad-tener" }, { answer: "¿Cuántos anos tienes?", feedback: "*años* needs its *ñ*.", tag: "anos" }],
       placeholder: "¿Cuántos…?",
@@ -946,6 +950,7 @@ const L11: Lesson = {
       wrong: { 1: { feedback: "“Your” has no mark: *tu celular*. *Tú* is “you”.", tag: "tilde-tu" }, 2: tuUsted("A friend: *tu celular*.") },
     }),
     pick("U11.L11.a05", "G18", "*Señora, ¿es su cartera?* Here *su* means…", ["your (usted)", "his", "their"], 0, "Talking to *la señora* with *usted*: *su* = your."),
+    bank("U11.L11.a16", "G18", "*___ hijos estudian en Puebla.* (Ana's: her children)", ["Su", "Sus", "Tus"], 1, "*hijos* is plural, so *sus*: it matches the thing, not the owner.", { wrong: { 0: { feedback: "Several children: *sus*.", tag: "posesivo-numero" }, 2: { feedback: "*tus* is *your* (tú).", tag: "posesivo-persona" } } }),
     write("U11.L11.a06", "G18", "“My brother lives in Puebla.”", ["Mi hermano vive en Puebla."], "*Mi hermano vive en Puebla.*", {
       wrong: [{ answer: "El mi hermano vive en Puebla.", feedback: "The possessive replaces the article: *Mi hermano…*", tag: "posesivo-articulo" }],
       placeholder: "Mi hermano…",
@@ -1024,6 +1029,7 @@ const L12: Lesson = {
     check("U11.L12.a03", "G112", "*Estudio español ___ trabajo en México.*", ["porque", "por qué", "pero"], 0, "A reason: *porque*, one word.", { wrong: { 1: whyBecause("In an answer: *porque*, one word, no mark.") } }),
     pick("U11.L12.a04", "G112", "Before *inglés*, *y* becomes…", ["e", "u", "o"], 0, "*español e inglés*."),
     check("U11.L12.a05", "G27", "*—Soy de Canadá. —¡Yo ___!*", ["también", "pero"], 0, "Agreeing: *Yo también*."),
+    bank("U11.L12.a16", "G112", "*No tomo café ___ no me gusta.*", ["pero", "porque", "y"], 1, "The second part is the reason: *porque*.", { wrong: { 0: { feedback: "*pero* adds a contrast; here you give a reason.", tag: "conector-ausente" } } }),
     write("U11.L12.a06", "G112", "Join with *y*: *Trabajo en un banco. Estudio español.*", ["Trabajo en un banco y estudio español."], "*…y estudio español.*", { placeholder: "Trabajo en un banco…" }),
     write("U11.L12.a07", "G112", "Join with *pero*: *Vivo en Mérida. No soy de aquí.*", ["Vivo en Mérida, pero no soy de aquí.", "Vivo en Mérida pero no soy de aquí."], "*Vivo en Mérida, pero no soy de aquí.*", { placeholder: "Vivo en Mérida…" }),
     write("U11.L12.a08", "G112", "Offer a friend a choice: water or juice?", ["¿Quieres agua o jugo?"], "*¿Quieres agua o jugo?*", { placeholder: "¿Quieres…?" }),

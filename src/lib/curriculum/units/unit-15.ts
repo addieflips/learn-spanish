@@ -13,7 +13,7 @@
 // a chained scenario, and the A1 level check (reading, writing and written
 // interaction; the listening part waits for reviewed audio and speaking stays
 // practice, M6).
-import { pick } from "../build";
+import { bank, pick } from "../build";
 import type { Block, Lesson, TypeActivity, Unit } from "../types";
 import { INF, TEXT, TU, UD, W, YO_ANY, journal, own, pre, read, sp, tuQuestion, tuUsted, turn, udQuestion, words, wrapup, write, type ReadExtra } from "./a1";
 
@@ -135,6 +135,7 @@ const L01: Lesson = {
       wrong: { 1: { feedback: "In passing it's a greeting: answer briefly and ask back." }, 2: { feedback: "*Estoy bueno* comments on looks in Mexico. Say *Estoy bien*.", tag: "estoy-bueno" } },
     }),
     pick("U15.L01.a03", CARD.aquiNomas, "A friend answers *Aquí nomás*. She means…", ["Not much, same as always.", "I'm right here.", "Only here, nowhere else."], 0, "*Aquí nomás*: nothing new, same as always."),
+    bank("U15.L01.a13", "P02", "Your older neighbour: *¿Cómo está?* Answer and ask back.", ["Bien, ¿y tú?", "Bien, gracias, ¿y usted?"], 1, "She used *usted*, so you send it back with *usted*.", { wrong: { 0: { feedback: "She spoke with *usted*; answer with *usted* too.", tag: "tu-usted" } } }),
     own("U15.L01.a04", "P01", "Doña Carmen, your older neighbour: *Buenos días. ¿Cómo está?* Answer and ask back.", "Bien, gracias, ¿y usted?", `^(?=.*${sp(STATE)})(?=.*y usted)(?!.*${sp("y t[uú]")})${TEXT}$`, "Answer briefly and ask back with *usted*: *Bien, gracias, ¿y usted?*", {
       wrong: [
         { answer: "Bien, gracias, ¿y tú?", ...tuUsted("With an older neighbour: *¿y usted?*") },
@@ -220,6 +221,7 @@ const L02: Lesson = {
       wrong: { 1: { feedback: "*De nada* answers *gracias*.", tag: "formula-cortesia" } },
     }),
     pick("U15.L02.a03", "P05", "At a shop counter: *¿Me regala una bolsa?* It means…", ["Could I have a bag?", "Give me a bag for free.", "Do you sell bags?"], 0, "A polite request; it doesn't mean free."),
+    bank("U15.L02.a14", "P03", "You're leaving a friend's house. You say…", ["Con permiso.", "¡Provecho!", "Nos vemos, cuídate."], 2, "Saying goodbye: *Nos vemos, cuídate.* *Con permiso* is for getting past; *¡Provecho!* for people eating."),
     write("U15.L02.a04", "P03", "You need to get past someone in a narrow hallway. What do you say?", ["Con permiso."], "*Con permiso*: to pass in front of someone.", {
       accepted: [
         { answer: "Disculpe.", ...formula("Understood. To get past, the usual phrase is *con permiso*.") },
@@ -302,6 +304,7 @@ const L03: Lesson = {
       ],
     },
     pick("U15.L03.a02", "P06", "At the market: *¿Qué le damos, güerita?* The vendor is…", ["Being friendly to a customer: sales talk.", "Commenting on your hair.", "Being rude."], 0, "Vendors' *güerita, jefe, marchanta*: friendly sales talk."),
+    bank("U15.L03.a13", "basico-adjetivos-1-joven", "At a fonda, to get the attention of the waiter (about 20):", ["Oye, tú…", "Joven, por favor…", "Señora, por favor…"], 1, "In Mexico *joven* politely calls a young man who serves you."),
     gist("U15.L03.a03", "P06", "At a fonda. Who is *joven* here?", say1("Señora", "Joven, ¿me trae la cuenta, por favor?"), ["waiter|mesero|server|staff|employee|the man serving|the guy serving|young man"], "The waiter.", "*Joven* is how you call a waiter or shop assistant, whatever his age."),
     write("U15.L03.a04", CARD.disculpe, "The safest word to get anyone's attention:", ["Disculpe."], "*Disculpe* works with everyone.", {
       accepted: [

@@ -9,7 +9,7 @@
 // voice check exists (M6), so it's suggested in the explanations but never
 // asked for as an answer. U05.L09 is the cumulative check of course PA.1.
 import { beforeAccents } from "../answers";
-import { check, fromGuide, meaning } from "../build";
+import { bank, check, fromGuide, meaning, tiles } from "../build";
 import type { ChoiceActivity, Lesson, TypeActivity, Unit } from "../types";
 
 /** Found by scripts/check-bundle.mjs: this file must never reach the browser. */
@@ -244,6 +244,8 @@ const L01: Lesson = {
     pick("U05.L01.a03", "F01", "The Spanish word *pie* (foot) is read…", ["«PYEH», one syllable", "«pie», like English"], 0, "*pie* is «PYEH»: Spanish letters, Spanish sounds.", {
       wrong: { 1: { feedback: "Spanish words are read the Spanish way: *ie* is «yeh». «PYEH».", tag: "lectura-inglesa" } },
     }),
+    tiles("U05.L01.a13", "F20", "Build the word for *moon* from the syllable tiles.", ["lu", "na"], "*lu-na*: two open syllables, *LU-na*."),
+    tiles("U05.L01.a14", "F20", "Now build the word for *bed*.", ["ca", "ma"], "*ca-ma*: two open syllables, *CA-ma*."),
     fromGuide("U05.L01.a04", "LAH-tah", "lata", "F01", "*la-ta* (can, tin).", { concept: "F20" }),
     fromGuide("U05.L01.a05", "NOO-doh", "nudo", "F01", "*nu-do* (knot).", { concept: "F20" }),
     fromGuide("U05.L01.a06", "TEH-lah", "tela", "F01", "*te-la* (cloth).", { concept: "F20", wrong: [{ answer: "tila", feedback: "«eh» is *e*: *tela*.", tag: "vocal-e-i" }] }),
@@ -836,6 +838,7 @@ const L07: Lesson = {
     pick("U05.L07.a03", CARD.salida, "You want to leave the building. You look for…", ["Salida", "Éxito", "Entrada"], 0, "*Salida* is the exit.", {
       wrong: { 1: { feedback: "*éxito* means success, a false friend. The exit is *Salida*.", tag: "falso-amigo" } },
     }),
+    bank("U05.L07.a12", "local-en-la-calle-empuje-jale", "Inside the café, the door says *Jale* on your side. The sign on the outside says…", ["Salida", "Cerrado", "Empuje"], 2, "One side says *Jale* (pull), the other *Empuje* (push)."),
     sign("U05.L07.a04", "Cerrado", CARD.cerrado, ["closed", "it's closed", "it is closed", "shut"], "*Cerrado*: closed.", {
       scene: { kind: "sign", style: "street", lines: ["Farmacia", "Cerrado"], caption: "A card hanging on the pharmacy door." },
     }),
