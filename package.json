@@ -20,6 +20,9 @@
     "check:integrity": "vitest run --config vitest.integrity.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^5.3.1",
     "@netlify/database": "^2.0.3",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-start": "^1.169.7",

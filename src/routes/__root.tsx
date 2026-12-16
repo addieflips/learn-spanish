@@ -6,9 +6,6 @@ import { AccountProvider } from "~/components/Account";
 import { BottomTabs, SiteHeader } from "~/components/SiteHeader";
 import appCss from "~/styles.css?url";
 
-const FONTS =
-  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Spline+Sans+Mono:wght@300..600&display=swap";
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -23,9 +20,6 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#f4ece0" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: FONTS },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico" },
     ],

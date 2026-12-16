@@ -1175,6 +1175,7 @@ No se propone cambiar el proveedor de autenticación, los métodos de inicio de 
 
 **R28. Servir las fuentes desde el propio sitio** [L]
 - Evita revelar la IP a Google (auditoría §17). No altera datos.
+- **Hecho el 16/12/2026:** las tres familias (Fraunces, Instrument Sans, Spline Sans Mono) se sirven desde el sitio con los paquetes `@fontsource-variable/*`; la CSP ya no permite `fonts.googleapis.com` ni `fonts.gstatic.com`.
 
 ### Producto (decisiones de Addie, no técnicas)
 
